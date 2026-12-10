@@ -336,7 +336,7 @@ E("u9-complementary-check",9,["9.8"],2,"gen",function(){
 E("u9-represent-events",9,["9.9"],2,"gen",function(){
   if(Math.random()<0.5){
     var c=pick(U7SURVEY),r=u7regions(),total=r.aO+r.both+r.bO+r.none;
-    var fig=venn2(r.aO,r.both,r.bO,r.none,c.lA,c.lB,null);
+    var fig=venn2SVG(r.aO,r.both,r.bO,r.none,c.lA,c.lB,null);
     var target=pick(["aonly","both","neither","either"]);
     var T={aonly:[r.aO,"A only ("+c.lA+" but not "+c.lB+")"],both:[r.both,"both activities"],neither:[r.none,"neither activity"],either:[r.aO+r.both+r.bO,"at least one activity"]}[target];
     var pool=[[r.both,total],[r.none,total],[r.aO+r.both,total],[T[0],total-r.aO]];
@@ -880,7 +880,7 @@ E("u9-represent-regions",9,["9.9"],2,"gen",function(){
   var askA=Math.random()<0.5;
   if(aO===bO)bO=(bO===12)?bO-1:bO+1;
   if((askA?bO:aO)===(askA?aO+both:bO+both))bO+=1;
-  var fig=venn2(aO,both,bO,none,cx.la,cx.lb,null);
+  var fig=venn2SVG(aO,both,bO,none,cx.la,cx.lb,null);
   var circS=askA?aO+both:bO+both, circOnly=askA?aO:bO, otherOnly=askA?bO:aO;
   var circN=askA?cx.a:cx.b;
   var uni=aO+both+bO,tot=uni+none;

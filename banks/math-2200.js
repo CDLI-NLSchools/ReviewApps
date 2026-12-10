@@ -25,89 +25,12 @@
    numbers (read-off questions); "none" (the default) shows
    gridlines and unlabelled dots only, so the figure supports a
    compute question without giving away its key. ==== */
-function _parNum(v){var r=Math.round(v*10)/10;return (r===Math.round(r))?(""+Math.round(r)):(""+r);}
-function parSVG(a,b,c,o){
-  o=o||{};
-  var W=340,H=252;
-  var showVals=o.labels==="values";
-  var mL=showVals?38:16,mR=14,mT=14,mB=o.xLab?36:26;
-  var iw=W-mL-mR,ih=H-mT-mB;
-  var f=function(x){return a*x*x+b*x+c;};
-  var hv=-b/(2*a),kv=f(hv);
-  var D=b*b-4*a*c,roots=[];
-  if(D>0.000001){var sq=Math.sqrt(D);roots=[(-b-sq)/(2*a),(-b+sq)/(2*a)];}
-  else if(D>=-0.000001){roots=[hv];}
-  var x0,x1,y0,y1;
-  if(o.traj){
-    x0=0;
-    var pr=roots.filter(function(r){return r>0;});
-    x1=pr.length?pr[0]*1.06:hv*2.2;
-    if(!(x1>0))x1=10;
-    y1=Math.max(kv,c,1)*1.14+0.5;
-    if(o.hline!==undefined)y1=Math.max(y1,o.hline*1.06);
-    y0=-0.07*y1;
-  }else if(o.xrange){
-    x0=o.xrange[0];x1=o.xrange[1];
-    var lo2=Math.min(kv,0,c),hi2=Math.max(kv,0,c),pd2=(hi2-lo2)*0.16+0.7;
-    y0=lo2-pd2;y1=hi2+pd2;
-  }else{
-    var xs=[hv,0].concat(roots);
-    var lo=Math.min.apply(null,xs),hi=Math.max.apply(null,xs),sp=Math.max(hi-lo,4);
-    x0=lo-sp*0.30-0.5;x1=hi+sp*0.30+0.5;
-    var lo3=Math.min(kv,0),hi3=Math.max(kv,0),sp3=Math.max(hi3-lo3,3);
-    if(c>=lo3-sp3*0.9-3&&c<=hi3+sp3*0.9+3){lo3=Math.min(lo3,c);hi3=Math.max(hi3,c);}
-    var pd3=(hi3-lo3)*0.16+0.7;
-    y0=lo3-pd3;y1=hi3+pd3;
-  }
-  function X(x){return mL+(x-x0)/(x1-x0)*iw;}
-  function Y(y){return mT+(y1-y)/(y1-y0)*ih;}
-  function stepFor(s){return s<=13?1:(s<=32?2:(s<=75?5:10));}
-  var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(o.aria||"Graph of a parabola")+'">';
-  var sx=stepFor(x1-x0),sy=stepFor(y1-y0),g;
-  for(g=Math.ceil(x0/sx)*sx;g<=x1+1e-9;g+=sx){
-    if(Math.abs(g)<1e-9)continue;
-    out+='<line x1="'+fmt(X(g),1)+'" y1="'+mT+'" x2="'+fmt(X(g),1)+'" y2="'+(mT+ih)+'" stroke="#d8e2dc" stroke-width="1"/>';
-    if(showVals)out+=_txt(X(g),mT+ih+13,_parNum(g),10.5,false);
-  }
-  for(g=Math.ceil(y0/sy)*sy;g<=y1+1e-9;g+=sy){
-    if(Math.abs(g)<1e-9)continue;
-    out+='<line x1="'+mL+'" y1="'+fmt(Y(g),1)+'" x2="'+(mL+iw)+'" y2="'+fmt(Y(g),1)+'" stroke="#d8e2dc" stroke-width="1"/>';
-    if(showVals)out+=_txt(mL-5,Y(g),_parNum(g),10.5,false,"end");
-  }
-  var yAx=(y0<0&&y1>0)?Y(0):(mT+ih),xAx=(x0<0&&x1>0)?X(0):mL;
-  out+='<line x1="'+mL+'" y1="'+fmt(yAx,1)+'" x2="'+(mL+iw)+'" y2="'+fmt(yAx,1)+'" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-  out+='<polygon points="'+(mL+iw)+','+fmt(yAx,1)+' '+(mL+iw-8)+','+fmt(yAx-3.4,1)+' '+(mL+iw-8)+','+fmt(yAx+3.4,1)+'" fill="'+FIG_INK+'"/>';
-  out+='<line x1="'+fmt(xAx,1)+'" y1="'+mT+'" x2="'+fmt(xAx,1)+'" y2="'+(mT+ih)+'" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-  out+='<polygon points="'+fmt(xAx,1)+','+mT+' '+fmt(xAx-3.4,1)+','+(mT+8)+' '+fmt(xAx+3.4,1)+','+(mT+8)+'" fill="'+FIG_INK+'"/>';
-  if(showVals&&(x0<0&&x1>0)&&(y0<0&&y1>0))out+=_txt(X(0)-7,Y(0)+12,"0",10.5,false);
-  if(o.vline!==undefined&&o.vline>x0&&o.vline<x1)
-    out+='<line x1="'+fmt(X(o.vline),1)+'" y1="'+mT+'" x2="'+fmt(X(o.vline),1)+'" y2="'+(mT+ih)+'" stroke="'+FIG_ALT+'" stroke-width="1.5" stroke-dasharray="6 4"/>';
-  if(o.hline!==undefined&&o.hline>y0&&o.hline<y1)
-    out+='<line x1="'+mL+'" y1="'+fmt(Y(o.hline),1)+'" x2="'+(mL+iw)+'" y2="'+fmt(Y(o.hline),1)+'" stroke="'+FIG_ALT+'" stroke-width="1.5" stroke-dasharray="6 4"/>';
-  var d="",pen=false,i,x,y;
-  for(i=0;i<=90;i++){
-    x=x0+(x1-x0)*i/90;y=f(x);
-    if(y<y0||y>y1){pen=false;continue;}
-    d+=(pen?"L":"M")+fmt(X(x),1)+" "+fmt(Y(y),1);pen=true;
-  }
-  out+='<path d="'+d+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2.2"/>';
-  var marks=(o.marks||[]).slice();
-  if(o.traj&&c>0)marks.push({x:0,y:c});
-  marks.forEach(function(mk){
-    if(mk.x<x0||mk.x>x1||mk.y<y0||mk.y>y1)return;
-    out+='<circle cx="'+fmt(X(mk.x),1)+'" cy="'+fmt(Y(mk.y),1)+'" r="3.6" fill="'+FIG_ACC+'" stroke="#ffffff" stroke-width="1.2"/>';
-    if(mk.label)out+=_txt(X(mk.x),Y(mk.y)-13,mk.label,11.5,true);
-  });
-  if(o.xLab)out+=_txt(mL+iw,H-4,o.xLab,12,false,"end");
-  if(o.yLab)out+='<text x="13" y="'+fmt(mT+ih/2,1)+'" font-size="12" fill="'+FIG_INK+'" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 13 '+fmt(mT+ih/2,1)+')">'+o.yLab+'</text>';
-  return out+'</svg>';
-}
 /* P2: trajectory setting of parSVG (first-quadrant height-time). */
 function trajSVG(a,b,c,o){
   o=o||{};o.traj=true;
   o.xLab=o.xLab||"t (s)";o.yLab=o.yLab||"h (m)";
   o.aria=o.aria||"Height-time graph of a projectile";
-  return parSVG(a,b,c,o);
+  return parabolaSVG(a,b,c,o);
 }
 /* P3: comparison panels, small parabolas in a row. Each panel is
    {a, b, c, caption, xrange, yrange} for y = a x^2 + b x + c. */
@@ -194,10 +117,6 @@ function u7pickS3(ans,cands){
 var U7_TRIPLES=[[3,4,5],[5,12,13],[8,15,17],[7,24,25],[6,8,10],[9,12,15],[20,21,29],[9,40,41],[12,35,37],[10,24,26],[12,16,20],[16,30,34]];
 
 /* u7figArc: from math-1201:u7figArc */
-function u7figArc(E,r,u,hx){
-  var sweep=(hx*u[1]>0)?1:0;
-  return '<path d="M '+fmt(E[0]+r*hx,1)+' '+fmt(E[1],1)+' A '+r+' '+r+' 0 0 '+sweep+' '+fmt(E[0]+r*u[0],1)+' '+fmt(E[1]+r*u[1],1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-}
 
 /* u7pairSVG: from math-1201:u7pairSVG */
 function u7pairSVG(){
@@ -209,7 +128,7 @@ function u7pairSVG(){
     out+=_txt(M[0]+off[0],M[1]+off[1],labA,12,false);
     out+=_txt((P[0][0]+P[1][0])/2,P[0][1]+15,labC,12,false);
     var u=_vnorm(_vsub(P[2],P[0]));
-    out+=u7figArc(P[0],13,u,1);
+    out+=_figAngleArc(P[0],13,u,1);
     return out;
   }
   var P1=place(triLayout(4,3,5),26,172,15),P2=place(triLayout(12,9,15),168,172,10.5);
@@ -265,36 +184,8 @@ function balDp(keyStr,ds){
 /* u7figLine: from math-1201:u7figLine */
 
 /* u7figAngLab: from math-1201:u7figAngLab */
-function u7figAngLab(E,r,u,hx,str){
-  var bx=hx+u[0],by=u[1],bl=Math.sqrt(bx*bx+by*by)||1;
-  return _txt(E[0]+(r+13)*bx/bl,E[1]+(r+13)*by/bl,str,12,false);
-}
 
 /* u7triSceneSVG: from math-1201:u7triSceneSVG */
-function u7triSceneSVG(o){
-  var W=340,H=250,wallH=(o.wallH===undefined||o.wallH===null)?o.vert:o.wallH;
-  var T=_fit([[0,0],[o.ground,0],[o.ground,wallH],[o.ground,o.vert]],W,H,44);
-  var F=T([0,0]),B=T([o.ground,0]),TP=T([o.ground,o.vert]),WT=T([o.ground,wallH]);
-  var out=figLine(F[0]-22,F[1],B[0]+22,B[1],{w:2});
-  out+=figLine(B[0],B[1],WT[0],WT[1],{w:2.4,dash:o.dashedVert});
-  out+=figLine(F[0],F[1],TP[0],TP[1],{w:2});
-  if(o.vertLabel)out+=_txt(B[0]-10,(B[1]+WT[1])/2,o.vertLabel,12,false,"end");
-  if(o.groundLabel)out+=_txt((F[0]+B[0])/2,F[1]+16,o.groundLabel,12,false);
-  if(o.slantLabel){
-    var C=[(F[0]+B[0]+TP[0])/3,(F[1]+B[1]+TP[1])/3],M=[(F[0]+TP[0])/2,(F[1]+TP[1])/2],off=_sideOff(F,TP,C,15);
-    out+=_txt(M[0]+off[0],M[1]+off[1],o.slantLabel,12,false);
-  }
-  if(o.angle){
-    var u=_vnorm(_vsub(TP,F));
-    out+=u7figArc(F,20,u,1)+u7figAngLab(F,20,u,1,o.angle);
-  }
-  if(o.sill){
-    var sy=T([o.ground,o.sill.h])[1];
-    out+=figLine(B[0]-11,sy,B[0],sy,{w:2});
-    out+=_txt(B[0]-15,sy,o.sill.label,12,false,"end");
-  }
-  return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Right triangle scene diagram">'+out+'</svg>';
-}
 
 /* u7rectDiagSVG: from math-1201:u7rectDiagSVG */
 function u7rectDiagSVG(w,h){
@@ -355,7 +246,7 @@ function u7slantAngle(kind){
     [""+D.ang,D.ang+"°",D.ang+" degrees"],
     "First find the height with the Pythagorean theorem, then use the tangent ratio with that height and the ground distance: \\[ \\begin{aligned} h^2 &= "+u7trim(D.hyp)+"^2 - "+u7trim(D.ground)+"^2 \\\\ h^2 &= "+u7trim(D.height*D.height)+" \\\\ h &= "+u7trim(D.height)+" \\\\ \\tan \\theta &= "+FR(u7trim(D.height),u7trim(D.ground))+" \\\\ \\theta &= \\tan^{-1}\\left("+FR(u7trim(D.height),u7trim(D.ground))+"\\right) \\\\ &\\approx "+D.ang+"^\\circ \\end{aligned} \\] The angle is <b>\\("+D.ang+"^\\circ\\)</b>.",
     {kind:kind,hyp:D.hyp,ground:D.ground,height:D.height,ang:D.ang});
-  q.figure=u7triSceneSVG({vert:D.height,ground:D.ground,slant:D.hyp,vertLabel:"?",groundLabel:u7trim(D.ground)+" m",slantLabel:u7trim(D.hyp)+" m",dashedVert:kind==="kite"});
+  q.figure=rightTriangleSceneSVG({vert:D.height,ground:D.ground,slant:D.hyp,vertLabel:"?",groundLabel:u7trim(D.ground)+" m",slantLabel:u7trim(D.hyp)+" m",dashedVert:kind==="kite"});
   return q;
 }
 
@@ -376,7 +267,7 @@ function u7riseRun(kind){
   var q=textq(stem,u7ans1(ans),
     "The incline length comes first, from the sine ratio with the rise, rearranged; the horizontal distance then comes from that length and the cosine ratio: \\[ \\begin{aligned} \\sin "+theta+"^\\circ &= "+FR(u7trim(h),"L")+" \\\\ L &= "+FR(u7trim(h),"\\sin "+theta+"^\\circ")+" \\\\ &\\approx "+u7f1(L)+" \\\\ \\text{distance} &= "+u7f1(L)+" \\times \\cos "+theta+"^\\circ \\\\ &\\approx "+u7f1(ans)+" \\end{aligned} \\] The distance is <b>\\("+u7f1(ans)+"\\) m</b>.",
     {kind:kind,h:h,theta:theta,L:L,run:run,ans:ans});
-  q.figure=u7triSceneSVG({vert:h,ground:run,slant:L,vertLabel:u7trim(h)+" m",groundLabel:"?",slantLabel:"?",angle:theta+"°"});
+  q.figure=rightTriangleSceneSVG({vert:h,ground:run,slant:L,vertLabel:u7trim(h)+" m",groundLabel:"?",slantLabel:"?",angle:theta+"°"});
   return q;
 }
 
@@ -2370,13 +2261,13 @@ E("u1-pk-pythagoras",1,["7.14"],1,"gen",function(){
   if(ctx===2||ctx===4||ctx===7||ctx===9||ctx===10){
     q.figure=u7rectDiagSVG(legA,legB);
   }else if(ctx===5){
-    q.figure=u7triSceneSVG({vert:legB,ground:legA,slant:hyp,vertLabel:legB+" m",groundLabel:legA+" m",slantLabel:"?",dashedVert:true});
+    q.figure=rightTriangleSceneSVG({vert:legB,ground:legA,slant:hyp,vertLabel:legB+" m",groundLabel:legA+" m",slantLabel:"?",dashedVert:true});
   }else if(ctx===3){
-    q.figure=u7triSceneSVG({vert:legA,ground:ans,slant:hyp,vertLabel:legA+" m",groundLabel:"?",slantLabel:hyp+" m"});
+    q.figure=rightTriangleSceneSVG({vert:legA,ground:ans,slant:hyp,vertLabel:legA+" m",groundLabel:"?",slantLabel:hyp+" m"});
   }else if(ctx===6){
-    q.figure=u7triSceneSVG({vert:ans,ground:heightLeg,slant:hyp,vertLabel:"?",groundLabel:heightLeg+" m",slantLabel:hyp+" m"});
+    q.figure=rightTriangleSceneSVG({vert:ans,ground:heightLeg,slant:hyp,vertLabel:"?",groundLabel:heightLeg+" m",slantLabel:hyp+" m"});
   }else{
-    q.figure=u7triSceneSVG({vert:heightLeg,ground:ans,slant:hyp,vertLabel:heightLeg+" m",groundLabel:"?",slantLabel:hyp+" m"});
+    q.figure=rightTriangleSceneSVG({vert:heightLeg,ground:ans,slant:hyp,vertLabel:heightLeg+" m",groundLabel:"?",slantLabel:hyp+" m"});
   }
   return q;
 });
@@ -2723,7 +2614,7 @@ E("u2-translations",2,["4.30","4.31"],1,"var",varset([
       key, dis,
       "The graph of \\(y = x^2\\) has its vertex at \\((0, 0)\\). The marked vertex of the shown graph is \\(("+P+", "+Q+")\\), so the graph has shifted "+move+".",
       {fam:fam, P:P, Q:Q});
-    qfig.figure=parSVG(1,-2*P,P*P+Q,{labels:"values",marks:[{x:P,y:Q}]});
+    qfig.figure=parabolaSVG(1,-2*P,P*P+Q,{labels:"values",marks:[{x:P,y:Q}]});
     return qfig;
   }
 ]));
@@ -2738,7 +2629,7 @@ E("u2-vertex-read",2,["4.38"],1,"gen",function(){
     u2Pair(p,q), [u2Pair(-p,q), u2Pair(p,-q), u2Pair(-p,-q)],
     "In the form \\(y = a(x - p)^2 + q\\), the vertex is \\((p, q)\\): the squared part is zero when \\(x = "+p+"\\), and the value of the function there is \\("+q+"\\). A check on a graphing utility shows the turning point at "+u2Pair(p,q)+", confirming the read-off.",
     {a:a, p:p, q:q});
-  qv.figure=parSVG(a,-2*a*p,a*p*p+q,{marks:[{x:p,y:q}]});
+  qv.figure=parabolaSVG(a,-2*a*p,a*p*p+q,{marks:[{x:p,y:q}]});
   return qv;
 });
 
@@ -2774,7 +2665,7 @@ E("u2-intercepts-count",2,["4.27"],1,"var",varset([
       cnt,0.011,
       "The vertex is \\(("+h+", "+k+")\\) and the parabola opens "+(a>0?"upward":"downward")+". "+(k===0?"The vertex sits right on the x-axis, so the graph touches it at exactly one point: <b>1</b> x-intercept.":(cnt===2?"The vertex is on the opposite side of the x-axis from the direction the parabola opens away from, so the graph must cross the axis twice: <b>2</b> x-intercepts.":"The vertex is on the same side of the x-axis as the opening, so the graph never reaches the axis: <b>0</b> x-intercepts.")),
       {a:a,h:h,k:k});
-    qfig.figure=parSVG(a,-2*a*h,a*h*h+k,{labels:"values",marks:mk});
+    qfig.figure=parabolaSVG(a,-2*a*h,a*h*h+k,{labels:"values",marks:mk});
     return qfig;
   }
 ]));
@@ -2842,7 +2733,7 @@ E("u2-vertex-standard",2,["4.32"],2,"var",varset([
       u2Pair(p,q), [u2Pair(-p,q), u2Pair(p,c), u2Pair(p,fneg2)],
       "The marked point is the turning point of the graph, its vertex: "+u2Pair(p,q)+".",
       {a:a, p:p, q:q, b:b, c:c});
-    qfig.figure=parSVG(a,b,c,{labels:"values",marks:[{x:p,y:q}]});
+    qfig.figure=parabolaSVG(a,b,c,{labels:"values",marks:[{x:p,y:q}]});
     return qfig;
   }
 ]));
@@ -2871,7 +2762,7 @@ E("u2-characteristics-standard",2,["4.41"],2,"gen",function(){
     opts[keyChar], ["yint","axis","open","extr"].filter(function(k){ return k!==keyChar; }).map(function(k){ return opts[k]; }),
     "Work through the characteristics one at a time. The y-intercept comes from setting \\(x = 0\\), which leaves \\(y = "+c+"\\). The axis of symmetry is \\(x = \\frac{-b}{2a} = \\frac{"+(-b)+"}{"+(2*a)+"} = "+p+"\\). Since \\(a = "+a+"\\) is "+(a>0?"positive":"negative")+", the parabola opens "+(a>0?"upward":"downward")+", so the vertex \\(("+p+", "+q+")\\) gives a "+(a>0?"minimum":"maximum")+" value of \\("+q+"\\). Only one of the four statements matches all of this.",
     {a:a, p:p, q:q, keyChar:keyChar});
-  qc.figure=parSVG(a,-2*a*p,a*p*p+q,{marks:[{x:p,y:q}]});
+  qc.figure=parabolaSVG(a,-2*a*p,a*p*p+q,{marks:[{x:p,y:q}]});
   return qc;
 });
 
@@ -3027,7 +2918,7 @@ E("u2-write-from-characteristics",2,["4.40"],2,"gen",function(){
       "\\[ \\begin{aligned} "+y1+" &= a("+dx+")^2"+qTail+" \\\\ "+(y1-q)+" &= "+(d*d)+"a \\\\ a &= \\frac{"+(y1-q)+"}{"+(d*d)+"} = "+a+" \\end{aligned} \\]"+
       "So the function is \\(y = "+u2VS(a,p,q)+"\\).",
       {fam:fam, a:a, p:p, q:q, x1:x1, y1:y1});
-    qw.figure=parSVG(a,-2*a*p,a*p*p+q,{marks:[{x:p,y:q},{x:x1,y:y1}]});
+    qw.figure=parabolaSVG(a,-2*a*p,a*p*p+q,{marks:[{x:p,y:q},{x:x1,y:y1}]});
     return qw;
   }
   var yi=a*p*p+q;
@@ -3037,7 +2928,7 @@ E("u2-write-from-characteristics",2,["4.40"],2,"gen",function(){
     "\\[ \\begin{aligned} "+yi+" &= a("+(0-p)+")^2"+qTail+" \\\\ "+(yi-q)+" &= "+(p*p)+"a \\\\ a &= \\frac{"+(yi-q)+"}{"+(p*p)+"} = "+a+" \\end{aligned} \\]"+
     "So the function is \\(y = "+u2VS(a,p,q)+"\\).",
     {fam:fam, a:a, p:p, q:q, yi:yi});
-  qw.figure=parSVG(a,-2*a*p,a*p*p+q,{marks:[{x:p,y:q},{x:0,y:yi}]});
+  qw.figure=parabolaSVG(a,-2*a*p,a*p*p+q,{marks:[{x:p,y:q},{x:0,y:yi}]});
   return qw;
 });
 
@@ -3122,7 +3013,7 @@ E("u2-analyze-problem",2,["4.47"],2,"gen",function(){
       "\\[ \\begin{aligned} x &= \\frac{-"+B+"}{2(-"+k+")} = "+xs+" \\end{aligned} \\]"+
       "That is "+xs+" increases of $1 on the starting price of $"+p0+", so the price that gives the maximum revenue is <b>$"+price+"</b>.",
       {fam:fam, ctx:ctx.n, k:k, p0:p0, xs:xs, n0:n0});
-    qa.figure=parSVG(-k,B,p0*n0,{xrange:[0,n0/k],xLab:"x",yLab:"R(x)",aria:"Revenue parabola"});
+    qa.figure=parabolaSVG(-k,B,p0*n0,{xrange:[0,n0/k],xLab:"x",yLab:"R(x)",aria:"Revenue parabola"});
     return qa;
   }
   var ctx2=pick([{n:"A farmer builds a rectangular pen against a long barn wall", Ws:[40,60,80,100,120]},
@@ -3230,7 +3121,7 @@ E("u2-evaluate-claim",2,["4.47"], 2,"gen",function(){
     "\\[ \\begin{aligned} x &= \\frac{-b}{2a} = \\frac{-"+b+"}{2("+(-a)+")} = "+xs+" \\\\ R("+xs+") &= "+u2JoinSigned([-a*xs*xs, b*xs, c])+" = "+M+" \\end{aligned} \\]"+
     "So the greatest revenue is $"+M+", after "+xs+" increases, not "+xc+". The manager divided by the coefficient of \\(x^2\\) only once instead of twice (using \\(x = "+xc+"\\)); at that point the revenue has already fallen back to $"+Mc+", the same as with no increase at all. (Revenue values check: \\(R("+x2+") = "+Rv(x2)+"\\), also less than $"+M+".)",
     {ctx:ctx.n, a:a, xs:xs, xc:xc});
-  qe.figure=parSVG(-a,b,c,{xLab:"x",yLab:"R(x)",aria:"Revenue parabola"});
+  qe.figure=parabolaSVG(-a,b,c,{xLab:"x",yLab:"R(x)",aria:"Revenue parabola"});
   return qe;
 });
 
@@ -3259,7 +3150,7 @@ E("u2-intercepts-count-num",2,["4.27"],2,"gen",function(){
   }
   var qn=numq("How many <b>x-intercepts</b> does the graph of \\(y = "+u2VS(a,p,q)+"\\) have?",
     cnt, 0.01, sol, {a:a, p:p, q:q, mode:mode});
-  qn.figure=parSVG(a,-2*a*p,a*p*p+q,{marks:[{x:p,y:q}]});
+  qn.figure=parabolaSVG(a,-2*a*p,a*p*p+q,{marks:[{x:p,y:q}]});
   return qn;
 });
 
@@ -3334,7 +3225,7 @@ E("u2-sketch-mirror",2,["4.32"],2,"gen",function(){
     "\\[ x = \\frac{-b}{2a} = \\frac{"+(-b)+"}{"+(2*a)+"} = "+p+" \\]"+
     "Points on a parabola with the same y-coordinate sit the same distance from the axis of symmetry, on opposite sides. The given point is "+d+" unit"+(d>1?"s":"")+" from the axis, so the other point with y-coordinate "+y1+" is "+d+" unit"+(d>1?"s":"")+" on the other side, at \\(x = "+x2+"\\). The x-coordinate is <b>"+x2+"</b>.",
     {a:a, p:p, x1:x1, x2:x2});
-  qn.figure=parSVG(a,b,c,{labels:"values",marks:[{x:x1,y:y1},{x:x2,y:y1}]});
+  qn.figure=parabolaSVG(a,b,c,{labels:"values",marks:[{x:x1,y:y1},{x:x2,y:y1}]});
   return qn;
 });
 
@@ -3417,7 +3308,7 @@ E("u2-write-from-xint",2,["4.40"],2,"gen",function(){
     "\\[ \\begin{aligned} 0 &= a("+dx+")^2 "+(q>0?"+ "+q:" - "+(-q))+" \\\\ 0 &= "+(d*d)+"a "+(q>0?"+ "+q:" - "+(-q))+" \\\\ a &= \\frac{"+(-q)+"}{"+(d*d)+"} = "+a+" \\end{aligned} \\]"+
     "So the function is <b>"+key+"</b>.",
     {a:a, p:p, q:q, r:r});
-  qw.figure=parSVG(a,-2*a*p,a*p*p+q,{marks:[{x:p,y:q},{x:r,y:0}]});
+  qw.figure=parabolaSVG(a,-2*a*p,a*p*p+q,{marks:[{x:p,y:q},{x:r,y:0}]});
   return qw;
 });
 
@@ -3446,7 +3337,7 @@ E("u2-range-standard",2,["4.41"],2,"gen",function(){
     "\\[ \\begin{aligned} x &= \\frac{-b}{2a} = \\frac{"+(-b)+"}{"+(2*a)+"} = "+p+" \\\\ y &= "+sub+" \\\\ &= "+u2JoinSigned([a*p*p, b*p, c])+" \\\\ &= "+q+" \\end{aligned} \\]"+
     "The vertex is \\(("+p+", "+q+")\\) and, since \\(a = "+a+"\\), the parabola opens "+(up?"upward, so \\("+q+"\\) is the smallest value the function takes":"downward, so \\("+q+"\\) is the largest value the function takes")+". The range is <b>"+key+"</b>.",
     {a:a, p:p, q:q, c:c});
-  qc.figure=parSVG(a,b,c,{marks:[{x:p,y:q}]});
+  qc.figure=parabolaSVG(a,b,c,{marks:[{x:p,y:q}]});
   return qc;
 });
 
@@ -3955,7 +3846,7 @@ E("u3-roots-zeros",3,["4.9"],1,"gen",function(){
       key, u3Opts(key,cands),
       "The zeros of a function are the input values that make the output zero, so they are exactly the solutions of the equation \\(f(x) = 0\\). The zeros are <b>\\(x = "+lo+"\\)</b> and <b>\\(x = "+hi+"\\)</b>.",
       {mode:mode, a:a});
-    qz.figure=parSVG(a,b,c,{marks:[{x:lo,y:0},{x:hi,y:0}]});
+    qz.figure=parabolaSVG(a,b,c,{marks:[{x:lo,y:0},{x:hi,y:0}]});
     return qz;
   }
   if(mode==="intercepts"){
@@ -3965,7 +3856,7 @@ E("u3-roots-zeros",3,["4.9"],1,"gen",function(){
       key2, u3Opts(key2,cands2),
       "An x-intercept is a point where the function value is zero, so its x-coordinate is a solution of \\(f(x) = 0\\). The solutions are <b>\\(x = "+lo+"\\)</b> and <b>\\(x = "+hi+"\\)</b>.",
       {mode:mode, a:a});
-    qz.figure=parSVG(a,b,c,{marks:[{x:lo,y:0},{x:hi,y:0}]});
+    qz.figure=parabolaSVG(a,b,c,{marks:[{x:lo,y:0},{x:hi,y:0}]});
     return qz;
   }
   /* factored */
@@ -3979,7 +3870,7 @@ E("u3-roots-zeros",3,["4.9"],1,"gen",function(){
     key3, u3Opts(key3,cands3),
     "The product "+(a===1?"":a)+u3FacS(r1)+u3FacS(r2)+" is zero when one of its factors is zero: \\("+u3BinS(r1)+" = 0\\) gives \\(x = "+r1+"\\), and \\("+u3BinS(r2)+" = 0\\) gives \\(x = "+r2+"\\). So the graph crosses the x-axis at <b>\\(("+lo+", 0)\\)</b> and <b>\\(("+hi+", 0)\\)</b>.",
     {mode:mode, a:a});
-  qz.figure=parSVG(a,b,c,{marks:[{x:lo,y:0},{x:hi,y:0}]});
+  qz.figure=parabolaSVG(a,b,c,{marks:[{x:lo,y:0},{x:hi,y:0}]});
   return qz;
 });
 
@@ -4392,7 +4283,7 @@ E("u3-discriminant-nature",3,["4.14"],2,"var",varset([
       solD,
       {kind:kind,a:a,b:b,c:c,D:D});
     var mk=[];if(D>0){var sq=Math.sqrt(D);mk=[{x:(-b-sq)/(2*a),y:0},{x:(-b+sq)/(2*a),y:0}];}else if(D===0){mk=[{x:-b/(2*a),y:0}];}
-    qfig.figure=parSVG(a,b,c,{labels:"values",marks:mk});
+    qfig.figure=parabolaSVG(a,b,c,{labels:"values",marks:mk});
     return qfig;
   }
 ]));
@@ -5847,7 +5738,7 @@ E("u3-roots-from-graph",3,["4.9"],2,"gen",function(){
     key, u3Opts(key, cands),
     "The zeros of a function are the input values where the graph crosses the x-axis. The graph crosses at \\((" + lo + ", 0)\\) and \\((" + hi + ", 0)\\), so the zeros are <b>\\(x = " + lo + "\\)</b> and <b>\\(x = " + hi + "\\)</b>.",
     {a:a, r1:r1, r2:r2});
-  q.figure = parSVG(a, b, c, {marks: [{x: lo, y: 0}, {x: hi, y: 0}]});
+  q.figure = parabolaSVG(a, b, c, {marks: [{x: lo, y: 0}, {x: hi, y: 0}]});
   return q;
 });
 
@@ -5863,7 +5754,7 @@ E("u3-zeros-count",3,["4.9"],2,"var",varset([
        "The function has three distinct zeros"],
       "The graph crosses the x-axis at two different points, and each crossing point gives one zero. So <b>the function has two distinct zeros</b>.",
       {v:1, keyText:key, a:1, b:2, c:-3});
-    q.figure = parSVG(1, 2, -3, {marks: [{x: -3, y: 0}, {x: 1, y: 0}]});
+    q.figure = parabolaSVG(1, 2, -3, {marks: [{x: -3, y: 0}, {x: 1, y: 0}]});
     return q;
   },
   function(){
@@ -5875,7 +5766,7 @@ E("u3-zeros-count",3,["4.9"],2,"var",varset([
        "The function has three distinct zeros"],
       "The graph touches the x-axis at exactly one point, its vertex, and turns around there. That single touching point gives one zero, counted twice. So <b>the function has one repeated zero</b>.",
       {v:2, keyText:key, a:1, b:-4, c:4});
-    q.figure = parSVG(1, -4, 4, {marks: [{x: 2, y: 0}]});
+    q.figure = parabolaSVG(1, -4, 4, {marks: [{x: 2, y: 0}]});
     return q;
   },
   function(){
@@ -5887,7 +5778,7 @@ E("u3-zeros-count",3,["4.9"],2,"var",varset([
        "The function has three distinct zeros"],
       "The graph opens upward and its vertex sits above the x-axis, so the graph never reaches the x-axis. With no x-intercepts there are no input values that make the output zero. So <b>the function has no real zeros at all</b>.",
       {v:3, keyText:key, a:1, b:-2, c:4});
-    q.figure = parSVG(1, -2, 4, {});
+    q.figure = parabolaSVG(1, -2, 4, {});
     return q;
   },
   function(){
@@ -5899,7 +5790,7 @@ E("u3-zeros-count",3,["4.9"],2,"var",varset([
        "The function has three distinct zeros"],
       "The graph opens downward and its vertex rests on the x-axis at \\((-1, 0)\\), touching at exactly one point. That single touching point gives one zero, counted twice. So <b>the function has one repeated zero</b>.",
       {v:4, keyText:key, a:-1, b:-2, c:-1});
-    q.figure = parSVG(-1, -2, -1, {marks: [{x: -1, y: 0}]});
+    q.figure = parabolaSVG(-1, -2, -1, {marks: [{x: -1, y: 0}]});
     return q;
   }
 ]));
@@ -6353,7 +6244,7 @@ E("u3-error-graph-read",3,["4.12"], 2,"var",varset([
        "The student used the wrong sign for the roots: the vertex is the turning point, and the roots are where the graph crosses the x-axis, at x = 3 and x = -2"],
       "The lowest point is the vertex, not a root. Roots of \\(f(x) = 0\\) are read where the graph meets the x-axis, here at \\(x = -3\\) and \\(x = 2\\). The error is: <b>the student read the vertex as a root</b>.",
       {v:1, keyText:key, a:1, b:1, c:-6});
-    q.figure = parSVG(1, 1, -6, {marks: [{x: -3, y: 0}, {x: 2, y: 0}]});
+    q.figure = parabolaSVG(1, 1, -6, {marks: [{x: -3, y: 0}, {x: 2, y: 0}]});
     return q;
   },
   function(){
@@ -6365,7 +6256,7 @@ E("u3-error-graph-read",3,["4.12"], 2,"var",varset([
        "The student used the wrong distance: the solutions are one unit either side of the vertex, at x = 0 and x = 2, whatever the vertex is"],
       "The parabola opens upward with its vertex above the x-axis, so it never crosses or touches the axis: there are no x-intercepts and hence no real roots. The error is: <b>the graph never meets the x-axis, so the equation has no real solutions</b>.",
       {v:2, keyText:key, a:1, b:-2, c:4});
-    q.figure = parSVG(1, -2, 4, {});
+    q.figure = parabolaSVG(1, -2, 4, {});
     return q;
   },
   function(){
@@ -6377,7 +6268,7 @@ E("u3-error-graph-read",3,["4.12"], 2,"var",varset([
        "The zeros of a function are values of x, not points: the zeros are x = 0 and x = 4, while (1, 0) and (4, 0) are the x-intercepts as points"],
       "An x-intercept can be named as a point, \\((1, 0)\\) or \\((4, 0)\\), but a zero of a function is the input value itself. The error is: <b>the zeros are the values \\(x = 1\\) and \\(x = 4\\), not the points</b>.",
       {v:3, keyText:key, a:1, b:-5, c:4});
-    q.figure = parSVG(1, -5, 4, {marks: [{x: 1, y: 0}, {x: 4, y: 0}]});
+    q.figure = parabolaSVG(1, -5, 4, {marks: [{x: 1, y: 0}, {x: 4, y: 0}]});
     return q;
   },
   function(){
@@ -6389,7 +6280,7 @@ E("u3-error-graph-read",3,["4.12"], 2,"var",varset([
        "Touching the x-axis still gives a root: the graph meets the axis at x = 3, so the equation has the repeated solution x = -3"],
       "A zero occurs wherever the graph meets the x-axis, crossing or touching. Here the vertex rests on the axis at \\(x = 3\\), which is a repeated root. The error is: <b>touching the x-axis still gives a root, the repeated solution \\(x = 3\\)</b>.",
       {v:4, keyText:key, a:1, b:-6, c:9});
-    q.figure = parSVG(1, -6, 9, {marks: [{x: 3, y: 0}]});
+    q.figure = parabolaSVG(1, -6, 9, {marks: [{x: 3, y: 0}]});
     return q;
   }
 ]));
@@ -6484,7 +6375,7 @@ E("u3-method-graph-approx",3,["4.13"],2,"gen",function(){
     key, cands,
     "The solutions are the x-coordinates where the graph crosses the x-axis. Reading them off gives approximately \\(" + loS + "\\) and \\(" + hiS + "\\); the formula confirms \\(x = \\frac{" + (-b) + " \\pm \\sqrt{" + D + "}}{2}\\), which rounds to the same values. Read from a graph, they are approximations: <b>the roots are approximately \\(x = " + loS + "\\) and \\(x = " + hiS + "\\)</b>.",
     {a:a, b:b, c:c, D:D, lo:lo, hi:hi, keyText:key});
-  q.figure = parSVG(a, b, c, {labels: "values", marks: [{x: lo, y: 0}, {x: hi, y: 0}]});
+  q.figure = parabolaSVG(a, b, c, {labels: "values", marks: [{x: lo, y: 0}, {x: hi, y: 0}]});
   return q;
 });
 

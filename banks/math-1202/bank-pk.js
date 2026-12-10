@@ -129,11 +129,6 @@ function u4cylSVG(r,h,useD){
   return s+"</svg>";
 }
 function u5r2(x) { return Math.round(x * 100) / 100; }
-function u1triFig(hyp,legV,base,labHyp,labV,labB,nora){
-  var o={L:["A","B","C"],side:[labHyp,labV,labB]};
-  if(nora!==undefined)o.nora=nora;
-  return triSVG(hyp,legV,base,o);
-}
 function u1round(x, p) { var m = Math.pow(10, p); return Math.round(x * m) / m; }
 function solT(x, y, str, size, bold) {
   return '<text x="' + fmt(x, 1) + '" y="' + fmt(y, 1) + '" font-size="' + (size || 12) + '" fill="' + FIG_INK + '" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="middle" dominant-baseline="central"' + (bold ? ' font-weight="bold"' : "") + '>' + str + '</text>';
@@ -295,19 +290,6 @@ function precPair(keyT, ds){
   search(0);
   if(!found) return ds;
   return ds.map(function(o,i){ var nt=render(ps[i],found[i]); if(nt===o.t) return o; var n2={}; for(var kk in o) n2[kk]=o[kk]; n2.t=nt; return n2; });
-}
-function u4circleFig(label, mode){
-  var out='<svg viewBox="0 0 240 190" width="240" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circle diagram">';
-  out+='<circle cx="120" cy="88" r="66" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  out+='<circle cx="120" cy="88" r="2.6" fill="'+FIG_INK+'"/>';
-  if(mode==="r"){
-    out+='<line x1="120" y1="88" x2="186" y2="88" stroke="'+FIG_ACC+'" stroke-width="2"/>';
-    out+=_txt(153,74,label,12.5,false);
-  } else {
-    out+='<line x1="54" y1="88" x2="186" y2="88" stroke="'+FIG_ACC+'" stroke-width="2"/>';
-    out+=_txt(120,74,label,12.5,false);
-  }
-  return out+'</svg>';
 }
 function figParaRect(bLabel,hLabel){
   var out='<svg viewBox="0 0 350 180" width="350" height="180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Parallelogram cut and rearranged into a rectangle">';
@@ -665,7 +647,7 @@ E("u2-pk-circ-approx",2,["3.20"], 1, "gen", function(){
       {t:"about "+c+" cm", fb:"Yes: 3 x "+d+" = "+c+"."},
       dsA,
       "Circumference is approximately \\(3 \\times d = 3 \\times "+d+" = "+c+"\\) cm. The answer is <b>about "+c+" cm</b>.",
-      {mode:"d", d:d}); q.figure=u4circleFig("d = "+d+" cm","d"); return q;
+      {mode:"d", d:d}); q.figure=circleSVG("d = "+d+" cm","d"); return q;
   }
   var r=ri(2,30), c2=6*r;
   var q=mcq("A circle has radius "+r+" cm, so its diameter is "+(2*r)+" cm. The circumference is approximately three times the diameter. About how long is the circumference?",
@@ -674,7 +656,7 @@ E("u2-pk-circ-approx",2,["3.20"], 1, "gen", function(){
      {t:"about "+(2*r)+" cm", fb:"That is the diameter itself: multiply it by about 3."},
      {t:"about "+(12*r)+" cm", fb:"That is twelve times the radius: three times the diameter is six times the radius."}],
     "Diameter = \\(2 \\times "+r+" = "+(2*r)+"\\) cm, and circumference is approximately \\(3 \\times "+(2*r)+" = "+c2+"\\) cm. The answer is <b>about "+c2+" cm</b>.",
-    {mode:"r", r:r}); q.figure=u4circleFig("r = "+r+" cm","r"); return q;
+    {mode:"r", r:r}); q.figure=circleSVG("r = "+r+" cm","r"); return q;
 }, ["The circumference wraps around the diameter about three times.", "Start by finding the diameter, then multiply by about 3."]);
 E("u2-pk-pi-ratio",2,["3.20"], 1, "gen", function(){
   if(ri(0,1)===0){
@@ -685,7 +667,7 @@ E("u2-pk-pi-ratio",2,["3.20"], 1, "gen", function(){
        {t:"31.40", fb:"That is ten times too large: pi is a little more than 3."},
        {t:fmtF(C-d,2), fb:"That subtracts instead of dividing: pi is a ratio, C divided by d."}],
       "\\[ \\begin{aligned} \\pi &= "+FR("C","d")+" = "+fmt(C,2)+" \\div "+d+" \\\\ &= 3.14 \\end{aligned} \\] The answer is <b>3.14</b>.",
-      {mode:"ratio", d:d}); q.figure=u4circleFig("d = "+d+" cm","d"); return q;
+      {mode:"ratio", d:d}); q.figure=circleSVG("d = "+d+" cm","d"); return q;
   }
   var pair=pick([[5,15.6],[5,15.8],[10,31.2],[10,31.6],[20,62.5],[20,63.1],[25,78.2],[25,78.8],[40,125.2],[40,125.9],[50,156.6],[50,157.4]]);
   var dd=pair[0], wrapped=pair[1];
@@ -701,7 +683,7 @@ E("u2-pk-pi-ratio",2,["3.20"], 1, "gen", function(){
     {t:fmt(est,2), fb:"Yes: "+wrapped+" / "+dd+" is about "+fmt(est,2)+", close to 3.14."},
     ds,
     "\\[ \\begin{aligned} \\pi &\\approx "+wrapped+" \\div "+dd+" \\\\ &\\approx "+fmt(est,2)+" \\end{aligned} \\] Measurement error explains the small gap from 3.14. The answer is <b>"+fmt(est,2)+"</b>.",
-    {mode:"measure", dd:dd}); q.figure=u4circleFig("d = "+dd+" cm","d"); return q;
+    {mode:"measure", dd:dd}); q.figure=circleSVG("d = "+dd+" cm","d"); return q;
 }, ["Pi is the ratio of circumference to diameter, the same for every circle.", "Start by dividing the circumference by the diameter."]);
 E("u2-pk-circumference",2,["3.20"], 1, "gen", function(){
   if(ri(0,1)===0){
@@ -718,7 +700,7 @@ E("u2-pk-circumference",2,["3.20"], 1, "gen", function(){
       ds,
       "\\[ \\begin{aligned} C &= \\pi d \\\\ &= 3.14 \\times "+d+" \\\\ &= "+fmtF(C,2)+" \\text{ cm} \\end{aligned} \\] The answer is <b>"+fmtF(C,2)+" cm</b>.",
       {mode:"d", d:d});
-    q.figure=u4circleFig("d = "+d+" cm","d");
+    q.figure=circleSVG("d = "+d+" cm","d");
     return q;
   }
   var r=ri(2,25), C2=2*3.14*r;
@@ -734,7 +716,7 @@ E("u2-pk-circumference",2,["3.20"], 1, "gen", function(){
     ds2,
     "\\[ \\begin{aligned} C &= 2\\pi r \\\\ &= 2 \\times 3.14 \\times "+r+" \\\\ &= "+fmtF(C2,2)+" \\text{ cm} \\end{aligned} \\] The answer is <b>"+fmtF(C2,2)+" cm</b>.",
     {mode:"r", r:r});
-  q2.figure=u4circleFig("r = "+r+" cm","r");
+  q2.figure=circleSVG("r = "+r+" cm","r");
   return q2;
 }, ["Circumference is pi times the diameter, or two times pi times the radius.", "Start by deciding whether the diagram gives you the radius or the diameter."]);
 E("u2-pk-between-two",2,["3.20"], 1, "gen", function () {
@@ -974,7 +956,7 @@ E("u3-pk-area-circle",3,["3.31"], 2, "gen", function(){
       dsS,
       "\\[ \\begin{aligned} A &= "+FR("3.14 \\times "+rs+"^2","2")+" \\\\ &= "+fmtF(As,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(As,2)+" cm²</b>.",
       {mode:"semi", r:rs});
-    qS.figure=u4circleFig("r = "+rs+" cm","r");
+    qS.figure=circleSVG("r = "+rs+" cm","r");
     return qS;
   }
   if(modeA===0){
@@ -991,7 +973,7 @@ E("u3-pk-area-circle",3,["3.31"], 2, "gen", function(){
       ds,
       "\\[ \\begin{aligned} A &= \\pi r^2 \\\\ &= 3.14 \\times "+r+"^2 \\\\ &= "+fmtF(A,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(A,2)+" cm²</b>.",
       {mode:"r", r:r});
-    q.figure=u4circleFig("r = "+r+" cm","r");
+    q.figure=circleSVG("r = "+r+" cm","r");
     return q;
   }
   var d=2*ri(3,20), r2=d/2, A2=3.14*r2*r2;
@@ -1007,7 +989,7 @@ E("u3-pk-area-circle",3,["3.31"], 2, "gen", function(){
     ds2,
     "\\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r2+" \\\\ A &= \\pi r^2 = 3.14 \\times "+r2+"^2 \\\\ &= "+fmtF(A2,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(A2,2)+" cm²</b>.",
     {mode:"d", d:d});
-  q2.figure=u4circleFig("d = "+d+" cm","d");
+  q2.figure=circleSVG("d = "+d+" cm","d");
   return q2;
 }, ["Area of a circle is pi times the radius squared.", "Start by making sure you have the radius; halve the diameter if that is what is given."]);
 E("u3-pk-sa-from-net",3,["3.31"], 1, "gen", function(){
@@ -1338,7 +1320,7 @@ E("u6-pk-pythag-model",6,["3.53"], 1, "gen", function(){
   var q=mcq("A right triangle has legs of "+a+" "+punit+" and "+b+" "+punit+" and a hypotenuse of "+c+" "+punit+", as shown. Which equation models the Pythagorean theorem for this triangle?", {t:correct, fb:"Yes: the squares of the two legs add to the square of the hypotenuse."}, opts,
     "The theorem says the squares of the legs add to the square of the hypotenuse: \\[ \\begin{aligned} "+a+"^{2} + "+b+"^{2} &= "+(a*a)+" + "+(b*b)+" \\\\ &= "+(c*c)+" \\\\ &= "+c+"^{2} \\end{aligned} \\] The modelling equation is <b>\\("+a+"^{2} + "+b+"^{2} = "+c+"^{2}\\)</b>.",
     {a:a, b:b, c:c});
-  q.figure=u1triFig(c,b,a,c+" "+punit,b+" "+punit,a+" "+punit);
+  q.figure=triSVG(c,b,a,{L:["A","B","C"],side:[c+" "+punit,b+" "+punit,a+" "+punit]});
   return q;
 }, ["The hypotenuse is the longest side, opposite the right angle.", "Square each leg, add them, and set the sum equal to the hypotenuse squared."]);
 E("u6-pk-hypotenuse",6,["3.53"], 1, "gen", function(){
@@ -1349,7 +1331,7 @@ E("u6-pk-hypotenuse",6,["3.53"], 1, "gen", function(){
   var q=numq("A right triangle has legs of "+a+" "+unit+" and "+b+" "+unit+", as shown in the diagram. Find the length of the hypotenuse, in "+unit+".", c, 0.01,
     "Use the Pythagorean theorem, with the hypotenuse as the unknown: \\[ \\begin{aligned} c^{2} &= "+a+"^{2} + "+b+"^{2} \\\\ &= "+(a*a)+" + "+(b*b)+" \\\\ &= "+(c*c)+" \\\\ c &= "+c+" \\end{aligned} \\] The hypotenuse is <b>"+c+" "+unit+"</b>.",
     {a:a, b:b, c:c});
-  q.figure=u1triFig(c,b,a,"?",b+" "+unit,a+" "+unit);
+  q.figure=triSVG(c,b,a,{L:["A","B","C"],side:["?",b+" "+unit,a+" "+unit]});
   return q;
 }, ["The hypotenuse is opposite the right angle and is found from the two legs.", "Square both legs and add, then take the square root of the sum."]);
 E("u6-pk-missing-leg",6,["3.53"], 1, "gen", function(){
@@ -1361,8 +1343,8 @@ E("u6-pk-missing-leg",6,["3.53"], 1, "gen", function(){
   var q=numq("A right triangle has a hypotenuse of "+c+" "+unit+" and one leg of "+knownLeg+" "+unit+", as shown in the diagram. Find the length of the other leg, in "+unit+".", unknown, 0.01,
     "Rearrange the theorem to solve for the missing leg: \\[ \\begin{aligned} b^{2} &= "+c+"^{2} - "+knownLeg+"^{2} \\\\ &= "+(c*c)+" - "+(knownLeg*knownLeg)+" \\\\ &= "+(unknown*unknown)+" \\\\ b &= "+unknown+" \\end{aligned} \\] The other leg is <b>"+unknown+" "+unit+"</b>.",
     {a:a, b:b, c:c, known:known});
-  if(known==="a"){ q.figure=u1triFig(c,b,a,c+" "+unit,"?",a+" "+unit); }
-  else { q.figure=u1triFig(c,b,a,c+" "+unit,b+" "+unit,"?"); }
+  if(known==="a"){ q.figure=triSVG(c,b,a,{L:["A","B","C"],side:[c+" "+unit,"?",a+" "+unit]}); }
+  else { q.figure=triSVG(c,b,a,{L:["A","B","C"],side:[c+" "+unit,b+" "+unit,"?"]}); }
   return q;
 }, ["A missing leg is found by subtracting, not adding, the squares.", "Square the hypotenuse, subtract the square of the known leg, then take the square root."]);
 E("u6-pk-is-right",6,["3.53"], 1, "gen", function(){
@@ -1384,7 +1366,7 @@ E("u6-pk-is-right",6,["3.53"], 1, "gen", function(){
   var q=mcq("A triangle has sides of "+a+" cm, "+b+" cm and "+c+" cm, as shown. Is it a right triangle?", {t:ansTxt, fb:isRight?"Yes: "+(a*a)+" + "+(b*b)+" equals "+csq+".":"Right: "+(a*a)+" + "+(b*b)+" is "+sum+", not "+csq+"."}, opts,
     "Test the longest side against the other two: \\[ \\begin{aligned} "+a+"^{2} + "+b+"^{2} &= "+(a*a)+" + "+(b*b)+" \\\\ &= "+sum+" \\\\ "+c+"^{2} &= "+csq+" \\end{aligned} \\] "+(isRight?"The two values are equal, so the triangle <b>is a right triangle</b>.":"The two values differ, so the triangle <b>is not a right triangle</b>."),
     {a:a, b:b, c:c, isRight:isRight});
-  q.figure=u1triFig(c,b,a,c+" cm",b+" cm",a+" cm",true);
+  q.figure=triSVG(c,b,a,{L:["A","B","C"],side:[c+" cm",b+" cm",a+" cm"],nora:true});
   return q;
 }, ["Square the two shorter sides and compare their sum with the square of the longest side.", "Add the squares of the two shorter sides first."]);
 E("u6-pk-triple-find",6,["3.53"], 1, "gen", function(){

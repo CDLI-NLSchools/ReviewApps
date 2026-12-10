@@ -668,7 +668,7 @@ E("u6-pk-balance-model", 6, ["4.55"], 1, "gen", function () {
   var ds = u5pick3(corr, cands);
   var sol = "Count the blocks on each pan: \\[ \\begin{aligned} \\text{left pan} &= " + fmt(a) + " \\text{ x blocks} + " + fmt(b) + " \\text{ unit blocks} \\\\ \\text{right pan} &= " + fmt(c) + " \\text{ unit blocks} \\end{aligned} \\] The pans balance, so the model shows <b>" + corr + "</b>.";
   var q = mcq("The diagram shows a balance model. Each large block is labelled x and each small block is labelled 1. The pans balance. Which equation does the model show?", { t: corr, fb: "Correct: the left pan gives the x terms and units, and the right pan gives the total." }, ds, sol, { mode: "balance", a: a, b: b, c: c });
-  q.figure = u5balance(a, b, c);
+  q.figure = balanceSVG(a, b, c);
   return q;
 }, ["Count the blocks on the left pan first: x blocks give the x term, small blocks give the constant.", "The left pan is one side of the equation and the right pan is the other side."]);
 E("u6-pk-solve-two-step", 6, ["4.55"], 2, "gen", function () {

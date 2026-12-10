@@ -333,7 +333,7 @@ E("u2-revenue-model",2,["4.2"],2,"gen",function(){
     ["\\(R(x) = ("+N+" + "+s+"x)("+P+" + x)\\)","\\(R(x) = ("+N+" - "+s+"x)("+P+" - x)\\)","\\(R(x) = ("+N+" - "+s+")("+P+" + x)\\)"],
     "After \\(x\\) increases, the price is \\("+P+" + x\\) dollars and the number sold is \\("+N+" - "+s+"x\\) (it drops by "+s+" per increase, so the drop is \\("+s+"x\\) in total). Revenue is price \\(\\times\\) quantity: \\(R(x) = ("+N+" - "+s+"x)("+P+" + x)\\).",
     {N:N,P:P,s:s});
-  q.figure=parSVG(-s,N-s*P,N*P,{xrange:[0,N/s],xLab:"x",yLab:"R(x)",aria:"Revenue parabola"});
+  q.figure=parabolaSVG(-s,N-s*P,N*P,{xrange:[0,N/s],xLab:"x",yLab:"R(x)",aria:"Revenue parabola"});
   return q;
 });
 E("u2-count-intercepts",2,["4.15"],1,"gen",function(){
@@ -343,7 +343,7 @@ E("u2-count-intercepts",2,["4.15"],1,"gen",function(){
     cnt,0.011,
     "The vertex is \\(("+h+", "+k+")\\) and the parabola opens "+(a>0?"upward":"downward")+". "+(k===0?"The vertex sits right on the x-axis, so the graph touches it at exactly one point: <b>\\(1\\)</b> x-intercept.":(cnt===2?"The vertex is on the opposite side of the x-axis from the direction the parabola opens away from, so the graph must cross the axis twice: <b>\\(2\\)</b> x-intercepts.":"The vertex is on the same side of the x-axis as the opening, so the graph never reaches the axis: <b>\\(0\\)</b> x-intercepts.")),
     {a:a,h:h,k:k});
-  q.figure=parSVG(a,-2*a*h,a*h*h+k,{});
+  q.figure=parabolaSVG(a,-2*a*h,a*h*h+k,{});
   return q;
 });
 // Level 3 audit Nov 29, 2026: retagged 3 to 2. Fixed dimensions, product, vertex: the drilled area template.
@@ -1405,7 +1405,7 @@ E("u2-revenue-build",2,["4.2"],2,"gen",function(){
     keyS,[d1S,d2S,d3S],
     "After \\(x\\) increases, the price is \\("+P+" + "+fmt(s,1)+"x\\) dollars and the number sold is \\("+N+" - "+d+"x\\). Revenue is price times number sold: \\(R(x) = ("+P+" + "+fmt(s,1)+"x)("+N+" - "+d+"x)\\). Expanding gives <b>"+keyS+"</b>.",
     {P:P,N:N,s:s,d:d});
-  q.figure=parSVG(A,B,C,{xrange:[0,N/d],xLab:"x",yLab:"R(x)",aria:"Revenue parabola"});
+  q.figure=parabolaSVG(A,B,C,{xrange:[0,N/d],xLab:"x",yLab:"R(x)",aria:"Revenue parabola"});
   return q;
 });
 // Level 3 audit Nov 29, 2026: retagged 3 to 2. Reverse-construction qualification: the construction is named by indicators 4.15 and 4.16, and the options are testable by substitution.
@@ -1428,7 +1428,7 @@ E("u2-function-from-vertex-point",2,["4.15","4.16"],2,"gen",function(){
     keyS,[d1S,d2S,d3S],
     "Start in vertex form and use the point to find \\(a\\): \\("+py+" = a("+side+")^2 + "+k+"\\) gives \\(a = "+a+"\\). So the vertex form is \\(y = "+vertB(a,h,k)+"\\), and expanding it gives <b>"+keyS+"</b>.",
     {a:a,h:h,k:k,px:px,py:py});
-  q.figure=parSVG(a,-2*a*h,a*h*h+k,{marks:[{x:h,y:k},{x:px,y:py}]});
+  q.figure=parabolaSVG(a,-2*a*h,a*h*h+k,{marks:[{x:h,y:k},{x:px,y:py}]});
   return q;
 });
 E("u2-concavity",2,["4.10"],1,"gen",function(){
@@ -1442,7 +1442,7 @@ E("u2-concavity",2,["4.10"],1,"gen",function(){
      up?"It opens downward, and its vertex is a minimum":"It opens upward, and its vertex is a maximum"],
     "The sign of the \\(x^2\\) coefficient decides the opening: \\(a = "+a+"\\) is "+(up?"positive, so the parabola opens upward and the vertex is the lowest point — a minimum":"negative, so the parabola opens downward and the vertex is the highest point — a maximum")+". The other terms shift the graph but do not change its opening.",
     {a:a,b:b,c:c,up:up});
-  q.figure=parSVG(a,b,c,{});
+  q.figure=parabolaSVG(a,b,c,{});
   return q;
 });
 E("u2-vertex-form-eval",2,["4.15"],1,"gen",function(){
@@ -1759,7 +1759,7 @@ E("u2-vertex-shift",2,["4.15"],1,"var",varset([
     [vt(-h,k)+"; opens "+open,vt(h,-k)+"; opens "+open,vt(-h,-k)+"; opens "+open],
     "The marked point is the vertex, \\(("+h+", "+k+")\\). The arms of the parabola point "+open+", so the graph opens "+open+". The vertex is <b>"+key+"</b>.",
     {a:a,h:h,k:k});
-  qfig.figure=parSVG(a,-2*a*h,a*h*h+k,{labels:"values",marks:[{x:h,y:k}]});
+  qfig.figure=parabolaSVG(a,-2*a*h,a*h*h+k,{labels:"values",marks:[{x:h,y:k}]});
   return qfig;
 }
 ]));

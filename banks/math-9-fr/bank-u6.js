@@ -43,36 +43,6 @@ function u6pick3(corr, cands) {
   }
   return out.length === 3 ? out : null;
 }
-function u6graph(o) {
-  var W = 360, H = 302, x0 = 56, y0 = 256, x1 = 338, y1 = 28;
-  var sx = (x1 - x0) / o.xmax, sy = (y0 - y1) / o.ymax;
-  function X(v) { return fmt(x0 + v * sx, 1); } /* FMT-GEOM */
-  function Y(v) { return fmt(y0 - v * sy, 1); } /* FMT-GEOM */
-  var xs = o.xstep || (o.xmax <= 10 ? 1 : 2);
-  var ys = o.ystep || (o.ymax <= 12 ? 1 : (o.ymax <= 26 ? 2 : 5));
-  var s = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Graphique d\'une relation linéaire">';
-  var g;
-  for (g = xs; g < o.xmax; g += xs) s += '<line x1="' + X(g) + '" y1="' + y1 + '" x2="' + X(g) + '" y2="' + y0 + '" stroke="#dce8df" stroke-width="1"/>';
-  for (g = ys; g < o.ymax; g += ys) s += '<line x1="' + x0 + '" y1="' + Y(g) + '" x2="' + x1 + '" y2="' + Y(g) + '" stroke="#dce8df" stroke-width="1"/>';
-  (o.lines || []).forEach(function (L) {
-    var pts = L.pts.map(function (p) { return X(p[0]) + "," + Y(p[1]); }).join(" ");
-    s += '<polyline points="' + pts + '" fill="none" stroke="' + (L.col || FIG_INK) + '" stroke-width="' + (L.w || 2.5) + '"' + (L.dash ? ' stroke-dasharray="7 5"' : "") + '/>';
-    if (L.lab) { var lp = L.pts[L.pts.length - 1]; s += '<text x="' + fmt(x0 + lp[0] * sx - 4, 1) + '" y="' + fmt(y0 - lp[1] * sy - 10, 1) + '" font-size="12" font-weight="bold" fill="' + (L.col || FIG_INK) + '" text-anchor="end">' + L.lab + '</text>'; } /* FMT-GEOM */
-  });
-  (o.points || []).forEach(function (P) {
-    s += '<circle cx="' + X(P.x) + '" cy="' + Y(P.y) + '" r="3.5" fill="' + (P.col || FIG_ACC) + '"/>';
-    if (P.lab) s += '<text x="' + fmt(x0 + P.x * sx + 8, 1) + '" y="' + fmt(y0 - P.y * sy - 8, 1) + '" font-size="12" fill="' + FIG_INK + '">' + P.lab + '</text>'; /* FMT-GEOM */
-  });
-  s += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x1 + '" y2="' + y0 + '" stroke="' + FIG_INK + '" stroke-width="2"/>';
-  s += '<polygon points="' + x1 + ',' + y0 + ' ' + (x1 - 9) + ',' + (y0 - 4) + ' ' + (x1 - 9) + ',' + (y0 + 4) + '" fill="' + FIG_INK + '"/>';
-  s += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x0 + '" y2="' + y1 + '" stroke="' + FIG_INK + '" stroke-width="2"/>';
-  s += '<polygon points="' + x0 + ',' + y1 + ' ' + (x0 - 4) + ',' + (y1 + 9) + ' ' + (x0 + 4) + ',' + (y1 + 9) + '" fill="' + FIG_INK + '"/>';
-  for (g = 0; g <= o.xmax; g += xs) s += '<line x1="' + X(g) + '" y1="' + y0 + '" x2="' + X(g) + '" y2="' + (y0 + 5) + '" stroke="' + FIG_INK + '" stroke-width="1.5"/><text x="' + X(g) + '" y="' + (y0 + 20) + '" font-size="12" fill="' + FIG_INK + '" text-anchor="middle">' + g + '</text>';
-  for (g = ys; g <= o.ymax; g += ys) s += '<line x1="' + (x0 - 5) + '" y1="' + Y(g) + '" x2="' + x0 + '" y2="' + Y(g) + '" stroke="' + FIG_INK + '" stroke-width="1.5"/><text x="' + (x0 - 10) + '" y="' + Y(g) + '" font-size="12" fill="' + FIG_INK + '" text-anchor="end" dominant-baseline="central">' + g + '</text>';
-  s += '<text x="' + x1 + '" y="' + (y0 + 38) + '" font-size="13" font-style="italic" fill="' + FIG_INK + '" text-anchor="end">' + (o.xlab || "x") + '</text>';
-  s += '<text x="' + fmt(x0 - 4, 1) + '" y="' + (y1 - 10) + '" font-size="13" font-style="italic" fill="' + FIG_INK + '" text-anchor="middle">' + (o.ylab || "y") + '</text>'; /* FMT-GEOM */
-  return s + '</svg>';
-}
 function u6stageFig(counts, item) {
   var sq = 15, gap = 3, per = 8, pad = 12, seg = 26;
   var widths = counts.map(function (c) { var cols = Math.min(per, c); return cols * (sq + gap) - gap; });
@@ -282,7 +252,7 @@ E("u6-graph-describe", 6, ["7.5"], 2, "gen", function () {
     var q = mcq("Le graphique montre une relation linéaire. L'axe des abscisses est mesuré en " + ctx.x + " et l'axe des ordonnées en " + ctx.y + ". Quelle phrase décrit la régularité dans le graphique ?",
       { t: corr, fb: "Exact. L'ordonnée à l'origine est le départ, et la montée par étape est le pas." }, ds, sol,
       { mode: "graph-describe", b: b, m: m, ctx: ctx.x });
-    q.figure = u6graph({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
+    q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
     return q;
   }
   var qf = mcq("Le graphique montre une relation linéaire. L'axe des abscisses est mesuré en heures et l'axe des ordonnées en km. Quelle phrase décrit la régularité dans le graphique ?",
@@ -295,7 +265,7 @@ E("u6-graph-describe", 6, ["7.5"], 2, "gen", function () {
     "La droite coupe l'axe des ordonnées à 2 et monte de 1 par étape, donc la régularité est <b>Elle commence à 2 et augmente de 1 à chaque étape.</b>",
     { mode: "graph-describe", b: 2, m: 1, ctx: "heures" });
   var ptsf = []; for (var k2 = 0; k2 <= 5; k2++) ptsf.push({ x: k2, y: 2 + k2 });
-  qf.figure = u6graph({ xmax: 5, ymax: 7, xlab: "heures", ylab: "km", lines: [{ pts: ptsf.map(function (p) { return [p.x, p.y]; }) }], points: ptsf });
+  qf.figure = relationGraphSVG({ xmax: 5, ymax: 7, xlab: "heures", ylab: "km", lines: [{ pts: ptsf.map(function (p) { return [p.x, p.y]; }) }], points: ptsf });
   return qf;
 }, ["La valeur de départ est là où la droite coupe l'axe des ordonnées.", "Choisis deux points voisins tracés et trouve de combien y monte de l'un à l'autre."]);
 
@@ -323,7 +293,7 @@ E("u6-graph-equation", 6, ["7.6"], 2, "gen", function () {
       { t: "\\(y = " + u6lin(m, -b, "x") + "\\)", fb: "Cela soustrait la valeur de départ. La droite coupe l'axe des ordonnées au-dessus de zéro, à " + fmtD(b) + "." },
       { t: "\\(x = " + u6lin(m, b, "y") + "\\)", fb: "Cela échange les rôles de x et de y. Sur ce graphique, y dépend de x." }
     ], sol, { mode: "graph-equation", b: b, m: m, ctx: ctx.x, xmax: xmax });
-  q.figure = u6graph({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
+  q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
   return q;
 }, ["Choisis deux points par lesquels la droite passe et teste-les dans chaque équation.", "Commence par le point où la droite coupe l'axe des ordonnées, puis teste un deuxième point de la même façon."]);
 
@@ -348,7 +318,7 @@ E("u6-point-on-graph", 6, ["7.7"], 1, "gen", function () {
       if (!ds) continue;
       var sol = "Les points de la droite suivent sa régularité, en commençant à " + fmtD(b) + " et en montant de " + fmtD(m) + " par pas : \\[ \\begin{aligned} y(" + x0 + ") &= " + b + " + " + fmtD(m) + "(" + x0 + ") \\\\ &= " + fmtD(y0) + " \\end{aligned} \\] Donc un point du graphique est <b>" + corr + "</b>.";
       var q = mcq("Quel point se trouve sur le graphique montré ?", { t: corr, fb: "Exact. Ce point est exactement sur la droite." }, ds, sol, { mode: "point-slope", b: b, m: m, x0: x0 });
-      q.figure = u6graph({ xmax: xmax, ymax: ymax, xlab: "x", ylab: "y", lines: [{ pts: [[0, b], [xmax, ymax]] }] });
+      q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: "x", ylab: "y", lines: [{ pts: [[0, b], [xmax, ymax]] }] });
       return q;
     }
   } else if (kind === "horiz") {
@@ -364,7 +334,7 @@ E("u6-point-on-graph", 6, ["7.7"], 1, "gen", function () {
     if (dsH) {
       var solH = "Le graphique est une droite horizontale : \\[ \\begin{aligned} y &= " + fmtD(c) + " \\end{aligned} \\] Chaque point de cette droite a \\(y = " + fmtD(c) + "\\), peu importe sa valeur de \\(x\\). Donc un point du graphique est <b>" + corrH + "</b>.";
       var qH = mcq("Quel point se trouve sur le graphique montré ?", { t: corrH, fb: "Exact. Sa valeur de y est " + fmtD(c) + ", comme chaque point de la droite." }, dsH, solH, { mode: "point-horiz", c: c, x0: x0 });
-      qH.figure = u6graph({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[0, c], [6, c]] }] });
+      qH.figure = relationGraphSVG({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[0, c], [6, c]] }] });
       return qH;
     }
   } else {
@@ -380,7 +350,7 @@ E("u6-point-on-graph", 6, ["7.7"], 1, "gen", function () {
     if (dsV) {
       var solV = "Le graphique est une droite verticale : \\[ \\begin{aligned} x &= " + fmtD(cv) + " \\end{aligned} \\] Chaque point de cette droite a \\(x = " + fmtD(cv) + "\\), peu importe sa valeur de \\(y\\). Donc un point du graphique est <b>" + corrV + "</b>.";
       var qV = mcq("Quel point se trouve sur le graphique montré ?", { t: corrV, fb: "Exact. Sa valeur de x est " + fmtD(cv) + ", comme chaque point de la droite." }, dsV, solV, { mode: "point-vert", c: cv, y0: y0v });
-      qV.figure = u6graph({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[cv, 0], [cv, 12]] }] });
+      qV.figure = relationGraphSVG({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[cv, 0], [cv, 12]] }] });
       return qV;
     }
   }
@@ -392,7 +362,7 @@ E("u6-point-on-graph", 6, ["7.7"], 1, "gen", function () {
     ],
     "La droite commence à 1 et monte de 2 par pas, donc à x = 3, y = 7. Un point du graphique est <b>(3, 7)</b>.",
     { mode: "point-slope", b: 1, m: 2, x0: 3 });
-  qf.figure = u6graph({ xmax: 6, ymax: 13, xlab: "x", ylab: "y", lines: [{ pts: [[0, 1], [6, 13]] }] });
+  qf.figure = relationGraphSVG({ xmax: 6, ymax: 13, xlab: "x", ylab: "y", lines: [{ pts: [[0, 1], [6, 13]] }] });
   return qf;
 }, ["Pour une droite inclinée, utilise son départ et son pas pour trouver la valeur de y pour un x donné. Pour une droite horizontale ou verticale, vérifie quelle coordonnée reste la même.", "Décide d'abord quel type de droite c'est : inclinée, horizontale ou verticale."]);
 
@@ -410,7 +380,7 @@ E("u6-interpolate-graph", 6, ["7.8"], 1, "gen", function () {
   var pts = []; for (var k = 0; k <= xmax; k++) pts.push({ x: k, y: b + m * k });
   var sol = "Va horizontalement de \\(x = " + xq + "\\) jusqu'à la droite, puis descends jusqu'à l'axe des ordonnées. La régularité commence à " + fmtD(b) + " et avance par pas de " + fmtD(m) + " : \\[ \\begin{aligned} y &= " + b + " + " + fmtD(m) + "(" + xq + ") \\\\ &= " + b + " + " + fmtD(m * xq) + " \\\\ &= " + fmtD(ans) + " \\end{aligned} \\] Donc la valeur à \\(x = " + xq + "\\) est <b>" + fmtD(ans) + "</b>.";
   var q = numq(ctx.prompt + " " + ctx.ask.replace("XQ", xq), ans, 0.01, sol, { mode: "interpolate", b: b, m: m, xq: xq, ctx: ctx.xl + "/" + ctx.yl });
-  q.figure = u6graph({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
+  q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
   return q;
 }, ["Va horizontalement de la valeur de x donnée jusqu'à la droite, puis descends tout droit pour lire la valeur de y.", "Tu peux aussi utiliser la régularité : la valeur de départ plus le pas fois x."]);
 
@@ -439,7 +409,7 @@ E("u6-extrapolate-graph", 6, ["7.9"], 2, "gen", function () {
       { t: fmtD(shortVal), fb: "Cela compte un pas de moins. Pour atteindre x = " + xq + ", il faut " + xq + " pas de " + fmtD(m) + " à partir du départ, et non " + (xq - 1) + " pas." },
       { t: fmtD(oneStepVal), fb: "C'est seulement la valeur de départ plus un pas, la valeur à x = 1. Le x demandé est " + xq + ", donc le pas de " + fmtD(m) + " doit être appliqué " + xq + " fois, et non une fois." }
     ], sol, { mode: "extrapolate", b: b, m: m, xq: xq, ctx: ctx.xl + "/" + ctx.yl });
-  q.figure = u6graph({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
+  q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
   return q;
 }, ["La valeur de x demandée est après la fin du graphique tracé, donc trouve la régularité et prolonge-la.", "Trouve d'abord la valeur de départ et le pas dans la partie tracée du graphique."]);
 
@@ -477,7 +447,7 @@ E("u6-two-plans-graph", 6, ["7.10"], 2, "gen", function () {
     sol = "Calcule le coût de chaque forfait à " + u + " " + ctx.xu + ", puis soustrais : \\[ \\begin{aligned} \\text{Plan A} &= " + bA + " + " + fmtD(mA) + "(" + u + ") = " + fmtD(cA) + " \\\\ \\text{Plan B} &= " + bB + " + " + fmtD(mB) + "(" + u + ") = " + fmtD(cB) + " \\\\ \\text{difference} &= " + fmtD(cA) + " - " + fmtD(cB) + " = " + fmtD(ans) + " \\end{aligned} \\] Donc le forfait B est moins cher de <b>" + fmtDF(ans, 2) + " $</b>.";
   }
   var q = numq(prompt, ans, 0.01, sol, { mode: "two-plans-" + mode, d: d, xs: xs, bA: bA, mA: mA, bB: bB, mB: mB, ctx: ctx.thing });
-  q.figure = u6graph({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [
+  q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [
     { pts: [[0, bA], [xmax, bA + mA * xmax]], col: FIG_INK, lab: "Forfait A" },
     { pts: [[0, bB], [xmax, bB + mB * xmax]], col: FIG_ALT, dash: true, lab: "Forfait B" }
   ] });
@@ -542,7 +512,7 @@ E("u6-add-interpolation-choix", 6, ["7.8"], 2, "gen", function () {
       { t: fmtD(ans + m), fb: "C'est la valeur à x = " + (xq + 1) + ", un pas après le x demandé." },
       { t: fmtD(m * xq), fb: "Cela oublie la valeur de départ de " + fmtD(b) + " et compte seulement les pas." }
     ], sol, { mode: "interpolation-choix", b: b, m: m, xq: xq, ctx: ctx.xl + "/" + ctx.yl });
-  q.figure = u6graph({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
+  q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
   return q;
 }, ["Va horizontalement de la valeur de x donnée jusqu'à la droite, puis descends tout droit pour lire la valeur de y.", "Tu peux aussi utiliser la régularité : la valeur de départ plus le pas fois x."]);
 
@@ -568,7 +538,7 @@ E("u6-add-seuil-rentabilite", 6, ["7.10"], 2, "gen", function () {
       { t: fmtD(xs + 1), fb: "À cette valeur, le forfait B est déjà moins cher que le forfait A, donc le point de croisement est déjà passé." },
       { t: fmtD(xs + 2), fb: "À cette valeur, le forfait B est déjà moins cher que le forfait A, donc le point de croisement est déjà passé." }
     ], sol, { mode: "seuil-rentabilite", d: d, xs: xs, bA: bA, mA: mA, bB: bB, mB: mB, ctx: ctx.xl });
-  q.figure = u6graph({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [
+  q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [
     { pts: [[0, bA], [xmax, bA + mA * xmax]], col: FIG_INK, lab: "Forfait A" },
     { pts: [[0, bB], [xmax, bB + mB * xmax]], col: FIG_ALT, dash: true, lab: "Forfait B" }
   ] });

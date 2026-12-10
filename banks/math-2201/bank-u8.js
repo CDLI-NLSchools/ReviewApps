@@ -328,7 +328,7 @@ E("u2-params-characteristics",2,["4.10"],1,"gen",function(){
     var off=4;while(ds.length<3){var cand=c+off;if(cand!==c&&ds.indexOf(cand)<0)ds.push(cand);off=off>0?-off-1:-off+1;}
     var q=mcq("For "+eq+", what is the y-intercept of the graph?","\\("+c+"\\)",ds.slice(0,3).map(function(d){return "\\("+d+"\\)";}),
       "The y-intercept is the constant term, \\(c = "+c+"\\): it is where \\(x = 0\\), so \\(y = "+c+"\\)"+".",{mode:mode,a:a,b:b,c:c});
-    q.figure=parSVG(a,b,c,{});
+    q.figure=parabolaSVG(a,b,c,{});
     return q;
   }
   if(mode===1){
@@ -337,7 +337,7 @@ E("u2-params-characteristics",2,["4.10"],1,"gen",function(){
     var all=["Opens upward; the vertex is a minimum","Opens upward; the vertex is a maximum","Opens downward; the vertex is a minimum","Opens downward; the vertex is a maximum"];
     var q=mcq("For "+eq+", which statement describes the graph?",good,all.filter(function(x){return x!==good;}),
       "The sign of \\(a\\) decides the opening: \\(a = "+a+"\\)"+(up?" is positive, so the parabola opens upward and its vertex is the lowest point — a minimum.":" is negative, so the parabola opens downward and its vertex is the highest point — a maximum."),{mode:mode,a:a,b:b,c:c});
-    q.figure=parSVG(a,b,c,{});
+    q.figure=parabolaSVG(a,b,c,{});
     return q;
   }
   var k=pick([-4,-3,-2,-1,1,2,3,4]);b=2*a*k;
@@ -346,7 +346,7 @@ E("u2-params-characteristics",2,["4.10"],1,"gen",function(){
   pool2.forEach(function(d){if(d!==ans&&ds2.indexOf(d)<0)ds2.push(d);});
   var q=mcq("For "+eq+", what is the axis of symmetry?","\\(x = "+ans+"\\)",ds2.slice(0,3).map(function(d){return "\\(x = "+d+"\\)";}),
     "The axis of symmetry is \\(x = \\frac{-b}{2a} = \\frac{-("+b+")}{"+(2*a)+"} = "+ans+"\\)"+".",{mode:mode,a:a,b:b,c:c,k:k});
-  q.figure=parSVG(a,b,c,{});
+  q.figure=parabolaSVG(a,b,c,{});
   return q;
 });
 E("u2-graph-description",2,["4.14"],2,"gen",function(){
@@ -361,7 +361,7 @@ E("u2-graph-description",2,["4.14"],2,"gen",function(){
   var wrongs=[desc(dir2,r1,r2,yi),desc(dir,-r2,-r1,yi),desc(dir,r1,r2,-yi)];
   var q=mcq("Which description matches the graph of "+eq+"?",good,wrongs,
     "The sign of the leading coefficient (\\("+a+"\\)) says the parabola opens "+dir+". It crosses the x-axis where each factor is zero: \\(x = "+r1+"\\) and \\(x = "+r2+"\\). Setting \\(x = 0\\) gives the y-intercept: \\("+a+" \\times ("+(-r1)+") \\times ("+(-r2)+") = "+yi+"\\).",{a:a,r1:r1,r2:r2,exp:good});
-  q.figure=parSVG(a,-a*(r1+r2),a*r1*r2,{marks:[{x:r1,y:0},{x:r2,y:0},{x:0,y:a*r1*r2}]});
+  q.figure=parabolaSVG(a,-a*(r1+r2),a*r1*r2,{marks:[{x:r1,y:0},{x:r2,y:0},{x:0,y:a*r1*r2}]});
   return q;
 });
 E("u3-equation-from-roots",3,["4.6"],2,"gen",function(){

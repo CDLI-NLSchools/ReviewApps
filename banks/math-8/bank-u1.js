@@ -63,11 +63,6 @@ function u1numLineSVG(lo,hi){
   for(var v=lo;v<=hi;v++){out+='<line x1="'+X(v)+'" y1="32" x2="'+X(v)+'" y2="44" stroke="'+FIG_INK+'" stroke-width="1.6"/>';out+=_txt(X(v),58,String(v),12,false);}
   return out+'</svg>';
 }
-function u1triFig(hyp,legV,base,labHyp,labV,labB,nora){
-  var o={L:["A","B","C"],side:[labHyp,labV,labB]};
-  if(nora!==undefined)o.nora=nora;
-  return triSVG(hyp,legV,base,o);
-}
 
 E("u1-square-of-number", 1, ["5.3"], 1, "gen", function(){
   var n=ri(3,25); var sq=n*n;
@@ -218,7 +213,7 @@ E("u1-pythag-model", 1, ["9.1"], 1, "gen", function(){
   var q=mcq("A right triangle has legs of "+a+" "+punit+" and "+b+" "+punit+" and a hypotenuse of "+c+" "+punit+", as shown. Which equation models the Pythagorean theorem for this triangle?", {t:correct, fb:"Yes: the squares of the two legs add to the square of the hypotenuse."}, opts,
     "The theorem says the squares of the legs add to the square of the hypotenuse: \\[ \\begin{aligned} "+a+"^{2} + "+b+"^{2} &= "+(a*a)+" + "+(b*b)+" \\\\ &= "+(c*c)+" \\\\ &= "+c+"^{2} \\end{aligned} \\] The modelling equation is <b>\\("+a+"^{2} + "+b+"^{2} = "+c+"^{2}\\)</b>.",
     {a:a, b:b, c:c});
-  q.figure=u1triFig(c,b,a,c+" "+punit,b+" "+punit,a+" "+punit);
+  q.figure=triSVG(c,b,a,{L:["A","B","C"],side:[c+" "+punit,b+" "+punit,a+" "+punit]});
   return q;
 }, ["The hypotenuse is the longest side, opposite the right angle.", "Square each leg, add them, and set the sum equal to the hypotenuse squared."]);
 
@@ -230,7 +225,7 @@ E("u1-hypotenuse", 1, ["9.12"], 1, "gen", function(){
   var q=numq("A right triangle has legs of "+a+" "+unit+" and "+b+" "+unit+", as shown in the diagram. Find the length of the hypotenuse, in "+unit+".", c, 0.01,
     "Use the Pythagorean theorem, with the hypotenuse as the unknown: \\[ \\begin{aligned} c^{2} &= "+a+"^{2} + "+b+"^{2} \\\\ &= "+(a*a)+" + "+(b*b)+" \\\\ &= "+(c*c)+" \\\\ c &= "+c+" \\end{aligned} \\] The hypotenuse is <b>"+c+" "+unit+"</b>.",
     {a:a, b:b, c:c});
-  q.figure=u1triFig(c,b,a,"?",b+" "+unit,a+" "+unit);
+  q.figure=triSVG(c,b,a,{L:["A","B","C"],side:["?",b+" "+unit,a+" "+unit]});
   return q;
 }, ["The hypotenuse is opposite the right angle and is found from the two legs.", "Square both legs and add, then take the square root of the sum."]);
 
@@ -243,8 +238,8 @@ E("u1-missing-leg", 1, ["9.12"], 1, "gen", function(){
   var q=numq("A right triangle has a hypotenuse of "+c+" "+unit+" and one leg of "+knownLeg+" "+unit+", as shown in the diagram. Find the length of the other leg, in "+unit+".", unknown, 0.01,
     "Rearrange the theorem to solve for the missing leg: \\[ \\begin{aligned} b^{2} &= "+c+"^{2} - "+knownLeg+"^{2} \\\\ &= "+(c*c)+" - "+(knownLeg*knownLeg)+" \\\\ &= "+(unknown*unknown)+" \\\\ b &= "+unknown+" \\end{aligned} \\] The other leg is <b>"+unknown+" "+unit+"</b>.",
     {a:a, b:b, c:c, known:known});
-  if(known==="a"){ q.figure=u1triFig(c,b,a,c+" "+unit,"?",a+" "+unit); }
-  else { q.figure=u1triFig(c,b,a,c+" "+unit,b+" "+unit,"?"); }
+  if(known==="a"){ q.figure=triSVG(c,b,a,{L:["A","B","C"],side:[c+" "+unit,"?",a+" "+unit]}); }
+  else { q.figure=triSVG(c,b,a,{L:["A","B","C"],side:[c+" "+unit,b+" "+unit,"?"]}); }
   return q;
 }, ["A missing leg is found by subtracting, not adding, the squares.", "Square the hypotenuse, subtract the square of the known leg, then take the square root."]);
 
@@ -267,7 +262,7 @@ E("u1-is-right", 1, ["9.13"], 1, "gen", function(){
   var q=mcq("A triangle has sides of "+a+" cm, "+b+" cm and "+c+" cm, as shown. Is it a right triangle?", {t:ansTxt, fb:isRight?"Yes: "+(a*a)+" + "+(b*b)+" equals "+csq+".":"Right: "+(a*a)+" + "+(b*b)+" is "+sum+", not "+csq+"."}, opts,
     "Test the longest side against the other two: \\[ \\begin{aligned} "+a+"^{2} + "+b+"^{2} &= "+(a*a)+" + "+(b*b)+" \\\\ &= "+sum+" \\\\ "+c+"^{2} &= "+csq+" \\end{aligned} \\] "+(isRight?"The two values are equal, so the triangle <b>is a right triangle</b>.":"The two values differ, so the triangle <b>is not a right triangle</b>."),
     {a:a, b:b, c:c, isRight:isRight});
-  q.figure=u1triFig(c,b,a,c+" cm",b+" cm",a+" cm",true);
+  q.figure=triSVG(c,b,a,{L:["A","B","C"],side:[c+" cm",b+" cm",a+" cm"],nora:true});
   return q;
 }, ["Square the two shorter sides and compare their sum with the square of the longest side.", "Add the squares of the two shorter sides first."]);
 
@@ -321,7 +316,7 @@ E("u1-ladder-context", 1, ["9.12"], 1, "gen", function(){
     var q=numq("A ladder "+lad+" m long leans against a wall "+place+". Its foot stands "+foot+" m from the wall, and the wall meets the ground at a right angle. How high up the wall does the ladder reach, in metres?", height, 0.01,
       "The ladder is the hypotenuse: \\[ \\begin{aligned} h^{2} &= "+lad+"^{2} - "+foot+"^{2} \\\\ &= "+(lad*lad)+" - "+(foot*foot)+" \\\\ &= "+(height*height)+" \\\\ h &= "+height+" \\end{aligned} \\] The ladder reaches <b>"+height+" m</b> up the wall.",
       {mode:"reach", foot:foot, height:height, lad:lad});
-    q.figure=u1triFig(lad,height,foot,lad+" m",height+" m",foot+" m");
+    q.figure=triSVG(lad,height,foot,{L:["A","B","C"],side:[lad+" m",height+" m",foot+" m"]});
     return q;
   }
   if(mode==="foot"){
@@ -330,7 +325,7 @@ E("u1-ladder-context", 1, ["9.12"], 1, "gen", function(){
     var q3=numq("A support cable "+ld+" m long runs from the top of a pole to a point on level ground. The cable touches the ground level at the top of the pole, which is "+ht+" m tall, and the pole meets the ground at a right angle. How far from the base of the pole is the cable anchored, in metres?", ft, 0.01,
       "The cable is the hypotenuse: \\[ \\begin{aligned} f^{2} &= "+ld+"^{2} - "+ht+"^{2} \\\\ &= "+(ld*ld)+" - "+(ht*ht)+" \\\\ &= "+(ft*ft)+" \\\\ f &= "+ft+" \\end{aligned} \\] The anchor is <b>"+ft+" m</b> from the base.",
       {mode:"foot", ft:ft, ht:ht, ld:ld});
-    q3.figure=u1triFig(ld,ht,ft,ld+" m",ht+" m","?");
+    q3.figure=triSVG(ld,ht,ft,{L:["A","B","C"],side:[ld+" m",ht+" m","?"]});
     return q3;
   }
   var tr2=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]);
@@ -338,7 +333,7 @@ E("u1-ladder-context", 1, ["9.12"], 1, "gen", function(){
   var q2=numq("A ferry dock lies "+east+" km east and "+north+" km north of a harbour, in a straight line across open water at a right angle to both legs of the trip. What is the straight-line distance from the harbour to the dock, in kilometres?", hyp, 0.01,
     "The straight line is the hypotenuse: \\[ \\begin{aligned} d^{2} &= "+east+"^{2} + "+north+"^{2} \\\\ &= "+(east*east)+" + "+(north*north)+" \\\\ &= "+(hyp*hyp)+" \\\\ d &= "+hyp+" \\end{aligned} \\] The straight-line distance is <b>"+hyp+" km</b>.",
     {mode:"distance", east:east, north:north, hyp:hyp});
-  q2.figure=u1triFig(hyp,north,east,"?",north+" km",east+" km");
+  q2.figure=triSVG(hyp,north,east,{L:["A","B","C"],side:["?",north+" km",east+" km"]});
   return q2;
 }, ["Draw the situation as a right triangle and mark the hypotenuse.", "Decide whether the unknown is a leg (subtract the squares) or the hypotenuse (add the squares)."]);
 

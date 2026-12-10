@@ -66,25 +66,6 @@
 // BIMODAL: u7-plan-dimensions=b
 // BIMODAL: u7-proportional-triangles=b
 // Unit 7: Similarity and Transformations (Math 9, NL). Entries only; helpers prefixed u7.
-function u7Grid(o) {
-  var cell = o.cell || 24, W = (o.xMax - o.xMin) * cell + 40, H = (o.yMax - o.yMin) * cell + 40;
-  var ox = 20 - o.xMin * cell, oy = 20 + o.yMax * cell;
-  function X(x) { return ox + x * cell; } function Y(y) { return oy - y * cell; }
-  var s = "", x, y;
-  for (x = o.xMin; x <= o.xMax; x++) s += '<line x1="' + fmt(X(x), 1) + '" y1="' + fmt(Y(o.yMin), 1) + '" x2="' + fmt(X(x), 1) + '" y2="' + fmt(Y(o.yMax), 1) + '" stroke="#d7e0da" stroke-width="1"/>'; /* FMT-GEOM */
-  for (y = o.yMin; y <= o.yMax; y++) s += '<line x1="' + fmt(X(o.xMin), 1) + '" y1="' + fmt(Y(y), 1) + '" x2="' + fmt(X(o.xMax), 1) + '" y2="' + fmt(Y(y), 1) + '" stroke="#d7e0da" stroke-width="1"/>'; /* FMT-GEOM */
-  s += figLine(X(o.xMin),Y(0),X(o.xMax),Y(0),{dash:(false)?"6 4":null,w:2});
-  s += figLine(X(0),Y(o.yMin),X(0),Y(o.yMax),{dash:(false)?"6 4":null,w:2});
-  s += figText(X(o.xMax) - 6,Y(0) - 11,"x",13,true) + figText(X(0) + 11,Y(o.yMax) + 4,"y",13,true);
-  (o.lines || []).forEach(function (L) { s += figLine(X(L.a[0]),Y(L.a[1]),X(L.b[0]),Y(L.b[1]),{dash:(L.dash)?"6 4":null,w:L.w || 2,col:L.col}); });
-  (o.shapes || []).forEach(function (sh) { s += figPoly(sh.pts.map(function (p) { return [X(p[0]), Y(p[1])]; }),{fill:sh.fill,dash:(sh.dash)?"6 4":null}); });
-  (o.marks || []).forEach(function (mk) {
-    s += figDot(X(mk.p[0]),Y(mk.p[1]),3.2);
-    if (mk.label) s += figText(X(mk.p[0]) + (mk.dx || 10),Y(mk.p[1]) + (mk.dy || -10),mk.label,13,true);
-  });
-  (o.labels || []).forEach(function (lb) { s += figText(X(lb.p[0]) + (lb.dx || 0),Y(lb.p[1]) + (lb.dy || 0),lb.str,lb.size || 13,lb.bold); });
-  return figSVG(W,H,s,o.aria || "Diagramme sur une grille",{fixed:true});
-}
 function u7TriCoords(sides) {
   var a = sides[0], b = sides[1], c = sides[2];
   var cx = (b * b + c * c - a * a) / (2 * c);
@@ -642,7 +623,7 @@ E("u7-complete-half", 7, ["10.9"], 1, "gen", function () {
     var texts = cand.map(u7Coord);
     if (new Set(texts).size < 4) continue;
     var half = vert ? [others[0], others[1], P, others[2]] : [others[0], others[1], P, others[2]];
-    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+    var grid = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
       lines: vert ? [{ a: [m, -6], b: [m, 6], dash: true, w: 2 }] : [{ a: [-6, m], b: [6, m], dash: true, w: 2 }],
       shapes: [{ pts: half, fill: FIG_SHADE }],
       marks: [{ p: P, label: "P", dx: -12, dy: 0 }],
@@ -665,7 +646,7 @@ E("u7-complete-half", 7, ["10.9"], 1, "gen", function () {
     { t: "(2, 1)", fb: "Exact." },
     [{ t: "(-2, 1)", fb: "C'est P lui-même." }, { t: "(2, 2)", fb: "Le point est déplacé d'une unité le long de la droite." }, { t: "(1, -2)", fb: "Cela échange les coordonnées." }],
     "P est à 2 unités à gauche de l'axe des ordonnées, donc son image miroir est à 2 unités à droite, à la même hauteur : <b>(2, 1)</b>.", { mode: "complete-vert", P: "-2,1", Pp: "2,1", m: 0 });
-  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, lines: [{ a: [0, -6], b: [0, 6], dash: true, w: 2 }], shapes: [{ pts: [[0, 3], [-1, 2], [-2, 1], [0, -1]], fill: FIG_SHADE }], marks: [{ p: [-2, 1], label: "P", dx: -12, dy: 0 }], aria: "La moitié d'une forme sur une grille avec un axe de symétrie en tirets" });
+  qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, lines: [{ a: [0, -6], b: [0, 6], dash: true, w: 2 }], shapes: [{ pts: [[0, 3], [-1, 2], [-2, 1], [0, -1]], fill: FIG_SHADE }], marks: [{ p: [-2, 1], label: "P", dx: -12, dy: 0 }], aria: "La moitié d'une forme sur une grille avec un axe de symétrie en tirets" });
   return qf;
 }, ["Compte la distance entre P et la droite en tirets; le point miroir est à la même distance de l'autre côté.", "Le point miroir garde la coordonnée le long de la droite et inverse la distance à travers elle."]);
 
@@ -769,7 +750,7 @@ E("u7-rotate-vertex", 7, ["10.10"], 2, "gen", function () {
     var prompt = "Le triangle ABC a pour sommets A" + u7Coord(pts[0]) + ", B" + u7Coord(pts[1]) + " et C" + u7Coord(pts[2]) + ". Le triangle subit une rotation de 90° " + dirWord + " autour du sommet " + names[pivotIdx] + ". Quelles sont les coordonnées de l'image du sommet " + names[askIdx] + " ?";
     var rotTxt = cw ? "(" + fmtD(dx) + ", " + fmtD(dy) + ") devient (" + fmtD(dy) + ", " + fmtD(-dx) + ")" : "(" + fmtD(dx) + ", " + fmtD(dy) + ") devient (" + fmtD(-dy) + ", " + fmtD(dx) + ")";
     var sol = "Pars du pivot " + names[pivotIdx] + u7Coord(V) + ". Le déplacement du pivot au sommet " + names[askIdx] + " est " + rotTxt + " lors d'une rotation de 90° " + dirWord + " : \\[ \\begin{aligned} \\text{image} &= " + u7Coord(V) + " + (" + fmtD(img[0] - V[0]) + ", " + fmtD(img[1] - V[1]) + ") \\\\ &= " + u7Coord(img) + " \\end{aligned} \\] Donc l'image du sommet " + names[askIdx] + " est <b>" + u7Coord(img) + "</b>.";
-    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+    var grid = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
       shapes: [{ pts: pts, fill: FIG_SHADE }],
       marks: pts.map(function (p2, i2) { return { p: p2, label: names[i2], dx: p2[0] >= V[0] ? 11 : -11, dy: -11 }; }),
       aria: "Un triangle sur une grille" });
@@ -787,7 +768,7 @@ E("u7-rotate-vertex", 7, ["10.10"], 2, "gen", function () {
     { t: "(0, -3)", fb: "Exact." },
     [{ t: "(0, 3)", fb: "Cela tourne le déplacement dans l'autre sens." }, { t: "(3, 0)", fb: "C'est le point de départ de B." }, { t: "(-3, 0)", fb: "C'est un demi-tour, pas un quart de tour." }],
     "Le déplacement de A à B est (3, 0); une rotation de 90° dans le sens horaire le transforme en (0, -3), donc l'image de B est <b>(0, -3)</b>.", { mode: "rot-cw", V: "0,0", P: "3,0", img: "0,-3" });
-  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[0, 0], [3, 0], [0, 2]], fill: FIG_SHADE }], marks: [{ p: [0, 0], label: "A", dx: -11, dy: -11 }, { p: [3, 0], label: "B", dx: 11, dy: -11 }, { p: [0, 2], label: "C", dx: -11, dy: -11 }], aria: "Un triangle sur une grille" });
+  qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[0, 0], [3, 0], [0, 2]], fill: FIG_SHADE }], marks: [{ p: [0, 0], label: "A", dx: -11, dy: -11 }, { p: [3, 0], label: "B", dx: 11, dy: -11 }, { p: [0, 2], label: "C", dx: -11, dy: -11 }], aria: "Un triangle sur une grille" });
   return qf;
 }, ["Le sommet pivot reste fixe; chaque autre sommet tourne autour de lui.", "Trouve le déplacement du pivot au sommet nommé, tourne ce déplacement de 90 degrés, puis ajoute-le au pivot."]);
 
@@ -960,7 +941,7 @@ E("u7-related-shapes", 7, ["10.5"], 1, "gen", function () {
     else { B = A.map(function (p) { return [-p[0], p[1]]; }); B[1] = [B[1][0], B[1][1] + 1]; if (sqLens(A) === sqLens(B)) continue; }
     var cenA = [(A[0][0] + A[1][0] + A[2][0]) / 3, (A[0][1] + A[1][1] + A[2][1]) / 3];
     var cenB = [(B[0][0] + B[1][0] + B[2][0]) / 3, (B[0][1] + B[1][1] + B[2][1]) / 3];
-    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+    var grid = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
       shapes: [{ pts: A, fill: FIG_SHADE }, { pts: B, fill: "#ffffff" }],
       labels: [{ p: cenA, str: "A", size: 14, bold: true }, { p: cenB, str: "B", size: 14, bold: true }],
       aria: "Deux triangles A et B sur une grille" });
@@ -990,7 +971,7 @@ E("u7-related-shapes", 7, ["10.5"], 1, "gen", function () {
     { t: "Ils sont liés par une réflexion (l'un est l'image miroir de l'autre).", fb: "Exact." },
     [{ t: "Ils sont liés par une rotation (l'un est une copie tournée de l'autre).", fb: "B est retournée par rapport à A." }, { t: "Ils ne sont liés ni par une réflexion ni par une rotation.", fb: "Vérifie un miroir par rapport à l'axe des ordonnées." }, { t: "La forme B est un agrandissement de la forme A.", fb: "Les longueurs de côtés sont les mêmes." }],
     "Chaque sommet de B est l'image miroir d'un sommet de A par rapport à l'axe des ordonnées, donc <b>ils sont liés par une réflexion</b>.", { mode: "related-refl", A: "-4,-2;-1,-1;-3,2" });
-  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[-4, -2], [-1, -1], [-3, 2]], fill: FIG_SHADE }, { pts: [[4, -2], [1, -1], [3, 2]], fill: "#ffffff" }], labels: [{ p: [-2.7, -0.3], str: "A", size: 14, bold: true }, { p: [2.7, -0.3], str: "B", size: 14, bold: true }], aria: "Deux triangles A et B sur une grille" });
+  qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[-4, -2], [-1, -1], [-3, 2]], fill: FIG_SHADE }, { pts: [[4, -2], [1, -1], [3, 2]], fill: "#ffffff" }], labels: [{ p: [-2.7, -0.3], str: "A", size: 14, bold: true }, { p: [2.7, -0.3], str: "B", size: 14, bold: true }], aria: "Deux triangles A et B sur une grille" });
   return qf;
 }, ["Les réflexions et les rotations ne changent jamais les longueurs de côtés, donc compare d'abord les côtés.", "Si les côtés correspondent, décide si la deuxième forme est retournée (réflexion) ou seulement tournée (rotation)."]);
 
@@ -1006,7 +987,7 @@ E("u7-transformation-symmetry", 7, ["10.6"], 1, "gen", function () {
   else B = A.map(function (p) { return [-p[0], -p[1]]; });
   var cenA = [(A[0][0] + A[1][0] + A[2][0]) / 3, (A[0][1] + A[1][1] + A[2][1]) / 3];
   var cenB = [(B[0][0] + B[1][0] + B[2][0]) / 3, (B[0][1] + B[1][1] + B[2][1]) / 3];
-  var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+  var grid = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
     shapes: [{ pts: A, fill: FIG_SHADE }, { pts: B, fill: "#ffffff" }],
     labels: [{ p: cenA, str: "Forme", size: 12, bold: true }, { p: cenB, str: "Image", size: 12, bold: true }],
     aria: "Une forme et son image sur une grille" });
@@ -1055,7 +1036,7 @@ E("u7-complete-transformation", 7, ["10.12"], 2, "gen", function () {
     var ruleTxt = mode === "reflY" ? "\\((x, y) \\to (-x, y)\\)" : mode === "reflX" ? "\\((x, y) \\to (x, -y)\\)" : "\\((x, y) \\to (-x, -y)\\)";
     var prompt = "Le triangle ABC a pour sommets A" + u7Coord(A) + ", B" + u7Coord(B) + " et C" + u7Coord(C) + ". Il est " + transWord + ". L'image de A est A' à " + u7Coord(Ap) + ", comme montré. Quel énoncé complète correctement la transformation et décrit la symétrie de l'ensemble ?";
     var sol = "La règle est " + ruleTxt + ". En l'appliquant à B" + u7Coord(B) + " : \\[ \\begin{aligned} B &\\to " + u7Coord(Bp) + " \\end{aligned} \\] La forme et son image ensemble se plient ou tournent sur elles-mêmes comme indiqué, donc le bon énoncé est : <b>" + corrT + "</b>";
-    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+    var grid = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
       shapes: [{ pts: pts, fill: FIG_SHADE }],
       marks: pts.map(function (p, i) { return { p: p, label: ["A", "B", "C"][i], dx: 11, dy: -11 }; }).concat([{ p: Ap, label: "A'", dx: -13, dy: -11 }]),
       aria: "Un triangle et un sommet image sur une grille" });
@@ -1073,7 +1054,7 @@ E("u7-complete-transformation", 7, ["10.12"], 2, "gen", function () {
     { t: "B' est à (-4, 2), et l'ensemble a une symétrie linéaire par rapport à l'axe des ordonnées.", fb: "Exact." },
     [{ t: "B' est à (4, -2), et l'ensemble a une symétrie linéaire par rapport à l'axe des ordonnées.", fb: "Ce point utilise la mauvaise règle pour B." }, { t: "B' est à (-4, 2), et l'ensemble a une symétrie de rotation d'ordre 2 autour de l'origine.", fb: "Le point est bon, mais la symétrie est fausse." }, { t: "B' est à (4, -2), et l'ensemble a une symétrie de rotation d'ordre 2 autour de l'origine.", fb: "Les deux parties sont fausses." }],
     "La règle est \\((x, y) \\to (-x, y)\\), donc B aboutit à (-4, 2), et la paire se plie le long de l'axe des ordonnées.", { mode: "complete-reflY", A: "1,1", B: "4,2", Bp: "-4,2" });
-  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[1, 1], [4, 2], [2, 4]], fill: FIG_SHADE }], marks: [{ p: [1, 1], label: "A", dx: 11, dy: -11 }, { p: [4, 2], label: "B", dx: 11, dy: -11 }, { p: [2, 4], label: "C", dx: 11, dy: -11 }, { p: [-1, 1], label: "A'", dx: -13, dy: -11 }], aria: "Un triangle et un sommet image sur une grille" });
+  qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[1, 1], [4, 2], [2, 4]], fill: FIG_SHADE }], marks: [{ p: [1, 1], label: "A", dx: 11, dy: -11 }, { p: [4, 2], label: "B", dx: 11, dy: -11 }, { p: [2, 4], label: "C", dx: 11, dy: -11 }, { p: [-1, 1], label: "A'", dx: -13, dy: -11 }], aria: "Un triangle et un sommet image sur une grille" });
   return qf;
 }, ["Applique au sommet nommé la même règle que montre le sommet image donné.", "Trouve d'abord où B aboutit avec la règle, puis nomme la symétrie de la forme et de l'image ensemble."]);
 
@@ -1103,7 +1084,7 @@ E("u7-translation-rule", 7, ["10.13"], 1, "gen", function () {
         { t: u7Coord(cand[2]), fb: "Le glissement vertical est allé dans le mauvais sens; vérifie si la règle dit haut ou bas." },
         { t: u7Coord(cand[3]), fb: "Cela échange les deux glissements; le premier nombre de la règle est le glissement latéral." }
       ], sol, { mode: "translation", dx: dx, dy: dy, P: P.join(","), img: img.join(",") });
-    q.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+    q.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
       shapes: [{ pts: pts, fill: FIG_SHADE }],
       marks: pts.map(function (p2, i2) { return { p: p2, label: names[i2], dx: 11, dy: -11 }; }),
       aria: "Un triangle sur une grille" });
@@ -1113,7 +1094,7 @@ E("u7-translation-rule", 7, ["10.13"], 1, "gen", function () {
     { t: "(5, 4)", fb: "Exact." },
     [{ t: "(1, 4)", fb: "Le glissement latéral est allé dans le mauvais sens." }, { t: "(5, -2)", fb: "Le glissement vertical est allé dans le mauvais sens." }, { t: "(6, 3)", fb: "Cela échange les deux glissements." }],
     "En ajoutant les glissements à B(3, 1), on obtient (5, 4), donc l'image de B est <b>(5, 4)</b>.", { mode: "translation", dx: 2, dy: 3, P: "3,1", img: "5,4" });
-  q.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+  q.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
     shapes: [{ pts: [[0, 0], [3, 1], [1, 4]], fill: FIG_SHADE }],
     marks: [{ p: [0, 0], label: "A", dx: 11, dy: -11 }, { p: [3, 1], label: "B", dx: 11, dy: -11 }, { p: [1, 4], label: "C", dx: 11, dy: -11 }],
     aria: "Un triangle sur une grille" });
@@ -1320,7 +1301,7 @@ E("u7-mirror-line", 7, ["10.5"], 2, "gen", function () {
     if (new Set([corrT, swapT, negT, offT]).size < 4) continue;
     var cenA = [(A[0][0] + A[1][0] + A[2][0]) / 3, (A[0][1] + A[1][1] + A[2][1]) / 3];
     var cenB = [(B[0][0] + B[1][0] + B[2][0]) / 3, (B[0][1] + B[1][1] + B[2][1]) / 3];
-    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+    var grid = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
       lines: vert ? [{ a: [m, -6], b: [m, 6], dash: true, w: 2 }] : [{ a: [-6, m], b: [6, m], dash: true, w: 2 }],
       shapes: [{ pts: A, fill: FIG_SHADE }, { pts: B, fill: "#ffffff" }],
       labels: [{ p: cenA, str: "A", size: 14, bold: true }, { p: cenB, str: "B", size: 14, bold: true }],
@@ -1343,7 +1324,7 @@ E("u7-mirror-line", 7, ["10.5"], 2, "gen", function () {
     { t: "La droite x = 0", fb: "Exact." },
     [{ t: "La droite y = 0", fb: "Cette droite va dans l'autre sens." }, { t: "La droite x = 1", fb: "Cette droite est décalée d'une unité." }, { t: "La droite x = -1", fb: "Cette droite est décalée d'une unité." }],
     "Un sommet à (-2, 1) a son image à (2, 1), et le mi-chemin entre les deux est x = 0, donc l'axe de symétrie est <b>la droite x = 0</b>.", { mode: "mirror-vert", m: 0, A: "-2,1;-1,3;-3,-1", B: "2,1;1,3;3,-1" });
-  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, lines: [{ a: [0, -6], b: [0, 6], dash: true, w: 2 }], shapes: [{ pts: [[-2, 1], [-1, 3], [-3, -1]], fill: FIG_SHADE }, { pts: [[2, 1], [1, 3], [3, -1]], fill: "#ffffff" }], labels: [{ p: [-2, 1], str: "A", size: 14, bold: true }, { p: [2, 1], str: "B", size: 14, bold: true }], aria: "Deux triangles A et B sur une grille avec une droite en tirets" });
+  qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, lines: [{ a: [0, -6], b: [0, 6], dash: true, w: 2 }], shapes: [{ pts: [[-2, 1], [-1, 3], [-3, -1]], fill: FIG_SHADE }, { pts: [[2, 1], [1, 3], [3, -1]], fill: "#ffffff" }], labels: [{ p: [-2, 1], str: "A", size: 14, bold: true }, { p: [2, 1], str: "B", size: 14, bold: true }], aria: "Deux triangles A et B sur une grille avec une droite en tirets" });
   return qf;
 }, ["L'axe de symétrie passe exactement à mi-chemin entre chaque sommet et son image.", "Prends un sommet et son image, et fais la moyenne des coordonnées qui changent."]);
 
@@ -1427,7 +1408,7 @@ E("u7-arising-symmetry", 7, ["10.6"], 2, "gen", function () {
     }
     var cenA = [(A[0][0] + A[1][0] + A[2][0]) / 3, (A[0][1] + A[1][1] + A[2][1]) / 3];
     var cenB = [(B[0][0] + B[1][0] + B[2][0]) / 3, (B[0][1] + B[1][1] + B[2][1]) / 3];
-    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+    var grid = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
       shapes: [{ pts: A, fill: FIG_SHADE }, { pts: B, fill: "#ffffff" }],
       labels: [{ p: cenA, str: "Forme", size: 12, bold: true }, { p: cenB, str: "Image", size: 12, bold: true }],
       aria: "Une forme et son image sur une grille" });
@@ -1442,7 +1423,7 @@ E("u7-arising-symmetry", 7, ["10.6"], 2, "gen", function () {
     { t: "La forme et son image ont une symétrie linéaire par rapport à la droite y = x.", fb: "Exact." },
     [{ t: "La forme et son image ont une symétrie linéaire par rapport à l'axe des ordonnées.", fb: "L'image se trouve de l'autre côté de la droite oblique y = x." }, { t: "La forme et son image ont une symétrie de rotation d'ordre 2 autour de l'origine.", fb: "Un demi-tour placerait l'image dans le coin opposé." }, { t: "La forme et son image n'ont ni symétrie linéaire ni symétrie de rotation.", fb: "L'ensemble se replie sur lui-même le long de y = x." }],
     "L'image est l'image miroir de la forme par rapport à la droite oblique y = x. L'énoncé est donc : <b>La forme et son image ont une symétrie linéaire par rapport à la droite y = x.</b>", { mode: "arising-diag", A: "1,1;4,1;1,3", B: "1,1;1,4;3,1" });
-  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[1, 1], [4, 1], [1, 3]], fill: FIG_SHADE }, { pts: [[1, 1], [1, 4], [3, 1]], fill: "#ffffff" }], labels: [{ p: [2, 1.7], str: "Forme", size: 12, bold: true }, { p: [1.7, 2], str: "Image", size: 12, bold: true }], aria: "Une forme et son image sur une grille" });
+  qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[1, 1], [4, 1], [1, 3]], fill: FIG_SHADE }, { pts: [[1, 1], [1, 4], [3, 1]], fill: "#ffffff" }], labels: [{ p: [2, 1.7], str: "Forme", size: 12, bold: true }, { p: [1.7, 2], str: "Image", size: 12, bold: true }], aria: "Une forme et son image sur une grille" });
   return qf;
 }, ["Traite la forme et son image comme un seul ensemble, puis teste les plis et les tours sur tout l'ensemble.", "Regarde où se trouve l'image par rapport à la forme : reflétée latéralement, reflétée par rapport à une droite oblique, ou tournée."]);
 
@@ -1478,7 +1459,7 @@ E("u7-complete-pair", 7, ["10.9"], 2, "gen", function () {
     var axisT = stmt(axisP, Qp);
     if (m === 0) axisT = stmt(Pp, vert ? [Qp[0], Qp[1] - 1] : [Qp[0] - 1, Qp[1]]);
     if (new Set([corrT, swapT, shiftT, axisT]).size < 4) continue;
-    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+    var grid = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
       lines: vert ? [{ a: [m, -6], b: [m, 6], dash: true, w: 2 }] : [{ a: [-6, m], b: [6, m], dash: true, w: 2 }],
       shapes: [{ pts: half, fill: FIG_SHADE }],
       marks: [{ p: P, label: "P", dx: -12, dy: 0 }, { p: Q, label: "Q", dx: -12, dy: 0 }],
@@ -1500,7 +1481,7 @@ E("u7-complete-pair", 7, ["10.9"], 2, "gen", function () {
     { t: "P' est à (2, 1) et Q' est à (3, -2).", fb: "Exact." },
     [{ t: "P' est à (3, -2) et Q' est à (2, 1).", fb: "Les points sont attribués aux mauvais sommets." }, { t: "P' est à (2, 2) et Q' est à (3, -2).", fb: "P' est décalé d'une unité le long de la droite." }, { t: "P' est à (2, 1) et Q' est à (3, -1).", fb: "Q' est décalé d'une unité le long de la droite." }],
     "P est à 2 unités à gauche de l'axe des ordonnées, donc P' est (2, 1); Q est à 3 unités à gauche, donc Q' est (3, -2). Les images miroirs sont donc : <b>P' est à (2, 1) et Q' est à (3, -2).</b>", { mode: "complete-pair-vert", P: "-2,1", Q: "-3,-2", Pp: "2,1", Qp: "3,-2", m: 0 });
-  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, lines: [{ a: [0, -6], b: [0, 6], dash: true, w: 2 }], shapes: [{ pts: [[0, 3], [-2, 1], [-3, -2], [0, -4]], fill: FIG_SHADE }], marks: [{ p: [-2, 1], label: "P", dx: -12, dy: 0 }, { p: [-3, -2], label: "Q", dx: -12, dy: 0 }], aria: "La moitié d'une forme sur une grille avec un axe de symétrie en tirets" });
+  qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, lines: [{ a: [0, -6], b: [0, 6], dash: true, w: 2 }], shapes: [{ pts: [[0, 3], [-2, 1], [-3, -2], [0, -4]], fill: FIG_SHADE }], marks: [{ p: [-2, 1], label: "P", dx: -12, dy: 0 }, { p: [-3, -2], label: "Q", dx: -12, dy: 0 }], aria: "La moitié d'une forme sur une grille avec un axe de symétrie en tirets" });
   return qf;
 }, ["Compte la distance de chaque sommet marqué à la droite en tirets; chaque point miroir est à la même distance de l'autre côté.", "Reflète les deux sommets un à la fois, en gardant la position de chacun le long de la droite."]);
 
@@ -1555,7 +1536,7 @@ E("u7-rotate-pair", 7, ["10.10"], 2, "gen", function () {
       return NAMES[i] + " se trouve à " + parts.join(" et ") + " de " + NAMES[0] + "; le quart de tour " + dirW + " autour de " + NAMES[0] + " l'envoie à " + NAMES[i] + "' à " + u7Coord(imgs[i]) + ".";
     }
     var sol = "Tourne chaque sommet autour de " + NAMES[0] + ". " + step(iX) + " " + step(iY) + " Les images sont donc : <b>" + corrT + "</b>";
-    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+    var grid = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
       shapes: [{ pts: pts, fill: FIG_SHADE }],
       marks: pts.map(function (p, i) { return { p: p, label: NAMES[i] }; }),
       aria: "Un triangle ABC sur une grille" });
@@ -1573,7 +1554,7 @@ E("u7-rotate-pair", 7, ["10.10"], 2, "gen", function () {
     { t: "A' est à (1, 4) et C' est à (3, 1).", fb: "Exact." },
     [{ t: "A' est à (1, -2) et C' est à (-1, 1).", fb: "Les deux sommets sont tournés dans le mauvais sens." }, { t: "A' est à (1, 4) et C' est à (-1, 1).", fb: "C' est tourné dans le mauvais sens." }, { t: "A' est à (1, -2) et C' est à (3, 1).", fb: "A' est tourné dans le mauvais sens." }],
     "A est à 3 à gauche de B; un quart de tour dans le sens horaire autour de B envoie ce pas à 3 vers le haut, donc A' est (1, 4). C est à 2 vers le haut de B, ce qui devient 2 à droite, donc C' est (3, 1). Les images sont donc : <b>A' est à (1, 4) et C' est à (3, 1).</b>", { mode: "rotate-pair", cw: true, pivot: "B", pts: "-2,1;1,1;1,3", imgs: "1,4;1,1;3,1" });
-  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[-2, 1], [1, 1], [1, 3]], fill: FIG_SHADE }], marks: [{ p: [-2, 1], label: "A" }, { p: [1, 1], label: "B" }, { p: [1, 3], label: "C" }], aria: "Un triangle ABC sur une grille" });
+  qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[-2, 1], [1, 1], [1, 3]], fill: FIG_SHADE }], marks: [{ p: [-2, 1], label: "A" }, { p: [1, 1], label: "B" }, { p: [1, 3], label: "C" }], aria: "Un triangle ABC sur une grille" });
   return qf;
 }, ["Le sommet pivot reste fixe; trouve le pas de chaque autre sommet à partir du pivot et tourne ce pas d'un quart de tour.", "Un quart de tour dans le sens horaire envoie un pas (à droite a, vers le haut b) à (à droite b, vers le bas a); dans le sens antihoraire, il l'envoie à (à gauche b, vers le haut a)."]);
 
@@ -1666,7 +1647,7 @@ E("u7-complete-new-rules", 7, ["10.12"], 2, "gen", function () {
     var d2 = stmt(Bimg, endWrong);
     var d3 = stmt(Balt, endWrong);
     if (new Set([corrT, d1, d2, d3]).size < 4) continue;
-    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+    var grid = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
       shapes: [{ pts: A, fill: FIG_SHADE }],
       marks: [{ p: A[0], label: "A" }, { p: A[1], label: "B" }, { p: A[2], label: "C" }, { p: img[0], label: "A'" }],
       aria: "Un triangle ABC et l'image du sommet A sur une grille" });
@@ -1685,7 +1666,7 @@ E("u7-complete-new-rules", 7, ["10.12"], 2, "gen", function () {
     { t: "B' est à (1, 4), et l'ensemble a une symétrie linéaire par rapport à la droite y = x.", fb: "Exact." },
     [{ t: "B' est à (-4, 1), et l'ensemble a une symétrie linéaire par rapport à la droite y = x.", fb: "Ce point vient de la mauvaise règle." }, { t: "B' est à (1, 4), et l'ensemble a une symétrie de rotation d'ordre 2 autour de l'origine.", fb: "L'affirmation de symétrie n'est pas correcte." }, { t: "B' est à (-4, 1), et l'ensemble a une symétrie de rotation d'ordre 2 autour de l'origine.", fb: "Les deux parties sont fausses." }],
     "La règle est \\((x, y) \\to (y, x)\\) : échange les coordonnées. En l'appliquant à B(4, 1), on obtient B' à (1, 4). L'ensemble se replie sur lui-même le long de y = x. L'énoncé est donc : <b>B' est à (1, 4), et l'ensemble a une symétrie linéaire par rapport à la droite y = x.</b>", { mode: "complete-new-diag", A: "1,1;4,1;1,3", Bimg: "1,4" });
-  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[1, 1], [4, 1], [1, 3]], fill: FIG_SHADE }], marks: [{ p: [1, 1], label: "A" }, { p: [4, 1], label: "B" }, { p: [1, 3], label: "C" }, { p: [1, 1], label: "A'" }], aria: "Un triangle ABC et l'image du sommet A sur une grille" });
+  qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[1, 1], [4, 1], [1, 3]], fill: FIG_SHADE }], marks: [{ p: [1, 1], label: "A" }, { p: [4, 1], label: "B" }, { p: [1, 3], label: "C" }, { p: [1, 1], label: "A'" }], aria: "Un triangle ABC et l'image du sommet A sur une grille" });
   return qf;
 }, ["Utilise l'image donnée A' pour confirmer la règle, puis applique la même règle à B.", "Après avoir complété l'image, traite le triangle et son image comme un seul ensemble et teste ses plis et ses tours."]);
 
@@ -1717,7 +1698,7 @@ E("u7-translation-set", 7, ["10.13"], 2, "gen", function () {
     var rule = hArrow + ", " + vArrow;
     var words = (dx > 0 ? "vers la droite " : "vers la gauche ") + fmtD(Math.abs(dx)) + " et " + (dy > 0 ? "vers le haut " : "vers le bas ") + fmtD(Math.abs(dy));
     var sol = "La règle est \\((x, y) \\to (x + (" + fmtD(dx) + "), y + (" + fmtD(dy) + "))\\), donc : \\[ \\begin{aligned} A' &= (" + fmtD(pts[0][0]) + (dx >= 0 ? " + " : " - ") + fmtD(Math.abs(dx)) + ", " + fmtD(pts[0][1]) + (dy >= 0 ? " + " : " - ") + fmtD(Math.abs(dy)) + ") = " + u7Coord(img[0]) + " \\\\ B' &= " + u7Coord(img[1]) + " \\\\ C' &= " + u7Coord(img[2]) + " \\end{aligned} \\] Les sommets images sont donc : <b>" + corrT + "</b>";
-    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+    var grid = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
       shapes: [{ pts: pts, fill: FIG_SHADE }],
       marks: [{ p: pts[0], label: "A" }, { p: pts[1], label: "B" }, { p: pts[2], label: "C" }],
       aria: "Un triangle ABC sur une grille" });
@@ -1735,7 +1716,7 @@ E("u7-translation-set", 7, ["10.13"], 2, "gen", function () {
     { t: "A' est à (0, 2), B' est à (3, 2), et C' est à (2, 4).", fb: "Exact." },
     [{ t: "A' est à (-4, 2), B' est à (-1, 2), et C' est à (-2, 4).", fb: "Ces images glissent dans le mauvais sens de gauche à droite." }, { t: "A' est à (0, 0), B' est à (3, 0), et C' est à (2, 2).", fb: "Ces images glissent dans le mauvais sens vers le haut ou le bas." }, { t: "A' est à (-1, 3), B' est à (2, 3), et C' est à (1, 5).", fb: "Ces images échangent les deux quantités de glissement." }],
     "Ajoute 2 à chaque abscisse et 1 à chaque ordonnée. Les sommets images sont donc : <b>A' est à (0, 2), B' est à (3, 2), et C' est à (2, 4).</b>", { mode: "translation-set", dx: 2, dy: 1, pts: "-2,1;1,1;0,3", img: "0,2;3,2;2,4" });
-  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[-2, 1], [1, 1], [0, 3]], fill: FIG_SHADE }], marks: [{ p: [-2, 1], label: "A" }, { p: [1, 1], label: "B" }, { p: [0, 3], label: "C" }], aria: "Un triangle ABC sur une grille" });
+  qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[-2, 1], [1, 1], [0, 3]], fill: FIG_SHADE }], marks: [{ p: [-2, 1], label: "A" }, { p: [1, 1], label: "B" }, { p: [0, 3], label: "C" }], aria: "Un triangle ABC sur une grille" });
   return qf;
 }, ["Compte les flèches dans chaque sens : les flèches vers la droite ou la gauche changent x, celles vers le haut ou le bas changent y.", "Applique le même glissement à chaque sommet; la forme ne tourne pas et ne se reflète pas."]);
 

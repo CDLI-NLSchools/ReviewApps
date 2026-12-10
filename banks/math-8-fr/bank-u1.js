@@ -67,11 +67,6 @@ function u1numLineSVG(lo,hi){
   for(var v=lo;v<=hi;v++){out+='<line x1="'+X(v)+'" y1="32" x2="'+X(v)+'" y2="44" stroke="'+FIG_INK+'" stroke-width="1.6"/>';out+=_txt(X(v),58,String(v),12,false);}
   return out+'</svg>';
 }
-function u1triFig(hyp,legV,base,labHyp,labV,labB,nora){
-  var o={L:["A","B","C"],side:[labHyp,labV,labB]};
-  if(nora!==undefined)o.nora=nora;
-  return triSVG(hyp,legV,base,o);
-}
 
 E("u1-square-of-number", 1, ["5.3"], 1, "gen", function(){
   var n=ri(3,25); var sq=n*n;
@@ -222,7 +217,7 @@ E("u1-pythag-model", 1, ["9.1"], 1, "gen", function(){
   var q=mcq("Un triangle rectangle a des cathètes de "+a+" "+punit+" et "+b+" "+punit+" et une hypoténuse de "+c+" "+punit+", comme montré. Quelle équation modélise le théorème de Pythagore pour ce triangle ?", {t:correct, fb:"Oui : les carrés des deux cathètes s'additionnent pour donner le carré de l'hypoténuse."}, opts,
     "Le théorème dit que les carrés des cathètes s'additionnent pour donner le carré de l'hypoténuse : \\[ \\begin{aligned} "+a+"^{2} + "+b+"^{2} &= "+(a*a)+" + "+(b*b)+" \\\\ &= "+(c*c)+" \\\\ &= "+c+"^{2} \\end{aligned} \\] L'équation qui modélise est <b>\\("+a+"^{2} + "+b+"^{2} = "+c+"^{2}\\)</b>.",
     {a:a, b:b, c:c});
-  q.figure=u1triFig(c,b,a,c+" "+punit,b+" "+punit,a+" "+punit);
+  q.figure=triSVG(c,b,a,{L:["A","B","C"],side:[c+" "+punit,b+" "+punit,a+" "+punit]});
   return q;
 }, ["L'hypoténuse est le côté le plus long, en face de l'angle droit.", "Mets chaque cathète au carré, additionne-les, et mets la somme égale au carré de l'hypoténuse."]);
 
@@ -234,7 +229,7 @@ E("u1-hypotenuse", 1, ["9.12"], 1, "gen", function(){
   var q=numq("Un triangle rectangle a des cathètes de "+a+" "+unit+" et "+b+" "+unit+", comme montré dans le diagramme. Trouve la longueur de l'hypoténuse, en "+unit+".", c, 0.01,
     "Utilise le théorème de Pythagore, avec l'hypoténuse comme inconnue : \\[ \\begin{aligned} c^{2} &= "+a+"^{2} + "+b+"^{2} \\\\ &= "+(a*a)+" + "+(b*b)+" \\\\ &= "+(c*c)+" \\\\ c &= "+c+" \\end{aligned} \\] L'hypoténuse est <b>"+c+" "+unit+"</b>.",
     {a:a, b:b, c:c});
-  q.figure=u1triFig(c,b,a,"?",b+" "+unit,a+" "+unit);
+  q.figure=triSVG(c,b,a,{L:["A","B","C"],side:["?",b+" "+unit,a+" "+unit]});
   return q;
 }, ["L'hypoténuse est en face de l'angle droit et se trouve à partir des deux cathètes.", "Mets les deux cathètes au carré et additionne, puis prends la racine carrée de la somme."]);
 
@@ -247,8 +242,8 @@ E("u1-missing-leg", 1, ["9.12"], 1, "gen", function(){
   var q=numq("Un triangle rectangle a une hypoténuse de "+c+" "+unit+" et une cathète de "+knownLeg+" "+unit+", comme montré dans le diagramme. Trouve la longueur de l'autre cathète, en "+unit+".", unknown, 0.01,
     "Réarrange le théorème pour trouver la cathète manquante : \\[ \\begin{aligned} b^{2} &= "+c+"^{2} - "+knownLeg+"^{2} \\\\ &= "+(c*c)+" - "+(knownLeg*knownLeg)+" \\\\ &= "+(unknown*unknown)+" \\\\ b &= "+unknown+" \\end{aligned} \\] L'autre cathète est <b>"+unknown+" "+unit+"</b>.",
     {a:a, b:b, c:c, known:known});
-  if(known==="a"){ q.figure=u1triFig(c,b,a,c+" "+unit,"?",a+" "+unit); }
-  else { q.figure=u1triFig(c,b,a,c+" "+unit,b+" "+unit,"?"); }
+  if(known==="a"){ q.figure=triSVG(c,b,a,{L:["A","B","C"],side:[c+" "+unit,"?",a+" "+unit]}); }
+  else { q.figure=triSVG(c,b,a,{L:["A","B","C"],side:[c+" "+unit,b+" "+unit,"?"]}); }
   return q;
 }, ["Une cathète manquante se trouve en soustrayant les carrés, pas en les additionnant.", "Mets l'hypoténuse au carré, soustrais le carré de la cathète connue, puis prends la racine carrée."]);
 
@@ -271,7 +266,7 @@ E("u1-is-right", 1, ["9.13"], 1, "gen", function(){
   var q=mcq("Un triangle a des côtés de "+a+" cm, "+b+" cm et "+c+" cm, comme montré. Est-ce un triangle rectangle ?", {t:ansTxt, fb:isRight?"Oui : "+(a*a)+" + "+(b*b)+" égale "+csq+".":"Exact : "+(a*a)+" + "+(b*b)+" donne "+sum+", pas "+csq+"."}, opts,
     "Teste le côté le plus long contre les deux autres : \\[ \\begin{aligned} "+a+"^{2} + "+b+"^{2} &= "+(a*a)+" + "+(b*b)+" \\\\ &= "+sum+" \\\\ "+c+"^{2} &= "+csq+" \\end{aligned} \\] "+(isRight?"Les deux valeurs sont égales, donc le triangle <b>est un triangle rectangle</b>.":"Les deux valeurs sont différentes, donc le triangle <b>n'est pas un triangle rectangle</b>."),
     {a:a, b:b, c:c, isRight:isRight});
-  q.figure=u1triFig(c,b,a,c+" cm",b+" cm",a+" cm",true);
+  q.figure=triSVG(c,b,a,{L:["A","B","C"],side:[c+" cm",b+" cm",a+" cm"],nora:true});
   return q;
 }, ["Mets les deux côtés les plus courts au carré et compare leur somme avec le carré du côté le plus long.", "Additionne d'abord les carrés des deux côtés les plus courts."]);
 
@@ -325,7 +320,7 @@ E("u1-ladder-context", 1, ["9.12"], 1, "gen", function(){
     var q=numq("Une échelle de "+lad+" m de long est appuyée contre un mur "+place+". Son pied est à "+foot+" m du mur, et le mur rencontre le sol à angle droit. À quelle hauteur sur le mur l'échelle arrive-t-elle, en mètres ?", height, 0.01,
       "L'échelle est l'hypoténuse : \\[ \\begin{aligned} h^{2} &= "+lad+"^{2} - "+foot+"^{2} \\\\ &= "+(lad*lad)+" - "+(foot*foot)+" \\\\ &= "+(height*height)+" \\\\ h &= "+height+" \\end{aligned} \\] L'échelle arrive à <b>"+height+" m</b> sur le mur.",
       {mode:"reach", foot:foot, height:height, lad:lad});
-    q.figure=u1triFig(lad,height,foot,lad+" m",height+" m",foot+" m");
+    q.figure=triSVG(lad,height,foot,{L:["A","B","C"],side:[lad+" m",height+" m",foot+" m"]});
     return q;
   }
   if(mode==="foot"){
@@ -334,7 +329,7 @@ E("u1-ladder-context", 1, ["9.12"], 1, "gen", function(){
     var q3=numq("Un câble de soutien de "+ld+" m de long va du haut d'un poteau à un point sur le sol plat. Le poteau mesure "+ht+" m de haut, et le poteau rencontre le sol à angle droit. À quelle distance de la base du poteau le câble est-il ancré, en mètres ?", ft, 0.01,
       "Le câble est l'hypoténuse : \\[ \\begin{aligned} f^{2} &= "+ld+"^{2} - "+ht+"^{2} \\\\ &= "+(ld*ld)+" - "+(ht*ht)+" \\\\ &= "+(ft*ft)+" \\\\ f &= "+ft+" \\end{aligned} \\] L'ancrage est à <b>"+ft+" m</b> de la base.",
       {mode:"foot", ft:ft, ht:ht, ld:ld});
-    q3.figure=u1triFig(ld,ht,ft,ld+" m",ht+" m","?");
+    q3.figure=triSVG(ld,ht,ft,{L:["A","B","C"],side:[ld+" m",ht+" m","?"]});
     return q3;
   }
   var tr2=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]);
@@ -342,7 +337,7 @@ E("u1-ladder-context", 1, ["9.12"], 1, "gen", function(){
   var q2=numq("Un quai de traversier se trouve à "+east+" km à l'est et "+north+" km au nord d'un port, en ligne droite sur l'eau libre, à angle droit avec les deux parties du trajet. Quelle est la distance en ligne droite du port au quai, en kilomètres ?", hyp, 0.01,
     "La ligne droite est l'hypoténuse : \\[ \\begin{aligned} d^{2} &= "+east+"^{2} + "+north+"^{2} \\\\ &= "+(east*east)+" + "+(north*north)+" \\\\ &= "+(hyp*hyp)+" \\\\ d &= "+hyp+" \\end{aligned} \\] La distance en ligne droite est <b>"+hyp+" km</b>.",
     {mode:"distance", east:east, north:north, hyp:hyp});
-  q2.figure=u1triFig(hyp,north,east,"?",north+" km",east+" km");
+  q2.figure=triSVG(hyp,north,east,{L:["A","B","C"],side:["?",north+" km",east+" km"]});
   return q2;
 }, ["Dessine la situation comme un triangle rectangle et marque l'hypoténuse.", "Décide si l'inconnue est une cathète (soustrais les carrés) ou l'hypoténuse (additionne les carrés)."]);
 

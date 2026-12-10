@@ -3161,6 +3161,7 @@ function bowtieSVG(){ /* AB parallel CD with diagonals AD and BC crossing at E; 
 function triSVG(a,b,c,o){
   o=o||{};o.L=o.L||["A","B","C"];
   var pts=triLayout(a,b,c),W=330,H=215;
+  if(o.rot)pts=_rotPts(pts,o.rot); /* o.rot degrees, stage 2A: triRotSVG folded in; see build-shell.py */
   var T=_fit(pts,W,H,42),P=pts.map(T);
   var body=triDraw(P,o);
   if(o.ext!==undefined&&o.ext!==null){ /* exterior angle at vertex o.ext: extend the side from the previous vertex through it */
@@ -3419,6 +3420,1018 @@ function figDimY(x,y1,y2,label,o){
   return s;
 }
 /* ============ figkit END ============ */
+
+/* ============ figmath BEGIN (snippets/figmath.js.txt) ============
+   Promoted math diagram builders, stage 2A (Dec 10, 2026;
+   help-drafts/diagram-builder-inventory.md math 1 to 22,
+   fig-promotion-stage2a.md). Injected and play-synced by
+   build-shell.py exactly like the figkit block above, so hosted,
+   local teacher and player banks all call the same builders. Edit
+   this snippet, never a built copy.
+
+   Preservation contract: each body is the canonical bank copy,
+   renamed, with baked language put through L9 (the French wording
+   is the French mirror's own where a mirror existed) and new
+   options added so that an old call emits the old bytes. The one
+   deliberate redraw in this block is the right-angle mark in
+   rightTriangleSceneSVG, named there. tests/fig-snapshot.js is the
+   proof tool.
+
+   Giveaway discipline, beside every builder: if the question asks
+   for a value, the figure must not print that value, a component of
+   it, or a derived step, unless reading it off the figure is the
+   assessed skill and the stem says so. New switches default to the
+   legacy drawing where live questions depend on it (number lines,
+   pie legends, relation graphs print their values, because those
+   questions are written to that); each such builder names the
+   switch that turns the values off. Builders that were already
+   safe by default (parabola tick values, grid numbers, chart value
+   labels) stay safe by default. Nothing validates geometry except
+   circleSVG's mode, where a typo used to draw the wrong segment. */
+
+/* _rotPts(pts, rotDeg): rotate points about their centroid, degrees
+   counterclockwise in math coordinates. Shell triSVG reads o.rot
+   through this (the old bank triRotSVG, folded in; o.ext keeps
+   working after rotation because the exterior extension is drawn
+   from the fitted points). chainTriSVG in math-2201 also calls it. */
+function _rotPts(pts, rotDeg) {
+  var G = [0, 0];
+  pts.forEach(function (p) { G[0] += p[0]; G[1] += p[1]; });
+  G = [G[0] / pts.length, G[1] / pts.length];
+  var th = (rotDeg || 0) * Math.PI / 180, cs = Math.cos(th), sn = Math.sin(th);
+  return pts.map(function (p) {
+    var dx = p[0] - G[0], dy = p[1] - G[1];
+    return [G[0] + dx * cs - dy * sn, G[1] + dx * sn + dy * cs];
+  });
+}
+
+function _parNum(v){var r=Math.round(v*10)/10;return (r===Math.round(r))?(""+Math.round(r)):(""+r);}
+
+/* parabolaSVG(a,b,c,o): y = a x^2 + b x + c, window chosen from
+   vertex, roots and intercept (the math-2201 copy, the superset).
+   o read: showTickValues (or legacy labels:"values"), grid (false
+   hides gridlines only; tick numbers are now separate), traj,
+   xrange [x0,x1], vline, hline, hlineLabel (true prints "h = v", a
+   string prints itself), marks [{x,y,label}], xLab, yLab, aria.
+   Safe default: no tick numbers, marks unlabelled unless the caller
+   labels them. Traps: a nonzero; tick steps from the span; xrange
+   sets x only; out-of-window marks dropped; traj assumes a downward
+   trajectory. Fixed 340 by 252. */
+function parabolaSVG(a,b,c,o){
+  o=o||{};
+  var W=340,H=252;
+  var showVals=o.showTickValues===true||o.labels==="values"; /* giveaway switch: tick numbers OFF unless asked; labels:"values" is the legacy spelling */
+  var mL=showVals?38:16,mR=14,mT=14,mB=o.xLab?36:26;
+  var iw=W-mL-mR,ih=H-mT-mB;
+  var f=function(x){return a*x*x+b*x+c;};
+  var hv=-b/(2*a),kv=f(hv);
+  var D=b*b-4*a*c,roots=[];
+  if(D>0.000001){var sq=Math.sqrt(D);roots=[(-b-sq)/(2*a),(-b+sq)/(2*a)];}
+  else if(D>=-0.000001){roots=[hv];}
+  var x0,x1,y0,y1;
+  if(o.traj){
+    x0=0;
+    var pr=roots.filter(function(r){return r>0;});
+    x1=pr.length?pr[0]*1.06:hv*2.2;
+    if(!(x1>0))x1=10;
+    y1=Math.max(kv,c,1)*1.14+0.5;
+    if(o.hline!==undefined)y1=Math.max(y1,o.hline*1.06);
+    y0=-0.07*y1;
+  }else if(o.xrange){
+    x0=o.xrange[0];x1=o.xrange[1];
+    var lo2=Math.min(kv,0,c),hi2=Math.max(kv,0,c),pd2=(hi2-lo2)*0.16+0.7;
+    y0=lo2-pd2;y1=hi2+pd2;
+  }else{
+    var xs=[hv,0].concat(roots);
+    var lo=Math.min.apply(null,xs),hi=Math.max.apply(null,xs),sp=Math.max(hi-lo,4);
+    x0=lo-sp*0.30-0.5;x1=hi+sp*0.30+0.5;
+    var lo3=Math.min(kv,0),hi3=Math.max(kv,0),sp3=Math.max(hi3-lo3,3);
+    if(c>=lo3-sp3*0.9-3&&c<=hi3+sp3*0.9+3){lo3=Math.min(lo3,c);hi3=Math.max(hi3,c);}
+    var pd3=(hi3-lo3)*0.16+0.7;
+    y0=lo3-pd3;y1=hi3+pd3;
+  }
+  function X(x){return mL+(x-x0)/(x1-x0)*iw;}
+  function Y(y){return mT+(y1-y)/(y1-y0)*ih;}
+  function stepFor(s){return s<=13?1:(s<=32?2:(s<=75?5:10));}
+  var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(o.aria||L9("Graph of a parabola","Graphique d'une parabole"))+'">';
+  var sx=stepFor(x1-x0),sy=stepFor(y1-y0),g;
+  for(g=Math.ceil(x0/sx)*sx;g<=x1+1e-9;g+=sx){
+    if(Math.abs(g)<1e-9)continue;
+    if(o.grid!==false)out+='<line x1="'+fmt(X(g),1)+'" y1="'+mT+'" x2="'+fmt(X(g),1)+'" y2="'+(mT+ih)+'" stroke="#d8e2dc" stroke-width="1"/>';
+    if(showVals)out+=_txt(X(g),mT+ih+13,_parNum(g),10.5,false);
+  }
+  for(g=Math.ceil(y0/sy)*sy;g<=y1+1e-9;g+=sy){
+    if(Math.abs(g)<1e-9)continue;
+    if(o.grid!==false)out+='<line x1="'+mL+'" y1="'+fmt(Y(g),1)+'" x2="'+(mL+iw)+'" y2="'+fmt(Y(g),1)+'" stroke="#d8e2dc" stroke-width="1"/>';
+    if(showVals)out+=_txt(mL-5,Y(g),_parNum(g),10.5,false,"end");
+  }
+  var yAx=(y0<0&&y1>0)?Y(0):(mT+ih),xAx=(x0<0&&x1>0)?X(0):mL;
+  out+='<line x1="'+mL+'" y1="'+fmt(yAx,1)+'" x2="'+(mL+iw)+'" y2="'+fmt(yAx,1)+'" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
+  out+='<polygon points="'+(mL+iw)+','+fmt(yAx,1)+' '+(mL+iw-8)+','+fmt(yAx-3.4,1)+' '+(mL+iw-8)+','+fmt(yAx+3.4,1)+'" fill="'+FIG_INK+'"/>';
+  out+='<line x1="'+fmt(xAx,1)+'" y1="'+mT+'" x2="'+fmt(xAx,1)+'" y2="'+(mT+ih)+'" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
+  out+='<polygon points="'+fmt(xAx,1)+','+mT+' '+fmt(xAx-3.4,1)+','+(mT+8)+' '+fmt(xAx+3.4,1)+','+(mT+8)+'" fill="'+FIG_INK+'"/>';
+  if(showVals&&(x0<0&&x1>0)&&(y0<0&&y1>0))out+=_txt(X(0)-7,Y(0)+12,"0",10.5,false);
+  if(o.vline!==undefined&&o.vline>x0&&o.vline<x1)
+    out+='<line x1="'+fmt(X(o.vline),1)+'" y1="'+mT+'" x2="'+fmt(X(o.vline),1)+'" y2="'+(mT+ih)+'" stroke="'+FIG_ALT+'" stroke-width="1.5" stroke-dasharray="6 4"/>';
+  if(o.hline!==undefined&&o.hline>y0&&o.hline<y1){
+    out+='<line x1="'+mL+'" y1="'+fmt(Y(o.hline),1)+'" x2="'+(mL+iw)+'" y2="'+fmt(Y(o.hline),1)+'" stroke="'+FIG_ALT+'" stroke-width="1.5" stroke-dasharray="6 4"/>';
+    if(o.hlineLabel)out+=_txt(mL+iw-2,Y(o.hline)-6,(typeof o.hlineLabel==="string")?o.hlineLabel:("h = "+_parNum(o.hline)),11.5,true,"end");
+  }
+  var d="",pen=false,i,x,y;
+  for(i=0;i<=90;i++){
+    x=x0+(x1-x0)*i/90;y=f(x);
+    if(y<y0||y>y1){pen=false;continue;}
+    d+=(pen?"L":"M")+fmt(X(x),1)+" "+fmt(Y(y),1);pen=true;
+  }
+  out+='<path d="'+d+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2.2"/>';
+  var marks=(o.marks||[]).slice();
+  if(o.traj&&c>0)marks.push({x:0,y:c});
+  marks.forEach(function(mk){
+    if(mk.x<x0||mk.x>x1||mk.y<y0||mk.y>y1)return;
+    out+='<circle cx="'+fmt(X(mk.x),1)+'" cy="'+fmt(Y(mk.y),1)+'" r="3.6" fill="'+FIG_ACC+'" stroke="#ffffff" stroke-width="1.2"/>';
+    if(mk.label)out+=_txt(X(mk.x),Y(mk.y)-13,mk.label,11.5,true);
+  });
+  if(o.xLab)out+=_txt(mL+iw,H-4,o.xLab,12,false,"end");
+  if(o.yLab)out+='<text x="13" y="'+fmt(mT+ih/2,1)+'" font-size="12" fill="'+FIG_INK+'" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 13 '+fmt(mT+ih/2,1)+')">'+o.yLab+'</text>';
+  return out+'</svg>';
+}
+
+/* parabolaVertexSVG(a,h,k,o): y = a(x-h)^2 + k without expanding by
+   hand at the call site, which is where that expansion slips. Same
+   options and defaults as parabolaSVG. It does not mark or label
+   the vertex: pass marks:[{x:h,y:k}] if the vertex may be shown. */
+function parabolaVertexSVG(a,h,k,o){return parabolaSVG(a,-2*a*h,a*h*h+k,o);}
+
+/* circleSVG(label, mode, o): one plain circle, centre dot, and a
+   radius ("r") or diameter ("d") segment carrying the caller's
+   label, units included. o: aria. Mode is guarded (stage 2A): the
+   bank copy tested ==="r" and drew a diameter for everything else,
+   so a typo silently drew the wrong segment; every live call passes
+   a literal "r" or "d", and anything else now throws instead of
+   drawing a wrong figure. Documented limit, no scale: the circle
+   is a fixed 66 units, so never two circles to compare and never a
+   measure-the-figure item. For chords and angles, circleGeomSVG. */
+function circleSVG(label, mode, o){
+  o=o||{};
+  if(mode!=="r"&&mode!=="radius"&&mode!=="d"&&mode!=="diameter")throw new Error("circleSVG mode must be \"r\" or \"d\", not "+JSON.stringify(mode));
+  var out='<svg viewBox="0 0 240 190" width="240" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(o.aria||L9("Circle diagram","Diagramme de cercle"))+'">';
+  out+='<circle cx="120" cy="88" r="66" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  out+='<circle cx="120" cy="88" r="2.6" fill="'+FIG_INK+'"/>';
+  if(mode==="r"||mode==="radius"){
+    out+='<line x1="120" y1="88" x2="186" y2="88" stroke="'+FIG_ACC+'" stroke-width="2"/>';
+    out+=_txt(153,74,label,12.5,false);
+  } else {
+    out+='<line x1="54" y1="88" x2="186" y2="88" stroke="'+FIG_ACC+'" stroke-width="2"/>';
+    out+=_txt(120,74,label,12.5,false);
+  }
+  return out+'</svg>';
+}
+
+function _figAngleArc(E,r,u,hx){
+  var sweep=(hx*u[1]>0)?1:0;
+  return '<path d="M '+fmt(E[0]+r*hx,1)+' '+fmt(E[1],1)+' A '+r+' '+r+' 0 0 '+sweep+' '+fmt(E[0]+r*u[0],1)+' '+fmt(E[1]+r*u[1],1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
+}
+
+function _figAngleLabel(E,r,u,hx,str){
+  var bx=hx+u[0],by=u[1],bl=Math.sqrt(bx*bx+by*by)||1;
+  return _txt(E[0]+(r+13)*bx/bl,E[1]+(r+13)*by/bl,str,12,false);
+}
+
+/* rightTriangleSceneSVG(o): ladder, ramp, rope and elevation scene,
+   drawn to scale from vert and ground; ground extended past both
+   ends, wall always on the right, angle always at the left foot.
+   o read: vert, ground, wallH, dashedVert, vertLabel, groundLabel,
+   slantLabel, angle (a text string, not degrees), sill {h,label},
+   nora, aria. o.slant is accepted and IGNORED, as it always was:
+   the slant is whatever vert and ground imply, so an inconsistent
+   hypotenuse disagrees with its own label; compute the legs from
+   the dealt values and let the label carry the hypotenuse.
+   Right-angle mark (stage 2A, deliberate change, Jason's Dec 8
+   ruling in spirit): the wall meets level ground at a right angle
+   in every scene this draws, and triDraw has marked that fact since
+   Dec 8 while this scene did not. All 36 live call sites were
+   audited first: every stem states a vertical member on level
+   ground or says "right triangle" outright, the asked angle is
+   always the foot angle, and none assesses recognizing the right
+   angle or measuring the wall angle, so the mark states a given,
+   never an answer. o.nora:true suppresses it for a question that
+   ever does assess that recognition. Labels are the caller's text:
+   pass "?" for the unknown, null to omit. */
+function rightTriangleSceneSVG(o){
+  var W=340,H=250,wallH=(o.wallH===undefined||o.wallH===null)?o.vert:o.wallH;
+  var T=_fit([[0,0],[o.ground,0],[o.ground,wallH],[o.ground,o.vert]],W,H,44);
+  var F=T([0,0]),B=T([o.ground,0]),TP=T([o.ground,o.vert]),WT=T([o.ground,wallH]);
+  var out=figLine(F[0]-22,F[1],B[0]+22,B[1],{w:2});
+  out+=figLine(B[0],B[1],WT[0],WT[1],{w:2.4,dash:o.dashedVert});
+  out+=figLine(F[0],F[1],TP[0],TP[1],{w:2});
+  if(!o.nora){ /* right-angle mark at the wall (stage 2A, the one deliberate redraw in this block; see the header note above) */
+    var rs=Math.min(11,0.2*Math.min(B[0]-F[0],B[1]-TP[1]));
+    if(rs>0)out+='<polyline class="ra" points="'+fmt(B[0]-rs,1)+","+fmt(B[1],1)+" "+fmt(B[0]-rs,1)+","+fmt(B[1]-rs,1)+" "+fmt(B[0],1)+","+fmt(B[1]-rs,1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="1.5"/>';
+  }
+  if(o.vertLabel)out+=_txt(B[0]-10,(B[1]+WT[1])/2,o.vertLabel,12,false,"end");
+  if(o.groundLabel)out+=_txt((F[0]+B[0])/2,F[1]+16,o.groundLabel,12,false);
+  if(o.slantLabel){
+    var C=[(F[0]+B[0]+TP[0])/3,(F[1]+B[1]+TP[1])/3],M=[(F[0]+TP[0])/2,(F[1]+TP[1])/2],off=_sideOff(F,TP,C,15);
+    out+=_txt(M[0]+off[0],M[1]+off[1],o.slantLabel,12,false);
+  }
+  if(o.angle){
+    var u=_vnorm(_vsub(TP,F));
+    out+=_figAngleArc(F,20,u,1)+_figAngleLabel(F,20,u,1,o.angle);
+  }
+  if(o.sill){
+    var sy=T([o.ground,o.sill.h])[1];
+    out+=figLine(B[0]-11,sy,B[0],sy,{w:2});
+    out+=_txt(B[0]-15,sy,o.sill.label,12,false,"end");
+  }
+  return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(o.aria||L9("Right triangle scene diagram","Figure de scène en triangle rectangle"))+'">'+out+'</svg>';
+}
+
+/* circleDir(from,to): direction in degrees, math convention, for
+   circleGeomSVG angle and right-mark specs. circlePt(deg): the
+   point on the unit circle at that angle, so authors stop doing
+   the trigonometry by hand. */
+function circlePt(deg){var a=deg*Math.PI/180;return [Math.cos(a),Math.sin(a)];}
+function circleDir(from, to) { return Math.atan2(to[1] - from[1], to[0] - from[0]) * 180 / Math.PI; }
+
+/* circleGeomSVG(spec): unit circle centred at the origin (O is
+   forced to [0,0]) with named points, chords, radii, tangents, a
+   perpendicular from the centre, right marks, angle arcs and side
+   labels, fitted before drawing. spec read: W, H, pts {A:[x,y]},
+   segs [[a,b,dashed]], tangentAt, tanExt, tangentSeg {at,to,back,
+   beyond}, perp [a,b] (names the midpoint M and marks the right
+   angle there), rightMarks [{v,a1,a2}], angles [{v,a1,a2,r,lr,
+   label}], sideLabs [{a,b,text,off}], ptOff {A:[dx,dy]}, aria.
+   Tangents are computed perpendicular to the radius and reflex
+   arcs work. Giveaway discipline is the caller's: right marks and
+   labels appear only when the spec asks, so a theorem-recall item
+   simply omits the mark. Traps: points are not checked to be on
+   the circle (use circlePt); every point is dotted and lettered;
+   angle r and lr are unit-circle units; a1 to a2 runs positive, so
+   swapping them draws the reflex angle; a right mark can be put on
+   an angle that is not right. */
+function circleGeomSVG(spec) {
+  var W = spec.W || 330, H = spec.H || 270, pad = 36;
+  var pts = {}; Object.keys(spec.pts).forEach(function (k) { pts[k] = spec.pts[k]; });
+  pts.O = [0, 0];
+  var fit = [[-1, -1], [1, 1]];
+  Object.keys(pts).forEach(function (k) { fit.push(pts[k]); });
+  var tanEnds = null;
+  if (spec.tangentAt) {
+    var T = pts[spec.tangentAt], th = Math.atan2(T[1], T[0]);
+    var td = [-Math.sin(th), Math.cos(th)], ext = spec.tanExt || 0.62;
+    tanEnds = [[T[0] - td[0] * ext, T[1] - td[1] * ext], [T[0] + td[0] * ext, T[1] + td[1] * ext]];
+    fit.push(tanEnds[0]); fit.push(tanEnds[1]);
+  }
+  var tanSegEnds = null;
+  if (spec.tangentSeg) {
+    var A0 = pts[spec.tangentSeg.at], B0 = pts[spec.tangentSeg.to];
+    var vx = B0[0] - A0[0], vy = B0[1] - A0[1];
+    tanSegEnds = [[A0[0] - vx * (spec.tangentSeg.back || 0.35), A0[1] - vy * (spec.tangentSeg.back || 0.35)],
+                  [A0[0] + vx * (spec.tangentSeg.beyond || 1.12), A0[1] + vy * (spec.tangentSeg.beyond || 1.12)]];
+    fit.push(tanSegEnds[0]); fit.push(tanSegEnds[1]);
+  }
+  var Mpt = null;
+  if (spec.perp) {
+    var PA = pts[spec.perp[0]], PB = pts[spec.perp[1]];
+    Mpt = [(PA[0] + PB[0]) / 2, (PA[1] + PB[1]) / 2]; pts.M = Mpt; fit.push(Mpt);
+  }
+  var xs = fit.map(function (p) { return p[0]; }), ys = fit.map(function (p) { return p[1]; });
+  var mnx = Math.min.apply(null, xs), mxx = Math.max.apply(null, xs), mny = Math.min.apply(null, ys), mxy = Math.max.apply(null, ys);
+  var sc = Math.min((W - 2 * pad) / Math.max(mxx - mnx, 0.01), (H - 2 * pad) / Math.max(mxy - mny, 0.01));
+  var cxm = (mnx + mxx) / 2, cym = (mny + mxy) / 2;
+  function S(p) { return [W / 2 + (p[0] - cxm) * sc, H / 2 - (p[1] - cym) * sc]; }
+  function seg(p, q, w, dash) {
+    return '<line x1="' + fmt(p[0], 1) + '" y1="' + fmt(p[1], 1) + '" x2="' + fmt(q[0], 1) + '" y2="' + fmt(q[1], 1) + '" stroke="' + FIG_INK + '" stroke-width="' + (w || 2) + '"' + (dash ? ' stroke-dasharray="5 4"' : '') + '/>';
+  }
+  function scrDir(deg) { var a = deg * Math.PI / 180; return [Math.cos(a), -Math.sin(a)]; }
+  function rightMark(vName, a1, a2) {
+    var V = S(pts[vName]), u = scrDir(a1), w = scrDir(a2), sz = 11;
+    var p1 = [V[0] + sz * u[0], V[1] + sz * u[1]], p2 = [V[0] + sz * (u[0] + w[0]), V[1] + sz * (u[1] + w[1])], p3 = [V[0] + sz * w[0], V[1] + sz * w[1]];
+    return '<polyline points="' + fmt(p1[0], 1) + ',' + fmt(p1[1], 1) + ' ' + fmt(p2[0], 1) + ',' + fmt(p2[1], 1) + ' ' + fmt(p3[0], 1) + ',' + fmt(p3[1], 1) + '" fill="none" stroke="' + FIG_INK + '" stroke-width="1.6"/>';
+  }
+  var out = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="'+(spec.aria||L9("Circle diagram","Diagramme du cercle"))+'">';
+  var Oc = S([0, 0]);
+  out += '<circle cx="' + fmt(Oc[0], 1) + '" cy="' + fmt(Oc[1], 1) + '" r="' + fmt(sc, 1) + '" fill="none" stroke="' + FIG_INK + '" stroke-width="2"/>';
+  if (tanEnds) out += seg(S(tanEnds[0]), S(tanEnds[1]), 2);
+  if (tanSegEnds) out += seg(S(tanSegEnds[0]), S(tanSegEnds[1]), 2);
+  (spec.segs || []).forEach(function (sg) { out += seg(S(pts[sg[0]]), S(pts[sg[1]]), 2, sg[2]); });
+  if (spec.perp) {
+    out += seg(Oc, S(Mpt), 2);
+    out += rightMark('M', circleDir(Mpt, pts.O), circleDir(Mpt, pts[spec.perp[0]]));
+  }
+  (spec.rightMarks || []).forEach(function (rm) { out += rightMark(rm.v, rm.a1, rm.a2); });
+  (spec.angles || []).forEach(function (an) {
+    var V = S(pts[an.v]), r = an.r * sc, d = ((an.a2 - an.a1) % 360 + 360) % 360; if (d === 0) d = 360;
+    var p1 = [V[0] + r * scrDir(an.a1)[0], V[1] + r * scrDir(an.a1)[1]], p2 = [V[0] + r * scrDir(an.a2)[0], V[1] + r * scrDir(an.a2)[1]];
+    out += '<path d="M ' + fmt(p1[0], 1) + ' ' + fmt(p1[1], 1) + ' A ' + fmt(r, 1) + ' ' + fmt(r, 1) + ' 0 ' + (d > 180 ? 1 : 0) + ' 0 ' + fmt(p2[0], 1) + ' ' + fmt(p2[1], 1) + '" fill="none" stroke="' + FIG_ACC + '" stroke-width="2"/>';
+    if (an.label) {
+      var mid = an.a1 + d / 2, lp = [V[0] + an.lr * sc * scrDir(mid)[0], V[1] + an.lr * sc * scrDir(mid)[1]];
+      out += figText(lp[0],lp[1],an.label,13);
+    }
+  });
+  (spec.sideLabs || []).forEach(function (sl) {
+    var A = S(pts[sl.a]), B = S(pts[sl.b]), Mx = (A[0] + B[0]) / 2, My = (A[1] + B[1]) / 2;
+    var dx = B[0] - A[0], dy = B[1] - A[1], L = Math.sqrt(dx * dx + dy * dy) || 1;
+    var nx = -dy / L, ny = dx / L, off = sl.off || 15;
+    if (nx * (Mx - Oc[0]) + ny * (My - Oc[1]) < 0) { nx = -nx; ny = -ny; }
+    out += figText(Mx + nx * off,My + ny * off,sl.text,12);
+  });
+  Object.keys(pts).forEach(function (k) {
+    var P = S(pts[k]);
+    out += '<circle cx="' + fmt(P[0], 1) + '" cy="' + fmt(P[1], 1) + '" r="2.6" fill="' + FIG_INK + '"/>';
+    var off;
+    if (spec.ptOff && spec.ptOff[k]) off = spec.ptOff[k];
+    else if (k === 'O') off = [13, 13];
+    else if (k === 'M') { var d = [pts.M[0] - 0, pts.M[1] - 0], dl = Math.sqrt(d[0] * d[0] + d[1] * d[1]) || 1; off = [-d[1] / dl * 15, d[0] / dl * 15]; if (off[0] > 0) { off[0] = -off[0]; off[1] = -off[1]; } }
+    else { var q = pts[k], ql = Math.sqrt(q[0] * q[0] + q[1] * q[1]) || 1; off = [q[0] / ql * 16, -q[1] / ql * 16]; }
+    out += figText(P[0] + off[0],P[1] + off[1],k,13);
+  });
+  return out + '</svg>';
+}
+
+/* relationGraphSVG(o): first-quadrant graph for linear relations
+   and data stories, gridlines at the labelled step only. o read:
+   xmax, ymax, xstep, ystep, xlab, ylab, lines [{pts,col,w,dash,
+   lab}], points [{x,y,col,lab}], showTickValues, aria. Tick
+   numbers print by default, as the live reading questions need;
+   showTickValues:false keeps the ticks and grid and drops the
+   numbers for a shape or slope-sign question. Traps: first
+   quadrant only, xmax and ymax required, nothing clipped, tick
+   labels are the raw loop value (whole-number steps, please),
+   line labels at the last point can collide. Fixed 360 by 302. */
+function relationGraphSVG(o) {
+  var W = 360, H = 302, x0 = 56, y0 = 256, x1 = 338, y1 = 28;
+  var sx = (x1 - x0) / o.xmax, sy = (y0 - y1) / o.ymax;
+  function X(v) { return fmt(x0 + v * sx, 1); }
+  function Y(v) { return fmt(y0 - v * sy, 1); }
+  var xs = o.xstep || (o.xmax <= 10 ? 1 : 2);
+  var ys = o.ystep || (o.ymax <= 12 ? 1 : (o.ymax <= 26 ? 2 : 5));
+  var s = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="'+(o.aria||L9("Graph of a linear relation","Graphique d\'une relation linéaire"))+'">';
+  var g;
+  for (g = xs; g < o.xmax; g += xs) s += '<line x1="' + X(g) + '" y1="' + y1 + '" x2="' + X(g) + '" y2="' + y0 + '" stroke="#dce8df" stroke-width="1"/>';
+  for (g = ys; g < o.ymax; g += ys) s += '<line x1="' + x0 + '" y1="' + Y(g) + '" x2="' + x1 + '" y2="' + Y(g) + '" stroke="#dce8df" stroke-width="1"/>';
+  (o.lines || []).forEach(function (L) {
+    var pts = L.pts.map(function (p) { return X(p[0]) + "," + Y(p[1]); }).join(" ");
+    s += '<polyline points="' + pts + '" fill="none" stroke="' + (L.col || FIG_INK) + '" stroke-width="' + (L.w || 2.5) + '"' + (L.dash ? ' stroke-dasharray="7 5"' : "") + '/>';
+    if (L.lab) { var lp = L.pts[L.pts.length - 1]; s += '<text x="' + fmt(x0 + lp[0] * sx - 4, 1) + '" y="' + fmt(y0 - lp[1] * sy - 10, 1) + '" font-size="12" font-weight="bold" fill="' + (L.col || FIG_INK) + '" text-anchor="end">' + L.lab + '</text>'; }
+  });
+  (o.points || []).forEach(function (P) {
+    s += '<circle cx="' + X(P.x) + '" cy="' + Y(P.y) + '" r="3.5" fill="' + (P.col || FIG_ACC) + '"/>';
+    if (P.lab) s += '<text x="' + fmt(x0 + P.x * sx + 8, 1) + '" y="' + fmt(y0 - P.y * sy - 8, 1) + '" font-size="12" fill="' + FIG_INK + '">' + P.lab + '</text>';
+  });
+  s += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x1 + '" y2="' + y0 + '" stroke="' + FIG_INK + '" stroke-width="2"/>';
+  s += '<polygon points="' + x1 + ',' + y0 + ' ' + (x1 - 9) + ',' + (y0 - 4) + ' ' + (x1 - 9) + ',' + (y0 + 4) + '" fill="' + FIG_INK + '"/>';
+  s += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x0 + '" y2="' + y1 + '" stroke="' + FIG_INK + '" stroke-width="2"/>';
+  s += '<polygon points="' + x0 + ',' + y1 + ' ' + (x0 - 4) + ',' + (y1 + 9) + ' ' + (x0 + 4) + ',' + (y1 + 9) + '" fill="' + FIG_INK + '"/>';
+  for (g = 0; g <= o.xmax; g += xs) s += '<line x1="' + X(g) + '" y1="' + y0 + '" x2="' + X(g) + '" y2="' + (y0 + 5) + '" stroke="' + FIG_INK + '" stroke-width="1.5"/>' + (o.showTickValues===false ? "" : '<text x="' + X(g) + '" y="' + (y0 + 20) + '" font-size="12" fill="' + FIG_INK + '" text-anchor="middle">' + g + '</text>');
+  for (g = ys; g <= o.ymax; g += ys) s += '<line x1="' + (x0 - 5) + '" y1="' + Y(g) + '" x2="' + x0 + '" y2="' + Y(g) + '" stroke="' + FIG_INK + '" stroke-width="1.5"/>' + (o.showTickValues===false ? "" : '<text x="' + (x0 - 10) + '" y="' + Y(g) + '" font-size="12" fill="' + FIG_INK + '" text-anchor="end" dominant-baseline="central">' + g + '</text>');
+  s += '<text x="' + x1 + '" y="' + (y0 + 38) + '" font-size="13" font-style="italic" fill="' + FIG_INK + '" text-anchor="end">' + (o.xlab || "x") + '</text>';
+  s += '<text x="' + fmt(x0 - 4, 1) + '" y="' + (y1 - 10) + '" font-size="13" font-style="italic" fill="' + FIG_INK + '" text-anchor="middle">' + (o.ylab || "y") + '</text>';
+  return s + '</svg>';
+}
+
+/* gridSVG(o): square-celled coordinate grid. o read: xMin, xMax,
+   yMin, yMax (any missing bound is fitted to the contents plus the
+   origin, one cell of padding), cell, aria, lines [{a,b,dash,w,
+   col}], shapes [{pts,fill,dash}], marks [{p,label,dx,dy}], labels
+   [{p,str,dx,dy,size,bold}], showTickValues. Axes are UNNUMBERED
+   by default: students count from the origin, which is what the
+   live coordinate questions assess; showTickValues:true numbers
+   them. Traps: both axes draw even when zero is outside stated
+   bounds; integer bounds; label offsets in pixels, positions in
+   grid units; no open circle, arrow or rotation arc. Size follows
+   the bounds, so a wide grid is a wide figure. */
+function gridSVG(o) {
+  if (o.xMin===undefined||o.xMax===undefined||o.yMin===undefined||o.yMax===undefined) {
+    /* auto bounds (stage 2A): only when a bound is missing, so a
+       stated-bounds call is byte for byte the bank builder. Bounds
+       cover every shape, line, mark and label point plus the
+       origin, padded by one cell, whole numbers. */
+    var _pts=[[0,0]];
+    (o.shapes||[]).forEach(function(sh){_pts=_pts.concat(sh.pts);});
+    (o.lines||[]).forEach(function(L){_pts.push(L.a,L.b);});
+    (o.marks||[]).forEach(function(mk){_pts.push(mk.p);});
+    (o.labels||[]).forEach(function(lb){_pts.push(lb.p);});
+    var _xs=_pts.map(function(p){return p[0];}), _ys=_pts.map(function(p){return p[1];});
+    if(o.xMin===undefined)o.xMin=Math.floor(Math.min.apply(null,_xs))-1;
+    if(o.xMax===undefined)o.xMax=Math.ceil(Math.max.apply(null,_xs))+1;
+    if(o.yMin===undefined)o.yMin=Math.floor(Math.min.apply(null,_ys))-1;
+    if(o.yMax===undefined)o.yMax=Math.ceil(Math.max.apply(null,_ys))+1;
+  }
+  var cell = o.cell || 24, W = (o.xMax - o.xMin) * cell + 40, H = (o.yMax - o.yMin) * cell + 40;
+  var ox = 20 - o.xMin * cell, oy = 20 + o.yMax * cell;
+  function X(x) { return ox + x * cell; } function Y(y) { return oy - y * cell; }
+  var s = "", x, y;
+  for (x = o.xMin; x <= o.xMax; x++) s += '<line x1="' + fmt(X(x), 1) + '" y1="' + fmt(Y(o.yMin), 1) + '" x2="' + fmt(X(x), 1) + '" y2="' + fmt(Y(o.yMax), 1) + '" stroke="#d7e0da" stroke-width="1"/>';
+  for (y = o.yMin; y <= o.yMax; y++) s += '<line x1="' + fmt(X(o.xMin), 1) + '" y1="' + fmt(Y(y), 1) + '" x2="' + fmt(X(o.xMax), 1) + '" y2="' + fmt(Y(y), 1) + '" stroke="#d7e0da" stroke-width="1"/>';
+  s += figLine(X(o.xMin),Y(0),X(o.xMax),Y(0),{dash:(false)?"6 4":null,w:2});
+  s += figLine(X(0),Y(o.yMin),X(0),Y(o.yMax),{dash:(false)?"6 4":null,w:2});
+  s += figText(X(o.xMax) - 6,Y(0) - 11,"x",13,true) + figText(X(0) + 11,Y(o.yMax) + 4,"y",13,true);
+  (o.lines || []).forEach(function (L) { s += figLine(X(L.a[0]),Y(L.a[1]),X(L.b[0]),Y(L.b[1]),{dash:(L.dash)?"6 4":null,w:L.w || 2,col:L.col}); });
+  (o.shapes || []).forEach(function (sh) { s += figPoly(sh.pts.map(function (p) { return [X(p[0]), Y(p[1])]; }),{fill:sh.fill,dash:(sh.dash)?"6 4":null}); });
+  (o.marks || []).forEach(function (mk) {
+    s += figDot(X(mk.p[0]),Y(mk.p[1]),3.2);
+    if (mk.label) s += figText(X(mk.p[0]) + (mk.dx || 10),Y(mk.p[1]) + (mk.dy || -10),mk.label,13,true);
+  });
+  (o.labels || []).forEach(function (lb) { s += figText(X(lb.p[0]) + (lb.dx || 0),Y(lb.p[1]) + (lb.dy || 0),lb.str,lb.size || 13,lb.bold); });
+  if (o.showTickValues) {
+    /* axis numbers, OFF by default (stage 2A): the live questions
+       count from the origin, and numbering the axes would change
+       what they assess. Opt in only where reading a numbered axis
+       is the skill. Zero is written once, below the x axis. */
+    for (x = o.xMin; x <= o.xMax; x++) s += figText(X(x), Y(0) + 13, "" + x, 10.5, false);
+    for (y = o.yMin; y <= o.yMax; y++) if (y !== 0) s += figText(X(0) - 7, Y(y), "" + y, 10.5, false, "end");
+  }
+  return figSVG(W,H,s,o.aria || L9("Diagram on a grid","Diagramme sur une grille"),{fixed:true});
+}
+
+/* Solids, true proportions, one scale factor per figure, hidden
+   edges dashed, and only the labels the caller supplies: a missing
+   label draws no segment either, so an unknown is not quietly
+   shown, and "?" is a label like any other. No dimension ever
+   prints itself.
+     cylinderSVG(r,h,rLab,hLab,o)      o.dLab draws a diameter
+                                        instead of the radius
+     squarePyramidSVG(bs,vh,{sLab,hLab,lLab})
+     coneSVG(r,vh,{rLab,hLab,lLab})
+     rectangularPrismSVG(a,b,c,aLab,bLab,cLab)  a front width,
+                                        b depth, c height
+     triangularPrismSVG(tb,th,L,tbLab,thLab,LLab)  isosceles front
+     sphereSVG(rLab,dLab)              dLab wins if both given
+   Traps: vh is always the VERTICAL height, even when the question
+   gives the slant, so the caller does the Pythagoras first or the
+   solid is too tall with the slant label on the wrong length; the
+   pyramid is square based only; the sphere is a fixed size with no
+   great-circle ellipse; labels are free text with units. True
+   proportions mean an integer unknown can be estimated by
+   measuring ratios, which honest diagrams inherently carry. The
+   fixed-picture u4cylSVG and u4boxSVG stay in their banks for now
+   and are not offered: routing their entries here is stage 2B. */
+
+function cylinderSVG(r,h,rLab,hLab,o){
+  o=o||{};
+  var W=330,H=215,s=Math.min((W-130)/(2*r),(H-76)/h);
+  if(!(s>0))s=10;
+  var rx=r*s,ry=Math.max(4,rx*0.30),bh=h*s,cx=148,topY=(H-bh)/2,botY=topY+bh,out="";
+  out+='<ellipse cx="'+fmt(cx,1)+'" cy="'+fmt(topY,1)+'" rx="'+fmt(rx,1)+'" ry="'+fmt(ry,1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  out+=figLine(cx-rx,topY,cx-rx,botY,{w:2})+figLine(cx+rx,topY,cx+rx,botY,{w:2});
+  out+='<path d="M '+fmt(cx-rx,1)+' '+fmt(botY,1)+' Q '+fmt(cx,1)+' '+fmt(botY+2*ry,1)+' '+fmt(cx+rx,1)+' '+fmt(botY,1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  out+='<path d="M '+fmt(cx-rx,1)+' '+fmt(botY,1)+' Q '+fmt(cx,1)+' '+fmt(botY-2*ry,1)+' '+fmt(cx+rx,1)+' '+fmt(botY,1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="1.3" stroke-dasharray="4 3"/>';
+  if(o.dLab){ /* diameter across the top ellipse (stage 2A, new): a diameter question shows the given number on the diameter instead of halving it onto a radius. Replaces the radius segment when both are passed. */
+    out+=figLine(cx-rx,topY,cx+rx,topY,{w:1.6});
+    out+=_txt(cx,topY-ry-8,o.dLab,12,false);
+  }else if(rLab){
+    var ex=cx+rx*0.707,ey=topY+ry*0.707;
+    out+=figLine(cx,topY,ex,ey,{w:1.6});
+    out+=_txt((cx+ex)/2+7,(topY+ey)/2-9,rLab,12,false);
+  }
+  if(hLab){
+    var dx=cx+rx+15;
+    out+=figLine(dx,topY,dx,botY,{w:1.3})+figLine(dx-4,topY,dx+4,topY,{w:1.3})+figLine(dx-4,botY,dx+4,botY,{w:1.3});
+    out+=_txt(dx+8,(topY+botY)/2,hLab,12,false,"start");
+  }
+  return figSVG(W,H,out,L9("Cylinder diagram","Diagramme de cylindre"),{fixed:true});
+}
+
+function squarePyramidSVG(bs,vh,o){
+  o=o||{};
+  var W=330,H=215,dxu=0.5,dyu=0.34;
+  var sc=Math.min((W-120)/(bs+bs*dxu),(H-88)/(vh+bs*dyu));
+  if(!(sc>0))sc=10;
+  var fw=bs*sc,dx=bs*sc*dxu,dy=-bs*sc*dyu,hh=vh*sc;
+  var totH=hh-dy/2,x0=(W-fw-dx)/2-12,yB=(H+totH)/2,yC=yB+dy/2;
+  var FL=[x0,yB],FR=[x0+fw,yB],BR=[x0+fw+dx,yB+dy],BL=[x0+dx,yB+dy];
+  var AP=[x0+fw/2+dx/2,yC-hh],out="";
+  out+=figLine(BL[0],BL[1],BR[0],BR[1],{w:1.4,dash:true})+figLine(FL[0],FL[1],BL[0],BL[1],{w:1.4,dash:true});
+  out+=figLine(FL[0],FL[1],FR[0],FR[1],{w:2})+figLine(FR[0],FR[1],BR[0],BR[1],{w:1.8});
+  out+=figLine(AP[0],AP[1],FL[0],FL[1],{w:2})+figLine(AP[0],AP[1],FR[0],FR[1],{w:2})+figLine(AP[0],AP[1],BR[0],BR[1],{w:1.8});
+  out+=figLine(AP[0],AP[1],BL[0],BL[1],{w:1.4,dash:true});
+  if(o.hLab){
+    out+=figLine(AP[0],AP[1],AP[0],yC,{w:1.4,dash:true});
+    out+=_txt(AP[0]+9,(AP[1]+yC)/2,o.hLab,12,false,"start");
+  }
+  if(o.lLab){
+    var MF=[x0+fw/2,yB];
+    out+=figLine(AP[0],AP[1],MF[0],MF[1],{w:1.4,dash:true});
+    out+=_txt((AP[0]+MF[0])/2+14,(AP[1]+MF[1])/2,o.lLab,12,false);
+  }
+  if(o.sLab)out+=_txt(x0+fw/2,yB+17,o.sLab,12,false);
+  return figSVG(W,H,out,L9("Square pyramid diagram","Diagramme de pyramide à base carrée"),{fixed:true});
+}
+
+function coneSVG(r,vh,o){
+  o=o||{};
+  var W=330,H=215,s=Math.min((W-140)/(2*r),(H-96)/Math.max(vh,0.001));
+  if(!(s>0))s=10;
+  var rx=r*s,bh=vh*s,cx=148,topY=(H-bh)/2-4,baseY=topY+bh,ry=Math.max(4,rx*0.28),out="";
+  out+=figLine(cx,topY,cx-rx,baseY,{w:2})+figLine(cx,topY,cx+rx,baseY,{w:2});
+  out+='<path d="M '+fmt(cx-rx,1)+' '+fmt(baseY,1)+' Q '+fmt(cx,1)+' '+fmt(baseY+2*ry,1)+' '+fmt(cx+rx,1)+' '+fmt(baseY,1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  out+='<path d="M '+fmt(cx-rx,1)+' '+fmt(baseY,1)+' Q '+fmt(cx,1)+' '+fmt(baseY-2*ry,1)+' '+fmt(cx+rx,1)+' '+fmt(baseY,1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="1.2" stroke-dasharray="4 3"/>';
+  if(o.hLab){
+    out+=figLine(cx,topY,cx,baseY,{w:1.4,dash:true});
+    out+=_txt(cx-8,(topY+baseY)/2,o.hLab,12,false,"end");
+  }
+  if(o.rLab){
+    out+=figLine(cx,baseY,cx+rx,baseY,{w:1.6});
+    out+=_txt(cx+rx/2,baseY+ry+13,o.rLab,12,false);
+  }
+  if(o.lLab){
+    out+=_txt(cx+rx/2+15,(topY+baseY)/2,o.lLab,12,false);
+  }
+  return figSVG(W,H,out,L9("Cone diagram","Diagramme de cône"),{fixed:true});
+}
+
+function rectangularPrismSVG(a,b,c,aLab,bLab,cLab){
+  var W=330,H=215,dxu=0.55,dyu=0.38;
+  var s=Math.min((W-120)/(a+b*dxu),(H-84)/(c+b*dyu));
+  if(!(s>0))s=10;
+  var fw=a*s,fh=c*s,dx=b*s*dxu,dy=-b*s*dyu;
+  var x0=(W-fw-dx)/2-14,yT=(H-fh-dy)/2,yB=yT+fh,out="";
+  var FBL=[x0,yB],FBR=[x0+fw,yB],FTR=[x0+fw,yT],FTL=[x0,yT];
+  var BBL=[x0+dx,yB+dy],BBR=[x0+fw+dx,yB+dy],BTR=[x0+fw+dx,yT+dy],BTL=[x0+dx,yT+dy];
+  out+=figLine(BTL[0],BTL[1],BTR[0],BTR[1],{w:1.6})+figLine(BTR[0],BTR[1],BBR[0],BBR[1],{w:1.6});
+  out+=figLine(BBL[0],BBL[1],BBR[0],BBR[1],{w:1.4,dash:true})+figLine(BBL[0],BBL[1],BTL[0],BTL[1],{w:1.4,dash:true});
+  out+=figLine(FBL[0],FBL[1],FBR[0],FBR[1],{w:2})+figLine(FBR[0],FBR[1],FTR[0],FTR[1],{w:2})+figLine(FTR[0],FTR[1],FTL[0],FTL[1],{w:2})+figLine(FTL[0],FTL[1],FBL[0],FBL[1],{w:2});
+  out+=figLine(FBR[0],FBR[1],BBR[0],BBR[1],{w:1.8})+figLine(FTR[0],FTR[1],BTR[0],BTR[1],{w:1.8})+figLine(FTL[0],FTL[1],BTL[0],BTL[1],{w:1.8});
+  out+=figLine(FBL[0],FBL[1],BBL[0],BBL[1],{w:1.4,dash:true});
+  if(aLab)out+=_txt(x0+fw/2,yB+17,aLab,12,false);
+  if(cLab)out+=_txt(x0-9,(yT+yB)/2,cLab,12,false,"end");
+  if(bLab)out+=_txt((FBR[0]+BBR[0])/2+5,(FBR[1]+BBR[1])/2+14,bLab,12,false);
+  return figSVG(W,H,out,L9("Rectangular prism diagram","Diagramme de prisme rectangulaire"),{fixed:true});
+}
+
+function triangularPrismSVG(tb,th,L,tbLab,thLab,LLab){
+  var W=330,H=215,dxu=0.55,dyu=0.38;
+  var s=Math.min((W-120)/(tb+L*dxu),(H-84)/(th+L*dyu));
+  if(!(s>0))s=10;
+  var fw=tb*s,fh=th*s,dx=L*s*dxu,dy=-L*s*dyu;
+  var x0=(W-fw-dx)/2-14,yB=(H-fh-dy)/2+fh,yT=yB-fh,out="";
+  var FBL=[x0,yB],FBR=[x0+fw,yB],FA=[x0+fw/2,yT];
+  var BBL=[x0+dx,yB+dy],BBR=[x0+fw+dx,yB+dy],BA=[x0+fw/2+dx,yT+dy];
+  out+=figLine(BBL[0],BBL[1],BBR[0],BBR[1],{w:1.4,dash:true})+figLine(BBR[0],BBR[1],BA[0],BA[1],{w:1.6})+figLine(BA[0],BA[1],BBL[0],BBL[1],{w:1.4,dash:true});
+  out+=figLine(FBL[0],FBL[1],FBR[0],FBR[1],{w:2})+figLine(FBR[0],FBR[1],FA[0],FA[1],{w:2})+figLine(FA[0],FA[1],FBL[0],FBL[1],{w:2});
+  out+=figLine(FBR[0],FBR[1],BBR[0],BBR[1],{w:1.8})+figLine(FA[0],FA[1],BA[0],BA[1],{w:1.8});
+  out+=figLine(FBL[0],FBL[1],BBL[0],BBL[1],{w:1.4,dash:true});
+  if(thLab){
+    out+=figLine(FA[0],FA[1],FA[0],yB,{w:1.4,dash:true});
+    out+=_txt(FA[0]-8,(yT+yB)/2,thLab,12,false,"end");
+  }
+  if(tbLab)out+=_txt(x0+fw/2,yB+17,tbLab,12,false);
+  if(LLab)out+=_txt((FBR[0]+BBR[0])/2+5,(FBR[1]+BBR[1])/2+14,LLab,12,false);
+  return figSVG(W,H,out,L9("Triangular prism diagram","Diagramme de prisme triangulaire"),{fixed:true});
+}
+
+function sphereSVG(rLab,dLab){
+  var W=330,H=215,cx=165,cy=107,R=76,out="";
+  out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  if(dLab){
+    out+=figLine(cx-R,cy,cx+R,cy,{w:1.6});
+    out+=_txt(cx,cy-11,dLab,12,false);
+  }else if(rLab){
+    var ex=cx+R*0.707,ey=cy-R*0.707;
+    out+=figLine(cx,cy,ex,ey,{w:1.6});
+    out+=_txt((cx+ex)/2+3,(cy+ey)/2-10,rLab,12,false);
+  }
+  return figSVG(W,H,out,L9("Sphere diagram","Diagramme de sphère"),{fixed:true});
+}
+
+/* numberLineSVG(lo,hi,marks,missing,o): ticks from lo to hi, dots
+   with pointers on the marked values, missing replaced by "?".
+   o read: step (default 1; 0.5, 0.25 and the like for rational
+   lines), hideValues [v,...] (more "?" ticks), labelledValues
+   [v,...] (only these ticks carry numbers, for counting from
+   reference points), aria. Legacy default prints every number,
+   which answers a mark-the-integer question by label matching:
+   pass the marked value as missing, or labelledValues, where
+   counting is the assessed skill. Traps: a span over about 16
+   steps crowds; marks are bare numbers with no letters; missing
+   and the value lists compare exactly, so use the same arithmetic
+   that dealt the value. */
+function numberLineSVG(lo, hi, marks, missing, o) {
+  o = o || {}; var step = o.step || 1;
+  var W = 340, H = 76, x0 = 28, x1 = 312, y = 34;
+  function X(v) { return x0 + (v - lo) / (hi - lo) * (x1 - x0); }
+  var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + (o.aria || L9("Number line from " + lo + " to " + hi, "Droite numérique de " + lo + " à " + hi)) + '">';
+  out += '<line x1="' + (x0 - 8) + '" y1="' + y + '" x2="' + (x1 + 8) + '" y2="' + y + '" stroke="' + FIG_INK + '" stroke-width="2"/>';
+  var nSteps = Math.round((hi - lo) / step);
+  for (var i2 = 0; i2 <= nSteps; i2++) {
+    var v = lo + i2 * step;
+    if (step !== 1) v = Math.round(v * 1e10) / 1e10;
+    out += '<line x1="' + X(v) + '" y1="' + (y - 6) + '" x2="' + X(v) + '" y2="' + (y + 6) + '" stroke="' + FIG_INK + '" stroke-width="1.6"/>';
+    var hid = (v === missing) || (o.hideValues && o.hideValues.indexOf(v) >= 0);
+    if (o.labelledValues && o.labelledValues.indexOf(v) < 0 && !hid) continue;
+    out += _txt(X(v), y + 24, (hid ? "?" : String(v)), 12, false);
+  }
+  (marks || []).forEach(function (m) {
+    out += '<circle cx="' + X(m) + '" cy="' + y + '" r="5" fill="' + FIG_ACC + '" stroke="' + FIG_INK + '" stroke-width="1.4"/>';
+    out += '<polygon points="' + (X(m) - 4.5) + ',' + (y - 16) + ' ' + (X(m) + 4.5) + ',' + (y - 16) + ' ' + X(m) + ',' + (y - 8) + '" fill="' + FIG_ACC + '"/>';
+  });
+  return out + '</svg>';
+}
+
+function chartX(i, n) { return 58 + i * (258 / Math.max(n - 1, 1)); }
+
+function chartY(v, yMax) { return 186 - (v / yMax) * 148; }
+
+/* chartNiceMax(v): a round axis ceiling with headroom. chartX and
+   chartY are the shared categorical frame coordinates, exported
+   because bank histograms and scatter plots sit on chartFrame. */
+function chartNiceMax(v) { var m = Math.ceil(v * 1.25); return Math.max(10, Math.ceil(m / 10) * 10); }
+
+/* chartFrame(yMax,yTitle,xTitle,o): the shared categorical frame,
+   an OPEN svg tag plus gridlines, ticks and titles; the caller
+   draws its marks and closes the tag. o read: aria, tickCount
+   (intervals; default 2, the legacy three ticks). */
+function chartFrame(yMax, yTitle, xTitle, o) {
+  o = o || {};
+  var s = '<svg viewBox="0 0 340 232" width="340" height="232" xmlns="http://www.w3.org/2000/svg" role="img"' + (o.aria ? ' aria-label="' + figEsc(o.aria) + '"' : "") + '>';
+  var ticks = [0, yMax / 2, yMax];
+  if (o.tickCount && o.tickCount !== 2) { ticks = []; for (var ti = 0; ti <= o.tickCount; ti++) ticks.push(yMax * ti / o.tickCount); }
+  for (var i = 0; i < ticks.length; i++) {
+    var y = chartY(ticks[i], yMax);
+    s += '<line x1="52" y1="' + fmt(y, 1) + '" x2="322" y2="' + fmt(y, 1) + '" stroke="' + FIG_SHADE + '" stroke-width="1"/>';
+    s += _txt(46, y, fmt(ticks[i]), 11, false, "end");
+  }
+  s += '<line x1="52" y1="30" x2="52" y2="186" stroke="' + FIG_INK + '" stroke-width="2"/>';
+  s += '<line x1="52" y1="186" x2="322" y2="186" stroke="' + FIG_INK + '" stroke-width="2"/>';
+  s += _txt(20, 108, yTitle, 11, true);
+  if (xTitle) s += _txt(187, 224, xTitle, 11, true);
+  return s;
+}
+
+function categoryLineSVG(labels, vals, yMax, yTitle, xTitle, o) {
+  var s = chartFrame(yMax, yTitle, xTitle, o), pts = "";
+  for (var i = 0; i < vals.length; i++) {
+    var x = chartX(i, vals.length), y = chartY(vals[i], yMax);
+    pts += fmt(x, 1) + "," + fmt(y, 1) + " ";
+    s += "";
+  }
+  s += '<polyline points="' + pts + '" fill="none" stroke="' + FIG_ACC + '" stroke-width="2.5"/>';
+  for (var j = 0; j < vals.length; j++) {
+    var x2 = chartX(j, vals.length), y2 = chartY(vals[j], yMax);
+    s += '<circle cx="' + fmt(x2, 1) + '" cy="' + fmt(y2, 1) + '" r="4" fill="' + FIG_INK + '"/>';
+    s += _txt(x2, 202, labels[j], 11, false);
+  }
+  return s + "</svg>";
+}
+
+/* categoryLineSVG(labels,vals,yMax,yTitle,xTitle,o) and
+   barChartSVG(labels,vals,yMax,yTitle,xTitle,base,o), above and
+   below: categorical charts on the shared frame. o read: aria,
+   tickCount (intervals). No value labels ever: three y ticks by
+   default, so a value between ticks cannot be read exactly and the
+   question must be written to that, or tickCount raised on
+   purpose. barChartSVG's base draws a truncated axis on purpose,
+   for misleading-graph questions, ticks relabelled to match.
+   Traps: yMax is the caller's job (chartNiceMax) and values above
+   it draw through the top; the y title is horizontal at x 20, so
+   anything longer than a short unit runs off the left; category
+   labels do not wrap; line points spread edge to edge; no
+   negatives. Legacy calls carry no aria label, only role="img";
+   new calls should pass o.aria. */
+function barChartSVG(labels, vals, yMax, yTitle, xTitle, base, o) {
+  if (base && typeof base === "object") { o = base; base = 0; }
+  o = o || {};
+  base = base || 0;
+  var s = '<svg viewBox="0 0 340 232" width="340" height="232" xmlns="http://www.w3.org/2000/svg" role="img"' + (o.aria ? ' aria-label="' + figEsc(o.aria) + '"' : "") + '>';
+  var ticks = [base, base + (yMax - base) / 2, yMax], i, y;
+  if (o.tickCount && o.tickCount !== 2) { ticks = []; for (var ti = 0; ti <= o.tickCount; ti++) ticks.push(base + (yMax - base) * ti / o.tickCount); }
+  for (i = 0; i < ticks.length; i++) {
+    y = 186 - ((ticks[i] - base) / (yMax - base)) * 148;
+    s += '<line x1="52" y1="' + fmt(y, 1) + '" x2="322" y2="' + fmt(y, 1) + '" stroke="' + FIG_SHADE + '" stroke-width="1"/>';
+    s += _txt(46, y, fmt(ticks[i]), 11, false, "end");
+  }
+  s += '<line x1="52" y1="30" x2="52" y2="186" stroke="' + FIG_INK + '" stroke-width="2"/>';
+  s += '<line x1="52" y1="186" x2="322" y2="186" stroke="' + FIG_INK + '" stroke-width="2"/>';
+  s += _txt(20, 108, yTitle, 11, true);
+  if (xTitle) s += _txt(187, 224, xTitle, 11, true);
+  var bw = 258 / vals.length;
+  for (i = 0; i < vals.length; i++) {
+    var bx = 58 + i * bw + bw * 0.18, bwid = bw * 0.64;
+    var by = 186 - ((vals[i] - base) / (yMax - base)) * 148;
+    s += '<rect x="' + fmt(bx, 1) + '" y="' + fmt(by, 1) + '" width="' + fmt(bwid, 1) + '" height="' + fmt(186 - by, 1) + '" fill="' + FIG_SHADE + '" stroke="' + FIG_INK + '" stroke-width="2"/>';
+    s += _txt(bx + bwid / 2, 202, labels[i], 11, false);
+  }
+  return s + "</svg>";
+}
+
+function _piePt(cx,cy,r,deg){var t=deg*Math.PI/180;return [cx+r*Math.sin(t), cy-r*Math.cos(t)];}
+
+/* pieChartSVG(cats, angleLabels, o): circle graph from
+   [{name,pct,ang}], sectors from the top clockwise, lettered with
+   a legend, or labelled with central angles and no legend. ang is
+   derived from pct when missing (stage 2A); up to eight categories
+   letter and colour distinctly and the legend grows the figure.
+   o read: showPercentages (false drops every legend percentage),
+   hidePercentage (an index, a name, or a list of either: those
+   legend entries print "?%"), aria. The legend percentages are the
+   giveaway: legacy default prints them all, as the live
+   percent-read questions need, so a missing-sector or
+   find-the-percentage question must hide the asked one. Traps:
+   percentages trusted to sum to 100; a single 100 percent sector
+   draws nothing; a supplied ang that disagrees with pct prints as
+   supplied. */
+function pieChartSVG(cats, angleLabels, o){
+  o=o||{};
+  var cx=92, cy=92, R=68;
+  var fills=[FIG_SHADE,"#ffffff","#8fb8a0","#e6ddcb","#c9d6e8","#e8cdb8","#b9c4a8","#d9c9e0"];
+  var PH=(cats.length>4&&!angleLabels)?Math.max(190,42+(cats.length-1)*34+22):190;
+  var out='<svg viewBox="0 0 330 '+PH+'" width="330" height="'+PH+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(o.aria||L9("Circle graph","Diagramme circulaire"))+'">';
+  var start=0, letters=["A","B","C","D","E","F","G","H"];
+  cats.forEach(function(c,i){
+    var sweep=c.pct*3.6, end=start+sweep;
+    var p1=_piePt(cx,cy,R,start), p2=_piePt(cx,cy,R,end);
+    var large=sweep>180?1:0;
+    out+='<path d="M '+cx+' '+cy+' L '+fmt(p1[0],1)+' '+fmt(p1[1],1)+' A '+R+' '+R+' 0 '+large+' 1 '+fmt(p2[0],1)+' '+fmt(p2[1],1)+' Z" fill="'+fills[i%fills.length]+'" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
+    var mid=_piePt(cx,cy,42,(start+end)/2);
+    out+=_txt(mid[0],mid[1],angleLabels?((c.ang!==undefined&&c.ang!==null)?String(c.ang):_parNum(c.pct*3.6))+"°":letters[i],13,true);
+    start=end;
+  });
+  if(!angleLabels){
+    cats.forEach(function(c,i){
+      var y=42+i*34;
+      out+='<rect x="196" y="'+(y-9)+'" width="12" height="12" fill="'+fills[i%fills.length]+'" stroke="'+FIG_INK+'" stroke-width="1.2"/>';
+      var _hide=(o.hidePercentage===i||o.hidePercentage===c.name||(Array.isArray(o.hidePercentage)&&(o.hidePercentage.indexOf(i)>=0||o.hidePercentage.indexOf(c.name)>=0)));
+      out+='<text x="214" y="'+(y+1)+'" font-size="12.5" fill="'+FIG_INK+'">'+letters[i]+" = "+c.name+(o.showPercentages===false?"":(" "+(_hide?"?":c.pct)+L9("%"," %")))+"</text>";
+    });
+  }
+  return out+'</svg>';
+}
+
+function _chartStep(span){return span<=13?1:(span<=32?2:(span<=75?5:(span<=160?10:(span<=320?25:50))));}
+
+/* dotPlotSVG(data,o): one or more data sets on a shared numbered
+   axis. o read: rows [{label,data}], band [lo,hi], mean,
+   meanLabel, showMeanValue, aria. o.mean draws the dashed mean
+   line AND, legacy behaviour, prints "mean = v": the two live
+   calls give the mean in the stem. meanLabel:false (or
+   showMeanValue:false) keeps the line and drops the value, and a
+   string meanLabel prints itself; never pass a bare mean on a
+   question that asks for the mean. Traps: stacking by exact value
+   equality; row labels longer than about four characters clip;
+   the padded axis can tick below zero for count data. */
+function dotPlotSVG(data,o){
+  o=o||{};
+  var rows=o.rows||[{label:"",data:data}];
+  var all=[];rows.forEach(function(r){all=all.concat(r.data);});
+  if(o.band){all.push(o.band[0],o.band[1]);}
+  if(o.mean!==undefined)all.push(o.mean);
+  var mn=Math.min.apply(null,all),mx=Math.max.apply(null,all);
+  var step=_chartStep(Math.max(mx-mn,1));
+  var pad=step*0.55,x0=mn-pad,x1=mx+pad;
+  if(x1<=x0)x1=x0+step;
+  var W=340,mL=30,mR=16,iw=W-mL-mR;
+  function X(v){return mL+(v-x0)/(x1-x0)*iw;}
+  var mTop=(o.mean!==undefined)?17:6;
+  var counts=rows.map(function(r){
+    var c={},mxst=0;
+    r.data.forEach(function(v){c[v]=(c[v]||0)+1;if(c[v]>mxst)mxst=c[v];});
+    return {c:c,mx:mxst};
+  });
+  var rowH=counts.map(function(cc){return cc.mx*10.5+30;});
+  var H=mTop+rowH.reduce(function(s,h){return s+h;},0)+4;
+  var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(o.aria||L9("Dot plot of a data set","Diagramme à points d'un ensemble de données"))+'">';
+  var t,lastAxisY=0;
+  for(t=Math.ceil(x0/step)*step;t<=x1+1e-9;t+=step){
+    out+='<line x1="'+fmt(X(t),1)+'" y1="'+mTop+'" x2="'+fmt(X(t),1)+'" y2="'+(H-24)+'" stroke="#d8e2dc" stroke-width="1"/>';
+  }
+  var yCursor=mTop;
+  rows.forEach(function(r,ri2){
+    var cc=counts[ri2],stackH=cc.mx*10.5,axisY=yCursor+stackH+8;
+    lastAxisY=axisY;
+    if(o.band&&ri2===0){
+      out+='<rect x="'+fmt(X(o.band[0]),1)+'" y="'+(mTop-2)+'" width="'+fmt(X(o.band[1])-X(o.band[0]),1)+'" height="'+(axisY-mTop+2)+'" fill="'+FIG_SHADE+'"/>';
+      out+='<line x1="'+fmt(X(o.band[0]),1)+'" y1="'+(mTop-2)+'" x2="'+fmt(X(o.band[0]),1)+'" y2="'+axisY+'" stroke="#7d8a82" stroke-width="1.5" stroke-dasharray="5 4"/>';
+      out+='<line x1="'+fmt(X(o.band[1]),1)+'" y1="'+(mTop-2)+'" x2="'+fmt(X(o.band[1]),1)+'" y2="'+axisY+'" stroke="#7d8a82" stroke-width="1.5" stroke-dasharray="5 4"/>';
+    }
+    var seen={};
+    r.data.forEach(function(v){
+      seen[v]=(seen[v]||0)+1;
+      var cy=axisY-6-(seen[v]-1)*10.5;
+      out+='<circle cx="'+fmt(X(v),1)+'" cy="'+fmt(cy,1)+'" r="4.2" fill="'+FIG_ACC+'" stroke="#ffffff" stroke-width="1.2"/>';
+    });
+    out+='<line x1="'+mL+'" y1="'+axisY+'" x2="'+(mL+iw)+'" y2="'+axisY+'" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
+    out+='<polygon points="'+(mL+iw)+','+axisY+' '+(mL+iw-8)+','+(axisY-3.4)+' '+(mL+iw-8)+','+(axisY+3.4)+'" fill="'+FIG_INK+'"/>';
+    if(r.label)out+=_txt(2,axisY-stackH/2-3,r.label,12.5,true,"start");
+    yCursor=axisY+22;
+  });
+  for(t=Math.ceil(x0/step)*step;t<=x1+1e-9;t+=step){
+    out+=_txt(X(t),lastAxisY+13,_parNum(t),10.5,false);
+  }
+  if(o.mean!==undefined){
+    out+='<line x1="'+fmt(X(o.mean),1)+'" y1="'+(mTop-4)+'" x2="'+fmt(X(o.mean),1)+'" y2="'+lastAxisY+'" stroke="'+FIG_ALT+'" stroke-width="1.5" stroke-dasharray="6 4"/>';
+    if(o.meanLabel!==false&&o.showMeanValue!==false)out+=_txt(X(o.mean),8,(typeof o.meanLabel==="string")?o.meanLabel:(L9("mean = ","moyenne = ")+_parNum(o.mean)),10.5,false);
+  }
+  return out+'</svg>';
+}
+
+/* venn2SVG(aO,both,bO,none,lA,lB,mark,o): two sets in a universal
+   rectangle, a caller value in each region or a star in one.
+   Regions blank on null or undefined (the bank copy printed the
+   word undefined; stage 2A treats both as blank, and no live call
+   passed undefined). mark takes a region name, "aOnly", "both",
+   "bOnly" or "none" (the bank keys Aonly, Bonly and neither also
+   work), or the legacy pixel pair. o read: aria. Colours are the
+   legacy blues and orange, kept byte for byte rather than moved to
+   the house palette in a preservation pass. Traps: circles fixed
+   and equal whatever the counts; set labels placed for one or two
+   characters; no three-set version. A missing region is the
+   caller's "?", never computed here. */
+function venn2SVG(aO,both,bO,none,lA,lB,mark,o){
+  o=o||{};
+  if(typeof mark==="string")mark={aOnly:[66,80],Aonly:[66,80],both:[110,80],bOnly:[154,80],Bonly:[154,80],none:[196,132],neither:[196,132]}[mark]||null;
+  var s="<svg viewBox='0 0 220 150' width='220' height='150' xmlns='http://www.w3.org/2000/svg'"+(o.aria?" role='img' aria-label='"+figEsc(o.aria)+"'":"")+">"
+  +"<rect x='4' y='4' width='212' height='142' fill='none' stroke='#888'/>"
+  +"<circle cx='84' cy='74' r='44' fill='#3a7bd5' fill-opacity='0.22' stroke='#3a7bd5'/>"
+  +"<circle cx='136' cy='74' r='44' fill='#e67e22' fill-opacity='0.22' stroke='#e67e22'/>"
+  +"<text x='14' y='20' font-size='12' fill='#666'>U</text>"
+  +"<text x='52' y='38' font-size='13' font-weight='bold' fill='#2c5f9e'>"+lA+"</text>"
+  +"<text x='146' y='38' font-size='13' font-weight='bold' fill='#b35c14'>"+lB+"</text>";
+  if(aO!==null&&aO!==undefined)s+="<text x='66' y='79' font-size='14' text-anchor='middle'>"+aO+"</text>";
+  if(both!==null&&both!==undefined)s+="<text x='110' y='79' font-size='14' text-anchor='middle'>"+both+"</text>";
+  if(bO!==null&&bO!==undefined)s+="<text x='154' y='79' font-size='14' text-anchor='middle'>"+bO+"</text>";
+  if(none!==null&&none!==undefined)s+="<text x='206' y='136' font-size='14' text-anchor='end'>"+none+"</text>";
+  if(mark)s+="<text x='"+mark[0]+"' y='"+mark[1]+"' font-size='17' text-anchor='middle' fill='#c0392b'>★</text>";
+  return s+"</svg>";
+}
+
+/* protractorSVG(deg, mirror, o): semicircular protractor, ticks
+   every 5 degrees, numbers every 10, one arm on zero, the ray at
+   the true angle; mirror flips zero to the left with the numbers
+   still reading correctly. The aria label withholds the angle.
+   Traps: ONE scale, so the wrong-scale misconception cannot be
+   shown; vertex always at the centre and one arm on zero, so no
+   measure-by-subtraction; angles off a multiple of 5 fall between
+   ticks; 9 point numbers are small on paper. */
+function protractorSVG(deg, mirror, o) {
+  o = o || {};
+  var cx = 160, cy = 178, R = 128;
+  function P(r, aDeg) { var a = aDeg * Math.PI / 180, dx = Math.cos(a) * (mirror ? -1 : 1); return [cx + dx * r, cy - Math.sin(a) * r]; }
+  var out = '<svg viewBox="0 0 320 196" width="320" height="196" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + (o.aria || L9("Protractor measuring an angle", "Rapporteur qui mesure un angle")) + '">';
+  var p0 = P(R, 0), p180 = P(R, 180);
+  out += '<path d="M ' + fmt(p0[0], 1) + ' ' + fmt(p0[1], 1) + ' A ' + R + ' ' + R + ' 0 0 ' + (mirror ? 1 : 0) + ' ' + fmt(p180[0], 1) + ' ' + fmt(p180[1], 1) + ' Z" fill="' + FIG_SHADE + '" fill-opacity="0.35" stroke="' + FIG_INK + '" stroke-width="1.8"/>';
+  for (var t = 0; t <= 180; t += 5) { var len = t % 10 === 0 ? 13 : 8, pa = P(R, t), pb = P(R - len, t); out += '<line x1="' + fmt(pa[0], 1) + '" y1="' + fmt(pa[1], 1) + '" x2="' + fmt(pb[0], 1) + '" y2="' + fmt(pb[1], 1) + '" stroke="' + FIG_INK + '" stroke-width="' + (t % 10 === 0 ? 1.3 : 0.8) + '"/>'; if (t % 10 === 0) { var pl = P(R - 24, t); out += '<text x="' + fmt(pl[0], 1) + '" y="' + fmt(pl[1] + 3, 1) + '" font-size="9" fill="' + FIG_INK + '" text-anchor="middle">' + t + '</text>'; } }
+  var pe = P(R, deg);
+  out += '<line x1="' + cx + '" y1="' + cy + '" x2="' + fmt(P(R + 14, 0)[0], 1) + '" y2="' + cy + '" stroke="' + FIG_INK + '" stroke-width="2.4"/>';
+  out += '<line x1="' + cx + '" y1="' + cy + '" x2="' + fmt(pe[0], 1) + '" y2="' + fmt(pe[1], 1) + '" stroke="' + FIG_ACC + '" stroke-width="2.6"/>';
+  out += '<circle cx="' + cx + '" cy="' + cy + '" r="3.4" fill="' + FIG_INK + '"/>';
+  return out + '</svg>';
+}
+
+/* triPts(A,B,C) and regPts(n): point helpers for polygonSVG.
+   triPts takes the three angles in degrees (they should sum to
+   180; nothing checks), regPts a regular n-gon point at the top. */
+function triPts(A,B,C){ /* angles in degrees; P0 at origin (angle A), P1 on x-axis (angle B), P2 apex (angle C) */
+  var r=Math.PI/180, c=10;
+  var a=c*Math.sin(A*r)/Math.sin(C*r), b=c*Math.sin(B*r)/Math.sin(C*r);
+  return [[0,0],[c,0],[b*Math.cos(A*r), b*Math.sin(A*r)]];
+}
+
+function regPts(n){
+  var pts=[];
+  for(var i=0;i<n;i++){ var t=Math.PI/2+i*2*Math.PI/n; pts.push([5*Math.cos(t),5*Math.sin(t)]); }
+  return pts;
+}
+
+/* polygonSVG(pts,o): any polygon from points, beside the shell
+   polySVG(n,highlight) regular-polygon shortcut. o read: L
+   (vertex letters), ang (array or index-keyed object of angle
+   labels), tickSegs [[i,j],...] equal-length ticks, extIdx and
+   extLab (dashed exterior extension), aria. Labels are caller
+   text only, nothing derived prints. Traps: angle labels pushed
+   toward the centroid, not along the bisector, so they drift on a
+   concave or lopsided figure; one tick style, so two different
+   equal pairs cannot be distinguished; no right marks, side labels
+   or diagonals; and fixed points with variable angle labels draw
+   a figure that does not match its numbers, so derive the points
+   from the dealt angles (triPts, regPts) every time. */
+function polygonSVG(pts,o){
+  o=o||{};
+  var W=330,H=215,pad=46,n=pts.length;
+  var xs=pts.map(function(p){return p[0];}), ys=pts.map(function(p){return p[1];});
+  var mnx=Math.min.apply(null,xs), mxx=Math.max.apply(null,xs), mny=Math.min.apply(null,ys), mxy=Math.max.apply(null,ys);
+  var sc=Math.min((W-2*pad)/Math.max(mxx-mnx,0.001),(H-2*pad)/Math.max(mxy-mny,0.001));
+  var cx=(mnx+mxx)/2, cy=(mny+mxy)/2;
+  function T(p){ return [W/2+(p[0]-cx)*sc, H/2-(p[1]-cy)*sc]; }
+  var P=pts.map(T), G=[0,0];
+  P.forEach(function(p){ G[0]+=p[0]/n; G[1]+=p[1]/n; });
+  var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(o.aria||L9("Polygon diagram","Diagramme de polygone"))+'">';
+  out+='<polygon points="'+P.map(function(p){return fmt(p[0],1)+","+fmt(p[1],1);}).join(" ")+'" fill="'+FIG_SHADE+'" fill-opacity="0.30" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  if(o.tickSegs){ o.tickSegs.forEach(function(sg){
+    var a=P[sg[0]], b=P[sg[1]], mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2;
+    var dx=b[0]-a[0], dy=b[1]-a[1], l=Math.hypot(dx,dy)||1, px=-dy/l*6, py=dx/l*6;
+    out+='<line x1="'+fmt(mx-px,1)+'" y1="'+fmt(my-py,1)+'" x2="'+fmt(mx+px,1)+'" y2="'+fmt(my+py,1)+'" stroke="'+FIG_INK+'" stroke-width="1.8"/>';
+  }); }
+  if(o.extIdx!==undefined && o.extIdx!==null){
+    var i=o.extIdx, to=P[i], from=P[(i+n-1)%n], other=P[(i+1)%n];
+    var dx=to[0]-from[0], dy=to[1]-from[1], dl=Math.hypot(dx,dy)||1, dir=[dx/dl,dy/dl];
+    var E=[to[0]+dir[0]*42, to[1]+dir[1]*42];
+    out+='<line x1="'+fmt(to[0],1)+'" y1="'+fmt(to[1],1)+'" x2="'+fmt(E[0],1)+'" y2="'+fmt(E[1],1)+'" stroke="'+FIG_INK+'" stroke-width="1.6" stroke-dasharray="5 4"/>';
+    var ox=other[0]-to[0], oy=other[1]-to[1], ol=Math.hypot(ox,oy)||1;
+    var bx=dir[0]+ox/ol, by=dir[1]+oy/ol, bl=Math.hypot(bx,by)||1;
+    out+=figText(to[0]+bx/bl*27,to[1]+by/bl*27,o.extLab||"?",12.5,false,"middle");
+  }
+  for(var j=0;j<n;j++){
+    var V=P[j], vx=V[0]-G[0], vy=V[1]-G[1], vl=Math.hypot(vx,vy)||1;
+    if(o.L && o.L[j]) out+=figText(V[0]+vx/vl*16,V[1]+vy/vl*16,o.L[j],14,true,"middle");
+    if(o.ang && o.ang[j]) out+=figText(V[0]-vx/vl*25,V[1]-vy/vl*25,o.ang[j],12.5,false,"middle");
+  }
+  return out+'</svg>';
+}
+
+/* balanceSVG(a,b,c,o): a x blocks and b unit blocks against c
+   units, pans level. Text through L9, the French mirror's own
+   wording (stage 2A); o read: aria, leftLabel, rightLabel,
+   caption. Traps: only a x + b = c, no x on the right, no
+   subtraction or negatives; blocks in one row, so more than about
+   three x blocks and four units, or eight units, overflows the
+   pan. The blocks are the data; the value of x never prints. */
+function balanceSVG(a, b, c, o) {
+  o = o || {};
+  var W = 340, H = 178, panY = 118;
+  var s = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + (o.aria || L9("Balance model", "Modèle de balance")) + '">';
+  s += '<line x1="18" y1="34" x2="322" y2="34" stroke="' + FIG_INK + '" stroke-width="3"/>';
+  s += '<polygon points="170,34 156,66 184,66" fill="' + FIG_SHADE + '" stroke="' + FIG_INK + '" stroke-width="1.5"/>';
+  s += '<rect x="160" y="66" width="20" height="8" fill="' + FIG_INK + '"/>';
+  function pan(cx, nx, nu) {
+    var w = nx * 27 + nu * 17, x = cx - w / 2, out = "";
+    out += '<line x1="' + cx + '" y1="34" x2="' + (cx - 62) + '" y2="' + panY + '" stroke="' + FIG_INK + '" stroke-width="1.5"/>';
+    out += '<line x1="' + cx + '" y1="34" x2="' + (cx + 62) + '" y2="' + panY + '" stroke="' + FIG_INK + '" stroke-width="1.5"/>';
+    out += '<line x1="' + (cx - 72) + '" y1="' + panY + '" x2="' + (cx + 72) + '" y2="' + panY + '" stroke="' + FIG_INK + '" stroke-width="3"/>';
+    var bx = x;
+    for (var i = 0; i < nx; i++) { out += '<rect x="' + fmt(bx, 1) + '" y="' + (panY - 26) + '" width="24" height="26" fill="' + FIG_SHADE + '" stroke="' + FIG_INK + '" stroke-width="1.5"/><text x="' + fmt(bx + 12, 1) + '" y="' + (panY - 13) + '" font-size="13" fill="' + FIG_INK + '" text-anchor="middle" dominant-baseline="central">x</text>'; bx += 27; }
+    for (var j = 0; j < nu; j++) { out += '<rect x="' + fmt(bx, 1) + '" y="' + (panY - 16) + '" width="14" height="16" fill="#ffffff" stroke="' + FIG_INK + '" stroke-width="1.5"/><text x="' + fmt(bx + 7, 1) + '" y="' + (panY - 8) + '" font-size="12" fill="' + FIG_INK + '" text-anchor="middle" dominant-baseline="central">1</text>'; bx += 17; }
+    return out;
+  }
+  s += pan(85, a, b);
+  s += pan(255, 0, c);
+  s += '<text x="85" y="140" font-size="12" fill="' + FIG_INK + '" text-anchor="middle">' + (o.leftLabel || L9("left pan", "plateau de gauche")) + '</text>';
+  s += '<text x="255" y="140" font-size="12" fill="' + FIG_INK + '" text-anchor="middle">' + (o.rightLabel || L9("right pan", "plateau de droite")) + '</text>';
+  s += '<text x="170" y="164" font-size="12" fill="' + FIG_INK + '" text-anchor="middle">' + (o.caption || L9("The pans balance, so the two sides are equal.", "Les plateaux sont en équilibre, donc les deux côtés sont égaux.")) + '</text>';
+  return s + '</svg>';
+}
+
+/* treeSVG(stages,o): branching tree from [{title, options}] where
+   options may be a function of the path, which is what arrangements
+   without repetition need. o read: maxLeaves (default 120; past it
+   the builder returns null, so callers must handle null), colW,
+   leafLabel function(path), aria. Traps: no probabilities on
+   branches; long edge labels overlap the lines; height unbounded,
+   so a big tree is very tall on a print sheet; and a full tree
+   lets a counting question be answered by counting leaves, which
+   is legitimate organizer use only where the indicator allows. */
+function treeSVG(stages,o){
+  o=o||{};
+  function optsAt(depth,path){
+    var s=stages[depth];
+    return (typeof s.options==="function")?s.options(path.slice()):s.options;
+  }
+  function countLeaves(depth,path){
+    if(depth>=stages.length)return 1;
+    var opts=optsAt(depth,path),sum=0,i;
+    for(i=0;i<opts.length;i++)sum+=countLeaves(depth+1,path.concat([opts[i]]));
+    return sum;
+  }
+  var leaves=countLeaves(0,[]);
+  var maxL=o.maxLeaves||120;
+  if(leaves>maxL)return null;
+  var pitch=leaves<=12?24:(leaves<=30?19:16);
+  var colW=o.colW||104;
+  var leafW=o.leafLabel?58:14;
+  var W=36+stages.length*colW+leafW;
+  var top=34,H=top+leaves*pitch+8;
+  var out='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:520px;background:#fff;border:1px solid #d8d2c4;border-radius:6px" xmlns="http://www.w3.org/2000/svg"'+(o.aria?' role="img" aria-label="'+figEsc(o.aria)+'"':"")+'>';
+  var d,px,cx;
+  for(d=0;d<stages.length;d++){
+    px=(d===0)?18:36+(d-1)*colW;
+    cx=36+d*colW;
+    if(stages[d].title)out+='<text x="'+fmt((px+cx)/2,1)+'" y="16" font-size="10.5" fill="'+FIG_INK+'" text-anchor="middle">'+stages[d].title+'</text>';
+  }
+  var body="",leafIdx=0;
+  function layout(depth,path){
+    var x=(depth<0)?18:36+depth*colW;
+    if(depth===stages.length-1){
+      var ly=top+(leafIdx+0.5)*pitch;leafIdx++;
+      body+='<circle cx="'+x+'" cy="'+fmt(ly,1)+'" r="2.6" fill="'+FIG_ALT+'"/>';
+      if(o.leafLabel)body+='<text x="'+(x+8)+'" y="'+fmt(ly+3.5,1)+'" font-size="10.5" fill="'+FIG_INK+'">'+o.leafLabel(path)+'</text>';
+      return ly;
+    }
+    var opts=optsAt(depth+1,path),ys=[],i;
+    for(i=0;i<opts.length;i++)ys.push(layout(depth+1,path.concat([opts[i]])));
+    var y=(ys[0]+ys[ys.length-1])/2;
+    var nx=36+(depth+1)*colW;
+    for(i=0;i<opts.length;i++){
+      body+='<line x1="'+x+'" y1="'+fmt(y,1)+'" x2="'+nx+'" y2="'+fmt(ys[i],1)+'" stroke="#8a8272" stroke-width="1.2"/>';
+      body+='<text x="'+fmt(nx-7,1)+'" y="'+fmt(ys[i]-5,1)+'" font-size="10" fill="#5a5344" text-anchor="end">'+opts[i]+'</text>';
+    }
+    body+='<circle cx="'+x+'" cy="'+fmt(y,1)+'" r="2.6" fill="'+FIG_INK+'"/>';
+    return y;
+  }
+  layout(-1,[]);
+  return out+body+'</svg>';
+}
+
+/* ============ figmath END ============ */
 
 /* ============ curriculum map (from the active course configuration) ============ */
 var UNITS=window.__COURSE?window.__COURSE.units:{};

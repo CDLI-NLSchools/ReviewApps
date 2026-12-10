@@ -246,19 +246,6 @@ function figMix(b1,h1,b2,h2,unit){
   out+=_txt(221,92,"h = "+h2+" "+unit,11.5,false);
   return out+'</svg>';
 }
-function u4circleFig(label, mode){
-  var out='<svg viewBox="0 0 240 190" width="240" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circle diagram">';
-  out+='<circle cx="120" cy="88" r="66" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  out+='<circle cx="120" cy="88" r="2.6" fill="'+FIG_INK+'"/>';
-  if(mode==="r"){
-    out+='<line x1="120" y1="88" x2="186" y2="88" stroke="'+FIG_ACC+'" stroke-width="2"/>';
-    out+=_txt(153,74,label,12.5,false);
-  } else {
-    out+='<line x1="54" y1="88" x2="186" y2="88" stroke="'+FIG_ACC+'" stroke-width="2"/>';
-    out+=_txt(120,74,label,12.5,false);
-  }
-  return out+'</svg>';
-}
 function u3simp(n,d){var g=u3gcd(n,d);return [n/g,d/g];}
 function u6iopts(corr,errs){
   var seen={};seen[corr]=1;var out=[];
@@ -336,30 +323,6 @@ function u4graphData(){
   var cats=tp.cats.map(function(name,i){return {name:name, pct:ps[i]};});
   return {topic:tp.t, cats:cats};
 }
-function u4pieFig(cats, angleLabels){
-  var cx=92, cy=92, R=68;
-  var fills=[FIG_SHADE,"#ffffff","#8fb8a0","#e6ddcb"];
-  var out='<svg viewBox="0 0 330 190" width="330" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circle graph">';
-  var start=0, letters=["A","B","C","D"];
-  cats.forEach(function(c,i){
-    var sweep=c.pct*3.6, end=start+sweep;
-    var p1=u4pt(cx,cy,R,start), p2=u4pt(cx,cy,R,end);
-    var large=sweep>180?1:0;
-    out+='<path d="M '+cx+' '+cy+' L '+fmt(p1[0],1)+' '+fmt(p1[1],1)+' A '+R+' '+R+' 0 '+large+' 1 '+fmt(p2[0],1)+' '+fmt(p2[1],1)+' Z" fill="'+fills[i%4]+'" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-    var mid=u4pt(cx,cy,42,(start+end)/2);
-    out+=_txt(mid[0],mid[1],angleLabels?String(c.ang)+"°":letters[i],13,true);
-    start=end;
-  });
-  if(!angleLabels){
-    cats.forEach(function(c,i){
-      var y=42+i*34;
-      out+='<rect x="196" y="'+(y-9)+'" width="12" height="12" fill="'+fills[i%4]+'" stroke="'+FIG_INK+'" stroke-width="1.2"/>';
-      out+='<text x="214" y="'+(y+1)+'" font-size="12.5" fill="'+FIG_INK+'">'+letters[i]+" = "+c.name+" "+c.pct+"%</text>";
-    });
-  }
-  return out+'</svg>';
-}
-function u4pt(cx,cy,r,deg){var t=deg*Math.PI/180;return [cx+r*Math.sin(t), cy-r*Math.cos(t)];}
 function u7numOpts(correct,cands){var out=[],seen={};seen[String(correct)]=1;for(var i=0;i<cands.length;i++){var v=cands[i];if(v===null||v===undefined)continue;var k=String(v);if(!seen[k]){seen[k]=1;out.push(v);if(out.length===3)break;}}var step=1;while(out.length<3){var v=correct+step;if(!seen[String(v)]){seen[String(v)]=1;out.push(v);}step++;}return out;}
 function u7median(a){var s=a.slice().sort(function(x,y){return x-y;});var m=Math.floor(s.length/2);return s.length%2?s[m]:(s[m-1]+s[m])/2;}
 function u7fracStr(n,d){if(d<0){n=-n;d=-d;}var g=u7gcd(n,d);n/=g;d/=g;if(d===1)return String(n);return n+"/"+d;}
@@ -740,7 +703,7 @@ E("u4-pk-area-circle", 4, ["9.3"], 2, "gen", function(){
       dsS,
       "\\[ \\begin{aligned} A &= "+FR("3.14 \\times "+rs+"^2","2")+" \\\\ &= "+fmtF(As,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(As,2)+" cm²</b>.",
       {mode:"semi", r:rs});
-    qS.figure=u4circleFig("r = "+rs+" cm","r");
+    qS.figure=circleSVG("r = "+rs+" cm","r");
     return qS;
   }
   if(modeA===0){
@@ -757,7 +720,7 @@ E("u4-pk-area-circle", 4, ["9.3"], 2, "gen", function(){
       ds,
       "\\[ \\begin{aligned} A &= \\pi r^2 \\\\ &= 3.14 \\times "+r+"^2 \\\\ &= "+fmtF(A,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(A,2)+" cm²</b>.",
       {mode:"r", r:r});
-    q.figure=u4circleFig("r = "+r+" cm","r");
+    q.figure=circleSVG("r = "+r+" cm","r");
     return q;
   }
   var d=2*ri(3,20), r2=d/2, A2=3.14*r2*r2;
@@ -773,14 +736,14 @@ E("u4-pk-area-circle", 4, ["9.3"], 2, "gen", function(){
     ds2,
     "\\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r2+" \\\\ A &= \\pi r^2 = 3.14 \\times "+r2+"^2 \\\\ &= "+fmtF(A2,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(A2,2)+" cm²</b>.",
     {mode:"d", d:d});
-  q2.figure=u4circleFig("d = "+d+" cm","d");
+  q2.figure=circleSVG("d = "+d+" cm","d");
   return q2;
 }, ["Area of a circle is pi times the radius squared.", "Start by making sure you have the radius; halve the diameter if that is what is given."]);
 E("u4-pk-area-diameter", 4, ["9.3"], 2, "gen", function(){
   var r=ri(3,14), d=2*r, area=Math.round(3.14*r*r*100)/100; var item=pick(["A circular rug","A round clock","A circular pizza pan","A round garden bed","A circular table"]);
   var q=numq(item+" has a diameter of "+d+" cm. Find its area, in square centimetres. Use 3.14 for pi. Show your work.", area, 0.1,
     "The radius is half the diameter, and the area uses the radius. \\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r+" \\\\ A &= 3.14 \\times "+r+"^2 = "+fmt(area,2)+" \\end{aligned} \\] The answer is <b>"+fmt(area,2)+"</b>.",
-    {r:r,d:d}); q.figure=u4circleFig("d = "+d+" cm","d"); return q;
+    {r:r,d:d}); q.figure=circleSVG("d = "+d+" cm","d"); return q;
 }, ["Halve the diameter to get the radius before using the area formula.", "Start by dividing the diameter by 2."]);
 E("u4-pk-add-sub-decimals", 4, [], 1, "gen", function(){
   var ctxs=[
@@ -1147,7 +1110,7 @@ E("u7-pk-graph-quantities", 7, ["11.1"], 1, "gen", function(){
     ds,
     "\\[ \\begin{aligned} \\text{students} &= "+FR(cat.pct,"100")+" \\times "+T+" \\\\ &= "+qty+" \\end{aligned} \\] The answer is <b>"+qty+"</b>.",
     {topic:g.topic, idx:idx, T:T});
-  q.figure=u4pieFig(g.cats,false);
+  q.figure=pieChartSVG(g.cats,false);
   return q;
 }, ["Turn the sector's percent into a count by multiplying it by the total surveyed.", "Start by reading the percent for the category from the legend."]);
 E("u7-pk-range-basic", 7, [],1,"gen",function(){
@@ -1561,21 +1524,6 @@ function pk7fill(ans, ds) {
    tick at missing labelled "?" instead of its value (missing null
    for none). */
 
-function pk7line(lo, hi, marks, missing) {
-  var W = 340, H = 76, x0 = 28, x1 = 312, y = 34;
-  function X(v) { return x0 + (v - lo) / (hi - lo) * (x1 - x0); }
-  var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Number line from ' + lo + ' to ' + hi + '">';
-  out += '<line x1="' + (x0 - 8) + '" y1="' + y + '" x2="' + (x1 + 8) + '" y2="' + y + '" stroke="' + FIG_INK + '" stroke-width="2"/>';
-  for (var v = lo; v <= hi; v++) {
-    out += '<line x1="' + X(v) + '" y1="' + (y - 6) + '" x2="' + X(v) + '" y2="' + (y + 6) + '" stroke="' + FIG_INK + '" stroke-width="1.6"/>';
-    out += _txt(X(v), y + 24, (v === missing ? "?" : String(v)), 12, false);
-  }
-  (marks || []).forEach(function (m) {
-    out += '<circle cx="' + X(m) + '" cy="' + y + '" r="5" fill="' + FIG_ACC + '" stroke="' + FIG_INK + '" stroke-width="1.4"/>';
-    out += '<polygon points="' + (X(m) - 4.5) + ',' + (y - 16) + ' ' + (X(m) + 4.5) + ',' + (y - 16) + ' ' + X(m) + ',' + (y - 8) + '" fill="' + FIG_ACC + '"/>';
-  });
-  return out + '</svg>';
-}
 
 /* Stepped number line: ticks at the given values, equally spaced;
    the tick at index missingIdx is labelled "?" (or -1 for none);
@@ -1789,7 +1737,7 @@ E("u2-pkf-below-line", 2, [], 1, "gen", function () {
     ds.map(function (d) { return { t: String(d), fb: d === -mark ? "That is the same distance from zero but on the positive side." : "Count the ticks from 0 and note the side." }; }),
     "The marker is " + Math.abs(mark) + " tick(s) to the left of 0, so it shows <b>" + mark + "</b>.",
     { mark: mark });
-  q.figure = pk7line(-5, 5, [mark], null);
+  q.figure = numberLineSVG(-5, 5, [mark], null);
   return q;
 }, ["Find 0 first, then count the ticks to the marker.","Numbers to the left of 0 are negative."]);
 
@@ -1825,7 +1773,7 @@ E("u1-pkf-order-line", 1, [], 1, "gen", function () {
     ds.map(function (d) { return { t: String(d), fb: "Count the ticks one at a time from the labelled start." }; }),
     "Each tick is one more than the tick before it. Counting from " + lo + ", the marker sits at <b>" + mark + "</b>.",
     { lo: lo, mark: mark });
-  q.figure = pk7line(lo, lo + 10, [mark], null);
+  q.figure = numberLineSVG(lo, lo + 10, [mark], null);
   return q;
 }, ["Start at the labelled number on the left.","Count one tick at a time up to the marker."]);
 
@@ -1837,7 +1785,7 @@ E("u1-pkf-order-below", 1, [], 2, "gen", function () {
     ds.map(function (d) { return { t: String(d), fb: d === -mark ? "That is the same distance from zero but on the positive side; the marker is on the negative side." : "Count the ticks from 0, and note which side of 0 the marker is on." }; }),
     "The marker is " + Math.abs(mark) + " tick(s) to the left of 0, so it shows <b>" + mark + "</b>.",
     { mark: mark });
-  q.figure = pk7line(-6, 6, [mark], null);
+  q.figure = numberLineSVG(-6, 6, [mark], null);
   return q;
 }, ["Find 0 first, then count the ticks to the marker.","Numbers to the left of 0 are negative."]);
 

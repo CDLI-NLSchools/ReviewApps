@@ -20,101 +20,22 @@
    "none" (the default) shows gridlines and unlabelled dots only,
    so the figure supports a compute question without giving away
    its key. ==== */
-function _parNum(v){var r=Math.round(v*10)/10;return (r===Math.round(r))?(""+Math.round(r)):(""+r);}
-function parSVG(a,b,c,o){
-  o=o||{};
-  var W=340,H=252;
-  var showVals=o.labels==="values";
-  var mL=showVals?38:16,mR=14,mT=14,mB=o.xLab?36:26;
-  var iw=W-mL-mR,ih=H-mT-mB;
-  var f=function(x){return a*x*x+b*x+c;};
-  var hv=-b/(2*a),kv=f(hv);
-  var D=b*b-4*a*c,roots=[];
-  if(D>0.000001){var sq=Math.sqrt(D);roots=[(-b-sq)/(2*a),(-b+sq)/(2*a)];}
-  else if(D>=-0.000001){roots=[hv];}
-  var x0,x1,y0,y1;
-  if(o.traj){
-    x0=0;
-    var pr=roots.filter(function(r){return r>0;});
-    x1=pr.length?pr[0]*1.06:hv*2.2;
-    if(!(x1>0))x1=10;
-    y1=Math.max(kv,c,1)*1.14+0.5;
-    if(o.hline!==undefined)y1=Math.max(y1,o.hline*1.06);
-    y0=-0.07*y1;
-  }else if(o.xrange){
-    x0=o.xrange[0];x1=o.xrange[1];
-    var lo2=Math.min(kv,0,c),hi2=Math.max(kv,0,c),pd2=(hi2-lo2)*0.16+0.7;
-    y0=lo2-pd2;y1=hi2+pd2;
-  }else{
-    var xs=[hv,0].concat(roots);
-    var lo=Math.min.apply(null,xs),hi=Math.max.apply(null,xs),sp=Math.max(hi-lo,4);
-    x0=lo-sp*0.30-0.5;x1=hi+sp*0.30+0.5;
-    var lo3=Math.min(kv,0),hi3=Math.max(kv,0),sp3=Math.max(hi3-lo3,3);
-    if(c>=lo3-sp3*0.9-3&&c<=hi3+sp3*0.9+3){lo3=Math.min(lo3,c);hi3=Math.max(hi3,c);}
-    var pd3=(hi3-lo3)*0.16+0.7;
-    y0=lo3-pd3;y1=hi3+pd3;
-  }
-  function X(x){return mL+(x-x0)/(x1-x0)*iw;}
-  function Y(y){return mT+(y1-y)/(y1-y0)*ih;}
-  function stepFor(s){return s<=13?1:(s<=32?2:(s<=75?5:10));}
-  var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(o.aria||"Graph of a parabola")+'">';
-  var sx=stepFor(x1-x0),sy=stepFor(y1-y0),g;
-  if(o.grid!==false)for(g=Math.ceil(x0/sx)*sx;g<=x1+1e-9;g+=sx){
-    if(Math.abs(g)<1e-9)continue;
-    out+='<line x1="'+fmt(X(g),1)+'" y1="'+mT+'" x2="'+fmt(X(g),1)+'" y2="'+(mT+ih)+'" stroke="#d8e2dc" stroke-width="1"/>';
-    if(showVals)out+=_txt(X(g),mT+ih+13,_parNum(g),10.5,false);
-  }
-  if(o.grid!==false)for(g=Math.ceil(y0/sy)*sy;g<=y1+1e-9;g+=sy){
-    if(Math.abs(g)<1e-9)continue;
-    out+='<line x1="'+mL+'" y1="'+fmt(Y(g),1)+'" x2="'+(mL+iw)+'" y2="'+fmt(Y(g),1)+'" stroke="#d8e2dc" stroke-width="1"/>';
-    if(showVals)out+=_txt(mL-5,Y(g),_parNum(g),10.5,false,"end");
-  }
-  var yAx=(y0<0&&y1>0)?Y(0):(mT+ih),xAx=(x0<0&&x1>0)?X(0):mL;
-  out+='<line x1="'+mL+'" y1="'+fmt(yAx,1)+'" x2="'+(mL+iw)+'" y2="'+fmt(yAx,1)+'" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-  out+='<polygon points="'+(mL+iw)+','+fmt(yAx,1)+' '+(mL+iw-8)+','+fmt(yAx-3.4,1)+' '+(mL+iw-8)+','+fmt(yAx+3.4,1)+'" fill="'+FIG_INK+'"/>';
-  out+='<line x1="'+fmt(xAx,1)+'" y1="'+mT+'" x2="'+fmt(xAx,1)+'" y2="'+(mT+ih)+'" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-  out+='<polygon points="'+fmt(xAx,1)+','+mT+' '+fmt(xAx-3.4,1)+','+(mT+8)+' '+fmt(xAx+3.4,1)+','+(mT+8)+'" fill="'+FIG_INK+'"/>';
-  if(showVals&&(x0<0&&x1>0)&&(y0<0&&y1>0))out+=_txt(X(0)-7,Y(0)+12,"0",10.5,false);
-  if(o.vline!==undefined&&o.vline>x0&&o.vline<x1)
-    out+='<line x1="'+fmt(X(o.vline),1)+'" y1="'+mT+'" x2="'+fmt(X(o.vline),1)+'" y2="'+(mT+ih)+'" stroke="'+FIG_ALT+'" stroke-width="1.5" stroke-dasharray="6 4"/>';
-  if(o.hline!==undefined&&o.hline>y0&&o.hline<y1){
-    out+='<line x1="'+mL+'" y1="'+fmt(Y(o.hline),1)+'" x2="'+(mL+iw)+'" y2="'+fmt(Y(o.hline),1)+'" stroke="'+FIG_ALT+'" stroke-width="1.5" stroke-dasharray="6 4"/>';
-    if(o.hlineLabel)out+=_txt(mL+iw-2,Y(o.hline)-6,"h = "+_parNum(o.hline),11.5,true,"end");
-  }
-  var d="",pen=false,i,x,y;
-  for(i=0;i<=90;i++){
-    x=x0+(x1-x0)*i/90;y=f(x);
-    if(y<y0||y>y1){pen=false;continue;}
-    d+=(pen?"L":"M")+fmt(X(x),1)+" "+fmt(Y(y),1);pen=true;
-  }
-  out+='<path d="'+d+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2.2"/>';
-  var marks=(o.marks||[]).slice();
-  if(o.traj&&c>0)marks.push({x:0,y:c});
-  marks.forEach(function(mk){
-    if(mk.x<x0||mk.x>x1||mk.y<y0||mk.y>y1)return;
-    out+='<circle cx="'+fmt(X(mk.x),1)+'" cy="'+fmt(Y(mk.y),1)+'" r="3.6" fill="'+FIG_ACC+'" stroke="#ffffff" stroke-width="1.2"/>';
-    if(mk.label)out+=_txt(X(mk.x),Y(mk.y)-13,mk.label,11.5,true);
-  });
-  if(o.xLab)out+=_txt(mL+iw,H-4,o.xLab,12,false,"end");
-  if(o.yLab)out+='<text x="13" y="'+fmt(mT+ih/2,1)+'" font-size="12" fill="'+FIG_INK+'" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 13 '+fmt(mT+ih/2,1)+')">'+o.yLab+'</text>';
-  return out+'</svg>';
-}
 /* P2: trajectory setting of parSVG (first-quadrant height-time). */
 function trajSVG(a,b,c,o){
   o=o||{};o.traj=true;
   o.xLab=o.xLab||"t (s)";o.yLab=o.yLab||"h (m)";
   o.aria=o.aria||"Height-time graph of a projectile";
-  return parSVG(a,b,c,o);
+  return parabolaSVG(a,b,c,o);
 }
 /* A parabola through two points at the same height (axis family). */
 function parTwoPtsSVG(x1,x2,y){
   var gap=x2-x1,mid=(x1+x2)/2,a=12/(gap*gap);
-  return parSVG(a,-2*a*mid,a*mid*mid+y-3,{marks:[{x:x1,y:y},{x:x2,y:y}],aria:"Parabola through two points at the same height"});
+  return parabolaSVG(a,-2*a*mid,a*mid*mid+y-3,{marks:[{x:x1,y:y},{x:x2,y:y}],aria:"Parabola through two points at the same height"});
 }
 /* A parabola with a given axis of symmetry through a given point. */
 function parMirrorSVG(h,x1,y){
   var dd=x1-h,a=Math.min(1.5,Math.max(0.15,6/(dd*dd))),k=y-a*dd*dd;
-  return parSVG(a,-2*a*h,a*h*h+k,{marks:[{x:x1,y:y}],vline:h,aria:"Parabola with its axis of symmetry shown dashed"});
+  return parabolaSVG(a,-2*a*h,a*h*h+k,{marks:[{x:x1,y:y}],vline:h,aria:"Parabola with its axis of symmetry shown dashed"});
 }
 /* P3: comparison panels, small parabolas in a row. Each panel is
    {a, b, c, caption, xrange, yrange} for y = a x^2 + b x + c. */
@@ -190,9 +111,9 @@ function figVPParams3(){return parPanelsSVG([
   {a:1,b:0,c:0,caption:"y = x\u00B2",xrange:[-5,5],yrange:[-4,13]},
   {a:1,b:8,c:14,caption:"y = (x + 4)\u00B2 - 2",xrange:[-9,3],yrange:[-4,13]}]);}
 /* Fixed figures for the u3-roots-zeros arms (roots marked). */
-function figRootsZeros1(){return parSVG(1,-5,6,{marks:[{x:2,y:0},{x:3,y:0}],aria:"Parabola crossing the x-axis at 2 and 3"});}
-function figRootsZeros2(){return parSVG(1,-4,4,{marks:[{x:2,y:0}],aria:"Parabola touching the x-axis at one point"});}
-function figRootsZeros3(){return parSVG(1,3,-4,{marks:[{x:-4,y:0},{x:1,y:0}],aria:"Parabola crossing the x-axis at -4 and 1"});}
+function figRootsZeros1(){return parabolaSVG(1,-5,6,{marks:[{x:2,y:0},{x:3,y:0}],aria:"Parabola crossing the x-axis at 2 and 3"});}
+function figRootsZeros2(){return parabolaSVG(1,-4,4,{marks:[{x:2,y:0}],aria:"Parabola touching the x-axis at one point"});}
+function figRootsZeros3(){return parabolaSVG(1,3,-4,{marks:[{x:-4,y:0},{x:1,y:0}],aria:"Parabola crossing the x-axis at -4 and 1"});}
 /* Fixed figures for the u3-setup-equation arms (P2 trajectories
    with the target height dashed). */
 function figSetupEq1(){return trajSVG(-5,30,45,{hline:65});}
@@ -267,61 +188,6 @@ function twoSquaresSVG(m){
    The classification found no scatter or box-and-whisker data
    anywhere in Unit 5, so no builders for those were needed;
    the normal-curve figures reuse the shell's own normSVG. ==== */
-function _chartStep(span){return span<=13?1:(span<=32?2:(span<=75?5:(span<=160?10:(span<=320?25:50))));}
-function dotPlotSVG(data,o){
-  o=o||{};
-  var rows=o.rows||[{label:"",data:data}];
-  var all=[];rows.forEach(function(r){all=all.concat(r.data);});
-  if(o.band){all.push(o.band[0],o.band[1]);}
-  if(o.mean!==undefined)all.push(o.mean);
-  var mn=Math.min.apply(null,all),mx=Math.max.apply(null,all);
-  var step=_chartStep(Math.max(mx-mn,1));
-  var pad=step*0.55,x0=mn-pad,x1=mx+pad;
-  if(x1<=x0)x1=x0+step;
-  var W=340,mL=30,mR=16,iw=W-mL-mR;
-  function X(v){return mL+(v-x0)/(x1-x0)*iw;}
-  var mTop=(o.mean!==undefined)?17:6;
-  var counts=rows.map(function(r){
-    var c={},mxst=0;
-    r.data.forEach(function(v){c[v]=(c[v]||0)+1;if(c[v]>mxst)mxst=c[v];});
-    return {c:c,mx:mxst};
-  });
-  var rowH=counts.map(function(cc){return cc.mx*10.5+30;});
-  var H=mTop+rowH.reduce(function(s,h){return s+h;},0)+4;
-  var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(o.aria||"Dot plot of a data set")+'">';
-  var t,lastAxisY=0;
-  for(t=Math.ceil(x0/step)*step;t<=x1+1e-9;t+=step){
-    out+='<line x1="'+fmt(X(t),1)+'" y1="'+mTop+'" x2="'+fmt(X(t),1)+'" y2="'+(H-24)+'" stroke="#d8e2dc" stroke-width="1"/>';
-  }
-  var yCursor=mTop;
-  rows.forEach(function(r,ri2){
-    var cc=counts[ri2],stackH=cc.mx*10.5,axisY=yCursor+stackH+8;
-    lastAxisY=axisY;
-    if(o.band&&ri2===0){
-      out+='<rect x="'+fmt(X(o.band[0]),1)+'" y="'+(mTop-2)+'" width="'+fmt(X(o.band[1])-X(o.band[0]),1)+'" height="'+(axisY-mTop+2)+'" fill="'+FIG_SHADE+'"/>';
-      out+='<line x1="'+fmt(X(o.band[0]),1)+'" y1="'+(mTop-2)+'" x2="'+fmt(X(o.band[0]),1)+'" y2="'+axisY+'" stroke="#7d8a82" stroke-width="1.5" stroke-dasharray="5 4"/>';
-      out+='<line x1="'+fmt(X(o.band[1]),1)+'" y1="'+(mTop-2)+'" x2="'+fmt(X(o.band[1]),1)+'" y2="'+axisY+'" stroke="#7d8a82" stroke-width="1.5" stroke-dasharray="5 4"/>';
-    }
-    var seen={};
-    r.data.forEach(function(v){
-      seen[v]=(seen[v]||0)+1;
-      var cy=axisY-6-(seen[v]-1)*10.5;
-      out+='<circle cx="'+fmt(X(v),1)+'" cy="'+fmt(cy,1)+'" r="4.2" fill="'+FIG_ACC+'" stroke="#ffffff" stroke-width="1.2"/>';
-    });
-    out+='<line x1="'+mL+'" y1="'+axisY+'" x2="'+(mL+iw)+'" y2="'+axisY+'" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-    out+='<polygon points="'+(mL+iw)+','+axisY+' '+(mL+iw-8)+','+(axisY-3.4)+' '+(mL+iw-8)+','+(axisY+3.4)+'" fill="'+FIG_INK+'"/>';
-    if(r.label)out+=_txt(2,axisY-stackH/2-3,r.label,12.5,true,"start");
-    yCursor=axisY+22;
-  });
-  for(t=Math.ceil(x0/step)*step;t<=x1+1e-9;t+=step){
-    out+=_txt(X(t),lastAxisY+13,_parNum(t),10.5,false);
-  }
-  if(o.mean!==undefined){
-    out+='<line x1="'+fmt(X(o.mean),1)+'" y1="'+(mTop-4)+'" x2="'+fmt(X(o.mean),1)+'" y2="'+lastAxisY+'" stroke="'+FIG_ALT+'" stroke-width="1.5" stroke-dasharray="6 4"/>';
-    out+=_txt(X(o.mean),8,"mean = "+_parNum(o.mean),10.5,false);
-  }
-  return out+'</svg>';
-}
 /* Bars for a frequency display. bars: [{label, f}]. */
 function barsSVG(bars,o){
   o=o||{};
@@ -639,14 +505,6 @@ function u7names(){return pick([["A","B","C"],["D","E","F"],["G","H","J"],["K","
 function u7side(a,b){return a+b;}
 
 /* ============ u7 scene figures: drawn from each question's own values ============ */
-function u7figArc(E,r,u,hx){
-  var sweep=(hx*u[1]>0)?1:0;
-  return '<path d="M '+fmt(E[0]+r*hx,1)+' '+fmt(E[1],1)+' A '+r+' '+r+' 0 0 '+sweep+' '+fmt(E[0]+r*u[0],1)+' '+fmt(E[1]+r*u[1],1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-}
-function u7figAngLab(E,r,u,hx,str){
-  var bx=hx+u[0],by=u[1],bl=Math.sqrt(bx*bx+by*by)||1;
-  return _txt(E[0]+(r+13)*bx/bl,E[1]+(r+13)*by/bl,str,12,false);
-}
 /* Elevation scene: a vertical object of height o.objH at o.objX (labelled
    o.objLabel), observers o.obs at ground positions with eye heights, each
    with sight lines to points on the object (sights: {y, ang}); o.base is
@@ -689,8 +547,8 @@ function u7elevSVG(o){
       var TT=T([o.objX,s.y]);
       out+=figLine(Ep[0],Ep[1],TT[0],TT[1],{w:2});
       var u=_vnorm(_vsub(TT,Ep));
-      out+=u7figArc(Ep,20,u,hx);
-      if(s.ang)out+=u7figAngLab(Ep,20,u,hx,s.ang);
+      out+=_figAngleArc(Ep,20,u,hx);
+      if(s.ang)out+=_figAngleLabel(Ep,20,u,hx,s.ang);
     });
   });
   (o.ground||[]).forEach(function(g){
@@ -707,30 +565,6 @@ function u7elevSVG(o){
    higher than the slant top (a wall above a ladder's reach); o.sill
    marks a height on the vertical; o.dashedVert draws the vertical
    dashed (a kite's height line). */
-function u7triSceneSVG(o){
-  var W=340,H=250,wallH=(o.wallH===undefined||o.wallH===null)?o.vert:o.wallH;
-  var T=_fit([[0,0],[o.ground,0],[o.ground,wallH],[o.ground,o.vert]],W,H,44);
-  var F=T([0,0]),B=T([o.ground,0]),TP=T([o.ground,o.vert]),WT=T([o.ground,wallH]);
-  var out=figLine(F[0]-22,F[1],B[0]+22,B[1],{w:2});
-  out+=figLine(B[0],B[1],WT[0],WT[1],{w:2.4,dash:o.dashedVert});
-  out+=figLine(F[0],F[1],TP[0],TP[1],{w:2});
-  if(o.vertLabel)out+=_txt(B[0]-10,(B[1]+WT[1])/2,o.vertLabel,12,false,"end");
-  if(o.groundLabel)out+=_txt((F[0]+B[0])/2,F[1]+16,o.groundLabel,12,false);
-  if(o.slantLabel){
-    var C=[(F[0]+B[0]+TP[0])/3,(F[1]+B[1]+TP[1])/3],M=[(F[0]+TP[0])/2,(F[1]+TP[1])/2],off=_sideOff(F,TP,C,15);
-    out+=_txt(M[0]+off[0],M[1]+off[1],o.slantLabel,12,false);
-  }
-  if(o.angle){
-    var u=_vnorm(_vsub(TP,F));
-    out+=u7figArc(F,20,u,1)+u7figAngLab(F,20,u,1,o.angle);
-  }
-  if(o.sill){
-    var sy=T([o.ground,o.sill.h])[1];
-    out+=figLine(B[0]-11,sy,B[0],sy,{w:2});
-    out+=_txt(B[0]-15,sy,o.sill.label,12,false,"end");
-  }
-  return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Right triangle scene diagram">'+out+'</svg>';
-}
 /* Rectangle of width w and height h with its diagonal drawn; the sides
    are labelled with their lengths and the diagonal with "?". */
 function u7rectDiagSVG(w,h){
@@ -756,7 +590,7 @@ function u7pairSVG(){
     out+=_txt(M[0]+off[0],M[1]+off[1],labA,12,false);
     out+=_txt((P[0][0]+P[1][0])/2,P[0][1]+15,labC,12,false);
     var u=_vnorm(_vsub(P[2],P[0]));
-    out+=u7figArc(P[0],13,u,1);
+    out+=_figAngleArc(P[0],13,u,1);
     return out;
   }
   var P1=place(triLayout(4,3,5),26,172,15),P2=place(triLayout(12,9,15),168,172,10.5);
@@ -786,7 +620,7 @@ function u7slantAngle(kind){
     [""+D.ang,D.ang+"°",D.ang+" degrees"],
     "First find the height with the Pythagorean theorem, then use the tangent ratio with that height and the ground distance: \\[ \\begin{aligned} h^2 &= "+u7trim(D.hyp)+"^2 - "+u7trim(D.ground)+"^2 \\\\ h^2 &= "+u7trim(D.height*D.height)+" \\\\ h &= "+u7trim(D.height)+" \\\\ \\tan \\theta &= "+FR(u7trim(D.height),u7trim(D.ground))+" \\\\ \\theta &= \\tan^{-1}\\left("+FR(u7trim(D.height),u7trim(D.ground))+"\\right) \\\\ &\\approx "+D.ang+"^\\circ \\end{aligned} \\] The angle is <b>\\("+D.ang+"^\\circ\\)</b>.",
     {kind:kind,hyp:D.hyp,ground:D.ground,height:D.height,ang:D.ang});
-  q.figure=u7triSceneSVG({vert:D.height,ground:D.ground,slant:D.hyp,vertLabel:"?",groundLabel:u7trim(D.ground)+" m",slantLabel:u7trim(D.hyp)+" m",dashedVert:kind==="kite"});
+  q.figure=rightTriangleSceneSVG({vert:D.height,ground:D.ground,slant:D.hyp,vertLabel:"?",groundLabel:u7trim(D.ground)+" m",slantLabel:u7trim(D.hyp)+" m",dashedVert:kind==="kite"});
   return q;
 }
 function u7riseRun(kind){
@@ -802,7 +636,7 @@ function u7riseRun(kind){
   var q=textq(stem,u7ans1(ans),
     "The incline length comes first, from the sine ratio with the rise, rearranged; the horizontal distance then comes from that length and the cosine ratio: \\[ \\begin{aligned} \\sin "+theta+"^\\circ &= "+FR(u7trim(h),"L")+" \\\\ L &= "+FR(u7trim(h),"\\sin "+theta+"^\\circ")+" \\\\ &\\approx "+u7f1(L)+" \\\\ \\text{distance} &= "+u7f1(L)+" \\times \\cos "+theta+"^\\circ \\\\ &\\approx "+u7f1(ans)+" \\end{aligned} \\] The distance is <b>\\("+u7f1(ans)+"\\) m</b>.",
     {kind:kind,h:h,theta:theta,L:L,run:run,ans:ans});
-  q.figure=u7triSceneSVG({vert:h,ground:run,slant:L,vertLabel:u7trim(h)+" m",groundLabel:"?",slantLabel:"?",angle:theta+"°"});
+  q.figure=rightTriangleSceneSVG({vert:h,ground:run,slant:L,vertLabel:u7trim(h)+" m",groundLabel:"?",slantLabel:"?",angle:theta+"°"});
   return q;
 }
 
@@ -917,136 +751,19 @@ function u1figCirc(cLab,kind){
 }
 /* Closed cylinder, drawn to the proportions of r and h. Either
    label may be null; an unknown dimension is passed as "?". */
-function u1figCyl(r,h,rLab,hLab){
-  var W=330,H=215,s=Math.min((W-130)/(2*r),(H-76)/h);
-  if(!(s>0))s=10;
-  var rx=r*s,ry=Math.max(4,rx*0.30),bh=h*s,cx=148,topY=(H-bh)/2,botY=topY+bh,out="";
-  out+='<ellipse cx="'+fmt(cx,1)+'" cy="'+fmt(topY,1)+'" rx="'+fmt(rx,1)+'" ry="'+fmt(ry,1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  out+=figLine(cx-rx,topY,cx-rx,botY,{w:2})+figLine(cx+rx,topY,cx+rx,botY,{w:2});
-  out+='<path d="M '+fmt(cx-rx,1)+' '+fmt(botY,1)+' Q '+fmt(cx,1)+' '+fmt(botY+2*ry,1)+' '+fmt(cx+rx,1)+' '+fmt(botY,1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  out+='<path d="M '+fmt(cx-rx,1)+' '+fmt(botY,1)+' Q '+fmt(cx,1)+' '+fmt(botY-2*ry,1)+' '+fmt(cx+rx,1)+' '+fmt(botY,1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="1.3" stroke-dasharray="4 3"/>';
-  if(rLab){
-    var ex=cx+rx*0.707,ey=topY+ry*0.707;
-    out+=figLine(cx,topY,ex,ey,{w:1.6});
-    out+=_txt((cx+ex)/2+7,(topY+ey)/2-9,rLab,12,false);
-  }
-  if(hLab){
-    var dx=cx+rx+15;
-    out+=figLine(dx,topY,dx,botY,{w:1.3})+figLine(dx-4,topY,dx+4,topY,{w:1.3})+figLine(dx-4,botY,dx+4,botY,{w:1.3});
-    out+=_txt(dx+8,(topY+botY)/2,hLab,12,false,"start");
-  }
-  return figSVG(W,H,out,"Cylinder diagram",{fixed:true});
-}
 /* Cone, drawn to the proportions of r and its vertical height vh.
    o carries the labels to show: rLab on the base radius, hLab on
    the dashed centre height, lLab on the right slant edge. */
-function u1figCone(r,vh,o){
-  o=o||{};
-  var W=330,H=215,s=Math.min((W-140)/(2*r),(H-96)/Math.max(vh,0.001));
-  if(!(s>0))s=10;
-  var rx=r*s,bh=vh*s,cx=148,topY=(H-bh)/2-4,baseY=topY+bh,ry=Math.max(4,rx*0.28),out="";
-  out+=figLine(cx,topY,cx-rx,baseY,{w:2})+figLine(cx,topY,cx+rx,baseY,{w:2});
-  out+='<path d="M '+fmt(cx-rx,1)+' '+fmt(baseY,1)+' Q '+fmt(cx,1)+' '+fmt(baseY+2*ry,1)+' '+fmt(cx+rx,1)+' '+fmt(baseY,1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  out+='<path d="M '+fmt(cx-rx,1)+' '+fmt(baseY,1)+' Q '+fmt(cx,1)+' '+fmt(baseY-2*ry,1)+' '+fmt(cx+rx,1)+' '+fmt(baseY,1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="1.2" stroke-dasharray="4 3"/>';
-  if(o.hLab){
-    out+=figLine(cx,topY,cx,baseY,{w:1.4,dash:true});
-    out+=_txt(cx-8,(topY+baseY)/2,o.hLab,12,false,"end");
-  }
-  if(o.rLab){
-    out+=figLine(cx,baseY,cx+rx,baseY,{w:1.6});
-    out+=_txt(cx+rx/2,baseY+ry+13,o.rLab,12,false);
-  }
-  if(o.lLab){
-    out+=_txt(cx+rx/2+15,(topY+baseY)/2,o.lLab,12,false);
-  }
-  return figSVG(W,H,out,"Cone diagram",{fixed:true});
-}
 /* Rectangular prism in oblique view: front face a by c, depth b.
    Any label may be null; an unknown dimension is passed as "?". */
-function u1figPrism(a,b,c,aLab,bLab,cLab){
-  var W=330,H=215,dxu=0.55,dyu=0.38;
-  var s=Math.min((W-120)/(a+b*dxu),(H-84)/(c+b*dyu));
-  if(!(s>0))s=10;
-  var fw=a*s,fh=c*s,dx=b*s*dxu,dy=-b*s*dyu;
-  var x0=(W-fw-dx)/2-14,yT=(H-fh-dy)/2,yB=yT+fh,out="";
-  var FBL=[x0,yB],FBR=[x0+fw,yB],FTR=[x0+fw,yT],FTL=[x0,yT];
-  var BBL=[x0+dx,yB+dy],BBR=[x0+fw+dx,yB+dy],BTR=[x0+fw+dx,yT+dy],BTL=[x0+dx,yT+dy];
-  out+=figLine(BTL[0],BTL[1],BTR[0],BTR[1],{w:1.6})+figLine(BTR[0],BTR[1],BBR[0],BBR[1],{w:1.6});
-  out+=figLine(BBL[0],BBL[1],BBR[0],BBR[1],{w:1.4,dash:true})+figLine(BBL[0],BBL[1],BTL[0],BTL[1],{w:1.4,dash:true});
-  out+=figLine(FBL[0],FBL[1],FBR[0],FBR[1],{w:2})+figLine(FBR[0],FBR[1],FTR[0],FTR[1],{w:2})+figLine(FTR[0],FTR[1],FTL[0],FTL[1],{w:2})+figLine(FTL[0],FTL[1],FBL[0],FBL[1],{w:2});
-  out+=figLine(FBR[0],FBR[1],BBR[0],BBR[1],{w:1.8})+figLine(FTR[0],FTR[1],BTR[0],BTR[1],{w:1.8})+figLine(FTL[0],FTL[1],BTL[0],BTL[1],{w:1.8});
-  out+=figLine(FBL[0],FBL[1],BBL[0],BBL[1],{w:1.4,dash:true});
-  if(aLab)out+=_txt(x0+fw/2,yB+17,aLab,12,false);
-  if(cLab)out+=_txt(x0-9,(yT+yB)/2,cLab,12,false,"end");
-  if(bLab)out+=_txt((FBR[0]+BBR[0])/2+5,(FBR[1]+BBR[1])/2+14,bLab,12,false);
-  return figSVG(W,H,out,"Rectangular prism diagram",{fixed:true});
-}
 /* Triangular prism: triangular end with base tb and height th,
    extruded by the length L in an oblique view. */
-function u1figTriPrism(tb,th,L,tbLab,thLab,LLab){
-  var W=330,H=215,dxu=0.55,dyu=0.38;
-  var s=Math.min((W-120)/(tb+L*dxu),(H-84)/(th+L*dyu));
-  if(!(s>0))s=10;
-  var fw=tb*s,fh=th*s,dx=L*s*dxu,dy=-L*s*dyu;
-  var x0=(W-fw-dx)/2-14,yB=(H-fh-dy)/2+fh,yT=yB-fh,out="";
-  var FBL=[x0,yB],FBR=[x0+fw,yB],FA=[x0+fw/2,yT];
-  var BBL=[x0+dx,yB+dy],BBR=[x0+fw+dx,yB+dy],BA=[x0+fw/2+dx,yT+dy];
-  out+=figLine(BBL[0],BBL[1],BBR[0],BBR[1],{w:1.4,dash:true})+figLine(BBR[0],BBR[1],BA[0],BA[1],{w:1.6})+figLine(BA[0],BA[1],BBL[0],BBL[1],{w:1.4,dash:true});
-  out+=figLine(FBL[0],FBL[1],FBR[0],FBR[1],{w:2})+figLine(FBR[0],FBR[1],FA[0],FA[1],{w:2})+figLine(FA[0],FA[1],FBL[0],FBL[1],{w:2});
-  out+=figLine(FBR[0],FBR[1],BBR[0],BBR[1],{w:1.8})+figLine(FA[0],FA[1],BA[0],BA[1],{w:1.8});
-  out+=figLine(FBL[0],FBL[1],BBL[0],BBL[1],{w:1.4,dash:true});
-  if(thLab){
-    out+=figLine(FA[0],FA[1],FA[0],yB,{w:1.4,dash:true});
-    out+=_txt(FA[0]-8,(yT+yB)/2,thLab,12,false,"end");
-  }
-  if(tbLab)out+=_txt(x0+fw/2,yB+17,tbLab,12,false);
-  if(LLab)out+=_txt((FBR[0]+BBR[0])/2+5,(FBR[1]+BBR[1])/2+14,LLab,12,false);
-  return figSVG(W,H,out,"Triangular prism diagram",{fixed:true});
-}
 /* Square pyramid in oblique view: base side bs, vertical height
    vh. o.sLab labels the front base edge; o.hLab labels the dashed
    centre height; o.lLab labels the dashed slant height drawn to
    the midpoint of the front base edge. */
-function u1figPyr(bs,vh,o){
-  o=o||{};
-  var W=330,H=215,dxu=0.5,dyu=0.34;
-  var sc=Math.min((W-120)/(bs+bs*dxu),(H-88)/(vh+bs*dyu));
-  if(!(sc>0))sc=10;
-  var fw=bs*sc,dx=bs*sc*dxu,dy=-bs*sc*dyu,hh=vh*sc;
-  var totH=hh-dy/2,x0=(W-fw-dx)/2-12,yB=(H+totH)/2,yC=yB+dy/2;
-  var FL=[x0,yB],FR=[x0+fw,yB],BR=[x0+fw+dx,yB+dy],BL=[x0+dx,yB+dy];
-  var AP=[x0+fw/2+dx/2,yC-hh],out="";
-  out+=figLine(BL[0],BL[1],BR[0],BR[1],{w:1.4,dash:true})+figLine(FL[0],FL[1],BL[0],BL[1],{w:1.4,dash:true});
-  out+=figLine(FL[0],FL[1],FR[0],FR[1],{w:2})+figLine(FR[0],FR[1],BR[0],BR[1],{w:1.8});
-  out+=figLine(AP[0],AP[1],FL[0],FL[1],{w:2})+figLine(AP[0],AP[1],FR[0],FR[1],{w:2})+figLine(AP[0],AP[1],BR[0],BR[1],{w:1.8});
-  out+=figLine(AP[0],AP[1],BL[0],BL[1],{w:1.4,dash:true});
-  if(o.hLab){
-    out+=figLine(AP[0],AP[1],AP[0],yC,{w:1.4,dash:true});
-    out+=_txt(AP[0]+9,(AP[1]+yC)/2,o.hLab,12,false,"start");
-  }
-  if(o.lLab){
-    var MF=[x0+fw/2,yB];
-    out+=figLine(AP[0],AP[1],MF[0],MF[1],{w:1.4,dash:true});
-    out+=_txt((AP[0]+MF[0])/2+14,(AP[1]+MF[1])/2,o.lLab,12,false);
-  }
-  if(o.sLab)out+=_txt(x0+fw/2,yB+17,o.sLab,12,false);
-  return figSVG(W,H,out,"Square pyramid diagram",{fixed:true});
-}
 /* Sphere: a diameter line when dLab is given, otherwise a radius
    line when rLab is given. An unknown is passed as "?". */
-function u1figSphere(rLab,dLab){
-  var W=330,H=215,cx=165,cy=107,R=76,out="";
-  out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  if(dLab){
-    out+=figLine(cx-R,cy,cx+R,cy,{w:1.6});
-    out+=_txt(cx,cy-11,dLab,12,false);
-  }else if(rLab){
-    var ex=cx+R*0.707,ey=cy-R*0.707;
-    out+=figLine(cx,cy,ex,ey,{w:1.6});
-    out+=_txt((cx+ex)/2+3,(cy+ey)/2-10,rLab,12,false);
-  }
-  return figSVG(W,H,out,"Sphere diagram",{fixed:true});
-}
 /* Silo profile: cylinder of radius r and height h with a
    hemispherical top of the same radius (volume and painted area
    composites share this outline). */
@@ -1279,25 +996,9 @@ function u6stageFig(counts, item) {
    flips y for the screen, which preserves the slant. Use where the
    context permits; keep scene figures (elevation, ladders, ramps)
    level, where a horizontal side is intrinsic. ==== */
-function _rotPts(pts, rotDeg) {
-  var G = [0, 0];
-  pts.forEach(function (p) { G[0] += p[0]; G[1] += p[1]; });
-  G = [G[0] / pts.length, G[1] / pts.length];
-  var th = (rotDeg || 0) * Math.PI / 180, cs = Math.cos(th), sn = Math.sin(th);
-  return pts.map(function (p) {
-    var dx = p[0] - G[0], dy = p[1] - G[1];
-    return [G[0] + dx * cs - dy * sn, G[1] + dx * sn + dy * cs];
-  });
-}
 /* triRotSVG(a, b, c, o): triSVG with the layout rotated by o.rot
    degrees (0 or absent = identical placement to triSVG). o follows
    the triSVG option shape: L (vertex letters), ang, side. */
-function triRotSVG(a, b, c, o) {
-  o = o || {}; o.L = o.L || ["A", "B", "C"];
-  var pts = _rotPts(triLayout(a, b, c), o.rot || 0), W = 330, H = 215;
-  var T = _fit(pts, W, H, 42), P = pts.map(T);
-  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Triangle diagram">' + triDraw(P, o) + '</svg>';
-}
 /* splitTriSVG(a, b, c, t, o): triangle ABC (side a opposite A, and so
    on) with point D on BC, BD = t * BC, and the cevian AD drawn.
    o: L (3 vertex letters), DL (letter for D, default "D"),

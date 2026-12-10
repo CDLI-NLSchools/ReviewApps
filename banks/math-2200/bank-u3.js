@@ -238,7 +238,7 @@ E("u3-roots-zeros",3,["4.9"],1,"gen",function(){
       key, u3Opts(key,cands),
       "The zeros of a function are the input values that make the output zero, so they are exactly the solutions of the equation \\(f(x) = 0\\). The zeros are <b>\\(x = "+lo+"\\)</b> and <b>\\(x = "+hi+"\\)</b>.",
       {mode:mode, a:a});
-    qz.figure=parSVG(a,b,c,{marks:[{x:lo,y:0},{x:hi,y:0}]});
+    qz.figure=parabolaSVG(a,b,c,{marks:[{x:lo,y:0},{x:hi,y:0}]});
     return qz;
   }
   if(mode==="intercepts"){
@@ -248,7 +248,7 @@ E("u3-roots-zeros",3,["4.9"],1,"gen",function(){
       key2, u3Opts(key2,cands2),
       "An x-intercept is a point where the function value is zero, so its x-coordinate is a solution of \\(f(x) = 0\\). The solutions are <b>\\(x = "+lo+"\\)</b> and <b>\\(x = "+hi+"\\)</b>.",
       {mode:mode, a:a});
-    qz.figure=parSVG(a,b,c,{marks:[{x:lo,y:0},{x:hi,y:0}]});
+    qz.figure=parabolaSVG(a,b,c,{marks:[{x:lo,y:0},{x:hi,y:0}]});
     return qz;
   }
   /* factored */
@@ -262,7 +262,7 @@ E("u3-roots-zeros",3,["4.9"],1,"gen",function(){
     key3, u3Opts(key3,cands3),
     "The product "+(a===1?"":a)+u3FacS(r1)+u3FacS(r2)+" is zero when one of its factors is zero: \\("+u3BinS(r1)+" = 0\\) gives \\(x = "+r1+"\\), and \\("+u3BinS(r2)+" = 0\\) gives \\(x = "+r2+"\\). So the graph crosses the x-axis at <b>\\(("+lo+", 0)\\)</b> and <b>\\(("+hi+", 0)\\)</b>.",
     {mode:mode, a:a});
-  qz.figure=parSVG(a,b,c,{marks:[{x:lo,y:0},{x:hi,y:0}]});
+  qz.figure=parabolaSVG(a,b,c,{marks:[{x:lo,y:0},{x:hi,y:0}]});
   return qz;
 });
 
@@ -675,7 +675,7 @@ E("u3-discriminant-nature",3,["4.14"],2,"var",varset([
       solD,
       {kind:kind,a:a,b:b,c:c,D:D});
     var mk=[];if(D>0){var sq=Math.sqrt(D);mk=[{x:(-b-sq)/(2*a),y:0},{x:(-b+sq)/(2*a),y:0}];}else if(D===0){mk=[{x:-b/(2*a),y:0}];}
-    qfig.figure=parSVG(a,b,c,{labels:"values",marks:mk});
+    qfig.figure=parabolaSVG(a,b,c,{labels:"values",marks:mk});
     return qfig;
   }
 ]));
@@ -2130,7 +2130,7 @@ E("u3-roots-from-graph",3,["4.9"],2,"gen",function(){
     key, u3Opts(key, cands),
     "The zeros of a function are the input values where the graph crosses the x-axis. The graph crosses at \\((" + lo + ", 0)\\) and \\((" + hi + ", 0)\\), so the zeros are <b>\\(x = " + lo + "\\)</b> and <b>\\(x = " + hi + "\\)</b>.",
     {a:a, r1:r1, r2:r2});
-  q.figure = parSVG(a, b, c, {marks: [{x: lo, y: 0}, {x: hi, y: 0}]});
+  q.figure = parabolaSVG(a, b, c, {marks: [{x: lo, y: 0}, {x: hi, y: 0}]});
   return q;
 });
 
@@ -2146,7 +2146,7 @@ E("u3-zeros-count",3,["4.9"],2,"var",varset([
        "The function has three distinct zeros"],
       "The graph crosses the x-axis at two different points, and each crossing point gives one zero. So <b>the function has two distinct zeros</b>.",
       {v:1, keyText:key, a:1, b:2, c:-3});
-    q.figure = parSVG(1, 2, -3, {marks: [{x: -3, y: 0}, {x: 1, y: 0}]});
+    q.figure = parabolaSVG(1, 2, -3, {marks: [{x: -3, y: 0}, {x: 1, y: 0}]});
     return q;
   },
   function(){
@@ -2158,7 +2158,7 @@ E("u3-zeros-count",3,["4.9"],2,"var",varset([
        "The function has three distinct zeros"],
       "The graph touches the x-axis at exactly one point, its vertex, and turns around there. That single touching point gives one zero, counted twice. So <b>the function has one repeated zero</b>.",
       {v:2, keyText:key, a:1, b:-4, c:4});
-    q.figure = parSVG(1, -4, 4, {marks: [{x: 2, y: 0}]});
+    q.figure = parabolaSVG(1, -4, 4, {marks: [{x: 2, y: 0}]});
     return q;
   },
   function(){
@@ -2170,7 +2170,7 @@ E("u3-zeros-count",3,["4.9"],2,"var",varset([
        "The function has three distinct zeros"],
       "The graph opens upward and its vertex sits above the x-axis, so the graph never reaches the x-axis. With no x-intercepts there are no input values that make the output zero. So <b>the function has no real zeros at all</b>.",
       {v:3, keyText:key, a:1, b:-2, c:4});
-    q.figure = parSVG(1, -2, 4, {});
+    q.figure = parabolaSVG(1, -2, 4, {});
     return q;
   },
   function(){
@@ -2182,7 +2182,7 @@ E("u3-zeros-count",3,["4.9"],2,"var",varset([
        "The function has three distinct zeros"],
       "The graph opens downward and its vertex rests on the x-axis at \\((-1, 0)\\), touching at exactly one point. That single touching point gives one zero, counted twice. So <b>the function has one repeated zero</b>.",
       {v:4, keyText:key, a:-1, b:-2, c:-1});
-    q.figure = parSVG(-1, -2, -1, {marks: [{x: -1, y: 0}]});
+    q.figure = parabolaSVG(-1, -2, -1, {marks: [{x: -1, y: 0}]});
     return q;
   }
 ]));
@@ -2636,7 +2636,7 @@ E("u3-error-graph-read",3,["4.12"], 2,"var",varset([
        "The student used the wrong sign for the roots: the vertex is the turning point, and the roots are where the graph crosses the x-axis, at x = 3 and x = -2"],
       "The lowest point is the vertex, not a root. Roots of \\(f(x) = 0\\) are read where the graph meets the x-axis, here at \\(x = -3\\) and \\(x = 2\\). The error is: <b>the student read the vertex as a root</b>.",
       {v:1, keyText:key, a:1, b:1, c:-6});
-    q.figure = parSVG(1, 1, -6, {marks: [{x: -3, y: 0}, {x: 2, y: 0}]});
+    q.figure = parabolaSVG(1, 1, -6, {marks: [{x: -3, y: 0}, {x: 2, y: 0}]});
     return q;
   },
   function(){
@@ -2648,7 +2648,7 @@ E("u3-error-graph-read",3,["4.12"], 2,"var",varset([
        "The student used the wrong distance: the solutions are one unit either side of the vertex, at x = 0 and x = 2, whatever the vertex is"],
       "The parabola opens upward with its vertex above the x-axis, so it never crosses or touches the axis: there are no x-intercepts and hence no real roots. The error is: <b>the graph never meets the x-axis, so the equation has no real solutions</b>.",
       {v:2, keyText:key, a:1, b:-2, c:4});
-    q.figure = parSVG(1, -2, 4, {});
+    q.figure = parabolaSVG(1, -2, 4, {});
     return q;
   },
   function(){
@@ -2660,7 +2660,7 @@ E("u3-error-graph-read",3,["4.12"], 2,"var",varset([
        "The zeros of a function are values of x, not points: the zeros are x = 0 and x = 4, while (1, 0) and (4, 0) are the x-intercepts as points"],
       "An x-intercept can be named as a point, \\((1, 0)\\) or \\((4, 0)\\), but a zero of a function is the input value itself. The error is: <b>the zeros are the values \\(x = 1\\) and \\(x = 4\\), not the points</b>.",
       {v:3, keyText:key, a:1, b:-5, c:4});
-    q.figure = parSVG(1, -5, 4, {marks: [{x: 1, y: 0}, {x: 4, y: 0}]});
+    q.figure = parabolaSVG(1, -5, 4, {marks: [{x: 1, y: 0}, {x: 4, y: 0}]});
     return q;
   },
   function(){
@@ -2672,7 +2672,7 @@ E("u3-error-graph-read",3,["4.12"], 2,"var",varset([
        "Touching the x-axis still gives a root: the graph meets the axis at x = 3, so the equation has the repeated solution x = -3"],
       "A zero occurs wherever the graph meets the x-axis, crossing or touching. Here the vertex rests on the axis at \\(x = 3\\), which is a repeated root. The error is: <b>touching the x-axis still gives a root, the repeated solution \\(x = 3\\)</b>.",
       {v:4, keyText:key, a:1, b:-6, c:9});
-    q.figure = parSVG(1, -6, 9, {marks: [{x: 3, y: 0}]});
+    q.figure = parabolaSVG(1, -6, 9, {marks: [{x: 3, y: 0}]});
     return q;
   }
 ]));
@@ -2767,7 +2767,7 @@ E("u3-method-graph-approx",3,["4.13"],2,"gen",function(){
     key, cands,
     "The solutions are the x-coordinates where the graph crosses the x-axis. Reading them off gives approximately \\(" + loS + "\\) and \\(" + hiS + "\\); the formula confirms \\(x = \\frac{" + (-b) + " \\pm \\sqrt{" + D + "}}{2}\\), which rounds to the same values. Read from a graph, they are approximations: <b>the roots are approximately \\(x = " + loS + "\\) and \\(x = " + hiS + "\\)</b>.",
     {a:a, b:b, c:c, D:D, lo:lo, hi:hi, keyText:key});
-  q.figure = parSVG(a, b, c, {labels: "values", marks: [{x: lo, y: 0}, {x: hi, y: 0}]});
+  q.figure = parabolaSVG(a, b, c, {labels: "values", marks: [{x: lo, y: 0}, {x: hi, y: 0}]});
   return q;
 });
 

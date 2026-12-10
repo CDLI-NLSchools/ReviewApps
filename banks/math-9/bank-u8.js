@@ -25,7 +25,7 @@ E("u8-tangent-right-angle", 8, ["9.4"], 1, "gen", function () {
   var tAng = pick([160, 175, 190, 205, 220, 235, 250, 265, 280, 295, 310, 325, 340, 355, 10, 25]);
   var r = pick([4, 5, 6, 7, 8, 9, 10, 12]);
   var T = u8P(tAng);
-  var fig = u8Fig({ pts: { T: T }, segs: [["O", "T"]], tangentAt: "T", sideLabs: [{ a: "O", b: "T", text: fmt(r) + " cm", off: 15 }] });
+  var fig = circleGeomSVG({ pts: { T: T }, segs: [["O", "T"]], tangentAt: "T", sideLabs: [{ a: "O", b: "T", text: fmt(r) + " cm", off: 15 }] });
   var prompt = "The diagram shows a circle with centre O. The straight line through T is a tangent: a tangent is a line that touches the circle at exactly one point. OT is a radius of length \\(" + fmt(r) + "\\) cm. Which statement is true?";
   var solution = "The radius to a point of tangency is perpendicular to the tangent line. OT meets the tangent at T, so the angle between them is <b>\\(90^{\\circ}\\)</b>.";
   var q = mcq(prompt,
@@ -54,9 +54,9 @@ E("u8-tangent-length", 8, ["9.4"], 1, "gen", function () {
   var P = [T[0] + td[0] * (PT / OT), T[1] + td[1] * (PT / OT)];
   var vals = { OT: OT, PT: PT, OP: OP };
   var lab = function (n) { return n === mode ? "?" : fmt(vals[n]) + " cm"; };
-  var fig = u8Fig({
+  var fig = circleGeomSVG({
     pts: { T: T, P: P }, segs: [["O", "T"], ["O", "P"]], tangentSeg: { at: "T", to: "P", beyond: 1.1, back: 0.3 },
-    rightMarks: [{ v: "T", a1: u8Dir(T, [0, 0]), a2: u8Dir(T, P) }],
+    rightMarks: [{ v: "T", a1: circleDir(T, [0, 0]), a2: circleDir(T, P) }],
     sideLabs: [{ a: "O", b: "T", text: lab("OT") }, { a: "T", b: "P", text: lab("PT") }, { a: "O", b: "P", text: lab("OP") }]
   });
   var given, ask, sol;
@@ -82,7 +82,7 @@ E("u8-chord-perp-bisects", 8, ["9.6"], 1, "gen", function () {
   var r = pick([5, 6, 7, 8, 9, 10, 11, 12]);
   var tilt = pick([0, 12, -12, 24]);
   var A = u8Rot(u8P(90 + phi), tilt), B = u8Rot(u8P(90 - phi), tilt);
-  var fig = u8Fig({ pts: { A: A, B: B }, segs: [["A", "B"], ["O", "A"]], perp: ["A", "B"], sideLabs: [{ a: "O", b: "A", text: fmt(r) + " cm", off: 15 }] });
+  var fig = circleGeomSVG({ pts: { A: A, B: B }, segs: [["A", "B"], ["O", "A"]], perp: ["A", "B"], sideLabs: [{ a: "O", b: "A", text: fmt(r) + " cm", off: 15 }] });
   var prompt = "In the diagram, AB is a chord: a chord is a segment joining two points on the circle. The segment from the centre O is drawn perpendicular to AB and meets AB at M. The radius is \\(" + fmt(r) + "\\) cm. Which statement is true?";
   var solution = "The perpendicular from the centre of a circle to a chord bisects the chord, so M is the midpoint of AB and <b>\\(AM = MB\\)</b>.";
   var q = mcq(prompt,
@@ -104,7 +104,7 @@ E("u8-chord-length", 8, ["9.6"], 1, "gen", function () {
   if (Math.random() < 0.5) { var tmp = d; d = half; half = tmp; }
   var tilt = pick([0, 15, -15, 30, -30]);
   var A = u8Rot([-half / r, d / r], tilt), B = u8Rot([half / r, d / r], tilt);
-  var fig = u8Fig({
+  var fig = circleGeomSVG({
     pts: { A: A, B: B }, segs: [["A", "B"], ["O", "A"]], perp: ["A", "B"],
     sideLabs: [{ a: "O", b: "A", text: fmt(r) + " cm", off: 15 }, { a: "O", b: "M", text: fmt(d) + " cm", off: 15 }]
   });
@@ -122,9 +122,9 @@ E("u8-central-inscribed", 8, ["9.7"], 1, "gen", function () {
   var dbl = Math.random() < 0.5;
   var A = u8P(270 - th + rot), B = u8P(270 + th + rot), C = u8P(90 + rot);
   var cen = 2 * th;
-  var aO = [{ v: "O", a1: u8Dir([0, 0], A), a2: u8Dir([0, 0], B), r: 0.3, lr: 0.52, label: dbl ? null : fmt(cen) + "°" }];
-  var aC = [{ v: "C", a1: u8Dir(C, A), a2: u8Dir(C, B), r: 0.3, lr: 0.52, label: dbl ? fmt(th) + "°" : null }];
-  var fig = u8Fig({ pts: { A: A, B: B, C: C }, segs: [["O", "A"], ["O", "B"], ["C", "A"], ["C", "B"]], angles: dbl ? aC : aO });
+  var aO = [{ v: "O", a1: circleDir([0, 0], A), a2: circleDir([0, 0], B), r: 0.3, lr: 0.52, label: dbl ? null : fmt(cen) + "°" }];
+  var aC = [{ v: "C", a1: circleDir(C, A), a2: circleDir(C, B), r: 0.3, lr: 0.52, label: dbl ? fmt(th) + "°" : null }];
+  var fig = circleGeomSVG({ pts: { A: A, B: B, C: C }, segs: [["O", "A"], ["O", "B"], ["C", "A"], ["C", "B"]], angles: dbl ? aC : aO });
   var prompt, solution, ans;
   if (!dbl) {
     prompt = "In the diagram, O is the centre of the circle. Angle AOB is a central angle (its vertex is at the centre) and it measures \\(" + fmt(cen) + "^{\\circ}\\). Angle ACB is an inscribed angle (its vertex is on the circle) standing on the same arc AB. Find the measure of angle ACB, in degrees.";
@@ -165,7 +165,7 @@ E("u8-inscribed-reflex", 8, ["9.7"], 2, "gen", function () {
     prompt = "In the diagram, O is the centre of the circle and the marked central angle AOB measures \\(" + fmt(minor) + "^{\\circ}\\). Point C is on the minor arc AB (the shorter arc between A and B), so angle ACB stands on the major arc AB. Find the measure of angle ACB, in degrees.";
     solution = "Angle ACB stands on the major arc, so first find the reflex central angle on that arc, then halve it: \\[ \\begin{aligned} \\text{reflex } \\angle AOB &= 360^{\\circ} - " + fmt(minor) + "^{\\circ} = " + fmt(reflex) + "^{\\circ} \\\\ \\angle ACB &= " + fmt(reflex) + "^{\\circ} \\div 2 = " + fmt(ans) + "^{\\circ} \\end{aligned} \\] So angle ACB is <b>\\(" + fmt(ans) + "^{\\circ}\\)</b>.";
   }
-  var fig = u8Fig({ pts: { A: A, B: B, C: C }, segs: [["O", "A"], ["O", "B"], ["C", "A"], ["C", "B"]], angles: angs });
+  var fig = circleGeomSVG({ pts: { A: A, B: B, C: C }, segs: [["O", "A"], ["O", "B"], ["C", "A"], ["C", "B"]], angles: angs });
   var q = numq(prompt, ans, 0.01, solution, { mode: "reflex-" + mode, th: th, rot: rot });
   q.figure = fig;
   return q;
@@ -180,11 +180,11 @@ E("u8-semicircle-angle", 8, ["9.8"], 1, "gen", function () {
   var angA = gam / 2, angB = 90 - angA;
   var given = atA ? angA : angB, ans = atA ? angB : angA;
   var gv = atA ? "A" : "B", ask = atA ? "B" : "A";
-  var angs = [{ v: gv, a1: u8Dir(pts0(gv), C), a2: u8Dir(pts0(gv), pts0(ask)), r: 0.3, lr: 0.55, label: fmt(given) + "°" }];
+  var angs = [{ v: gv, a1: circleDir(pts0(gv), C), a2: circleDir(pts0(gv), pts0(ask)), r: 0.3, lr: 0.55, label: fmt(given) + "°" }];
   function pts0(n) { return n === "A" ? A : (n === "B" ? B : C); }
-  var fig = u8Fig({
+  var fig = circleGeomSVG({
     pts: { A: A, B: B, C: C }, segs: [["A", "B"], ["A", "C"], ["B", "C"]], angles: angs,
-    rightMarks: [{ v: "C", a1: u8Dir(C, A), a2: u8Dir(C, B) }]
+    rightMarks: [{ v: "C", a1: circleDir(C, A), a2: circleDir(C, B) }]
   });
   var prompt = "In the diagram, AB is a diameter of the circle with centre O, and C is a point on the circle. Angle " + gv + " measures \\(" + fmt(given) + "^{\\circ}\\). Find the measure of angle " + ask + ", in degrees.";
   var solution = "An angle inscribed in a semicircle is a right angle, so angle C is \\(90^{\\circ}\\). The angles of triangle ABC add to \\(180^{\\circ}\\): \\[ \\begin{aligned} \\angle " + ask + " &= 180^{\\circ} - 90^{\\circ} - " + fmt(given) + "^{\\circ} \\\\ &= " + fmt(ans) + "^{\\circ} \\end{aligned} \\] So angle " + ask + " is <b>\\(" + fmt(ans) + "^{\\circ}\\)</b>.";
@@ -198,10 +198,10 @@ E("u8-same-arc-angles", 8, ["9.9"], 1, "gen", function () {
   var v = pick([18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 62, 64, 66, 68, 70, 72]);
   var rot = pick([0, 18, 36, 54, 72, 90]);
   var A = u8P(200 + rot), B = u8P(340 + rot), C = u8P(80 + rot), D = u8P(135 + rot);
-  var fig = u8Fig({
+  var fig = circleGeomSVG({
     pts: { A: A, B: B, C: C, D: D }, segs: [["C", "A"], ["C", "B"], ["D", "A"], ["D", "B"]],
-    angles: [{ v: "C", a1: u8Dir(C, A), a2: u8Dir(C, B), r: 0.3, lr: 0.55, label: fmt(v) + "°" },
-             { v: "D", a1: u8Dir(D, A), a2: u8Dir(D, B), r: 0.3, lr: 0.55, label: "?" }]
+    angles: [{ v: "C", a1: circleDir(C, A), a2: circleDir(C, B), r: 0.3, lr: 0.55, label: fmt(v) + "°" },
+             { v: "D", a1: circleDir(D, A), a2: circleDir(D, B), r: 0.3, lr: 0.55, label: "?" }]
   });
   var prompt = "In the diagram, C and D are points on the same side of chord AB, so the inscribed angles ACB and ADB both stand on the same arc AB. Angle ACB measures \\(" + fmt(v) + "^{\\circ}\\). What is the measure of angle ADB?";
   var solution = "Inscribed angles subtending the same arc are equal, so angle ADB has the same measure as angle ACB: <b>\\(" + fmt(v) + "^{\\circ}\\)</b>.";
@@ -226,7 +226,7 @@ E("u8-chord-two-step", 8, ["9.5"], 2, "gen", function () {
   if (Math.random() < 0.5) { var tmp = d; d = half; half = tmp; }
   var md = r - d, tilt = pick([0, 15, -15]);
   var A = u8Rot([-half / r, d / r], tilt), B = u8Rot([half / r, d / r], tilt), D = u8Rot([0, 1], tilt);
-  var fig = u8Fig({
+  var fig = circleGeomSVG({
     pts: { A: A, B: B, D: D }, segs: [["A", "B"], ["O", "A"], ["M", "D"]], perp: ["A", "B"],
     sideLabs: [{ a: "O", b: "A", text: fmt(r) + " cm", off: 15 }, { a: "M", b: "D", text: fmt(md) + " cm", off: 15 }]
   });
@@ -253,12 +253,12 @@ E("u8-tangent-central-inscribed", 8, ["9.5"], 2, "gen", function () {
   var midMinor = tAng + sgn * delta / 2;
   var C = u8P(midMinor + 180);
   var pAng = 90 - delta, ans = delta / 2;
-  var fig = u8Fig({
+  var fig = circleGeomSVG({
     pts: { T: T, P: P, D: D, C: C }, segs: [["O", "T"], ["O", "P"], ["C", "T"], ["C", "D"]],
     tangentSeg: { at: "T", to: "P", beyond: 1.05, back: 0.3 },
-    rightMarks: [{ v: "T", a1: u8Dir(T, [0, 0]), a2: u8Dir(T, P) }],
-    angles: [{ v: "P", a1: u8Dir(P, T), a2: u8Dir(P, [0, 0]), r: 0.3, lr: 0.55, label: fmt(pAng) + "°" },
-             { v: "C", a1: u8Dir(C, T), a2: u8Dir(C, D), r: 0.3, lr: 0.55, label: "?" }]
+    rightMarks: [{ v: "T", a1: circleDir(T, [0, 0]), a2: circleDir(T, P) }],
+    angles: [{ v: "P", a1: circleDir(P, T), a2: circleDir(P, [0, 0]), r: 0.3, lr: 0.55, label: fmt(pAng) + "°" },
+             { v: "C", a1: circleDir(C, T), a2: circleDir(C, D), r: 0.3, lr: 0.55, label: "?" }]
   });
   var prompt = "In the diagram, the line through T and P is a tangent to the circle with centre O (a tangent touches the circle at exactly one point). The line from O through P meets the circle at D. Angle OPT measures \\(" + fmt(pAng) + "^{\\circ}\\), and C is a point on the major arc TD. Find the measure of the inscribed angle TCD, in degrees.";
   var solution = "The radius to a point of tangency is perpendicular to the tangent, so triangle OTP is right-angled at T. First find the central angle TOD, then halve it, since the inscribed angle on the same arc is half the central angle: \\[ \\begin{aligned} \\angle TOD &= 180^{\\circ} - 90^{\\circ} - " + fmt(pAng) + "^{\\circ} = " + fmt(delta) + "^{\\circ} \\\\ \\angle TCD &= " + fmt(delta) + "^{\\circ} \\div 2 = " + fmt(ans) + "^{\\circ} \\end{aligned} \\] So angle TCD is <b>\\(" + fmt(ans) + "^{\\circ}\\)</b>.";
@@ -290,9 +290,9 @@ E("u8-add-semicircle-right-angle", 8, ["9.8"], 2, "gen", function () {
   var given = atA ? angA : angB;
   var gv = atA ? "A" : "B", other = atA ? "B" : "A";
   function pt(n) { return n === "A" ? A : (n === "B" ? B : C); }
-  var fig = u8Fig({
+  var fig = circleGeomSVG({
     pts: { A: A, B: B, C: C }, segs: [["A", "B"], ["A", "C"], ["B", "C"]],
-    angles: [{ v: gv, a1: u8Dir(pt(gv), C), a2: u8Dir(pt(gv), pt(other)), r: 0.3, lr: 0.55, label: fmt(given) + "°" }]
+    angles: [{ v: gv, a1: circleDir(pt(gv), C), a2: circleDir(pt(gv), pt(other)), r: 0.3, lr: 0.55, label: fmt(given) + "°" }]
   });
   var prompt = "In the diagram, AB is a diameter of the circle with centre O, and C is a point on the circle. Angle " + (atA ? "CAB" : "CBA") + " measures \\(" + fmt(given) + "^{\\circ}\\). What is the measure of angle ACB?";
   var solution = "AB is a diameter, so angle ACB is an angle inscribed in a semicircle. Every angle inscribed in a semicircle is a right angle, whatever the size of the other angles in the triangle. So angle ACB is <b>\\(90^{\\circ}\\)</b>.";
@@ -313,9 +313,9 @@ E("u8-add-same-arc-name", 8, ["9.9"], 2, "gen", function () {
   var v = ri(18, 75);
   var rot = pick([0, 18, 36, 54, 72, 90]);
   var A = u8P(200 + rot), B = u8P(340 + rot), C = u8P(80 + rot), D = u8P(135 + rot);
-  var fig = u8Fig({
+  var fig = circleGeomSVG({
     pts: { A: A, B: B, C: C, D: D }, segs: [["C", "A"], ["C", "B"], ["D", "A"], ["D", "B"]],
-    angles: [{ v: "C", a1: u8Dir(C, A), a2: u8Dir(C, B), r: 0.3, lr: 0.55, label: fmt(v) + "°" }]
+    angles: [{ v: "C", a1: circleDir(C, A), a2: circleDir(C, B), r: 0.3, lr: 0.55, label: fmt(v) + "°" }]
   });
   var prompt = "In the diagram, A, B, C and D are points on a circle with centre O. Points C and D are on the same side of chord AB, and angle ACB measures \\(" + fmt(v) + "^{\\circ}\\). Which angle must have the same measure as angle ACB?";
   var solution = "Angles ACB and ADB are both inscribed angles standing on the same arc AB, with their vertices on the same side of chord AB. Inscribed angles subtending the same arc are equal. So the angle with the same measure is <b>Angle ADB</b>.";
@@ -339,7 +339,7 @@ E("u8-add-chord-length-mc", 8, ["9.6"], 2, "gen", function () {
   var askAB = Math.random() < 0.5;
   var tilt = pick([0, 15, -15, 30, -30]);
   var A = u8Rot([-half / r, d / r], tilt), B = u8Rot([half / r, d / r], tilt);
-  var fig = u8Fig({
+  var fig = circleGeomSVG({
     pts: { A: A, B: B }, segs: [["A", "B"], ["O", "A"]], perp: ["A", "B"],
     sideLabs: [{ a: "O", b: "A", text: fmt(r) + " cm", off: 15 }, { a: "O", b: "M", text: fmt(d) + " cm", off: 15 }]
   });

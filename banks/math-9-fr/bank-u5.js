@@ -71,29 +71,6 @@ function u5line(k, closed, dir) {
   s += '<circle cx="' + X(k) + '" cy="' + cy + '" r="6" fill="' + (closed ? FIG_INK : "#ffffff") + '" stroke="' + FIG_INK + '" stroke-width="2"/>';
   return s + '</svg>';
 }
-function u5balance(a, b, c) {
-  var W = 340, H = 178, panY = 118;
-  var s = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Modèle de balance">';
-  s += '<line x1="18" y1="34" x2="322" y2="34" stroke="' + FIG_INK + '" stroke-width="3"/>';
-  s += '<polygon points="170,34 156,66 184,66" fill="' + FIG_SHADE + '" stroke="' + FIG_INK + '" stroke-width="1.5"/>';
-  s += '<rect x="160" y="66" width="20" height="8" fill="' + FIG_INK + '"/>';
-  function pan(cx, nx, nu) {
-    var w = nx * 27 + nu * 17, x = cx - w / 2, out = "";
-    out += '<line x1="' + cx + '" y1="34" x2="' + (cx - 62) + '" y2="' + panY + '" stroke="' + FIG_INK + '" stroke-width="1.5"/>';
-    out += '<line x1="' + cx + '" y1="34" x2="' + (cx + 62) + '" y2="' + panY + '" stroke="' + FIG_INK + '" stroke-width="1.5"/>';
-    out += '<line x1="' + (cx - 72) + '" y1="' + panY + '" x2="' + (cx + 72) + '" y2="' + panY + '" stroke="' + FIG_INK + '" stroke-width="3"/>';
-    var bx = x;
-    for (var i = 0; i < nx; i++) { out += '<rect x="' + fmt(bx, 1) + '" y="' + (panY - 26) + '" width="24" height="26" fill="' + FIG_SHADE + '" stroke="' + FIG_INK + '" stroke-width="1.5"/><text x="' + fmt(bx + 12, 1) + '" y="' + (panY - 13) + '" font-size="13" fill="' + FIG_INK + '" text-anchor="middle" dominant-baseline="central">x</text>'; bx += 27; } /* FMT-GEOM */
-    for (var j = 0; j < nu; j++) { out += '<rect x="' + fmt(bx, 1) + '" y="' + (panY - 16) + '" width="14" height="16" fill="#ffffff" stroke="' + FIG_INK + '" stroke-width="1.5"/><text x="' + fmt(bx + 7, 1) + '" y="' + (panY - 8) + '" font-size="12" fill="' + FIG_INK + '" text-anchor="middle" dominant-baseline="central">1</text>'; bx += 17; } /* FMT-GEOM */
-    return out;
-  }
-  s += pan(85, a, b);
-  s += pan(255, 0, c);
-  s += '<text x="85" y="140" font-size="12" fill="' + FIG_INK + '" text-anchor="middle">plateau de gauche</text>';
-  s += '<text x="255" y="140" font-size="12" fill="' + FIG_INK + '" text-anchor="middle">plateau de droite</text>';
-  s += '<text x="170" y="164" font-size="12" fill="' + FIG_INK + '" text-anchor="middle">Les plateaux sont en équilibre, donc les deux côtés sont égaux.</text>';
-  return s + '</svg>';
-}
 
 // 1. L1, 8.17: balance model shows an equation.
 E("u5-balance-model", 5, ["8.17"], 1, "gen", function () {
@@ -110,7 +87,7 @@ E("u5-balance-model", 5, ["8.17"], 1, "gen", function () {
   var ds = u5pick3(corr, cands);
   var sol = "Compte les blocs sur chaque plateau : \\[ \\begin{aligned} \\text{plateau de gauche} &= " + fmtD(a) + " \\text{ blocs de x} + " + fmtD(b) + " \\text{ blocs d'unité} \\\\ \\text{plateau de droite} &= " + fmtD(c) + " \\text{ blocs d'unité} \\end{aligned} \\] Les plateaux sont en équilibre, donc le modèle montre <b>" + corr + "</b>.";
   var q = mcq("Le diagramme montre un modèle de balance. Chaque grand bloc porte la lettre x et chaque petit bloc porte le nombre 1. Les plateaux sont en équilibre. Quelle équation le modèle montre-t-il ?", { t: corr, fb: "Exact : le plateau de gauche donne les termes en x et les unités, et le plateau de droite donne le total." }, ds, sol, { mode: "balance", a: a, b: b, c: c });
-  q.figure = u5balance(a, b, c);
+  q.figure = balanceSVG(a, b, c);
   return q;
 }, ["Compte d'abord les blocs sur le plateau de gauche : les blocs x donnent le terme en x, les petits blocs donnent la constante.", "Le plateau de gauche est un côté de l'équation et le plateau de droite est l'autre côté."]);
 

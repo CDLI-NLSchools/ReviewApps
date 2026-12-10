@@ -181,7 +181,7 @@ E("u7-region-meaning",7,["2.3"],1,"gen",function(){
   var c=pick(U7CTX),reg=pick(U7REGIONS),style=pick(["pos","phrase2not","not2phrase"]);
   if(style==="pos"&&!reg.mark)style="phrase2not";
   var others=shuffle(U7REGIONS.filter(function(r){return r!==reg;}));
-  var fig=venn2(null,null,null,null,c.lA,c.lB,style==="pos"?reg.mark:null);
+  var fig=venn2SVG(null,null,null,null,c.lA,c.lB,style==="pos"?reg.mark:null);
   var head="In a Venn diagram of a student survey, circle A represents students who "+c.aP+" and circle B represents students who "+c.bP+". ";
   if(style==="pos"){var q=mcq(head+"The region marked with a star represents",
     reg.phrase(c),
@@ -211,7 +211,7 @@ var U7SURVEY=[
 function u7regions(){return {aO:ri(3,16),both:ri(2,11),bO:ri(3,16),none:ri(0,11)};}
 // LEVELBASIS: u7-venn-read=direct recall
 E("u7-venn-read",7,["2.2"],1,"gen",function(){
-  var c=pick(U7SURVEY),r=u7regions(),fig=venn2(r.aO,r.both,r.bO,r.none,c.lA,c.lB,null);
+  var c=pick(U7SURVEY),r=u7regions(),fig=venn2SVG(r.aO,r.both,r.bO,r.none,c.lA,c.lB,null);
   var total=r.aO+r.both+r.bO+r.none,union=r.aO+r.both+r.bO;
   var target=pick(["aonly","both","bonly","none","inA","inB","union","total"]);
   var Q={
@@ -234,21 +234,21 @@ E("u7-venn-fill",7,["2.2"],2,"gen",function(){
   var target=pick(["aonly","bonly","none","union"]);
   var head="In a survey of "+total+" students, "+nA+" "+c.aP+", "+nB+" "+c.bP+", and "+r.both+" do both. ";
   if(target==="aonly"){var q=numq(head+"How many students "+c.aP+" only?",
-    r.aO,0.001,"Work from the overlap outwards: of the "+nA+" students in A, "+r.both+" are also in B, so \\[ \\begin{aligned} n(A \\cap B') &= n(A) - n(A \\cap B) \\\\ &= "+nA+" - "+r.both+" \\\\ &= "+r.aO+" \\end{aligned} \\]",{ctx:c.lA,target:target}); q.figure=venn2(null,null,null,null,c.lA,c.lB,null); return q;}
+    r.aO,0.001,"Work from the overlap outwards: of the "+nA+" students in A, "+r.both+" are also in B, so \\[ \\begin{aligned} n(A \\cap B') &= n(A) - n(A \\cap B) \\\\ &= "+nA+" - "+r.both+" \\\\ &= "+r.aO+" \\end{aligned} \\]",{ctx:c.lA,target:target}); q.figure=venn2SVG(null,null,null,null,c.lA,c.lB,null); return q;}
   if(target==="bonly"){var q=numq(head+"How many students "+c.bP+" only?",
-    r.bO,0.001,"Work from the overlap outwards: of the "+nB+" students in B, "+r.both+" are also in A, so \\[ \\begin{aligned} n(A' \\cap B) &= n(B) - n(A \\cap B) \\\\ &= "+nB+" - "+r.both+" \\\\ &= "+r.bO+" \\end{aligned} \\]",{ctx:c.lA,target:target}); q.figure=venn2(null,null,null,null,c.lA,c.lB,null); return q;}
+    r.bO,0.001,"Work from the overlap outwards: of the "+nB+" students in B, "+r.both+" are also in A, so \\[ \\begin{aligned} n(A' \\cap B) &= n(B) - n(A \\cap B) \\\\ &= "+nB+" - "+r.both+" \\\\ &= "+r.bO+" \\end{aligned} \\]",{ctx:c.lA,target:target}); q.figure=venn2SVG(null,null,null,null,c.lA,c.lB,null); return q;}
   if(target==="union"){var q=numq(head+"How many students do at least one of the two activities?",
-    union,0.001,"Use the union formula so the overlap is not counted twice: \\[ \\begin{aligned} n(A \\cup B) &= n(A) + n(B) - n(A \\cap B) \\\\ &= "+nA+" + "+nB+" - "+r.both+" \\\\ &= "+union+" \\end{aligned} \\]",{ctx:c.lA,target:target}); q.figure=venn2(null,null,null,null,c.lA,c.lB,null); return q;}
+    union,0.001,"Use the union formula so the overlap is not counted twice: \\[ \\begin{aligned} n(A \\cup B) &= n(A) + n(B) - n(A \\cap B) \\\\ &= "+nA+" + "+nB+" - "+r.both+" \\\\ &= "+union+" \\end{aligned} \\]",{ctx:c.lA,target:target}); q.figure=venn2SVG(null,null,null,null,c.lA,c.lB,null); return q;}
   var q=numq(head+"How many students do neither activity?",
-    r.none,0.001,"First the union, then subtract from the total surveyed: \\[ \\begin{aligned} n(A \\cup B) &= "+nA+" + "+nB+" - "+r.both+" \\\\ &= "+union+" \\\\ n((A \\cup B)') &= "+total+" - "+union+" \\\\ &= "+r.none+" \\end{aligned} \\]",{ctx:c.lA,target:target}); q.figure=venn2(null,null,null,null,c.lA,c.lB,null); return q;
+    r.none,0.001,"First the union, then subtract from the total surveyed: \\[ \\begin{aligned} n(A \\cup B) &= "+nA+" + "+nB+" - "+r.both+" \\\\ &= "+union+" \\\\ n((A \\cup B)') &= "+total+" - "+union+" \\\\ &= "+r.none+" \\end{aligned} \\]",{ctx:c.lA,target:target}); q.figure=venn2SVG(null,null,null,null,c.lA,c.lB,null); return q;
 });
 // LEVELBASIS: u7-venn-missing=taught procedure, multi-step
 E("u7-venn-missing",7,["2.2"],2,"gen",function(){
   var c=pick(U7SURVEY),r=u7regions(),total=r.aO+r.both+r.bO+r.none;
   if(Math.random()<0.5){var q=numq("A Venn diagram for a survey (A: "+c.lA+", B: "+c.lB+") shows "+r.aO+" students in A only, "+r.both+" in both, "+r.bO+" in B only, and "+r.none+" in neither. How many students were surveyed?",
-    total,0.001,"Every surveyed student sits in exactly one region, so add all four regions: \\("+r.aO+" + "+r.both+" + "+r.bO+" + "+r.none+" = "+total+"\\).",{ctx:c.lA}); q.figure=venn2(r.aO,r.both,r.bO,r.none,c.lA,c.lB,null); return q;}
+    total,0.001,"Every surveyed student sits in exactly one region, so add all four regions: \\("+r.aO+" + "+r.both+" + "+r.bO+" + "+r.none+" = "+total+"\\).",{ctx:c.lA}); q.figure=venn2SVG(r.aO,r.both,r.bO,r.none,c.lA,c.lB,null); return q;}
   var q=numq("A survey of "+total+" students (A: "+c.lA+", B: "+c.lB+") has a Venn diagram showing "+r.both+" students in both sets, "+r.bO+" in B only, and "+r.none+" in neither. How many students are in A only?",
-    r.aO,0.001,"The four regions must add to the total surveyed, so the missing region is \\("+total+" - "+r.both+" - "+r.bO+" - "+r.none+" = "+r.aO+"\\) students.",{ctx:c.lA}); q.figure=venn2("?",r.both,r.bO,r.none,c.lA,c.lB,null); return q;
+    r.aO,0.001,"The four regions must add to the total surveyed, so the missing region is \\("+total+" - "+r.both+" - "+r.bO+" - "+r.none+" = "+r.aO+"\\) students.",{ctx:c.lA}); q.figure=venn2SVG("?",r.both,r.bO,r.none,c.lA,c.lB,null); return q;
 });
 // LEVELBASIS: u7-venn-three-read=direct recall
 E("u7-venn-three-read",7,["2.2"],1,"gen",function(){
@@ -272,14 +272,14 @@ E("u7-two-set-problem",7,["2.5"],2,"gen",function(){
   var nA=r.aO+r.both,nB=r.bO+r.both,union=r.aO+r.both+r.bO,total=union+r.none;
   var target=pick(["none","aonly","bonly"]);
   var head="In a survey of "+total+" students, "+nA+" "+c.aP+", "+nB+" "+c.bP+", and "+r.both+" do both. ";
-  var fig=venn2(r.aO,r.both,r.bO,r.none,"A","B");
+  var fig=venn2SVG(r.aO,r.both,r.bO,r.none,"A","B");
   var fill="Fill the Venn diagram from the overlap out. The overlap is \\("+r.both+"\\). Taking it out of each set total leaves \\("+nA+" - "+r.both+" = "+r.aO+"\\) in A only and \\("+nB+" - "+r.both+" = "+r.bO+"\\) in B only, with \\("+r.none+"\\) outside both circles:<br><div style='text-align:center'>"+fig+"</div>";
   if(target==="none"){var q=numq(head+"How many students do <b>neither</b> activity?",
-    r.none,0.001,fill+"Record the solution in set notation: \\[ \\begin{aligned} n(A \\cup B) &= n(A) + n(B) - n(A \\cap B) \\\\ &= "+nA+" + "+nB+" - "+r.both+" \\\\ &= "+union+" \\\\ n((A \\cup B)') &= "+total+" - "+union+" \\\\ &= "+r.none+" \\end{aligned} \\] The overlap is subtracted once in the union formula because those students were counted in both n(A) and n(B).",{ctx:c.lA,target:target}); q.figure=venn2(null,null,null,null,"A","B",null); return q;}
+    r.none,0.001,fill+"Record the solution in set notation: \\[ \\begin{aligned} n(A \\cup B) &= n(A) + n(B) - n(A \\cap B) \\\\ &= "+nA+" + "+nB+" - "+r.both+" \\\\ &= "+union+" \\\\ n((A \\cup B)') &= "+total+" - "+union+" \\\\ &= "+r.none+" \\end{aligned} \\] The overlap is subtracted once in the union formula because those students were counted in both n(A) and n(B).",{ctx:c.lA,target:target}); q.figure=venn2SVG(null,null,null,null,"A","B",null); return q;}
   if(target==="aonly"){var q=numq(head+"How many students "+c.aP+" <b>only</b>?",
-    r.aO,0.001,fill+"In set notation the question asks for \\(n(A \\cap B')\\): \\[ \\begin{aligned} n(A \\cap B') &= n(A) - n(A \\cap B) \\\\ &= "+nA+" - "+r.both+" \\\\ &= "+r.aO+" \\end{aligned} \\] The students who do both must be removed from the A total.",{ctx:c.lA,target:target}); q.figure=venn2(null,null,null,null,"A","B",null); return q;}
+    r.aO,0.001,fill+"In set notation the question asks for \\(n(A \\cap B')\\): \\[ \\begin{aligned} n(A \\cap B') &= n(A) - n(A \\cap B) \\\\ &= "+nA+" - "+r.both+" \\\\ &= "+r.aO+" \\end{aligned} \\] The students who do both must be removed from the A total.",{ctx:c.lA,target:target}); q.figure=venn2SVG(null,null,null,null,"A","B",null); return q;}
   var q=numq(head+"How many students "+c.bP+" <b>only</b>?",
-    r.bO,0.001,fill+"In set notation the question asks for \\(n(A' \\cap B)\\): \\[ \\begin{aligned} n(A' \\cap B) &= n(B) - n(A \\cap B) \\\\ &= "+nB+" - "+r.both+" \\\\ &= "+r.bO+" \\end{aligned} \\] The students who do both must be removed from the B total.",{ctx:c.lA,target:target}); q.figure=venn2(null,null,null,null,"A","B",null); return q;
+    r.bO,0.001,fill+"In set notation the question asks for \\(n(A' \\cap B)\\): \\[ \\begin{aligned} n(A' \\cap B) &= n(B) - n(A \\cap B) \\\\ &= "+nB+" - "+r.both+" \\\\ &= "+r.bO+" \\end{aligned} \\] The students who do both must be removed from the B total.",{ctx:c.lA,target:target}); q.figure=venn2SVG(null,null,null,null,"A","B",null); return q;
 });
 // LEVELBASIS: u7-two-set-notation=taught procedure, multi-step
 E("u7-two-set-notation",7,["2.5"],2,"gen",function(){
@@ -352,7 +352,7 @@ E("u7-error-venn",7,["2.6"],1,"gen",function(){
   var wrong=kind==="forgotNone"?r.aO+r.both+r.bO:kind==="doubleBoth"?total+r.both:r.aO+r.bO+r.none;
   var why=kind==="forgotNone"?"forgot the "+r.none+" students outside both circles":kind==="doubleBoth"?"counted the "+r.both+" students in the overlap twice":"left out the "+r.both+" students in the overlap";
   var q=numq("A Venn diagram for a survey (A: "+c.lA+", B: "+c.lB+") shows "+r.aO+" students in A only, "+r.both+" in both, "+r.bO+" in B only, and "+r.none+" in neither region. A student reports that "+wrong+" students were surveyed. What is the <b>correct</b> total?",
-    total,0.001,"The student "+why+". Every student belongs to exactly one region, so the correct total is \\("+r.aO+" + "+r.both+" + "+r.bO+" + "+r.none+" = "+total+"\\) students.",{ctx:c.lA,kind:kind}); q.figure=venn2(r.aO,r.both,r.bO,r.none,c.lA,c.lB,null); return q;
+    total,0.001,"The student "+why+". Every student belongs to exactly one region, so the correct total is \\("+r.aO+" + "+r.both+" + "+r.bO+" + "+r.none+" = "+total+"\\) students.",{ctx:c.lA,kind:kind}); q.figure=venn2SVG(r.aO,r.both,r.bO,r.none,c.lA,c.lB,null); return q;
 });
 /* --- applications of set theory (2.7) --- */
 // LEVELBASIS: u7-applications=recognition test

@@ -68,7 +68,7 @@ E("u3-discriminant",3,["4.7"],2,"var",varset([
     ["Two x-intercepts \u2014 \\(b^2 - 4ac\\) is positive","One x-intercept \u2014 \\(b^2 - 4ac\\) is zero","No x-intercepts \u2014 \\(b^2 - 4ac\\) is negative","It is impossible to tell without graphing"].filter(function(s){return s!==correct;}),
     "The value under the square root is \\(b^2 - 4ac = "+(b*b)+" - "+(4*a*c)+" = "+D+"\\). "+(D>0?"Positive, so the parabola crosses the x-axis twice.":D===0?"Zero, so the vertex just touches the x-axis \u2014 one intercept (a repeated root).":"Negative, so the parabola never reaches the x-axis."),{a:a,b:b,c:c,D:D});
   var mk=[];if(D>0){var sq=Math.sqrt(D);mk=[{x:(-b-sq)/(2*a),y:0},{x:(-b+sq)/(2*a),y:0}];}else if(D===0){mk=[{x:-b/(2*a),y:0}];}
-  qfig.figure=parSVG(a,b,c,{labels:"values",marks:mk});
+  qfig.figure=parabolaSVG(a,b,c,{labels:"values",marks:mk});
   return qfig;
 }
 ]));

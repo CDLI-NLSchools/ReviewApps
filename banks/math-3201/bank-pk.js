@@ -166,83 +166,6 @@ function u2gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}retu
 function u2radS(idx,rad){return idx===2?("\\sqrt{"+rad+"}"):("\\sqrt["+idx+"]{"+rad+"}");}
 function u2isSq(n){var r=Math.round(Math.sqrt(n));return r*r===n;}
 function u2isCu(n){var r=Math.round(Math.cbrt(n));return r*r*r===n;}
-function parSVG(a,b,c,o){
-  o=o||{};
-  var W=340,H=252;
-  var showVals=o.labels==="values";
-  var mL=showVals?38:16,mR=14,mT=14,mB=o.xLab?36:26;
-  var iw=W-mL-mR,ih=H-mT-mB;
-  var f=function(x){return a*x*x+b*x+c;};
-  var hv=-b/(2*a),kv=f(hv);
-  var D=b*b-4*a*c,roots=[];
-  if(D>0.000001){var sq=Math.sqrt(D);roots=[(-b-sq)/(2*a),(-b+sq)/(2*a)];}
-  else if(D>=-0.000001){roots=[hv];}
-  var x0,x1,y0,y1;
-  if(o.traj){
-    x0=0;
-    var pr=roots.filter(function(r){return r>0;});
-    x1=pr.length?pr[0]*1.06:hv*2.2;
-    if(!(x1>0))x1=10;
-    y1=Math.max(kv,c,1)*1.14+0.5;
-    if(o.hline!==undefined)y1=Math.max(y1,o.hline*1.06);
-    y0=-0.07*y1;
-  }else if(o.xrange){
-    x0=o.xrange[0];x1=o.xrange[1];
-    var lo2=Math.min(kv,0,c),hi2=Math.max(kv,0,c),pd2=(hi2-lo2)*0.16+0.7;
-    y0=lo2-pd2;y1=hi2+pd2;
-  }else{
-    var xs=[hv,0].concat(roots);
-    var lo=Math.min.apply(null,xs),hi=Math.max.apply(null,xs),sp=Math.max(hi-lo,4);
-    x0=lo-sp*0.30-0.5;x1=hi+sp*0.30+0.5;
-    var lo3=Math.min(kv,0),hi3=Math.max(kv,0),sp3=Math.max(hi3-lo3,3);
-    if(c>=lo3-sp3*0.9-3&&c<=hi3+sp3*0.9+3){lo3=Math.min(lo3,c);hi3=Math.max(hi3,c);}
-    var pd3=(hi3-lo3)*0.16+0.7;
-    y0=lo3-pd3;y1=hi3+pd3;
-  }
-  function X(x){return mL+(x-x0)/(x1-x0)*iw;}
-  function Y(y){return mT+(y1-y)/(y1-y0)*ih;}
-  function stepFor(s){return s<=13?1:(s<=32?2:(s<=75?5:10));}
-  var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(o.aria||"Graph of a parabola")+'">';
-  var sx=stepFor(x1-x0),sy=stepFor(y1-y0),g;
-  for(g=Math.ceil(x0/sx)*sx;g<=x1+1e-9;g+=sx){
-    if(Math.abs(g)<1e-9)continue;
-    out+='<line x1="'+fmt(X(g),1)+'" y1="'+mT+'" x2="'+fmt(X(g),1)+'" y2="'+(mT+ih)+'" stroke="#d8e2dc" stroke-width="1"/>';
-    if(showVals)out+=_txt(X(g),mT+ih+13,_parNum(g),10.5,false);
-  }
-  for(g=Math.ceil(y0/sy)*sy;g<=y1+1e-9;g+=sy){
-    if(Math.abs(g)<1e-9)continue;
-    out+='<line x1="'+mL+'" y1="'+fmt(Y(g),1)+'" x2="'+(mL+iw)+'" y2="'+fmt(Y(g),1)+'" stroke="#d8e2dc" stroke-width="1"/>';
-    if(showVals)out+=_txt(mL-5,Y(g),_parNum(g),10.5,false,"end");
-  }
-  var yAx=(y0<0&&y1>0)?Y(0):(mT+ih),xAx=(x0<0&&x1>0)?X(0):mL;
-  out+='<line x1="'+mL+'" y1="'+fmt(yAx,1)+'" x2="'+(mL+iw)+'" y2="'+fmt(yAx,1)+'" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-  out+='<polygon points="'+(mL+iw)+','+fmt(yAx,1)+' '+(mL+iw-8)+','+fmt(yAx-3.4,1)+' '+(mL+iw-8)+','+fmt(yAx+3.4,1)+'" fill="'+FIG_INK+'"/>';
-  out+='<line x1="'+fmt(xAx,1)+'" y1="'+mT+'" x2="'+fmt(xAx,1)+'" y2="'+(mT+ih)+'" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-  out+='<polygon points="'+fmt(xAx,1)+','+mT+' '+fmt(xAx-3.4,1)+','+(mT+8)+' '+fmt(xAx+3.4,1)+','+(mT+8)+'" fill="'+FIG_INK+'"/>';
-  if(showVals&&(x0<0&&x1>0)&&(y0<0&&y1>0))out+=_txt(X(0)-7,Y(0)+12,"0",10.5,false);
-  if(o.vline!==undefined&&o.vline>x0&&o.vline<x1)
-    out+='<line x1="'+fmt(X(o.vline),1)+'" y1="'+mT+'" x2="'+fmt(X(o.vline),1)+'" y2="'+(mT+ih)+'" stroke="'+FIG_ALT+'" stroke-width="1.5" stroke-dasharray="6 4"/>';
-  if(o.hline!==undefined&&o.hline>y0&&o.hline<y1)
-    out+='<line x1="'+mL+'" y1="'+fmt(Y(o.hline),1)+'" x2="'+(mL+iw)+'" y2="'+fmt(Y(o.hline),1)+'" stroke="'+FIG_ALT+'" stroke-width="1.5" stroke-dasharray="6 4"/>';
-  var d="",pen=false,i,x,y;
-  for(i=0;i<=90;i++){
-    x=x0+(x1-x0)*i/90;y=f(x);
-    if(y<y0||y>y1){pen=false;continue;}
-    d+=(pen?"L":"M")+fmt(X(x),1)+" "+fmt(Y(y),1);pen=true;
-  }
-  out+='<path d="'+d+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2.2"/>';
-  var marks=(o.marks||[]).slice();
-  if(o.traj&&c>0)marks.push({x:0,y:c});
-  marks.forEach(function(mk){
-    if(mk.x<x0||mk.x>x1||mk.y<y0||mk.y>y1)return;
-    out+='<circle cx="'+fmt(X(mk.x),1)+'" cy="'+fmt(Y(mk.y),1)+'" r="3.6" fill="'+FIG_ACC+'" stroke="#ffffff" stroke-width="1.2"/>';
-    if(mk.label)out+=_txt(X(mk.x),Y(mk.y)-13,mk.label,11.5,true);
-  });
-  if(o.xLab)out+=_txt(mL+iw,H-4,o.xLab,12,false,"end");
-  if(o.yLab)out+='<text x="13" y="'+fmt(mT+ih/2,1)+'" font-size="12" fill="'+FIG_INK+'" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 13 '+fmt(mT+ih/2,1)+')">'+o.yLab+'</text>';
-  return out+'</svg>';
-}
-function _parNum(v){var r=Math.round(v*10)/10;return (r===Math.round(r))?(""+Math.round(r)):(""+r);}
 function figArm(f,figFn){return function(){var q=f();q.figure=figFn();return q;};}
 function figVPParams1(){return parPanelsSVG([
   {a:1,b:0,c:0,caption:"y = x\u00B2",xrange:[-5,5],yrange:[-3,13]},
@@ -522,7 +445,7 @@ E("u2-pk-domain-range",2,["3.17"],1,"gen",function(){
     [a>0?"Domain: all real numbers; Range: \\(y \\leq "+k+"\\)":"Domain: all real numbers; Range: \\(y \\geq "+k+"\\)",
      "Domain: \\(x \\geq "+h+"\\); Range: all real numbers","Domain: \\(x \\geq "+h+"\\); Range: \\(y "+(a>0?"\\geq":"\\leq")+" "+k+"\\)"],
     "Every quadratic has domain all real numbers. The vertex is the turning point: opening "+(a>0?"up, the smallest \\(y\\) is the vertex's y-value \\("+k+"\\)":"down, the largest \\(y\\) is \\("+k+"\\)")+", so the range is \\(y "+(a>0?"\\geq":"\\leq")+" "+k+"\\)"+".",{a:a,h:h,k:k});
-  q.figure=parSVG(a,-2*a*h,a*h*h+k,{marks:[{x:h,y:k}]});
+  q.figure=parabolaSVG(a,-2*a*h,a*h*h+k,{marks:[{x:h,y:k}]});
   return q;
 });
 // LEVELBASIS: u2-pk-vertex-form-params=direct recall
@@ -547,7 +470,7 @@ E("u2-pk-axis-from-intercepts",2,["3.17"],1,"gen",function(){
     "A parabola has x-intercepts \\("+p+"\\) and \\("+q+"\\). What is the equation of its axis of symmetry? Give your answer as \\(x = \\) (a number).",
     "The graph of a parabola crosses the x-axis at \\("+p+"\\) and \\("+q+"\\). What is the equation of its axis of symmetry? Give your answer as \\(x = \\) (a number)."]);
   var qfig=numq(frame,mid,0.011,"The axis of symmetry passes midway between the intercepts: \\(x = \\frac{"+p+" + "+q+"}{2} = \\)<b>\\("+fmt(mid)+"\\)</b>.",{p:p,q:q});
-  qfig.figure=parSVG(1,-(p+q),p*q,{marks:[{x:p,y:0},{x:q,y:0}]});
+  qfig.figure=parabolaSVG(1,-(p+q),p*q,{marks:[{x:p,y:0},{x:q,y:0}]});
   return qfig;
 });
 // LEVELBASIS: u2-pk-graph-description=taught procedure, multi-step
@@ -563,7 +486,7 @@ E("u2-pk-graph-description",2,["3.17"],2,"gen",function(){
   var wrongs=[desc(dir2,r1,r2,yi),desc(dir,-r2,-r1,yi),desc(dir,r1,r2,-yi)];
   var q=mcq("Which description matches the graph of "+eq+"?",good,wrongs,
     "The sign of the leading coefficient (\\("+a+"\\)) says the parabola opens "+dir+". It crosses the x-axis where each factor is zero: \\(x = "+r1+"\\) and \\(x = "+r2+"\\). Setting \\(x = 0\\) gives the y-intercept: \\("+a+" \\times ("+(-r1)+") \\times ("+(-r2)+") = "+yi+"\\).",{a:a,r1:r1,r2:r2,exp:good});
-  q.figure=parSVG(a,-a*(r1+r2),a*r1*r2,{marks:[{x:r1,y:0},{x:r2,y:0},{x:0,y:a*r1*r2}]});
+  q.figure=parabolaSVG(a,-a*(r1+r2),a*r1*r2,{marks:[{x:r1,y:0},{x:r2,y:0},{x:0,y:a*r1*r2}]});
   return q;
 });
 // LEVELBASIS: u2-pk-which-quadratic=direct recall
@@ -892,7 +815,7 @@ E("u3-pk-params-characteristics",3,["7.1"],1,"gen",function(){
     var off=4;while(ds.length<3){var cand=c+off;if(cand!==c&&ds.indexOf(cand)<0)ds.push(cand);off=off>0?-off-1:-off+1;}
     var q=mcq("For "+eq+", what is the y-intercept of the graph?","\\("+c+"\\)",ds.slice(0,3).map(function(d){return "\\("+d+"\\)";}),
       "The y-intercept is the constant term, \\(c = "+c+"\\): it is where \\(x = 0\\), so \\(y = "+c+"\\)"+".",{mode:mode,a:a,b:b,c:c});
-    q.figure=parSVG(a,b,c,{});
+    q.figure=parabolaSVG(a,b,c,{});
     return q;
   }
   if(mode===1){
@@ -901,7 +824,7 @@ E("u3-pk-params-characteristics",3,["7.1"],1,"gen",function(){
     var all=["Opens upward; the vertex is a minimum","Opens upward; the vertex is a maximum","Opens downward; the vertex is a minimum","Opens downward; the vertex is a maximum"];
     var q=mcq("For "+eq+", which statement describes the graph?",good,all.filter(function(x){return x!==good;}),
       "The sign of \\(a\\) decides the opening: \\(a = "+a+"\\)"+(up?" is positive, so the parabola opens upward and its vertex is the lowest point — a minimum.":" is negative, so the parabola opens downward and its vertex is the highest point — a maximum."),{mode:mode,a:a,b:b,c:c});
-    q.figure=parSVG(a,b,c,{});
+    q.figure=parabolaSVG(a,b,c,{});
     return q;
   }
   var k=pick([-4,-3,-2,-1,1,2,3,4]);b=2*a*k;
@@ -910,7 +833,7 @@ E("u3-pk-params-characteristics",3,["7.1"],1,"gen",function(){
   pool2.forEach(function(d){if(d!==ans&&ds2.indexOf(d)<0)ds2.push(d);});
   var q=mcq("For "+eq+", what is the axis of symmetry?","\\(x = "+ans+"\\)",ds2.slice(0,3).map(function(d){return "\\(x = "+d+"\\)";}),
     "The axis of symmetry is \\(x = \\frac{-b}{2a} = \\frac{-("+b+")}{"+(2*a)+"} = "+ans+"\\)"+".",{mode:mode,a:a,b:b,c:c,k:k});
-  q.figure=parSVG(a,b,c,{});
+  q.figure=parabolaSVG(a,b,c,{});
   return q;
 });
 // LEVELBASIS: u4-pk-repeated-mult=direct recall

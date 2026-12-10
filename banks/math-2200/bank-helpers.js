@@ -19,89 +19,12 @@
    numbers (read-off questions); "none" (the default) shows
    gridlines and unlabelled dots only, so the figure supports a
    compute question without giving away its key. ==== */
-function _parNum(v){var r=Math.round(v*10)/10;return (r===Math.round(r))?(""+Math.round(r)):(""+r);}
-function parSVG(a,b,c,o){
-  o=o||{};
-  var W=340,H=252;
-  var showVals=o.labels==="values";
-  var mL=showVals?38:16,mR=14,mT=14,mB=o.xLab?36:26;
-  var iw=W-mL-mR,ih=H-mT-mB;
-  var f=function(x){return a*x*x+b*x+c;};
-  var hv=-b/(2*a),kv=f(hv);
-  var D=b*b-4*a*c,roots=[];
-  if(D>0.000001){var sq=Math.sqrt(D);roots=[(-b-sq)/(2*a),(-b+sq)/(2*a)];}
-  else if(D>=-0.000001){roots=[hv];}
-  var x0,x1,y0,y1;
-  if(o.traj){
-    x0=0;
-    var pr=roots.filter(function(r){return r>0;});
-    x1=pr.length?pr[0]*1.06:hv*2.2;
-    if(!(x1>0))x1=10;
-    y1=Math.max(kv,c,1)*1.14+0.5;
-    if(o.hline!==undefined)y1=Math.max(y1,o.hline*1.06);
-    y0=-0.07*y1;
-  }else if(o.xrange){
-    x0=o.xrange[0];x1=o.xrange[1];
-    var lo2=Math.min(kv,0,c),hi2=Math.max(kv,0,c),pd2=(hi2-lo2)*0.16+0.7;
-    y0=lo2-pd2;y1=hi2+pd2;
-  }else{
-    var xs=[hv,0].concat(roots);
-    var lo=Math.min.apply(null,xs),hi=Math.max.apply(null,xs),sp=Math.max(hi-lo,4);
-    x0=lo-sp*0.30-0.5;x1=hi+sp*0.30+0.5;
-    var lo3=Math.min(kv,0),hi3=Math.max(kv,0),sp3=Math.max(hi3-lo3,3);
-    if(c>=lo3-sp3*0.9-3&&c<=hi3+sp3*0.9+3){lo3=Math.min(lo3,c);hi3=Math.max(hi3,c);}
-    var pd3=(hi3-lo3)*0.16+0.7;
-    y0=lo3-pd3;y1=hi3+pd3;
-  }
-  function X(x){return mL+(x-x0)/(x1-x0)*iw;}
-  function Y(y){return mT+(y1-y)/(y1-y0)*ih;}
-  function stepFor(s){return s<=13?1:(s<=32?2:(s<=75?5:10));}
-  var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(o.aria||"Graph of a parabola")+'">';
-  var sx=stepFor(x1-x0),sy=stepFor(y1-y0),g;
-  for(g=Math.ceil(x0/sx)*sx;g<=x1+1e-9;g+=sx){
-    if(Math.abs(g)<1e-9)continue;
-    out+='<line x1="'+fmt(X(g),1)+'" y1="'+mT+'" x2="'+fmt(X(g),1)+'" y2="'+(mT+ih)+'" stroke="#d8e2dc" stroke-width="1"/>';
-    if(showVals)out+=_txt(X(g),mT+ih+13,_parNum(g),10.5,false);
-  }
-  for(g=Math.ceil(y0/sy)*sy;g<=y1+1e-9;g+=sy){
-    if(Math.abs(g)<1e-9)continue;
-    out+='<line x1="'+mL+'" y1="'+fmt(Y(g),1)+'" x2="'+(mL+iw)+'" y2="'+fmt(Y(g),1)+'" stroke="#d8e2dc" stroke-width="1"/>';
-    if(showVals)out+=_txt(mL-5,Y(g),_parNum(g),10.5,false,"end");
-  }
-  var yAx=(y0<0&&y1>0)?Y(0):(mT+ih),xAx=(x0<0&&x1>0)?X(0):mL;
-  out+='<line x1="'+mL+'" y1="'+fmt(yAx,1)+'" x2="'+(mL+iw)+'" y2="'+fmt(yAx,1)+'" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-  out+='<polygon points="'+(mL+iw)+','+fmt(yAx,1)+' '+(mL+iw-8)+','+fmt(yAx-3.4,1)+' '+(mL+iw-8)+','+fmt(yAx+3.4,1)+'" fill="'+FIG_INK+'"/>';
-  out+='<line x1="'+fmt(xAx,1)+'" y1="'+mT+'" x2="'+fmt(xAx,1)+'" y2="'+(mT+ih)+'" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-  out+='<polygon points="'+fmt(xAx,1)+','+mT+' '+fmt(xAx-3.4,1)+','+(mT+8)+' '+fmt(xAx+3.4,1)+','+(mT+8)+'" fill="'+FIG_INK+'"/>';
-  if(showVals&&(x0<0&&x1>0)&&(y0<0&&y1>0))out+=_txt(X(0)-7,Y(0)+12,"0",10.5,false);
-  if(o.vline!==undefined&&o.vline>x0&&o.vline<x1)
-    out+='<line x1="'+fmt(X(o.vline),1)+'" y1="'+mT+'" x2="'+fmt(X(o.vline),1)+'" y2="'+(mT+ih)+'" stroke="'+FIG_ALT+'" stroke-width="1.5" stroke-dasharray="6 4"/>';
-  if(o.hline!==undefined&&o.hline>y0&&o.hline<y1)
-    out+='<line x1="'+mL+'" y1="'+fmt(Y(o.hline),1)+'" x2="'+(mL+iw)+'" y2="'+fmt(Y(o.hline),1)+'" stroke="'+FIG_ALT+'" stroke-width="1.5" stroke-dasharray="6 4"/>';
-  var d="",pen=false,i,x,y;
-  for(i=0;i<=90;i++){
-    x=x0+(x1-x0)*i/90;y=f(x);
-    if(y<y0||y>y1){pen=false;continue;}
-    d+=(pen?"L":"M")+fmt(X(x),1)+" "+fmt(Y(y),1);pen=true;
-  }
-  out+='<path d="'+d+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2.2"/>';
-  var marks=(o.marks||[]).slice();
-  if(o.traj&&c>0)marks.push({x:0,y:c});
-  marks.forEach(function(mk){
-    if(mk.x<x0||mk.x>x1||mk.y<y0||mk.y>y1)return;
-    out+='<circle cx="'+fmt(X(mk.x),1)+'" cy="'+fmt(Y(mk.y),1)+'" r="3.6" fill="'+FIG_ACC+'" stroke="#ffffff" stroke-width="1.2"/>';
-    if(mk.label)out+=_txt(X(mk.x),Y(mk.y)-13,mk.label,11.5,true);
-  });
-  if(o.xLab)out+=_txt(mL+iw,H-4,o.xLab,12,false,"end");
-  if(o.yLab)out+='<text x="13" y="'+fmt(mT+ih/2,1)+'" font-size="12" fill="'+FIG_INK+'" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 13 '+fmt(mT+ih/2,1)+')">'+o.yLab+'</text>';
-  return out+'</svg>';
-}
 /* P2: trajectory setting of parSVG (first-quadrant height-time). */
 function trajSVG(a,b,c,o){
   o=o||{};o.traj=true;
   o.xLab=o.xLab||"t (s)";o.yLab=o.yLab||"h (m)";
   o.aria=o.aria||"Height-time graph of a projectile";
-  return parSVG(a,b,c,o);
+  return parabolaSVG(a,b,c,o);
 }
 /* P3: comparison panels, small parabolas in a row. Each panel is
    {a, b, c, caption, xrange, yrange} for y = a x^2 + b x + c. */
@@ -188,10 +111,6 @@ function u7pickS3(ans,cands){
 var U7_TRIPLES=[[3,4,5],[5,12,13],[8,15,17],[7,24,25],[6,8,10],[9,12,15],[20,21,29],[9,40,41],[12,35,37],[10,24,26],[12,16,20],[16,30,34]];
 
 /* u7figArc: from math-1201:u7figArc */
-function u7figArc(E,r,u,hx){
-  var sweep=(hx*u[1]>0)?1:0;
-  return '<path d="M '+fmt(E[0]+r*hx,1)+' '+fmt(E[1],1)+' A '+r+' '+r+' 0 0 '+sweep+' '+fmt(E[0]+r*u[0],1)+' '+fmt(E[1]+r*u[1],1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-}
 
 /* u7pairSVG: from math-1201:u7pairSVG */
 function u7pairSVG(){
@@ -203,7 +122,7 @@ function u7pairSVG(){
     out+=_txt(M[0]+off[0],M[1]+off[1],labA,12,false);
     out+=_txt((P[0][0]+P[1][0])/2,P[0][1]+15,labC,12,false);
     var u=_vnorm(_vsub(P[2],P[0]));
-    out+=u7figArc(P[0],13,u,1);
+    out+=_figAngleArc(P[0],13,u,1);
     return out;
   }
   var P1=place(triLayout(4,3,5),26,172,15),P2=place(triLayout(12,9,15),168,172,10.5);
@@ -259,36 +178,8 @@ function balDp(keyStr,ds){
 /* u7figLine: from math-1201:u7figLine */
 
 /* u7figAngLab: from math-1201:u7figAngLab */
-function u7figAngLab(E,r,u,hx,str){
-  var bx=hx+u[0],by=u[1],bl=Math.sqrt(bx*bx+by*by)||1;
-  return _txt(E[0]+(r+13)*bx/bl,E[1]+(r+13)*by/bl,str,12,false);
-}
 
 /* u7triSceneSVG: from math-1201:u7triSceneSVG */
-function u7triSceneSVG(o){
-  var W=340,H=250,wallH=(o.wallH===undefined||o.wallH===null)?o.vert:o.wallH;
-  var T=_fit([[0,0],[o.ground,0],[o.ground,wallH],[o.ground,o.vert]],W,H,44);
-  var F=T([0,0]),B=T([o.ground,0]),TP=T([o.ground,o.vert]),WT=T([o.ground,wallH]);
-  var out=figLine(F[0]-22,F[1],B[0]+22,B[1],{w:2});
-  out+=figLine(B[0],B[1],WT[0],WT[1],{w:2.4,dash:o.dashedVert});
-  out+=figLine(F[0],F[1],TP[0],TP[1],{w:2});
-  if(o.vertLabel)out+=_txt(B[0]-10,(B[1]+WT[1])/2,o.vertLabel,12,false,"end");
-  if(o.groundLabel)out+=_txt((F[0]+B[0])/2,F[1]+16,o.groundLabel,12,false);
-  if(o.slantLabel){
-    var C=[(F[0]+B[0]+TP[0])/3,(F[1]+B[1]+TP[1])/3],M=[(F[0]+TP[0])/2,(F[1]+TP[1])/2],off=_sideOff(F,TP,C,15);
-    out+=_txt(M[0]+off[0],M[1]+off[1],o.slantLabel,12,false);
-  }
-  if(o.angle){
-    var u=_vnorm(_vsub(TP,F));
-    out+=u7figArc(F,20,u,1)+u7figAngLab(F,20,u,1,o.angle);
-  }
-  if(o.sill){
-    var sy=T([o.ground,o.sill.h])[1];
-    out+=figLine(B[0]-11,sy,B[0],sy,{w:2});
-    out+=_txt(B[0]-15,sy,o.sill.label,12,false,"end");
-  }
-  return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Right triangle scene diagram">'+out+'</svg>';
-}
 
 /* u7rectDiagSVG: from math-1201:u7rectDiagSVG */
 function u7rectDiagSVG(w,h){
@@ -349,7 +240,7 @@ function u7slantAngle(kind){
     [""+D.ang,D.ang+"°",D.ang+" degrees"],
     "First find the height with the Pythagorean theorem, then use the tangent ratio with that height and the ground distance: \\[ \\begin{aligned} h^2 &= "+u7trim(D.hyp)+"^2 - "+u7trim(D.ground)+"^2 \\\\ h^2 &= "+u7trim(D.height*D.height)+" \\\\ h &= "+u7trim(D.height)+" \\\\ \\tan \\theta &= "+FR(u7trim(D.height),u7trim(D.ground))+" \\\\ \\theta &= \\tan^{-1}\\left("+FR(u7trim(D.height),u7trim(D.ground))+"\\right) \\\\ &\\approx "+D.ang+"^\\circ \\end{aligned} \\] The angle is <b>\\("+D.ang+"^\\circ\\)</b>.",
     {kind:kind,hyp:D.hyp,ground:D.ground,height:D.height,ang:D.ang});
-  q.figure=u7triSceneSVG({vert:D.height,ground:D.ground,slant:D.hyp,vertLabel:"?",groundLabel:u7trim(D.ground)+" m",slantLabel:u7trim(D.hyp)+" m",dashedVert:kind==="kite"});
+  q.figure=rightTriangleSceneSVG({vert:D.height,ground:D.ground,slant:D.hyp,vertLabel:"?",groundLabel:u7trim(D.ground)+" m",slantLabel:u7trim(D.hyp)+" m",dashedVert:kind==="kite"});
   return q;
 }
 
@@ -370,7 +261,7 @@ function u7riseRun(kind){
   var q=textq(stem,u7ans1(ans),
     "The incline length comes first, from the sine ratio with the rise, rearranged; the horizontal distance then comes from that length and the cosine ratio: \\[ \\begin{aligned} \\sin "+theta+"^\\circ &= "+FR(u7trim(h),"L")+" \\\\ L &= "+FR(u7trim(h),"\\sin "+theta+"^\\circ")+" \\\\ &\\approx "+u7f1(L)+" \\\\ \\text{distance} &= "+u7f1(L)+" \\times \\cos "+theta+"^\\circ \\\\ &\\approx "+u7f1(ans)+" \\end{aligned} \\] The distance is <b>\\("+u7f1(ans)+"\\) m</b>.",
     {kind:kind,h:h,theta:theta,L:L,run:run,ans:ans});
-  q.figure=u7triSceneSVG({vert:h,ground:run,slant:L,vertLabel:u7trim(h)+" m",groundLabel:"?",slantLabel:"?",angle:theta+"°"});
+  q.figure=rightTriangleSceneSVG({vert:h,ground:run,slant:L,vertLabel:u7trim(h)+" m",groundLabel:"?",slantLabel:"?",angle:theta+"°"});
   return q;
 }
 

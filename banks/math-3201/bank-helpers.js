@@ -27,12 +27,60 @@ function plotSVG(fn,x0,x1,y0,y1,o){
   out+='<text x="'+(W-pad-2)+'" y="'+fmt(Y(0)-6,1)+'" font-size="12" fill="#17352a" text-anchor="end">x</text>';
   out+='<text x="'+fmt(X(0)+6,1)+'" y="'+(pad-8)+'" font-size="12" fill="#17352a">y</text>';
   if(!o.nocurve&&fn){
-    var pts=[],N=140,i,x,y;
-    for(i=0;i<=N;i++){x=x0+(x1-x0)*i/N;y=fn(x);if(y<y0)y=y0;if(y>y1)y=y1;pts.push(fmt(X(x),1)+","+fmt(Y(y),1));}
-    out+='<polyline points="'+pts.join(" ")+'" fill="none" stroke="#0f766e" stroke-width="2.2"/>';
+    out+=clipCurveSVG(fn,X,Y,x0,x1,y0,y1);
   }
   (o.points||[]).forEach(function(p){out+='<circle cx="'+fmt(X(p[0]),1)+'" cy="'+fmt(Y(p[1]),1)+'" r="3.6" fill="#b3541e"/>';});
   return out+'</svg>';
+}
+/* clipCurveSVG (Nov 20, 2026): draw fn clipped to the plot window.
+   The curve stops where it leaves the window, the crossing point
+   interpolated (no clamping shelves along the edges). A clipped end
+   of an unrestricted graph carries a small arrowhead: exits through
+   the window edge, and left/right edge ends whose function is still
+   defined just outside the window. An end where the function is
+   undefined beyond (a domain endpoint) gets no arrowhead. A jump
+   across the whole window within one sample step is treated as an
+   asymptote and left open. */
+function clipCurveSVG(fn,X,Y,x0,x1,y0,y1){
+  var N=240,i,x,y,dx=(x1-x0)/N,segs=[],cur=null,px=0,py=0,ps=-1;
+  function st(v){return (typeof v!=="number"||!isFinite(v))?0:(v>y1?2:(v<y0?3:1));}
+  function cx(xa,ya,xb,yb,bnd){var t=(bnd-ya)/(yb-ya);return [xa+(xb-xa)*t,bnd];}
+  function begin(p,clip){cur={pts:[p],sc:clip,ec:false};}
+  function finish(clip){if(cur){cur.ec=clip;if(cur.pts.length>=2)segs.push(cur);cur=null;}}
+  for(i=0;i<=N;i++){
+    x=x0+dx*i;
+    try{y=fn(x);}catch(e){y=NaN;}
+    var s=st(y);
+    if(s===1){
+      if(ps===1&&cur)cur.pts.push([x,y]);
+      else if(ps===2||ps===3){var c1=cx(px,py,x,y,ps===2?y1:y0);begin(c1,true);cur.pts.push([x,y]);}
+      else begin([x,y],false);
+    }else if(s===2||s===3){
+      if(ps===1&&cur){cur.pts.push(cx(px,py,x,y,s===2?y1:y0));finish(true);}
+      else if((ps===2&&s===3)||(ps===3&&s===2)){
+        if(Math.abs(y-py)<=1.5*(y1-y0))segs.push({pts:[cx(px,py,x,y,ps===2?y1:y0),cx(px,py,x,y,s===2?y1:y0)],sc:true,ec:true});
+      }
+    }else if(ps===1)finish(false);
+    px=x;py=y;ps=s;
+  }
+  if(cur){var cont=false;try{var yv=fn(x1+dx);cont=(typeof yv==="number"&&isFinite(yv));}catch(e){}finish(cont?"edge":false);}
+  if(segs.length&&segs[0].sc===false&&segs[0].pts[0][0]===x0){
+    var cont0=false;try{var yv0=fn(x0-dx);cont0=(typeof yv0==="number"&&isFinite(yv0));}catch(e){}
+    if(cont0)segs[0].sc="edge";
+  }
+  function arrow(p,q){ /* arrowhead at pixel point p, pointing away from pixel point q */
+    var ax=p[0]-q[0],ay=p[1]-q[1],mag=Math.sqrt(ax*ax+ay*ay);if(!mag)return "";
+    var ux=ax/mag,uy=ay/mag,bx=p[0]-ux*8,by=p[1]-uy*8,ox=-uy*3.8,oy=ux*3.8;
+    return '<polygon points="'+fmt(p[0],1)+","+fmt(p[1],1)+" "+fmt(bx+ox,1)+","+fmt(by+oy,1)+" "+fmt(bx-ox,1)+","+fmt(by-oy,1)+'" fill="#0f766e"/>';
+  }
+  var out="",k,seg,pp,pa,pb;
+  for(k=0;k<segs.length;k++){seg=segs[k];
+    pp=seg.pts.map(function(q){return [X(q[0]),Y(q[1])];});
+    out+='<polyline points="'+pp.map(function(q){return fmt(q[0],1)+","+fmt(q[1],1);}).join(" ")+'" fill="none" stroke="#0f766e" stroke-width="2.2"/>';
+    if(seg.ec){pa=pp[pp.length-1];pb=pp[pp.length-2];out+=arrow(pa,pb);}
+    if(seg.sc){pa=pp[0];pb=pp[1];out+=arrow(pa,pb);}
+  }
+  return out;
 }
 function tblHTML(xs,ys,xh,yh){
   var s='<table><tr><th>'+xh+'</th>';xs.forEach(function(x){s+='<td>'+x+'</td>';});
@@ -124,73 +172,8 @@ function fnPlotSVG(fn,x0,x1,y0,y1,o){
   });
   return out+'</svg>';
 }
-function treeSVG(stages,o){
-  o=o||{};
-  function optsAt(depth,path){
-    var s=stages[depth];
-    return (typeof s.options==="function")?s.options(path.slice()):s.options;
-  }
-  function countLeaves(depth,path){
-    if(depth>=stages.length)return 1;
-    var opts=optsAt(depth,path),sum=0,i;
-    for(i=0;i<opts.length;i++)sum+=countLeaves(depth+1,path.concat([opts[i]]));
-    return sum;
-  }
-  var leaves=countLeaves(0,[]);
-  var maxL=o.maxLeaves||120;
-  if(leaves>maxL)return null;
-  var pitch=leaves<=12?24:(leaves<=30?19:16);
-  var colW=o.colW||104;
-  var leafW=o.leafLabel?58:14;
-  var W=36+stages.length*colW+leafW;
-  var top=34,H=top+leaves*pitch+8;
-  var out='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:520px;background:#fff;border:1px solid #d8d2c4;border-radius:6px" xmlns="http://www.w3.org/2000/svg">';
-  var d,px,cx;
-  for(d=0;d<stages.length;d++){
-    px=(d===0)?18:36+(d-1)*colW;
-    cx=36+d*colW;
-    if(stages[d].title)out+='<text x="'+fmt((px+cx)/2,1)+'" y="16" font-size="10.5" fill="'+FIG_INK+'" text-anchor="middle">'+stages[d].title+'</text>';
-  }
-  var body="",leafIdx=0;
-  function layout(depth,path){
-    var x=(depth<0)?18:36+depth*colW;
-    if(depth===stages.length-1){
-      var ly=top+(leafIdx+0.5)*pitch;leafIdx++;
-      body+='<circle cx="'+x+'" cy="'+fmt(ly,1)+'" r="2.6" fill="'+FIG_ALT+'"/>';
-      if(o.leafLabel)body+='<text x="'+(x+8)+'" y="'+fmt(ly+3.5,1)+'" font-size="10.5" fill="'+FIG_INK+'">'+o.leafLabel(path)+'</text>';
-      return ly;
-    }
-    var opts=optsAt(depth+1,path),ys=[],i;
-    for(i=0;i<opts.length;i++)ys.push(layout(depth+1,path.concat([opts[i]])));
-    var y=(ys[0]+ys[ys.length-1])/2;
-    var nx=36+(depth+1)*colW;
-    for(i=0;i<opts.length;i++){
-      body+='<line x1="'+x+'" y1="'+fmt(y,1)+'" x2="'+nx+'" y2="'+fmt(ys[i],1)+'" stroke="#8a8272" stroke-width="1.2"/>';
-      body+='<text x="'+fmt(nx-7,1)+'" y="'+fmt(ys[i]-5,1)+'" font-size="10" fill="#5a5344" text-anchor="end">'+opts[i]+'</text>';
-    }
-    body+='<circle cx="'+x+'" cy="'+fmt(y,1)+'" r="2.6" fill="'+FIG_INK+'"/>';
-    return y;
-  }
-  layout(-1,[]);
-  return out+body+'</svg>';
-}
 
 /* ================= Venn builders, moved from bank-u7.js (Graphics pass tranche 4) ================= */
-function venn2(aO,both,bO,none,lA,lB,mark){
-  var s="<svg viewBox='0 0 220 150' width='220' height='150' xmlns='http://www.w3.org/2000/svg'>"
-  +"<rect x='4' y='4' width='212' height='142' fill='none' stroke='#888'/>"
-  +"<circle cx='84' cy='74' r='44' fill='#3a7bd5' fill-opacity='0.22' stroke='#3a7bd5'/>"
-  +"<circle cx='136' cy='74' r='44' fill='#e67e22' fill-opacity='0.22' stroke='#e67e22'/>"
-  +"<text x='14' y='20' font-size='12' fill='#666'>U</text>"
-  +"<text x='52' y='38' font-size='13' font-weight='bold' fill='#2c5f9e'>"+lA+"</text>"
-  +"<text x='146' y='38' font-size='13' font-weight='bold' fill='#b35c14'>"+lB+"</text>";
-  if(aO!==null)s+="<text x='66' y='79' font-size='14' text-anchor='middle'>"+aO+"</text>";
-  if(both!==null)s+="<text x='110' y='79' font-size='14' text-anchor='middle'>"+both+"</text>";
-  if(bO!==null)s+="<text x='154' y='79' font-size='14' text-anchor='middle'>"+bO+"</text>";
-  if(none!==null)s+="<text x='206' y='136' font-size='14' text-anchor='end'>"+none+"</text>";
-  if(mark)s+="<text x='"+mark[0]+"' y='"+mark[1]+"' font-size='17' text-anchor='middle' fill='#c0392b'>★</text>";
-  return s+"</svg>";
-}
 function venn3(aO,bO,cO,ab,ac,bc,abc,none,lA,lB,lC){
   var s="<svg viewBox='0 0 220 172' width='220' height='172' xmlns='http://www.w3.org/2000/svg'>"
   +"<rect x='4' y='4' width='212' height='164' fill='none' stroke='#888'/>"

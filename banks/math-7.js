@@ -2165,43 +2165,6 @@ E("u3-tech-two-step", 3, ["6.9"], 2, "gen", function(){
 // BIMODAL: u4-graph-difference=a
 /* ===== Unit 4 ===== */
 /* Math 7 Unit 4: Circles and Area. Helpers prefixed u4. PI is 3.14 throughout. */
-function u4pt(cx,cy,r,deg){var t=deg*Math.PI/180;return [cx+r*Math.sin(t), cy-r*Math.cos(t)];}
-function u4circleFig(label, mode){
-  var out='<svg viewBox="0 0 240 190" width="240" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circle diagram">';
-  out+='<circle cx="120" cy="88" r="66" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  out+='<circle cx="120" cy="88" r="2.6" fill="'+FIG_INK+'"/>';
-  if(mode==="r"){
-    out+='<line x1="120" y1="88" x2="186" y2="88" stroke="'+FIG_ACC+'" stroke-width="2"/>';
-    out+=_txt(153,74,label,12.5,false);
-  } else {
-    out+='<line x1="54" y1="88" x2="186" y2="88" stroke="'+FIG_ACC+'" stroke-width="2"/>';
-    out+=_txt(120,74,label,12.5,false);
-  }
-  return out+'</svg>';
-}
-function u4pieFig(cats, angleLabels){
-  var cx=92, cy=92, R=68;
-  var fills=[FIG_SHADE,"#ffffff","#8fb8a0","#e6ddcb"];
-  var out='<svg viewBox="0 0 330 190" width="330" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circle graph">';
-  var start=0, letters=["A","B","C","D"];
-  cats.forEach(function(c,i){
-    var sweep=c.pct*3.6, end=start+sweep;
-    var p1=u4pt(cx,cy,R,start), p2=u4pt(cx,cy,R,end);
-    var large=sweep>180?1:0;
-    out+='<path d="M '+cx+' '+cy+' L '+fmt(p1[0],1)+' '+fmt(p1[1],1)+' A '+R+' '+R+' 0 '+large+' 1 '+fmt(p2[0],1)+' '+fmt(p2[1],1)+' Z" fill="'+fills[i%4]+'" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-    var mid=u4pt(cx,cy,42,(start+end)/2);
-    out+=_txt(mid[0],mid[1],angleLabels?String(c.ang)+"°":letters[i],13,true);
-    start=end;
-  });
-  if(!angleLabels){
-    cats.forEach(function(c,i){
-      var y=42+i*34;
-      out+='<rect x="196" y="'+(y-9)+'" width="12" height="12" fill="'+fills[i%4]+'" stroke="'+FIG_INK+'" stroke-width="1.2"/>';
-      out+='<text x="214" y="'+(y+1)+'" font-size="12.5" fill="'+FIG_INK+'">'+letters[i]+" = "+c.name+" "+c.pct+"%</text>";
-    });
-  }
-  return out+'</svg>';
-}
 function u4estFig(r){
   var out='<svg viewBox="0 0 240 200" width="240" height="200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circle with a square drawn outside it and a square drawn inside it">';
   out+='<rect x="50" y="25" width="140" height="140" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
@@ -2255,7 +2218,7 @@ E("u4-radius-diameter", 4, ["9.11"], 1, "gen", function(){
       dsR,
       "The diameter passes through the centre and is made of two radii: \\(d = 2 \\times "+r+" = "+d+"\\) cm. The answer is <b>"+d+" cm</b>.",
       {mode:"r", r:r});
-    q.figure=u4circleFig("r = "+r+" cm","r");
+    q.figure=circleSVG("r = "+r+" cm","r");
     return q;
   }
   var d2=2*ri(3,40), r2=d2/2;
@@ -2269,7 +2232,7 @@ E("u4-radius-diameter", 4, ["9.11"], 1, "gen", function(){
     dsD,
     "The radius is half the diameter: \\(r = "+d2+" \\div 2 = "+r2+"\\) cm. The answer is <b>"+r2+" cm</b>.",
     {mode:"d", d:d2});
-  q2.figure=u4circleFig("d = "+d2+" cm","d");
+  q2.figure=circleSVG("d = "+d2+" cm","d");
   return q2;
 }, ["The diameter is two radii end to end.", "Start by picturing the radius from the centre to the edge, then double or halve."]);
 
@@ -2279,13 +2242,13 @@ E("u4-draw-circle", 4, ["9.12"], 1, "var", varset([
     [{t:"12", fb:"12 cm is the diameter: the compass opening matches the radius, not the diameter."},
      {t:"3", fb:"That is half the radius: set the opening equal to the radius."},
      {t:"36", fb:"That multiplies 6 by 6: the opening is just the radius length."}],
-    "A compass draws a circle whose radius equals the opening between point and pencil. For radius 6 cm, open it <b>6 cm</b>.", {s:1}); q.figure=u4circleFig("r = 6 cm","r"); return q; },
+    "A compass draws a circle whose radius equals the opening between point and pencil. For radius 6 cm, open it <b>6 cm</b>.", {s:1}); q.figure=circleSVG("r = 6 cm","r"); return q; },
   function(){ var q=mcq("To draw a circle with diameter 10 cm using a compass, the compass should be opened so the point and pencil are how far apart, in centimetres?",
     {t:"5", fb:"Yes: the opening is the radius, which is half of 10 cm."},
     [{t:"10", fb:"That is the diameter: the opening must be the radius, half of that."},
      {t:"20", fb:"That doubles the diameter: halve it to get the radius."},
      {t:"2", fb:"That divides by 5: the radius is half the diameter, 5 cm."}],
-    "The compass opening is the radius. Radius = 10 / 2 = 5 cm, so open it <b>5 cm</b>.", {s:2}); q.figure=u4circleFig("d = 10 cm","d"); return q; },
+    "The compass opening is the radius. Radius = 10 / 2 = 5 cm, so open it <b>5 cm</b>.", {s:2}); q.figure=circleSVG("d = 10 cm","d"); return q; },
   function(){ return mcq("Which method can draw a circle when no compass is available?",
     {t:"Trace around a round mug and mark its centre", fb:"Yes: a round object gives a true circle shape to trace."},
     [{t:"Draw the curve freehand and measure it afterwards", fb:"A freehand curve is not a reliable circle and the radius is uncontrolled."},
@@ -2297,13 +2260,13 @@ E("u4-draw-circle", 4, ["9.12"], 1, "var", varset([
     [{t:"4", fb:"That is the radius (the compass opening): double it for the diameter."},
      {t:"2", fb:"That halves the radius: the diameter is twice the radius."},
      {t:"16", fb:"That squares the radius: the diameter is two radii, 8 cm."}],
-    "The compass opening is the radius, 4 cm. Diameter = 2 x 4 = <b>8 cm</b>.", {s:4}); q.figure=u4circleFig("r = 4 cm","r"); return q; },
+    "The compass opening is the radius, 4 cm. Diameter = 2 x 4 = <b>8 cm</b>.", {s:4}); q.figure=circleSVG("r = 4 cm","r"); return q; },
   function(){ var q=mcq("To draw a circle with diameter 14 cm using a compass, the compass should be opened so the point and pencil are how far apart, in centimetres?",
     {t:"7", fb:"Yes: the opening is the radius, half of 14 cm."},
     [{t:"14.0", fb:"That is the diameter: the opening must be the radius, half of that."},
      {t:"28", fb:"That doubles the diameter: halve it to get the radius."},
      {t:"3.5", fb:"That is a quarter of the diameter: the radius is half, 7 cm."}],
-    "The compass opening is the radius. Radius = 14 / 2 = 7 cm, so open it <b>7 cm</b>.", {s:5}); q.figure=u4circleFig("d = 14 cm","d"); return q; }
+    "The compass opening is the radius. Radius = 14 / 2 = 7 cm, so open it <b>7 cm</b>.", {s:5}); q.figure=circleSVG("d = 14 cm","d"); return q; }
 ]), ["The compass opening is always the radius of the circle it draws.", "Start by finding the radius of the circle you want."]);
 
 E("u4-circ-approx", 4, ["9.7"], 1, "gen", function(){
@@ -2318,7 +2281,7 @@ E("u4-circ-approx", 4, ["9.7"], 1, "gen", function(){
       {t:"about "+c+" cm", fb:"Yes: 3 x "+d+" = "+c+"."},
       dsA,
       "Circumference is approximately \\(3 \\times d = 3 \\times "+d+" = "+c+"\\) cm. The answer is <b>about "+c+" cm</b>.",
-      {mode:"d", d:d}); q.figure=u4circleFig("d = "+d+" cm","d"); return q;
+      {mode:"d", d:d}); q.figure=circleSVG("d = "+d+" cm","d"); return q;
   }
   var r=ri(2,30), c2=6*r;
   var q=mcq("A circle has radius "+r+" cm, so its diameter is "+(2*r)+" cm. The circumference is approximately three times the diameter. About how long is the circumference?",
@@ -2327,7 +2290,7 @@ E("u4-circ-approx", 4, ["9.7"], 1, "gen", function(){
      {t:"about "+(2*r)+" cm", fb:"That is the diameter itself: multiply it by about 3."},
      {t:"about "+(12*r)+" cm", fb:"That is twelve times the radius: three times the diameter is six times the radius."}],
     "Diameter = \\(2 \\times "+r+" = "+(2*r)+"\\) cm, and circumference is approximately \\(3 \\times "+(2*r)+" = "+c2+"\\) cm. The answer is <b>about "+c2+" cm</b>.",
-    {mode:"r", r:r}); q.figure=u4circleFig("r = "+r+" cm","r"); return q;
+    {mode:"r", r:r}); q.figure=circleSVG("r = "+r+" cm","r"); return q;
 }, ["The circumference wraps around the diameter about three times.", "Start by finding the diameter, then multiply by about 3."]);
 
 E("u4-pi-ratio", 4, ["9.8"], 1, "gen", function(){
@@ -2339,7 +2302,7 @@ E("u4-pi-ratio", 4, ["9.8"], 1, "gen", function(){
        {t:"31.40", fb:"That is ten times too large: pi is a little more than 3."},
        {t:fmtF(C-d,2), fb:"That subtracts instead of dividing: pi is a ratio, C divided by d."}],
       "\\[ \\begin{aligned} \\pi &= "+FR("C","d")+" = "+fmt(C,2)+" \\div "+d+" \\\\ &= 3.14 \\end{aligned} \\] The answer is <b>3.14</b>.",
-      {mode:"ratio", d:d}); q.figure=u4circleFig("d = "+d+" cm","d"); return q;
+      {mode:"ratio", d:d}); q.figure=circleSVG("d = "+d+" cm","d"); return q;
   }
   var pair=pick([[5,15.6],[5,15.8],[10,31.2],[10,31.6],[20,62.5],[20,63.1],[25,78.2],[25,78.8],[40,125.2],[40,125.9],[50,156.6],[50,157.4]]);
   var dd=pair[0], wrapped=pair[1];
@@ -2355,7 +2318,7 @@ E("u4-pi-ratio", 4, ["9.8"], 1, "gen", function(){
     {t:fmt(est,2), fb:"Yes: "+wrapped+" / "+dd+" is about "+fmt(est,2)+", close to 3.14."},
     ds,
     "\\[ \\begin{aligned} \\pi &\\approx "+wrapped+" \\div "+dd+" \\\\ &\\approx "+fmt(est,2)+" \\end{aligned} \\] Measurement error explains the small gap from 3.14. The answer is <b>"+fmt(est,2)+"</b>.",
-    {mode:"measure", dd:dd}); q.figure=u4circleFig("d = "+dd+" cm","d"); return q;
+    {mode:"measure", dd:dd}); q.figure=circleSVG("d = "+dd+" cm","d"); return q;
 }, ["Pi is the ratio of circumference to diameter, the same for every circle.", "Start by dividing the circumference by the diameter."]);
 
 E("u4-circumference", 4, ["9.10","9.8"], 1, "gen", function(){
@@ -2373,7 +2336,7 @@ E("u4-circumference", 4, ["9.10","9.8"], 1, "gen", function(){
       ds,
       "\\[ \\begin{aligned} C &= \\pi d \\\\ &= 3.14 \\times "+d+" \\\\ &= "+fmtF(C,2)+" \\text{ cm} \\end{aligned} \\] The answer is <b>"+fmtF(C,2)+" cm</b>.",
       {mode:"d", d:d});
-    q.figure=u4circleFig("d = "+d+" cm","d");
+    q.figure=circleSVG("d = "+d+" cm","d");
     return q;
   }
   var r=ri(2,25), C2=2*3.14*r;
@@ -2389,7 +2352,7 @@ E("u4-circumference", 4, ["9.10","9.8"], 1, "gen", function(){
     ds2,
     "\\[ \\begin{aligned} C &= 2\\pi r \\\\ &= 2 \\times 3.14 \\times "+r+" \\\\ &= "+fmtF(C2,2)+" \\text{ cm} \\end{aligned} \\] The answer is <b>"+fmtF(C2,2)+" cm</b>.",
     {mode:"r", r:r});
-  q2.figure=u4circleFig("r = "+r+" cm","r");
+  q2.figure=circleSVG("r = "+r+" cm","r");
   return q2;
 }, ["Circumference is pi times the diameter, or two times pi times the radius.", "Start by deciding whether the diagram gives you the radius or the diameter."]);
 
@@ -2541,7 +2504,7 @@ E("u4-area-circle", 4, ["9.9","9.3"], 2, "gen", function(){
       dsS,
       "\\[ \\begin{aligned} A &= "+FR("3.14 \\times "+rs+"^2","2")+" \\\\ &= "+fmtF(As,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(As,2)+" cm²</b>.",
       {mode:"semi", r:rs});
-    qS.figure=u4circleFig("r = "+rs+" cm","r");
+    qS.figure=circleSVG("r = "+rs+" cm","r");
     return qS;
   }
   if(modeA===0){
@@ -2558,7 +2521,7 @@ E("u4-area-circle", 4, ["9.9","9.3"], 2, "gen", function(){
       ds,
       "\\[ \\begin{aligned} A &= \\pi r^2 \\\\ &= 3.14 \\times "+r+"^2 \\\\ &= "+fmtF(A,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(A,2)+" cm²</b>.",
       {mode:"r", r:r});
-    q.figure=u4circleFig("r = "+r+" cm","r");
+    q.figure=circleSVG("r = "+r+" cm","r");
     return q;
   }
   var d=2*ri(3,20), r2=d/2, A2=3.14*r2*r2;
@@ -2574,7 +2537,7 @@ E("u4-area-circle", 4, ["9.9","9.3"], 2, "gen", function(){
     ds2,
     "\\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r2+" \\\\ A &= \\pi r^2 = 3.14 \\times "+r2+"^2 \\\\ &= "+fmtF(A2,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(A2,2)+" cm²</b>.",
     {mode:"d", d:d});
-  q2.figure=u4circleFig("d = "+d+" cm","d");
+  q2.figure=circleSVG("d = "+d+" cm","d");
   return q2;
 }, ["Area of a circle is pi times the radius squared.", "Start by making sure you have the radius; halve the diameter if that is what is given."]);
 
@@ -2600,7 +2563,7 @@ E("u4-central-angles", 4, ["9.13","11.2"], 1, "gen", function(){
     ds,
     "\\[ \\begin{aligned} \\text{missing} &= 360° - ("+a+"° + "+b+"° + "+c+"°) \\\\ &= 360° - "+(a+b+c)+"° \\\\ &= "+m+"° \\end{aligned} \\] The central angles of a circle always add to 360°. The answer is <b>"+m+"°</b>.",
     {a:a, b:b, c:c});
-  q.figure=u4pieFig(figCats,true);
+  q.figure=pieChartSVG(figCats,true);
   return q;
 }, ["The central angles around the centre of a circle add to 360 degrees.", "Start by adding the three marked angles, then subtract from 360."]);
 
@@ -2620,7 +2583,7 @@ E("u4-circle-context", 4, ["9.10"], 2, "gen", function(){
       {t:fmtF(dist,2), fb:"Yes: one turn covers one circumference, and the total converts to "+fmtF(dist,2)+" m."},
       ds,
       "\\[ \\begin{aligned} C &= 3.14 \\times "+d+" = "+fmtF(3.14*d,2)+" \\text{ cm} \\\\ \\text{distance} &= "+fmtF(3.14*d,2)+" \\times "+n+" = "+fmtF(3.14*d*n,2)+" \\text{ cm} \\\\ &= "+fmtF(dist,2)+" \\text{ m} \\end{aligned} \\] The answer is <b>"+fmtF(dist,2)+" m</b>.",
-      {mode:"wheel", d:d, n:n}); q.figure=u4circleFig("d = "+d+" cm","d"); return q;
+      {mode:"wheel", d:d, n:n}); q.figure=circleSVG("d = "+d+" cm","d"); return q;
   }
   var r=pick([3,5,6,7,8,9]), rope=2*2*3.14*r;
   var pool2=[2*3.14*r,3.14*r*r,rope+6.28,rope*1.5];
@@ -2634,7 +2597,7 @@ E("u4-circle-context", 4, ["9.10"], 2, "gen", function(){
     {t:fmtF(rope,2), fb:"Yes: one loop is "+fmtF(2*3.14*r,2)+" m, and two loops double it."},
     ds2,
     "\\[ \\begin{aligned} C &= 2 \\times 3.14 \\times "+r+" = "+fmtF(2*3.14*r,2)+" \\text{ m} \\\\ \\text{rope} &= 2 \\times "+fmtF(2*3.14*r,2)+" = "+fmtF(rope,2)+" \\text{ m} \\end{aligned} \\] The answer is <b>"+fmtF(rope,2)+" m</b>.",
-    {mode:"rope", r:r}); q.figure=u4circleFig("r = "+r+" m","r"); return q;
+    {mode:"rope", r:r}); q.figure=circleSVG("r = "+r+" m","r"); return q;
 }, ["Each full turn or loop of a circle covers one circumference.", "Start by finding the circumference of the circle in the problem."]);
 
 E("u4-graph-attributes", 4, ["11.2"], 1, "gen", function(){
@@ -2710,7 +2673,7 @@ E("u4-graph-read", 4, ["11.4"], 1, "gen", function(){
     ds,
     "Match "+cat.name+" in the legend to its sector: it is labelled "+cat.pct+"%. The answer is <b>"+cat.pct+"%</b>.",
     {topic:g.topic, idx:idx});
-  q.figure=u4pieFig(g.cats,false);
+  q.figure=pieChartSVG(g.cats,false);
   return q;
 }, ["Use the legend to match each sector letter to its category and percent.", "Start by finding the category in the legend beside the graph."]);
 
@@ -2725,7 +2688,7 @@ E("u4-graph-quantities", 4, ["11.5","11.4"], 1, "gen", function(){
     ds,
     "\\[ \\begin{aligned} \\text{students} &= "+FR(cat.pct,"100")+" \\times "+T+" \\\\ &= "+qty+" \\end{aligned} \\] The answer is <b>"+qty+"</b>.",
     {topic:g.topic, idx:idx, T:T});
-  q.figure=u4pieFig(g.cats,false);
+  q.figure=pieChartSVG(g.cats,false);
   return q;
 }, ["Turn the sector's percent into a count by multiplying it by the total surveyed.", "Start by reading the percent for the category from the legend."]);
 
@@ -2773,7 +2736,7 @@ E("u4-cr-circumference", 4, ["9.10"], 2, "gen", function(){
   var q=numq("A running track is a circle with diameter "+d+" m. A runner completes "+laps+" laps of the track. Using 3.14 for pi, how far does the runner run? Give your answer in metres.",
     tot, 0.01,
     "\\[ \\begin{aligned} C &= 3.14 \\times "+d+" = "+fmtF(3.14*d,2)+" \\text{ m} \\\\ \\text{distance} &= "+fmtF(3.14*d,2)+" \\times "+laps+" = "+fmtF(tot,2)+" \\text{ m} \\end{aligned} \\] The answer is <b>"+fmtF(tot,2)+" m</b>.",
-    {d:d, laps:laps}); q.figure=u4circleFig("d = "+d+" m","d"); return q;
+    {d:d, laps:laps}); q.figure=circleSVG("d = "+d+" m","d"); return q;
 }, ["One lap is one circumference; multiply by the number of laps.", "Start with C = pi x d using 3.14 for pi."]);
 
 E("u4-cr-graph-quantity", 4, ["11.5"], 1, "gen", function(){
@@ -2798,13 +2761,13 @@ E("u4-cr-area-circle", 4, ["9.9","9.3"], 2, "gen", function(){
     var q=numq("A circular splash pad has diameter "+d+" m. Using 3.14 for pi, what is the area of the splash pad? Give your answer in square metres.",
       A, 0.01,
       "\\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r+" \\text{ m} \\\\ A &= 3.14 \\times "+r+"^2 \\\\ &= "+fmtF(A,2)+" \\text{ m}^2 \\end{aligned} \\] The answer is <b>"+fmtF(A,2)+" m²</b>.",
-      {mode:"d", d:d}); q.figure=u4circleFig("d = "+d+" m","d"); return q;
+      {mode:"d", d:d}); q.figure=circleSVG("d = "+d+" m","d"); return q;
   }
   var rr=ri(3,30), AA=3.14*rr*rr;
   var q=numq("A circular rug has radius "+rr+" m. Using 3.14 for pi, what is the area of the rug? Give your answer in square metres.",
     AA, 0.01,
     "\\[ \\begin{aligned} A &= 3.14 \\times "+rr+"^2 \\\\ &= "+fmtF(AA,2)+" \\text{ m}^2 \\end{aligned} \\] The answer is <b>"+fmtF(AA,2)+" m²</b>.",
-    {mode:"r", r:rr}); q.figure=u4circleFig("r = "+rr+" m","r"); return q;
+    {mode:"r", r:rr}); q.figure=circleSVG("r = "+rr+" m","r"); return q;
 }, ["Make sure you have the radius, then use A = pi x r².", "Start by finding the radius: halve the diameter if that is what is given."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Rectangle area plus semicircle area, added together: two taught area computations in the composite form 9.3 names. Indicator-wording ceiling.
@@ -2941,7 +2904,7 @@ E("u4-draw-string", 4, ["9.12"], 2, "gen", function(){
        {t:(4*L)+" m", fb:"That doubles the diameter again: the diameter is exactly two string lengths."}],
       "The tight string holds every marked point the same distance from the stake, so the string is the radius. Diameter = \\(2 \\times "+L+" = "+D+"\\) m. The answer is <b>"+D+" m</b>.",
       {mode:"string", v:L});
-    qS.figure=u4circleFig("r = "+L+" m","r");
+    qS.figure=circleSVG("r = "+L+" m","r");
     return qS;
   }
   if(mode===1){
@@ -2953,7 +2916,7 @@ E("u4-draw-string", 4, ["9.12"], 2, "gen", function(){
        {t:fmt(Dd/4), fb:"That is a quarter of the diameter: the radius is half of it, "+open+" cm."}],
       "The compass opening is the radius of the circle it draws. Radius = \\("+Dd+" \\div 2 = "+open+"\\) cm, so open it <b>"+open+" cm</b>.",
       {mode:"compassD", v:Dd});
-    qD.figure=u4circleFig("d = "+Dd+" cm","d");
+    qD.figure=circleSVG("d = "+Dd+" cm","d");
     return qD;
   }
   var x=ri(3,10), D2=2*x;
@@ -2964,7 +2927,7 @@ E("u4-draw-string", 4, ["9.12"], 2, "gen", function(){
      {t:String(3*x), fb:"That is three times the opening: the diameter is exactly two radii."}],
     "The compass opening is the radius, "+x+" cm. Diameter = \\(2 \\times "+x+" = "+D2+"\\) cm. The answer is <b>"+D2+" cm</b>.",
     {mode:"compassR", v:x});
-  qR.figure=u4circleFig("r = "+x+" cm","r");
+  qR.figure=circleSVG("r = "+x+" cm","r");
   return qR;
 }, ["However a circle is drawn, the tool sets the radius; the diameter is two radii.", "Start by naming the radius the tool is set to."]);
 
@@ -3069,7 +3032,7 @@ E("u4-graph-combine", 4, ["11.4"], 2, "gen", function(){
     ds,
     "Read the two percents from the legend and add them: \\("+A.pct+"\\% + "+B.pct+"\\% = "+sum+"\\%\\). The answer is <b>"+sum+"%</b>.",
     {pcts:g.cats.map(function(c){return c.pct;}), i:i1, j:i2});
-  q.figure=u4pieFig(g.cats,false);
+  q.figure=pieChartSVG(g.cats,false);
   return q;
 }, ["Choosing either of two categories means adding their percents.", "Start by reading both categories' percents from the legend."]);
 
@@ -3096,7 +3059,7 @@ E("u4-graph-difference", 4, ["11.5","11.4"], 2, "gen", function(){
     ds,
     "\\[ \\begin{aligned} "+A.name+" &= "+FR(A.pct,"100")+" \\times "+T+" = "+qa+" \\\\ "+B.name+" &= "+FR(B.pct,"100")+" \\times "+T+" = "+qb+" \\\\ \\text{difference} &= "+qa+" - "+qb+" = "+diff+" \\end{aligned} \\] The answer is <b>"+diff+"</b>.",
     {pcts:g.cats.map(function(c){return c.pct;}), i:i1, j:i2, T:T});
-  q.figure=u4pieFig(g.cats,false);
+  q.figure=pieChartSVG(g.cats,false);
   return q;
 }, ["Turn each percent into a count first, then compare the counts.", "Start by reading both percents from the legend and multiplying each by the total."]);
 
@@ -5859,7 +5822,7 @@ E("u4-gap-area-diameter-cr", 4, ["9.11","9.9"], 2, "gen", function(){
   var r=ri(3,14), d=2*r, area=Math.round(3.14*r*r*100)/100; var item=pick(["A circular rug","A round clock","A circular pizza pan","A round garden bed","A circular table"]);
   var q=numq(item+" has a diameter of "+d+" cm. Find its area, in square centimetres. Use 3.14 for pi. Show your work.", area, 0.1,
     "The radius is half the diameter, and the area uses the radius. \\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r+" \\\\ A &= 3.14 \\times "+r+"^2 = "+fmt(area,2)+" \\end{aligned} \\] The answer is <b>"+fmt(area,2)+"</b>.",
-    {r:r,d:d}); q.figure=u4circleFig("d = "+d+" cm","d"); return q;
+    {r:r,d:d}); q.figure=circleSVG("d = "+d+" cm","d"); return q;
 }, ["Halve the diameter to get the radius before using the area formula.", "Start by dividing the diameter by 2."]);
 
 E("u4-gap-rect-minus-circle-cr", 4, ["9.1","9.3"], 2, "gen", function(){
@@ -5875,7 +5838,7 @@ E("u4-gap-revolutions-cr", 4, ["9.7","9.10"], 2, "gen", function(){
   var ans=Math.round(C*k/100*100)/100;
   var q=numq("A bicycle wheel has a radius of "+r+" cm. The wheel turns "+k+" full revolutions. How many metres does the bicycle travel? Use 3.14 for pi. Show your work.", ans, 0.1,
     "One revolution covers one circumference, so find the circumference first, then multiply and convert. \\[ \\begin{aligned} C &= 2 \\times 3.14 \\times "+r+" = "+fmt(C,2)+" \\text{ cm} \\\\ \\text{distance} &= "+fmt(C,2)+" \\times "+k+" = "+fmt(C*k,2)+" \\text{ cm} = "+fmt(ans,2)+" \\text{ m} \\end{aligned} \\] The answer is <b>"+fmt(ans,2)+"</b>.",
-    {r:r,k:k}); q.figure=u4circleFig("r = "+r+" cm","r"); return q;
+    {r:r,k:k}); q.figure=circleSVG("r = "+r+" cm","r"); return q;
 }, ["One turn of the wheel covers one circumference; find that distance first, then scale it up and convert units.", "Start by using the radius to find the circumference."]);
 
 /* --- Unit 5 pool-gap fill --- */
@@ -6333,21 +6296,6 @@ function pk7fill(ans, ds) {
    ticks from lo to hi, a marker at each value in marks, and the
    tick at missing labelled "?" instead of its value (missing null
    for none). */
-function pk7line(lo, hi, marks, missing) {
-  var W = 340, H = 76, x0 = 28, x1 = 312, y = 34;
-  function X(v) { return x0 + (v - lo) / (hi - lo) * (x1 - x0); }
-  var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Number line from ' + lo + ' to ' + hi + '">';
-  out += '<line x1="' + (x0 - 8) + '" y1="' + y + '" x2="' + (x1 + 8) + '" y2="' + y + '" stroke="' + FIG_INK + '" stroke-width="2"/>';
-  for (var v = lo; v <= hi; v++) {
-    out += '<line x1="' + X(v) + '" y1="' + (y - 6) + '" x2="' + X(v) + '" y2="' + (y + 6) + '" stroke="' + FIG_INK + '" stroke-width="1.6"/>';
-    out += _txt(X(v), y + 24, (v === missing ? "?" : String(v)), 12, false);
-  }
-  (marks || []).forEach(function (m) {
-    out += '<circle cx="' + X(m) + '" cy="' + y + '" r="5" fill="' + FIG_ACC + '" stroke="' + FIG_INK + '" stroke-width="1.4"/>';
-    out += '<polygon points="' + (X(m) - 4.5) + ',' + (y - 16) + ' ' + (X(m) + 4.5) + ',' + (y - 16) + ' ' + X(m) + ',' + (y - 8) + '" fill="' + FIG_ACC + '"/>';
-  });
-  return out + '</svg>';
-}
 
 /* Stepped number line: ticks at the given values, equally spaced;
    the tick at index missingIdx is labelled "?" (or -1 for none);
@@ -6603,7 +6551,7 @@ E("u2-pk-sub-line", 2, ["6.24"], 2, "gen", function () {
     ds.map(function (d) { return { t: String(d), fb: d === p - m ? "That subtracts the distances from zero; the points are on opposite sides of zero, so their distances add." : "Count the distance in two parts: from the left point up to 0, then from 0 to the right point." }; }),
     "The marked points are " + neg + " and " + p + ". From " + neg + " to 0 is " + m + " units, and from 0 to " + p + " is " + p + " units, so the points are \\(" + m + " + " + p + " = " + ans + "\\) units apart. The answer is <b>" + ans + "</b>.",
     { p: p, m: m });
-  q.figure = pk7line(-6, 8, [neg, p], null);
+  q.figure = numberLineSVG(-6, 8, [neg, p], null);
   return q;
 }, ["Find the two marked values on the line first.", "Split the distance at zero and add the two parts."]);
 
@@ -6647,7 +6595,7 @@ E("u2-pk-order-line", 2, ["6.24"], 1, "gen", function () {
     ds.map(function (d) { return { t: String(d), fb: "Count the ticks one at a time from the labelled start." }; }),
     "Each tick is one more than the tick before it. Counting from " + lo + ", the marker sits at <b>" + mark + "</b>.",
     { lo: lo, mark: mark });
-  q.figure = pk7line(lo, lo + 10, [mark], null);
+  q.figure = numberLineSVG(lo, lo + 10, [mark], null);
   return q;
 }, ["Start at the labelled number on the left.", "Count one tick at a time up to the marker."]);
 
@@ -6686,7 +6634,7 @@ E("u2-pk-order-below", 2, ["6.24"], 2, "gen", function () {
     ds.map(function (d) { return { t: String(d), fb: d === -mark ? "That is the same distance from zero but on the positive side; the marker is on the negative side." : "Count the ticks from 0, and note which side of 0 the marker is on." }; }),
     "The marker is " + Math.abs(mark) + " tick(s) to the left of 0, so it shows <b>" + mark + "</b>.",
     { mark: mark });
-  q.figure = pk7line(-6, 6, [mark], null);
+  q.figure = numberLineSVG(-6, 6, [mark], null);
   return q;
 }, ["Find 0 first, then count the ticks to the marker.", "Numbers to the left of 0 are negative."]);
 
@@ -6704,7 +6652,7 @@ E("u7-pk-order-line", 7, ["11.6"], 1, "gen", function () {
     ds.map(function (d) { return { t: String(d), fb: "Count the ticks one at a time from the labelled start." }; }),
     "Each tick is one more than the tick before it. Counting from " + lo + ", the marker sits at <b>" + mark + "</b>.",
     { lo: lo, mark: mark });
-  q.figure = pk7line(lo, lo + 10, [mark], null);
+  q.figure = numberLineSVG(lo, lo + 10, [mark], null);
   return q;
 }, ["Start at the labelled number on the left.", "Count one tick at a time up to the marker."]);
 
@@ -6716,7 +6664,7 @@ E("u7-pk-order-below", 7, ["11.6"], 2, "gen", function () {
     ds.map(function (d) { return { t: String(d), fb: d === -mark ? "That is the same distance from zero but on the positive side; the marker is on the negative side." : "Count the ticks from 0, and note which side of 0 the marker is on." }; }),
     "The marker is " + Math.abs(mark) + " tick(s) to the left of 0, so it shows <b>" + mark + "</b>.",
     { mark: mark });
-  q.figure = pk7line(-6, 6, [mark], null);
+  q.figure = numberLineSVG(-6, 6, [mark], null);
   return q;
 }, ["Find 0 first, then count the ticks to the marker.", "Numbers to the left of 0 are negative."]);
 
@@ -6872,7 +6820,7 @@ E("u2-pk-below-line", 2, ["6.24"], 1, "gen", function () {
     ds.map(function (d) { return { t: String(d), fb: d === -mark ? "That is the same distance from zero but on the positive side." : "Count the ticks from 0 and note the side." }; }),
     "The marker is " + Math.abs(mark) + " tick(s) to the left of 0, so it shows <b>" + mark + "</b>.",
     { mark: mark });
-  q.figure = pk7line(-5, 5, [mark], null);
+  q.figure = numberLineSVG(-5, 5, [mark], null);
   return q;
 }, ["Find 0 first, then count the ticks to the marker.", "Numbers to the left of 0 are negative."]);
 
@@ -7794,19 +7742,6 @@ function pk7picto(rows) {
    ticks every 5 degrees and labels every 10 degrees, and the
    second ray drawn in the accent colour at exactly deg from the
    base ray. The labels increase from the base ray's zero. */
-function pk7protractor(deg, mirror) {
-  var cx = 160, cy = 178, R = 128;
-  function P(r, aDeg) { var a = aDeg * Math.PI / 180, dx = Math.cos(a) * (mirror ? -1 : 1); return [cx + dx * r, cy - Math.sin(a) * r]; }
-  var out = '<svg viewBox="0 0 320 196" width="320" height="196" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Protractor measuring an angle">';
-  var p0 = P(R, 0), p180 = P(R, 180);
-  out += '<path d="M ' + fmt(p0[0], 1) + ' ' + fmt(p0[1], 1) + ' A ' + R + ' ' + R + ' 0 0 ' + (mirror ? 1 : 0) + ' ' + fmt(p180[0], 1) + ' ' + fmt(p180[1], 1) + ' Z" fill="' + FIG_SHADE + '" fill-opacity="0.35" stroke="' + FIG_INK + '" stroke-width="1.8"/>';
-  for (var t = 0; t <= 180; t += 5) { var len = t % 10 === 0 ? 13 : 8, pa = P(R, t), pb = P(R - len, t); out += '<line x1="' + fmt(pa[0], 1) + '" y1="' + fmt(pa[1], 1) + '" x2="' + fmt(pb[0], 1) + '" y2="' + fmt(pb[1], 1) + '" stroke="' + FIG_INK + '" stroke-width="' + (t % 10 === 0 ? 1.3 : 0.8) + '"/>'; if (t % 10 === 0) { var pl = P(R - 24, t); out += '<text x="' + fmt(pl[0], 1) + '" y="' + fmt(pl[1] + 3, 1) + '" font-size="9" fill="' + FIG_INK + '" text-anchor="middle">' + t + '</text>'; } }
-  var pe = P(R, deg);
-  out += '<line x1="' + cx + '" y1="' + cy + '" x2="' + fmt(P(R + 14, 0)[0], 1) + '" y2="' + cy + '" stroke="' + FIG_INK + '" stroke-width="2.4"/>';
-  out += '<line x1="' + cx + '" y1="' + cy + '" x2="' + fmt(pe[0], 1) + '" y2="' + fmt(pe[1], 1) + '" stroke="' + FIG_ACC + '" stroke-width="2.6"/>';
-  out += '<circle cx="' + cx + '" cy="' + cy + '" r="3.4" fill="' + FIG_INK + '"/>';
-  return out + '</svg>';
-}
 
 /* A single angle drawn to its measure, with no numbers on the
    figure (the classification items). Vertex at (70, 150), base
@@ -9216,7 +9151,7 @@ function pk7ptAcuteGen() {
     pk7ptOpts(deg, 10),
     "Place the zero of the scale on the flat ray and read where the slanted ray crosses: <b>" + deg + "°</b>.",
     { deg: deg });
-  q.figure = pk7protractor(deg, false);
+  q.figure = protractorSVG(deg, false);
   return q;
 }
 
@@ -9227,7 +9162,7 @@ function pk7ptObtuseGen() {
     pk7ptOpts(deg, 10),
     "Place the zero of the scale on the flat ray and read where the slanted ray crosses: <b>" + deg + "°</b>.",
     { deg: deg });
-  q.figure = pk7protractor(deg, false);
+  q.figure = protractorSVG(deg, false);
   return q;
 }
 
@@ -9238,7 +9173,7 @@ function pk7ptFiveGen() {
     pk7ptOpts(deg, 5),
     "The numbered marks are 10° apart and the small marks are 5°. The slanted ray crosses at <b>" + deg + "°</b>.",
     { deg: deg });
-  q.figure = pk7protractor(deg, false);
+  q.figure = protractorSVG(deg, false);
   return q;
 }
 
@@ -9258,7 +9193,7 @@ E("u4-pk-protractor-left", 4, ["11.1"], 2, "gen", function () {
     pk7ptOpts(deg, 10),
     "The flat ray points left, so read the scale that starts at the left zero: the slanted ray crosses at <b>" + deg + "°</b>.",
     { deg: deg, mirror: true });
-  q.figure = pk7protractor(deg, true);
+  q.figure = protractorSVG(deg, true);
   return q;
 }, ["Find the zero on the side the flat ray points to.", "A protractor carries two scales: use the one starting at that zero."]);
 
@@ -9272,7 +9207,7 @@ E("u4-pk-protractor-supplement", 4, ["11.1"], 2, "gen", function () {
      { t: (key - 10) + "°", fb: "That is 10 too low. Read the shown angle again, then subtract it from 180." }],
     "Read the shown angle from the protractor: " + deg + "°. Angles on a straight line add to 180°, so the supplement is \\(180 - " + deg + " = " + key + "\\)°. The answer is <b>" + key + "°</b>.",
     { deg: deg, key: key });
-  q.figure = pk7protractor(deg, false);
+  q.figure = protractorSVG(deg, false);
   return q;
 }, ["First read the angle that is shown.", "Supplementary angles add to 180°: subtract."]);
 

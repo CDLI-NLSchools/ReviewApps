@@ -1065,7 +1065,7 @@ E("u4-graph-story",4,["4.1"],2,"gen",function(){
     key,ds,
     "Read the plotted points in order. The second coordinate "+(pat==="UFD"?"rises, then stays level, then falls back to its starting value":pat==="DFU"?"falls, then stays level, then rises back to its starting value":pat==="FUF"?"stays level, then rises, then stays level again":"rises, then falls straight back to its starting value with no level part")+", and the situation has to follow that same pattern. The situation is: <b>"+key+"</b>.",
     {ctx:ctx.name,pat:pat,pts:pts,keyText:key,stmt:true});
-  q.figure=u6graph({xmax:maxX+1,ymax:maxY+Math.max(2,Math.round(maxY*0.2)),xlab:ctx.xlab,ylab:ctx.ylab,lines:[{pts:pts}],points:pts.map(function(p){return {x:p[0],y:p[1]};})});
+  q.figure=relationGraphSVG({xmax:maxX+1,ymax:maxY+Math.max(2,Math.round(maxY*0.2)),xlab:ctx.xlab,ylab:ctx.ylab,lines:[{pts:pts}],points:pts.map(function(p){return {x:p[0],y:p[1]};})});
   return q;
 });
 
@@ -1246,7 +1246,7 @@ E("u4-plot-domain-range",4,["4.9"],2,"gen",function(){
     "The domain is the set of first coordinates and the range is the set of second coordinates, with each value listed once even when it occurs more than once. From \\("+u4pairsS(pairs)+"\\), the "+(askRange?"second":"first")+" coordinates are \\("+(askRange?ys:xs).join(", ")+"\\), which as a set is \\("+u4setS(vals)+"\\). The <b>"+(askRange?"range":"domain")+" is \\("+u4setS(vals)+"\\)</b>.",
     {profName:prof.name,asked:askRange?"range":"domain",pairs:pairs,keyStr:key});
   var maxY=Math.max.apply(null,ys);
-  q.figure=u6graph({xmax:Math.max.apply(null,xs)+1,ymax:maxY+Math.max(2,Math.round(maxY*0.2)),xlab:prof.xlab,ylab:prof.ylab,points:pairs.map(function(p){return {x:p[0],y:p[1]};})});
+  q.figure=relationGraphSVG({xmax:Math.max.apply(null,xs)+1,ymax:maxY+Math.max(2,Math.round(maxY*0.2)),xlab:prof.xlab,ylab:prof.ylab,points:pairs.map(function(p){return {x:p[0],y:p[1]};})});
   return q;
 });
 
@@ -1295,7 +1295,7 @@ E("u4-points-linear",4,["4.14"],2,"gen",function(){
     "Divide the change in the second coordinates by the change in the first coordinates between consecutive points: \\[ \\begin{aligned} \\text{rates} &= "+rates.join(", ")+" \\end{aligned} \\] "+(isLin?"The rate of change is the same at every step, so the points lie on one straight line and the relation is linear.":"The rate of change is not the same at every step, so the points do not lie on one straight line and the relation is not linear.")+" The correct statement is: <b>"+key+"</b>.",
     {pts:pairs,isLin:isLin,rates:rates,keyText:key,stmt:true});
   var maxY=Math.max.apply(null,ys),minY=Math.min.apply(null,ys);
-  q.figure=u6graph({xmax:xs[3]+1,ymax:Math.max(maxY,1)+2,xlab:"x",ylab:"y",points:pairs.map(function(p){return {x:p[0],y:p[1]};})});
+  q.figure=relationGraphSVG({xmax:xs[3]+1,ymax:Math.max(maxY,1)+2,xlab:"x",ylab:"y",points:pairs.map(function(p){return {x:p[0],y:p[1]};})});
   return q;
 });
 
@@ -1646,7 +1646,7 @@ E("u4-pk-point-on-graph", 4, ["4.9"], 1, "gen", function () {
       if (!ds) continue;
       var sol = "Points on the line follow its pattern, starting at " + fmt(b) + " and rising by " + fmt(m) + " per step: \\[ \\begin{aligned} y(" + x0 + ") &= " + b + " + " + fmt(m) + "(" + x0 + ") \\\\ &= " + fmt(y0) + " \\end{aligned} \\] So a point on the graph is <b>" + corr + "</b>.";
       var q = mcq("Which point lies on the graph shown?", { t: corr, fb: "Correct. That point sits exactly on the line." }, ds, sol, { mode: "point-slope", b: b, m: m, x0: x0 });
-      q.figure = u6graph({ xmax: xmax, ymax: ymax, xlab: "x", ylab: "y", lines: [{ pts: [[0, b], [xmax, ymax]] }] });
+      q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: "x", ylab: "y", lines: [{ pts: [[0, b], [xmax, ymax]] }] });
       return q;
     }
   } else if (kind === "horiz") {
@@ -1662,7 +1662,7 @@ E("u4-pk-point-on-graph", 4, ["4.9"], 1, "gen", function () {
     if (dsH) {
       var solH = "The graph is a horizontal line: \\[ \\begin{aligned} y &= " + fmt(c) + " \\end{aligned} \\] Every point on it has \\(y = " + fmt(c) + "\\), whatever its \\(x\\) value is. So a point on the graph is <b>" + corrH + "</b>.";
       var qH = mcq("Which point lies on the graph shown?", { t: corrH, fb: "Correct. Its y value is " + fmt(c) + ", like every point on the line." }, dsH, solH, { mode: "point-horiz", c: c, x0: x0 });
-      qH.figure = u6graph({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[0, c], [6, c]] }] });
+      qH.figure = relationGraphSVG({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[0, c], [6, c]] }] });
       return qH;
     }
   } else {
@@ -1678,7 +1678,7 @@ E("u4-pk-point-on-graph", 4, ["4.9"], 1, "gen", function () {
     if (dsV) {
       var solV = "The graph is a vertical line: \\[ \\begin{aligned} x &= " + fmt(cv) + " \\end{aligned} \\] Every point on it has \\(x = " + fmt(cv) + "\\), whatever its \\(y\\) value is. So a point on the graph is <b>" + corrV + "</b>.";
       var qV = mcq("Which point lies on the graph shown?", { t: corrV, fb: "Correct. Its x value is " + fmt(cv) + ", like every point on the line." }, dsV, solV, { mode: "point-vert", c: cv, y0: y0v });
-      qV.figure = u6graph({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[cv, 0], [cv, 12]] }] });
+      qV.figure = relationGraphSVG({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[cv, 0], [cv, 12]] }] });
       return qV;
     }
   }
@@ -1690,7 +1690,7 @@ E("u4-pk-point-on-graph", 4, ["4.9"], 1, "gen", function () {
     ],
     "The line starts at 1 and rises by 2 per step, so at x = 3, y = 7. A point on the graph is <b>(3, 7)</b>.",
     { mode: "point-slope", b: 1, m: 2, x0: 3 });
-  qf.figure = u6graph({ xmax: 6, ymax: 13, xlab: "x", ylab: "y", lines: [{ pts: [[0, 1], [6, 13]] }] });
+  qf.figure = relationGraphSVG({ xmax: 6, ymax: 13, xlab: "x", ylab: "y", lines: [{ pts: [[0, 1], [6, 13]] }] });
   return qf;
 }, ["For a sloped line, use its start and step to find the y value for a given x. For a flat or upright line, check which coordinate stays the same.", "First decide what kind of line it is: sloped, horizontal or vertical."]);
 E("u4-pk-graph-describe", 4, ["4.1"], 2, "gen", function () {
@@ -1718,7 +1718,7 @@ E("u4-pk-graph-describe", 4, ["4.1"], 2, "gen", function () {
     var q = mcq("The graph shows a linear relation. The x-axis is measured in " + ctx.x + " and the y-axis in " + ctx.y + ". Which sentence describes the pattern in the graph?",
       { t: corr, fb: "Correct. The y-intercept is the start, and the rise per step is the step." }, ds, sol,
       { mode: "graph-describe", b: b, m: m, ctx: ctx.x });
-    q.figure = u6graph({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
+    q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
     return q;
   }
   var qf = mcq("The graph shows a linear relation. The x-axis is measured in hours and the y-axis in km. Which sentence describes the pattern in the graph?",
@@ -1731,7 +1731,7 @@ E("u4-pk-graph-describe", 4, ["4.1"], 2, "gen", function () {
     "The line crosses the y-axis at 2 and rises by 1 per step, so the pattern is <b>It starts at 2 and increases by 1 each step.</b>",
     { mode: "graph-describe", b: 2, m: 1, ctx: "hours" });
   var ptsf = []; for (var k2 = 0; k2 <= 5; k2++) ptsf.push({ x: k2, y: 2 + k2 });
-  qf.figure = u6graph({ xmax: 5, ymax: 7, xlab: "hours", ylab: "km", lines: [{ pts: ptsf.map(function (p) { return [p.x, p.y]; }) }], points: ptsf });
+  qf.figure = relationGraphSVG({ xmax: 5, ymax: 7, xlab: "hours", ylab: "km", lines: [{ pts: ptsf.map(function (p) { return [p.x, p.y]; }) }], points: ptsf });
   return qf;
 }, ["The start value is where the line crosses the y-axis.", "Pick two neighbouring plotted points and find how much y rises from one to the next."]);
 E("u4-pk-interpolate", 4, ["4.9"], 1, "gen", function () {
@@ -1747,7 +1747,7 @@ E("u4-pk-interpolate", 4, ["4.9"], 1, "gen", function () {
   var pts = []; for (var k = 0; k <= xmax; k++) pts.push({ x: k, y: b + m * k });
   var sol = "Read across from \\(x = " + xq + "\\) to the line, then down to the y-axis. The pattern starts at " + fmt(b) + " and steps by " + fmt(m) + ": \\[ \\begin{aligned} y &= " + b + " + " + fmt(m) + "(" + xq + ") \\\\ &= " + b + " + " + fmt(m * xq) + " \\\\ &= " + fmt(ans) + " \\end{aligned} \\] So the value at \\(x = " + xq + "\\) is <b>" + fmt(ans) + "</b>.";
   var q = numq(ctx.prompt + " " + ctx.ask.replace("XQ", xq), ans, 0.01, sol, { mode: "interpolate", b: b, m: m, xq: xq, ctx: ctx.xl + "/" + ctx.yl });
-  q.figure = u6graph({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
+  q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
   return q;
 }, ["Go across from the given x value to the line, then straight down to read the y value.", "You can also use the pattern: start value plus step times x."]);
 E("u4-pk-evaluate-expression", 4, ["4.47"], 1, "gen", function(){

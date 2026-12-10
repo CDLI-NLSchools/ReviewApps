@@ -9,19 +9,13 @@
 // CRMARKS: u2-gap-chain-target-cr=2
 // CRMARKS: u2-gap-missing-start-cr=2
 // CRMARKS: u2-gap-mean-target-cr=3
-// CRMARKS: u2-gap-order-ops-cr=3
 // CRMARKS: u2-gap-round-trip-cr=3
 // CRMARKS: u3-gap-discount-total-cr=2
-// CRMARKS: u3-gap-tickets-left-cr=2
-// CRMARKS: u3-gap-decimal-fraction-cr=3
 // CRMARKS: u3-gap-compare-difference-cr=3
 // CRMARKS: u4-gap-area-diameter-cr=2
 // CRMARKS: u4-gap-rect-minus-circle-cr=2
 // CRMARKS: u4-gap-revolutions-cr=3
-// CRMARKS: u5-gap-recipe-total-cr=2
 // CRMARKS: u5-gap-sub-mixed-dec-cr=2
-// CRMARKS: u5-gap-grams-cr=3
-// CRMARKS: u5-gap-frac-of-frac-cr=3
 // CRMARKS: u6-gap-two-step-cr=2
 // CRMARKS: u6-gap-both-sides-cr=2
 // CRMARKS: u6-gap-divide-form-cr=3
@@ -30,11 +24,26 @@
 // CRMARKS: u7-gap-median-range-cr2=2
 // CRMARKS: u7-gap-joint-pct-cr=3
 // CRMARKS: u7-gap-expected-pct-cr=3
-// CRMARKS: u8-gap-angle-chain-cr=2
-// CRMARKS: u8-gap-pythagoras-cr=2
 // CRMARKS: u8-gap-rotate-cr=3
 // CRMARKS: u8-gap-grid-area-cr=3
-// CRMARKS: u8-gap-parallel-angle-cr=3
+/* Retraits, 26 novembre 2026 (décisions de Jason à la suite de l'audit du
+   guide de Math 7, Guide-Audit-Math-7-2026-11-26.md). Dix entrées
+   retirées, avec leurs lignes CRMARKS (et, pour u2-gap-order-ops-sr, sa
+   ligne BIMODAL) :
+   - Décision 1 (retrait; audit B2, un élément réellement inadapté) :
+     u8-gap-pythagoras-cr.
+   - Décision 2 (audit B1; envisagées pour la banque de 8e année et déjà
+     couvertes là par les éléments 11, 12 et 14 de bank-u2.js sous
+     l'indicateur 6.27, donc rien n'a été porté) : u2-gap-order-ops-cr,
+     u2-gap-order-ops-sr.
+   - Décision 4 (éléments inadaptés; audit B5, la famille de la
+     multiplication de fractions) : u3-gap-tickets-left-cr,
+     u3-gap-decimal-fraction-cr, u5-gap-recipe-total-cr, u5-gap-grams-cr,
+     u5-gap-frac-of-frac-cr.
+   - Décision 5 (éléments inadaptés; audit B6) : u8-gap-angle-chain-cr,
+     u8-gap-parallel-angle-cr.
+   Porté de la banque anglaise le même jour pour garder les deux banques
+   alignées. */
 /* ===== Pool-gap fill, November 9, 2026 ===== */
 /* New Level 2 entries added to close the unit-test CR remainder gaps.
    Every CR entry below always returns numq(...). */
@@ -102,35 +111,12 @@ E("u2-gap-mean-target-cr", 2, ["6.29"], 2, "gen", function(){
     {vals:vals,m:m});
 }, ["La moyenne n'est que la première étape; la question demande aussi la distance par rapport à une valeur cible.", "Commence par additionner les quatre températures, en surveillant les signes."]);
 
-E("u2-gap-order-ops-cr", 2, ["6.29"], 2, "gen", function(){
-  var r=pick([2,3,4,5]), q0=ri(2,9), diff=r*q0, p=ri(5,20), qq=p-diff, s=ri(2,12);
-  var ans=-q0+s;
-  return numq("Évalue \\(("+p+" - "+u2Sg(qq)+") \\div ("+(-r)+") + "+s+"\\). Montre la priorité des opérations que tu suis.", ans, 0,
-    "Fais d'abord les parenthèses, puis la division, puis l'addition. \\[ \\begin{aligned} ("+p+" - "+u2Sg(qq)+") \\div ("+(-r)+") + "+s+" &= "+diff+" \\div ("+(-r)+") + "+s+" \\\\ &= "+(-q0)+" + "+s+" \\\\ &= "+ans+" \\end{aligned} \\] La réponse est <b>"+ans+"</b>.",
-    {p:p,qq:qq,r:r,s:s});
-}, ["Suis la priorité des opérations : parenthèses, puis division, puis addition, et surveille le signe quand tu divises par un nombre négatif.", "Commence par évaluer les parenthèses."]);
-
 E("u2-gap-round-trip-cr", 2, ["6.26","6.28"], 2, "gen", function(){
   var p1=-ri(2,15), p2=ri(2,18), dist=p2-p1, ans=2*dist;
   return numq("Un ascenseur part de l'étage "+p1+", monte jusqu'à l'étage "+p2+", puis revient à l'étage "+p1+". Combien d'étages l'ascenseur parcourt-il en tout ? Montre ton travail.", ans, 0,
     "La distance aller est la différence des deux positions, et le retour couvre la même distance. \\[ \\begin{aligned} \\text{aller} &= "+p2+" - "+u2Sg(p1)+" = "+dist+" \\\\ \\text{total} &= 2 \\times "+dist+" = "+ans+" \\end{aligned} \\] La réponse est <b>"+ans+"</b>.",
     {p1:p1,p2:p2});
 }, ["Trouve d'abord la distance aller entre les deux positions signées; l'aller-retour vaut deux fois cette distance.", "Commence par soustraire le numéro d'étage le plus bas du numéro le plus haut."]);
-
-E("u2-gap-order-ops-sr", 2, ["6.29"], 2, "gen", function(){
-  var a=ri(8,17), b=ri(2,a-3), c=ri(2,5), d=ri(2,10);
-  var base=a-b, ans=base*(-c)+d;
-  var signErr=base*c+d, orderErr=a+b*c+d, arithErr=ans+pick([2,-2,c+1]);
-  var cands=[signErr,orderErr,arithErr]; var seen={}; seen[String(ans)]=1; var ds=[];
-  var fbs={}; fbs[String(signErr)]="Cela garde la grandeur mais laisse tomber le signe négatif du multiplicateur."; fbs[String(orderErr)]="Cela multiplie avant de faire les parenthèses; les parenthèses viennent en premier."; fbs[String(arithErr)]="La méthode est bonne, mais il y a une erreur de calcul dans les dernières étapes.";
-  cands.forEach(function(z){ if(!seen[String(z)]&&ds.length<3){ seen[String(z)]=1; ds.push({t:String(z), fb:fbs[String(z)]||"Vérifie les parenthèses et le signe du produit."}); } });
-  var g=2; while(ds.length<3){ var z=ans+g; if(!seen[String(z)]){ seen[String(z)]=1; ds.push({t:String(z), fb:"Vérifie d'abord les parenthèses, puis le signe du produit."}); } g++; }
-  return mcq("Que vaut \\(("+a+" - "+b+") \\times ("+(-c)+") + "+d+"\\) ?",
-    {t:String(ans), fb:"Exact : les parenthèses donnent "+base+", le produit est "+(base*(-c))+", et ajouter "+d+" donne "+ans+"."},
-    ds,
-    "Fais d'abord les parenthèses, puis la multiplication, puis l'addition. \\[ \\begin{aligned} ("+a+" - "+b+") \\times ("+(-c)+") + "+d+" &= "+base+" \\times ("+(-c)+") + "+d+" \\\\ &= "+(base*(-c))+" + "+d+" \\\\ &= "+ans+" \\end{aligned} \\] La réponse est <b>"+ans+"</b>.",
-    {a:a,b:b,c:c,d:d});
-}, ["Fais d'abord les parenthèses, puis la multiplication, puis l'addition.", "Commence par évaluer les parenthèses."]);
 
 /* --- Unit 3 pool-gap fill --- */
 E("u3-gap-discount-total-cr", 3, ["6.12","6.11"], 2, "gen", function(){
@@ -141,22 +127,6 @@ E("u3-gap-discount-total-cr", 3, ["6.12","6.11"], 2, "gen", function(){
     "Trouve d'abord le montant du rabais, puis soustrais-le du prix. \\[ \\begin{aligned} \\text{rabais} &= "+p+"\\,\\% \\text{ de } "+P+" = "+disc+" \\\\ \\text{montant payé} &= "+P+" - "+disc+" = "+ans+" \\end{aligned} \\] La réponse est <b>"+ans+" $</b>.",
     {P:P,p:p});
 }, ["Trouve d'abord le montant du pourcentage; le montant payé est ce qui reste après l'avoir enlevé.", "Commence par calculer le rabais en dollars."]);
-
-E("u3-gap-tickets-left-cr", 3, ["6.9"], 2, "gen", function(){
-  var pr=pick([[1,3],[2,3],[1,4],[3,4],[1,6],[5,6],[1,8],[3,8],[5,8],[7,8],[2,5],[3,5]]);
-  var n=pr[0], d=pr[1], T=d*ri(6,14), part=T*n/d, ans=T-part;
-  return numq("Une école imprime "+T+" billets de tirage. Le matin, \\("+FR(n,d)+"\\) des billets sont vendus. Combien de billets reste-t-il à vendre ? Montre ton travail.", ans, 0,
-    "Trouve d'abord combien de billets ont été vendus, puis enlève ce nombre du total. \\[ \\begin{aligned} \\text{vendus} &= "+FR(n,d)+" \\text{ de } "+T+" = "+part+" \\\\ \\text{restants} &= "+T+" - "+part+" = "+ans+" \\end{aligned} \\] La réponse est <b>"+ans+"</b>.",
-    {n:n,d:d,T:T});
-}, ["Trouve d'abord la partie qui a été vendue; ce qui reste est le complément de cette partie.", "Commence par trouver la fraction du total de billets."]);
-
-E("u3-gap-decimal-fraction-cr", 3, ["3.12"], 2, "gen", function(){
-  var pr=pick([[1,2],[1,4],[3,4],[1,5],[2,5],[3,5],[4,5],[1,8],[3,8],[5,8]]);
-  var n=pr[0], d=pr[1], dec=n/d, Q=d*ri(6,14), ans=Q*n/d;
-  return numq("Écris "+fmtD(dec,3)+" sous forme de fraction irréductible, puis trouve cette fraction de "+Q+" kilogrammes. Donne le montant final, en kilogrammes. Montre ton travail.", ans, 0,
-    "Sous forme de fraction, \\("+fmtD(dec,3)+" = "+FR(n,d)+"\\) sous forme irréductible. Applique cette fraction à la quantité. \\[ \\begin{aligned} "+FR(n,d)+" \\text{ de } "+Q+" &= "+Q+" \\div "+d+" \\times "+n+" \\\\ &= "+ans+" \\end{aligned} \\] La réponse est <b>"+ans+"</b>.",
-    {n:n,d:d,Q:Q});
-}, ["Convertis d'abord le nombre décimal en fraction; ensuite seulement tu peux l'appliquer à la quantité.", "Commence par écrire le nombre décimal sous forme de fraction sur 10, 100 ou 1000, puis réduis-la."]);
 
 E("u3-gap-compare-difference-cr", 3, ["3.5","3.3"], 2, "gen", function(){
   var pr=pick([[3,4],[5,8],[7,8],[2,5],[4,5],[9,10],[3,5],[1,4],[7,10],[3,8]]);
@@ -174,7 +144,7 @@ E("u4-gap-area-diameter-cr", 4, ["9.11","9.9"], 2, "gen", function(){
   var r=ri(3,14), d=2*r, area=Math.round(3.14*r*r*100)/100; var item=pick(["Un tapis circulaire","Une horloge ronde","Un moule à pizza rond","Une plate-bande circulaire","Une table ronde"]);
   var q=numq(item+" a un diamètre de "+d+" cm. Trouve son aire, en centimètres carrés. Utilise 3,14 pour pi. Montre ton travail.", area, 0.1,
     "Le rayon est la moitié du diamètre, et l'aire utilise le rayon. \\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r+" \\\\ A &= 3,14 \\times "+r+"^2 = "+fmtD(area,2)+" \\end{aligned} \\] La réponse est <b>"+fmtD(area,2)+"</b>.",
-    {r:r,d:d}); q.figure=u4circleFig("d = "+d+" cm","d"); return q;
+    {r:r,d:d}); q.figure=circleSVG("d = "+d+" cm","d"); return q;
 }, ["Divise le diamètre en deux pour obtenir le rayon avant d'utiliser la formule de l'aire.", "Commence par diviser le diamètre par 2."]);
 
 E("u4-gap-rect-minus-circle-cr", 4, ["9.1","9.3"], 2, "gen", function(){
@@ -190,18 +160,10 @@ E("u4-gap-revolutions-cr", 4, ["9.7","9.10"], 2, "gen", function(){
   var ans=Math.round(C*k/100*100)/100;
   var q=numq("Une roue de vélo a un rayon de "+r+" cm. La roue fait "+k+" tours complets. Combien de mètres le vélo parcourt-il ? Utilise 3,14 pour pi. Montre ton travail.", ans, 0.1,
     "Un tour couvre une circonférence, donc trouve d'abord la circonférence, puis multiplie et convertis. \\[ \\begin{aligned} C &= 2 \\times 3,14 \\times "+r+" = "+fmtD(C,2)+" \\text{ cm} \\\\ \\text{distance} &= "+fmtD(C,2)+" \\times "+k+" = "+fmtD(C*k,2)+" \\text{ cm} = "+fmtD(ans,2)+" \\text{ m} \\end{aligned} \\] La réponse est <b>"+fmtD(ans,2)+"</b>.",
-    {r:r,k:k}); q.figure=u4circleFig("r = "+r+" cm","r"); return q;
+    {r:r,k:k}); q.figure=circleSVG("r = "+r+" cm","r"); return q;
 }, ["Un tour de roue couvre une circonférence; trouve d'abord cette distance, puis multiplie-la et convertis les unités.", "Commence par utiliser le rayon pour trouver la circonférence."]);
 
 /* --- Unit 5 pool-gap fill --- */
-E("u5-gap-recipe-total-cr", 5, ["6.23","6.17"], 2, "gen", function(){
-  var N=ri(5,15), f=pick([2,3]), ing=pick(["farine","sucre","flocons d'avoine"]);
-  var ans=(1+f)*N/4;
-  return numq("Une recette utilise "+u5M(N,4)+" tasses de "+ing+" pour un lot. Une cuisinière prépare un lot, puis un deuxième lot "+f+" fois plus grand. Combien de tasses de "+ing+" sont utilisées en tout ? Donne ta réponse sous forme de nombre décimal de tasses. Montre ton travail.", ans, 0.01,
-    "Trouve d'abord la quantité pour le grand lot, puis additionne les deux lots. \\[ \\begin{aligned} \\text{deuxième lot} &= "+f+" \\times "+u5disp(N,4)+" = "+u5disp(f*N,4)+" \\\\ \\text{total} &= "+u5disp(N,4)+" + "+u5disp(f*N,4)+" = "+u5disp((1+f)*N,4)+" = "+fmtD(ans,2)+" \\end{aligned} \\] La réponse est <b>"+fmtD(ans,2)+"</b>.",
-    {N:N,f:f});
-}, ["Multiplie d'abord la quantité de la recette pour le deuxième lot; le total combine les deux lots.", "Commence par multiplier la quantité d'un lot par le facteur d'échelle."]);
-
 E("u5-gap-sub-mixed-dec-cr", 5, ["6.21","6.19"], 2, "gen", function(){
   var mode=pick(["q","e"]); var d, w1, n1, w2, n2;
   if(mode==="q"){ d=4; w1=ri(4,7); n1=pick([1,2]); w2=ri(1,3); n2=3; }
@@ -211,22 +173,6 @@ E("u5-gap-sub-mixed-dec-cr", 5, ["6.21","6.19"], 2, "gen", function(){
     "La partie fractionnaire à soustraire est plus grande, donc emprunte d'abord 1 entier à la partie entière. \\[ \\begin{aligned} "+u5disp(startN,d)+" - "+u5disp(subN,d)+" &= "+u5disp(startN-subN,d)+" \\\\ &= "+fmtD(ans,3)+" \\end{aligned} \\] La réponse est <b>"+fmtD(ans,3)+"</b>.",
     {mode:mode,startN:startN,subN:subN,d:d});
 }, ["Compare d'abord les parties fractionnaires; ici la soustraction demande un emprunt à la partie entière.", "Commence par réécrire le premier nombre mixte avec un entier emprunté dans sa partie fractionnaire."]);
-
-E("u5-gap-grams-cr", 5, ["6.23"], 2, "gen", function(){
-  var pr=pick([[3,4],[5,8],[3,8],[7,8],[2,5],[4,5],[3,5],[1,2]]);
-  var n=pr[0], d=pr[1], M=ri(2,6), grams=M*1000, ans=grams*n/d; var item=pick(["farine","sucre","farine de riz","cacao en poudre"]);
-  return numq("Un sac de "+item+" a une masse de "+M+" kilogrammes. Un boulanger utilise \\("+FR(n,d)+"\\) du sac. Combien de grammes de "+item+" le boulanger utilise-t-il ? Montre ton travail.", ans, 0,
-    "Convertis d'abord la masse en grammes, puis prends la fraction de cette quantité. \\[ \\begin{aligned} "+M+" \\text{ kg} &= "+grams+" \\text{ g} \\\\ "+FR(n,d)+" \\text{ de } "+grams+" &= "+grams+" \\div "+d+" \\times "+n+" = "+ans+" \\end{aligned} \\] La réponse est <b>"+ans+"</b>.",
-    {n:n,d:d,M:M});
-}, ["Change d'abord l'unité pour que la réponse finale soit en grammes, puis trouve la fraction de la quantité convertie.", "Commence par multiplier les kilogrammes par 1000."]);
-
-E("u5-gap-frac-of-frac-cr", 5, ["6.23","6.22"], 2, "gen", function(){
-  var p1=pick([[1,2],[1,3],[2,3],[1,4],[3,4]]), p2=pick([[1,2],[1,4],[2,3],[3,4],[1,5],[2,5]]);
-  var base=p1[1]*p2[1], Q=base*ri(4,9), step1=Q*p1[0]/p1[1], ans=step1*p2[0]/p2[1];
-  return numq("Une école imprime "+Q+" pages pour un projet de livrets. De ces pages, \\("+FR(p1[0],p1[1])+"\\) sont mises de côté pour les livrets. Des pages mises de côté, \\("+FR(p2[0],p2[1])+"\\) sont imprimées en couleur. Combien de pages sont imprimées en couleur ? Montre ton travail.", ans, 0,
-    "Prends la première fraction du total, puis prends la deuxième fraction de ce résultat. \\[ \\begin{aligned} \\text{mises de côté} &= "+FR(p1[0],p1[1])+" \\text{ de } "+Q+" = "+step1+" \\\\ \\text{couleur} &= "+FR(p2[0],p2[1])+" \\text{ de } "+step1+" = "+ans+" \\end{aligned} \\] La réponse est <b>"+ans+"</b>.",
-    {Q:Q,step1:step1});
-}, ["Travaille par étapes : la deuxième fraction agit sur le résultat de la première fraction, pas sur le total de départ.", "Commence par trouver la première fraction du total de pages."]);
 
 /* --- Unit 6 pool-gap fill --- */
 E("u6-gap-two-step-cr", 6, ["8.14"], 2, "gen", function(){
@@ -295,22 +241,6 @@ E("u7-gap-expected-pct-cr", 7, ["12.6","12.7"], 2, "gen", function(){
 }, ["Un nombre attendu applique le pourcentage à long terme au nombre réel d'essais.", "Commence par trouver ce que vaut un pour cent des essais, ou par écrire le pourcentage sous forme décimale."]);
 
 /* --- Unit 8 pool-gap fill --- */
-E("u8-gap-angle-chain-cr", 8, ["10.1"], 2, "gen", function(){
-  var B=0,C=0,D=0,third=0,g=0;
-  while(g++<200){ B=ri(35,120); C=180-B; D=ri(15,60); third=180-C-D; if(third>=10) break; }
-  var q=numq("L'angle P se trouve sur une droite avec un angle de "+B+" degrés, donc l'angle P et l'angle de "+B+" degrés sont supplémentaires. L'angle P est un angle d'un triangle dont le deuxième angle mesure "+D+" degrés. Trouve le troisième angle du triangle, en degrés. Montre ton travail.", third, 0,
-    "Trouve d'abord l'angle P à l'aide de la droite, puis utilise la somme des angles d'un triangle. \\[ \\begin{aligned} P &= 180 - "+B+" = "+C+" \\\\ \\text{troisième angle} &= 180 - "+C+" - "+D+" = "+third+" \\end{aligned} \\] La réponse est <b>"+third+"</b>.",
-    {B:B,D:D}); q.figure=triAngSVG(C,D,third,{L:["","",""],ang:["P",D+"°","?"]}); return q;
-}, ["Deux faits sur les angles sont enchaînés ici : utilise d'abord le fait de la droite, puis mets son résultat dans le triangle.", "Commence par trouver l'angle supplémentaire sur la droite."]);
-
-E("u8-gap-pythagoras-cr", 8, ["10.19"], 2, "gen", function(){
-  var s=ri(1,3), ox=ri(-4,2), oy=ri(-3,3);
-  var A=[ox,oy], B=[ox+3*s,oy], Cc=[ox+3*s,oy+4*s], hyp=5*s;
-  var q=numq("Les points A "+u8pair(A[0],A[1])+", B "+u8pair(B[0],B[1])+" et C "+u8pair(Cc[0],Cc[1])+" forment un triangle rectangle dont l'angle droit est en B. Trouve la longueur de l'hypoténuse AC. Montre ton travail.", hyp, 0,
-    "Compte d'abord les cathètes à partir des différences de coordonnées, puis utilise la relation de Pythagore. \\[ \\begin{aligned} AB &= "+(3*s)+", \\quad BC = "+(4*s)+" \\\\ AC^2 &= "+(3*s)+"^2 + "+(4*s)+"^2 = "+(25*s*s)+" \\\\ AC &= "+hyp+" \\end{aligned} \\] La réponse est <b>"+hyp+"</b>.",
-    {s:s}); q.figure=figWideGrid([{x:A[0],y:A[1],label:"A"},{x:B[0],y:B[1],label:"B"},{x:Cc[0],y:Cc[1],label:"C"}],[[A,B,Cc]],null); return q;
-}, ["Obtiens d'abord les deux cathètes à partir des coordonnées; l'hypoténuse vient en les combinant.", "Commence par trouver l'écart horizontal et l'écart vertical entre les points."]);
-
 E("u8-gap-rotate-cr", 8, ["10.20","10.12"], 2, "gen", function(){
   var x=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]), y=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]);
   var cw=Math.random()<0.5;
@@ -330,12 +260,21 @@ E("u8-gap-grid-area-cr", 8, ["10.9"], 2, "gen", function(){
     {F:F,H:H,s:s}); q.figure=figGridArea(F,H); return q;
 }, ["Transforme d'abord les demi-carrés en équivalents de carrés entiers, puis applique l'échelle d'un carré.", "Commence par regrouper les demi-carrés en carrés entiers."]);
 
-E("u8-gap-parallel-angle-cr", 8, ["10.1"], 2, "gen", function(){
-  var A=0,B=0,third=0,g=0;
-  while(g++<200){ A=ri(40,110); B=ri(20,60); third=180-A-B; if(third>=10) break; }
-  var q=numq("Deux droites parallèles sont coupées par une transversale. Un des angles formés mesure "+A+" degrés, et un angle intérieur alterné qui lui est égal forme un angle d'un triangle. Un deuxième angle du triangle mesure "+B+" degrés. Trouve le troisième angle du triangle, en degrés. Montre ton travail.", third, 0,
-    "Les angles intérieurs alternés formés par des droites parallèles sont égaux, donc l'angle du triangle mesure "+A+" degrés; utilise ensuite la somme des angles d'un triangle. \\[ \\begin{aligned} \\text{troisième angle} &= 180 - "+A+" - "+B+" = "+third+" \\end{aligned} \\] La réponse est <b>"+third+"</b>.",
-    {A:A,B:B}); q.figure=triAngSVG(A,B,third,{L:["","",""],ang:[A+"°",B+"°","?"]}); return q;
-}, ["Utilise d'abord la relation d'angles avec les droites parallèles pour obtenir l'angle du triangle, puis la somme des angles d'un triangle.", "Commence par énoncer la mesure de l'angle intérieur alterné."]);
 
 
+
+/* Drapeaux d'enrichissement (26 novembre 2026, décisions de Jason à la
+   suite de l'audit du guide de Math 7) : les entrées nommées ci-dessous
+   sont conservées dans la banque comme enrichissement, le mécanisme
+   maison issu de la décision du 13 novembre 2026. Le drapeau est une
+   propriété de l'entrée, posée ici à la fin du dernier module de la
+   banque comme dans le bank-pk.js anglais; les entrées marquées restent
+   hors des tirages d'entraînement et des épreuves composées, sauf si
+   l'enrichissement est inclus délibérément. Décision 3 (B3) :
+   u6-gap-both-sides-cr (la variable des deux côtés) et
+   u6-gap-divide-form-cr (la forme x/a - b = c); aucune des deux formes
+   ne figure dans l'énumération exhaustive des formes du guide aux
+   indicateurs MA7.8.12/8.14. Porté de la banque anglaise le même jour
+   pour garder les deux banques alignées. */
+var ENRICH7 = ["u6-gap-both-sides-cr", "u6-gap-divide-form-cr"];
+BANK.forEach(function(e){if(ENRICH7.indexOf(e.id)>=0)e.enrich=true;});

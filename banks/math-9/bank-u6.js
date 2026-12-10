@@ -207,7 +207,7 @@ E("u6-graph-describe", 6, ["7.5"], 2, "gen", function () {
     var q = mcq("The graph shows a linear relation. The x-axis is measured in " + ctx.x + " and the y-axis in " + ctx.y + ". Which sentence describes the pattern in the graph?",
       { t: corr, fb: "Correct. The y-intercept is the start, and the rise per step is the step." }, ds, sol,
       { mode: "graph-describe", b: b, m: m, ctx: ctx.x });
-    q.figure = u6graph({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
+    q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
     return q;
   }
   var qf = mcq("The graph shows a linear relation. The x-axis is measured in hours and the y-axis in km. Which sentence describes the pattern in the graph?",
@@ -220,7 +220,7 @@ E("u6-graph-describe", 6, ["7.5"], 2, "gen", function () {
     "The line crosses the y-axis at 2 and rises by 1 per step, so the pattern is <b>It starts at 2 and increases by 1 each step.</b>",
     { mode: "graph-describe", b: 2, m: 1, ctx: "hours" });
   var ptsf = []; for (var k2 = 0; k2 <= 5; k2++) ptsf.push({ x: k2, y: 2 + k2 });
-  qf.figure = u6graph({ xmax: 5, ymax: 7, xlab: "hours", ylab: "km", lines: [{ pts: ptsf.map(function (p) { return [p.x, p.y]; }) }], points: ptsf });
+  qf.figure = relationGraphSVG({ xmax: 5, ymax: 7, xlab: "hours", ylab: "km", lines: [{ pts: ptsf.map(function (p) { return [p.x, p.y]; }) }], points: ptsf });
   return qf;
 }, ["The start value is where the line crosses the y-axis.", "Pick two neighbouring plotted points and find how much y rises from one to the next."]);
 
@@ -248,7 +248,7 @@ E("u6-graph-equation", 6, ["7.6"], 2, "gen", function () {
       { t: "\\(y = " + u6lin(m, -b, "x") + "\\)", fb: "That subtracts the start value. The line crosses the y-axis above zero, at " + fmt(b) + "." },
       { t: "\\(x = " + u6lin(m, b, "y") + "\\)", fb: "That exchanges the roles of x and y. On this graph, y depends on x." }
     ], sol, { mode: "graph-equation", b: b, m: m, ctx: ctx.x, xmax: xmax });
-  q.figure = u6graph({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
+  q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
   return q;
 }, ["Pick two points that the line passes through and test them in each equation.", "Start with the point where the line crosses the y-axis, then test a second point the same way."]);
 
@@ -273,7 +273,7 @@ E("u6-point-on-graph", 6, ["7.7"], 1, "gen", function () {
       if (!ds) continue;
       var sol = "Points on the line follow its pattern, starting at " + fmt(b) + " and rising by " + fmt(m) + " per step: \\[ \\begin{aligned} y(" + x0 + ") &= " + b + " + " + fmt(m) + "(" + x0 + ") \\\\ &= " + fmt(y0) + " \\end{aligned} \\] So a point on the graph is <b>" + corr + "</b>.";
       var q = mcq("Which point lies on the graph shown?", { t: corr, fb: "Correct. That point sits exactly on the line." }, ds, sol, { mode: "point-slope", b: b, m: m, x0: x0 });
-      q.figure = u6graph({ xmax: xmax, ymax: ymax, xlab: "x", ylab: "y", lines: [{ pts: [[0, b], [xmax, ymax]] }] });
+      q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: "x", ylab: "y", lines: [{ pts: [[0, b], [xmax, ymax]] }] });
       return q;
     }
   } else if (kind === "horiz") {
@@ -289,7 +289,7 @@ E("u6-point-on-graph", 6, ["7.7"], 1, "gen", function () {
     if (dsH) {
       var solH = "The graph is a horizontal line: \\[ \\begin{aligned} y &= " + fmt(c) + " \\end{aligned} \\] Every point on it has \\(y = " + fmt(c) + "\\), whatever its \\(x\\) value is. So a point on the graph is <b>" + corrH + "</b>.";
       var qH = mcq("Which point lies on the graph shown?", { t: corrH, fb: "Correct. Its y value is " + fmt(c) + ", like every point on the line." }, dsH, solH, { mode: "point-horiz", c: c, x0: x0 });
-      qH.figure = u6graph({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[0, c], [6, c]] }] });
+      qH.figure = relationGraphSVG({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[0, c], [6, c]] }] });
       return qH;
     }
   } else {
@@ -305,7 +305,7 @@ E("u6-point-on-graph", 6, ["7.7"], 1, "gen", function () {
     if (dsV) {
       var solV = "The graph is a vertical line: \\[ \\begin{aligned} x &= " + fmt(cv) + " \\end{aligned} \\] Every point on it has \\(x = " + fmt(cv) + "\\), whatever its \\(y\\) value is. So a point on the graph is <b>" + corrV + "</b>.";
       var qV = mcq("Which point lies on the graph shown?", { t: corrV, fb: "Correct. Its x value is " + fmt(cv) + ", like every point on the line." }, dsV, solV, { mode: "point-vert", c: cv, y0: y0v });
-      qV.figure = u6graph({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[cv, 0], [cv, 12]] }] });
+      qV.figure = relationGraphSVG({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[cv, 0], [cv, 12]] }] });
       return qV;
     }
   }
@@ -317,7 +317,7 @@ E("u6-point-on-graph", 6, ["7.7"], 1, "gen", function () {
     ],
     "The line starts at 1 and rises by 2 per step, so at x = 3, y = 7. A point on the graph is <b>(3, 7)</b>.",
     { mode: "point-slope", b: 1, m: 2, x0: 3 });
-  qf.figure = u6graph({ xmax: 6, ymax: 13, xlab: "x", ylab: "y", lines: [{ pts: [[0, 1], [6, 13]] }] });
+  qf.figure = relationGraphSVG({ xmax: 6, ymax: 13, xlab: "x", ylab: "y", lines: [{ pts: [[0, 1], [6, 13]] }] });
   return qf;
 }, ["For a sloped line, use its start and step to find the y value for a given x. For a flat or upright line, check which coordinate stays the same.", "First decide what kind of line it is: sloped, horizontal or vertical."]);
 
@@ -335,7 +335,7 @@ E("u6-interpolate-graph", 6, ["7.8"], 1, "gen", function () {
   var pts = []; for (var k = 0; k <= xmax; k++) pts.push({ x: k, y: b + m * k });
   var sol = "Read across from \\(x = " + xq + "\\) to the line, then down to the y-axis. The pattern starts at " + fmt(b) + " and steps by " + fmt(m) + ": \\[ \\begin{aligned} y &= " + b + " + " + fmt(m) + "(" + xq + ") \\\\ &= " + b + " + " + fmt(m * xq) + " \\\\ &= " + fmt(ans) + " \\end{aligned} \\] So the value at \\(x = " + xq + "\\) is <b>" + fmt(ans) + "</b>.";
   var q = numq(ctx.prompt + " " + ctx.ask.replace("XQ", xq), ans, 0.01, sol, { mode: "interpolate", b: b, m: m, xq: xq, ctx: ctx.xl + "/" + ctx.yl });
-  q.figure = u6graph({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
+  q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
   return q;
 }, ["Go across from the given x value to the line, then straight down to read the y value.", "You can also use the pattern: start value plus step times x."]);
 
@@ -364,7 +364,7 @@ E("u6-extrapolate-graph", 6, ["7.9"], 2, "gen", function () {
       { t: fmt(shortVal), fb: "That counts one step too few. Reaching x = " + xq + " takes " + xq + " steps of " + fmt(m) + " from the start, not " + (xq - 1) + " steps." },
       { t: fmt(oneStepVal), fb: "That is only the start value plus one step, the value at x = 1. The asked x is " + xq + ", so the step of " + fmt(m) + " must be applied " + xq + " times, not once." }
     ], sol, { mode: "extrapolate", b: b, m: m, xq: xq, ctx: ctx.xl + "/" + ctx.yl });
-  q.figure = u6graph({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
+  q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
   return q;
 }, ["The asked x value is past the end of the drawn graph, so work out the pattern and extend it.", "First get the start value and the step from the drawn part of the graph."]);
 
@@ -402,7 +402,7 @@ E("u6-two-plans-graph", 6, ["7.10"], 2, "gen", function () {
     sol = "Work out each plan's cost at " + u + " " + ctx.xu + ", then subtract: \\[ \\begin{aligned} \\text{Plan A} &= " + bA + " + " + fmt(mA) + "(" + u + ") = " + fmt(cA) + " \\\\ \\text{Plan B} &= " + bB + " + " + fmt(mB) + "(" + u + ") = " + fmt(cB) + " \\\\ \\text{difference} &= " + fmt(cA) + " - " + fmt(cB) + " = " + fmt(ans) + " \\end{aligned} \\] So Plan B is cheaper by <b>$" + fmt(ans) + "</b>.";
   }
   var q = numq(prompt, ans, 0.01, sol, { mode: "two-plans-" + mode, d: d, xs: xs, bA: bA, mA: mA, bB: bB, mB: mB, ctx: ctx.thing });
-  q.figure = u6graph({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [
+  q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [
     { pts: [[0, bA], [xmax, bA + mA * xmax]], col: FIG_INK, lab: "Plan A" },
     { pts: [[0, bB], [xmax, bB + mB * xmax]], col: FIG_ALT, dash: true, lab: "Plan B" }
   ] });
@@ -447,25 +447,6 @@ E("u6-pattern-large", 6, ["8.23"], 2, "gen", function () {
 }, ["Write the pattern as a first value plus a step taken once for each move to the next week.", "When solving for the week, undo the steps in reverse: subtract the first value, divide by the step, then add 1."]);
 
 // Unit 7: Similarity and Transformations (Math 9, NL). Entries only; helpers prefixed u7.
-function u7Grid(o) {
-  var cell = o.cell || 24, W = (o.xMax - o.xMin) * cell + 40, H = (o.yMax - o.yMin) * cell + 40;
-  var ox = 20 - o.xMin * cell, oy = 20 + o.yMax * cell;
-  function X(x) { return ox + x * cell; } function Y(y) { return oy - y * cell; }
-  var s = "", x, y;
-  for (x = o.xMin; x <= o.xMax; x++) s += '<line x1="' + fmt(X(x), 1) + '" y1="' + fmt(Y(o.yMin), 1) + '" x2="' + fmt(X(x), 1) + '" y2="' + fmt(Y(o.yMax), 1) + '" stroke="#d7e0da" stroke-width="1"/>';
-  for (y = o.yMin; y <= o.yMax; y++) s += '<line x1="' + fmt(X(o.xMin), 1) + '" y1="' + fmt(Y(y), 1) + '" x2="' + fmt(X(o.xMax), 1) + '" y2="' + fmt(Y(y), 1) + '" stroke="#d7e0da" stroke-width="1"/>';
-  s += figLine(X(o.xMin),Y(0),X(o.xMax),Y(0),{dash:(false)?"6 4":null,w:2});
-  s += figLine(X(0),Y(o.yMin),X(0),Y(o.yMax),{dash:(false)?"6 4":null,w:2});
-  s += figText(X(o.xMax) - 6,Y(0) - 11,"x",13,true) + figText(X(0) + 11,Y(o.yMax) + 4,"y",13,true);
-  (o.lines || []).forEach(function (L) { s += figLine(X(L.a[0]),Y(L.a[1]),X(L.b[0]),Y(L.b[1]),{dash:(L.dash)?"6 4":null,w:L.w || 2,col:L.col}); });
-  (o.shapes || []).forEach(function (sh) { s += figPoly(sh.pts.map(function (p) { return [X(p[0]), Y(p[1])]; }),{fill:sh.fill,dash:(sh.dash)?"6 4":null}); });
-  (o.marks || []).forEach(function (mk) {
-    s += figDot(X(mk.p[0]),Y(mk.p[1]),3.2);
-    if (mk.label) s += figText(X(mk.p[0]) + (mk.dx || 10),Y(mk.p[1]) + (mk.dy || -10),mk.label,13,true);
-  });
-  (o.labels || []).forEach(function (lb) { s += figText(X(lb.p[0]) + (lb.dx || 0),Y(lb.p[1]) + (lb.dy || 0),lb.str,lb.size || 13,lb.bold); });
-  return figSVG(W,H,s,o.aria || "Diagram on a grid",{fixed:true});
-}
 function u7TriCoords(sides) {
   var a = sides[0], b = sides[1], c = sides[2];
   var cx = (b * b + c * c - a * a) / (2 * c);

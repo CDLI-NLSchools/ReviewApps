@@ -28,92 +28,12 @@
 // Unit 8: Circle Geometry (Math 9, NL). Entries only; helpers prefixed u8.
 function u8P(deg) { var a = deg * Math.PI / 180; return [Math.cos(a), Math.sin(a)]; }
 function u8Rot(p, deg) { var a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return [p[0] * c - p[1] * s, p[0] * s + p[1] * c]; }
-function u8Dir(from, to) { return Math.atan2(to[1] - from[1], to[0] - from[0]) * 180 / Math.PI; }
 /* Reusable circle figure. spec.pts maps names to math coords (centre O is [0,0],
    points on the circle have length 1). Options: segs [[a,b],...], tangentAt name
    (line perpendicular to the radius there), tangentSeg {at,to,beyond,back},
    perp [a,b] (draws O to the chord midpoint M, with a right-angle mark at M),
    angles [{v,a1,a2,r,lr,label}], rightMarks [{v,a1,a2}],
    sideLabs [{a,b,text,off}], ptOff {name:[dx,dy]} label nudges in px. */
-function u8Fig(spec) {
-  var W = spec.W || 330, H = spec.H || 270, pad = 36;
-  var pts = {}; Object.keys(spec.pts).forEach(function (k) { pts[k] = spec.pts[k]; });
-  pts.O = [0, 0];
-  var fit = [[-1, -1], [1, 1]];
-  Object.keys(pts).forEach(function (k) { fit.push(pts[k]); });
-  var tanEnds = null;
-  if (spec.tangentAt) {
-    var T = pts[spec.tangentAt], th = Math.atan2(T[1], T[0]);
-    var td = [-Math.sin(th), Math.cos(th)], ext = spec.tanExt || 0.62;
-    tanEnds = [[T[0] - td[0] * ext, T[1] - td[1] * ext], [T[0] + td[0] * ext, T[1] + td[1] * ext]];
-    fit.push(tanEnds[0]); fit.push(tanEnds[1]);
-  }
-  var tanSegEnds = null;
-  if (spec.tangentSeg) {
-    var A0 = pts[spec.tangentSeg.at], B0 = pts[spec.tangentSeg.to];
-    var vx = B0[0] - A0[0], vy = B0[1] - A0[1];
-    tanSegEnds = [[A0[0] - vx * (spec.tangentSeg.back || 0.35), A0[1] - vy * (spec.tangentSeg.back || 0.35)],
-                  [A0[0] + vx * (spec.tangentSeg.beyond || 1.12), A0[1] + vy * (spec.tangentSeg.beyond || 1.12)]];
-    fit.push(tanSegEnds[0]); fit.push(tanSegEnds[1]);
-  }
-  var Mpt = null;
-  if (spec.perp) {
-    var PA = pts[spec.perp[0]], PB = pts[spec.perp[1]];
-    Mpt = [(PA[0] + PB[0]) / 2, (PA[1] + PB[1]) / 2]; pts.M = Mpt; fit.push(Mpt);
-  }
-  var xs = fit.map(function (p) { return p[0]; }), ys = fit.map(function (p) { return p[1]; });
-  var mnx = Math.min.apply(null, xs), mxx = Math.max.apply(null, xs), mny = Math.min.apply(null, ys), mxy = Math.max.apply(null, ys);
-  var sc = Math.min((W - 2 * pad) / Math.max(mxx - mnx, 0.01), (H - 2 * pad) / Math.max(mxy - mny, 0.01));
-  var cxm = (mnx + mxx) / 2, cym = (mny + mxy) / 2;
-  function S(p) { return [W / 2 + (p[0] - cxm) * sc, H / 2 - (p[1] - cym) * sc]; }
-  function seg(p, q, w, dash) {
-    return '<line x1="' + fmt(p[0], 1) + '" y1="' + fmt(p[1], 1) + '" x2="' + fmt(q[0], 1) + '" y2="' + fmt(q[1], 1) + '" stroke="' + FIG_INK + '" stroke-width="' + (w || 2) + '"' + (dash ? ' stroke-dasharray="5 4"' : '') + '/>'; /* FMT-GEOM */
-  }
-  function scrDir(deg) { var a = deg * Math.PI / 180; return [Math.cos(a), -Math.sin(a)]; }
-  function rightMark(vName, a1, a2) {
-    var V = S(pts[vName]), u = scrDir(a1), w = scrDir(a2), sz = 11;
-    var p1 = [V[0] + sz * u[0], V[1] + sz * u[1]], p2 = [V[0] + sz * (u[0] + w[0]), V[1] + sz * (u[1] + w[1])], p3 = [V[0] + sz * w[0], V[1] + sz * w[1]];
-    return '<polyline points="' + fmt(p1[0], 1) + ',' + fmt(p1[1], 1) + ' ' + fmt(p2[0], 1) + ',' + fmt(p2[1], 1) + ' ' + fmt(p3[0], 1) + ',' + fmt(p3[1], 1) + '" fill="none" stroke="' + FIG_INK + '" stroke-width="1.6"/>'; /* FMT-GEOM */
-  }
-  var out = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Diagramme du cercle">';
-  var Oc = S([0, 0]);
-  out += '<circle cx="' + fmt(Oc[0], 1) + '" cy="' + fmt(Oc[1], 1) + '" r="' + fmt(sc, 1) + '" fill="none" stroke="' + FIG_INK + '" stroke-width="2"/>'; /* FMT-GEOM */
-  if (tanEnds) out += seg(S(tanEnds[0]), S(tanEnds[1]), 2);
-  if (tanSegEnds) out += seg(S(tanSegEnds[0]), S(tanSegEnds[1]), 2);
-  (spec.segs || []).forEach(function (sg) { out += seg(S(pts[sg[0]]), S(pts[sg[1]]), 2, sg[2]); });
-  if (spec.perp) {
-    out += seg(Oc, S(Mpt), 2);
-    out += rightMark('M', u8Dir(Mpt, pts.O), u8Dir(Mpt, pts[spec.perp[0]]));
-  }
-  (spec.rightMarks || []).forEach(function (rm) { out += rightMark(rm.v, rm.a1, rm.a2); });
-  (spec.angles || []).forEach(function (an) {
-    var V = S(pts[an.v]), r = an.r * sc, d = ((an.a2 - an.a1) % 360 + 360) % 360; if (d === 0) d = 360;
-    var p1 = [V[0] + r * scrDir(an.a1)[0], V[1] + r * scrDir(an.a1)[1]], p2 = [V[0] + r * scrDir(an.a2)[0], V[1] + r * scrDir(an.a2)[1]];
-    out += '<path d="M ' + fmt(p1[0], 1) + ' ' + fmt(p1[1], 1) + ' A ' + fmt(r, 1) + ' ' + fmt(r, 1) + ' 0 ' + (d > 180 ? 1 : 0) + ' 0 ' + fmt(p2[0], 1) + ' ' + fmt(p2[1], 1) + '" fill="none" stroke="' + FIG_ACC + '" stroke-width="2"/>'; /* FMT-GEOM */
-    if (an.label) {
-      var mid = an.a1 + d / 2, lp = [V[0] + an.lr * sc * scrDir(mid)[0], V[1] + an.lr * sc * scrDir(mid)[1]];
-      out += figText(lp[0],lp[1],an.label,13);
-    }
-  });
-  (spec.sideLabs || []).forEach(function (sl) {
-    var A = S(pts[sl.a]), B = S(pts[sl.b]), Mx = (A[0] + B[0]) / 2, My = (A[1] + B[1]) / 2;
-    var dx = B[0] - A[0], dy = B[1] - A[1], L = Math.sqrt(dx * dx + dy * dy) || 1;
-    var nx = -dy / L, ny = dx / L, off = sl.off || 15;
-    if (nx * (Mx - Oc[0]) + ny * (My - Oc[1]) < 0) { nx = -nx; ny = -ny; }
-    out += figText(Mx + nx * off,My + ny * off,sl.text,12);
-  });
-  Object.keys(pts).forEach(function (k) {
-    var P = S(pts[k]);
-    out += '<circle cx="' + fmt(P[0], 1) + '" cy="' + fmt(P[1], 1) + '" r="2.6" fill="' + FIG_INK + '"/>'; /* FMT-GEOM */
-    var off;
-    if (spec.ptOff && spec.ptOff[k]) off = spec.ptOff[k];
-    else if (k === 'O') off = [13, 13];
-    else if (k === 'M') { var d = [pts.M[0] - 0, pts.M[1] - 0], dl = Math.sqrt(d[0] * d[0] + d[1] * d[1]) || 1; off = [-d[1] / dl * 15, d[0] / dl * 15]; if (off[0] > 0) { off[0] = -off[0]; off[1] = -off[1]; } }
-    else { var q = pts[k], ql = Math.sqrt(q[0] * q[0] + q[1] * q[1]) || 1; off = [q[0] / ql * 16, -q[1] / ql * 16]; }
-    out += figText(P[0] + off[0],P[1] + off[1],k,13);
-  });
-  return out + '</svg>';
-}
 var U8_TRIPLES = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17]];
 
 // 1. 9.4 L1 MC: radius to a tangent is perpendicular to the tangent.
@@ -121,7 +41,7 @@ E("u8-tangent-right-angle", 8, ["9.4"], 1, "gen", function () {
   var tAng = pick([160, 175, 190, 205, 220, 235, 250, 265, 280, 295, 310, 325, 340, 355, 10, 25]);
   var r = pick([4, 5, 6, 7, 8, 9, 10, 12]);
   var T = u8P(tAng);
-  var fig = u8Fig({ pts: { T: T }, segs: [["O", "T"]], tangentAt: "T", sideLabs: [{ a: "O", b: "T", text: fmtD(r) + " cm", off: 15 }] });
+  var fig = circleGeomSVG({ pts: { T: T }, segs: [["O", "T"]], tangentAt: "T", sideLabs: [{ a: "O", b: "T", text: fmtD(r) + " cm", off: 15 }] });
   var prompt = "Le diagramme montre un cercle de centre O. La droite qui passe par T est une tangente : une tangente est une droite qui touche le cercle en un seul point. OT est un rayon de longueur \\(" + fmtD(r) + "\\) cm. Quel énoncé est vrai ?";
   var solution = "Le rayon qui va au point de tangence est perpendiculaire à la tangente. OT rencontre la tangente en T, donc l'angle entre les deux est <b>\\(90^{\\circ}\\)</b>.";
   var q = mcq(prompt,
@@ -150,9 +70,9 @@ E("u8-tangent-length", 8, ["9.4"], 1, "gen", function () {
   var P = [T[0] + td[0] * (PT / OT), T[1] + td[1] * (PT / OT)];
   var vals = { OT: OT, PT: PT, OP: OP };
   var lab = function (n) { return n === mode ? "?" : fmtD(vals[n]) + " cm"; };
-  var fig = u8Fig({
+  var fig = circleGeomSVG({
     pts: { T: T, P: P }, segs: [["O", "T"], ["O", "P"]], tangentSeg: { at: "T", to: "P", beyond: 1.1, back: 0.3 },
-    rightMarks: [{ v: "T", a1: u8Dir(T, [0, 0]), a2: u8Dir(T, P) }],
+    rightMarks: [{ v: "T", a1: circleDir(T, [0, 0]), a2: circleDir(T, P) }],
     sideLabs: [{ a: "O", b: "T", text: lab("OT") }, { a: "T", b: "P", text: lab("PT") }, { a: "O", b: "P", text: lab("OP") }]
   });
   var given, ask, sol;
@@ -178,7 +98,7 @@ E("u8-chord-perp-bisects", 8, ["9.6"], 1, "gen", function () {
   var r = pick([5, 6, 7, 8, 9, 10, 11, 12]);
   var tilt = pick([0, 12, -12, 24]);
   var A = u8Rot(u8P(90 + phi), tilt), B = u8Rot(u8P(90 - phi), tilt);
-  var fig = u8Fig({ pts: { A: A, B: B }, segs: [["A", "B"], ["O", "A"]], perp: ["A", "B"], sideLabs: [{ a: "O", b: "A", text: fmtD(r) + " cm", off: 15 }] });
+  var fig = circleGeomSVG({ pts: { A: A, B: B }, segs: [["A", "B"], ["O", "A"]], perp: ["A", "B"], sideLabs: [{ a: "O", b: "A", text: fmtD(r) + " cm", off: 15 }] });
   var prompt = "Dans le diagramme, AB est une corde : une corde est un segment qui relie deux points du cercle. Le segment qui part du centre O est tracé perpendiculaire à AB et il rencontre AB en M. Le rayon mesure \\(" + fmtD(r) + "\\) cm. Quel énoncé est vrai ?";
   var solution = "La perpendiculaire qui va du centre d'un cercle à une corde coupe la corde en deux parties égales, donc M est le milieu de AB et <b>\\(AM = MB\\)</b>.";
   var q = mcq(prompt,
@@ -200,7 +120,7 @@ E("u8-chord-length", 8, ["9.6"], 1, "gen", function () {
   if (Math.random() < 0.5) { var tmp = d; d = half; half = tmp; }
   var tilt = pick([0, 15, -15, 30, -30]);
   var A = u8Rot([-half / r, d / r], tilt), B = u8Rot([half / r, d / r], tilt);
-  var fig = u8Fig({
+  var fig = circleGeomSVG({
     pts: { A: A, B: B }, segs: [["A", "B"], ["O", "A"]], perp: ["A", "B"],
     sideLabs: [{ a: "O", b: "A", text: fmtD(r) + " cm", off: 15 }, { a: "O", b: "M", text: fmtD(d) + " cm", off: 15 }]
   });
@@ -218,9 +138,9 @@ E("u8-central-inscribed", 8, ["9.7"], 1, "gen", function () {
   var dbl = Math.random() < 0.5;
   var A = u8P(270 - th + rot), B = u8P(270 + th + rot), C = u8P(90 + rot);
   var cen = 2 * th;
-  var aO = [{ v: "O", a1: u8Dir([0, 0], A), a2: u8Dir([0, 0], B), r: 0.3, lr: 0.52, label: dbl ? null : fmtD(cen) + "°" }];
-  var aC = [{ v: "C", a1: u8Dir(C, A), a2: u8Dir(C, B), r: 0.3, lr: 0.52, label: dbl ? fmtD(th) + "°" : null }];
-  var fig = u8Fig({ pts: { A: A, B: B, C: C }, segs: [["O", "A"], ["O", "B"], ["C", "A"], ["C", "B"]], angles: dbl ? aC : aO });
+  var aO = [{ v: "O", a1: circleDir([0, 0], A), a2: circleDir([0, 0], B), r: 0.3, lr: 0.52, label: dbl ? null : fmtD(cen) + "°" }];
+  var aC = [{ v: "C", a1: circleDir(C, A), a2: circleDir(C, B), r: 0.3, lr: 0.52, label: dbl ? fmtD(th) + "°" : null }];
+  var fig = circleGeomSVG({ pts: { A: A, B: B, C: C }, segs: [["O", "A"], ["O", "B"], ["C", "A"], ["C", "B"]], angles: dbl ? aC : aO });
   var prompt, solution, ans;
   if (!dbl) {
     prompt = "Dans le diagramme, O est le centre du cercle. L'angle AOB est un angle au centre (son sommet est au centre) et il mesure \\(" + fmtD(cen) + "^{\\circ}\\). L'angle ACB est un angle inscrit (son sommet est sur le cercle) qui intercepte le même arc AB. Trouve la mesure de l'angle ACB, en degrés.";
@@ -261,7 +181,7 @@ E("u8-inscribed-reflex", 8, ["9.7"], 2, "gen", function () {
     prompt = "Dans le diagramme, O est le centre du cercle et l'angle au centre marqué AOB mesure \\(" + fmtD(minor) + "^{\\circ}\\). Le point C est sur l'arc mineur AB (l'arc le plus court entre A et B), donc l'angle ACB intercepte l'arc majeur AB. Trouve la mesure de l'angle ACB, en degrés.";
     solution = "L'angle ACB intercepte l'arc majeur, donc trouve d'abord l'angle au centre réflexe sur cet arc, puis prends sa moitié : \\[ \\begin{aligned} \\text{réflexe } \\angle AOB &= 360^{\\circ} - " + fmtD(minor) + "^{\\circ} = " + fmtD(reflex) + "^{\\circ} \\\\ \\angle ACB &= " + fmtD(reflex) + "^{\\circ} \\div 2 = " + fmtD(ans) + "^{\\circ} \\end{aligned} \\] Donc l'angle ACB mesure <b>\\(" + fmtD(ans) + "^{\\circ}\\)</b>.";
   }
-  var fig = u8Fig({ pts: { A: A, B: B, C: C }, segs: [["O", "A"], ["O", "B"], ["C", "A"], ["C", "B"]], angles: angs });
+  var fig = circleGeomSVG({ pts: { A: A, B: B, C: C }, segs: [["O", "A"], ["O", "B"], ["C", "A"], ["C", "B"]], angles: angs });
   var q = numq(prompt, ans, 0.01, solution, { mode: "reflex-" + mode, th: th, rot: rot });
   q.figure = fig;
   return q;
@@ -276,11 +196,11 @@ E("u8-semicircle-angle", 8, ["9.8"], 1, "gen", function () {
   var angA = gam / 2, angB = 90 - angA;
   var given = atA ? angA : angB, ans = atA ? angB : angA;
   var gv = atA ? "A" : "B", ask = atA ? "B" : "A";
-  var angs = [{ v: gv, a1: u8Dir(pts0(gv), C), a2: u8Dir(pts0(gv), pts0(ask)), r: 0.3, lr: 0.55, label: fmtD(given) + "°" }];
+  var angs = [{ v: gv, a1: circleDir(pts0(gv), C), a2: circleDir(pts0(gv), pts0(ask)), r: 0.3, lr: 0.55, label: fmtD(given) + "°" }];
   function pts0(n) { return n === "A" ? A : (n === "B" ? B : C); }
-  var fig = u8Fig({
+  var fig = circleGeomSVG({
     pts: { A: A, B: B, C: C }, segs: [["A", "B"], ["A", "C"], ["B", "C"]], angles: angs,
-    rightMarks: [{ v: "C", a1: u8Dir(C, A), a2: u8Dir(C, B) }]
+    rightMarks: [{ v: "C", a1: circleDir(C, A), a2: circleDir(C, B) }]
   });
   var prompt = "Dans le diagramme, AB est un diamètre du cercle de centre O, et C est un point sur le cercle. L'angle " + gv + " mesure \\(" + fmtD(given) + "^{\\circ}\\). Trouve la mesure de l'angle " + ask + ", en degrés.";
   var solution = "Un angle inscrit dans un demi-cercle est un angle droit, donc l'angle C mesure \\(90^{\\circ}\\). La somme des angles du triangle ABC est \\(180^{\\circ}\\) : \\[ \\begin{aligned} \\angle " + ask + " &= 180^{\\circ} - 90^{\\circ} - " + fmtD(given) + "^{\\circ} \\\\ &= " + fmtD(ans) + "^{\\circ} \\end{aligned} \\] Donc l'angle " + ask + " mesure <b>\\(" + fmtD(ans) + "^{\\circ}\\)</b>.";
@@ -294,10 +214,10 @@ E("u8-same-arc-angles", 8, ["9.9"], 1, "gen", function () {
   var v = pick([18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 62, 64, 66, 68, 70, 72]);
   var rot = pick([0, 18, 36, 54, 72, 90]);
   var A = u8P(200 + rot), B = u8P(340 + rot), C = u8P(80 + rot), D = u8P(135 + rot);
-  var fig = u8Fig({
+  var fig = circleGeomSVG({
     pts: { A: A, B: B, C: C, D: D }, segs: [["C", "A"], ["C", "B"], ["D", "A"], ["D", "B"]],
-    angles: [{ v: "C", a1: u8Dir(C, A), a2: u8Dir(C, B), r: 0.3, lr: 0.55, label: fmtD(v) + "°" },
-             { v: "D", a1: u8Dir(D, A), a2: u8Dir(D, B), r: 0.3, lr: 0.55, label: "?" }]
+    angles: [{ v: "C", a1: circleDir(C, A), a2: circleDir(C, B), r: 0.3, lr: 0.55, label: fmtD(v) + "°" },
+             { v: "D", a1: circleDir(D, A), a2: circleDir(D, B), r: 0.3, lr: 0.55, label: "?" }]
   });
   var prompt = "Dans le diagramme, C et D sont des points du même côté de la corde AB, donc les angles inscrits ACB et ADB interceptent tous les deux le même arc AB. L'angle ACB mesure \\(" + fmtD(v) + "^{\\circ}\\). Quelle est la mesure de l'angle ADB ?";
   var solution = "Les angles inscrits qui interceptent le même arc sont égaux, donc l'angle ADB a la même mesure que l'angle ACB : <b>\\(" + fmtD(v) + "^{\\circ}\\)</b>.";
@@ -322,7 +242,7 @@ E("u8-chord-two-step", 8, ["9.5"], 2, "gen", function () {
   if (Math.random() < 0.5) { var tmp = d; d = half; half = tmp; }
   var md = r - d, tilt = pick([0, 15, -15]);
   var A = u8Rot([-half / r, d / r], tilt), B = u8Rot([half / r, d / r], tilt), D = u8Rot([0, 1], tilt);
-  var fig = u8Fig({
+  var fig = circleGeomSVG({
     pts: { A: A, B: B, D: D }, segs: [["A", "B"], ["O", "A"], ["M", "D"]], perp: ["A", "B"],
     sideLabs: [{ a: "O", b: "A", text: fmtD(r) + " cm", off: 15 }, { a: "M", b: "D", text: fmtD(md) + " cm", off: 15 }]
   });
@@ -349,12 +269,12 @@ E("u8-tangent-central-inscribed", 8, ["9.5"], 2, "gen", function () {
   var midMinor = tAng + sgn * delta / 2;
   var C = u8P(midMinor + 180);
   var pAng = 90 - delta, ans = delta / 2;
-  var fig = u8Fig({
+  var fig = circleGeomSVG({
     pts: { T: T, P: P, D: D, C: C }, segs: [["O", "T"], ["O", "P"], ["C", "T"], ["C", "D"]],
     tangentSeg: { at: "T", to: "P", beyond: 1.05, back: 0.3 },
-    rightMarks: [{ v: "T", a1: u8Dir(T, [0, 0]), a2: u8Dir(T, P) }],
-    angles: [{ v: "P", a1: u8Dir(P, T), a2: u8Dir(P, [0, 0]), r: 0.3, lr: 0.55, label: fmtD(pAng) + "°" },
-             { v: "C", a1: u8Dir(C, T), a2: u8Dir(C, D), r: 0.3, lr: 0.55, label: "?" }]
+    rightMarks: [{ v: "T", a1: circleDir(T, [0, 0]), a2: circleDir(T, P) }],
+    angles: [{ v: "P", a1: circleDir(P, T), a2: circleDir(P, [0, 0]), r: 0.3, lr: 0.55, label: fmtD(pAng) + "°" },
+             { v: "C", a1: circleDir(C, T), a2: circleDir(C, D), r: 0.3, lr: 0.55, label: "?" }]
   });
   var prompt = "Dans le diagramme, la droite qui passe par T et P est une tangente au cercle de centre O (une tangente touche le cercle en un seul point). La droite qui part de O et passe par P rencontre le cercle en D. L'angle OPT mesure \\(" + fmtD(pAng) + "^{\\circ}\\), et C est un point sur l'arc majeur TD. Trouve la mesure de l'angle inscrit TCD, en degrés.";
   var solution = "Le rayon qui va au point de tangence est perpendiculaire à la tangente, donc le triangle OTP est rectangle en T. Trouve d'abord l'angle au centre TOD, puis prends sa moitié, car l'angle inscrit sur le même arc vaut la moitié de l'angle au centre : \\[ \\begin{aligned} \\angle TOD &= 180^{\\circ} - 90^{\\circ} - " + fmtD(pAng) + "^{\\circ} = " + fmtD(delta) + "^{\\circ} \\\\ \\angle TCD &= " + fmtD(delta) + "^{\\circ} \\div 2 = " + fmtD(ans) + "^{\\circ} \\end{aligned} \\] Donc l'angle TCD mesure <b>\\(" + fmtD(ans) + "^{\\circ}\\)</b>.";
@@ -380,10 +300,10 @@ E("u8-add-angles-meme-arc", 8, ["9.9"], 2, "gen", function () {
   var rot = pick([0, 18, 36, 54, 72, 90]);
   var A = u8P(270 - v + rot), B = u8P(270 + v + rot), C = u8P(90 + rot), D = u8P(150 + rot);
   var pts = {}; pts[N1] = A; pts[N2] = B; pts[N3] = C; pts[N4] = D;
-  var fig = u8Fig({
+  var fig = circleGeomSVG({
     pts: pts, segs: [[N3, N1], [N3, N2], [N4, N1], [N4, N2]],
-    angles: [{ v: N3, a1: u8Dir(C, A), a2: u8Dir(C, B), r: 0.3, lr: 0.55, label: fmtD(v) + "°" },
-             { v: N4, a1: u8Dir(D, A), a2: u8Dir(D, B), r: 0.3, lr: 0.55, label: "?" }]
+    angles: [{ v: N3, a1: circleDir(C, A), a2: circleDir(C, B), r: 0.3, lr: 0.55, label: fmtD(v) + "°" },
+             { v: N4, a1: circleDir(D, A), a2: circleDir(D, B), r: 0.3, lr: 0.55, label: "?" }]
   });
   function deg(x) { return "\\(" + fmtD(x) + "^{\\circ}\\)"; }
   var prompt = "Dans le diagramme, " + N3 + " et " + N4 + " sont des points du même côté de la corde " + N1 + N2 + ", donc les angles inscrits " + N1 + N3 + N2 + " et " + N1 + N4 + N2 + " interceptent tous les deux le même arc " + N1 + N2 + ". L'angle " + N1 + N3 + N2 + " mesure " + deg(v) + ". Quelle est la mesure de l'angle " + N1 + N4 + N2 + " ?";
@@ -411,14 +331,14 @@ E("u8-add-tangente-angle-centre", 8, ["9.4"], 2, "gen", function () {
   var U = u8P(tAng + sgn * ans);
   var sc = 1 / Math.cos(ans * Math.PI / 180);
   var P = [U[0] * sc, U[1] * sc];
-  var aOT = u8Dir([0, 0], T), aOP = u8Dir([0, 0], P);
+  var aOT = circleDir([0, 0], T), aOP = circleDir([0, 0], P);
   var dd = ((aOP - aOT) % 360 + 360) % 360;
   var arcA1 = aOT, arcA2 = aOP;
   if (dd > 180) { arcA1 = aOP; arcA2 = aOT; }
-  var fig = u8Fig({
+  var fig = circleGeomSVG({
     pts: { T: T, P: P }, segs: [["O", "T"], ["O", "P"]], tangentSeg: { at: "T", to: "P", beyond: 1.05, back: 0.3 },
-    rightMarks: [{ v: "T", a1: u8Dir(T, [0, 0]), a2: u8Dir(T, P) }],
-    angles: [{ v: "P", a1: u8Dir(P, T), a2: u8Dir(P, [0, 0]), r: 0.3, lr: 0.55, label: fmtD(g) + "°" },
+    rightMarks: [{ v: "T", a1: circleDir(T, [0, 0]), a2: circleDir(T, P) }],
+    angles: [{ v: "P", a1: circleDir(P, T), a2: circleDir(P, [0, 0]), r: 0.3, lr: 0.55, label: fmtD(g) + "°" },
              { v: "O", a1: arcA1, a2: arcA2, r: 0.3, lr: 0.52, label: "?" }],
     sideLabs: [{ a: "O", b: "T", text: fmtD(r) + " cm", off: 15 }]
   });
@@ -448,11 +368,11 @@ E("u8-add-demi-cercle-angle", 8, ["9.8"], 2, "gen", function () {
   var given = atA ? angA : angB, ans = atA ? angB : angA;
   var gv = atA ? "A" : "B", ask = atA ? "B" : "A";
   var gvPt = atA ? A : B, askPt = atA ? B : A;
-  var fig = u8Fig({
+  var fig = circleGeomSVG({
     pts: { A: A, B: B, C: C }, segs: [["A", "B"], ["A", "C"], ["B", "C"]],
-    angles: [{ v: gv, a1: u8Dir(gvPt, C), a2: u8Dir(gvPt, askPt), r: 0.3, lr: 0.55, label: fmtD(given) + "°" },
-             { v: ask, a1: u8Dir(askPt, C), a2: u8Dir(askPt, gvPt), r: 0.3, lr: 0.55, label: "?" }],
-    rightMarks: [{ v: "C", a1: u8Dir(C, A), a2: u8Dir(C, B) }]
+    angles: [{ v: gv, a1: circleDir(gvPt, C), a2: circleDir(gvPt, askPt), r: 0.3, lr: 0.55, label: fmtD(given) + "°" },
+             { v: ask, a1: circleDir(askPt, C), a2: circleDir(askPt, gvPt), r: 0.3, lr: 0.55, label: "?" }],
+    rightMarks: [{ v: "C", a1: circleDir(C, A), a2: circleDir(C, B) }]
   });
   function deg(x) { return "\\(" + fmtD(x) + "^{\\circ}\\)"; }
   var prompt = "Dans le diagramme, AB est un diamètre de \\(" + fmtD(diam) + "\\) cm du cercle de centre O, et C est un point sur le cercle. L'angle " + gv + " mesure " + deg(given) + ". Trouve la mesure de l'angle " + ask + ", en degrés.";
@@ -485,7 +405,7 @@ E("u8-add-corde-longueur-choix", 8, ["9.6"], 2, "gen", function () {
   var tilt = pick([0, 15, -15, 30, -30]);
   var frame = pick(["cercle", "fenetre", "poutre"]);
   var A = u8Rot([-half / r, d / r], tilt), B = u8Rot([half / r, d / r], tilt);
-  var fig = u8Fig({
+  var fig = circleGeomSVG({
     pts: { A: A, B: B }, segs: [["A", "B"], ["O", "A"]], perp: ["A", "B"],
     sideLabs: [{ a: "O", b: "A", text: fmtD(r) + " cm", off: 15 }, { a: "O", b: "M", text: fmtD(d) + " cm", off: 15 }, { a: "A", b: "B", text: "?", off: 15 }]
   });
@@ -516,9 +436,9 @@ E("u8-add-angle-inscrit-centre-choix", 8, ["9.7"], 2, "gen", function () {
   var dbl = Math.random() < 0.5;
   var A = u8P(270 - th + rot), B = u8P(270 + th + rot), C = u8P(90 + rot);
   var pts = {}; pts[N1] = A; pts[N2] = B; pts[N3] = C;
-  var aO = [{ v: "O", a1: u8Dir([0, 0], A), a2: u8Dir([0, 0], B), r: 0.3, lr: 0.52, label: dbl ? "?" : fmtD(cen) + "°" }];
-  var aC = [{ v: N3, a1: u8Dir(C, A), a2: u8Dir(C, B), r: 0.3, lr: 0.52, label: dbl ? fmtD(th) + "°" : "?" }];
-  var fig = u8Fig({ pts: pts, segs: [["O", N1], ["O", N2], [N3, N1], [N3, N2]], angles: aO.concat(aC) });
+  var aO = [{ v: "O", a1: circleDir([0, 0], A), a2: circleDir([0, 0], B), r: 0.3, lr: 0.52, label: dbl ? "?" : fmtD(cen) + "°" }];
+  var aC = [{ v: N3, a1: circleDir(C, A), a2: circleDir(C, B), r: 0.3, lr: 0.52, label: dbl ? fmtD(th) + "°" : "?" }];
+  var fig = circleGeomSVG({ pts: pts, segs: [["O", N1], ["O", N2], [N3, N1], [N3, N2]], angles: aO.concat(aC) });
   function deg(x) { return "\\(" + fmtD(x) + "^{\\circ}\\)"; }
   var cenName = N1 + "O" + N2, insName = N1 + N3 + N2;
   var prompt, solution, keyT, ds;

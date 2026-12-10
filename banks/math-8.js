@@ -311,11 +311,6 @@ function u1numLineSVG(lo,hi){
   for(var v=lo;v<=hi;v++){out+='<line x1="'+X(v)+'" y1="32" x2="'+X(v)+'" y2="44" stroke="'+FIG_INK+'" stroke-width="1.6"/>';out+=_txt(X(v),58,String(v),12,false);}
   return out+'</svg>';
 }
-function u1triFig(hyp,legV,base,labHyp,labV,labB,nora){
-  var o={L:["A","B","C"],side:[labHyp,labV,labB]};
-  if(nora!==undefined)o.nora=nora;
-  return triSVG(hyp,legV,base,o);
-}
 
 E("u1-square-of-number", 1, ["5.3"], 1, "gen", function(){
   var n=ri(3,25); var sq=n*n;
@@ -466,7 +461,7 @@ E("u1-pythag-model", 1, ["9.1"], 1, "gen", function(){
   var q=mcq("A right triangle has legs of "+a+" "+punit+" and "+b+" "+punit+" and a hypotenuse of "+c+" "+punit+", as shown. Which equation models the Pythagorean theorem for this triangle?", {t:correct, fb:"Yes: the squares of the two legs add to the square of the hypotenuse."}, opts,
     "The theorem says the squares of the legs add to the square of the hypotenuse: \\[ \\begin{aligned} "+a+"^{2} + "+b+"^{2} &= "+(a*a)+" + "+(b*b)+" \\\\ &= "+(c*c)+" \\\\ &= "+c+"^{2} \\end{aligned} \\] The modelling equation is <b>\\("+a+"^{2} + "+b+"^{2} = "+c+"^{2}\\)</b>.",
     {a:a, b:b, c:c});
-  q.figure=u1triFig(c,b,a,c+" "+punit,b+" "+punit,a+" "+punit);
+  q.figure=triSVG(c,b,a,{L:["A","B","C"],side:[c+" "+punit,b+" "+punit,a+" "+punit]});
   return q;
 }, ["The hypotenuse is the longest side, opposite the right angle.", "Square each leg, add them, and set the sum equal to the hypotenuse squared."]);
 
@@ -478,7 +473,7 @@ E("u1-hypotenuse", 1, ["9.12"], 1, "gen", function(){
   var q=numq("A right triangle has legs of "+a+" "+unit+" and "+b+" "+unit+", as shown in the diagram. Find the length of the hypotenuse, in "+unit+".", c, 0.01,
     "Use the Pythagorean theorem, with the hypotenuse as the unknown: \\[ \\begin{aligned} c^{2} &= "+a+"^{2} + "+b+"^{2} \\\\ &= "+(a*a)+" + "+(b*b)+" \\\\ &= "+(c*c)+" \\\\ c &= "+c+" \\end{aligned} \\] The hypotenuse is <b>"+c+" "+unit+"</b>.",
     {a:a, b:b, c:c});
-  q.figure=u1triFig(c,b,a,"?",b+" "+unit,a+" "+unit);
+  q.figure=triSVG(c,b,a,{L:["A","B","C"],side:["?",b+" "+unit,a+" "+unit]});
   return q;
 }, ["The hypotenuse is opposite the right angle and is found from the two legs.", "Square both legs and add, then take the square root of the sum."]);
 
@@ -491,8 +486,8 @@ E("u1-missing-leg", 1, ["9.12"], 1, "gen", function(){
   var q=numq("A right triangle has a hypotenuse of "+c+" "+unit+" and one leg of "+knownLeg+" "+unit+", as shown in the diagram. Find the length of the other leg, in "+unit+".", unknown, 0.01,
     "Rearrange the theorem to solve for the missing leg: \\[ \\begin{aligned} b^{2} &= "+c+"^{2} - "+knownLeg+"^{2} \\\\ &= "+(c*c)+" - "+(knownLeg*knownLeg)+" \\\\ &= "+(unknown*unknown)+" \\\\ b &= "+unknown+" \\end{aligned} \\] The other leg is <b>"+unknown+" "+unit+"</b>.",
     {a:a, b:b, c:c, known:known});
-  if(known==="a"){ q.figure=u1triFig(c,b,a,c+" "+unit,"?",a+" "+unit); }
-  else { q.figure=u1triFig(c,b,a,c+" "+unit,b+" "+unit,"?"); }
+  if(known==="a"){ q.figure=triSVG(c,b,a,{L:["A","B","C"],side:[c+" "+unit,"?",a+" "+unit]}); }
+  else { q.figure=triSVG(c,b,a,{L:["A","B","C"],side:[c+" "+unit,b+" "+unit,"?"]}); }
   return q;
 }, ["A missing leg is found by subtracting, not adding, the squares.", "Square the hypotenuse, subtract the square of the known leg, then take the square root."]);
 
@@ -515,7 +510,7 @@ E("u1-is-right", 1, ["9.13"], 1, "gen", function(){
   var q=mcq("A triangle has sides of "+a+" cm, "+b+" cm and "+c+" cm, as shown. Is it a right triangle?", {t:ansTxt, fb:isRight?"Yes: "+(a*a)+" + "+(b*b)+" equals "+csq+".":"Right: "+(a*a)+" + "+(b*b)+" is "+sum+", not "+csq+"."}, opts,
     "Test the longest side against the other two: \\[ \\begin{aligned} "+a+"^{2} + "+b+"^{2} &= "+(a*a)+" + "+(b*b)+" \\\\ &= "+sum+" \\\\ "+c+"^{2} &= "+csq+" \\end{aligned} \\] "+(isRight?"The two values are equal, so the triangle <b>is a right triangle</b>.":"The two values differ, so the triangle <b>is not a right triangle</b>."),
     {a:a, b:b, c:c, isRight:isRight});
-  q.figure=u1triFig(c,b,a,c+" cm",b+" cm",a+" cm",true);
+  q.figure=triSVG(c,b,a,{L:["A","B","C"],side:[c+" cm",b+" cm",a+" cm"],nora:true});
   return q;
 }, ["Square the two shorter sides and compare their sum with the square of the longest side.", "Add the squares of the two shorter sides first."]);
 
@@ -569,7 +564,7 @@ E("u1-ladder-context", 1, ["9.12"], 1, "gen", function(){
     var q=numq("A ladder "+lad+" m long leans against a wall "+place+". Its foot stands "+foot+" m from the wall, and the wall meets the ground at a right angle. How high up the wall does the ladder reach, in metres?", height, 0.01,
       "The ladder is the hypotenuse: \\[ \\begin{aligned} h^{2} &= "+lad+"^{2} - "+foot+"^{2} \\\\ &= "+(lad*lad)+" - "+(foot*foot)+" \\\\ &= "+(height*height)+" \\\\ h &= "+height+" \\end{aligned} \\] The ladder reaches <b>"+height+" m</b> up the wall.",
       {mode:"reach", foot:foot, height:height, lad:lad});
-    q.figure=u1triFig(lad,height,foot,lad+" m",height+" m",foot+" m");
+    q.figure=triSVG(lad,height,foot,{L:["A","B","C"],side:[lad+" m",height+" m",foot+" m"]});
     return q;
   }
   if(mode==="foot"){
@@ -578,7 +573,7 @@ E("u1-ladder-context", 1, ["9.12"], 1, "gen", function(){
     var q3=numq("A support cable "+ld+" m long runs from the top of a pole to a point on level ground. The cable touches the ground level at the top of the pole, which is "+ht+" m tall, and the pole meets the ground at a right angle. How far from the base of the pole is the cable anchored, in metres?", ft, 0.01,
       "The cable is the hypotenuse: \\[ \\begin{aligned} f^{2} &= "+ld+"^{2} - "+ht+"^{2} \\\\ &= "+(ld*ld)+" - "+(ht*ht)+" \\\\ &= "+(ft*ft)+" \\\\ f &= "+ft+" \\end{aligned} \\] The anchor is <b>"+ft+" m</b> from the base.",
       {mode:"foot", ft:ft, ht:ht, ld:ld});
-    q3.figure=u1triFig(ld,ht,ft,ld+" m",ht+" m","?");
+    q3.figure=triSVG(ld,ht,ft,{L:["A","B","C"],side:[ld+" m",ht+" m","?"]});
     return q3;
   }
   var tr2=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]);
@@ -586,7 +581,7 @@ E("u1-ladder-context", 1, ["9.12"], 1, "gen", function(){
   var q2=numq("A ferry dock lies "+east+" km east and "+north+" km north of a harbour, in a straight line across open water at a right angle to both legs of the trip. What is the straight-line distance from the harbour to the dock, in kilometres?", hyp, 0.01,
     "The straight line is the hypotenuse: \\[ \\begin{aligned} d^{2} &= "+east+"^{2} + "+north+"^{2} \\\\ &= "+(east*east)+" + "+(north*north)+" \\\\ &= "+(hyp*hyp)+" \\\\ d &= "+hyp+" \\end{aligned} \\] The straight-line distance is <b>"+hyp+" km</b>.",
     {mode:"distance", east:east, north:north, hyp:hyp});
-  q2.figure=u1triFig(hyp,north,east,"?",north+" km",east+" km");
+  q2.figure=triSVG(hyp,north,east,{L:["A","B","C"],side:["?",north+" km",east+" km"]});
   return q2;
 }, ["Draw the situation as a right triangle and mark the hypotenuse.", "Decide whether the unknown is a leg (subtract the squares) or the hypotenuse (add the squares)."]);
 
@@ -6664,19 +6659,6 @@ function figMix(b1,h1,b2,h2,unit){
   out+=_txt(221,92,"h = "+h2+" "+unit,11.5,false);
   return out+'</svg>';
 }
-function u4circleFig(label, mode){
-  var out='<svg viewBox="0 0 240 190" width="240" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circle diagram">';
-  out+='<circle cx="120" cy="88" r="66" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  out+='<circle cx="120" cy="88" r="2.6" fill="'+FIG_INK+'"/>';
-  if(mode==="r"){
-    out+='<line x1="120" y1="88" x2="186" y2="88" stroke="'+FIG_ACC+'" stroke-width="2"/>';
-    out+=_txt(153,74,label,12.5,false);
-  } else {
-    out+='<line x1="54" y1="88" x2="186" y2="88" stroke="'+FIG_ACC+'" stroke-width="2"/>';
-    out+=_txt(120,74,label,12.5,false);
-  }
-  return out+'</svg>';
-}
 function u3simp(n,d){var g=u3gcd(n,d);return [n/g,d/g];}
 function u6iopts(corr,errs){
   var seen={};seen[corr]=1;var out=[];
@@ -6754,30 +6736,6 @@ function u4graphData(){
   var cats=tp.cats.map(function(name,i){return {name:name, pct:ps[i]};});
   return {topic:tp.t, cats:cats};
 }
-function u4pieFig(cats, angleLabels){
-  var cx=92, cy=92, R=68;
-  var fills=[FIG_SHADE,"#ffffff","#8fb8a0","#e6ddcb"];
-  var out='<svg viewBox="0 0 330 190" width="330" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circle graph">';
-  var start=0, letters=["A","B","C","D"];
-  cats.forEach(function(c,i){
-    var sweep=c.pct*3.6, end=start+sweep;
-    var p1=u4pt(cx,cy,R,start), p2=u4pt(cx,cy,R,end);
-    var large=sweep>180?1:0;
-    out+='<path d="M '+cx+' '+cy+' L '+fmt(p1[0],1)+' '+fmt(p1[1],1)+' A '+R+' '+R+' 0 '+large+' 1 '+fmt(p2[0],1)+' '+fmt(p2[1],1)+' Z" fill="'+fills[i%4]+'" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-    var mid=u4pt(cx,cy,42,(start+end)/2);
-    out+=_txt(mid[0],mid[1],angleLabels?String(c.ang)+"°":letters[i],13,true);
-    start=end;
-  });
-  if(!angleLabels){
-    cats.forEach(function(c,i){
-      var y=42+i*34;
-      out+='<rect x="196" y="'+(y-9)+'" width="12" height="12" fill="'+fills[i%4]+'" stroke="'+FIG_INK+'" stroke-width="1.2"/>';
-      out+='<text x="214" y="'+(y+1)+'" font-size="12.5" fill="'+FIG_INK+'">'+letters[i]+" = "+c.name+" "+c.pct+"%</text>";
-    });
-  }
-  return out+'</svg>';
-}
-function u4pt(cx,cy,r,deg){var t=deg*Math.PI/180;return [cx+r*Math.sin(t), cy-r*Math.cos(t)];}
 function u7numOpts(correct,cands){var out=[],seen={};seen[String(correct)]=1;for(var i=0;i<cands.length;i++){var v=cands[i];if(v===null||v===undefined)continue;var k=String(v);if(!seen[k]){seen[k]=1;out.push(v);if(out.length===3)break;}}var step=1;while(out.length<3){var v=correct+step;if(!seen[String(v)]){seen[String(v)]=1;out.push(v);}step++;}return out;}
 function u7median(a){var s=a.slice().sort(function(x,y){return x-y;});var m=Math.floor(s.length/2);return s.length%2?s[m]:(s[m-1]+s[m])/2;}
 function u7fracStr(n,d){if(d<0){n=-n;d=-d;}var g=u7gcd(n,d);n/=g;d/=g;if(d===1)return String(n);return n+"/"+d;}
@@ -7158,7 +7116,7 @@ E("u4-pk-area-circle", 4, ["9.3"], 2, "gen", function(){
       dsS,
       "\\[ \\begin{aligned} A &= "+FR("3.14 \\times "+rs+"^2","2")+" \\\\ &= "+fmtF(As,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(As,2)+" cm²</b>.",
       {mode:"semi", r:rs});
-    qS.figure=u4circleFig("r = "+rs+" cm","r");
+    qS.figure=circleSVG("r = "+rs+" cm","r");
     return qS;
   }
   if(modeA===0){
@@ -7175,7 +7133,7 @@ E("u4-pk-area-circle", 4, ["9.3"], 2, "gen", function(){
       ds,
       "\\[ \\begin{aligned} A &= \\pi r^2 \\\\ &= 3.14 \\times "+r+"^2 \\\\ &= "+fmtF(A,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(A,2)+" cm²</b>.",
       {mode:"r", r:r});
-    q.figure=u4circleFig("r = "+r+" cm","r");
+    q.figure=circleSVG("r = "+r+" cm","r");
     return q;
   }
   var d=2*ri(3,20), r2=d/2, A2=3.14*r2*r2;
@@ -7191,14 +7149,14 @@ E("u4-pk-area-circle", 4, ["9.3"], 2, "gen", function(){
     ds2,
     "\\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r2+" \\\\ A &= \\pi r^2 = 3.14 \\times "+r2+"^2 \\\\ &= "+fmtF(A2,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(A2,2)+" cm²</b>.",
     {mode:"d", d:d});
-  q2.figure=u4circleFig("d = "+d+" cm","d");
+  q2.figure=circleSVG("d = "+d+" cm","d");
   return q2;
 }, ["Area of a circle is pi times the radius squared.", "Start by making sure you have the radius; halve the diameter if that is what is given."]);
 E("u4-pk-area-diameter", 4, ["9.3"], 2, "gen", function(){
   var r=ri(3,14), d=2*r, area=Math.round(3.14*r*r*100)/100; var item=pick(["A circular rug","A round clock","A circular pizza pan","A round garden bed","A circular table"]);
   var q=numq(item+" has a diameter of "+d+" cm. Find its area, in square centimetres. Use 3.14 for pi. Show your work.", area, 0.1,
     "The radius is half the diameter, and the area uses the radius. \\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r+" \\\\ A &= 3.14 \\times "+r+"^2 = "+fmt(area,2)+" \\end{aligned} \\] The answer is <b>"+fmt(area,2)+"</b>.",
-    {r:r,d:d}); q.figure=u4circleFig("d = "+d+" cm","d"); return q;
+    {r:r,d:d}); q.figure=circleSVG("d = "+d+" cm","d"); return q;
 }, ["Halve the diameter to get the radius before using the area formula.", "Start by dividing the diameter by 2."]);
 E("u4-pk-add-sub-decimals", 4, [], 1, "gen", function(){
   var ctxs=[
@@ -7565,7 +7523,7 @@ E("u7-pk-graph-quantities", 7, ["11.1"], 1, "gen", function(){
     ds,
     "\\[ \\begin{aligned} \\text{students} &= "+FR(cat.pct,"100")+" \\times "+T+" \\\\ &= "+qty+" \\end{aligned} \\] The answer is <b>"+qty+"</b>.",
     {topic:g.topic, idx:idx, T:T});
-  q.figure=u4pieFig(g.cats,false);
+  q.figure=pieChartSVG(g.cats,false);
   return q;
 }, ["Turn the sector's percent into a count by multiplying it by the total surveyed.", "Start by reading the percent for the category from the legend."]);
 E("u7-pk-range-basic", 7, [],1,"gen",function(){
@@ -7979,21 +7937,6 @@ function pk7fill(ans, ds) {
    tick at missing labelled "?" instead of its value (missing null
    for none). */
 
-function pk7line(lo, hi, marks, missing) {
-  var W = 340, H = 76, x0 = 28, x1 = 312, y = 34;
-  function X(v) { return x0 + (v - lo) / (hi - lo) * (x1 - x0); }
-  var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Number line from ' + lo + ' to ' + hi + '">';
-  out += '<line x1="' + (x0 - 8) + '" y1="' + y + '" x2="' + (x1 + 8) + '" y2="' + y + '" stroke="' + FIG_INK + '" stroke-width="2"/>';
-  for (var v = lo; v <= hi; v++) {
-    out += '<line x1="' + X(v) + '" y1="' + (y - 6) + '" x2="' + X(v) + '" y2="' + (y + 6) + '" stroke="' + FIG_INK + '" stroke-width="1.6"/>';
-    out += _txt(X(v), y + 24, (v === missing ? "?" : String(v)), 12, false);
-  }
-  (marks || []).forEach(function (m) {
-    out += '<circle cx="' + X(m) + '" cy="' + y + '" r="5" fill="' + FIG_ACC + '" stroke="' + FIG_INK + '" stroke-width="1.4"/>';
-    out += '<polygon points="' + (X(m) - 4.5) + ',' + (y - 16) + ' ' + (X(m) + 4.5) + ',' + (y - 16) + ' ' + X(m) + ',' + (y - 8) + '" fill="' + FIG_ACC + '"/>';
-  });
-  return out + '</svg>';
-}
 
 /* Stepped number line: ticks at the given values, equally spaced;
    the tick at index missingIdx is labelled "?" (or -1 for none);
@@ -8207,7 +8150,7 @@ E("u2-pkf-below-line", 2, [], 1, "gen", function () {
     ds.map(function (d) { return { t: String(d), fb: d === -mark ? "That is the same distance from zero but on the positive side." : "Count the ticks from 0 and note the side." }; }),
     "The marker is " + Math.abs(mark) + " tick(s) to the left of 0, so it shows <b>" + mark + "</b>.",
     { mark: mark });
-  q.figure = pk7line(-5, 5, [mark], null);
+  q.figure = numberLineSVG(-5, 5, [mark], null);
   return q;
 }, ["Find 0 first, then count the ticks to the marker.","Numbers to the left of 0 are negative."]);
 
@@ -8243,7 +8186,7 @@ E("u1-pkf-order-line", 1, [], 1, "gen", function () {
     ds.map(function (d) { return { t: String(d), fb: "Count the ticks one at a time from the labelled start." }; }),
     "Each tick is one more than the tick before it. Counting from " + lo + ", the marker sits at <b>" + mark + "</b>.",
     { lo: lo, mark: mark });
-  q.figure = pk7line(lo, lo + 10, [mark], null);
+  q.figure = numberLineSVG(lo, lo + 10, [mark], null);
   return q;
 }, ["Start at the labelled number on the left.","Count one tick at a time up to the marker."]);
 
@@ -8255,7 +8198,7 @@ E("u1-pkf-order-below", 1, [], 2, "gen", function () {
     ds.map(function (d) { return { t: String(d), fb: d === -mark ? "That is the same distance from zero but on the positive side; the marker is on the negative side." : "Count the ticks from 0, and note which side of 0 the marker is on." }; }),
     "The marker is " + Math.abs(mark) + " tick(s) to the left of 0, so it shows <b>" + mark + "</b>.",
     { mark: mark });
-  q.figure = pk7line(-6, 6, [mark], null);
+  q.figure = numberLineSVG(-6, 6, [mark], null);
   return q;
 }, ["Find 0 first, then count the ticks to the marker.","Numbers to the left of 0 are negative."]);
 

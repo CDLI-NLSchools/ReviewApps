@@ -165,64 +165,11 @@ function u6pick3(corr, cands) {
   return out.length === 3 ? out : null;
 }
 
-function u6graph(o) {
-  var W = 360, H = 302, x0 = 56, y0 = 256, x1 = 338, y1 = 28;
-  var sx = (x1 - x0) / o.xmax, sy = (y0 - y1) / o.ymax;
-  function X(v) { return fmt(x0 + v * sx, 1); }
-  function Y(v) { return fmt(y0 - v * sy, 1); }
-  var xs = o.xstep || (o.xmax <= 10 ? 1 : 2);
-  var ys = o.ystep || (o.ymax <= 12 ? 1 : (o.ymax <= 26 ? 2 : 5));
-  var s = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Graph of a linear relation">';
-  var g;
-  for (g = xs; g < o.xmax; g += xs) s += '<line x1="' + X(g) + '" y1="' + y1 + '" x2="' + X(g) + '" y2="' + y0 + '" stroke="#dce8df" stroke-width="1"/>';
-  for (g = ys; g < o.ymax; g += ys) s += '<line x1="' + x0 + '" y1="' + Y(g) + '" x2="' + x1 + '" y2="' + Y(g) + '" stroke="#dce8df" stroke-width="1"/>';
-  (o.lines || []).forEach(function (L) {
-    var pts = L.pts.map(function (p) { return X(p[0]) + "," + Y(p[1]); }).join(" ");
-    s += '<polyline points="' + pts + '" fill="none" stroke="' + (L.col || FIG_INK) + '" stroke-width="' + (L.w || 2.5) + '"' + (L.dash ? ' stroke-dasharray="7 5"' : "") + '/>';
-    if (L.lab) { var lp = L.pts[L.pts.length - 1]; s += '<text x="' + fmt(x0 + lp[0] * sx - 4, 1) + '" y="' + fmt(y0 - lp[1] * sy - 10, 1) + '" font-size="12" font-weight="bold" fill="' + (L.col || FIG_INK) + '" text-anchor="end">' + L.lab + '</text>'; }
-  });
-  (o.points || []).forEach(function (P) {
-    s += '<circle cx="' + X(P.x) + '" cy="' + Y(P.y) + '" r="3.5" fill="' + (P.col || FIG_ACC) + '"/>';
-    if (P.lab) s += '<text x="' + fmt(x0 + P.x * sx + 8, 1) + '" y="' + fmt(y0 - P.y * sy - 8, 1) + '" font-size="12" fill="' + FIG_INK + '">' + P.lab + '</text>';
-  });
-  s += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x1 + '" y2="' + y0 + '" stroke="' + FIG_INK + '" stroke-width="2"/>';
-  s += '<polygon points="' + x1 + ',' + y0 + ' ' + (x1 - 9) + ',' + (y0 - 4) + ' ' + (x1 - 9) + ',' + (y0 + 4) + '" fill="' + FIG_INK + '"/>';
-  s += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x0 + '" y2="' + y1 + '" stroke="' + FIG_INK + '" stroke-width="2"/>';
-  s += '<polygon points="' + x0 + ',' + y1 + ' ' + (x0 - 4) + ',' + (y1 + 9) + ' ' + (x0 + 4) + ',' + (y1 + 9) + '" fill="' + FIG_INK + '"/>';
-  for (g = 0; g <= o.xmax; g += xs) s += '<line x1="' + X(g) + '" y1="' + y0 + '" x2="' + X(g) + '" y2="' + (y0 + 5) + '" stroke="' + FIG_INK + '" stroke-width="1.5"/><text x="' + X(g) + '" y="' + (y0 + 20) + '" font-size="12" fill="' + FIG_INK + '" text-anchor="middle">' + g + '</text>';
-  for (g = ys; g <= o.ymax; g += ys) s += '<line x1="' + (x0 - 5) + '" y1="' + Y(g) + '" x2="' + x0 + '" y2="' + Y(g) + '" stroke="' + FIG_INK + '" stroke-width="1.5"/><text x="' + (x0 - 10) + '" y="' + Y(g) + '" font-size="12" fill="' + FIG_INK + '" text-anchor="end" dominant-baseline="central">' + g + '</text>';
-  s += '<text x="' + x1 + '" y="' + (y0 + 38) + '" font-size="13" font-style="italic" fill="' + FIG_INK + '" text-anchor="end">' + (o.xlab || "x") + '</text>';
-  s += '<text x="' + fmt(x0 - 4, 1) + '" y="' + (y1 - 10) + '" font-size="13" font-style="italic" fill="' + FIG_INK + '" text-anchor="middle">' + (o.ylab || "y") + '</text>';
-  return s + '</svg>';
-}
 
 function u5lin(a, b) { var s; if (a === 1) s = "x"; else if (a === -1) s = "-x"; else s = fmt(a) + "x"; if (b > 0) s += "+" + fmt(b); else if (b < 0) s += "-" + fmt(-b); return s; }
 
 function u5pick3(c, cands) { var out = [], seen = [c]; for (var i = 0; i < cands.length && out.length < 3; i++) { if (seen.indexOf(cands[i].t) < 0) { seen.push(cands[i].t); out.push(cands[i]); } } return out; }
 
-function u5balance(a, b, c) {
-  var W = 340, H = 178, panY = 118;
-  var s = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Balance model">';
-  s += '<line x1="18" y1="34" x2="322" y2="34" stroke="' + FIG_INK + '" stroke-width="3"/>';
-  s += '<polygon points="170,34 156,66 184,66" fill="' + FIG_SHADE + '" stroke="' + FIG_INK + '" stroke-width="1.5"/>';
-  s += '<rect x="160" y="66" width="20" height="8" fill="' + FIG_INK + '"/>';
-  function pan(cx, nx, nu) {
-    var w = nx * 27 + nu * 17, x = cx - w / 2, out = "";
-    out += '<line x1="' + cx + '" y1="34" x2="' + (cx - 62) + '" y2="' + panY + '" stroke="' + FIG_INK + '" stroke-width="1.5"/>';
-    out += '<line x1="' + cx + '" y1="34" x2="' + (cx + 62) + '" y2="' + panY + '" stroke="' + FIG_INK + '" stroke-width="1.5"/>';
-    out += '<line x1="' + (cx - 72) + '" y1="' + panY + '" x2="' + (cx + 72) + '" y2="' + panY + '" stroke="' + FIG_INK + '" stroke-width="3"/>';
-    var bx = x;
-    for (var i = 0; i < nx; i++) { out += '<rect x="' + fmt(bx, 1) + '" y="' + (panY - 26) + '" width="24" height="26" fill="' + FIG_SHADE + '" stroke="' + FIG_INK + '" stroke-width="1.5"/><text x="' + fmt(bx + 12, 1) + '" y="' + (panY - 13) + '" font-size="13" fill="' + FIG_INK + '" text-anchor="middle" dominant-baseline="central">x</text>'; bx += 27; }
-    for (var j = 0; j < nu; j++) { out += '<rect x="' + fmt(bx, 1) + '" y="' + (panY - 16) + '" width="14" height="16" fill="#ffffff" stroke="' + FIG_INK + '" stroke-width="1.5"/><text x="' + fmt(bx + 7, 1) + '" y="' + (panY - 8) + '" font-size="12" fill="' + FIG_INK + '" text-anchor="middle" dominant-baseline="central">1</text>'; bx += 17; }
-    return out;
-  }
-  s += pan(85, a, b);
-  s += pan(255, 0, c);
-  s += '<text x="85" y="140" font-size="12" fill="' + FIG_INK + '" text-anchor="middle">left pan</text>';
-  s += '<text x="255" y="140" font-size="12" fill="' + FIG_INK + '" text-anchor="middle">right pan</text>';
-  s += '<text x="170" y="164" font-size="12" fill="' + FIG_INK + '" text-anchor="middle">The pans balance, so the two sides are equal.</text>';
-  return s + '</svg>';
-}
 
 function u4Distractors(ans, pool) {
   var out = [], seen = { }, c = 0;
@@ -237,78 +184,24 @@ function u4Distractors(ans, pool) {
   return out;
 }
 
-function u4BarFig(labels, vals, yMax, yTitle, xTitle, base) {
-  base = base || 0;
-  var s = '<svg viewBox="0 0 340 232" width="340" height="232" xmlns="http://www.w3.org/2000/svg" role="img">';
-  var ticks = [base, base + (yMax - base) / 2, yMax], i, y;
-  for (i = 0; i < ticks.length; i++) {
-    y = 186 - ((ticks[i] - base) / (yMax - base)) * 148;
-    s += '<line x1="52" y1="' + fmt(y, 1) + '" x2="322" y2="' + fmt(y, 1) + '" stroke="' + FIG_SHADE + '" stroke-width="1"/>';
-    s += _txt(46, y, fmt(ticks[i]), 11, false, "end");
-  }
-  s += '<line x1="52" y1="30" x2="52" y2="186" stroke="' + FIG_INK + '" stroke-width="2"/>';
-  s += '<line x1="52" y1="186" x2="322" y2="186" stroke="' + FIG_INK + '" stroke-width="2"/>';
-  s += _txt(20, 108, yTitle, 11, true);
-  if (xTitle) s += _txt(187, 224, xTitle, 11, true);
-  var bw = 258 / vals.length;
-  for (i = 0; i < vals.length; i++) {
-    var bx = 58 + i * bw + bw * 0.18, bwid = bw * 0.64;
-    var by = 186 - ((vals[i] - base) / (yMax - base)) * 148;
-    s += '<rect x="' + fmt(bx, 1) + '" y="' + fmt(by, 1) + '" width="' + fmt(bwid, 1) + '" height="' + fmt(186 - by, 1) + '" fill="' + FIG_SHADE + '" stroke="' + FIG_INK + '" stroke-width="2"/>';
-    s += _txt(bx + bwid / 2, 202, labels[i], 11, false);
-  }
-  return s + "</svg>";
-}
 
-function u4NiceMax(v) { var m = Math.ceil(v * 1.25); return Math.max(10, Math.ceil(m / 10) * 10); }
 
 function u4HistFig(labels, freqs, yMax, yTitle, xTitle) {
-  var s = u4Frame(yMax, yTitle, xTitle), bw = 264 / freqs.length;
+  var s = chartFrame(yMax, yTitle, xTitle), bw = 264 / freqs.length;
   for (var i = 0; i < freqs.length; i++) {
-    var bx = 52 + i * bw, by = u4Y(freqs[i], yMax);
+    var bx = 52 + i * bw, by = chartY(freqs[i], yMax);
     s += '<rect x="' + fmt(bx, 1) + '" y="' + fmt(by, 1) + '" width="' + fmt(bw, 1) + '" height="' + fmt(186 - by, 1) + '" fill="' + FIG_SHADE + '" stroke="' + FIG_INK + '" stroke-width="2"/>';
     s += _txt(bx + bw / 2, 202, labels[i], 10, false);
   }
   return s + "</svg>";
 }
 
-function u4Frame(yMax, yTitle, xTitle) {
-  var s = '<svg viewBox="0 0 340 232" width="340" height="232" xmlns="http://www.w3.org/2000/svg" role="img">';
-  var ticks = [0, yMax / 2, yMax];
-  for (var i = 0; i < ticks.length; i++) {
-    var y = u4Y(ticks[i], yMax);
-    s += '<line x1="52" y1="' + fmt(y, 1) + '" x2="322" y2="' + fmt(y, 1) + '" stroke="' + FIG_SHADE + '" stroke-width="1"/>';
-    s += _txt(46, y, fmt(ticks[i]), 11, false, "end");
-  }
-  s += '<line x1="52" y1="30" x2="52" y2="186" stroke="' + FIG_INK + '" stroke-width="2"/>';
-  s += '<line x1="52" y1="186" x2="322" y2="186" stroke="' + FIG_INK + '" stroke-width="2"/>';
-  s += _txt(20, 108, yTitle, 11, true);
-  if (xTitle) s += _txt(187, 224, xTitle, 11, true);
-  return s;
-}
 
-function u4Y(v, yMax) { return 186 - (v / yMax) * 148; }
 
-function u4LineFig(labels, vals, yMax, yTitle, xTitle) {
-  var s = u4Frame(yMax, yTitle, xTitle), pts = "";
-  for (var i = 0; i < vals.length; i++) {
-    var x = u4X(i, vals.length), y = u4Y(vals[i], yMax);
-    pts += fmt(x, 1) + "," + fmt(y, 1) + " ";
-    s += "";
-  }
-  s += '<polyline points="' + pts + '" fill="none" stroke="' + FIG_ACC + '" stroke-width="2.5"/>';
-  for (var j = 0; j < vals.length; j++) {
-    var x2 = u4X(j, vals.length), y2 = u4Y(vals[j], yMax);
-    s += '<circle cx="' + fmt(x2, 1) + '" cy="' + fmt(y2, 1) + '" r="4" fill="' + FIG_INK + '"/>';
-    s += _txt(x2, 202, labels[j], 11, false);
-  }
-  return s + "</svg>";
-}
 
-function u4X(i, n) { return 58 + i * (258 / Math.max(n - 1, 1)); }
 
 function u4ScatterFig(pts, xMax, yMax, yTitle, xTitle) {
-  var s = u4Frame(yMax, yTitle, xTitle);
+  var s = chartFrame(yMax, yTitle, xTitle);
   var xt = [0, xMax / 2, xMax];
   for (var i = 0; i < xt.length; i++) {
     var x = 52 + (xt[i] / xMax) * 270;
@@ -316,7 +209,7 @@ function u4ScatterFig(pts, xMax, yMax, yTitle, xTitle) {
     s += '<line x1="' + fmt(x, 1) + '" y1="186" x2="' + fmt(x, 1) + '" y2="182" stroke="' + FIG_INK + '" stroke-width="1.5"/>';
   }
   for (var j = 0; j < pts.length; j++) {
-    var px = 52 + (pts[j][0] / xMax) * 270, py = u4Y(pts[j][1], yMax);
+    var px = 52 + (pts[j][0] / xMax) * 270, py = chartY(pts[j][1], yMax);
     s += '<circle cx="' + fmt(px, 1) + '" cy="' + fmt(py, 1) + '" r="4" fill="' + FIG_ALT + '"/>';
   }
   return s + "</svg>";
@@ -498,25 +391,6 @@ function u7FigPair(w1,h1,t1,w2,h2,t2){
 }
 
 
-function u7Grid(o) {
-  var cell = o.cell || 24, W = (o.xMax - o.xMin) * cell + 40, H = (o.yMax - o.yMin) * cell + 40;
-  var ox = 20 - o.xMin * cell, oy = 20 + o.yMax * cell;
-  function X(x) { return ox + x * cell; } function Y(y) { return oy - y * cell; }
-  var s = "", x, y;
-  for (x = o.xMin; x <= o.xMax; x++) s += '<line x1="' + fmt(X(x), 1) + '" y1="' + fmt(Y(o.yMin), 1) + '" x2="' + fmt(X(x), 1) + '" y2="' + fmt(Y(o.yMax), 1) + '" stroke="#d7e0da" stroke-width="1"/>';
-  for (y = o.yMin; y <= o.yMax; y++) s += '<line x1="' + fmt(X(o.xMin), 1) + '" y1="' + fmt(Y(y), 1) + '" x2="' + fmt(X(o.xMax), 1) + '" y2="' + fmt(Y(y), 1) + '" stroke="#d7e0da" stroke-width="1"/>';
-  s += figLine(X(o.xMin),Y(0),X(o.xMax),Y(0),{dash:(false)?"6 4":null,w:2});
-  s += figLine(X(0),Y(o.yMin),X(0),Y(o.yMax),{dash:(false)?"6 4":null,w:2});
-  s += figText(X(o.xMax) - 6,Y(0) - 11,"x",13,true) + figText(X(0) + 11,Y(o.yMax) + 4,"y",13,true);
-  (o.lines || []).forEach(function (L) { s += figLine(X(L.a[0]),Y(L.a[1]),X(L.b[0]),Y(L.b[1]),{dash:(L.dash)?"6 4":null,w:L.w || 2,col:L.col}); });
-  (o.shapes || []).forEach(function (sh) { s += figPoly(sh.pts.map(function (p) { return [X(p[0]), Y(p[1])]; }),{fill:sh.fill,dash:(sh.dash)?"6 4":null}); });
-  (o.marks || []).forEach(function (mk) {
-    s += figDot(X(mk.p[0]),Y(mk.p[1]),3.2);
-    if (mk.label) s += figText(X(mk.p[0]) + (mk.dx || 10),Y(mk.p[1]) + (mk.dy || -10),mk.label,13,true);
-  });
-  (o.labels || []).forEach(function (lb) { s += figText(X(lb.p[0]) + (lb.dx || 0),Y(lb.p[1]) + (lb.dy || 0),lb.str,lb.size || 13,lb.bold); });
-  return figSVG(W,H,s,o.aria || "Diagram on a grid",{fixed:true});
-}
 
 
 
@@ -1942,7 +1816,7 @@ E("u2-pk-point-on-graph", 2, ["2.1"], 1, "gen", function () {
       if (!ds) continue;
       var sol = "Points on the line follow its pattern, starting at " + fmt(b) + " and rising by " + fmt(m) + " per step: \\[ \\begin{aligned} y(" + x0 + ") &= " + b + " + " + fmt(m) + "(" + x0 + ") \\\\ &= " + fmt(y0) + " \\end{aligned} \\] So a point on the graph is <b>" + corr + "</b>.";
       var q = mcq("Which point lies on the graph shown?", { t: corr, fb: "Correct. That point sits exactly on the line." }, ds, sol, { mode: "point-slope", b: b, m: m, x0: x0 });
-      q.figure = u6graph({ xmax: xmax, ymax: ymax, xlab: "x", ylab: "y", lines: [{ pts: [[0, b], [xmax, ymax]] }] });
+      q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: "x", ylab: "y", lines: [{ pts: [[0, b], [xmax, ymax]] }] });
       return q;
     }
   } else if (kind === "horiz") {
@@ -1958,7 +1832,7 @@ E("u2-pk-point-on-graph", 2, ["2.1"], 1, "gen", function () {
     if (dsH) {
       var solH = "The graph is a horizontal line: \\[ \\begin{aligned} y &= " + fmt(c) + " \\end{aligned} \\] Every point on it has \\(y = " + fmt(c) + "\\), whatever its \\(x\\) value is. So a point on the graph is <b>" + corrH + "</b>.";
       var qH = mcq("Which point lies on the graph shown?", { t: corrH, fb: "Correct. Its y value is " + fmt(c) + ", like every point on the line." }, dsH, solH, { mode: "point-horiz", c: c, x0: x0 });
-      qH.figure = u6graph({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[0, c], [6, c]] }] });
+      qH.figure = relationGraphSVG({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[0, c], [6, c]] }] });
       return qH;
     }
   } else {
@@ -1974,7 +1848,7 @@ E("u2-pk-point-on-graph", 2, ["2.1"], 1, "gen", function () {
     if (dsV) {
       var solV = "The graph is a vertical line: \\[ \\begin{aligned} x &= " + fmt(cv) + " \\end{aligned} \\] Every point on it has \\(x = " + fmt(cv) + "\\), whatever its \\(y\\) value is. So a point on the graph is <b>" + corrV + "</b>.";
       var qV = mcq("Which point lies on the graph shown?", { t: corrV, fb: "Correct. Its x value is " + fmt(cv) + ", like every point on the line." }, dsV, solV, { mode: "point-vert", c: cv, y0: y0v });
-      qV.figure = u6graph({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[cv, 0], [cv, 12]] }] });
+      qV.figure = relationGraphSVG({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[cv, 0], [cv, 12]] }] });
       return qV;
     }
   }
@@ -1986,7 +1860,7 @@ E("u2-pk-point-on-graph", 2, ["2.1"], 1, "gen", function () {
     ],
     "The line starts at 1 and rises by 2 per step, so at x = 3, y = 7. A point on the graph is <b>(3, 7)</b>.",
     { mode: "point-slope", b: 1, m: 2, x0: 3 });
-  qf.figure = u6graph({ xmax: 6, ymax: 13, xlab: "x", ylab: "y", lines: [{ pts: [[0, 1], [6, 13]] }] });
+  qf.figure = relationGraphSVG({ xmax: 6, ymax: 13, xlab: "x", ylab: "y", lines: [{ pts: [[0, 1], [6, 13]] }] });
   return qf;
 }, ["For a sloped line, use its start and step to find the y value for a given x. For a flat or upright line, check which coordinate stays the same.", "First decide what kind of line it is: sloped, horizontal or vertical."]);
 
@@ -2004,7 +1878,7 @@ E("u2-pk-balance-model", 2, ["2.7"], 1, "gen", function () {
   var ds = u5pick3(corr, cands);
   var sol = "Count the blocks on each pan: \\[ \\begin{aligned} \\text{left pan} &= " + fmt(a) + " \\text{ x blocks} + " + fmt(b) + " \\text{ unit blocks} \\\\ \\text{right pan} &= " + fmt(c) + " \\text{ unit blocks} \\end{aligned} \\] The pans balance, so the model shows <b>" + corr + "</b>.";
   var q = mcq("The diagram shows a balance model. Each large block is labelled x and each small block is labelled 1. The pans balance. Which equation does the model show?", { t: corr, fb: "Correct: the left pan gives the x terms and units, and the right pan gives the total." }, ds, sol, { mode: "balance", a: a, b: b, c: c });
-  q.figure = u5balance(a, b, c);
+  q.figure = balanceSVG(a, b, c);
   return q;
 }, ["Count the blocks on the left pan first: x blocks give the x term, small blocks give the constant.", "The left pan is one side of the equation and the right pan is the other side."]);
 
@@ -2443,7 +2317,7 @@ E("u3-pk-read-value", 3, ["6.13"], 1, "gen", function () {
     { t: String(ans), fb: "Yes: the top of the " + c.labels[k] + " bar lines up with " + ans + "." }, ds,
     "Read the height of the " + c.labels[k] + " bar against the scale. It reaches " + ans + ". The answer is <b>" + ans + "</b>.",
     { k: k, ans: ans });
-  q.figure = u4BarFig(c.labels, vals, u4NiceMax(Math.max.apply(null, vals)), c.unit, "");
+  q.figure = barChartSVG(c.labels, vals, chartNiceMax(Math.max.apply(null, vals)), c.unit, "");
   return q;
 }, ["Find the category named in the question along the bottom first.", "Follow the top of its bar across to the scale and read the value."]);
 
@@ -2463,7 +2337,7 @@ E("u3-pk-histogram-read", 3, ["6.13"], 1, "gen", function () {
     { t: String(ans), fb: "Yes: the bar for " + labels[k] + " reaches " + ans + " on the frequency axis." }, ds,
     "Find the bar labelled " + labels[k] + " and read its height on the frequency axis. It reaches " + ans + ". The answer is <b>" + ans + "</b>.",
     { k: k, ans: ans });
-  q.figure = u4HistFig(labels, freqs, u4NiceMax(Math.max.apply(null, freqs)), "Frequency", c.unit);
+  q.figure = u4HistFig(labels, freqs, chartNiceMax(Math.max.apply(null, freqs)), "Frequency", c.unit);
   return q;
 }, ["Find the interval named in the question along the horizontal axis first.", "Follow the top of that bar across to the frequency scale and read the value."]);
 
@@ -2484,7 +2358,7 @@ E("u3-pk-trend-basic", 3, ["6.11"], 1, "gen", function () {
     { t: correct, fb: "Yes: the points move in that one direction (or stay level) from start to finish." }, opts,
     "The first value is " + vals[0] + " and the last value is " + vals[4] + ", and every step between them moves the same way. The answer is <b>" + correct + "</b>.",
     { mode: mode, start: start, step: step });
-  q.figure = u4LineFig(c.labels, vals, u4NiceMax(Math.max.apply(null, vals)), "Value", c.x);
+  q.figure = categoryLineSVG(c.labels, vals, chartNiceMax(Math.max.apply(null, vals)), "Value", c.x);
   return q;
 }, ["Compare the first point with the last point, then check the direction in between.", "Decide whether the line climbs, drops, or stays level as you read left to right."]);
 
@@ -2583,7 +2457,7 @@ E("u3-pk-interpolate", 3, ["6.12"], 2, "gen", function () {
     { t: String(fmt(ans)) + "", fb: "Yes: halfway between " + vals[k] + " and " + vals[k + 1] + " is " + fmt(ans) + "." }, ds,
     "\\[ \\begin{aligned} \\text{Interpolated value} &= \\frac{" + vals[k] + " + " + vals[k + 1] + "}{2} \\\\ &= " + fmt(ans) + " \\end{aligned} \\] The answer is <b>" + fmt(ans) + " " + c.unit + "</b>.",
     { k: k, ans: ans });
-  q.figure = u4LineFig(labels, vals, u4NiceMax(vals[5]), c.y, c.x);
+  q.figure = categoryLineSVG(labels, vals, chartNiceMax(vals[5]), c.y, c.x);
   return q;
 }, ["Interpolation means reading a value between two plotted points.", "Find the two points on either side of the requested spot and take the value halfway between them."]);
 
@@ -2603,7 +2477,7 @@ E("u3-pk-misleading-axis", 3, ["6.13"], 2, "gen", function () {
      { t: "The graph uses bars instead of a circle format", fb: "Bars suit this comparison; the problem is where the scale begins." }],
     "The values differ by only " + gap + ", but the scale begins at " + base + ", so only the tops of the bars are compared. A scale that starts above 0 exaggerates a small difference. The answer is <b>The vertical axis starts at " + base + " instead of 0</b>.",
     { v1: v1, v2: v2, base: base });
-  q.figure = u4BarFig(c.labels, [v1, v2], yMax, c.unit, "", base);
+  q.figure = barChartSVG(c.labels, [v1, v2], yMax, c.unit, "", base);
   return q;
 }, ["Compare the size of the real difference with how big it looks on the page.", "Check where the vertical scale starts before trusting the bar heights."]);
 
@@ -2627,7 +2501,7 @@ E("u3-pk-two-conclusions", 3, ["6.13"], 2, "gen", function () {
      { t: "The program earned more money in Jan than in Sep", fb: "The graph counts " + c.unit + ", not money, so earnings cannot be read from it." }],
     "The graph supports readings of its own plotted values, such as comparing the first and last points. It says nothing about causes, future values, or money. The answer is <b>" + correct + "</b>.",
     { up: up, first: first, last: last });
-  q.figure = u4LineFig(labels, vals, u4NiceMax(Math.max.apply(null, vals)), c.unit, "Month");
+  q.figure = categoryLineSVG(labels, vals, chartNiceMax(Math.max.apply(null, vals)), c.unit, "Month");
   return q;
 }, ["A graph supports conclusions about the values it actually plots.", "Test each option: is it read off the plotted values, or does it add a cause, a prediction, or a new measure?"]);
 
@@ -4398,7 +4272,7 @@ E("u6-pk-balance-model", 6, ["1.8"], 1, "gen", function () {
   var ds = u5pick3(corr, cands);
   var sol = "Count the blocks on each pan: \\[ \\begin{aligned} \\text{left pan} &= " + fmt(a) + " \\text{ x blocks} + " + fmt(b) + " \\text{ unit blocks} \\\\ \\text{right pan} &= " + fmt(c) + " \\text{ unit blocks} \\end{aligned} \\] The pans balance, so the model shows <b>" + corr + "</b>.";
   var q = mcq("The diagram shows a balance model. Each large block is labelled x and each small block is labelled 1. The pans balance. Which equation does the model show?", { t: corr, fb: "Correct: the left pan gives the x terms and units, and the right pan gives the total." }, ds, sol, { mode: "balance", a: a, b: b, c: c });
-  q.figure = u5balance(a, b, c);
+  q.figure = balanceSVG(a, b, c);
   return q;
 }, ["Count the blocks on the left pan first: x blocks give the x term, small blocks give the constant.", "The left pan is one side of the equation and the right pan is the other side."]);
 
@@ -4516,51 +4390,8 @@ function u7mkD(ans, cands, suf, shufflePick){
     out.push({t:tt, fb:"That value comes from an arithmetic slip. Work through the angle rule one step at a time and check each subtraction."}); }
   return out;
 }
-function u7triPts(A,B,C){ /* angles in degrees; P0 at origin (angle A), P1 on x-axis (angle B), P2 apex (angle C) */
-  var r=Math.PI/180, c=10;
-  var a=c*Math.sin(A*r)/Math.sin(C*r), b=c*Math.sin(B*r)/Math.sin(C*r);
-  return [[0,0],[c,0],[b*Math.cos(A*r), b*Math.sin(A*r)]];
-}
-function u7regPts(n){
-  var pts=[];
-  for(var i=0;i<n;i++){ var t=Math.PI/2+i*2*Math.PI/n; pts.push([5*Math.cos(t),5*Math.sin(t)]); }
-  return pts;
-}
 /* Generic polygon figure. pts: math coords (y up). o: {L:[labels], ang:{idx:"text"},
    tickSegs:[[i,j],...], extIdx, extLab, aria} */
-function u7polySVG(pts,o){
-  o=o||{};
-  var W=330,H=215,pad=46,n=pts.length;
-  var xs=pts.map(function(p){return p[0];}), ys=pts.map(function(p){return p[1];});
-  var mnx=Math.min.apply(null,xs), mxx=Math.max.apply(null,xs), mny=Math.min.apply(null,ys), mxy=Math.max.apply(null,ys);
-  var sc=Math.min((W-2*pad)/Math.max(mxx-mnx,0.001),(H-2*pad)/Math.max(mxy-mny,0.001));
-  var cx=(mnx+mxx)/2, cy=(mny+mxy)/2;
-  function T(p){ return [W/2+(p[0]-cx)*sc, H/2-(p[1]-cy)*sc]; }
-  var P=pts.map(T), G=[0,0];
-  P.forEach(function(p){ G[0]+=p[0]/n; G[1]+=p[1]/n; });
-  var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(o.aria||"Polygon diagram")+'">';
-  out+='<polygon points="'+P.map(function(p){return fmt(p[0],1)+","+fmt(p[1],1);}).join(" ")+'" fill="'+FIG_SHADE+'" fill-opacity="0.30" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  if(o.tickSegs){ o.tickSegs.forEach(function(sg){
-    var a=P[sg[0]], b=P[sg[1]], mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2;
-    var dx=b[0]-a[0], dy=b[1]-a[1], l=Math.hypot(dx,dy)||1, px=-dy/l*6, py=dx/l*6;
-    out+='<line x1="'+fmt(mx-px,1)+'" y1="'+fmt(my-py,1)+'" x2="'+fmt(mx+px,1)+'" y2="'+fmt(my+py,1)+'" stroke="'+FIG_INK+'" stroke-width="1.8"/>';
-  }); }
-  if(o.extIdx!==undefined && o.extIdx!==null){
-    var i=o.extIdx, to=P[i], from=P[(i+n-1)%n], other=P[(i+1)%n];
-    var dx=to[0]-from[0], dy=to[1]-from[1], dl=Math.hypot(dx,dy)||1, dir=[dx/dl,dy/dl];
-    var E=[to[0]+dir[0]*42, to[1]+dir[1]*42];
-    out+='<line x1="'+fmt(to[0],1)+'" y1="'+fmt(to[1],1)+'" x2="'+fmt(E[0],1)+'" y2="'+fmt(E[1],1)+'" stroke="'+FIG_INK+'" stroke-width="1.6" stroke-dasharray="5 4"/>';
-    var ox=other[0]-to[0], oy=other[1]-to[1], ol=Math.hypot(ox,oy)||1;
-    var bx=dir[0]+ox/ol, by=dir[1]+oy/ol, bl=Math.hypot(bx,by)||1;
-    out+=figText(to[0]+bx/bl*27,to[1]+by/bl*27,o.extLab||"?",12.5,false,"middle");
-  }
-  for(var j=0;j<n;j++){
-    var V=P[j], vx=V[0]-G[0], vy=V[1]-G[1], vl=Math.hypot(vx,vy)||1;
-    if(o.L && o.L[j]) out+=figText(V[0]+vx/vl*16,V[1]+vy/vl*16,o.L[j],14,true,"middle");
-    if(o.ang && o.ang[j]) out+=figText(V[0]-vx/vl*25,V[1]-vy/vl*25,o.ang[j],12.5,false,"middle");
-  }
-  return out+'</svg>';
-}
 
 E("u7-tri-third-angle", 7, ["3.10"], 1, "gen", function(){
   var A=ri(25,80), B=ri(25,80), guard=0;
@@ -4575,7 +4406,7 @@ E("u7-tri-third-angle", 7, ["3.10"], 1, "gen", function(){
     ], "°"),
     "The interior angles of a triangle add to \\(180^\\circ\\).\n\\[ \\begin{aligned} \\text{third angle} &= 180^\\circ - "+A+"^\\circ - "+B+"^\\circ \\\\ &= "+C+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+C+"°</b>.",
     {A:A, B:B, C:C});
-  q.figure=u7polySVG(u7triPts(A,B,C), {L:["A","B","C"], ang:{0:A+"°", 1:B+"°", 2:"?"}, aria:"Triangle with two angles labelled"});
+  q.figure=polygonSVG(triPts(A,B,C), {L:["A","B","C"], ang:{0:A+"°", 1:B+"°", 2:"?"}, aria:"Triangle with two angles labelled"});
   return q;
 }, ["Use the angle sum for a triangle.", "Start by adding the two given angles, then subtract that total from 180."]);
 
@@ -4592,7 +4423,7 @@ E("u7-quad-fourth-angle", 7, ["3.11"], 1, "gen", function(){
     ], "°"),
     "The interior angles of a quadrilateral add to \\(360^\\circ\\).\n\\[ \\begin{aligned} \\text{fourth angle} &= 360^\\circ - "+A+"^\\circ - "+B+"^\\circ - "+C+"^\\circ \\\\ &= "+D+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+D+"°</b>.",
     {A:A, B:B, C:C, D:D});
-  q.figure=u7polySVG([[0,0],[9,0.8],[7.6,5.6],[1.2,5]], {L:["A","B","C","D"], ang:{0:A+"°", 1:B+"°", 2:C+"°", 3:"?"}, aria:"Quadrilateral with three angles labelled"});
+  q.figure=polygonSVG([[0,0],[9,0.8],[7.6,5.6],[1.2,5]], {L:["A","B","C","D"], ang:{0:A+"°", 1:B+"°", 2:C+"°", 3:"?"}, aria:"Quadrilateral with three angles labelled"});
   return q;
 }, ["Use the angle sum for a quadrilateral.", "Start by adding the three given angles, then subtract that total from 360."]);
 
@@ -4612,7 +4443,7 @@ E("u7-poly-angle-sum", 7, ["3.12"], 1, "gen", function(){
       ], "°", true)); var q=mcq(ctx+" What is the sum of its interior angles?", _bo0[0], _bo0[1],
       "Use the formula sheet formula \\(S = 180(n-2)\\), where \\(n\\) is the number of sides.\n\\[ \\begin{aligned} S &= 180("+n+"-2) \\\\ &= 180 \\times "+(n-2)+" \\\\ &= "+S+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+S+"°</b>.",
       {mode:"sum", n:n});
-    q.figure=u7polySVG(u7regPts(n), {aria:"Regular polygon with "+n+" sides"});
+    q.figure=polygonSVG(regPts(n), {aria:"Regular polygon with "+n+" sides"});
     return q;
   }
   var m=ri(5,12), Sm=180*(m-2);
@@ -4638,7 +4469,7 @@ E("u7-iso-angles", 7, ["3.10"], 2, "gen", function(){
       ], "°"),
       "The angles opposite equal sides are equal, so the two base angles are the same. Together with the vertex angle they add to \\(180^\\circ\\).\n\\[ \\begin{aligned} \\text{base angle} &= \\frac{180^\\circ - "+V+"^\\circ}{2} \\\\ &= \\frac{"+(180-V)+"^\\circ}{2} \\\\ &= "+base+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+base+"°</b>.",
       {mode:"vertex-given", V:V});
-    q.figure=u7polySVG(u7triPts(base,base,V), {L:["A","B","C"], ang:{0:"?", 2:V+"°"}, tickSegs:[[2,0],[1,2]], aria:"Isosceles triangle with the vertex angle labelled"});
+    q.figure=polygonSVG(triPts(base,base,V), {L:["A","B","C"], ang:{0:"?", 2:V+"°"}, tickSegs:[[2,0],[1,2]], aria:"Isosceles triangle with the vertex angle labelled"});
     return q;
   }
   if(mode===1){
@@ -4652,7 +4483,7 @@ E("u7-iso-angles", 7, ["3.10"], 2, "gen", function(){
       ], "°"),
       "The two base angles are equal, so together they measure \\(2 \\times "+b+"^\\circ = "+(2*b)+"^\\circ\\). All three angles add to \\(180^\\circ\\).\n\\[ \\begin{aligned} \\text{vertex angle} &= 180^\\circ - 2 \\times "+b+"^\\circ \\\\ &= 180^\\circ - "+(2*b)+"^\\circ \\\\ &= "+vert+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+vert+"°</b>.",
       {mode:"base-given", b:b});
-    q.figure=u7polySVG(u7triPts(b,b,vert), {L:["A","B","C"], ang:{0:b+"°", 2:"?"}, tickSegs:[[2,0],[1,2]], aria:"Isosceles triangle with a base angle labelled"});
+    q.figure=polygonSVG(triPts(b,b,vert), {L:["A","B","C"], ang:{0:b+"°", 2:"?"}, tickSegs:[[2,0],[1,2]], aria:"Isosceles triangle with a base angle labelled"});
     return q;
   }
   var A=ri(30,80), B=ri(30,80), guard=0;
@@ -4667,7 +4498,7 @@ E("u7-iso-angles", 7, ["3.10"], 2, "gen", function(){
     ], "°"),
     "An exterior angle of a triangle equals the sum of the two non-adjacent interior angles.\n\\[ \\begin{aligned} \\text{exterior angle} &= "+A+"^\\circ + "+B+"^\\circ \\\\ &= "+ext+"^\\circ \\end{aligned} \\]\nThis matches the straight line at \\(C\\): the interior angle there is \\(180^\\circ - "+ext+"^\\circ = "+C+"^\\circ\\). The answer is <b>"+ext+"°</b>.",
     {mode:"exterior", A:A, B:B});
-  q.figure=u7polySVG(u7triPts(A,B,C), {L:["A","B","C"], ang:{0:A+"°", 1:B+"°"}, extIdx:2, extLab:"?", aria:"Triangle with an exterior angle at C"});
+  q.figure=polygonSVG(triPts(A,B,C), {L:["A","B","C"], ang:{0:A+"°", 1:B+"°"}, extIdx:2, extLab:"?", aria:"Triangle with an exterior angle at C"});
   return q;
 }, ["Sort out which angles are equal, or which angles the exterior angle combines.", "Start from the triangle angle sum of 180 degrees, and use the equal angles or the straight line where the diagram shows them."]);
 
@@ -4685,7 +4516,7 @@ E("u7-para-angles", 7, ["3.11"], 2, "gen", function(){
     (askOpp?"Opposite angles of a parallelogram are equal. Angle \\(C\\) is opposite angle \\(A\\), so it has the same measure.":"Angles beside each other in a parallelogram are supplementary: they add to \\(180^\\circ\\) because the sides are parallel.\n\\[ \\begin{aligned} \\angle B &= 180^\\circ - "+A+"^\\circ \\\\ &= "+ans+"^\\circ \\end{aligned} \\]")+"\nThe answer is <b>"+ans+"°</b>.",
     {A:A, ask:askOpp?"opposite":"adjacent"});
   var ang={0:A+"°"}; ang[target]="?";
-  q.figure=u7polySVG([[0,0],[8.5,0],[10,4.6],[1.5,4.6]], {L:["A","B","C","D"], ang:ang, aria:"Parallelogram with angle A labelled"});
+  q.figure=polygonSVG([[0,0],[8.5,0],[10,4.6],[1.5,4.6]], {L:["A","B","C","D"], ang:ang, aria:"Parallelogram with angle A labelled"});
   return q;
 }, ["Decide how the asked angle is positioned relative to the given angle: opposite or beside it.", "Start by naming the parallelogram rule that matches that position, then apply it to the given angle."]);
 
@@ -4706,7 +4537,7 @@ E("u7-poly-each-angle", 7, ["3.12"], 2, "gen", function(){
       ], "°", true),
       "First find the sum with \\(S = 180(n-2)\\), then share it equally among the \\("+n+"\\) angles using \\(M = \\frac{180(n-2)}{n}\\).\n\\[ \\begin{aligned} M &= \\frac{180("+n+"-2)}{"+n+"} \\\\ &= \\frac{"+S+"}{"+n+"} \\\\ &= "+M+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+M+"°</b>.",
       {mode:"each", n:n});
-    q.figure=u7polySVG(u7regPts(n), {aria:"Regular polygon with "+n+" sides"});
+    q.figure=polygonSVG(regPts(n), {aria:"Regular polygon with "+n+" sides"});
     return q;
   }
   if(mode===1){
@@ -4723,7 +4554,7 @@ E("u7-poly-each-angle", 7, ["3.12"], 2, "gen", function(){
       ], "°", true),
       "The exterior angles of a polygon add to \\(360^\\circ\\). In a regular polygon they are all equal.\n\\[ \\begin{aligned} \\text{each exterior angle} &= \\frac{360^\\circ}{"+n1+"} \\\\ &= "+E1+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+E1+"°</b>.",
       {mode:"exterior", n:n1});
-    q.figure=u7polySVG(u7regPts(n1), {aria:"Regular polygon with "+n1+" sides"});
+    q.figure=polygonSVG(regPts(n1), {aria:"Regular polygon with "+n1+" sides"});
     return q;
   }
   if(mode===2){
@@ -4901,14 +4732,14 @@ E("u7-cr-tri-exterior", 7, ["3.10"], 2, "gen", function(){
       E, 0.5,
       "An exterior angle of a triangle equals the sum of the two non-adjacent interior angles.\n\\[ \\begin{aligned} \\text{exterior angle} &= "+A+"^\\circ + "+B+"^\\circ \\\\ &= "+E+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+E+"°</b>.",
       {mode:"find-exterior", A:A, B:B});
-    q.figure=u7polySVG(u7triPts(A,B,C), {L:["A","B","C"], ang:{0:A+"°", 1:B+"°"}, extIdx:2, extLab:"?", aria:"Triangle with an exterior angle at C"});
+    q.figure=polygonSVG(triPts(A,B,C), {L:["A","B","C"], ang:{0:A+"°", 1:B+"°"}, extIdx:2, extLab:"?", aria:"Triangle with an exterior angle at C"});
     return q;
   }
   q=numq("In the triangle shown, one side is extended at \\(C\\). The exterior angle at \\(C\\) measures \\("+E+"^\\circ\\), and one of the interior angles away from \\(C\\) measures \\("+A+"^\\circ\\). Find the measure, in degrees, of the other interior angle away from \\(C\\). Show your work.",
     B, 0.5,
     "An exterior angle of a triangle equals the sum of the two non-adjacent interior angles, so the missing one is the exterior angle minus the known one.\n\\[ \\begin{aligned} \\text{missing angle} &= "+E+"^\\circ - "+A+"^\\circ \\\\ &= "+B+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+B+"°</b>.",
     {mode:"find-remote", A:A, E:E});
-  q.figure=u7polySVG(u7triPts(A,B,C), {L:["A","B","C"], ang:{0:A+"°", 1:"?"}, extIdx:2, extLab:E+"°", aria:"Triangle with an exterior angle at C"});
+  q.figure=polygonSVG(triPts(A,B,C), {L:["A","B","C"], ang:{0:A+"°", 1:"?"}, extIdx:2, extLab:E+"°", aria:"Triangle with an exterior angle at C"});
   return q;
 }, ["The exterior angle of a triangle is tied to the two interior angles away from it.", "Start by writing the exterior angle as a sum of the two non-adjacent interior angles, then solve for the unknown."]);
 
@@ -4920,7 +4751,7 @@ E("u7-cr-kite-frame", 7, ["3.11", "3.16"], 2, "gen", function(){
     B, 0.5,
     "The interior angles of a quadrilateral add to \\(360^\\circ\\), and the angles at \\(B\\) and \\(D\\) are equal, so each one counts twice.\n\\[ \\begin{aligned} "+A+"^\\circ + "+C+"^\\circ + 2\\angle B &= 360^\\circ \\\\ 2\\angle B &= 360^\\circ - "+A+"^\\circ - "+C+"^\\circ \\\\ &= "+(360-A-C)+"^\\circ \\\\ \\angle B &= \\frac{"+(360-A-C)+"^\\circ}{2} = "+B+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+B+"°</b>.",
     {A:A, C:C, B:B});
-  q.figure=u7polySVG([[0,5.2],[3.1,0.8],[0,-3.4],[-3.1,0.8]], {L:["A","B","C","D"], ang:{0:A+"°", 1:"?", 2:C+"°", 3:"?"}, aria:"Kite shaped quadrilateral with angles at A and C labelled"});
+  q.figure=polygonSVG([[0,5.2],[3.1,0.8],[0,-3.4],[-3.1,0.8]], {L:["A","B","C","D"], ang:{0:A+"°", 1:"?", 2:C+"°", 3:"?"}, aria:"Kite shaped quadrilateral with angles at A and C labelled"});
   return q;
 }, ["Use the angle sum for a quadrilateral, and use the fact that two of the angles are equal.", "Start by subtracting the two given angles from 360, then share what remains equally between the two equal angles."]);
 
@@ -4957,7 +4788,7 @@ E("u7-poly-challenge", 7, ["3.12", "3.15"], 2, "gen", function(){
       ], "°", true)); q=mcq("A regular polygon has \\("+n+"\\) sides. What is the sum of its interior angles?", _boq0[0], _boq0[1],
       "Use \\(S = 180(n-2)\\).\n\\[ \\begin{aligned} S &= 180("+n+"-2) \\\\ &= 180 \\times "+(n-2)+" \\\\ &= "+S+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+S+"°</b>.",
       {mode:"sum", n:n});
-    q.figure=u7polySVG(u7regPts(n), {aria:"Regular polygon with "+n+" sides"});
+    q.figure=polygonSVG(regPts(n), {aria:"Regular polygon with "+n+" sides"});
     return q;
   }
   if(mode===1){
@@ -4973,7 +4804,7 @@ E("u7-poly-challenge", 7, ["3.12", "3.15"], 2, "gen", function(){
       ], "°", true)); q=mcq("A regular polygon has \\("+n1+"\\) sides. What is the measure of each interior angle?", _boq1[0], _boq1[1],
       "Use \\(M = \\frac{180(n-2)}{n}\\).\n\\[ \\begin{aligned} M &= \\frac{180("+n1+"-2)}{"+n1+"} \\\\ &= \\frac{"+S1+"}{"+n1+"} \\\\ &= "+M+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+M+"°</b>.",
       {mode:"each", n:n1});
-    q.figure=u7polySVG(u7regPts(n1), {aria:"Regular polygon with "+n1+" sides"});
+    q.figure=polygonSVG(regPts(n1), {aria:"Regular polygon with "+n1+" sides"});
     return q;
   }
   if(mode===2){
@@ -4989,7 +4820,7 @@ E("u7-poly-challenge", 7, ["3.12", "3.15"], 2, "gen", function(){
       ], "°", true)); q=mcq("A regular polygon has \\("+n2+"\\) sides. What is the measure of each exterior angle?", _boq2[0], _boq2[1],
       "The exterior angles of a polygon add to \\(360^\\circ\\), and in a regular polygon they are equal.\n\\[ \\begin{aligned} \\text{each exterior angle} &= \\frac{360^\\circ}{"+n2+"} \\\\ &= "+E2+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+E2+"°</b>.",
       {mode:"exterior", n:n2});
-    q.figure=u7polySVG(u7regPts(n2), {aria:"Regular polygon with "+n2+" sides"});
+    q.figure=polygonSVG(regPts(n2), {aria:"Regular polygon with "+n2+" sides"});
     return q;
   }
   if(mode===3){
@@ -5040,7 +4871,7 @@ E("u7-poly-challenge", 7, ["3.12", "3.15"], 2, "gen", function(){
     ], "", true)); q=mcq("How many lines of symmetry does a regular polygon with \\("+n5+"\\) sides have?", _boq3[0], _boq3[1],
     "A regular polygon has as many lines of symmetry as it has sides: one through each vertex and the midpoint of the opposite side, or between opposite vertices and sides. With \\("+n5+"\\) sides, the count is <b>"+n5+" lines of symmetry</b>.",
     {mode:"symmetry", n:n5});
-  q.figure=u7polySVG(u7regPts(n5), {aria:"Regular polygon with "+n5+" sides"});
+  q.figure=polygonSVG(regPts(n5), {aria:"Regular polygon with "+n5+" sides"});
   return q;
 }, ["Choose the polygon formula that matches what is given: a side count, an angle, or an angle sum.", "Start by deciding whether to work forwards from the side count or backwards from an angle or a sum."]);
 
@@ -6081,7 +5912,7 @@ E("u8-pk-related-shapes", 8, ["3.24"], 1, "gen", function () {
     else { B = A.map(function (p) { return [-p[0], p[1]]; }); B[1] = [B[1][0], B[1][1] + 1]; if (sqLens(A) === sqLens(B)) continue; }
     var cenA = [(A[0][0] + A[1][0] + A[2][0]) / 3, (A[0][1] + A[1][1] + A[2][1]) / 3];
     var cenB = [(B[0][0] + B[1][0] + B[2][0]) / 3, (B[0][1] + B[1][1] + B[2][1]) / 3];
-    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+    var grid = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
       shapes: [{ pts: A, fill: FIG_SHADE }, { pts: B, fill: "#ffffff" }],
       labels: [{ p: cenA, str: "A", size: 14, bold: true }, { p: cenB, str: "B", size: 14, bold: true }],
       aria: "Two triangles A and B on a grid" });
@@ -6111,7 +5942,7 @@ E("u8-pk-related-shapes", 8, ["3.24"], 1, "gen", function () {
     { t: "They are related by a reflection (one is the mirror image of the other).", fb: "Correct." },
     [{ t: "They are related by a rotation (one is a turned copy of the other).", fb: "B is flipped compared with A." }, { t: "They are not related by a reflection or a rotation.", fb: "Check a mirror across the y-axis." }, { t: "Shape B is an enlargement of shape A.", fb: "The side lengths are the same." }],
     "Each vertex of B is the mirror image of a vertex of A across the y-axis, so <b>they are related by a reflection</b>.", { mode: "related-refl", A: "-4,-2;-1,-1;-3,2" });
-  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[-4, -2], [-1, -1], [-3, 2]], fill: FIG_SHADE }, { pts: [[4, -2], [1, -1], [3, 2]], fill: "#ffffff" }], labels: [{ p: [-2.7, -0.3], str: "A", size: 14, bold: true }, { p: [2.7, -0.3], str: "B", size: 14, bold: true }], aria: "Two triangles A and B on a grid" });
+  qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[-4, -2], [-1, -1], [-3, 2]], fill: FIG_SHADE }, { pts: [[4, -2], [1, -1], [3, 2]], fill: "#ffffff" }], labels: [{ p: [-2.7, -0.3], str: "A", size: 14, bold: true }, { p: [2.7, -0.3], str: "B", size: 14, bold: true }], aria: "Two triangles A and B on a grid" });
   return qf;
 }, ["Reflections and rotations never change side lengths, so compare the sides first.", "If the sides match, decide whether the second shape is flipped (reflection) or just turned (rotation)."]);
 
@@ -6126,7 +5957,7 @@ E("u8-pk-transformation-symmetry", 8, ["3.24"], 1, "gen", function () {
   else B = A.map(function (p) { return [-p[0], -p[1]]; });
   var cenA = [(A[0][0] + A[1][0] + A[2][0]) / 3, (A[0][1] + A[1][1] + A[2][1]) / 3];
   var cenB = [(B[0][0] + B[1][0] + B[2][0]) / 3, (B[0][1] + B[1][1] + B[2][1]) / 3];
-  var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+  var grid = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
     shapes: [{ pts: A, fill: FIG_SHADE }, { pts: B, fill: "#ffffff" }],
     labels: [{ p: cenA, str: "Shape", size: 12, bold: true }, { p: cenB, str: "Image", size: 12, bold: true }],
     aria: "A shape and its image on a grid" });
@@ -6175,7 +6006,7 @@ E("u8-pk-translation-rule", 8, ["3.21"], 1, "gen", function () {
         { t: u7Coord(cand[2]), fb: "The vertical slide went the wrong way; check whether the rule says up or down." },
         { t: u7Coord(cand[3]), fb: "That swaps the two slides; the first number in the rule is the sideways slide." }
       ], sol, { mode: "translation", dx: dx, dy: dy, P: P.join(","), img: img.join(",") });
-    q.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+    q.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
       shapes: [{ pts: pts, fill: FIG_SHADE }],
       marks: pts.map(function (p2, i2) { return { p: p2, label: names[i2], dx: 11, dy: -11 }; }),
       aria: "A triangle on a grid" });
@@ -6185,7 +6016,7 @@ E("u8-pk-translation-rule", 8, ["3.21"], 1, "gen", function () {
     { t: "(5, 4)", fb: "Correct." },
     [{ t: "(1, 4)", fb: "The sideways slide went the wrong way." }, { t: "(5, -2)", fb: "The vertical slide went the wrong way." }, { t: "(6, 3)", fb: "That swaps the two slides." }],
     "Adding the slides to B(3, 1) gives (5, 4), so the image of B is <b>(5, 4)</b>.", { mode: "translation", dx: 2, dy: 3, P: "3,1", img: "5,4" });
-  q.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+  q.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
     shapes: [{ pts: [[0, 0], [3, 1], [1, 4]], fill: FIG_SHADE }],
     marks: [{ p: [0, 0], label: "A", dx: 11, dy: -11 }, { p: [3, 1], label: "B", dx: 11, dy: -11 }, { p: [1, 4], label: "C", dx: 11, dy: -11 }],
     aria: "A triangle on a grid" });
@@ -6242,7 +6073,7 @@ E("u8-pk-rotate-vertex", 8, ["3.21"], 2, "gen", function () {
     var prompt = "Triangle ABC has vertices A" + u7Coord(pts[0]) + ", B" + u7Coord(pts[1]) + " and C" + u7Coord(pts[2]) + ". The triangle is rotated 90° " + dirWord + " about vertex " + names[pivotIdx] + ". What are the coordinates of the image of vertex " + names[askIdx] + "?";
     var rotTxt = cw ? "(" + fmt(dx) + ", " + fmt(dy) + ") becomes (" + fmt(dy) + ", " + fmt(-dx) + ")" : "(" + fmt(dx) + ", " + fmt(dy) + ") becomes (" + fmt(-dy) + ", " + fmt(dx) + ")";
     var sol = "Work from the pivot " + names[pivotIdx] + u7Coord(V) + ". The step from the pivot to " + names[askIdx] + " is " + rotTxt + " under a 90° " + dirWord + " turn: \\[ \\begin{aligned} \\text{image} &= " + u7Coord(V) + " + (" + fmt(img[0] - V[0]) + ", " + fmt(img[1] - V[1]) + ") \\\\ &= " + u7Coord(img) + " \\end{aligned} \\] So the image of vertex " + names[askIdx] + " is <b>" + u7Coord(img) + "</b>.";
-    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+    var grid = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
       shapes: [{ pts: pts, fill: FIG_SHADE }],
       marks: pts.map(function (p2, i2) { return { p: p2, label: names[i2], dx: p2[0] >= V[0] ? 11 : -11, dy: -11 }; }),
       aria: "A triangle on a grid" });
@@ -6260,7 +6091,7 @@ E("u8-pk-rotate-vertex", 8, ["3.21"], 2, "gen", function () {
     { t: "(0, -3)", fb: "Correct." },
     [{ t: "(0, 3)", fb: "That turns the step the other way." }, { t: "(3, 0)", fb: "That is the starting point of B." }, { t: "(-3, 0)", fb: "That is a half turn, not a quarter turn." }],
     "The step from A to B is (3, 0); a 90° clockwise turn makes it (0, -3), so the image of B is <b>(0, -3)</b>.", { mode: "rot-cw", V: "0,0", P: "3,0", img: "0,-3" });
-  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[0, 0], [3, 0], [0, 2]], fill: FIG_SHADE }], marks: [{ p: [0, 0], label: "A", dx: -11, dy: -11 }, { p: [3, 0], label: "B", dx: 11, dy: -11 }, { p: [0, 2], label: "C", dx: -11, dy: -11 }], aria: "A triangle on a grid" });
+  qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[0, 0], [3, 0], [0, 2]], fill: FIG_SHADE }], marks: [{ p: [0, 0], label: "A", dx: -11, dy: -11 }, { p: [3, 0], label: "B", dx: 11, dy: -11 }, { p: [0, 2], label: "C", dx: -11, dy: -11 }], aria: "A triangle on a grid" });
   return qf;
 }, ["The pivot vertex stays fixed; every other vertex swings around it.", "Find the step from the pivot to the named vertex, turn that step 90 degrees, then add it back to the pivot."]);
 
@@ -6349,7 +6180,6 @@ function u9deg(r){return r*180/Math.PI;}
 function u9sin(d){return Math.sin(u9rad(d));}
 function u9cos(d){return Math.cos(u9rad(d));}
 function u9r1(x){return Math.round(x*10)/10;}
-function u9fig(a,b,c,sideLabs,angLabs,labels,nora){var o={side:sideLabs,ang:angLabs,L:labels||["A","B","C"]};if(nora!==undefined)o.nora=nora;return triSVG(a,b,c,o);}
 function u9mkD(cv,cands){
   var out=[], seen={}; seen[fmtF(cv,1)]=1;
   for(var i=0;i<cands.length && out.length<3;i++){
@@ -6429,7 +6259,7 @@ E("u9-sine-side", 9, ["5.1"], 1, "gen", function(){
     {t:fmtF(cv,1), fb:"Yes: side b comes from the sine law pair b with B and a with A."}, dists,
     "Set up the sine law first, pairing each side with its opposite angle. \\[ \\begin{aligned} \\frac{b}{\\sin "+B+"^\\circ} &= \\frac{"+a+"}{\\sin "+A+"^\\circ} \\\\ b &= \\frac{"+a+" \\sin "+B+"^\\circ}{\\sin "+A+"^\\circ} \\\\ &= "+fmtF(cv,1)+" \\end{aligned} \\] The length of side b is <b>"+fmtF(cv,1)+" m</b>.",
     {mode:"sine-side", A:A, B:B, a:a});
-  q.figure=u9fig(a,b,c,[String(a),"?", ""],[""+A+"°",""+B+"°",""]);
+  q.figure=triSVG(a,b,c,{side:[String(a),"?", ""],ang:[""+A+"°",""+B+"°",""],L:["A","B","C"]});
   return q;
 }, ["Pair each side with the angle opposite it, then look for a complete known pair.", "Start by writing the sine law with side b over the sine of angle B."]);
 
@@ -6446,7 +6276,7 @@ E("u9-cosine-side", 9, ["5.2"], 1, "gen", function(){
     {t:fmtF(cv,1), fb:"Yes: two sides and the contained angle call for the cosine law."}, dists,
     "Two sides and the angle between them call for the cosine law. \\[ \\begin{aligned} a^2 &= "+b+"^2 + "+c+"^2 - 2("+b+")("+c+") \\cos "+A+"^\\circ \\\\ &= "+fmtF(a*a,1)+" \\\\ a &= "+fmtF(cv,1)+" \\end{aligned} \\] The length of side a is <b>"+fmtF(cv,1)+" m</b>.",
     {mode:"cosine-side", b:b, c:c, A:A});
-  q.figure=u9fig(a,b,c,["?",String(b),String(c)],[""+A+"°","",""]);
+  q.figure=triSVG(a,b,c,{side:["?",String(b),String(c)],ang:[""+A+"°","",""],L:["A","B","C"]});
   return q;
 }, ["Check whether the known angle sits between the two known sides.", "Start with the cosine law for the side opposite the known angle."]);
 
@@ -6469,23 +6299,23 @@ E("u9-choose-law", 9, ["5.3"], 1, "gen", function(){
     A=ri(35,55); B=ri(40,60); if(A+B>140){A=42; B=54;}
     C=180-A-B; a=ri(10,24); b=a*u9sin(B)/u9sin(A); c=a*u9sin(C)/u9sin(A);
     givenText="angles A and B and side a, which sits opposite angle A"; correctIdx=0;
-    var fig=u9fig(a,b,c,[String(a),"",""],[""+A+"°",""+B+"°",""]);
+    var fig=triSVG(a,b,c,{side:[String(a),"",""],ang:[""+A+"°",""+B+"°",""],L:["A","B","C"]});
   } else if(mode===1){
     b=ri(8,20); c=ri(8,20); A=ri(45,115); a=Math.sqrt(b*b+c*c-2*b*c*u9cos(A));
     var angs=u9sssAngles(a,b,c); B=Math.round(angs[1]); C=Math.round(angs[2]);
     givenText="sides b and c and angle A, which sits between them"; correctIdx=1;
-    var fig=u9fig(a,b,c,["",String(b),String(c)],[""+A+"°","",""]);
+    var fig=triSVG(a,b,c,{side:["",String(b),String(c)],ang:[""+A+"°","",""],L:["A","B","C"]});
   } else if(mode===2){
     A=ri(50,95); B=ri(35,65); if(A+B>150){A=70; B=50;}
     C=180-A-B; c=16; a=c*u9sin(A)/u9sin(C); b=c*u9sin(B)/u9sin(C);
     a=u9r1(a); b=u9r1(b);
     givenText="all three side lengths"; correctIdx=2;
-    var fig=u9fig(a,b,c,[fmtF(a,1),fmtF(b,1),String(c)],["","",""]);
+    var fig=triSVG(a,b,c,{side:[fmtF(a,1),fmtF(b,1),String(c)],ang:["","",""],L:["A","B","C"]});
   } else {
     A=ri(30,50); a=ri(16,26); b=ri(10,a-4);
     var sB=b*u9sin(A)/a; B=Math.round(u9deg(Math.asin(Math.min(1,sB)))); C=180-A-B; c=a*u9sin(C)/u9sin(A);
     givenText="sides a and b and angle A, which sits opposite side a"; correctIdx=3;
-    var fig=u9fig(a,b,c,[String(a),String(b),""],[""+A+"°","",""]);
+    var fig=triSVG(a,b,c,{side:[String(a),String(b),""],ang:[""+A+"°","",""],L:["A","B","C"]});
   }
   var dists=[];
   for(var i=0;i<4;i++){ if(i!==correctIdx) dists.push({t:opts[i], fb:"That method needs a different pattern of givens than the diagram shows. Match the method to the marked information first."}); }
@@ -6514,7 +6344,7 @@ E("u9-sine-angle", 9, ["5.1"], 2, "gen", function(){
     {t:String(cv), fb:"Yes: the sine law with the known pair a and A gives angle B."}, dists,
     "Use the sine law with the complete known pair, side a with angle A. \\[ \\begin{aligned} \\frac{\\sin B}{"+b+"} &= \\frac{\\sin "+A+"^\\circ}{"+a+"} \\\\ \\sin B &= \\frac{"+b+" \\sin "+A+"^\\circ}{"+a+"} \\\\ B &= "+cv+"^\\circ \\end{aligned} \\] The measure of angle B is <b>"+cv+" degrees</b>.",
     {mode:"sine-angle", A:A, a:a, b:b});
-  q.figure=u9fig(a,b,c,[String(a),String(b),""],[""+A+"°","?",""]);
+  q.figure=triSVG(a,b,c,{side:[String(a),String(b),""],ang:[""+A+"°","?",""],L:["A","B","C"]});
   return q;
 }, ["Find the complete known pair first: a side together with its opposite angle.", "Start with the sine law written so the unknown angle is on one side."]);
 
@@ -6537,7 +6367,7 @@ E("u9-cosine-angle", 9, ["5.2"], 2, "gen", function(){
     {t:String(cv), fb:"Yes: with all three sides known, the cosine law in angle form gives angle A."}, dists,
     "All three sides are known, so use the cosine law in angle form for the angle opposite side a. \\[ \\begin{aligned} \\cos A &= \\frac{"+fmtF(b,1)+"^2 + "+c+"^2 - "+fmtF(a,1)+"^2}{2("+fmtF(b,1)+")("+c+")} \\\\ A &= "+cv+"^\\circ \\end{aligned} \\] The measure of angle A is <b>"+cv+" degrees</b>.",
     {mode:"cosine-angle", a:a, b:b, c:c});
-  q.figure=u9fig(a,b,c,[fmtF(a,1),fmtF(b,1),String(c)],["?","",""],null,true);
+  q.figure=triSVG(a,b,c,{side:[fmtF(a,1),fmtF(b,1),String(c)],ang:["?","",""],L:(null)||["A","B","C"],nora:true});
   return q;
 }, ["Three known sides point to the cosine law in angle form.", "Start by writing cos A with side a as the side being subtracted."]);
 
@@ -6560,7 +6390,7 @@ E("u9-sine-context", 9, ["5.1","5.3"], 2, "gen", function(){
     {t:fmtF(cv,1), fb:"Yes: the known side and its opposite angle anchor the sine law."}, dists,
     "The known side sits opposite the angle at "+L[0]+", so that pair anchors the sine law. \\[ \\begin{aligned} \\frac{x}{\\sin "+B+"^\\circ} &= \\frac{"+a+"}{\\sin "+A+"^\\circ} \\\\ x &= \\frac{"+a+" \\sin "+B+"^\\circ}{\\sin "+A+"^\\circ} \\\\ &= "+fmtF(cv,1)+" \\end{aligned} \\] The side is <b>"+fmtF(cv,1)+" m</b> long.",
     {mode:"sine-context", A:A, B:B, a:a, set:s[0]});
-  q.figure=u9fig(a,b,c,[String(a),"?",""],[""+A+"°",""+B+"°",""],L);
+  q.figure=triSVG(a,b,c,{side:[String(a),"?",""],ang:[""+A+"°",""+B+"°",""],L:(L)||["A","B","C"]});
   return q;
 }, ["Find the side that is paired with its opposite angle in the givens.", "Write the sine law with the unknown side over the sine of its opposite angle."]);
 
@@ -6581,7 +6411,7 @@ E("u9-cosine-context", 9, ["5.2","5.3"], 2, "gen", function(){
     {t:fmtF(cv,1), fb:"Yes: two sides with the angle between them call for the cosine law."}, dists,
     "The two known distances meet at "+L[0]+" with the angle between them, so use the cosine law. \\[ \\begin{aligned} x^2 &= "+b+"^2 + "+c+"^2 - 2("+b+")("+c+") \\cos "+A+"^\\circ \\\\ x &= "+fmtF(cv,1)+" \\end{aligned} \\] The direct distance is <b>"+fmtF(cv,1)+" m</b>.",
     {mode:"cosine-context", b:b, c:c, A:A, set:s[0]});
-  q.figure=u9fig(a,b,c,["?",String(b),String(c)],[""+A+"°","",""],L);
+  q.figure=triSVG(a,b,c,{side:["?",String(b),String(c)],ang:[""+A+"°","",""],L:(L)||["A","B","C"]});
   return q;
 }, ["Check whether the known angle sits between the two known distances.", "Start with the cosine law for the side opposite the known angle."]);
 
@@ -6591,19 +6421,19 @@ E("u9-applications", 9, ["5.4"], 2, "var", varset([
     [{t:"Use the sine law: any two sides give a working ratio right away at once", fb:"The sine law needs a side paired with its opposite angle. That pair is not given here."},
      {t:"Use the tangent ratio: the span is one leg of a right triangle here", fb:"The truss is stated to not be a right triangle, so a primary ratio does not apply directly."},
      {t:"Add the two members: the span equals their total length exactly", fb:"Adding the members ignores the angle at the peak, which sets how far apart their ends sit."}],
-    "The two members and the angle between them match the cosine law pattern for finding the side opposite that angle. The answer is <b>Use the cosine law: two sides and the angle between them give the span</b>.", {mode:"app-truss"}); q.figure=(function(){var span=Math.sqrt(4.2*4.2+5.0*5.0-2*4.2*5.0*u9cos(78)); return u9fig(span,4.2,5.0,["?","4.2","5.0"],["78°","",""]);})(); return q; },
+    "The two members and the angle between them match the cosine law pattern for finding the side opposite that angle. The answer is <b>Use the cosine law: two sides and the angle between them give the span</b>.", {mode:"app-truss"}); q.figure=(function(){var span=Math.sqrt(4.2*4.2+5.0*5.0-2*4.2*5.0*u9cos(78)); return triSVG(span,4.2,5.0,{side:["?","4.2","5.0"],ang:["78°","",""],L:["A","B","C"]});})(); return q; },
   function(){ var q=mcq("A surveyor needs the width of a pond. From one shore point she measures angles of 63 degrees and 48 degrees to a tree on the far shore, using a 30 m baseline on her shore. Which statement best describes the method?",
     {t:"Use the sine law: a known baseline with angles gives the distance across", fb:"Yes: the baseline and the angles form a side and angle pattern the sine law handles."},
     [{t:"Use the cosine law: three sides are needed before any work can start on it", fb:"No side across the pond is known. The baseline and angles are enough for the sine law."},
      {t:"Walk the baseline twice: the width equals twice the baseline length", fb:"The width depends on the measured angles, not just on the baseline length."},
      {t:"Use the sine law only if the pond edge forms a right triangle shape", fb:"The sine law works in any triangle, right or not, when a side and opposite angle pair is available."}],
-    "A known side with measured angles at its ends gives a complete side and opposite angle pair after the third angle is found, so the sine law gives the distance across. The answer is <b>Use the sine law: a known baseline with angles gives the distance across</b>.", {mode:"app-pond"}); q.figure=(function(){var aSide=30*u9sin(63)/u9sin(69), bSide=30*u9sin(48)/u9sin(69); return u9fig(aSide,bSide,30,["","?","30"],["63°","48°",""]);})(); return q; },
+    "A known side with measured angles at its ends gives a complete side and opposite angle pair after the third angle is found, so the sine law gives the distance across. The answer is <b>Use the sine law: a known baseline with angles gives the distance across</b>.", {mode:"app-pond"}); q.figure=(function(){var aSide=30*u9sin(63)/u9sin(69), bSide=30*u9sin(48)/u9sin(69); return triSVG(aSide,bSide,30,{side:["","?","30"],ang:["63°","48°",""],L:["A","B","C"]});})(); return q; },
   function(){ var q=mcq("In a machine shop, a triangular mounting plate has sides of 18 cm, 24 cm and 30 cm. A fitter needs the angle opposite the 30 cm side so a bracket can be set. Which statement best describes the method?",
     {t:"Use the cosine law in angle form: three sides give the angle", fb:"Yes: the angle form of the cosine law starts from the three side lengths."},
     [{t:"Use the sine law: the longest side gives the angle directly", fb:"The sine law needs a known angle to pair with a side. No angle is known yet."},
      {t:"Use the cosine law in angle form only for angles over 90 degrees", fb:"The angle form works for acute and obtuse angles alike."},
      {t:"Estimate the angle from a photo of the plate taken earlier", fb:"A photo estimate is not a calculation. The three sides determine the angle exactly."}],
-    "With all three sides known and no angle known, the cosine law in angle form is the starting method. The answer is <b>Use the cosine law in angle form: three sides give the angle</b>.", {mode:"app-plate"}); q.figure=u9fig(30,24,18,["30","24","18"],["?","",""],null,true); return q; },
+    "With all three sides known and no angle known, the cosine law in angle form is the starting method. The answer is <b>Use the cosine law in angle form: three sides give the angle</b>.", {mode:"app-plate"}); q.figure=triSVG(30,24,18,{side:["30","24","18"],ang:["?","",""],L:(null)||["A","B","C"],nora:true}); return q; },
   function(){ return mcq("A real estate agent describes a triangular lot to a buyer. Two boundary lines and the angle where they meet at the road are surveyed, and the back boundary length is still needed for a fence quote. Which statement best describes the method?",
     {t:"Use the cosine law: the two boundaries and their contained angle give the back line", fb:"Yes: that is the standard lot measurement use of the cosine law."},
     [{t:"Use the sine law: the back line pairs with the road angle automatically at once here", fb:"The sine law needs a known side paired with its opposite angle. The road angle sits between the two known boundaries."},
@@ -6634,7 +6464,7 @@ E("u9-sine-side-cr", 9, ["5.1"], 2, "gen", function(){
     ans, 0.2,
     "Pair each side with its opposite angle and use the sine law. \\[ \\begin{aligned} \\frac{b}{\\sin "+B+"^\\circ} &= \\frac{"+a+"}{\\sin "+A+"^\\circ} \\\\ b &= \\frac{"+a+" \\sin "+B+"^\\circ}{\\sin "+A+"^\\circ} \\\\ &= "+fmtF(ans,1)+" \\end{aligned} \\] The answer is <b>"+fmtF(ans,1)+" km</b>.",
     {mode:"sine-side-cr", A:A, B:B, a:a});
-  q.figure=u9fig(a,b,c,[String(a),"?",""],[""+A+"°",""+B+"°",""]);
+  q.figure=triSVG(a,b,c,{side:[String(a),"?",""],ang:[""+A+"°",""+B+"°",""],L:["A","B","C"]});
   return q;
 }, ["Pair each side with the angle opposite it, then look for a complete known pair.", "Start by writing the sine law with side b over the sine of angle B."]);
 
@@ -6652,7 +6482,7 @@ E("u9-cosine-angle-cr", 9, ["5.2"], 2, "gen", function(){
     ans, 1,
     "All three sides are known, so use the cosine law in angle form. \\[ \\begin{aligned} \\cos A &= \\frac{"+fmtF(b,1)+"^2 + "+c+"^2 - "+fmtF(a,1)+"^2}{2("+fmtF(b,1)+")("+c+")} \\\\ A &= "+ans+"^\\circ \\end{aligned} \\] The answer is <b>"+ans+" degrees</b>.",
     {mode:"cosine-angle-cr", a:a, b:b, c:c});
-  q.figure=u9fig(a,b,c,[fmtF(a,1),fmtF(b,1),String(c)],["?","",""],null,true);
+  q.figure=triSVG(a,b,c,{side:[fmtF(a,1),fmtF(b,1),String(c)],ang:["?","",""],L:(null)||["A","B","C"],nora:true});
   return q;
 }, ["Three known sides point to the cosine law in angle form.", "Start by writing cos A with side a as the side being subtracted."]);
 
@@ -6665,7 +6495,7 @@ E("u9-mixed-choose-cr", 9, ["5.3"], 2, "gen", function(){
     ans, 0.2,
     "The two road distances and the angle between them fit the cosine law, since the angle is contained between the known sides. \\[ \\begin{aligned} x^2 &= "+d1+"^2 + "+d2+"^2 - 2("+d1+")("+d2+") \\cos "+A+"^\\circ \\\\ x &= "+fmtF(ans,1)+" \\end{aligned} \\] The answer is <b>"+fmtF(ans,1)+" km</b>.",
     {mode:"mixed-choose-cr", d1:d1, d2:d2, A:A});
-  q.figure=u9fig(dist,d2,d1,["?",String(d2),String(d1)],[""+A+"°","",""],["T","S","C"]);
+  q.figure=triSVG(dist,d2,d1,{side:["?",String(d2),String(d1)],ang:[""+A+"°","",""],L:(["T","S","C"])||["A","B","C"]});
   return q;
 }, ["Decide which law fits the pattern of givens before calculating.", "The known angle sits between the two known distances, so start with that law in side form."]);
 
@@ -6682,7 +6512,7 @@ E("u9-mixed-wide", 9, ["5.1","5.2","5.3"], 2, "gen", function(){
     var q=mcq("In triangle ABC, angle A is \\("+A+"^\\circ\\), angle B is \\("+B+"^\\circ\\) and side \\(a\\) is "+a+" m. What is side \\(b\\), to one decimal place?",
       {t:fmtF(cv,1), fb:"Yes: the sine law with the known pair a and A."}, dists,
       "Use the sine law. \\[ \\begin{aligned} \\frac{b}{\\sin "+B+"^\\circ} &= \\frac{"+a+"}{\\sin "+A+"^\\circ} \\\\ b &= "+fmtF(cv,1)+" \\end{aligned} \\] The answer is <b>"+fmtF(cv,1)+" m</b>.", {mode:"wide-sine-side", A:A, B:B, a:a});
-    q.figure=u9fig(a,b,c,[String(a),"?",""],[""+A+"°",""+B+"°",""]);
+    q.figure=triSVG(a,b,c,{side:[String(a),"?",""],ang:[""+A+"°",""+B+"°",""],L:["A","B","C"]});
     return q;
   }
   if(mode===1){
@@ -6692,7 +6522,7 @@ E("u9-mixed-wide", 9, ["5.1","5.2","5.3"], 2, "gen", function(){
     var q2=mcq("In triangle ABC, angle A is \\("+A2+"^\\circ\\), side \\(a\\) is "+a2+" m and side \\(b\\) is "+b2+" m. What is angle B, to the nearest degree?",
       {t:String(cv2), fb:"Yes: the sine law with the known pair a and A."}, dists2,
       "Use the sine law. \\[ \\begin{aligned} \\frac{\\sin B}{"+b2+"} &= \\frac{\\sin "+A2+"^\\circ}{"+a2+"} \\\\ B &= "+cv2+"^\\circ \\end{aligned} \\] The answer is <b>"+cv2+" degrees</b>.", {mode:"wide-sine-angle", A:A2, a:a2, b:b2});
-    q2.figure=u9fig(a2,b2,c2,[String(a2),String(b2),""],[""+A2+"°","?",""],null,true);
+    q2.figure=triSVG(a2,b2,c2,{side:[String(a2),String(b2),""],ang:[""+A2+"°","?",""],L:(null)||["A","B","C"],nora:true});
     return q2;
   }
   if(mode===2){
@@ -6702,7 +6532,7 @@ E("u9-mixed-wide", 9, ["5.1","5.2","5.3"], 2, "gen", function(){
     var q3=mcq("In triangle ABC, sides \\(b\\) and \\(c\\) are "+b3+" m and "+c3+" m, with angle A, between them, equal to \\("+A3+"^\\circ\\). What is side \\(a\\), to one decimal place?",
       {t:fmtF(cv3,1), fb:"Yes: two sides and the contained angle call for the cosine law."}, dists3,
       "Use the cosine law. \\[ \\begin{aligned} a^2 &= "+b3+"^2 + "+c3+"^2 - 2("+b3+")("+c3+") \\cos "+A3+"^\\circ \\\\ a &= "+fmtF(cv3,1)+" \\end{aligned} \\] The answer is <b>"+fmtF(cv3,1)+" m</b>.", {mode:"wide-cosine-side", b:b3, c:c3, A:A3});
-    q3.figure=u9fig(a3,b3,c3,["?",String(b3),String(c3)],[""+A3+"°","",""]);
+    q3.figure=triSVG(a3,b3,c3,{side:["?",String(b3),String(c3)],ang:[""+A3+"°","",""],L:["A","B","C"]});
     return q3;
   }
   if(mode===3){
@@ -6715,7 +6545,7 @@ E("u9-mixed-wide", 9, ["5.1","5.2","5.3"], 2, "gen", function(){
     var q4=mcq("Triangle ABC has sides \\(a = "+fmtF(a4,1)+"\\) m, \\(b = "+fmtF(b4,1)+"\\) m and \\(c = "+c4+"\\) m. What is angle A, to the nearest degree?",
       {t:String(cv4), fb:"Yes: three sides call for the cosine law in angle form."}, dists4,
       "Use the cosine law in angle form. \\[ \\begin{aligned} \\cos A &= \\frac{"+fmtF(b4,1)+"^2 + "+c4+"^2 - "+fmtF(a4,1)+"^2}{2("+fmtF(b4,1)+")("+c4+")} \\\\ A &= "+cv4+"^\\circ \\end{aligned} \\] The answer is <b>"+cv4+" degrees</b>.", {mode:"wide-cosine-angle", a:a4, b:b4, c:c4});
-    q4.figure=u9fig(a4,b4,c4,[fmtF(a4,1),fmtF(b4,1),String(c4)],["?","",""],null,true);
+    q4.figure=triSVG(a4,b4,c4,{side:[fmtF(a4,1),fmtF(b4,1),String(c4)],ang:["?","",""],L:(null)||["A","B","C"],nora:true});
     return q4;
   }
   var A5=ri(30,50), b5=ri(14,24), kase=ri(0,2), h=b5*u9sin(A5), a5;
@@ -6748,7 +6578,7 @@ E("u9-two-step-cr", 9, ["5.3","5.2","5.1"], 2, "gen", function(){
     ans, 1,
     "Step 1 uses the cosine law, since two sides and the contained angle are known. Step 2 uses the sine law with the new known pair. \\[ \\begin{aligned} a^2 &= "+b+"^2 + "+c+"^2 - 2("+b+")("+c+") \\cos "+A+"^\\circ \\\\ a &= "+fmtF(aR,1)+" \\\\ \\frac{\\sin B}{"+b+"} &= \\frac{\\sin "+A+"^\\circ}{"+fmtF(aR,1)+"} \\\\ B &= "+ans+"^\\circ \\end{aligned} \\] Side b is shorter than side a, so angle B is the acute value. The answer is <b>"+ans+" degrees</b>.",
     {mode:"two-step-cr", b:b, c:c, A:A});
-  q.figure=u9fig(a,b,c,["?",String(b),String(c)],[""+A+"°","?",""]);
+  q.figure=triSVG(a,b,c,{side:["?",String(b),String(c)],ang:[""+A+"°","?",""],L:["A","B","C"]});
   return q;
 }, ["Plan the order first: one law creates the known pair the other law needs.", "Start with the side opposite the contained angle, using the two given sides."]);
 
@@ -6766,7 +6596,7 @@ E("u9-survey-application-cr", 9, ["5.4","5.3"], 2, "gen", function(){
     ans, 0.3,
     "This is a standard surveying use of the sine law: a measured baseline and two measured angles give an unreachable distance. First the third angle is \\(180 - "+A+" - "+B+" = "+C+"^\\circ\\). \\[ \\begin{aligned} \\frac{x}{\\sin "+B+"^\\circ} &= \\frac{"+base+"}{\\sin "+C+"^\\circ} \\\\ x &= \\frac{"+base+" \\sin "+B+"^\\circ}{\\sin "+C+"^\\circ} \\\\ &= "+fmtF(ans,1)+" \\end{aligned} \\] The answer is <b>"+fmtF(ans,1)+" m</b>.",
     {mode:"survey-application-cr", A:A, B:B, base:base});
-  q.figure=u9fig(aSide,dist,base,[fmtF(u9r1(aSide),1),"?",String(base)],[""+A+"°",""+B+"°",""],["A","B","C"]);
+  q.figure=triSVG(aSide,dist,base,{side:[fmtF(u9r1(aSide),1),"?",String(base)],ang:[""+A+"°",""+B+"°",""],L:(["A","B","C"])||["A","B","C"]});
   return q;
 }, ["An unreachable distance with a measured baseline and angles is a sine law job.", "Start by finding the third angle from the two measured angles."]);
 
@@ -6804,7 +6634,7 @@ E("u9r-ratio-value", 9, ["5.3"], 1, "gen", function(){
     {t:red(ask.n,ask.d), fb:"Yes: "+ask.label+", using sides "+ask.n+" and "+ask.d+" from the diagram."}, dists,
     "For angle B, the opposite side is "+b+", the adjacent side is "+c+" and the hypotenuse is "+a+". "+ask.label+": \\("+ask.name+" = "+FR(ask.n,ask.d)+"\\) after simplifying. The answer is <b>"+red(ask.n,ask.d)+"</b>.",
     {mode:"bridge-ratio", ask:ask.name});
-  q.figure=u9fig(a,b,c,[String(a),String(b),String(c)],["90°","",""]);
+  q.figure=triSVG(a,b,c,{side:[String(a),String(b),String(c)],ang:["90°","",""],L:["A","B","C"]});
   return q;
 }, ["Name the opposite, adjacent and hypotenuse sides for angle B first.", "Write the asked ratio from its two sides, then simplify the fraction."]);
 
@@ -6834,7 +6664,7 @@ E("u9r-find-side", 9, ["5.3"], 1, "gen", function(){
     {t:fmtF(ans,1), fb:"Yes: the setup "+(mode===0?"uses sine with the hypotenuse":mode===1?"uses cosine with the hypotenuse":"uses tangent with the adjacent side")+" and solves to that length."}, dists,
     "Pick the ratio built from the known side and the side being found, for angle B. \\[ \\begin{aligned} "+setup+" \\\\ x &= "+fmtF(ans,1)+" \\end{aligned} \\] The side is <b>"+fmtF(ans,1)+"</b> long.",
     {mode:"bridge-find-side", th:th, sub:mode});
-  q.figure=u9fig(a,b,c,givenLab,["90°",""+th+"°",""]);
+  q.figure=triSVG(a,b,c,{side:givenLab,ang:["90°",""+th+"°",""],L:["A","B","C"]});
   return q;
 }, ["For the marked angle, name the known side and the side being found: opposite, adjacent or hypotenuse.", "Choose the ratio that uses exactly those two sides, then solve it."]);
 
@@ -6881,7 +6711,7 @@ E("u9r-find-side-workplace", 9, ["5.3"], 2, "gen", function(){
     {t:fmtF(ans,1), fb:"Yes: the ratio matches the known side and the side being found, and it solves to that value."}, dists,
     "Draw the right triangle in your work and pick the ratio using the known side and the side being found. \\[ \\begin{aligned} "+setup+" \\\\ x &= "+fmtF(ans,1)+" \\end{aligned} \\] The answer is <b>"+fmtF(ans,1)+" m</b>.",
     {mode:"bridge-workplace", th:th, sub:mode, ctx:ctxNames[ctx]});
-  q.figure=u9fig(a,b,c,givenLab,["90°",""+th+"°",""]);
+  q.figure=triSVG(a,b,c,{side:givenLab,ang:["90°",""+th+"°",""],L:["A","B","C"]});
   return q;
 }, ["Sketch the right triangle and mark the known side and the side being found for the given angle.", "Choose the ratio that uses exactly those two sides, then solve it."]);
 
@@ -6911,7 +6741,7 @@ E("u9r-find-angle", 9, ["5.3"], 2, "gen", function(){
     {t:String(ans), fb:"Yes: the inverse ratio built from the two given sides gives angle B."}, dists,
     "Build the ratio for angle B from the two given sides, then use its inverse to get an angle. \\[ \\begin{aligned} B &= "+setup+" \\\\ &= "+ans+"^\\circ \\end{aligned} \\] The measure of angle B is <b>"+ans+" degrees</b>.",
     {mode:"bridge-find-angle", th:th, sub:mode});
-  q.figure=u9fig(hyp,opp,adj,givenLab,["90°","?",""]);
+  q.figure=triSVG(hyp,opp,adj,{side:givenLab,ang:["90°","?",""],L:["A","B","C"]});
   return q;
 }, ["Name the two given sides for angle B: opposite, adjacent or hypotenuse.", "Write the ratio from those sides, then use the inverse ratio to turn it into an angle."]);
 
@@ -6945,7 +6775,7 @@ E("u9r-elevation-depression", 9, ["5.3"], 2, "gen", function(){
     {t:fmtF(ans,1), fb:"Yes: the height and the ground distance are the two legs, so the tangent ratio connects them with the angle."}, dists,
     "The height and the ground distance are the opposite and adjacent legs for the marked angle, so use the tangent ratio. \\[ \\begin{aligned} "+setup+" \\\\ x &= "+fmtF(ans,1)+" \\end{aligned} \\] The answer is <b>"+fmtF(ans,1)+" m</b>.",
     {mode:"bridge-elevation", th:th, sub:mode});
-  q.figure=u9fig(hyp,h,d,givenLab,["90°",""+th+"°",""]);
+  q.figure=triSVG(hyp,h,d,{side:givenLab,ang:["90°",""+th+"°",""],L:["A","B","C"]});
   return q;
 }, ["The height and the ground distance are the two legs of a right triangle. Name them opposite and adjacent for the marked angle.", "The ratio using the two legs is tangent. Set it up with the angle, then solve."]);
 
@@ -6962,7 +6792,7 @@ E("u9r-reasonable-result", 9, ["5.3"], 2, "gen", function(){
        {t:"It is reasonable, because the Pythagorean relation can produce a length that is smaller than one of the sides it is built from.", fb:"The Pythagorean relation produces the hypotenuse, which is longer than either side. A result smaller than a side means the squares were subtracted instead of added, or a similar slip."}],
       "Judge the claim against the sides before anything else. The brace is the hypotenuse of a right triangle with legs "+w+" m and "+h+" m, so it must be longer than the longer leg, "+longer+" m. The claimed "+fmtF(claim,1)+" m is shorter than that, so it cannot be right; a value like this is the mark of subtracting the squares instead of adding them. Done correctly: \\[ \\begin{aligned} \\text{brace} &= \\sqrt{"+w+"^2 + "+h+"^2} \\\\ &= "+fmtF(hypR,1)+" \\text{ m} \\end{aligned} \\] The brace is <b>"+fmtF(hypR,1)+" m</b> long.",
       {mode:"bridge-reasonable", sub:0});
-    q.figure=u9fig(hyp,h,w,["?",String(h),String(w)],["90°","",""]);
+    q.figure=triSVG(hyp,h,w,{side:["?",String(h),String(w)],ang:["90°","",""],L:["A","B","C"]});
     return q;
   }
   if(mode===1){
@@ -6976,7 +6806,7 @@ E("u9r-reasonable-result", 9, ["5.3"], 2, "gen", function(){
        {t:"It is reasonable, because an inverse tangent calculation can return an angle larger than 90 degrees when the object is tall enough.", fb:"Inverse tangent returns the acute angle with the given tangent. In a right triangle that angle is always under 90 degrees, however tall the object is."}],
       "The tower, the ground and the line of sight form a right triangle, so the angle of elevation is one of its acute angles and has to measure under 90 degrees. The claimed "+claimA+" degrees fails that check; it is what comes from subtracting the angle from 180 degrees. Done correctly: \\[ \\begin{aligned} \\tan\\theta &= \\frac{"+H+"}{"+D+"} \\\\ \\theta &= "+correct+"^\\circ \\end{aligned} \\] The angle of elevation is <b>"+correct+" degrees</b>.",
       {mode:"bridge-reasonable", sub:1});
-    q.figure=u9fig(hypT,H,D,["",String(H),String(D)],["90°","?",""]);
+    q.figure=triSVG(hypT,H,D,{side:["",String(H),String(D)],ang:["90°","?",""],L:["A","B","C"]});
     return q;
   }
   var S=ri(12,20), T=ri(38,48);
@@ -6989,7 +6819,7 @@ E("u9r-reasonable-result", 9, ["5.3"], 2, "gen", function(){
      {t:"It is reasonable, because the tangent ratio often makes the height come out many times longer than the shadow that produced it in the first place.", fb:"Tangent multiplies the shadow by the tangent of the angle, which is near 1 here. It cannot stretch a "+S+" m shadow into a "+claimH+" m pole."}],
     "Compare the claim with the shadow before anything else. The height and the shadow are the two legs for the sun angle, joined by the tangent ratio: \\[ \\begin{aligned} \\text{height} &= "+S+" \\tan "+T+"^\\circ \\\\ &= "+fmtF(trueHR,1)+" \\text{ m} \\end{aligned} \\] With the angle near 45 degrees the tangent is near 1, so the height should land close to the "+S+" m shadow. The claimed "+claimH+" m is about ten times that, the mark of a slipped decimal point. The height is <b>"+fmtF(trueHR,1)+" m</b>.",
     {mode:"bridge-reasonable", sub:2});
-  q.figure=u9fig(hypS,trueH,S,["","?",String(S)],["90°",T+"°",""]);
+  q.figure=triSVG(hypS,trueH,S,{side:["","?",String(S)],ang:["90°",T+"°",""],L:["A","B","C"]});
   return q;
 }, ["Put the claimed result next to the other sizes in the problem and ask whether it could possibly fit the picture.", "Run the quick checks: the hypotenuse beats every leg, an acute angle stays under 90 degrees, and a result should match the scale of its scenario."]);
 

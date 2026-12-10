@@ -136,7 +136,7 @@ E("u2-vertex-x",2,["4.12"],1,"var",varset([
   var kv=c-a*h*h;
   var qfig=numq("The graph shows a parabola with its vertex marked. What is the x-coordinate of the vertex?",
     h,0.011,"The marked point is the vertex, \\(("+h+", "+kv+")\\). The x-coordinate of the vertex is <b>\\("+h+"\\)</b>.",{a:a,b:b,c:c});
-  qfig.figure=parSVG(a,b,c,{labels:"values",marks:[{x:h,y:kv}]});
+  qfig.figure=parabolaSVG(a,b,c,{labels:"values",marks:[{x:h,y:kv}]});
   return qfig;
 }
 ]));
@@ -150,7 +150,7 @@ E("u2-vertex-value",2,["4.11"],2,"var",varset([
   var a=pick([1,2,-1]),h=ri(-4,5),k=ri(-8,12);var b=-2*a*h,c=a*h*h+k;
   var qfig=numq("The graph shows a parabola with its vertex marked. Find the "+(a>0?"minimum":"maximum")+" value of the function.",
     k,0.011,"The marked point is the vertex, \\(("+h+", "+k+")\\). Since the parabola opens "+(a>0?"up, the vertex is its lowest point, so the minimum value is the y-coordinate of the vertex":"down, the vertex is its highest point, so the maximum value is the y-coordinate of the vertex")+": <b>\\("+k+"\\)</b>.",{a:a,h:h,k:k});
-  qfig.figure=parSVG(a,b,c,{labels:"values",marks:[{x:h,y:k}]});
+  qfig.figure=parabolaSVG(a,b,c,{labels:"values",marks:[{x:h,y:k}]});
   return qfig;
 }
 ]));
@@ -160,7 +160,7 @@ E("u2-axis-from-intercepts",2,["4.13"],1,"gen",function(){
     "A parabola has x-intercepts \\("+p+"\\) and \\("+q+"\\). What is the equation of its axis of symmetry? Give your answer as \\(x = \\) (a number).",
     "The graph of a parabola crosses the x-axis at \\("+p+"\\) and \\("+q+"\\). What is the equation of its axis of symmetry? Give your answer as \\(x = \\) (a number)."]);
   var qfig=numq(frame,mid,0.011,"The axis of symmetry passes midway between the intercepts: \\(x = \\frac{"+p+" + "+q+"}{2} = \\)<b>\\("+fmt(mid)+"\\)</b>.",{p:p,q:q});
-  qfig.figure=parSVG(1,-(p+q),p*q,{marks:[{x:p,y:0},{x:q,y:0}]});
+  qfig.figure=parabolaSVG(1,-(p+q),p*q,{marks:[{x:p,y:0},{x:q,y:0}]});
   return qfig;
 });
 E("u2-xintercepts",2,["4.4"],2,"var",varset([
@@ -175,7 +175,7 @@ E("u2-xintercepts",2,["4.4"],2,"var",varset([
   var p=ri(-9,-1),q=ri(1,10);var b=-(p+q),c=p*q;
   var qfig=numq("The graph shows a parabola with its x-intercepts marked. What is the larger x-intercept?",
     q,0.011,"The marked intercepts are \\(x = "+p+"\\) and \\(x = "+q+"\\); the larger is <b>\\("+q+"\\)</b>.",{p:p,q:q});
-  qfig.figure=parSVG(1,b,c,{labels:"values",marks:[{x:p,y:0},{x:q,y:0}]});
+  qfig.figure=parabolaSVG(1,b,c,{labels:"values",marks:[{x:p,y:0},{x:q,y:0}]});
   return qfig;
 }
 ]));
@@ -191,7 +191,7 @@ E("u2-xintercepts-factored",2,["4.4"],1,"var",varset([
   var p=ri(-9,-1),q=ri(1,10);var b=-(p+q),c=p*q;
   var qfig=numq("The parabola shown in the graph crosses the x-axis at the marked points. What is the larger x-intercept?",
     q,0.011,"The marked intercepts are \\(x = "+p+"\\) and \\(x = "+q+"\\); the larger is <b>\\("+q+"\\)</b>.",{p:p,q:q});
-  qfig.figure=parSVG(1,b,c,{labels:"values",marks:[{x:p,y:0},{x:q,y:0}]});
+  qfig.figure=parabolaSVG(1,b,c,{labels:"values",marks:[{x:p,y:0},{x:q,y:0}]});
   return qfig;
 }
 ]));
@@ -207,7 +207,7 @@ E("u2-domain-range",2,["4.1"],1,"gen",function(){
     [a>0?"Domain: all real numbers; Range: \\(y \\leq "+k+"\\)":"Domain: all real numbers; Range: \\(y \\geq "+k+"\\)",
      "Domain: \\(x \\geq "+h+"\\); Range: all real numbers","Domain: \\(x \\geq "+h+"\\); Range: \\(y "+(a>0?"\\geq":"\\leq")+" "+k+"\\)"],
     "Every quadratic has domain all real numbers. The vertex is the turning point: opening "+(a>0?"up, the smallest \\(y\\) is the vertex's y-value \\("+k+"\\)":"down, the largest \\(y\\) is \\("+k+"\\)")+", so the range is \\(y "+(a>0?"\\geq":"\\leq")+" "+k+"\\)"+".",{a:a,h:h,k:k});
-  q.figure=parSVG(a,-2*a*h,a*h*h+k,{marks:[{x:h,y:k}]});
+  q.figure=parabolaSVG(a,-2*a*h,a*h*h+k,{marks:[{x:h,y:k}]});
   return q;
 });
 E("u2-vertex-form-params",2,["4.15"],1,"var",varset([
@@ -228,7 +228,7 @@ E("u2-eq-from-vertex",2,["4.16"],2,"gen",function(){
   var h=ri(-4,4),k=ri(-5,5),a=pick([1,2,3,-1]);var dx=pick([1,2]);var px=h+dx,py=a*dx*dx+k;
   var q=numq("A parabola has vertex \\(("+h+", "+k+")\\) and passes through \\(("+px+", "+py+")\\). Using \\(y = a(x - h)^2 + k\\), find the value of \\(a\\).",
     a,0.011,"Substitute the point: \\[\\begin{aligned} "+py+" &= a("+px+" - ("+h+"))^2 + ("+k+") \\\\ &= "+(dx*dx)+"a + ("+k+") \\\\ a &= \\frac{"+py+" - ("+k+")}{"+(dx*dx)+"} = "+a+" \\end{aligned}\\]",{h:h,k:k,a:a});
-  q.figure=parSVG(a,-2*a*h,a*h*h+k,{marks:[{x:h,y:k},{x:px,y:py}]});
+  q.figure=parabolaSVG(a,-2*a*h,a*h*h+k,{marks:[{x:h,y:k},{x:px,y:py}]});
   return q;
 });
 E("u2-max-context",2,["4.2"],2,"gen",function(){
@@ -306,7 +306,7 @@ E("u2-dr-from-graph",2,["4.1"],1,"gen",function(){
      "Domain: all real numbers; Range: \\(y "+(up?"\\geq":"\\leq")+" "+h+"\\)"],
     "The domain of every quadratic function is all real numbers. The vertex is \\(("+h+", "+k+")\\) and the parabola opens "+(up?"up, so the smallest value of \\(y\\) is \\("+k+"\\)":"down, so the largest value of \\(y\\) is \\("+k+"\\)")+". The <b>range is \\(y "+(up?"\\geq":"\\leq")+" "+k+"\\)</b>.",
     {a:a,h:h,k:k});
-  q.figure=parSVG(a,b,c,{labels:"values",marks:[{x:h,y:k}]});
+  q.figure=parabolaSVG(a,b,c,{labels:"values",marks:[{x:h,y:k}]});
   return q;
 });
 E("u2-dr-vertex-form",2,["4.1"],2,"gen",function(){
@@ -410,7 +410,7 @@ E("u2-intercepts-read-graph",2,["4.4"],1,"gen",function(){
      "\\(x = "+(-p)+"\\) and \\(x = "+q+"\\)"],
     "Read the marked points where the graph crosses the x-axis: <b>\\(x = "+p+"\\) and \\(x = "+q+"\\)</b>. Watch the signs: the intercept on the left of the origin is negative.",
     {p:p,q:q,a:a});
-  qfig.figure=parSVG(a,b,c,{labels:"values",marks:[{x:p,y:0},{x:q,y:0}]});
+  qfig.figure=parabolaSVG(a,b,c,{labels:"values",marks:[{x:p,y:0},{x:q,y:0}]});
   return qfig;
 });
 E("u2-xintercepts-vertex-form",2,["4.4"],2,"gen",function(){
@@ -460,7 +460,7 @@ E("u2-other-intercept",2,["4.4"],2,"gen",function(){
     x2,0.011,
     "The two x-intercepts sit at equal distances on either side of the axis of symmetry. The marked intercept \\("+x1+"\\) is \\("+d+"\\) units from the axis \\(x = "+h+"\\)"+", so the other intercept is \\("+d+"\\) units on the other side: \\("+h+" "+(x2>h?"+":"-")+" "+d+" = \\)<b>\\("+x2+"\\)</b>.",
     {h:h,d:d,x1:x1,x2:x2,a:a});
-  q.figure=parSVG(a,b,c,{labels:"values",vline:h,marks:[{x:x1,y:0}]});
+  q.figure=parabolaSVG(a,b,c,{labels:"values",vline:h,marks:[{x:x1,y:0}]});
   return q;
 });
 /* --- 4.5: factored form from the zeros --- */
@@ -491,7 +491,7 @@ E("u2-factored-from-graph",2,["4.5"],2,"gen",function(){
     factT(a,p,q),ds,
     "The graph crosses the x-axis at \\(x = "+p+"\\) and \\(x = "+q+"\\)"+", so the factors are \\((x - ("+p+"))\\) and \\((x - ("+q+"))\\)"+". The parabola opens "+(a>0?"upward, so the leading coefficient is positive":"downward, so the leading coefficient is negative")+". The function is <b>"+factT(a,p,q)+"</b>.",
     {a:a,p:p,q:q});
-  qfig.figure=parSVG(a,b,c,{labels:"values",marks:[{x:p,y:0},{x:q,y:0}]});
+  qfig.figure=parabolaSVG(a,b,c,{labels:"values",marks:[{x:p,y:0},{x:q,y:0}]});
   return qfig;
 });
 E("u2-factored-double-root",2,["4.5"],1,"gen",function(){
@@ -596,7 +596,7 @@ E("u2-signs-from-graph",2,["4.10"],2,"gen",function(){
     [stmt(-a,b,c),stmt(a,-b,c),stmt(a,b,-c)],
     "The parabola opens "+(a>0?"upward, so \\(a > 0\\)":"downward, so \\(a < 0\\)")+". It crosses the y-axis "+(c>0?"above":"below")+" the origin, so \\(c "+sg(c)+"\\)"+". The vertex is on the "+(h>0?"right":"left")+" of the y-axis, so the axis \\(x = \\frac{-b}{2a} = "+h+"\\) is "+(h>0?"positive":"negative")+"; with \\(a "+sg(a)+"\\) that forces \\(b "+sg(b)+"\\)"+". The signs are <b>"+stmt(a,b,c)+"</b>.",
     {a:a,b:b,c:c,h:h,k:k});
-  q.figure=parSVG(a,b,c,{marks:[{x:h,y:k}]});
+  q.figure=parabolaSVG(a,b,c,{marks:[{x:h,y:k}]});
   return q;
 });
 E("u2-c-from-point",2,["4.10"],2,"gen",function(){
@@ -669,7 +669,7 @@ E("u2-vertex-graph-mc",2,["4.11"],1,"gen",function(){
     key,ds,
     "Read the marked point's coordinates from the axes: across \\("+h+"\\), up \\("+k+"\\)"+". The vertex is <b>"+key+"</b>.",
     {a:a,h:h,k:k});
-  q.figure=parSVG(a,b,c,{labels:"values",marks:[{x:h,y:k}]});
+  q.figure=parabolaSVG(a,b,c,{labels:"values",marks:[{x:h,y:k}]});
   return q;
 });
 // Level 3 audit Nov 29, 2026: retagged 3 to 2. Difficulty is not demand: the extra load is fractional arithmetic inside the taught vertex routine.
@@ -759,7 +759,7 @@ E("u2-mirror-intercept",2,["4.13"],2,"gen",function(){
     x2,0.011,
     "The axis of symmetry is \\(x = "+h+"\\)"+". The marked intercept \\("+x1+"\\) is \\("+d+"\\) units from the axis, so its mirror image, the other intercept, is \\("+d+"\\) units on the other side: \\("+h+" "+(x2>h?"+":"-")+" "+d+" = \\)<b>\\("+x2+"\\)</b>.",
     {h:h,d:d,x1:x1,x2:x2,a:a});
-  q.figure=parSVG(a,b,c,{labels:"values",vline:h,marks:[{x:x1,y:0}]});
+  q.figure=parabolaSVG(a,b,c,{labels:"values",vline:h,marks:[{x:x1,y:0}]});
   return q;
 });
 E("u2-axis-from-graph",2,["4.13"],1,"gen",function(){
@@ -771,7 +771,7 @@ E("u2-axis-from-graph",2,["4.13"],1,"gen",function(){
     ["\\(x = "+k+"\\)","\\(y = "+k+"\\)","\\(x = "+(-h)+"\\)"],
     "The axis of symmetry is the vertical line through the vertex \\(("+h+", "+k+")\\)"+", so it is <b>\\(x = "+h+"\\)</b>.",
     {a:a,h:h,k:k});
-  q.figure=parSVG(a,b,c,{labels:"values",marks:[{x:h,y:k}]});
+  q.figure=parabolaSVG(a,b,c,{labels:"values",marks:[{x:h,y:k}]});
   return q;
 });
 /* --- 4.14: sketching by characteristics --- */
@@ -878,7 +878,7 @@ E("u2-vertex-form-from-graph",2,["4.15"],2,"gen",function(){
     [vertT(a,-h,k),vertT(-a,h,k),vertT(a,h,-k)],
     "Read the vertex from the marked point: \\(("+h+", "+k+")\\)"+". The parabola opens "+(a>0?"upward, so \\(a\\) is positive":"downward, so \\(a\\) is negative")+". Vertex form with vertex \\(("+h+", "+k+")\\) is <b>"+vertT(a,h,k)+"</b>.",
     {a:a,h:h,k:k});
-  q.figure=parSVG(a,b,c,{labels:"values",marks:[{x:h,y:k}]});
+  q.figure=parabolaSVG(a,b,c,{labels:"values",marks:[{x:h,y:k}]});
   return q;
 });
 E("u2-expand-vertex-form",2,["4.15"],2,"gen",function(){
@@ -929,7 +929,7 @@ E("u2-equation-from-graph",2,["4.16"],1,"gen",function(){
     factT(a,p,q),ds,
     "The graph crosses the x-axis at \\(x = "+p+"\\) and \\(x = "+q+"\\)"+", so the factors are \\((x - ("+p+"))\\) and \\((x - ("+q+"))\\)"+". It opens "+(a>0?"upward, so the leading coefficient is positive":"downward, so the leading coefficient is negative")+". The equation is <b>"+factT(a,p,q)+"</b>. (The standard form shown as one option has the constant term with the wrong sign, so it crosses the y-axis on the other side of the origin: a different parabola.)",
     {a:a,p:p,q:q});
-  qfig.figure=parSVG(a,b,c,{labels:"values",marks:[{x:p,y:0},{x:q,y:0}]});
+  qfig.figure=parabolaSVG(a,b,c,{labels:"values",marks:[{x:p,y:0},{x:q,y:0}]});
   return qfig;
 });
 E("u2-eq-from-characteristics",2,["4.16"],2,"gen",function(){

@@ -7069,6 +7069,37 @@ rep('$("editHint").hidden=true;}\n    else{prev.setAttribute("contenteditable","
 _figkit = (ROOT / "snippets" / "figkit.js.txt").read_text(encoding="utf-8").rstrip("\n")
 if _figkit.count("figkit BEGIN") != 1 or _figkit.count("figkit END") != 1:
     raise SystemExit("FIGKIT: snippet markers missing or doubled")
+# Stage 2A (Dec 10, 2026): the promoted math builders ride in a
+# sibling snippet, snippets/figmath.js.txt, injected right after the
+# kit and synced into play.html with it as one span, so a builder
+# landed once is callable from every page that loads a bank. Later
+# stages add their own sibling the same way and widen the span.
+_figmath = (ROOT / "snippets" / "figmath.js.txt").read_text(encoding="utf-8").rstrip("\n")
+if _figmath.count("figmath BEGIN") != 1 or _figmath.count("figmath END") != 1:
+    raise SystemExit("FIGMATH: snippet markers missing or doubled")
+_figkit = _figkit + "\n\n" + _figmath
+
+# triSVG learns o.rot (stage 2A): the math-2201 bank triRotSVG folded
+# into the shell builder instead of copied beside it. triSVG itself
+# lives in the chassis source, so the fold is this one-line patch,
+# applied to the built shell here and to play.html in the sync below
+# (its helper copy carries the same triSVG body). Rotation happens
+# on the layout points before _fit, exactly as triRotSVG did, so a
+# rotated call emits the bank bytes; o.ext is drawn from the fitted
+# points and so keeps working after rotation, which triRotSVG never
+# supported. No o.rot, no rotation call at all, so every unrotated
+# figure is untouched. _rotPts is in figmath.
+_TRI_OLD = "  var pts=triLayout(a,b,c),W=330,H=215;\n  var T=_fit(pts,W,H,42),P=pts.map(T);"
+_TRI_NEW = ("  var pts=triLayout(a,b,c),W=330,H=215;\n"
+            "  if(o.rot)pts=_rotPts(pts,o.rot); /* o.rot degrees, stage 2A: triRotSVG folded in; see build-shell.py */\n"
+            "  var T=_fit(pts,W,H,42),P=pts.map(T);")
+def _patch_tri_rot(text, where):
+    if text.count(_TRI_NEW) == 1:
+        return text
+    if text.count(_TRI_OLD) != 1:
+        raise SystemExit(f"FIGMATH: triSVG layout line not found exactly once in {where}")
+    return text.replace(_TRI_OLD, _TRI_NEW, 1)
+html = _patch_tri_rot(html, "the built shell")
 _map_anchor = "/* ============ curriculum map (from the active course configuration) ============ */"
 if html.count(_map_anchor) != 1:
     raise SystemExit("FIGKIT: curriculum map anchor not found exactly once in the built shell")
@@ -7154,7 +7185,9 @@ print(f"wrote {lout} ({len(lh)} chars) local-folder pilot variant")
 _play = ROOT / "play.html"
 _ph = _play.read_text(encoding="utf-8")
 _begin = "/* ============ figkit BEGIN"
-_end = "/* ============ figkit END ============ */"
+_end = "/* ============ figmath END ============ */"
+if _end not in _ph:  # first build after stage 2A: only the kit is there
+    _end = "/* ============ figkit END ============ */"
 if _begin in _ph:
     _i = _ph.index(_begin)
     _j = _ph.index(_end, _i) + len(_end)
@@ -7163,5 +7196,6 @@ else:
     if _ph.count(_map_anchor) != 1:
         raise SystemExit("FIGKIT: curriculum map anchor not found exactly once in play.html")
     _ph = _ph.replace(_map_anchor, _figkit + "\n\n" + _map_anchor, 1)
+_ph = _patch_tri_rot(_ph, "play.html")
 _play.write_text(_ph, encoding="utf-8")
 print(f"synced figkit into {_play} ({len(_figkit)} chars)")

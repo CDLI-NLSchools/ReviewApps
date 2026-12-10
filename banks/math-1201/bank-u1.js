@@ -475,14 +475,14 @@ E("u1-sa-basic",1,["5.1","5.2"],2,"gen",function(){
       "The net of a closed cylinder is a rectangle joined to two congruent circles. The circles have radius "+r+" cm, and the rectangle has height "+h+" cm and length equal to the circumference of a circle. Sketch the net in words and determine the total surface area of the cylinder. Give your answer to the nearest tenth, in square centimetres.";
     var q=numq(prompt,ans,0.11,
       "The surface area of a closed cylinder is the two circles plus the curved rectangle: \\[ \\begin{aligned} SA &= 2\\pi r^2 + 2\\pi r h \\\\ &= 2\\pi("+r+")^2 + 2\\pi("+r+")("+h+") \\\\ &\\approx "+fmt(ans)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans)+" square centimetres</b>.",{mode:mode,r:r,h:h,shape:"cylinder"});
-    q.figure=u1figCyl(r,h,fmt(r)+" cm",fmt(h)+" cm");
+    q.figure=cylinderSVG(r,h,fmt(r)+" cm",fmt(h)+" cm");
     return q;
   }
   if(mode===3){
     var r3=ri(3,9),l3=r3+ri(2,7),ans3=u1r1(Math.PI*r3*(r3+l3));
     var q=numq("A solid cone ornament has radius "+r3+" cm and slant height "+l3+" cm. Determine its total surface area. Give your answer to the nearest tenth, in square centimetres.",ans3,0.11,
       "The surface area of a cone is the circular base plus the lateral area: \\[ \\begin{aligned} SA &= \\pi r^2 + \\pi r l \\\\ &= \\pi("+r3+")^2 + \\pi("+r3+")("+l3+") \\\\ &\\approx "+fmt(ans3)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans3)+" square centimetres</b>.",{mode:mode,r:r3,l:l3,shape:"cone"});
-    q.figure=u1figCone(r3,Math.sqrt(Math.max(l3*l3-r3*r3,0.25)),{rLab:fmt(r3)+" cm",lLab:fmt(l3)+" cm"});
+    q.figure=coneSVG(r3,Math.sqrt(Math.max(l3*l3-r3*r3,0.25)),{rLab:fmt(r3)+" cm",lLab:fmt(l3)+" cm"});
     return q;
   }
   if(mode===4||mode===5){
@@ -492,13 +492,13 @@ E("u1-sa-basic",1,["5.1","5.2"],2,"gen",function(){
       "The net of a closed rectangular prism is six rectangles in three congruent pairs, with dimensions "+a+" cm by "+b+" cm, "+a+" cm by "+c+" cm, and "+b+" cm by "+c+" cm. Sketch the net in words and determine the total surface area of the prism. Give your answer to the nearest tenth, in square centimetres.";
     var q=numq(prompt4,ans4,0.11,
       "Find the area of each face and add them together. Each face has a congruent partner, so the three different faces are counted twice: \\[ \\begin{aligned} SA &= 2("+a+"\\times"+b+") + 2("+a+"\\times"+c+") + 2("+b+"\\times"+c+") \\\\ &= "+(2*a*b)+" + "+(2*a*c)+" + "+(2*b*c)+" \\\\ &= "+ans4+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans4)+" square centimetres</b>.",{mode:mode,a:a,b:b,c:c,shape:"prism"});
-    q.figure=u1figPrism(a,b,c,fmt(a)+" cm",fmt(b)+" cm",fmt(c)+" cm");
+    q.figure=rectangularPrismSVG(a,b,c,fmt(a)+" cm",fmt(b)+" cm",fmt(c)+" cm");
     return q;
   }
   var s=ri(4,12),l6=s+ri(2,8),ans6=s*s+2*s*l6;
   var q=numq("A square based pyramid paperweight has base side "+s+" cm and slant height "+l6+" cm. Determine its total surface area. Give your answer to the nearest tenth, in square centimetres.",ans6,0.11,
     "The surface area is the square base plus four congruent triangular faces: \\[ \\begin{aligned} SA &= s^2 + 2sl \\\\ &= "+s+"^2 + 2("+s+")("+l6+") \\\\ &= "+ans6+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans6)+" square centimetres</b>.",{mode:mode,s:s,l:l6,shape:"pyramid"});
-  q.figure=u1figPyr(s,Math.sqrt(Math.max(l6*l6-(s/2)*(s/2),0.25)),{sLab:fmt(s)+" cm",lLab:fmt(l6)+" cm"});
+  q.figure=squarePyramidSVG(s,Math.sqrt(Math.max(l6*l6-(s/2)*(s/2),0.25)),{sLab:fmt(s)+" cm",lLab:fmt(l6)+" cm"});
   return q;
 });
 
@@ -509,14 +509,14 @@ E("u1-sa-unknown",1,["5.3"],2,"gen",function(){
     var r=ri(3,9),h=ri(4,14),SA=u1r1(2*Math.PI*r*(r+h));
     var q=numq("A closed cylinder has radius "+r+" cm and total surface area "+fmt(SA)+" square centimetres. Determine its height. Give your answer to the nearest tenth, in centimetres.",h,0.11,
       "Substitute into the surface area formula and solve for the height: \\[ \\begin{aligned} 2\\pi r(r + h) &= "+fmt(SA)+" \\\\ r + h &\\approx \\frac{"+fmt(SA)+"}{2\\pi("+r+")} \\\\ h &\\approx "+h+" \\end{aligned} \\] So the height is <b>"+h+" centimetres</b>.",{mode:mode,r:r,shape:"cylinder"});
-    q.figure=u1figCyl(r,h,fmt(r)+" cm","?");
+    q.figure=cylinderSVG(r,h,fmt(r)+" cm","?");
     return q;
   }
   if(mode===2){
     var w=ri(3,9),h2=ri(3,9),l=ri(4,14),SA2=2*(l*w+l*h2+w*h2);
     var q=numq("A closed rectangular box has width "+w+" cm, height "+h2+" cm and total surface area "+SA2+" square centimetres. Determine its length. Give your answer to the nearest tenth, in centimetres.",l,0.11,
       "Add the areas of the faces: two are l by w, two are l by h, and two are w by h. Collect the faces that involve l, halve both sides, and solve for l: \\[ \\begin{aligned} 2(l\\times w) + 2(l\\times h) + 2(w\\times h) &= "+SA2+" \\\\ l("+w+" + "+h2+") &= "+(SA2/2-w*h2)+" \\\\ l &= "+l+" \\end{aligned} \\] So the length is <b>"+l+" centimetres</b>.",{mode:mode,w:w,h:h2,shape:"prism"});
-    q.figure=u1figPrism(l,w,h2,"?",fmt(w)+" cm",fmt(h2)+" cm");
+    q.figure=rectangularPrismSVG(l,w,h2,"?",fmt(w)+" cm",fmt(h2)+" cm");
     return q;
   }
   if(mode===3){
@@ -525,13 +525,13 @@ E("u1-sa-unknown",1,["5.3"],2,"gen",function(){
     LA=u1r1(Math.PI*r3*l3);
     var q=numq("The lateral surface area of a cone is "+fmt(LA)+" square centimetres and its slant height is "+l3+" cm. Determine its radius. Give your answer to the nearest tenth, in centimetres.",r3,0.11,
       "The lateral area is pi times radius times slant height, so divide: \\[ \\begin{aligned} r &= \\frac{LA}{\\pi l} \\\\ &\\approx \\frac{"+fmt(LA)+"}{\\pi("+l3+")} \\\\ &\\approx "+r3+" \\end{aligned} \\] So the radius is <b>"+r3+" centimetres</b>.",{mode:mode,l:l3,shape:"cone"});
-    q.figure=u1figCone(r3,Math.sqrt(Math.max(l3*l3-r3*r3,0.25)),{rLab:"?",lLab:fmt(l3)+" cm"});
+    q.figure=coneSVG(r3,Math.sqrt(Math.max(l3*l3-r3*r3,0.25)),{rLab:"?",lLab:fmt(l3)+" cm"});
     return q;
   }
   var s=ri(4,12),l4=ri(5,14),SA4=s*s+2*s*l4;
   var q=numq("A square based pyramid has base side "+s+" cm and total surface area "+SA4+" square centimetres. Determine its slant height. Give your answer to the nearest tenth, in centimetres.",l4,0.11,
     "Subtract the base area, then divide by twice the base side: \\[ \\begin{aligned} 2sl &= "+SA4+" - "+s+"^2 \\\\ l &= \\frac{"+(SA4-s*s)+"}{2("+s+")} \\\\ &= "+l4+" \\end{aligned} \\] So the slant height is <b>"+l4+" centimetres</b>.",{mode:mode,s:s,shape:"pyramid"});
-  q.figure=u1figPyr(s,Math.sqrt(Math.max(l4*l4-(s/2)*(s/2),0.25)),{sLab:fmt(s)+" cm",lLab:"?"});
+  q.figure=squarePyramidSVG(s,Math.sqrt(Math.max(l4*l4-(s/2)*(s/2),0.25)),{sLab:fmt(s)+" cm",lLab:"?"});
   return q;
 });
 
@@ -542,34 +542,34 @@ E("u1-vol-basic",1,["5.4"],2,"gen",function(){
     var r=ri(3,10),h=ri(5,16),ans=u1r1(Math.PI*r*r*h);
     var q=numq("A cylindrical water tank has radius "+r+" cm and height "+h+" cm. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans,0.11,
       "The volume of a cylinder is the area of its base times its height, \\(V = A_b \\times h\\). First find the base area: \\[ \\begin{aligned} A_b &= \\pi r^2 = \\pi("+r+")^2 \\\\ V &= A_b \\times h = \\pi("+r+")^2("+h+") \\\\ &\\approx "+fmt(ans)+" \\end{aligned} \\] So the volume is <b>"+fmt(ans)+" cubic centimetres</b>.",{mode:mode,r:r,h:h,shape:"cylinder"});
-    q.figure=u1figCyl(r,h,fmt(r)+" cm",fmt(h)+" cm");
+    q.figure=cylinderSVG(r,h,fmt(r)+" cm",fmt(h)+" cm");
     return q;
   }
   if(mode===2){
     var r2=ri(3,9),h2=pick([6,9,12,15]),ans2=u1r1(Math.PI*r2*r2*h2/3);
     var q=numq("A cone shaped pile of sand has radius "+r2+" cm and height "+h2+" cm. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans2,0.11,
       "The volume of a cone is one third of the area of its base times its height. First find the base area: \\[ \\begin{aligned} A_b &= \\pi r^2 = \\pi("+r2+")^2 \\\\ V &= \\frac{1}{3} A_b \\times h = \\frac{1}{3}\\pi("+r2+")^2("+h2+") \\\\ &\\approx "+fmt(ans2)+" \\end{aligned} \\] So the volume is <b>"+fmt(ans2)+" cubic centimetres</b>.",{mode:mode,r:r2,h:h2,shape:"cone"});
-    q.figure=u1figCone(r2,h2,{rLab:fmt(r2)+" cm",hLab:fmt(h2)+" cm"});
+    q.figure=coneSVG(r2,h2,{rLab:fmt(r2)+" cm",hLab:fmt(h2)+" cm"});
     return q;
   }
   if(mode===3){
     var a=ri(3,14),b=ri(3,12),c=ri(3,12),ans3=a*b*c;
     var q=numq("A rectangular storage crate has length "+a+" cm, width "+b+" cm and height "+c+" cm. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans3,0.11,
       "The volume of a prism is the area of its base times its height, \\(V = A_b \\times h\\). First find the base area: \\[ \\begin{aligned} A_b &= l \\times w = "+a+" \\times "+b+" = "+(a*b)+" \\\\ V &= A_b \\times h = "+(a*b)+" \\times "+c+" \\\\ &= "+ans3+" \\end{aligned} \\] So the volume is <b>"+ans3+" cubic centimetres</b>.",{mode:mode,a:a,b:b,c:c,shape:"prism"});
-    q.figure=u1figPrism(a,b,c,fmt(a)+" cm",fmt(b)+" cm",fmt(c)+" cm");
+    q.figure=rectangularPrismSVG(a,b,c,fmt(a)+" cm",fmt(b)+" cm",fmt(c)+" cm");
     return q;
   }
   if(mode===4){
     var tb=pick([4,6,8,10,12]),th=pick([3,4,5,6]),L=ri(5,14),ans4=(tb*th/2)*L;
     var q=numq("A tent is a triangular prism. Its triangular end has base "+tb+" cm and height "+th+" cm, and the prism is "+L+" cm long. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans4,0.11,
       "The volume of a prism is the area of its base times its length. The base is the triangular end: \\[ \\begin{aligned} A_b &= \\frac{1}{2}bh = \\frac{1}{2}("+tb+")("+th+") = "+(tb*th/2)+" \\\\ V &= A_b \\times L = "+(tb*th/2)+" \\times "+L+" \\\\ &= "+ans4+" \\end{aligned} \\] So the volume is <b>"+fmt(ans4)+" cubic centimetres</b>.",{mode:mode,tb:tb,th:th,L:L,shape:"triangular prism"});
-    q.figure=u1figTriPrism(tb,th,L,fmt(tb)+" cm",fmt(th)+" cm",fmt(L)+" cm");
+    q.figure=triangularPrismSVG(tb,th,L,fmt(tb)+" cm",fmt(th)+" cm",fmt(L)+" cm");
     return q;
   }
   var s=ri(4,12),h5=pick([3,6,9,12]),ans5=s*s*h5/3;
   var q=numq("A square based pyramid ornament has base side "+s+" cm and height "+h5+" cm. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans5,0.11,
     "The volume of a pyramid is one third of the area of its base times its height. First find the base area: \\[ \\begin{aligned} A_b &= s^2 = "+s+"^2 = "+(s*s)+" \\\\ V &= \\frac{1}{3} A_b \\times h = \\frac{1}{3}("+s+")^2("+h5+") \\\\ &= "+ans5+" \\end{aligned} \\] So the volume is <b>"+fmt(ans5)+" cubic centimetres</b>.",{mode:mode,s:s,h:h5,shape:"pyramid"});
-  q.figure=u1figPyr(s,h5,{sLab:fmt(s)+" cm",hLab:fmt(h5)+" cm"});
+  q.figure=squarePyramidSVG(s,h5,{sLab:fmt(s)+" cm",hLab:fmt(h5)+" cm"});
   return q;
 });
 
@@ -608,35 +608,35 @@ E("u1-vol-unknown",1,["5.6"],2,"gen",function(){
     var r=ri(3,9),h=ri(4,14),V=u1r1(Math.PI*r*r*h);
     var q=numq("A cylinder has radius "+r+" cm and volume "+fmt(V)+" cubic centimetres. Determine its height. Give your answer to the nearest tenth, in centimetres.",h,0.11,
       "Substitute the known values into \\(V = A_b \\times h\\), where the base area is \\(A_b = \\pi r^2\\), and solve for the height: \\[ \\begin{aligned} "+fmt(V)+" &= \\pi("+r+")^2 \\times h \\\\ h &\\approx \\frac{"+fmt(V)+"}{\\pi("+r+")^2} \\\\ &\\approx "+h+" \\end{aligned} \\] So the height is <b>"+h+" centimetres</b>.",{mode:mode,r:r,shape:"cylinder"});
-    q.figure=u1figCyl(r,h,fmt(r)+" cm","?");
+    q.figure=cylinderSVG(r,h,fmt(r)+" cm","?");
     return q;
   }
   if(mode===2){
     var r2=ri(3,10),h2=ri(4,12),V2=u1r1(Math.PI*r2*r2*h2);
     var q=numq("A cylinder has height "+h2+" cm and volume "+fmt(V2)+" cubic centimetres. Determine its radius. Give your answer to the nearest tenth, in centimetres.",r2,0.11,
       "Substitute the known values into the volume formula \\(V = \\pi r^2 h\\) and solve for the radius: \\[ \\begin{aligned} "+fmt(V2)+" &= \\pi r^2 \\times "+h2+" \\\\ r^2 &\\approx \\frac{"+fmt(V2)+"}{\\pi \\times "+h2+"} \\\\ r &\\approx "+r2+" \\end{aligned} \\] So the radius is <b>"+r2+" centimetres</b>.",{mode:mode,h:h2,shape:"cylinder"});
-    q.figure=u1figCyl(r2,h2,"?",fmt(h2)+" cm");
+    q.figure=cylinderSVG(r2,h2,"?",fmt(h2)+" cm");
     return q;
   }
   if(mode===3){
     var r3=ri(3,9),h3=ri(4,15),V3=u1r1(Math.PI*r3*r3*h3/3);
     var q=numq("A cone has radius "+r3+" cm and volume "+fmt(V3)+" cubic centimetres. Determine its height. Give your answer to the nearest tenth, in centimetres.",h3,0.11,
       "Substitute the known values into \\(V = \\frac{1}{3} A_b \\times h\\), where the base area is \\(A_b = \\pi r^2\\), and solve for the height: \\[ \\begin{aligned} "+fmt(V3)+" &= \\frac{1}{3} \\times \\pi("+r3+")^2 \\times h \\\\ h &\\approx \\frac{3 \\times "+fmt(V3)+"}{\\pi("+r3+")^2} \\\\ &\\approx "+h3+" \\end{aligned} \\] So the height is <b>"+h3+" centimetres</b>.",{mode:mode,r:r3,shape:"cone"});
-    q.figure=u1figCone(r3,h3,{rLab:fmt(r3)+" cm",hLab:"?"});
+    q.figure=coneSVG(r3,h3,{rLab:fmt(r3)+" cm",hLab:"?"});
     return q;
   }
   if(mode===4){
     var a=ri(3,10),b=ri(3,10),c=ri(3,12),V4=a*b*c;
     var q=numq("A rectangular box has length "+a+" cm, width "+b+" cm and volume "+V4+" cubic centimetres. Determine its height. Give your answer to the nearest tenth, in centimetres.",c,0.11,
       "First find the area of the base, \\(A_b = "+a+" \\times "+b+" = "+(a*b)+"\\). Substitute the known values into \\(V = A_b \\times h\\) and solve for the height: \\[ \\begin{aligned} "+V4+" &= "+(a*b)+" \\times h \\\\ h &= \\frac{"+V4+"}{"+(a*b)+"} = "+c+" \\end{aligned} \\] So the height is <b>"+c+" centimetres</b>.",{mode:mode,a:a,b:b,shape:"prism"});
-    q.figure=u1figPrism(a,b,c,fmt(a)+" cm",fmt(b)+" cm","?");
+    q.figure=rectangularPrismSVG(a,b,c,fmt(a)+" cm",fmt(b)+" cm","?");
     return q;
   }
   var s=ri(3,9),h5=ri(3,12),V5=s*s*h5/3;
   if(V5!==Math.floor(V5)){h5=h5*3; V5=s*s*h5/3;}
   var q=numq("A square based pyramid has base side "+s+" cm and volume "+fmt(V5)+" cubic centimetres. Determine its height. Give your answer to the nearest tenth, in centimetres.",h5,0.11,
     "First find the area of the base, \\(A_b = "+s+"^2 = "+(s*s)+"\\). Substitute the known values into \\(V = \\frac{1}{3} A_b \\times h\\) and solve for the height: \\[ \\begin{aligned} "+fmt(V5)+" &= \\frac{1}{3} \\times "+(s*s)+" \\times h \\\\ h &= \\frac{3 \\times "+fmt(V5)+"}{"+(s*s)+"} = "+h5+" \\end{aligned} \\] So the height is <b>"+h5+" centimetres</b>.",{mode:mode,s:s,shape:"pyramid"});
-  q.figure=u1figPyr(s,h5,{sLab:fmt(s)+" cm",hLab:"?"});
+  q.figure=squarePyramidSVG(s,h5,{sLab:fmt(s)+" cm",hLab:"?"});
   return q;
 });
 
@@ -655,41 +655,41 @@ E("u1-sphere",1,["5.7","5.8"],2,"gen",function(){
     var ans=u1r1(4*Math.PI*r*r);
     var q=numq("A "+prof.name+" has radius "+r+" cm. Determine its surface area. Give your answer to the nearest tenth, in square centimetres.",ans,0.11,
       "The surface area of a sphere is four pi times radius squared: \\[ \\begin{aligned} SA &= 4\\pi r^2 \\\\ &= 4\\pi("+r+")^2 \\\\ &\\approx "+fmt(ans)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans)+" square centimetres</b>.",{mode:mode,r:r,prof:prof.name});
-    q.figure=u1figSphere(fmt(r)+" cm",null);
+    q.figure=sphereSVG(fmt(r)+" cm",null);
     return q;
   }
   if(mode===2){
     var ans2=u1r1(4*Math.PI*r*r*r/3);
     var q=numq("A "+prof.name+" has radius "+r+" cm. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans2,0.11,
       "The volume of a sphere is four thirds pi times radius cubed: \\[ \\begin{aligned} V &= \\frac{4}{3}\\pi r^3 \\\\ &= \\frac{4}{3}\\pi("+r+")^3 \\\\ &\\approx "+fmt(ans2)+" \\end{aligned} \\] So the volume is <b>"+fmt(ans2)+" cubic centimetres</b>.",{mode:mode,r:r,prof:prof.name});
-    q.figure=u1figSphere(fmt(r)+" cm",null);
+    q.figure=sphereSVG(fmt(r)+" cm",null);
     return q;
   }
   if(mode===3){
     var d=r*2,ans3=u1r1(4*Math.PI*r*r);
     var q=numq("A "+prof.name+" has diameter "+d+" cm. Determine its surface area. Give your answer to the nearest tenth, in square centimetres.",ans3,0.11,
       "Halve the diameter to get the radius, then use the sphere formula: \\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r+" \\\\ SA &= 4\\pi("+r+")^2 \\\\ &\\approx "+fmt(ans3)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans3)+" square centimetres</b>.",{mode:mode,r:r,prof:prof.name});
-    q.figure=u1figSphere(null,fmt(d)+" cm");
+    q.figure=sphereSVG(null,fmt(d)+" cm");
     return q;
   }
   if(mode===4){
     var d4=r*2,ans4=u1r1(4*Math.PI*r*r*r/3);
     var q=numq("A "+prof.name+" has diameter "+d4+" cm. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans4,0.11,
       "Halve the diameter to get the radius, then use the sphere formula: \\[ \\begin{aligned} r &= "+d4+" \\div 2 = "+r+" \\\\ V &= \\frac{4}{3}\\pi("+r+")^3 \\\\ &\\approx "+fmt(ans4)+" \\end{aligned} \\] So the volume is <b>"+fmt(ans4)+" cubic centimetres</b>.",{mode:mode,r:r,prof:prof.name});
-    q.figure=u1figSphere(null,fmt(d4)+" cm");
+    q.figure=sphereSVG(null,fmt(d4)+" cm");
     return q;
   }
   if(mode===5){
     var SA5=u1r1(4*Math.PI*r*r);
     var q=numq("A sphere has surface area "+fmt(SA5)+" square centimetres. Determine its radius. Give your answer to the nearest tenth, in centimetres.",r,0.11,
       "Substitute the known value into the surface area formula \\(SA = 4\\pi r^2\\) and solve for the radius: \\[ \\begin{aligned} "+fmt(SA5)+" &= 4\\pi r^2 \\\\ r^2 &\\approx \\frac{"+fmt(SA5)+"}{4\\pi} \\\\ r &\\approx "+r+" \\end{aligned} \\] So the radius is <b>"+r+" centimetres</b>.",{mode:mode,r:r,prof:prof.name});
-    q.figure=u1figSphere("?",null);
+    q.figure=sphereSVG("?",null);
     return q;
   }
   var SA6=u1r1(4*Math.PI*r*r);
   var q=numq("A sphere has surface area "+fmt(SA6)+" square centimetres. Determine its diameter. Give your answer to the nearest tenth, in centimetres.",r*2,0.11,
     "Substitute the known value into the surface area formula \\(SA = 4\\pi r^2\\) and solve for the radius, then double it: \\[ \\begin{aligned} "+fmt(SA6)+" &= 4\\pi r^2 \\\\ r^2 &\\approx \\frac{"+fmt(SA6)+"}{4\\pi} \\\\ r &\\approx "+r+" \\\\ d &= 2 \\times "+r+" = "+(r*2)+" \\end{aligned} \\] So the diameter is <b>"+(r*2)+" centimetres</b>.",{mode:mode,r:r,prof:prof.name});
-  q.figure=u1figSphere(null,"?");
+  q.figure=sphereSVG(null,"?");
   return q;
 });
 
@@ -784,7 +784,7 @@ E("u1-composite-sa",1,["5.9"],2,"gen",function(){
     var r3=ri(3,9),h3=ri(5,13),ans3=u1r1(Math.PI*r3*r3+2*Math.PI*r3*h3);
     var q=numq("An open top cylindrical bin has radius "+r3+" cm and height "+h3+" cm. Sheet metal is used for the bottom and the curved side only. Determine the area of sheet metal used. Give your answer to the nearest tenth, in square centimetres.",ans3,0.11,
       "Count the circular bottom plus the curved side. There is no lid, so no top circle is counted: \\[ \\begin{aligned} SA &= \\pi r^2 + 2\\pi r h \\\\ &= \\pi("+r3+")^2 + 2\\pi("+r3+")("+h3+") \\\\ &\\approx "+fmt(ans3)+" \\end{aligned} \\] So the area used is <b>"+fmt(ans3)+" square centimetres</b>.",{mode:mode,r:r3,h:h3,shape:"cylinder"});
-    q.figure=u1figCyl(r3,h3,fmt(r3)+" cm",fmt(h3)+" cm");
+    q.figure=cylinderSVG(r3,h3,fmt(r3)+" cm",fmt(h3)+" cm");
     return q;
   }
   var r4=ri(3,8),h4=ri(5,12),l4=r4+ri(3,7),ans4=u1r1(Math.PI*r4*r4+2*Math.PI*r4*h4+Math.PI*r4*l4);
@@ -802,21 +802,21 @@ E("u1-sketch-solid",1,["5.1","5.2"],2,"gen",function(){
     var r=ri(3,10),h=ri(5,15),ans=u1r1(2*Math.PI*r*(r+h));
     var q=numq("A sketch shows the net of a solid: two congruent circles of radius "+r+" cm and one rectangle. The rectangle has height "+h+" cm, and its long side wraps exactly around each circle. Determine the total surface area of the solid the net folds into. Give your answer to the nearest tenth, in square centimetres.",ans,0.11,
       "The sketch folds into a closed cylinder: the two circles are its ends and the rectangle wraps around to form the curved wall, its long side being the circumference \\(2\\pi r\\). Work through the model, then the algebra: the surface area is the two circles plus the curved rectangle: \\[ \\begin{aligned} SA &= 2\\pi r^2 + 2\\pi r h \\\\ &= 2\\pi("+r+")^2 + 2\\pi("+r+")("+h+") \\\\ &\\approx "+fmt(ans)+" \\end{aligned} \\] So the total surface area is <b>"+fmt(ans)+" square centimetres</b>.",{mode:mode,r:r,h:h,shape:"cylinder"});
-    q.figure=u1figCyl(r,h,fmt(r)+" cm",fmt(h)+" cm");
+    q.figure=cylinderSVG(r,h,fmt(r)+" cm",fmt(h)+" cm");
     return q;
   }
   if(mode===2){
     var a=ri(3,12),b=ri(3,12),c=ri(3,12),ans2=2*(a*b+a*c+b*c);
     var q=numq("A sketch shows the net of a solid: six rectangles in three congruent pairs. The pairs measure "+a+" cm by "+b+" cm, "+a+" cm by "+c+" cm, and "+b+" cm by "+c+" cm. Determine the total surface area of the solid the net folds into. Give your answer to the nearest tenth, in square centimetres.",ans2,0.11,
       "The sketch folds into a closed rectangular prism. Work through the model face by face, grouping the congruent faces, then add. The two "+a+" by "+b+" faces have area \\[ 2 \\times ("+a+" \\times "+b+") = "+(2*a*b)+" \\] The two "+a+" by "+c+" faces have area \\[ 2 \\times ("+a+" \\times "+c+") = "+(2*a*c)+" \\] The two "+b+" by "+c+" faces have area \\[ 2 \\times ("+b+" \\times "+c+") = "+(2*b*c)+" \\] Adding the faces: \\[ SA = "+(2*a*b)+" + "+(2*a*c)+" + "+(2*b*c)+" = "+ans2+" \\] So the total surface area is <b>"+ans2+" square centimetres</b>.",{mode:mode,a:a,b:b,c:c,shape:"prism"});
-    q.figure=u1figPrism(a,b,c,fmt(a)+" cm",fmt(b)+" cm",fmt(c)+" cm");
+    q.figure=rectangularPrismSVG(a,b,c,fmt(a)+" cm",fmt(b)+" cm",fmt(c)+" cm");
     return q;
   }
   var s=ri(4,12),l=ri(5,14); if(l<=s/2)l=s+2;
   var ans3=s*s+2*s*l;
   var q=numq("A sketch shows the net of a solid: one square of side "+s+" cm with a triangle attached to each of its four sides. Each triangle has base "+s+" cm and height "+l+" cm. Determine the total surface area of the solid the net folds into. Give your answer to the nearest tenth, in square centimetres.",ans3,0.11,
     "The sketch folds into a square based pyramid: the square is its base and the four triangles fold up to meet at the apex, each triangle's height becoming the slant height. Work through the model face by face, then the algebra. The square base has area \\[ "+s+"^2 = "+(s*s)+" \\] The four congruent triangles have area \\[ 4 \\times \\frac{1}{2}("+s+")("+l+") = "+(2*s*l)+" \\] Adding the faces: \\[ SA = "+(s*s)+" + "+(2*s*l)+" = "+ans3+" \\] So the total surface area is <b>"+ans3+" square centimetres</b>.",{mode:mode,s:s,l:l,shape:"pyramid"});
-  q.figure=u1figPyr(s,Math.sqrt(Math.max(l*l-(s/2)*(s/2),0.25)),{sLab:fmt(s)+" cm",lLab:fmt(l)+" cm"});
+  q.figure=squarePyramidSVG(s,Math.sqrt(Math.max(l*l-(s/2)*(s/2),0.25)),{sLab:fmt(s)+" cm",lLab:fmt(l)+" cm"});
   return q;
 });
 
@@ -863,20 +863,20 @@ E("u1-vol-unknown-2",1,["5.6"],2,"gen",function(){
     var r=ri(3,9),h=pick([3,6,9,12]),V=u1r1(Math.PI*r*r*h/3);
     var q=numq("A cone has height "+h+" cm and volume "+fmt(V)+" cubic centimetres. Determine its radius. Give your answer to the nearest tenth, in centimetres.",r,0.11,
       "Substitute the known values into \\(V = \\frac{1}{3} A_b \\times h\\), where the base area is \\(A_b = \\pi r^2\\), and solve for the radius: \\[ \\begin{aligned} "+fmt(V)+" &= \\frac{1}{3} \\times \\pi r^2 \\times "+h+" \\\\ r^2 &\\approx \\frac{3 \\times "+fmt(V)+"}{\\pi \\times "+h+"} \\\\ r &\\approx "+r+" \\end{aligned} \\] So the radius is <b>"+r+" centimetres</b>.",{mode:mode,h:h,shape:"cone"});
-    q.figure=u1figCone(r,h,{rLab:"?",hLab:fmt(h)+" cm"});
+    q.figure=coneSVG(r,h,{rLab:"?",hLab:fmt(h)+" cm"});
     return q;
   }
   if(mode===2){
     var tb=pick([4,6,8,10]),L=ri(5,12),th=ri(3,8),V2=(tb*th/2)*L;
     var q=numq("A triangular prism has volume "+fmt(V2)+" cubic centimetres. Its triangular end has base "+tb+" cm, and the prism is "+L+" cm long. Determine the height of the triangular end. Give your answer to the nearest tenth, in centimetres.",th,0.11,
       "The volume of a prism is the area of its base times its length, so first recover the area of the triangular end: \\[ \\begin{aligned} A_b &= \\frac{"+fmt(V2)+"}{"+L+"} = "+fmt(tb*th/2)+" \\\\ \\frac{1}{2} \\times "+tb+" \\times h &= "+fmt(tb*th/2)+" \\\\ h &= "+th+" \\end{aligned} \\] So the height of the triangular end is <b>"+th+" centimetres</b>.",{mode:mode,tb:tb,L:L,shape:"triangular prism"});
-    q.figure=u1figTriPrism(tb,th,L,fmt(tb)+" cm","?",fmt(L)+" cm");
+    q.figure=triangularPrismSVG(tb,th,L,fmt(tb)+" cm","?",fmt(L)+" cm");
     return q;
   }
   var s=ri(3,10),h3=pick([3,6,9]),V3=s*s*h3/3;
   var q=numq("A square based pyramid has height "+h3+" cm and volume "+V3+" cubic centimetres. Determine the side length of its base. Give your answer to the nearest tenth, in centimetres.",s,0.11,
     "Substitute the known values into \\(V = \\frac{1}{3} A_b \\times h\\) and solve first for the base area, then for the side: \\[ \\begin{aligned} "+V3+" &= \\frac{1}{3} \\times A_b \\times "+h3+" \\\\ A_b &= \\frac{3 \\times "+V3+"}{"+h3+"} = "+(s*s)+" \\\\ s &= \\sqrt{"+(s*s)+"} = "+s+" \\end{aligned} \\] So the base side is <b>"+s+" centimetres</b>.",{mode:mode,h:h3,shape:"pyramid"});
-  q.figure=u1figPyr(s,h3,{sLab:"?",hLab:fmt(h3)+" cm"});
+  q.figure=squarePyramidSVG(s,h3,{sLab:"?",hLab:fmt(h3)+" cm"});
   return q;
 });
 
@@ -895,20 +895,20 @@ E("u1-sphere-pair",1,["5.7","5.8"],2,"gen",function(){
     var ans=u1r1(4*Math.PI*r*r);
     var q=numq("The circumference of the great circle of a "+prof.name+" is \\("+(2*r)+"\\pi\\) cm. Determine the surface area of the sphere. Give your answer to the nearest tenth, in square centimetres.",ans,0.11,
       "The great circle has the same radius as the sphere, so first recover the radius from its circumference: \\[ \\begin{aligned} 2\\pi r &= "+(2*r)+"\\pi \\\\ r &= "+r+" \\\\ SA &= 4\\pi("+r+")^2 \\\\ &\\approx "+fmt(ans)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans)+" square centimetres</b>.",{mode:mode,r:r,prof:prof.name});
-    q.figure=u1figSphere("?",null);
+    q.figure=sphereSVG("?",null);
     return q;
   }
   if(mode===2){
     var ans2=u1r1(4*Math.PI*r*r*r/3);
     var q=numq("A "+prof.name+" has surface area \\("+(4*r*r)+"\\pi\\) square centimetres. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans2,0.11,
       "Substitute the known value into the surface area formula \\(SA = 4\\pi r^2\\) and solve for the radius first: \\[ \\begin{aligned} 4\\pi r^2 &= "+(4*r*r)+"\\pi \\\\ r^2 &= "+(r*r)+" \\\\ r &= "+r+" \\\\ V &= \\frac{4}{3}\\pi("+r+")^3 \\\\ &\\approx "+fmt(ans2)+" \\end{aligned} \\] So the volume is <b>"+fmt(ans2)+" cubic centimetres</b>.",{mode:mode,r:r,prof:prof.name});
-    q.figure=u1figSphere("?",null);
+    q.figure=sphereSVG("?",null);
     return q;
   }
   var r3=3*ri(Math.ceil(prof.lo/3),Math.floor(prof.hi/3)),Vc=4*r3*r3*r3/3,ans3=u1r1(4*Math.PI*r3*r3);
   var q=numq("A "+prof.name+" has volume \\("+Vc+"\\pi\\) cubic centimetres. Determine its surface area. Give your answer to the nearest tenth, in square centimetres.",ans3,0.11,
     "Substitute the known value into the volume formula \\(V = \\frac{4}{3}\\pi r^3\\) and solve for the radius first: \\[ \\begin{aligned} \\frac{4}{3}\\pi r^3 &= "+Vc+"\\pi \\\\ r^3 &= "+(r3*r3*r3)+" \\\\ r &= "+r3+" \\\\ SA &= 4\\pi("+r3+")^2 \\\\ &\\approx "+fmt(ans3)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans3)+" square centimetres</b>.",{mode:mode,r:r3,prof:prof.name});
-  q.figure=u1figSphere("?",null);
+  q.figure=sphereSVG("?",null);
   return q;
 });
 
@@ -1332,7 +1332,7 @@ E("u1-pk-area-circle", 1, ["5.2"], 2, "gen", function(){
       dsS,
       "\\[ \\begin{aligned} A &= "+FR("3.14 \\times "+rs+"^2","2")+" \\\\ &= "+fmtF(As,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(As,2)+" cm²</b>.",
       {mode:"semi", r:rs});
-    qS.figure=u4circleFig("r = "+rs+" cm","r");
+    qS.figure=circleSVG("r = "+rs+" cm","r");
     return qS;
   }
   if(modeA===0){
@@ -1349,7 +1349,7 @@ E("u1-pk-area-circle", 1, ["5.2"], 2, "gen", function(){
       ds,
       "\\[ \\begin{aligned} A &= \\pi r^2 \\\\ &= 3.14 \\times "+r+"^2 \\\\ &= "+fmtF(A,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(A,2)+" cm²</b>.",
       {mode:"r", r:r});
-    q.figure=u4circleFig("r = "+r+" cm","r");
+    q.figure=circleSVG("r = "+r+" cm","r");
     return q;
   }
   var d=2*ri(3,20), r2=d/2, A2=3.14*r2*r2;
@@ -1365,7 +1365,7 @@ E("u1-pk-area-circle", 1, ["5.2"], 2, "gen", function(){
     ds2,
     "\\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r2+" \\\\ A &= \\pi r^2 = 3.14 \\times "+r2+"^2 \\\\ &= "+fmtF(A2,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(A2,2)+" cm²</b>.",
     {mode:"d", d:d});
-  q2.figure=u4circleFig("d = "+d+" cm","d");
+  q2.figure=circleSVG("d = "+d+" cm","d");
   return q2;
 }, ["Area of a circle is pi times the radius squared.", "Start by making sure you have the radius; halve the diameter if that is what is given."]);
 E("u1-pk-circumference", 1, ["5.2"], 1, "gen", function(){
@@ -1383,7 +1383,7 @@ E("u1-pk-circumference", 1, ["5.2"], 1, "gen", function(){
       ds,
       "\\[ \\begin{aligned} C &= \\pi d \\\\ &= 3.14 \\times "+d+" \\\\ &= "+fmtF(C,2)+" \\text{ cm} \\end{aligned} \\] The answer is <b>"+fmtF(C,2)+" cm</b>.",
       {mode:"d", d:d});
-    q.figure=u4circleFig("d = "+d+" cm","d");
+    q.figure=circleSVG("d = "+d+" cm","d");
     return q;
   }
   var r=ri(2,25), C2=2*3.14*r;
@@ -1399,7 +1399,7 @@ E("u1-pk-circumference", 1, ["5.2"], 1, "gen", function(){
     ds2,
     "\\[ \\begin{aligned} C &= 2\\pi r \\\\ &= 2 \\times 3.14 \\times "+r+" \\\\ &= "+fmtF(C2,2)+" \\text{ cm} \\end{aligned} \\] The answer is <b>"+fmtF(C2,2)+" cm</b>.",
     {mode:"r", r:r});
-  q2.figure=u4circleFig("r = "+r+" cm","r");
+  q2.figure=circleSVG("r = "+r+" cm","r");
   return q2;
 }, ["Circumference is pi times the diameter, or two times pi times the radius.", "Start by deciding whether the diagram gives you the radius or the diameter."]);
 E("u1-pk-pythag-model", 1, ["5.3"], 1, "gen", function(){
@@ -1417,7 +1417,7 @@ E("u1-pk-pythag-model", 1, ["5.3"], 1, "gen", function(){
   var q=mcq("A right triangle has legs of "+a+" "+punit+" and "+b+" "+punit+" and a hypotenuse of "+c+" "+punit+", as shown. Which equation models the Pythagorean theorem for this triangle?", {t:correct, fb:"Yes: the squares of the two legs add to the square of the hypotenuse."}, opts,
     "The theorem says the squares of the legs add to the square of the hypotenuse: \\[ \\begin{aligned} "+a+"^{2} + "+b+"^{2} &= "+(a*a)+" + "+(b*b)+" \\\\ &= "+(c*c)+" \\\\ &= "+c+"^{2} \\end{aligned} \\] The modelling equation is <b>\\("+a+"^{2} + "+b+"^{2} = "+c+"^{2}\\)</b>.",
     {a:a, b:b, c:c});
-  q.figure=u1triFig(c,b,a,c+" "+punit,b+" "+punit,a+" "+punit);
+  q.figure=triSVG(c,b,a,{L:["A","B","C"],side:[c+" "+punit,b+" "+punit,a+" "+punit]});
   return q;
 }, ["The hypotenuse is the longest side, opposite the right angle.", "Square each leg, add them, and set the sum equal to the hypotenuse squared."]);
 E("u1-pk-frac-context", 1, ["6.2"], 1, "gen", function () {

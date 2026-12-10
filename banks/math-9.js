@@ -3458,29 +3458,6 @@ function u5line(k, closed, dir) {
   s += '<circle cx="' + X(k) + '" cy="' + cy + '" r="6" fill="' + (closed ? FIG_INK : "#ffffff") + '" stroke="' + FIG_INK + '" stroke-width="2"/>';
   return s + '</svg>';
 }
-function u5balance(a, b, c) {
-  var W = 340, H = 178, panY = 118;
-  var s = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Balance model">';
-  s += '<line x1="18" y1="34" x2="322" y2="34" stroke="' + FIG_INK + '" stroke-width="3"/>';
-  s += '<polygon points="170,34 156,66 184,66" fill="' + FIG_SHADE + '" stroke="' + FIG_INK + '" stroke-width="1.5"/>';
-  s += '<rect x="160" y="66" width="20" height="8" fill="' + FIG_INK + '"/>';
-  function pan(cx, nx, nu) {
-    var w = nx * 27 + nu * 17, x = cx - w / 2, out = "";
-    out += '<line x1="' + cx + '" y1="34" x2="' + (cx - 62) + '" y2="' + panY + '" stroke="' + FIG_INK + '" stroke-width="1.5"/>';
-    out += '<line x1="' + cx + '" y1="34" x2="' + (cx + 62) + '" y2="' + panY + '" stroke="' + FIG_INK + '" stroke-width="1.5"/>';
-    out += '<line x1="' + (cx - 72) + '" y1="' + panY + '" x2="' + (cx + 72) + '" y2="' + panY + '" stroke="' + FIG_INK + '" stroke-width="3"/>';
-    var bx = x;
-    for (var i = 0; i < nx; i++) { out += '<rect x="' + fmt(bx, 1) + '" y="' + (panY - 26) + '" width="24" height="26" fill="' + FIG_SHADE + '" stroke="' + FIG_INK + '" stroke-width="1.5"/><text x="' + fmt(bx + 12, 1) + '" y="' + (panY - 13) + '" font-size="13" fill="' + FIG_INK + '" text-anchor="middle" dominant-baseline="central">x</text>'; bx += 27; }
-    for (var j = 0; j < nu; j++) { out += '<rect x="' + fmt(bx, 1) + '" y="' + (panY - 16) + '" width="14" height="16" fill="#ffffff" stroke="' + FIG_INK + '" stroke-width="1.5"/><text x="' + fmt(bx + 7, 1) + '" y="' + (panY - 8) + '" font-size="12" fill="' + FIG_INK + '" text-anchor="middle" dominant-baseline="central">1</text>'; bx += 17; }
-    return out;
-  }
-  s += pan(85, a, b);
-  s += pan(255, 0, c);
-  s += '<text x="85" y="140" font-size="12" fill="' + FIG_INK + '" text-anchor="middle">left pan</text>';
-  s += '<text x="255" y="140" font-size="12" fill="' + FIG_INK + '" text-anchor="middle">right pan</text>';
-  s += '<text x="170" y="164" font-size="12" fill="' + FIG_INK + '" text-anchor="middle">The pans balance, so the two sides are equal.</text>';
-  return s + '</svg>';
-}
 
 // 1. L1, 8.17: balance model shows an equation.
 E("u5-balance-model", 5, ["8.17"], 1, "gen", function () {
@@ -3497,7 +3474,7 @@ E("u5-balance-model", 5, ["8.17"], 1, "gen", function () {
   var ds = u5pick3(corr, cands);
   var sol = "Count the blocks on each pan: \\[ \\begin{aligned} \\text{left pan} &= " + fmt(a) + " \\text{ x blocks} + " + fmt(b) + " \\text{ unit blocks} \\\\ \\text{right pan} &= " + fmt(c) + " \\text{ unit blocks} \\end{aligned} \\] The pans balance, so the model shows <b>" + corr + "</b>.";
   var q = mcq("The diagram shows a balance model. Each large block is labelled x and each small block is labelled 1. The pans balance. Which equation does the model show?", { t: corr, fb: "Correct: the left pan gives the x terms and units, and the right pan gives the total." }, ds, sol, { mode: "balance", a: a, b: b, c: c });
-  q.figure = u5balance(a, b, c);
+  q.figure = balanceSVG(a, b, c);
   return q;
 }, ["Count the blocks on the left pan first: x blocks give the x term, small blocks give the constant.", "The left pan is one side of the equation and the right pan is the other side."]);
 
@@ -4130,36 +4107,6 @@ function u6pick3(corr, cands) {
   }
   return out.length === 3 ? out : null;
 }
-function u6graph(o) {
-  var W = 360, H = 302, x0 = 56, y0 = 256, x1 = 338, y1 = 28;
-  var sx = (x1 - x0) / o.xmax, sy = (y0 - y1) / o.ymax;
-  function X(v) { return fmt(x0 + v * sx, 1); }
-  function Y(v) { return fmt(y0 - v * sy, 1); }
-  var xs = o.xstep || (o.xmax <= 10 ? 1 : 2);
-  var ys = o.ystep || (o.ymax <= 12 ? 1 : (o.ymax <= 26 ? 2 : 5));
-  var s = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Graph of a linear relation">';
-  var g;
-  for (g = xs; g < o.xmax; g += xs) s += '<line x1="' + X(g) + '" y1="' + y1 + '" x2="' + X(g) + '" y2="' + y0 + '" stroke="#dce8df" stroke-width="1"/>';
-  for (g = ys; g < o.ymax; g += ys) s += '<line x1="' + x0 + '" y1="' + Y(g) + '" x2="' + x1 + '" y2="' + Y(g) + '" stroke="#dce8df" stroke-width="1"/>';
-  (o.lines || []).forEach(function (L) {
-    var pts = L.pts.map(function (p) { return X(p[0]) + "," + Y(p[1]); }).join(" ");
-    s += '<polyline points="' + pts + '" fill="none" stroke="' + (L.col || FIG_INK) + '" stroke-width="' + (L.w || 2.5) + '"' + (L.dash ? ' stroke-dasharray="7 5"' : "") + '/>';
-    if (L.lab) { var lp = L.pts[L.pts.length - 1]; s += '<text x="' + fmt(x0 + lp[0] * sx - 4, 1) + '" y="' + fmt(y0 - lp[1] * sy - 10, 1) + '" font-size="12" font-weight="bold" fill="' + (L.col || FIG_INK) + '" text-anchor="end">' + L.lab + '</text>'; }
-  });
-  (o.points || []).forEach(function (P) {
-    s += '<circle cx="' + X(P.x) + '" cy="' + Y(P.y) + '" r="3.5" fill="' + (P.col || FIG_ACC) + '"/>';
-    if (P.lab) s += '<text x="' + fmt(x0 + P.x * sx + 8, 1) + '" y="' + fmt(y0 - P.y * sy - 8, 1) + '" font-size="12" fill="' + FIG_INK + '">' + P.lab + '</text>';
-  });
-  s += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x1 + '" y2="' + y0 + '" stroke="' + FIG_INK + '" stroke-width="2"/>';
-  s += '<polygon points="' + x1 + ',' + y0 + ' ' + (x1 - 9) + ',' + (y0 - 4) + ' ' + (x1 - 9) + ',' + (y0 + 4) + '" fill="' + FIG_INK + '"/>';
-  s += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x0 + '" y2="' + y1 + '" stroke="' + FIG_INK + '" stroke-width="2"/>';
-  s += '<polygon points="' + x0 + ',' + y1 + ' ' + (x0 - 4) + ',' + (y1 + 9) + ' ' + (x0 + 4) + ',' + (y1 + 9) + '" fill="' + FIG_INK + '"/>';
-  for (g = 0; g <= o.xmax; g += xs) s += '<line x1="' + X(g) + '" y1="' + y0 + '" x2="' + X(g) + '" y2="' + (y0 + 5) + '" stroke="' + FIG_INK + '" stroke-width="1.5"/><text x="' + X(g) + '" y="' + (y0 + 20) + '" font-size="12" fill="' + FIG_INK + '" text-anchor="middle">' + g + '</text>';
-  for (g = ys; g <= o.ymax; g += ys) s += '<line x1="' + (x0 - 5) + '" y1="' + Y(g) + '" x2="' + x0 + '" y2="' + Y(g) + '" stroke="' + FIG_INK + '" stroke-width="1.5"/><text x="' + (x0 - 10) + '" y="' + Y(g) + '" font-size="12" fill="' + FIG_INK + '" text-anchor="end" dominant-baseline="central">' + g + '</text>';
-  s += '<text x="' + x1 + '" y="' + (y0 + 38) + '" font-size="13" font-style="italic" fill="' + FIG_INK + '" text-anchor="end">' + (o.xlab || "x") + '</text>';
-  s += '<text x="' + fmt(x0 - 4, 1) + '" y="' + (y1 - 10) + '" font-size="13" font-style="italic" fill="' + FIG_INK + '" text-anchor="middle">' + (o.ylab || "y") + '</text>';
-  return s + '</svg>';
-}
 function u6stageFig(counts, item) {
   var sq = 15, gap = 3, per = 8, pad = 12, seg = 26;
   var widths = counts.map(function (c) { var cols = Math.min(per, c); return cols * (sq + gap) - gap; });
@@ -4395,7 +4342,7 @@ E("u6-graph-describe", 6, ["7.5"], 2, "gen", function () {
     var q = mcq("The graph shows a linear relation. The x-axis is measured in " + ctx.x + " and the y-axis in " + ctx.y + ". Which sentence describes the pattern in the graph?",
       { t: corr, fb: "Correct. The y-intercept is the start, and the rise per step is the step." }, ds, sol,
       { mode: "graph-describe", b: b, m: m, ctx: ctx.x });
-    q.figure = u6graph({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
+    q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
     return q;
   }
   var qf = mcq("The graph shows a linear relation. The x-axis is measured in hours and the y-axis in km. Which sentence describes the pattern in the graph?",
@@ -4408,7 +4355,7 @@ E("u6-graph-describe", 6, ["7.5"], 2, "gen", function () {
     "The line crosses the y-axis at 2 and rises by 1 per step, so the pattern is <b>It starts at 2 and increases by 1 each step.</b>",
     { mode: "graph-describe", b: 2, m: 1, ctx: "hours" });
   var ptsf = []; for (var k2 = 0; k2 <= 5; k2++) ptsf.push({ x: k2, y: 2 + k2 });
-  qf.figure = u6graph({ xmax: 5, ymax: 7, xlab: "hours", ylab: "km", lines: [{ pts: ptsf.map(function (p) { return [p.x, p.y]; }) }], points: ptsf });
+  qf.figure = relationGraphSVG({ xmax: 5, ymax: 7, xlab: "hours", ylab: "km", lines: [{ pts: ptsf.map(function (p) { return [p.x, p.y]; }) }], points: ptsf });
   return qf;
 }, ["The start value is where the line crosses the y-axis.", "Pick two neighbouring plotted points and find how much y rises from one to the next."]);
 
@@ -4436,7 +4383,7 @@ E("u6-graph-equation", 6, ["7.6"], 2, "gen", function () {
       { t: "\\(y = " + u6lin(m, -b, "x") + "\\)", fb: "That subtracts the start value. The line crosses the y-axis above zero, at " + fmt(b) + "." },
       { t: "\\(x = " + u6lin(m, b, "y") + "\\)", fb: "That exchanges the roles of x and y. On this graph, y depends on x." }
     ], sol, { mode: "graph-equation", b: b, m: m, ctx: ctx.x, xmax: xmax });
-  q.figure = u6graph({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
+  q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
   return q;
 }, ["Pick two points that the line passes through and test them in each equation.", "Start with the point where the line crosses the y-axis, then test a second point the same way."]);
 
@@ -4461,7 +4408,7 @@ E("u6-point-on-graph", 6, ["7.7"], 1, "gen", function () {
       if (!ds) continue;
       var sol = "Points on the line follow its pattern, starting at " + fmt(b) + " and rising by " + fmt(m) + " per step: \\[ \\begin{aligned} y(" + x0 + ") &= " + b + " + " + fmt(m) + "(" + x0 + ") \\\\ &= " + fmt(y0) + " \\end{aligned} \\] So a point on the graph is <b>" + corr + "</b>.";
       var q = mcq("Which point lies on the graph shown?", { t: corr, fb: "Correct. That point sits exactly on the line." }, ds, sol, { mode: "point-slope", b: b, m: m, x0: x0 });
-      q.figure = u6graph({ xmax: xmax, ymax: ymax, xlab: "x", ylab: "y", lines: [{ pts: [[0, b], [xmax, ymax]] }] });
+      q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: "x", ylab: "y", lines: [{ pts: [[0, b], [xmax, ymax]] }] });
       return q;
     }
   } else if (kind === "horiz") {
@@ -4477,7 +4424,7 @@ E("u6-point-on-graph", 6, ["7.7"], 1, "gen", function () {
     if (dsH) {
       var solH = "The graph is a horizontal line: \\[ \\begin{aligned} y &= " + fmt(c) + " \\end{aligned} \\] Every point on it has \\(y = " + fmt(c) + "\\), whatever its \\(x\\) value is. So a point on the graph is <b>" + corrH + "</b>.";
       var qH = mcq("Which point lies on the graph shown?", { t: corrH, fb: "Correct. Its y value is " + fmt(c) + ", like every point on the line." }, dsH, solH, { mode: "point-horiz", c: c, x0: x0 });
-      qH.figure = u6graph({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[0, c], [6, c]] }] });
+      qH.figure = relationGraphSVG({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[0, c], [6, c]] }] });
       return qH;
     }
   } else {
@@ -4493,7 +4440,7 @@ E("u6-point-on-graph", 6, ["7.7"], 1, "gen", function () {
     if (dsV) {
       var solV = "The graph is a vertical line: \\[ \\begin{aligned} x &= " + fmt(cv) + " \\end{aligned} \\] Every point on it has \\(x = " + fmt(cv) + "\\), whatever its \\(y\\) value is. So a point on the graph is <b>" + corrV + "</b>.";
       var qV = mcq("Which point lies on the graph shown?", { t: corrV, fb: "Correct. Its x value is " + fmt(cv) + ", like every point on the line." }, dsV, solV, { mode: "point-vert", c: cv, y0: y0v });
-      qV.figure = u6graph({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[cv, 0], [cv, 12]] }] });
+      qV.figure = relationGraphSVG({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[cv, 0], [cv, 12]] }] });
       return qV;
     }
   }
@@ -4505,7 +4452,7 @@ E("u6-point-on-graph", 6, ["7.7"], 1, "gen", function () {
     ],
     "The line starts at 1 and rises by 2 per step, so at x = 3, y = 7. A point on the graph is <b>(3, 7)</b>.",
     { mode: "point-slope", b: 1, m: 2, x0: 3 });
-  qf.figure = u6graph({ xmax: 6, ymax: 13, xlab: "x", ylab: "y", lines: [{ pts: [[0, 1], [6, 13]] }] });
+  qf.figure = relationGraphSVG({ xmax: 6, ymax: 13, xlab: "x", ylab: "y", lines: [{ pts: [[0, 1], [6, 13]] }] });
   return qf;
 }, ["For a sloped line, use its start and step to find the y value for a given x. For a flat or upright line, check which coordinate stays the same.", "First decide what kind of line it is: sloped, horizontal or vertical."]);
 
@@ -4523,7 +4470,7 @@ E("u6-interpolate-graph", 6, ["7.8"], 1, "gen", function () {
   var pts = []; for (var k = 0; k <= xmax; k++) pts.push({ x: k, y: b + m * k });
   var sol = "Read across from \\(x = " + xq + "\\) to the line, then down to the y-axis. The pattern starts at " + fmt(b) + " and steps by " + fmt(m) + ": \\[ \\begin{aligned} y &= " + b + " + " + fmt(m) + "(" + xq + ") \\\\ &= " + b + " + " + fmt(m * xq) + " \\\\ &= " + fmt(ans) + " \\end{aligned} \\] So the value at \\(x = " + xq + "\\) is <b>" + fmt(ans) + "</b>.";
   var q = numq(ctx.prompt + " " + ctx.ask.replace("XQ", xq), ans, 0.01, sol, { mode: "interpolate", b: b, m: m, xq: xq, ctx: ctx.xl + "/" + ctx.yl });
-  q.figure = u6graph({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
+  q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
   return q;
 }, ["Go across from the given x value to the line, then straight down to read the y value.", "You can also use the pattern: start value plus step times x."]);
 
@@ -4552,7 +4499,7 @@ E("u6-extrapolate-graph", 6, ["7.9"], 2, "gen", function () {
       { t: fmt(shortVal), fb: "That counts one step too few. Reaching x = " + xq + " takes " + xq + " steps of " + fmt(m) + " from the start, not " + (xq - 1) + " steps." },
       { t: fmt(oneStepVal), fb: "That is only the start value plus one step, the value at x = 1. The asked x is " + xq + ", so the step of " + fmt(m) + " must be applied " + xq + " times, not once." }
     ], sol, { mode: "extrapolate", b: b, m: m, xq: xq, ctx: ctx.xl + "/" + ctx.yl });
-  q.figure = u6graph({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
+  q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
   return q;
 }, ["The asked x value is past the end of the drawn graph, so work out the pattern and extend it.", "First get the start value and the step from the drawn part of the graph."]);
 
@@ -4590,7 +4537,7 @@ E("u6-two-plans-graph", 6, ["7.10"], 2, "gen", function () {
     sol = "Work out each plan's cost at " + u + " " + ctx.xu + ", then subtract: \\[ \\begin{aligned} \\text{Plan A} &= " + bA + " + " + fmt(mA) + "(" + u + ") = " + fmt(cA) + " \\\\ \\text{Plan B} &= " + bB + " + " + fmt(mB) + "(" + u + ") = " + fmt(cB) + " \\\\ \\text{difference} &= " + fmt(cA) + " - " + fmt(cB) + " = " + fmt(ans) + " \\end{aligned} \\] So Plan B is cheaper by <b>$" + fmt(ans) + "</b>.";
   }
   var q = numq(prompt, ans, 0.01, sol, { mode: "two-plans-" + mode, d: d, xs: xs, bA: bA, mA: mA, bB: bB, mB: mB, ctx: ctx.thing });
-  q.figure = u6graph({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [
+  q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [
     { pts: [[0, bA], [xmax, bA + mA * xmax]], col: FIG_INK, lab: "Plan A" },
     { pts: [[0, bB], [xmax, bB + mB * xmax]], col: FIG_ALT, dash: true, lab: "Plan B" }
   ] });
@@ -4635,25 +4582,6 @@ E("u6-pattern-large", 6, ["8.23"], 2, "gen", function () {
 }, ["Write the pattern as a first value plus a step taken once for each move to the next week.", "When solving for the week, undo the steps in reverse: subtract the first value, divide by the step, then add 1."]);
 
 // Unit 7: Similarity and Transformations (Math 9, NL). Entries only; helpers prefixed u7.
-function u7Grid(o) {
-  var cell = o.cell || 24, W = (o.xMax - o.xMin) * cell + 40, H = (o.yMax - o.yMin) * cell + 40;
-  var ox = 20 - o.xMin * cell, oy = 20 + o.yMax * cell;
-  function X(x) { return ox + x * cell; } function Y(y) { return oy - y * cell; }
-  var s = "", x, y;
-  for (x = o.xMin; x <= o.xMax; x++) s += '<line x1="' + fmt(X(x), 1) + '" y1="' + fmt(Y(o.yMin), 1) + '" x2="' + fmt(X(x), 1) + '" y2="' + fmt(Y(o.yMax), 1) + '" stroke="#d7e0da" stroke-width="1"/>';
-  for (y = o.yMin; y <= o.yMax; y++) s += '<line x1="' + fmt(X(o.xMin), 1) + '" y1="' + fmt(Y(y), 1) + '" x2="' + fmt(X(o.xMax), 1) + '" y2="' + fmt(Y(y), 1) + '" stroke="#d7e0da" stroke-width="1"/>';
-  s += figLine(X(o.xMin),Y(0),X(o.xMax),Y(0),{dash:(false)?"6 4":null,w:2});
-  s += figLine(X(0),Y(o.yMin),X(0),Y(o.yMax),{dash:(false)?"6 4":null,w:2});
-  s += figText(X(o.xMax) - 6,Y(0) - 11,"x",13,true) + figText(X(0) + 11,Y(o.yMax) + 4,"y",13,true);
-  (o.lines || []).forEach(function (L) { s += figLine(X(L.a[0]),Y(L.a[1]),X(L.b[0]),Y(L.b[1]),{dash:(L.dash)?"6 4":null,w:L.w || 2,col:L.col}); });
-  (o.shapes || []).forEach(function (sh) { s += figPoly(sh.pts.map(function (p) { return [X(p[0]), Y(p[1])]; }),{fill:sh.fill,dash:(sh.dash)?"6 4":null}); });
-  (o.marks || []).forEach(function (mk) {
-    s += figDot(X(mk.p[0]),Y(mk.p[1]),3.2);
-    if (mk.label) s += figText(X(mk.p[0]) + (mk.dx || 10),Y(mk.p[1]) + (mk.dy || -10),mk.label,13,true);
-  });
-  (o.labels || []).forEach(function (lb) { s += figText(X(lb.p[0]) + (lb.dx || 0),Y(lb.p[1]) + (lb.dy || 0),lb.str,lb.size || 13,lb.bold); });
-  return figSVG(W,H,s,o.aria || "Diagram on a grid",{fixed:true});
-}
 function u7TriCoords(sides) {
   var a = sides[0], b = sides[1], c = sides[2];
   var cx = (b * b + c * c - a * a) / (2 * c);
@@ -5247,7 +5175,7 @@ E("u7-complete-half", 7, ["10.9"], 1, "gen", function () {
     var texts = cand.map(u7Coord);
     if (new Set(texts).size < 4) continue;
     var half = vert ? [others[0], others[1], P, others[2]] : [others[0], others[1], P, others[2]];
-    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+    var grid = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
       lines: vert ? [{ a: [m, -6], b: [m, 6], dash: true, w: 2 }] : [{ a: [-6, m], b: [6, m], dash: true, w: 2 }],
       shapes: [{ pts: half, fill: FIG_SHADE }],
       marks: [{ p: P, label: "P", dx: -12, dy: 0 }],
@@ -5270,7 +5198,7 @@ E("u7-complete-half", 7, ["10.9"], 1, "gen", function () {
     { t: "(2, 1)", fb: "Correct." },
     [{ t: "(-2, 1)", fb: "That is P itself." }, { t: "(2, 2)", fb: "That is shifted one unit along the line." }, { t: "(1, -2)", fb: "That swaps the coordinates." }],
     "P is 2 units left of the y-axis, so its mirror image is 2 units right at the same height: <b>(2, 1)</b>.", { mode: "complete-vert", P: "-2,1", Pp: "2,1", m: 0 });
-  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, lines: [{ a: [0, -6], b: [0, 6], dash: true, w: 2 }], shapes: [{ pts: [[0, 3], [-1, 2], [-2, 1], [0, -1]], fill: FIG_SHADE }], marks: [{ p: [-2, 1], label: "P", dx: -12, dy: 0 }], aria: "Half of a shape on a grid with a dashed line of symmetry" });
+  qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, lines: [{ a: [0, -6], b: [0, 6], dash: true, w: 2 }], shapes: [{ pts: [[0, 3], [-1, 2], [-2, 1], [0, -1]], fill: FIG_SHADE }], marks: [{ p: [-2, 1], label: "P", dx: -12, dy: 0 }], aria: "Half of a shape on a grid with a dashed line of symmetry" });
   return qf;
 }, ["Count how far P is from the dashed line; the mirror point is the same distance on the other side.", "The mirror point keeps the coordinate along the line and flips the distance across it."]);
 
@@ -5374,7 +5302,7 @@ E("u7-rotate-vertex", 7, ["10.10"], 2, "gen", function () {
     var prompt = "Triangle ABC has vertices A" + u7Coord(pts[0]) + ", B" + u7Coord(pts[1]) + " and C" + u7Coord(pts[2]) + ". The triangle is rotated 90° " + dirWord + " about vertex " + names[pivotIdx] + ". What are the coordinates of the image of vertex " + names[askIdx] + "?";
     var rotTxt = cw ? "(" + fmt(dx) + ", " + fmt(dy) + ") becomes (" + fmt(dy) + ", " + fmt(-dx) + ")" : "(" + fmt(dx) + ", " + fmt(dy) + ") becomes (" + fmt(-dy) + ", " + fmt(dx) + ")";
     var sol = "Work from the pivot " + names[pivotIdx] + u7Coord(V) + ". The step from the pivot to " + names[askIdx] + " is " + rotTxt + " under a 90° " + dirWord + " turn: \\[ \\begin{aligned} \\text{image} &= " + u7Coord(V) + " + (" + fmt(img[0] - V[0]) + ", " + fmt(img[1] - V[1]) + ") \\\\ &= " + u7Coord(img) + " \\end{aligned} \\] So the image of vertex " + names[askIdx] + " is <b>" + u7Coord(img) + "</b>.";
-    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+    var grid = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
       shapes: [{ pts: pts, fill: FIG_SHADE }],
       marks: pts.map(function (p2, i2) { return { p: p2, label: names[i2], dx: p2[0] >= V[0] ? 11 : -11, dy: -11 }; }),
       aria: "A triangle on a grid" });
@@ -5392,7 +5320,7 @@ E("u7-rotate-vertex", 7, ["10.10"], 2, "gen", function () {
     { t: "(0, -3)", fb: "Correct." },
     [{ t: "(0, 3)", fb: "That turns the step the other way." }, { t: "(3, 0)", fb: "That is the starting point of B." }, { t: "(-3, 0)", fb: "That is a half turn, not a quarter turn." }],
     "The step from A to B is (3, 0); a 90° clockwise turn makes it (0, -3), so the image of B is <b>(0, -3)</b>.", { mode: "rot-cw", V: "0,0", P: "3,0", img: "0,-3" });
-  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[0, 0], [3, 0], [0, 2]], fill: FIG_SHADE }], marks: [{ p: [0, 0], label: "A", dx: -11, dy: -11 }, { p: [3, 0], label: "B", dx: 11, dy: -11 }, { p: [0, 2], label: "C", dx: -11, dy: -11 }], aria: "A triangle on a grid" });
+  qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[0, 0], [3, 0], [0, 2]], fill: FIG_SHADE }], marks: [{ p: [0, 0], label: "A", dx: -11, dy: -11 }, { p: [3, 0], label: "B", dx: 11, dy: -11 }, { p: [0, 2], label: "C", dx: -11, dy: -11 }], aria: "A triangle on a grid" });
   return qf;
 }, ["The pivot vertex stays fixed; every other vertex swings around it.", "Find the step from the pivot to the named vertex, turn that step 90 degrees, then add it back to the pivot."]);
 
@@ -5565,7 +5493,7 @@ E("u7-related-shapes", 7, ["10.5"], 1, "gen", function () {
     else { B = A.map(function (p) { return [-p[0], p[1]]; }); B[1] = [B[1][0], B[1][1] + 1]; if (sqLens(A) === sqLens(B)) continue; }
     var cenA = [(A[0][0] + A[1][0] + A[2][0]) / 3, (A[0][1] + A[1][1] + A[2][1]) / 3];
     var cenB = [(B[0][0] + B[1][0] + B[2][0]) / 3, (B[0][1] + B[1][1] + B[2][1]) / 3];
-    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+    var grid = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
       shapes: [{ pts: A, fill: FIG_SHADE }, { pts: B, fill: "#ffffff" }],
       labels: [{ p: cenA, str: "A", size: 14, bold: true }, { p: cenB, str: "B", size: 14, bold: true }],
       aria: "Two triangles A and B on a grid" });
@@ -5595,7 +5523,7 @@ E("u7-related-shapes", 7, ["10.5"], 1, "gen", function () {
     { t: "They are related by a reflection (one is the mirror image of the other).", fb: "Correct." },
     [{ t: "They are related by a rotation (one is a turned copy of the other).", fb: "B is flipped compared with A." }, { t: "They are not related by a reflection or a rotation.", fb: "Check a mirror across the y-axis." }, { t: "Shape B is an enlargement of shape A.", fb: "The side lengths are the same." }],
     "Each vertex of B is the mirror image of a vertex of A across the y-axis, so <b>they are related by a reflection</b>.", { mode: "related-refl", A: "-4,-2;-1,-1;-3,2" });
-  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[-4, -2], [-1, -1], [-3, 2]], fill: FIG_SHADE }, { pts: [[4, -2], [1, -1], [3, 2]], fill: "#ffffff" }], labels: [{ p: [-2.7, -0.3], str: "A", size: 14, bold: true }, { p: [2.7, -0.3], str: "B", size: 14, bold: true }], aria: "Two triangles A and B on a grid" });
+  qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[-4, -2], [-1, -1], [-3, 2]], fill: FIG_SHADE }, { pts: [[4, -2], [1, -1], [3, 2]], fill: "#ffffff" }], labels: [{ p: [-2.7, -0.3], str: "A", size: 14, bold: true }, { p: [2.7, -0.3], str: "B", size: 14, bold: true }], aria: "Two triangles A and B on a grid" });
   return qf;
 }, ["Reflections and rotations never change side lengths, so compare the sides first.", "If the sides match, decide whether the second shape is flipped (reflection) or just turned (rotation)."]);
 
@@ -5611,7 +5539,7 @@ E("u7-transformation-symmetry", 7, ["10.6"], 1, "gen", function () {
   else B = A.map(function (p) { return [-p[0], -p[1]]; });
   var cenA = [(A[0][0] + A[1][0] + A[2][0]) / 3, (A[0][1] + A[1][1] + A[2][1]) / 3];
   var cenB = [(B[0][0] + B[1][0] + B[2][0]) / 3, (B[0][1] + B[1][1] + B[2][1]) / 3];
-  var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+  var grid = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
     shapes: [{ pts: A, fill: FIG_SHADE }, { pts: B, fill: "#ffffff" }],
     labels: [{ p: cenA, str: "Shape", size: 12, bold: true }, { p: cenB, str: "Image", size: 12, bold: true }],
     aria: "A shape and its image on a grid" });
@@ -5660,7 +5588,7 @@ E("u7-complete-transformation", 7, ["10.12"], 2, "gen", function () {
     var ruleTxt = mode === "reflY" ? "\\((x, y) \\to (-x, y)\\)" : mode === "reflX" ? "\\((x, y) \\to (x, -y)\\)" : "\\((x, y) \\to (-x, -y)\\)";
     var prompt = "Triangle ABC has vertices A" + u7Coord(A) + ", B" + u7Coord(B) + " and C" + u7Coord(C) + ". It is " + transWord + ". The image of A is A' at " + u7Coord(Ap) + ", as shown. Which statement correctly completes the transformation and describes the symmetry of the combined picture?";
     var sol = "The rule is " + ruleTxt + ". Applying it to B" + u7Coord(B) + ": \\[ \\begin{aligned} B &\\to " + u7Coord(Bp) + " \\end{aligned} \\] The shape and its image together fold or turn onto themselves as stated, so the correct statement is: <b>" + corrT + "</b>";
-    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+    var grid = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
       shapes: [{ pts: pts, fill: FIG_SHADE }],
       marks: pts.map(function (p, i) { return { p: p, label: ["A", "B", "C"][i], dx: 11, dy: -11 }; }).concat([{ p: Ap, label: "A'", dx: -13, dy: -11 }]),
       aria: "A triangle and one image vertex on a grid" });
@@ -5678,7 +5606,7 @@ E("u7-complete-transformation", 7, ["10.12"], 2, "gen", function () {
     { t: "B' is at (-4, 2), and the combined picture has line symmetry across the y-axis.", fb: "Correct." },
     [{ t: "B' is at (4, -2), and the combined picture has line symmetry across the y-axis.", fb: "That point uses the wrong rule for B." }, { t: "B' is at (-4, 2), and the combined picture has rotation symmetry of order 2 about the origin.", fb: "The point is right, but the symmetry is wrong." }, { t: "B' is at (4, -2), and the combined picture has rotation symmetry of order 2 about the origin.", fb: "Both parts are wrong." }],
     "The rule is \\((x, y) \\to (-x, y)\\), so B lands at (-4, 2), and the pair folds along the y-axis.", { mode: "complete-reflY", A: "1,1", B: "4,2", Bp: "-4,2" });
-  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[1, 1], [4, 2], [2, 4]], fill: FIG_SHADE }], marks: [{ p: [1, 1], label: "A", dx: 11, dy: -11 }, { p: [4, 2], label: "B", dx: 11, dy: -11 }, { p: [2, 4], label: "C", dx: 11, dy: -11 }, { p: [-1, 1], label: "A'", dx: -13, dy: -11 }], aria: "A triangle and one image vertex on a grid" });
+  qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[1, 1], [4, 2], [2, 4]], fill: FIG_SHADE }], marks: [{ p: [1, 1], label: "A", dx: 11, dy: -11 }, { p: [4, 2], label: "B", dx: 11, dy: -11 }, { p: [2, 4], label: "C", dx: 11, dy: -11 }, { p: [-1, 1], label: "A'", dx: -13, dy: -11 }], aria: "A triangle and one image vertex on a grid" });
   return qf;
 }, ["Apply the same rule to the named vertex that the given image vertex shows.", "First find where B lands using the rule, then name the symmetry of the shape and image together."]);
 
@@ -5708,7 +5636,7 @@ E("u7-translation-rule", 7, ["10.13"], 1, "gen", function () {
         { t: u7Coord(cand[2]), fb: "The vertical slide went the wrong way; check whether the rule says up or down." },
         { t: u7Coord(cand[3]), fb: "That swaps the two slides; the first number in the rule is the sideways slide." }
       ], sol, { mode: "translation", dx: dx, dy: dy, P: P.join(","), img: img.join(",") });
-    q.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+    q.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
       shapes: [{ pts: pts, fill: FIG_SHADE }],
       marks: pts.map(function (p2, i2) { return { p: p2, label: names[i2], dx: 11, dy: -11 }; }),
       aria: "A triangle on a grid" });
@@ -5718,7 +5646,7 @@ E("u7-translation-rule", 7, ["10.13"], 1, "gen", function () {
     { t: "(5, 4)", fb: "Correct." },
     [{ t: "(1, 4)", fb: "The sideways slide went the wrong way." }, { t: "(5, -2)", fb: "The vertical slide went the wrong way." }, { t: "(6, 3)", fb: "That swaps the two slides." }],
     "Adding the slides to B(3, 1) gives (5, 4), so the image of B is <b>(5, 4)</b>.", { mode: "translation", dx: 2, dy: 3, P: "3,1", img: "5,4" });
-  q.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+  q.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
     shapes: [{ pts: [[0, 0], [3, 1], [1, 4]], fill: FIG_SHADE }],
     marks: [{ p: [0, 0], label: "A", dx: 11, dy: -11 }, { p: [3, 1], label: "B", dx: 11, dy: -11 }, { p: [1, 4], label: "C", dx: 11, dy: -11 }],
     aria: "A triangle on a grid" });
@@ -5926,7 +5854,7 @@ E("u7-mirror-line", 7, ["10.5"], 2, "gen", function () {
     if (new Set([corrT, swapT, negT, offT]).size < 4) continue;
     var cenA = [(A[0][0] + A[1][0] + A[2][0]) / 3, (A[0][1] + A[1][1] + A[2][1]) / 3];
     var cenB = [(B[0][0] + B[1][0] + B[2][0]) / 3, (B[0][1] + B[1][1] + B[2][1]) / 3];
-    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+    var grid = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
       lines: vert ? [{ a: [m, -6], b: [m, 6], dash: true, w: 2 }] : [{ a: [-6, m], b: [6, m], dash: true, w: 2 }],
       shapes: [{ pts: A, fill: FIG_SHADE }, { pts: B, fill: "#ffffff" }],
       labels: [{ p: cenA, str: "A", size: 14, bold: true }, { p: cenB, str: "B", size: 14, bold: true }],
@@ -5949,7 +5877,7 @@ E("u7-mirror-line", 7, ["10.5"], 2, "gen", function () {
     { t: "The line x = 0", fb: "Correct." },
     [{ t: "The line y = 0", fb: "That line runs the other way." }, { t: "The line x = 1", fb: "That line is one unit off." }, { t: "The line x = -1", fb: "That line is one unit off." }],
     "A vertex at (-2, 1) has its image at (2, 1), and halfway between them is x = 0, so the mirror line is <b>the line x = 0</b>.", { mode: "mirror-vert", m: 0, A: "-2,1;-1,3;-3,-1" });
-  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, lines: [{ a: [0, -6], b: [0, 6], dash: true, w: 2 }], shapes: [{ pts: [[-2, 1], [-1, 3], [-3, -1]], fill: FIG_SHADE }, { pts: [[2, 1], [1, 3], [3, -1]], fill: "#ffffff" }], labels: [{ p: [-2, 1], str: "A", size: 14, bold: true }, { p: [2, 1], str: "B", size: 14, bold: true }], aria: "Two triangles A and B on a grid with a dashed line" });
+  qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, lines: [{ a: [0, -6], b: [0, 6], dash: true, w: 2 }], shapes: [{ pts: [[-2, 1], [-1, 3], [-3, -1]], fill: FIG_SHADE }, { pts: [[2, 1], [1, 3], [3, -1]], fill: "#ffffff" }], labels: [{ p: [-2, 1], str: "A", size: 14, bold: true }, { p: [2, 1], str: "B", size: 14, bold: true }], aria: "Two triangles A and B on a grid with a dashed line" });
   return qf;
 }, ["The mirror line runs exactly halfway between each vertex and its image.", "Take one vertex and its image, and average the coordinates that change."]);
 
@@ -6033,7 +5961,7 @@ E("u7-arising-symmetry", 7, ["10.6"], 2, "gen", function () {
     }
     var cenA = [(A[0][0] + A[1][0] + A[2][0]) / 3, (A[0][1] + A[1][1] + A[2][1]) / 3];
     var cenB = [(B[0][0] + B[1][0] + B[2][0]) / 3, (B[0][1] + B[1][1] + B[2][1]) / 3];
-    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+    var grid = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
       shapes: [{ pts: A, fill: FIG_SHADE }, { pts: B, fill: "#ffffff" }],
       labels: [{ p: cenA, str: "Shape", size: 12, bold: true }, { p: cenB, str: "Image", size: 12, bold: true }],
       aria: "A shape and its image on a grid" });
@@ -6048,7 +5976,7 @@ E("u7-arising-symmetry", 7, ["10.6"], 2, "gen", function () {
     { t: "The shape and its image have line symmetry across the line y = x.", fb: "Correct." },
     [{ t: "The shape and its image have line symmetry across the y-axis.", fb: "The image sits across the slanted line y = x." }, { t: "The shape and its image have rotation symmetry of order 2 about the origin.", fb: "A half turn would put the image in the opposite corner." }, { t: "The shape and its image have no line or rotation symmetry.", fb: "The combined picture does fold onto itself along y = x." }],
     "The image is the mirror image of the shape across the slanted line y = x. So the statement is: <b>The shape and its image have line symmetry across the line y = x.</b>", { mode: "arising-diag", A: "1,1;4,1;1,3" });
-  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[1, 1], [4, 1], [1, 3]], fill: FIG_SHADE }, { pts: [[1, 1], [1, 4], [3, 1]], fill: "#ffffff" }], labels: [{ p: [2, 1.7], str: "Shape", size: 12, bold: true }, { p: [1.7, 2], str: "Image", size: 12, bold: true }], aria: "A shape and its image on a grid" });
+  qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[1, 1], [4, 1], [1, 3]], fill: FIG_SHADE }, { pts: [[1, 1], [1, 4], [3, 1]], fill: "#ffffff" }], labels: [{ p: [2, 1.7], str: "Shape", size: 12, bold: true }, { p: [1.7, 2], str: "Image", size: 12, bold: true }], aria: "A shape and its image on a grid" });
   return qf;
 }, ["Treat the shape and its image as one picture, then test folds and turns on the whole picture.", "Look at where the image sits compared with the shape: mirrored sideways, mirrored across a slanted line, or turned."]);
 
@@ -6084,7 +6012,7 @@ E("u7-complete-pair", 7, ["10.9"], 2, "gen", function () {
     var axisT = stmt(axisP, Qp);
     if (m === 0) axisT = stmt(Pp, vert ? [Qp[0], Qp[1] - 1] : [Qp[0] - 1, Qp[1]]);
     if (new Set([corrT, swapT, shiftT, axisT]).size < 4) continue;
-    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+    var grid = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
       lines: vert ? [{ a: [m, -6], b: [m, 6], dash: true, w: 2 }] : [{ a: [-6, m], b: [6, m], dash: true, w: 2 }],
       shapes: [{ pts: half, fill: FIG_SHADE }],
       marks: [{ p: P, label: "P", dx: -12, dy: 0 }, { p: Q, label: "Q", dx: -12, dy: 0 }],
@@ -6106,7 +6034,7 @@ E("u7-complete-pair", 7, ["10.9"], 2, "gen", function () {
     { t: "P' is at (2, 1) and Q' is at (3, -2).", fb: "Correct." },
     [{ t: "P' is at (3, -2) and Q' is at (2, 1).", fb: "The points are assigned to the wrong vertices." }, { t: "P' is at (2, 2) and Q' is at (3, -2).", fb: "P' is shifted one unit along the line." }, { t: "P' is at (2, 1) and Q' is at (3, -1).", fb: "Q' is shifted one unit along the line." }],
     "P is 2 units left of the y-axis, so P' is (2, 1); Q is 3 units left, so Q' is (3, -2). So the mirror images are: <b>P' is at (2, 1) and Q' is at (3, -2).</b>", { mode: "complete-pair-vert", P: "-2,1", Q: "-3,-2", Pp: "2,1", Qp: "3,-2", m: 0 });
-  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, lines: [{ a: [0, -6], b: [0, 6], dash: true, w: 2 }], shapes: [{ pts: [[0, 3], [-2, 1], [-3, -2], [0, -4]], fill: FIG_SHADE }], marks: [{ p: [-2, 1], label: "P", dx: -12, dy: 0 }, { p: [-3, -2], label: "Q", dx: -12, dy: 0 }], aria: "Half of a shape on a grid with a dashed line of symmetry" });
+  qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, lines: [{ a: [0, -6], b: [0, 6], dash: true, w: 2 }], shapes: [{ pts: [[0, 3], [-2, 1], [-3, -2], [0, -4]], fill: FIG_SHADE }], marks: [{ p: [-2, 1], label: "P", dx: -12, dy: 0 }, { p: [-3, -2], label: "Q", dx: -12, dy: 0 }], aria: "Half of a shape on a grid with a dashed line of symmetry" });
   return qf;
 }, ["Count how far each marked vertex is from the dashed line; each mirror point is the same distance on the other side.", "Mirror the two vertices one at a time, keeping each one's position along the line."]);
 
@@ -6161,7 +6089,7 @@ E("u7-rotate-pair", 7, ["10.10"], 2, "gen", function () {
       return NAMES[i] + " sits " + parts.join(" and ") + " from " + NAMES[0] + "; the 90° " + dirW + " turn about " + NAMES[0] + " sends it to " + NAMES[i] + "' at " + u7Coord(imgs[i]) + ".";
     }
     var sol = "Rotate each vertex about " + NAMES[0] + ". " + step(iX) + " " + step(iY) + " So the images are: <b>" + corrT + "</b>";
-    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+    var grid = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
       shapes: [{ pts: pts, fill: FIG_SHADE }],
       marks: pts.map(function (p, i) { return { p: p, label: NAMES[i] }; }),
       aria: "A triangle ABC on a grid" });
@@ -6179,7 +6107,7 @@ E("u7-rotate-pair", 7, ["10.10"], 2, "gen", function () {
     { t: "A' is at (1, 4) and C' is at (3, 1).", fb: "Correct." },
     [{ t: "A' is at (1, -2) and C' is at (-1, 1).", fb: "Both vertices are turned the wrong way." }, { t: "A' is at (1, 4) and C' is at (-1, 1).", fb: "C' is turned the wrong way." }, { t: "A' is at (1, -2) and C' is at (3, 1).", fb: "A' is turned the wrong way." }],
     "A is 3 left of B; a clockwise quarter turn about B sends that step to 3 up, so A' is (1, 4). C is 2 up from B, which becomes 2 right, so C' is (3, 1). So the images are: <b>A' is at (1, 4) and C' is at (3, 1).</b>", { mode: "rotate-pair", cw: true, pivot: "B", pts: "-2,1;1,1;1,3", imgs: "1,4;1,1;3,1" });
-  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[-2, 1], [1, 1], [1, 3]], fill: FIG_SHADE }], marks: [{ p: [-2, 1], label: "A" }, { p: [1, 1], label: "B" }, { p: [1, 3], label: "C" }], aria: "A triangle ABC on a grid" });
+  qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[-2, 1], [1, 1], [1, 3]], fill: FIG_SHADE }], marks: [{ p: [-2, 1], label: "A" }, { p: [1, 1], label: "B" }, { p: [1, 3], label: "C" }], aria: "A triangle ABC on a grid" });
   return qf;
 }, ["The pivot vertex stays fixed; work out each other vertex's step from the pivot and turn that step a quarter turn.", "A clockwise quarter turn sends a step (right a, up b) to (right b, down a); counterclockwise sends it to (left b, up a)."]);
 
@@ -6272,7 +6200,7 @@ E("u7-complete-new-rules", 7, ["10.12"], 2, "gen", function () {
     var d2 = stmt(Bimg, endWrong);
     var d3 = stmt(Balt, endWrong);
     if (new Set([corrT, d1, d2, d3]).size < 4) continue;
-    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+    var grid = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
       shapes: [{ pts: A, fill: FIG_SHADE }],
       marks: [{ p: A[0], label: "A" }, { p: A[1], label: "B" }, { p: A[2], label: "C" }, { p: img[0], label: "A'" }],
       aria: "A triangle ABC and the image of vertex A on a grid" });
@@ -6291,7 +6219,7 @@ E("u7-complete-new-rules", 7, ["10.12"], 2, "gen", function () {
     { t: "B' is at (1, 4), and the combined picture has line symmetry across the line y = x.", fb: "Correct." },
     [{ t: "B' is at (-4, 1), and the combined picture has line symmetry across the line y = x.", fb: "That point comes from the wrong rule." }, { t: "B' is at (1, 4), and the combined picture has rotation symmetry of order 2 about the origin.", fb: "The symmetry claim is not right." }, { t: "B' is at (-4, 1), and the combined picture has rotation symmetry of order 2 about the origin.", fb: "Both parts are off." }],
     "The rule is \\((x, y) \\to (y, x)\\): swap the coordinates. Applying it to B(4, 1) gives B' at (1, 4). The combined picture folds onto itself along y = x. So the statement is: <b>B' is at (1, 4), and the combined picture has line symmetry across the line y = x.</b>", { mode: "complete-new-diag", A: "1,1;4,1;1,3", Bimg: "1,4" });
-  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[1, 1], [4, 1], [1, 3]], fill: FIG_SHADE }], marks: [{ p: [1, 1], label: "A" }, { p: [4, 1], label: "B" }, { p: [1, 3], label: "C" }, { p: [1, 1], label: "A'" }], aria: "A triangle ABC and the image of vertex A on a grid" });
+  qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[1, 1], [4, 1], [1, 3]], fill: FIG_SHADE }], marks: [{ p: [1, 1], label: "A" }, { p: [4, 1], label: "B" }, { p: [1, 3], label: "C" }, { p: [1, 1], label: "A'" }], aria: "A triangle ABC and the image of vertex A on a grid" });
   return qf;
 }, ["Use the given image A' to confirm the rule, then apply the same rule to B.", "After completing the image, treat the triangle and its image as one picture and test its folds and turns."]);
 
@@ -6323,7 +6251,7 @@ E("u7-translation-set", 7, ["10.13"], 2, "gen", function () {
     var rule = hArrow + ", " + vArrow;
     var words = (dx > 0 ? "right " : "left ") + fmt(Math.abs(dx)) + " and " + (dy > 0 ? "up " : "down ") + fmt(Math.abs(dy));
     var sol = "The rule is \\((x, y) \\to (x + (" + fmt(dx) + "), y + (" + fmt(dy) + "))\\), so: \\[ \\begin{aligned} A' &= (" + fmt(pts[0][0]) + (dx >= 0 ? " + " : " - ") + fmt(Math.abs(dx)) + ", " + fmt(pts[0][1]) + (dy >= 0 ? " + " : " - ") + fmt(Math.abs(dy)) + ") = " + u7Coord(img[0]) + " \\\\ B' &= " + u7Coord(img[1]) + " \\\\ C' &= " + u7Coord(img[2]) + " \\end{aligned} \\] So the image vertices are: <b>" + corrT + "</b>";
-    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+    var grid = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
       shapes: [{ pts: pts, fill: FIG_SHADE }],
       marks: [{ p: pts[0], label: "A" }, { p: pts[1], label: "B" }, { p: pts[2], label: "C" }],
       aria: "A triangle ABC on a grid" });
@@ -6341,7 +6269,7 @@ E("u7-translation-set", 7, ["10.13"], 2, "gen", function () {
     { t: "A' is at (0, 2), B' is at (3, 2), and C' is at (2, 4).", fb: "Correct." },
     [{ t: "A' is at (-4, 2), B' is at (-1, 2), and C' is at (-2, 4).", fb: "Those images slide the wrong way left to right." }, { t: "A' is at (0, 0), B' is at (3, 0), and C' is at (2, 2).", fb: "Those images slide the wrong way up and down." }, { t: "A' is at (-1, 3), B' is at (2, 3), and C' is at (1, 5).", fb: "Those images swap the two slide amounts." }],
     "Add 2 to each x-coordinate and 1 to each y-coordinate. So the image vertices are: <b>A' is at (0, 2), B' is at (3, 2), and C' is at (2, 4).</b>", { mode: "translation-set", dx: 2, dy: 1, pts: "-2,1;1,1;0,3", img: "0,2;3,2;2,4" });
-  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[-2, 1], [1, 1], [0, 3]], fill: FIG_SHADE }], marks: [{ p: [-2, 1], label: "A" }, { p: [1, 1], label: "B" }, { p: [0, 3], label: "C" }], aria: "A triangle ABC on a grid" });
+  qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[-2, 1], [1, 1], [0, 3]], fill: FIG_SHADE }], marks: [{ p: [-2, 1], label: "A" }, { p: [1, 1], label: "B" }, { p: [0, 3], label: "C" }], aria: "A triangle ABC on a grid" });
   return qf;
 }, ["Count the arrows each way: right or left arrows change x, up or down arrows change y.", "Apply the same slide to every vertex; the shape does not turn or flip."]);
 
@@ -6510,92 +6438,12 @@ E("u7-proportional-triangles", 7, ["10.18"], 2, "gen", function () {
 // Unit 8: Circle Geometry (Math 9, NL). Entries only; helpers prefixed u8.
 function u8P(deg) { var a = deg * Math.PI / 180; return [Math.cos(a), Math.sin(a)]; }
 function u8Rot(p, deg) { var a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return [p[0] * c - p[1] * s, p[0] * s + p[1] * c]; }
-function u8Dir(from, to) { return Math.atan2(to[1] - from[1], to[0] - from[0]) * 180 / Math.PI; }
 /* Reusable circle figure. spec.pts maps names to math coords (centre O is [0,0],
    points on the circle have length 1). Options: segs [[a,b],...], tangentAt name
    (line perpendicular to the radius there), tangentSeg {at,to,beyond,back},
    perp [a,b] (draws O to the chord midpoint M, with a right-angle mark at M),
    angles [{v,a1,a2,r,lr,label}], rightMarks [{v,a1,a2}],
    sideLabs [{a,b,text,off}], ptOff {name:[dx,dy]} label nudges in px. */
-function u8Fig(spec) {
-  var W = spec.W || 330, H = spec.H || 270, pad = 36;
-  var pts = {}; Object.keys(spec.pts).forEach(function (k) { pts[k] = spec.pts[k]; });
-  pts.O = [0, 0];
-  var fit = [[-1, -1], [1, 1]];
-  Object.keys(pts).forEach(function (k) { fit.push(pts[k]); });
-  var tanEnds = null;
-  if (spec.tangentAt) {
-    var T = pts[spec.tangentAt], th = Math.atan2(T[1], T[0]);
-    var td = [-Math.sin(th), Math.cos(th)], ext = spec.tanExt || 0.62;
-    tanEnds = [[T[0] - td[0] * ext, T[1] - td[1] * ext], [T[0] + td[0] * ext, T[1] + td[1] * ext]];
-    fit.push(tanEnds[0]); fit.push(tanEnds[1]);
-  }
-  var tanSegEnds = null;
-  if (spec.tangentSeg) {
-    var A0 = pts[spec.tangentSeg.at], B0 = pts[spec.tangentSeg.to];
-    var vx = B0[0] - A0[0], vy = B0[1] - A0[1];
-    tanSegEnds = [[A0[0] - vx * (spec.tangentSeg.back || 0.35), A0[1] - vy * (spec.tangentSeg.back || 0.35)],
-                  [A0[0] + vx * (spec.tangentSeg.beyond || 1.12), A0[1] + vy * (spec.tangentSeg.beyond || 1.12)]];
-    fit.push(tanSegEnds[0]); fit.push(tanSegEnds[1]);
-  }
-  var Mpt = null;
-  if (spec.perp) {
-    var PA = pts[spec.perp[0]], PB = pts[spec.perp[1]];
-    Mpt = [(PA[0] + PB[0]) / 2, (PA[1] + PB[1]) / 2]; pts.M = Mpt; fit.push(Mpt);
-  }
-  var xs = fit.map(function (p) { return p[0]; }), ys = fit.map(function (p) { return p[1]; });
-  var mnx = Math.min.apply(null, xs), mxx = Math.max.apply(null, xs), mny = Math.min.apply(null, ys), mxy = Math.max.apply(null, ys);
-  var sc = Math.min((W - 2 * pad) / Math.max(mxx - mnx, 0.01), (H - 2 * pad) / Math.max(mxy - mny, 0.01));
-  var cxm = (mnx + mxx) / 2, cym = (mny + mxy) / 2;
-  function S(p) { return [W / 2 + (p[0] - cxm) * sc, H / 2 - (p[1] - cym) * sc]; }
-  function seg(p, q, w, dash) {
-    return '<line x1="' + fmt(p[0], 1) + '" y1="' + fmt(p[1], 1) + '" x2="' + fmt(q[0], 1) + '" y2="' + fmt(q[1], 1) + '" stroke="' + FIG_INK + '" stroke-width="' + (w || 2) + '"' + (dash ? ' stroke-dasharray="5 4"' : '') + '/>';
-  }
-  function scrDir(deg) { var a = deg * Math.PI / 180; return [Math.cos(a), -Math.sin(a)]; }
-  function rightMark(vName, a1, a2) {
-    var V = S(pts[vName]), u = scrDir(a1), w = scrDir(a2), sz = 11;
-    var p1 = [V[0] + sz * u[0], V[1] + sz * u[1]], p2 = [V[0] + sz * (u[0] + w[0]), V[1] + sz * (u[1] + w[1])], p3 = [V[0] + sz * w[0], V[1] + sz * w[1]];
-    return '<polyline points="' + fmt(p1[0], 1) + ',' + fmt(p1[1], 1) + ' ' + fmt(p2[0], 1) + ',' + fmt(p2[1], 1) + ' ' + fmt(p3[0], 1) + ',' + fmt(p3[1], 1) + '" fill="none" stroke="' + FIG_INK + '" stroke-width="1.6"/>';
-  }
-  var out = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Circle diagram">';
-  var Oc = S([0, 0]);
-  out += '<circle cx="' + fmt(Oc[0], 1) + '" cy="' + fmt(Oc[1], 1) + '" r="' + fmt(sc, 1) + '" fill="none" stroke="' + FIG_INK + '" stroke-width="2"/>';
-  if (tanEnds) out += seg(S(tanEnds[0]), S(tanEnds[1]), 2);
-  if (tanSegEnds) out += seg(S(tanSegEnds[0]), S(tanSegEnds[1]), 2);
-  (spec.segs || []).forEach(function (sg) { out += seg(S(pts[sg[0]]), S(pts[sg[1]]), 2, sg[2]); });
-  if (spec.perp) {
-    out += seg(Oc, S(Mpt), 2);
-    out += rightMark('M', u8Dir(Mpt, pts.O), u8Dir(Mpt, pts[spec.perp[0]]));
-  }
-  (spec.rightMarks || []).forEach(function (rm) { out += rightMark(rm.v, rm.a1, rm.a2); });
-  (spec.angles || []).forEach(function (an) {
-    var V = S(pts[an.v]), r = an.r * sc, d = ((an.a2 - an.a1) % 360 + 360) % 360; if (d === 0) d = 360;
-    var p1 = [V[0] + r * scrDir(an.a1)[0], V[1] + r * scrDir(an.a1)[1]], p2 = [V[0] + r * scrDir(an.a2)[0], V[1] + r * scrDir(an.a2)[1]];
-    out += '<path d="M ' + fmt(p1[0], 1) + ' ' + fmt(p1[1], 1) + ' A ' + fmt(r, 1) + ' ' + fmt(r, 1) + ' 0 ' + (d > 180 ? 1 : 0) + ' 0 ' + fmt(p2[0], 1) + ' ' + fmt(p2[1], 1) + '" fill="none" stroke="' + FIG_ACC + '" stroke-width="2"/>';
-    if (an.label) {
-      var mid = an.a1 + d / 2, lp = [V[0] + an.lr * sc * scrDir(mid)[0], V[1] + an.lr * sc * scrDir(mid)[1]];
-      out += figText(lp[0],lp[1],an.label,13);
-    }
-  });
-  (spec.sideLabs || []).forEach(function (sl) {
-    var A = S(pts[sl.a]), B = S(pts[sl.b]), Mx = (A[0] + B[0]) / 2, My = (A[1] + B[1]) / 2;
-    var dx = B[0] - A[0], dy = B[1] - A[1], L = Math.sqrt(dx * dx + dy * dy) || 1;
-    var nx = -dy / L, ny = dx / L, off = sl.off || 15;
-    if (nx * (Mx - Oc[0]) + ny * (My - Oc[1]) < 0) { nx = -nx; ny = -ny; }
-    out += figText(Mx + nx * off,My + ny * off,sl.text,12);
-  });
-  Object.keys(pts).forEach(function (k) {
-    var P = S(pts[k]);
-    out += '<circle cx="' + fmt(P[0], 1) + '" cy="' + fmt(P[1], 1) + '" r="2.6" fill="' + FIG_INK + '"/>';
-    var off;
-    if (spec.ptOff && spec.ptOff[k]) off = spec.ptOff[k];
-    else if (k === 'O') off = [13, 13];
-    else if (k === 'M') { var d = [pts.M[0] - 0, pts.M[1] - 0], dl = Math.sqrt(d[0] * d[0] + d[1] * d[1]) || 1; off = [-d[1] / dl * 15, d[0] / dl * 15]; if (off[0] > 0) { off[0] = -off[0]; off[1] = -off[1]; } }
-    else { var q = pts[k], ql = Math.sqrt(q[0] * q[0] + q[1] * q[1]) || 1; off = [q[0] / ql * 16, -q[1] / ql * 16]; }
-    out += figText(P[0] + off[0],P[1] + off[1],k,13);
-  });
-  return out + '</svg>';
-}
 var U8_TRIPLES = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17]];
 
 // 1. 9.4 L1 MC: radius to a tangent is perpendicular to the tangent.
@@ -6628,7 +6476,7 @@ E("u8-tangent-right-angle", 8, ["9.4"], 1, "gen", function () {
   var tAng = pick([160, 175, 190, 205, 220, 235, 250, 265, 280, 295, 310, 325, 340, 355, 10, 25]);
   var r = pick([4, 5, 6, 7, 8, 9, 10, 12]);
   var T = u8P(tAng);
-  var fig = u8Fig({ pts: { T: T }, segs: [["O", "T"]], tangentAt: "T", sideLabs: [{ a: "O", b: "T", text: fmt(r) + " cm", off: 15 }] });
+  var fig = circleGeomSVG({ pts: { T: T }, segs: [["O", "T"]], tangentAt: "T", sideLabs: [{ a: "O", b: "T", text: fmt(r) + " cm", off: 15 }] });
   var prompt = "The diagram shows a circle with centre O. The straight line through T is a tangent: a tangent is a line that touches the circle at exactly one point. OT is a radius of length \\(" + fmt(r) + "\\) cm. Which statement is true?";
   var solution = "The radius to a point of tangency is perpendicular to the tangent line. OT meets the tangent at T, so the angle between them is <b>\\(90^{\\circ}\\)</b>.";
   var q = mcq(prompt,
@@ -6657,9 +6505,9 @@ E("u8-tangent-length", 8, ["9.4"], 1, "gen", function () {
   var P = [T[0] + td[0] * (PT / OT), T[1] + td[1] * (PT / OT)];
   var vals = { OT: OT, PT: PT, OP: OP };
   var lab = function (n) { return n === mode ? "?" : fmt(vals[n]) + " cm"; };
-  var fig = u8Fig({
+  var fig = circleGeomSVG({
     pts: { T: T, P: P }, segs: [["O", "T"], ["O", "P"]], tangentSeg: { at: "T", to: "P", beyond: 1.1, back: 0.3 },
-    rightMarks: [{ v: "T", a1: u8Dir(T, [0, 0]), a2: u8Dir(T, P) }],
+    rightMarks: [{ v: "T", a1: circleDir(T, [0, 0]), a2: circleDir(T, P) }],
     sideLabs: [{ a: "O", b: "T", text: lab("OT") }, { a: "T", b: "P", text: lab("PT") }, { a: "O", b: "P", text: lab("OP") }]
   });
   var given, ask, sol;
@@ -6685,7 +6533,7 @@ E("u8-chord-perp-bisects", 8, ["9.6"], 1, "gen", function () {
   var r = pick([5, 6, 7, 8, 9, 10, 11, 12]);
   var tilt = pick([0, 12, -12, 24]);
   var A = u8Rot(u8P(90 + phi), tilt), B = u8Rot(u8P(90 - phi), tilt);
-  var fig = u8Fig({ pts: { A: A, B: B }, segs: [["A", "B"], ["O", "A"]], perp: ["A", "B"], sideLabs: [{ a: "O", b: "A", text: fmt(r) + " cm", off: 15 }] });
+  var fig = circleGeomSVG({ pts: { A: A, B: B }, segs: [["A", "B"], ["O", "A"]], perp: ["A", "B"], sideLabs: [{ a: "O", b: "A", text: fmt(r) + " cm", off: 15 }] });
   var prompt = "In the diagram, AB is a chord: a chord is a segment joining two points on the circle. The segment from the centre O is drawn perpendicular to AB and meets AB at M. The radius is \\(" + fmt(r) + "\\) cm. Which statement is true?";
   var solution = "The perpendicular from the centre of a circle to a chord bisects the chord, so M is the midpoint of AB and <b>\\(AM = MB\\)</b>.";
   var q = mcq(prompt,
@@ -6707,7 +6555,7 @@ E("u8-chord-length", 8, ["9.6"], 1, "gen", function () {
   if (Math.random() < 0.5) { var tmp = d; d = half; half = tmp; }
   var tilt = pick([0, 15, -15, 30, -30]);
   var A = u8Rot([-half / r, d / r], tilt), B = u8Rot([half / r, d / r], tilt);
-  var fig = u8Fig({
+  var fig = circleGeomSVG({
     pts: { A: A, B: B }, segs: [["A", "B"], ["O", "A"]], perp: ["A", "B"],
     sideLabs: [{ a: "O", b: "A", text: fmt(r) + " cm", off: 15 }, { a: "O", b: "M", text: fmt(d) + " cm", off: 15 }]
   });
@@ -6725,9 +6573,9 @@ E("u8-central-inscribed", 8, ["9.7"], 1, "gen", function () {
   var dbl = Math.random() < 0.5;
   var A = u8P(270 - th + rot), B = u8P(270 + th + rot), C = u8P(90 + rot);
   var cen = 2 * th;
-  var aO = [{ v: "O", a1: u8Dir([0, 0], A), a2: u8Dir([0, 0], B), r: 0.3, lr: 0.52, label: dbl ? null : fmt(cen) + "°" }];
-  var aC = [{ v: "C", a1: u8Dir(C, A), a2: u8Dir(C, B), r: 0.3, lr: 0.52, label: dbl ? fmt(th) + "°" : null }];
-  var fig = u8Fig({ pts: { A: A, B: B, C: C }, segs: [["O", "A"], ["O", "B"], ["C", "A"], ["C", "B"]], angles: dbl ? aC : aO });
+  var aO = [{ v: "O", a1: circleDir([0, 0], A), a2: circleDir([0, 0], B), r: 0.3, lr: 0.52, label: dbl ? null : fmt(cen) + "°" }];
+  var aC = [{ v: "C", a1: circleDir(C, A), a2: circleDir(C, B), r: 0.3, lr: 0.52, label: dbl ? fmt(th) + "°" : null }];
+  var fig = circleGeomSVG({ pts: { A: A, B: B, C: C }, segs: [["O", "A"], ["O", "B"], ["C", "A"], ["C", "B"]], angles: dbl ? aC : aO });
   var prompt, solution, ans;
   if (!dbl) {
     prompt = "In the diagram, O is the centre of the circle. Angle AOB is a central angle (its vertex is at the centre) and it measures \\(" + fmt(cen) + "^{\\circ}\\). Angle ACB is an inscribed angle (its vertex is on the circle) standing on the same arc AB. Find the measure of angle ACB, in degrees.";
@@ -6768,7 +6616,7 @@ E("u8-inscribed-reflex", 8, ["9.7"], 2, "gen", function () {
     prompt = "In the diagram, O is the centre of the circle and the marked central angle AOB measures \\(" + fmt(minor) + "^{\\circ}\\). Point C is on the minor arc AB (the shorter arc between A and B), so angle ACB stands on the major arc AB. Find the measure of angle ACB, in degrees.";
     solution = "Angle ACB stands on the major arc, so first find the reflex central angle on that arc, then halve it: \\[ \\begin{aligned} \\text{reflex } \\angle AOB &= 360^{\\circ} - " + fmt(minor) + "^{\\circ} = " + fmt(reflex) + "^{\\circ} \\\\ \\angle ACB &= " + fmt(reflex) + "^{\\circ} \\div 2 = " + fmt(ans) + "^{\\circ} \\end{aligned} \\] So angle ACB is <b>\\(" + fmt(ans) + "^{\\circ}\\)</b>.";
   }
-  var fig = u8Fig({ pts: { A: A, B: B, C: C }, segs: [["O", "A"], ["O", "B"], ["C", "A"], ["C", "B"]], angles: angs });
+  var fig = circleGeomSVG({ pts: { A: A, B: B, C: C }, segs: [["O", "A"], ["O", "B"], ["C", "A"], ["C", "B"]], angles: angs });
   var q = numq(prompt, ans, 0.01, solution, { mode: "reflex-" + mode, th: th, rot: rot });
   q.figure = fig;
   return q;
@@ -6783,11 +6631,11 @@ E("u8-semicircle-angle", 8, ["9.8"], 1, "gen", function () {
   var angA = gam / 2, angB = 90 - angA;
   var given = atA ? angA : angB, ans = atA ? angB : angA;
   var gv = atA ? "A" : "B", ask = atA ? "B" : "A";
-  var angs = [{ v: gv, a1: u8Dir(pts0(gv), C), a2: u8Dir(pts0(gv), pts0(ask)), r: 0.3, lr: 0.55, label: fmt(given) + "°" }];
+  var angs = [{ v: gv, a1: circleDir(pts0(gv), C), a2: circleDir(pts0(gv), pts0(ask)), r: 0.3, lr: 0.55, label: fmt(given) + "°" }];
   function pts0(n) { return n === "A" ? A : (n === "B" ? B : C); }
-  var fig = u8Fig({
+  var fig = circleGeomSVG({
     pts: { A: A, B: B, C: C }, segs: [["A", "B"], ["A", "C"], ["B", "C"]], angles: angs,
-    rightMarks: [{ v: "C", a1: u8Dir(C, A), a2: u8Dir(C, B) }]
+    rightMarks: [{ v: "C", a1: circleDir(C, A), a2: circleDir(C, B) }]
   });
   var prompt = "In the diagram, AB is a diameter of the circle with centre O, and C is a point on the circle. Angle " + gv + " measures \\(" + fmt(given) + "^{\\circ}\\). Find the measure of angle " + ask + ", in degrees.";
   var solution = "An angle inscribed in a semicircle is a right angle, so angle C is \\(90^{\\circ}\\). The angles of triangle ABC add to \\(180^{\\circ}\\): \\[ \\begin{aligned} \\angle " + ask + " &= 180^{\\circ} - 90^{\\circ} - " + fmt(given) + "^{\\circ} \\\\ &= " + fmt(ans) + "^{\\circ} \\end{aligned} \\] So angle " + ask + " is <b>\\(" + fmt(ans) + "^{\\circ}\\)</b>.";
@@ -6801,10 +6649,10 @@ E("u8-same-arc-angles", 8, ["9.9"], 1, "gen", function () {
   var v = pick([18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 62, 64, 66, 68, 70, 72]);
   var rot = pick([0, 18, 36, 54, 72, 90]);
   var A = u8P(200 + rot), B = u8P(340 + rot), C = u8P(80 + rot), D = u8P(135 + rot);
-  var fig = u8Fig({
+  var fig = circleGeomSVG({
     pts: { A: A, B: B, C: C, D: D }, segs: [["C", "A"], ["C", "B"], ["D", "A"], ["D", "B"]],
-    angles: [{ v: "C", a1: u8Dir(C, A), a2: u8Dir(C, B), r: 0.3, lr: 0.55, label: fmt(v) + "°" },
-             { v: "D", a1: u8Dir(D, A), a2: u8Dir(D, B), r: 0.3, lr: 0.55, label: "?" }]
+    angles: [{ v: "C", a1: circleDir(C, A), a2: circleDir(C, B), r: 0.3, lr: 0.55, label: fmt(v) + "°" },
+             { v: "D", a1: circleDir(D, A), a2: circleDir(D, B), r: 0.3, lr: 0.55, label: "?" }]
   });
   var prompt = "In the diagram, C and D are points on the same side of chord AB, so the inscribed angles ACB and ADB both stand on the same arc AB. Angle ACB measures \\(" + fmt(v) + "^{\\circ}\\). What is the measure of angle ADB?";
   var solution = "Inscribed angles subtending the same arc are equal, so angle ADB has the same measure as angle ACB: <b>\\(" + fmt(v) + "^{\\circ}\\)</b>.";
@@ -6829,7 +6677,7 @@ E("u8-chord-two-step", 8, ["9.5"], 2, "gen", function () {
   if (Math.random() < 0.5) { var tmp = d; d = half; half = tmp; }
   var md = r - d, tilt = pick([0, 15, -15]);
   var A = u8Rot([-half / r, d / r], tilt), B = u8Rot([half / r, d / r], tilt), D = u8Rot([0, 1], tilt);
-  var fig = u8Fig({
+  var fig = circleGeomSVG({
     pts: { A: A, B: B, D: D }, segs: [["A", "B"], ["O", "A"], ["M", "D"]], perp: ["A", "B"],
     sideLabs: [{ a: "O", b: "A", text: fmt(r) + " cm", off: 15 }, { a: "M", b: "D", text: fmt(md) + " cm", off: 15 }]
   });
@@ -6856,12 +6704,12 @@ E("u8-tangent-central-inscribed", 8, ["9.5"], 2, "gen", function () {
   var midMinor = tAng + sgn * delta / 2;
   var C = u8P(midMinor + 180);
   var pAng = 90 - delta, ans = delta / 2;
-  var fig = u8Fig({
+  var fig = circleGeomSVG({
     pts: { T: T, P: P, D: D, C: C }, segs: [["O", "T"], ["O", "P"], ["C", "T"], ["C", "D"]],
     tangentSeg: { at: "T", to: "P", beyond: 1.05, back: 0.3 },
-    rightMarks: [{ v: "T", a1: u8Dir(T, [0, 0]), a2: u8Dir(T, P) }],
-    angles: [{ v: "P", a1: u8Dir(P, T), a2: u8Dir(P, [0, 0]), r: 0.3, lr: 0.55, label: fmt(pAng) + "°" },
-             { v: "C", a1: u8Dir(C, T), a2: u8Dir(C, D), r: 0.3, lr: 0.55, label: "?" }]
+    rightMarks: [{ v: "T", a1: circleDir(T, [0, 0]), a2: circleDir(T, P) }],
+    angles: [{ v: "P", a1: circleDir(P, T), a2: circleDir(P, [0, 0]), r: 0.3, lr: 0.55, label: fmt(pAng) + "°" },
+             { v: "C", a1: circleDir(C, T), a2: circleDir(C, D), r: 0.3, lr: 0.55, label: "?" }]
   });
   var prompt = "In the diagram, the line through T and P is a tangent to the circle with centre O (a tangent touches the circle at exactly one point). The line from O through P meets the circle at D. Angle OPT measures \\(" + fmt(pAng) + "^{\\circ}\\), and C is a point on the major arc TD. Find the measure of the inscribed angle TCD, in degrees.";
   var solution = "The radius to a point of tangency is perpendicular to the tangent, so triangle OTP is right-angled at T. First find the central angle TOD, then halve it, since the inscribed angle on the same arc is half the central angle: \\[ \\begin{aligned} \\angle TOD &= 180^{\\circ} - 90^{\\circ} - " + fmt(pAng) + "^{\\circ} = " + fmt(delta) + "^{\\circ} \\\\ \\angle TCD &= " + fmt(delta) + "^{\\circ} \\div 2 = " + fmt(ans) + "^{\\circ} \\end{aligned} \\] So angle TCD is <b>\\(" + fmt(ans) + "^{\\circ}\\)</b>.";
@@ -6893,9 +6741,9 @@ E("u8-add-semicircle-right-angle", 8, ["9.8"], 2, "gen", function () {
   var given = atA ? angA : angB;
   var gv = atA ? "A" : "B", other = atA ? "B" : "A";
   function pt(n) { return n === "A" ? A : (n === "B" ? B : C); }
-  var fig = u8Fig({
+  var fig = circleGeomSVG({
     pts: { A: A, B: B, C: C }, segs: [["A", "B"], ["A", "C"], ["B", "C"]],
-    angles: [{ v: gv, a1: u8Dir(pt(gv), C), a2: u8Dir(pt(gv), pt(other)), r: 0.3, lr: 0.55, label: fmt(given) + "°" }]
+    angles: [{ v: gv, a1: circleDir(pt(gv), C), a2: circleDir(pt(gv), pt(other)), r: 0.3, lr: 0.55, label: fmt(given) + "°" }]
   });
   var prompt = "In the diagram, AB is a diameter of the circle with centre O, and C is a point on the circle. Angle " + (atA ? "CAB" : "CBA") + " measures \\(" + fmt(given) + "^{\\circ}\\). What is the measure of angle ACB?";
   var solution = "AB is a diameter, so angle ACB is an angle inscribed in a semicircle. Every angle inscribed in a semicircle is a right angle, whatever the size of the other angles in the triangle. So angle ACB is <b>\\(90^{\\circ}\\)</b>.";
@@ -6916,9 +6764,9 @@ E("u8-add-same-arc-name", 8, ["9.9"], 2, "gen", function () {
   var v = ri(18, 75);
   var rot = pick([0, 18, 36, 54, 72, 90]);
   var A = u8P(200 + rot), B = u8P(340 + rot), C = u8P(80 + rot), D = u8P(135 + rot);
-  var fig = u8Fig({
+  var fig = circleGeomSVG({
     pts: { A: A, B: B, C: C, D: D }, segs: [["C", "A"], ["C", "B"], ["D", "A"], ["D", "B"]],
-    angles: [{ v: "C", a1: u8Dir(C, A), a2: u8Dir(C, B), r: 0.3, lr: 0.55, label: fmt(v) + "°" }]
+    angles: [{ v: "C", a1: circleDir(C, A), a2: circleDir(C, B), r: 0.3, lr: 0.55, label: fmt(v) + "°" }]
   });
   var prompt = "In the diagram, A, B, C and D are points on a circle with centre O. Points C and D are on the same side of chord AB, and angle ACB measures \\(" + fmt(v) + "^{\\circ}\\). Which angle must have the same measure as angle ACB?";
   var solution = "Angles ACB and ADB are both inscribed angles standing on the same arc AB, with their vertices on the same side of chord AB. Inscribed angles subtending the same arc are equal. So the angle with the same measure is <b>Angle ADB</b>.";
@@ -6942,7 +6790,7 @@ E("u8-add-chord-length-mc", 8, ["9.6"], 2, "gen", function () {
   var askAB = Math.random() < 0.5;
   var tilt = pick([0, 15, -15, 30, -30]);
   var A = u8Rot([-half / r, d / r], tilt), B = u8Rot([half / r, d / r], tilt);
-  var fig = u8Fig({
+  var fig = circleGeomSVG({
     pts: { A: A, B: B }, segs: [["A", "B"], ["O", "A"]], perp: ["A", "B"],
     sideLabs: [{ a: "O", b: "A", text: fmt(r) + " cm", off: 15 }, { a: "O", b: "M", text: fmt(d) + " cm", off: 15 }]
   });
@@ -8733,7 +8581,7 @@ E("u8-gap-reflex-arc-cr", 8, ["9.7"], 2, "gen", function () {
   var sol = "The central angle on the minor arc is double the inscribed angle first; the reflex arc is what remains of the full circle: \\[ \\begin{aligned} \\text{minor arc AB} &= 2 \\times " + ins + "^{\\circ} = " + central + "^{\\circ} \\\\ \\text{reflex arc AB} &= 360^{\\circ} - " + central + "^{\\circ} = " + ans + "^{\\circ} \\end{aligned} \\] The answer is <b>\\(" + ans + "^{\\circ}\\)</b>.";
   var q = numq(prompt, ans, 0.01, sol, { mode: "gap-reflex-arc", ins: ins });
   var A = u8P(270 - ins), B = u8P(270 + ins), C = u8P(90);
-  q.figure = u8Fig({ pts: { A: A, B: B, C: C }, segs: [["O", "A"], ["O", "B"], ["C", "A"], ["C", "B"]], angles: [{ v: "C", a1: u8Dir(C, A), a2: u8Dir(C, B), r: 0.3, lr: 0.55, label: fmt(ins) + "°" }] });
+  q.figure = circleGeomSVG({ pts: { A: A, B: B, C: C }, segs: [["O", "A"], ["O", "B"], ["C", "A"], ["C", "B"]], angles: [{ v: "C", a1: circleDir(C, A), a2: circleDir(C, B), r: 0.3, lr: 0.55, label: fmt(ins) + "°" }] });
   return q;
 }, ["An inscribed angle and its central angle are linked, and a reflex arc completes the full turn.", "Double the inscribed angle to get the minor arc as the first step."]);
 
@@ -8745,7 +8593,7 @@ E("u8-gap-cyclic-diag-cr", 8, ["9.5"], 2, "gen", function () {
   var sol = "Combine the two parts of angle A first; opposite angles of a cyclic quadrilateral add to \\(180^{\\circ}\\): \\[ \\begin{aligned} \\angle A &= " + p + "^{\\circ} + " + q + "^{\\circ} = " + (p + q) + "^{\\circ} \\\\ \\angle BCD &= 180^{\\circ} - " + (p + q) + "^{\\circ} = " + ans + "^{\\circ} \\end{aligned} \\] The answer is <b>\\(" + ans + "^{\\circ}\\)</b>.";
   var qq = numq(prompt, ans, 0.01, sol, { mode: "gap-cyclic-diag", p: p, q: q });
   var A = u8P(200), B = u8P(300), C = u8P(300 + 2 * p), D = u8P(300 + 2 * p + 2 * q);
-  qq.figure = u8Fig({ pts: { A: A, B: B, C: C, D: D }, segs: [["A", "B"], ["B", "C"], ["C", "D"], ["D", "A"], ["A", "C"]], angles: [{ v: "A", a1: u8Dir(A, B), a2: u8Dir(A, C), r: 0.26, lr: 0.46, label: fmt(p) + "°" }, { v: "A", a1: u8Dir(A, C), a2: u8Dir(A, D), r: 0.4, lr: 0.6, label: fmt(q) + "°" }] });
+  qq.figure = circleGeomSVG({ pts: { A: A, B: B, C: C, D: D }, segs: [["A", "B"], ["B", "C"], ["C", "D"], ["D", "A"], ["A", "C"]], angles: [{ v: "A", a1: circleDir(A, B), a2: circleDir(A, C), r: 0.26, lr: 0.46, label: fmt(p) + "°" }, { v: "A", a1: circleDir(A, C), a2: circleDir(A, D), r: 0.4, lr: 0.6, label: fmt(q) + "°" }] });
   return qq;
 }, ["Angle A is given in two pieces, and the cyclic property applies to the whole angle.", "Add the two parts of angle A together as the first step."]);
 
@@ -8764,7 +8612,7 @@ E("u8-gap-tangent-central-cr", 8, ["9.7", "9.5"], 2, "gen", function () {
   var T = u8P(tAng), U = u8P(tAng + sgn * central);
   var sc = 1 / Math.cos(central * Math.PI / 180);
   var P = [U[0] * sc, U[1] * sc], D = U, C = u8P(tAng + sgn * central / 2 + 180);
-  q.figure = u8Fig({ pts: { T: T, P: P, D: D, C: C }, segs: [["O", "T"], ["O", "P"], ["C", "T"], ["C", "D"]], tangentSeg: { at: "T", to: "P", beyond: 1.05, back: 0.3 }, rightMarks: [{ v: "T", a1: u8Dir(T, [0, 0]), a2: u8Dir(T, P) }], angles: [{ v: "P", a1: u8Dir(P, T), a2: u8Dir(P, [0, 0]), r: 0.3, lr: 0.55, label: fmt(g) + "°" }, { v: "C", a1: u8Dir(C, T), a2: u8Dir(C, D), r: 0.3, lr: 0.55, label: "?" }] });
+  q.figure = circleGeomSVG({ pts: { T: T, P: P, D: D, C: C }, segs: [["O", "T"], ["O", "P"], ["C", "T"], ["C", "D"]], tangentSeg: { at: "T", to: "P", beyond: 1.05, back: 0.3 }, rightMarks: [{ v: "T", a1: circleDir(T, [0, 0]), a2: circleDir(T, P) }], angles: [{ v: "P", a1: circleDir(P, T), a2: circleDir(P, [0, 0]), r: 0.3, lr: 0.55, label: fmt(g) + "°" }, { v: "C", a1: circleDir(C, T), a2: circleDir(C, D), r: 0.3, lr: 0.55, label: "?" }] });
   return q;
 }, ["Two circle facts chain together here: the tangent fact builds the triangle, and the inscribed angle is half the central angle.", "Use the right angle at T to find the central angle TOD as the first step."]);
 
@@ -8782,7 +8630,7 @@ E("u8-gap-chord-bisect-cr", 8, ["9.6", "9.5"], 2, "gen", function () {
   var sol = "The perpendicular from the centre bisects the chord first; then the radius is the hypotenuse of the right triangle: \\[ \\begin{aligned} \\text{half the chord} &= " + chord + " \\div 2 = " + half + " \\\\ r^{2} &= " + d + "^{2} + " + half + "^{2} = " + (d * d + half * half) + " \\\\ r &= " + r + " \\end{aligned} \\] The answer is <b>" + r + " cm</b>.";
   var q = numq(prompt, r, 0.01, sol, { mode: "gap-chord-bisect", half: half, d: d, r: r });
   var A = [-half / r, d / r], B = [half / r, d / r];
-  q.figure = u8Fig({ pts: { A: A, B: B }, segs: [["A", "B"], ["O", "A"]], perp: ["A", "B"], sideLabs: [{ a: "A", b: "B", text: fmt(chord) + " cm", off: 15 }, { a: "O", b: "M", text: fmt(d) + " cm", off: 15 }, { a: "O", b: "A", text: "?", off: 15 }] });
+  q.figure = circleGeomSVG({ pts: { A: A, B: B }, segs: [["A", "B"], ["O", "A"]], perp: ["A", "B"], sideLabs: [{ a: "A", b: "B", text: fmt(chord) + " cm", off: 15 }, { a: "O", b: "M", text: fmt(d) + " cm", off: 15 }, { a: "O", b: "A", text: "?", off: 15 }] });
   return q;
 }, ["The radius is the hypotenuse of a right triangle whose one side is only half of the given chord.", "Halve the chord length as the first step."]);
 
@@ -8800,7 +8648,7 @@ E("u8-gap-semicircle-pyth-cr", 8, ["9.8", "9.5"], 2, "gen", function () {
   var q = numq(prompt, ans, 0.01, sol, { mode: "gap-semicircle-pyth", given: given, hyp: hyp });
   var gam = Math.acos(Math.max(-1, Math.min(1, 2 * (given / hyp) * (given / hyp) - 1))) * 180 / Math.PI;
   var A = [-1, 0], B = [1, 0], C = u8P(gam);
-  q.figure = u8Fig({ pts: { A: A, B: B, C: C }, segs: [["A", "B"], ["A", "C"], ["B", "C"]], rightMarks: [{ v: "C", a1: u8Dir(C, A), a2: u8Dir(C, B) }], sideLabs: [{ a: "A", b: "C", text: fmt(given) + " cm", off: 15 }, { a: "B", b: "C", text: "?", off: 15 }] });
+  q.figure = circleGeomSVG({ pts: { A: A, B: B, C: C }, segs: [["A", "B"], ["A", "C"], ["B", "C"]], rightMarks: [{ v: "C", a1: circleDir(C, A), a2: circleDir(C, B) }], sideLabs: [{ a: "A", b: "C", text: fmt(given) + " cm", off: 15 }, { a: "B", b: "C", text: "?", off: 15 }] });
   return q;
 }, ["The diameter tells you the triangle is right-angled before any side can be found.", "Note that angle C is a right angle because it sits in a semicircle, as the first step."]);
 
@@ -8822,7 +8670,7 @@ E("u8-gap-two-theorems-mc", 8, ["9.7"], 2, "gen", function () {
   var pts = {};
   var A = u8P(270 - p), B = u8P(270 + p), C3 = u8P(90), D4 = u8P(270);
   pts[P1] = A; pts[P2] = B; pts[P3] = C3; pts[P4] = D4;
-  q.figure = u8Fig({ pts: pts, segs: [[P3, P1], [P3, P2], [P4, P1], [P4, P2]], angles: [{ v: P3, a1: u8Dir(C3, A), a2: u8Dir(C3, B), r: 0.3, lr: 0.55, label: fmt(p) + "°" }, { v: P4, a1: u8Dir(D4, A), a2: u8Dir(D4, B), r: 0.3, lr: 0.55, label: "?" }] });
+  q.figure = circleGeomSVG({ pts: pts, segs: [[P3, P1], [P3, P2], [P4, P1], [P4, P2]], angles: [{ v: P3, a1: circleDir(C3, A), a2: circleDir(C3, B), r: 0.3, lr: 0.55, label: fmt(p) + "°" }, { v: P4, a1: circleDir(D4, A), a2: circleDir(D4, B), r: 0.3, lr: 0.55, label: "?" }] });
   return q;
 }, ["The point sits on the opposite arc, so the reflex central angle is the one that belongs to it.", "Double the given inscribed angle to get the minor central angle as the first step."]);
 
@@ -9373,43 +9221,6 @@ function u8segFigure(segs,jx,jy){
     out+=_txt(X(s.x1)-10,Y(s.y1)-8,s.l1,14,true);out+=_txt(X(s.x2)+10,Y(s.y2)-8,s.l2,14,true);});
   return out+'</svg>';
 }
-function u4pieFig(cats, angleLabels){
-  var cx=92, cy=92, R=68;
-  var fills=[FIG_SHADE,"#ffffff","#8fb8a0","#e6ddcb"];
-  var out='<svg viewBox="0 0 330 190" width="330" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circle graph">';
-  var start=0, letters=["A","B","C","D"];
-  cats.forEach(function(c,i){
-    var sweep=c.pct*3.6, end=start+sweep;
-    var p1=u4pt(cx,cy,R,start), p2=u4pt(cx,cy,R,end);
-    var large=sweep>180?1:0;
-    out+='<path d="M '+cx+' '+cy+' L '+fmt(p1[0],1)+' '+fmt(p1[1],1)+' A '+R+' '+R+' 0 '+large+' 1 '+fmt(p2[0],1)+' '+fmt(p2[1],1)+' Z" fill="'+fills[i%4]+'" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-    var mid=u4pt(cx,cy,42,(start+end)/2);
-    out+=_txt(mid[0],mid[1],angleLabels?String(c.ang)+"°":letters[i],13,true);
-    start=end;
-  });
-  if(!angleLabels){
-    cats.forEach(function(c,i){
-      var y=42+i*34;
-      out+='<rect x="196" y="'+(y-9)+'" width="12" height="12" fill="'+fills[i%4]+'" stroke="'+FIG_INK+'" stroke-width="1.2"/>';
-      out+='<text x="214" y="'+(y+1)+'" font-size="12.5" fill="'+FIG_INK+'">'+letters[i]+" = "+c.name+" "+c.pct+"%</text>";
-    });
-  }
-  return out+'</svg>';
-}
-function u4circleFig(label, mode){
-  var out='<svg viewBox="0 0 240 190" width="240" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circle diagram">';
-  out+='<circle cx="120" cy="88" r="66" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  out+='<circle cx="120" cy="88" r="2.6" fill="'+FIG_INK+'"/>';
-  if(mode==="r"){
-    out+='<line x1="120" y1="88" x2="186" y2="88" stroke="'+FIG_ACC+'" stroke-width="2"/>';
-    out+=_txt(153,74,label,12.5,false);
-  } else {
-    out+='<line x1="54" y1="88" x2="186" y2="88" stroke="'+FIG_ACC+'" stroke-width="2"/>';
-    out+=_txt(120,74,label,12.5,false);
-  }
-  return out+'</svg>';
-}
-function u4pt(cx,cy,r,deg){var t=deg*Math.PI/180;return [cx+r*Math.sin(t), cy-r*Math.cos(t)];}
 function u7mean(a){var s=0;for(var i=0;i<a.length;i++)s+=a[i];return s/a.length;}
 function u7median(a){var s=a.slice().sort(function(x,y){return x-y;});var m=Math.floor(s.length/2);return s.length%2?s[m]:(s[m-1]+s[m])/2;}
 function u7numOpts(correct,cands){var out=[],seen={};seen[String(correct)]=1;for(var i=0;i<cands.length;i++){var v=cands[i];if(v===null||v===undefined)continue;var k=String(v);if(!seen[k]){seen[k]=1;out.push(v);if(out.length===3)break;}}var step=1;while(out.length<3){var v=correct+step;if(!seen[String(v)]){seen[String(v)]=1;out.push(v);}step++;}return out;}
@@ -10484,7 +10295,7 @@ E("u8-pk-central-angles", 8, ["9.5"], 1, "gen", function(){
     ds,
     "\\[ \\begin{aligned} \\text{missing} &= 360° - ("+a+"° + "+b+"° + "+c+"°) \\\\ &= 360° - "+(a+b+c)+"° \\\\ &= "+m+"° \\end{aligned} \\] The central angles of a circle always add to 360°. The answer is <b>"+m+"°</b>.",
     {a:a, b:b, c:c});
-  q.figure=u4pieFig(figCats,true);
+  q.figure=pieChartSVG(figCats,true);
   return q;
 }, ["The central angles around the centre of a circle add to 360 degrees.", "Start by adding the three marked angles, then subtract from 360."]);
 E("u8-pk-radius-diameter", 8, ["9.4"], 1, "gen", function(){
@@ -10500,7 +10311,7 @@ E("u8-pk-radius-diameter", 8, ["9.4"], 1, "gen", function(){
       dsR,
       "The diameter passes through the centre and is made of two radii: \\(d = 2 \\times "+r+" = "+d+"\\) cm. The answer is <b>"+d+" cm</b>.",
       {mode:"r", r:r});
-    q.figure=u4circleFig("r = "+r+" cm","r");
+    q.figure=circleSVG("r = "+r+" cm","r");
     return q;
   }
   var d2=2*ri(3,40), r2=d2/2;
@@ -10514,7 +10325,7 @@ E("u8-pk-radius-diameter", 8, ["9.4"], 1, "gen", function(){
     dsD,
     "The radius is half the diameter: \\(r = "+d2+" \\div 2 = "+r2+"\\) cm. The answer is <b>"+r2+" cm</b>.",
     {mode:"d", d:d2});
-  q2.figure=u4circleFig("d = "+d2+" cm","d");
+  q2.figure=circleSVG("d = "+d2+" cm","d");
   return q2;
 }, ["The diameter is two radii end to end.", "Start by picturing the radius from the centre to the edge, then double or halve."]);
 E("u8-pk-pi-ratio", 8, ["9.5"], 1, "gen", function(){
@@ -10526,7 +10337,7 @@ E("u8-pk-pi-ratio", 8, ["9.5"], 1, "gen", function(){
        {t:"31.40", fb:"That is ten times too large: pi is a little more than 3."},
        {t:fmtF(C-d,2), fb:"That subtracts instead of dividing: pi is a ratio, C divided by d."}],
       "\\[ \\begin{aligned} \\pi &= "+FR("C","d")+" = "+fmt(C,2)+" \\div "+d+" \\\\ &= 3.14 \\end{aligned} \\] The answer is <b>3.14</b>.",
-      {mode:"ratio", d:d}); q.figure=u4circleFig("d = "+d+" cm","d"); return q;
+      {mode:"ratio", d:d}); q.figure=circleSVG("d = "+d+" cm","d"); return q;
   }
   var pair=pick([[5,15.6],[5,15.8],[10,31.2],[10,31.6],[20,62.5],[20,63.1],[25,78.2],[25,78.8],[40,125.2],[40,125.9],[50,156.6],[50,157.4]]);
   var dd=pair[0], wrapped=pair[1];
@@ -10542,7 +10353,7 @@ E("u8-pk-pi-ratio", 8, ["9.5"], 1, "gen", function(){
     {t:fmt(est,2), fb:"Yes: "+wrapped+" / "+dd+" is about "+fmt(est,2)+", close to 3.14."},
     ds,
     "\\[ \\begin{aligned} \\pi &\\approx "+wrapped+" \\div "+dd+" \\\\ &\\approx "+fmt(est,2)+" \\end{aligned} \\] Measurement error explains the small gap from 3.14. The answer is <b>"+fmt(est,2)+"</b>.",
-    {mode:"measure", dd:dd}); q.figure=u4circleFig("d = "+dd+" cm","d"); return q;
+    {mode:"measure", dd:dd}); q.figure=circleSVG("d = "+dd+" cm","d"); return q;
 }, ["Pi is the ratio of circumference to diameter, the same for every circle.", "Start by dividing the circumference by the diameter."]);
 E("u8-pk-circumference", 8, ["9.5"], 1, "gen", function(){
   if(ri(0,1)===0){
@@ -10559,7 +10370,7 @@ E("u8-pk-circumference", 8, ["9.5"], 1, "gen", function(){
       ds,
       "\\[ \\begin{aligned} C &= \\pi d \\\\ &= 3.14 \\times "+d+" \\\\ &= "+fmtF(C,2)+" \\text{ cm} \\end{aligned} \\] The answer is <b>"+fmtF(C,2)+" cm</b>.",
       {mode:"d", d:d});
-    q.figure=u4circleFig("d = "+d+" cm","d");
+    q.figure=circleSVG("d = "+d+" cm","d");
     return q;
   }
   var r=ri(2,25), C2=2*3.14*r;
@@ -10575,7 +10386,7 @@ E("u8-pk-circumference", 8, ["9.5"], 1, "gen", function(){
     ds2,
     "\\[ \\begin{aligned} C &= 2\\pi r \\\\ &= 2 \\times 3.14 \\times "+r+" \\\\ &= "+fmtF(C2,2)+" \\text{ cm} \\end{aligned} \\] The answer is <b>"+fmtF(C2,2)+" cm</b>.",
     {mode:"r", r:r});
-  q2.figure=u4circleFig("r = "+r+" cm","r");
+  q2.figure=circleSVG("r = "+r+" cm","r");
   return q2;
 }, ["Circumference is pi times the diameter, or two times pi times the radius.", "Start by deciding whether the diagram gives you the radius or the diameter."]);
 E("u8-pk-parallel-perp", 8, ["9.4"],1,"gen",function(){
@@ -11189,21 +11000,6 @@ function pk7fill(ans, ds) {
    ticks from lo to hi, a marker at each value in marks, and the
    tick at missing labelled "?" instead of its value (missing null
    for none). */
-function pk7line(lo, hi, marks, missing) {
-  var W = 340, H = 76, x0 = 28, x1 = 312, y = 34;
-  function X(v) { return x0 + (v - lo) / (hi - lo) * (x1 - x0); }
-  var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Number line from ' + lo + ' to ' + hi + '">';
-  out += '<line x1="' + (x0 - 8) + '" y1="' + y + '" x2="' + (x1 + 8) + '" y2="' + y + '" stroke="' + FIG_INK + '" stroke-width="2"/>';
-  for (var v = lo; v <= hi; v++) {
-    out += '<line x1="' + X(v) + '" y1="' + (y - 6) + '" x2="' + X(v) + '" y2="' + (y + 6) + '" stroke="' + FIG_INK + '" stroke-width="1.6"/>';
-    out += _txt(X(v), y + 24, (v === missing ? "?" : String(v)), 12, false);
-  }
-  (marks || []).forEach(function (m) {
-    out += '<circle cx="' + X(m) + '" cy="' + y + '" r="5" fill="' + FIG_ACC + '" stroke="' + FIG_INK + '" stroke-width="1.4"/>';
-    out += '<polygon points="' + (X(m) - 4.5) + ',' + (y - 16) + ' ' + (X(m) + 4.5) + ',' + (y - 16) + ' ' + X(m) + ',' + (y - 8) + '" fill="' + FIG_ACC + '"/>';
-  });
-  return out + '</svg>';
-}
 
 /* Stepped number line: ticks at the given values, equally spaced;
    the tick at index missingIdx is labelled "?" (or -1 for none);
@@ -11301,7 +11097,7 @@ E("u1-pkf-order-line", 1, ["3.1"], 1, "gen", function () {
     ds.map(function (d) { return { t: String(d), fb: "Count the ticks one at a time from the labelled start." }; }),
     "Each tick is one more than the tick before it. Counting from " + lo + ", the marker sits at <b>" + mark + "</b>.",
     { lo: lo, mark: mark });
-  q.figure = pk7line(lo, lo + 10, [mark], null);
+  q.figure = numberLineSVG(lo, lo + 10, [mark], null);
   return q;
 }, ["Start at the labelled number on the left.","Count one tick at a time up to the marker."]);
 
@@ -11313,7 +11109,7 @@ E("u1-pkf-order-below", 1, ["3.1"], 2, "gen", function () {
     ds.map(function (d) { return { t: String(d), fb: d === -mark ? "That is the same distance from zero but on the positive side; the marker is on the negative side." : "Count the ticks from 0, and note which side of 0 the marker is on." }; }),
     "The marker is " + Math.abs(mark) + " tick(s) to the left of 0, so it shows <b>" + mark + "</b>.",
     { mark: mark });
-  q.figure = pk7line(-6, 6, [mark], null);
+  q.figure = numberLineSVG(-6, 6, [mark], null);
   return q;
 }, ["Find 0 first, then count the ticks to the marker.","Numbers to the left of 0 are negative."]);
 

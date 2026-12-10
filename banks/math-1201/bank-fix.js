@@ -74,8 +74,8 @@ E("u1-sa-choice",1,["5.2"],2,"gen",function(){
     }
   }while(!u1setOk([fmt(ans)].concat(ds))&&tries<90);
   var q=mcq(prompt,fmt(ans),balDp(fmt(ans),ds),sol,{mode:mode,ans:ans,shape:(mode===1)?"prism":"cylinder"});
-  if(mode===1)q.figure=u1figPrism(l,w,h,fmt(l)+" cm",fmt(w)+" cm",fmt(h)+" cm");
-  else q.figure=u1figCyl(r,hh,fmt(r)+" cm",fmt(hh)+" cm");
+  if(mode===1)q.figure=rectangularPrismSVG(l,w,h,fmt(l)+" cm",fmt(w)+" cm",fmt(h)+" cm");
+  else q.figure=cylinderSVG(r,hh,fmt(r)+" cm",fmt(hh)+" cm");
   return q;
 });
 
@@ -105,9 +105,9 @@ E("u1-vol-choice",1,["5.4"],2,"gen",function(){
     }
   }while(!u1setOk([fmt(ans)].concat(ds))&&tries<90);
   var q=mcq(prompt,fmt(ans),balDp(fmt(ans),ds),sol,{mode:mode,ans:ans,shape:(mode===1)?"cylinder":(mode===2)?"cone":"pyramid"});
-  if(mode===1)q.figure=u1figCyl(r,h,fmt(r)+" cm",fmt(h)+" cm");
-  else if(mode===2)q.figure=u1figCone(r2,h2,{rLab:fmt(r2)+" cm",hLab:fmt(h2)+" cm"});
-  else q.figure=u1figPyr(s,h3,{sLab:fmt(s)+" cm",hLab:fmt(h3)+" cm"});
+  if(mode===1)q.figure=cylinderSVG(r,h,fmt(r)+" cm",fmt(h)+" cm");
+  else if(mode===2)q.figure=coneSVG(r2,h2,{rLab:fmt(r2)+" cm",hLab:fmt(h2)+" cm"});
+  else q.figure=squarePyramidSVG(s,h3,{sLab:fmt(s)+" cm",hLab:fmt(h3)+" cm"});
   return q;
 });
 

@@ -75,43 +75,6 @@
 // BIMODAL: u4-graph-difference=a
 /* ===== Unit 4 ===== */
 /* Math 7 Unit 4: Circles and Area. Helpers prefixed u4. PI is 3.14 throughout. */
-function u4pt(cx,cy,r,deg){var t=deg*Math.PI/180;return [cx+r*Math.sin(t), cy-r*Math.cos(t)];}
-function u4circleFig(label, mode){
-  var out='<svg viewBox="0 0 240 190" width="240" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circle diagram">';
-  out+='<circle cx="120" cy="88" r="66" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  out+='<circle cx="120" cy="88" r="2.6" fill="'+FIG_INK+'"/>';
-  if(mode==="r"){
-    out+='<line x1="120" y1="88" x2="186" y2="88" stroke="'+FIG_ACC+'" stroke-width="2"/>';
-    out+=_txt(153,74,label,12.5,false);
-  } else {
-    out+='<line x1="54" y1="88" x2="186" y2="88" stroke="'+FIG_ACC+'" stroke-width="2"/>';
-    out+=_txt(120,74,label,12.5,false);
-  }
-  return out+'</svg>';
-}
-function u4pieFig(cats, angleLabels){
-  var cx=92, cy=92, R=68;
-  var fills=[FIG_SHADE,"#ffffff","#8fb8a0","#e6ddcb"];
-  var out='<svg viewBox="0 0 330 190" width="330" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circle graph">';
-  var start=0, letters=["A","B","C","D"];
-  cats.forEach(function(c,i){
-    var sweep=c.pct*3.6, end=start+sweep;
-    var p1=u4pt(cx,cy,R,start), p2=u4pt(cx,cy,R,end);
-    var large=sweep>180?1:0;
-    out+='<path d="M '+cx+' '+cy+' L '+fmt(p1[0],1)+' '+fmt(p1[1],1)+' A '+R+' '+R+' 0 '+large+' 1 '+fmt(p2[0],1)+' '+fmt(p2[1],1)+' Z" fill="'+fills[i%4]+'" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-    var mid=u4pt(cx,cy,42,(start+end)/2);
-    out+=_txt(mid[0],mid[1],angleLabels?String(c.ang)+"°":letters[i],13,true);
-    start=end;
-  });
-  if(!angleLabels){
-    cats.forEach(function(c,i){
-      var y=42+i*34;
-      out+='<rect x="196" y="'+(y-9)+'" width="12" height="12" fill="'+fills[i%4]+'" stroke="'+FIG_INK+'" stroke-width="1.2"/>';
-      out+='<text x="214" y="'+(y+1)+'" font-size="12.5" fill="'+FIG_INK+'">'+letters[i]+" = "+c.name+" "+c.pct+"%</text>";
-    });
-  }
-  return out+'</svg>';
-}
 function u4estFig(r){
   var out='<svg viewBox="0 0 240 200" width="240" height="200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circle with a square drawn outside it and a square drawn inside it">';
   out+='<rect x="50" y="25" width="140" height="140" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
@@ -165,7 +128,7 @@ E("u4-radius-diameter", 4, ["9.11"], 1, "gen", function(){
       dsR,
       "The diameter passes through the centre and is made of two radii: \\(d = 2 \\times "+r+" = "+d+"\\) cm. The answer is <b>"+d+" cm</b>.",
       {mode:"r", r:r});
-    q.figure=u4circleFig("r = "+r+" cm","r");
+    q.figure=circleSVG("r = "+r+" cm","r");
     return q;
   }
   var d2=2*ri(3,40), r2=d2/2;
@@ -179,7 +142,7 @@ E("u4-radius-diameter", 4, ["9.11"], 1, "gen", function(){
     dsD,
     "The radius is half the diameter: \\(r = "+d2+" \\div 2 = "+r2+"\\) cm. The answer is <b>"+r2+" cm</b>.",
     {mode:"d", d:d2});
-  q2.figure=u4circleFig("d = "+d2+" cm","d");
+  q2.figure=circleSVG("d = "+d2+" cm","d");
   return q2;
 }, ["The diameter is two radii end to end.", "Start by picturing the radius from the centre to the edge, then double or halve."]);
 
@@ -189,13 +152,13 @@ E("u4-draw-circle", 4, ["9.12"], 1, "var", varset([
     [{t:"12", fb:"12 cm is the diameter: the compass opening matches the radius, not the diameter."},
      {t:"3", fb:"That is half the radius: set the opening equal to the radius."},
      {t:"36", fb:"That multiplies 6 by 6: the opening is just the radius length."}],
-    "A compass draws a circle whose radius equals the opening between point and pencil. For radius 6 cm, open it <b>6 cm</b>.", {s:1}); q.figure=u4circleFig("r = 6 cm","r"); return q; },
+    "A compass draws a circle whose radius equals the opening between point and pencil. For radius 6 cm, open it <b>6 cm</b>.", {s:1}); q.figure=circleSVG("r = 6 cm","r"); return q; },
   function(){ var q=mcq("To draw a circle with diameter 10 cm using a compass, the compass should be opened so the point and pencil are how far apart, in centimetres?",
     {t:"5", fb:"Yes: the opening is the radius, which is half of 10 cm."},
     [{t:"10", fb:"That is the diameter: the opening must be the radius, half of that."},
      {t:"20", fb:"That doubles the diameter: halve it to get the radius."},
      {t:"2", fb:"That divides by 5: the radius is half the diameter, 5 cm."}],
-    "The compass opening is the radius. Radius = 10 / 2 = 5 cm, so open it <b>5 cm</b>.", {s:2}); q.figure=u4circleFig("d = 10 cm","d"); return q; },
+    "The compass opening is the radius. Radius = 10 / 2 = 5 cm, so open it <b>5 cm</b>.", {s:2}); q.figure=circleSVG("d = 10 cm","d"); return q; },
   function(){ return mcq("Which method can draw a circle when no compass is available?",
     {t:"Trace around a round mug and mark its centre", fb:"Yes: a round object gives a true circle shape to trace."},
     [{t:"Draw the curve freehand and measure it afterwards", fb:"A freehand curve is not a reliable circle and the radius is uncontrolled."},
@@ -207,13 +170,13 @@ E("u4-draw-circle", 4, ["9.12"], 1, "var", varset([
     [{t:"4", fb:"That is the radius (the compass opening): double it for the diameter."},
      {t:"2", fb:"That halves the radius: the diameter is twice the radius."},
      {t:"16", fb:"That squares the radius: the diameter is two radii, 8 cm."}],
-    "The compass opening is the radius, 4 cm. Diameter = 2 x 4 = <b>8 cm</b>.", {s:4}); q.figure=u4circleFig("r = 4 cm","r"); return q; },
+    "The compass opening is the radius, 4 cm. Diameter = 2 x 4 = <b>8 cm</b>.", {s:4}); q.figure=circleSVG("r = 4 cm","r"); return q; },
   function(){ var q=mcq("To draw a circle with diameter 14 cm using a compass, the compass should be opened so the point and pencil are how far apart, in centimetres?",
     {t:"7", fb:"Yes: the opening is the radius, half of 14 cm."},
     [{t:"14.0", fb:"That is the diameter: the opening must be the radius, half of that."},
      {t:"28", fb:"That doubles the diameter: halve it to get the radius."},
      {t:"3.5", fb:"That is a quarter of the diameter: the radius is half, 7 cm."}],
-    "The compass opening is the radius. Radius = 14 / 2 = 7 cm, so open it <b>7 cm</b>.", {s:5}); q.figure=u4circleFig("d = 14 cm","d"); return q; }
+    "The compass opening is the radius. Radius = 14 / 2 = 7 cm, so open it <b>7 cm</b>.", {s:5}); q.figure=circleSVG("d = 14 cm","d"); return q; }
 ]), ["The compass opening is always the radius of the circle it draws.", "Start by finding the radius of the circle you want."]);
 
 E("u4-circ-approx", 4, ["9.7"], 1, "gen", function(){
@@ -228,7 +191,7 @@ E("u4-circ-approx", 4, ["9.7"], 1, "gen", function(){
       {t:"about "+c+" cm", fb:"Yes: 3 x "+d+" = "+c+"."},
       dsA,
       "Circumference is approximately \\(3 \\times d = 3 \\times "+d+" = "+c+"\\) cm. The answer is <b>about "+c+" cm</b>.",
-      {mode:"d", d:d}); q.figure=u4circleFig("d = "+d+" cm","d"); return q;
+      {mode:"d", d:d}); q.figure=circleSVG("d = "+d+" cm","d"); return q;
   }
   var r=ri(2,30), c2=6*r;
   var q=mcq("A circle has radius "+r+" cm, so its diameter is "+(2*r)+" cm. The circumference is approximately three times the diameter. About how long is the circumference?",
@@ -237,7 +200,7 @@ E("u4-circ-approx", 4, ["9.7"], 1, "gen", function(){
      {t:"about "+(2*r)+" cm", fb:"That is the diameter itself: multiply it by about 3."},
      {t:"about "+(12*r)+" cm", fb:"That is twelve times the radius: three times the diameter is six times the radius."}],
     "Diameter = \\(2 \\times "+r+" = "+(2*r)+"\\) cm, and circumference is approximately \\(3 \\times "+(2*r)+" = "+c2+"\\) cm. The answer is <b>about "+c2+" cm</b>.",
-    {mode:"r", r:r}); q.figure=u4circleFig("r = "+r+" cm","r"); return q;
+    {mode:"r", r:r}); q.figure=circleSVG("r = "+r+" cm","r"); return q;
 }, ["The circumference wraps around the diameter about three times.", "Start by finding the diameter, then multiply by about 3."]);
 
 E("u4-pi-ratio", 4, ["9.8"], 1, "gen", function(){
@@ -249,7 +212,7 @@ E("u4-pi-ratio", 4, ["9.8"], 1, "gen", function(){
        {t:"31.40", fb:"That is ten times too large: pi is a little more than 3."},
        {t:fmtF(C-d,2), fb:"That subtracts instead of dividing: pi is a ratio, C divided by d."}],
       "\\[ \\begin{aligned} \\pi &= "+FR("C","d")+" = "+fmt(C,2)+" \\div "+d+" \\\\ &= 3.14 \\end{aligned} \\] The answer is <b>3.14</b>.",
-      {mode:"ratio", d:d}); q.figure=u4circleFig("d = "+d+" cm","d"); return q;
+      {mode:"ratio", d:d}); q.figure=circleSVG("d = "+d+" cm","d"); return q;
   }
   var pair=pick([[5,15.6],[5,15.8],[10,31.2],[10,31.6],[20,62.5],[20,63.1],[25,78.2],[25,78.8],[40,125.2],[40,125.9],[50,156.6],[50,157.4]]);
   var dd=pair[0], wrapped=pair[1];
@@ -265,7 +228,7 @@ E("u4-pi-ratio", 4, ["9.8"], 1, "gen", function(){
     {t:fmt(est,2), fb:"Yes: "+wrapped+" / "+dd+" is about "+fmt(est,2)+", close to 3.14."},
     ds,
     "\\[ \\begin{aligned} \\pi &\\approx "+wrapped+" \\div "+dd+" \\\\ &\\approx "+fmt(est,2)+" \\end{aligned} \\] Measurement error explains the small gap from 3.14. The answer is <b>"+fmt(est,2)+"</b>.",
-    {mode:"measure", dd:dd}); q.figure=u4circleFig("d = "+dd+" cm","d"); return q;
+    {mode:"measure", dd:dd}); q.figure=circleSVG("d = "+dd+" cm","d"); return q;
 }, ["Pi is the ratio of circumference to diameter, the same for every circle.", "Start by dividing the circumference by the diameter."]);
 
 E("u4-circumference", 4, ["9.10","9.8"], 1, "gen", function(){
@@ -283,7 +246,7 @@ E("u4-circumference", 4, ["9.10","9.8"], 1, "gen", function(){
       ds,
       "\\[ \\begin{aligned} C &= \\pi d \\\\ &= 3.14 \\times "+d+" \\\\ &= "+fmtF(C,2)+" \\text{ cm} \\end{aligned} \\] The answer is <b>"+fmtF(C,2)+" cm</b>.",
       {mode:"d", d:d});
-    q.figure=u4circleFig("d = "+d+" cm","d");
+    q.figure=circleSVG("d = "+d+" cm","d");
     return q;
   }
   var r=ri(2,25), C2=2*3.14*r;
@@ -299,7 +262,7 @@ E("u4-circumference", 4, ["9.10","9.8"], 1, "gen", function(){
     ds2,
     "\\[ \\begin{aligned} C &= 2\\pi r \\\\ &= 2 \\times 3.14 \\times "+r+" \\\\ &= "+fmtF(C2,2)+" \\text{ cm} \\end{aligned} \\] The answer is <b>"+fmtF(C2,2)+" cm</b>.",
     {mode:"r", r:r});
-  q2.figure=u4circleFig("r = "+r+" cm","r");
+  q2.figure=circleSVG("r = "+r+" cm","r");
   return q2;
 }, ["Circumference is pi times the diameter, or two times pi times the radius.", "Start by deciding whether the diagram gives you the radius or the diameter."]);
 
@@ -451,7 +414,7 @@ E("u4-area-circle", 4, ["9.9","9.3"], 2, "gen", function(){
       dsS,
       "\\[ \\begin{aligned} A &= "+FR("3.14 \\times "+rs+"^2","2")+" \\\\ &= "+fmtF(As,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(As,2)+" cm²</b>.",
       {mode:"semi", r:rs});
-    qS.figure=u4circleFig("r = "+rs+" cm","r");
+    qS.figure=circleSVG("r = "+rs+" cm","r");
     return qS;
   }
   if(modeA===0){
@@ -468,7 +431,7 @@ E("u4-area-circle", 4, ["9.9","9.3"], 2, "gen", function(){
       ds,
       "\\[ \\begin{aligned} A &= \\pi r^2 \\\\ &= 3.14 \\times "+r+"^2 \\\\ &= "+fmtF(A,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(A,2)+" cm²</b>.",
       {mode:"r", r:r});
-    q.figure=u4circleFig("r = "+r+" cm","r");
+    q.figure=circleSVG("r = "+r+" cm","r");
     return q;
   }
   var d=2*ri(3,20), r2=d/2, A2=3.14*r2*r2;
@@ -484,7 +447,7 @@ E("u4-area-circle", 4, ["9.9","9.3"], 2, "gen", function(){
     ds2,
     "\\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r2+" \\\\ A &= \\pi r^2 = 3.14 \\times "+r2+"^2 \\\\ &= "+fmtF(A2,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(A2,2)+" cm²</b>.",
     {mode:"d", d:d});
-  q2.figure=u4circleFig("d = "+d+" cm","d");
+  q2.figure=circleSVG("d = "+d+" cm","d");
   return q2;
 }, ["Area of a circle is pi times the radius squared.", "Start by making sure you have the radius; halve the diameter if that is what is given."]);
 
@@ -510,7 +473,7 @@ E("u4-central-angles", 4, ["9.13","11.2"], 1, "gen", function(){
     ds,
     "\\[ \\begin{aligned} \\text{missing} &= 360° - ("+a+"° + "+b+"° + "+c+"°) \\\\ &= 360° - "+(a+b+c)+"° \\\\ &= "+m+"° \\end{aligned} \\] The central angles of a circle always add to 360°. The answer is <b>"+m+"°</b>.",
     {a:a, b:b, c:c});
-  q.figure=u4pieFig(figCats,true);
+  q.figure=pieChartSVG(figCats,true);
   return q;
 }, ["The central angles around the centre of a circle add to 360 degrees.", "Start by adding the three marked angles, then subtract from 360."]);
 
@@ -530,7 +493,7 @@ E("u4-circle-context", 4, ["9.10"], 2, "gen", function(){
       {t:fmtF(dist,2), fb:"Yes: one turn covers one circumference, and the total converts to "+fmtF(dist,2)+" m."},
       ds,
       "\\[ \\begin{aligned} C &= 3.14 \\times "+d+" = "+fmtF(3.14*d,2)+" \\text{ cm} \\\\ \\text{distance} &= "+fmtF(3.14*d,2)+" \\times "+n+" = "+fmtF(3.14*d*n,2)+" \\text{ cm} \\\\ &= "+fmtF(dist,2)+" \\text{ m} \\end{aligned} \\] The answer is <b>"+fmtF(dist,2)+" m</b>.",
-      {mode:"wheel", d:d, n:n}); q.figure=u4circleFig("d = "+d+" cm","d"); return q;
+      {mode:"wheel", d:d, n:n}); q.figure=circleSVG("d = "+d+" cm","d"); return q;
   }
   var r=pick([3,5,6,7,8,9]), rope=2*2*3.14*r;
   var pool2=[2*3.14*r,3.14*r*r,rope+6.28,rope*1.5];
@@ -544,7 +507,7 @@ E("u4-circle-context", 4, ["9.10"], 2, "gen", function(){
     {t:fmtF(rope,2), fb:"Yes: one loop is "+fmtF(2*3.14*r,2)+" m, and two loops double it."},
     ds2,
     "\\[ \\begin{aligned} C &= 2 \\times 3.14 \\times "+r+" = "+fmtF(2*3.14*r,2)+" \\text{ m} \\\\ \\text{rope} &= 2 \\times "+fmtF(2*3.14*r,2)+" = "+fmtF(rope,2)+" \\text{ m} \\end{aligned} \\] The answer is <b>"+fmtF(rope,2)+" m</b>.",
-    {mode:"rope", r:r}); q.figure=u4circleFig("r = "+r+" m","r"); return q;
+    {mode:"rope", r:r}); q.figure=circleSVG("r = "+r+" m","r"); return q;
 }, ["Each full turn or loop of a circle covers one circumference.", "Start by finding the circumference of the circle in the problem."]);
 
 E("u4-graph-attributes", 4, ["11.2"], 1, "gen", function(){
@@ -620,7 +583,7 @@ E("u4-graph-read", 4, ["11.4"], 1, "gen", function(){
     ds,
     "Match "+cat.name+" in the legend to its sector: it is labelled "+cat.pct+"%. The answer is <b>"+cat.pct+"%</b>.",
     {topic:g.topic, idx:idx});
-  q.figure=u4pieFig(g.cats,false);
+  q.figure=pieChartSVG(g.cats,false);
   return q;
 }, ["Use the legend to match each sector letter to its category and percent.", "Start by finding the category in the legend beside the graph."]);
 
@@ -635,7 +598,7 @@ E("u4-graph-quantities", 4, ["11.5","11.4"], 1, "gen", function(){
     ds,
     "\\[ \\begin{aligned} \\text{students} &= "+FR(cat.pct,"100")+" \\times "+T+" \\\\ &= "+qty+" \\end{aligned} \\] The answer is <b>"+qty+"</b>.",
     {topic:g.topic, idx:idx, T:T});
-  q.figure=u4pieFig(g.cats,false);
+  q.figure=pieChartSVG(g.cats,false);
   return q;
 }, ["Turn the sector's percent into a count by multiplying it by the total surveyed.", "Start by reading the percent for the category from the legend."]);
 
@@ -683,7 +646,7 @@ E("u4-cr-circumference", 4, ["9.10"], 2, "gen", function(){
   var q=numq("A running track is a circle with diameter "+d+" m. A runner completes "+laps+" laps of the track. Using 3.14 for pi, how far does the runner run? Give your answer in metres.",
     tot, 0.01,
     "\\[ \\begin{aligned} C &= 3.14 \\times "+d+" = "+fmtF(3.14*d,2)+" \\text{ m} \\\\ \\text{distance} &= "+fmtF(3.14*d,2)+" \\times "+laps+" = "+fmtF(tot,2)+" \\text{ m} \\end{aligned} \\] The answer is <b>"+fmtF(tot,2)+" m</b>.",
-    {d:d, laps:laps}); q.figure=u4circleFig("d = "+d+" m","d"); return q;
+    {d:d, laps:laps}); q.figure=circleSVG("d = "+d+" m","d"); return q;
 }, ["One lap is one circumference; multiply by the number of laps.", "Start with C = pi x d using 3.14 for pi."]);
 
 E("u4-cr-graph-quantity", 4, ["11.5"], 1, "gen", function(){
@@ -708,13 +671,13 @@ E("u4-cr-area-circle", 4, ["9.9","9.3"], 2, "gen", function(){
     var q=numq("A circular splash pad has diameter "+d+" m. Using 3.14 for pi, what is the area of the splash pad? Give your answer in square metres.",
       A, 0.01,
       "\\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r+" \\text{ m} \\\\ A &= 3.14 \\times "+r+"^2 \\\\ &= "+fmtF(A,2)+" \\text{ m}^2 \\end{aligned} \\] The answer is <b>"+fmtF(A,2)+" m²</b>.",
-      {mode:"d", d:d}); q.figure=u4circleFig("d = "+d+" m","d"); return q;
+      {mode:"d", d:d}); q.figure=circleSVG("d = "+d+" m","d"); return q;
   }
   var rr=ri(3,30), AA=3.14*rr*rr;
   var q=numq("A circular rug has radius "+rr+" m. Using 3.14 for pi, what is the area of the rug? Give your answer in square metres.",
     AA, 0.01,
     "\\[ \\begin{aligned} A &= 3.14 \\times "+rr+"^2 \\\\ &= "+fmtF(AA,2)+" \\text{ m}^2 \\end{aligned} \\] The answer is <b>"+fmtF(AA,2)+" m²</b>.",
-    {mode:"r", r:rr}); q.figure=u4circleFig("r = "+rr+" m","r"); return q;
+    {mode:"r", r:rr}); q.figure=circleSVG("r = "+rr+" m","r"); return q;
 }, ["Make sure you have the radius, then use A = pi x r².", "Start by finding the radius: halve the diameter if that is what is given."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Rectangle area plus semicircle area, added together: two taught area computations in the composite form 9.3 names. Indicator-wording ceiling.
@@ -851,7 +814,7 @@ E("u4-draw-string", 4, ["9.12"], 2, "gen", function(){
        {t:(4*L)+" m", fb:"That doubles the diameter again: the diameter is exactly two string lengths."}],
       "The tight string holds every marked point the same distance from the stake, so the string is the radius. Diameter = \\(2 \\times "+L+" = "+D+"\\) m. The answer is <b>"+D+" m</b>.",
       {mode:"string", v:L});
-    qS.figure=u4circleFig("r = "+L+" m","r");
+    qS.figure=circleSVG("r = "+L+" m","r");
     return qS;
   }
   if(mode===1){
@@ -863,7 +826,7 @@ E("u4-draw-string", 4, ["9.12"], 2, "gen", function(){
        {t:fmt(Dd/4), fb:"That is a quarter of the diameter: the radius is half of it, "+open+" cm."}],
       "The compass opening is the radius of the circle it draws. Radius = \\("+Dd+" \\div 2 = "+open+"\\) cm, so open it <b>"+open+" cm</b>.",
       {mode:"compassD", v:Dd});
-    qD.figure=u4circleFig("d = "+Dd+" cm","d");
+    qD.figure=circleSVG("d = "+Dd+" cm","d");
     return qD;
   }
   var x=ri(3,10), D2=2*x;
@@ -874,7 +837,7 @@ E("u4-draw-string", 4, ["9.12"], 2, "gen", function(){
      {t:String(3*x), fb:"That is three times the opening: the diameter is exactly two radii."}],
     "The compass opening is the radius, "+x+" cm. Diameter = \\(2 \\times "+x+" = "+D2+"\\) cm. The answer is <b>"+D2+" cm</b>.",
     {mode:"compassR", v:x});
-  qR.figure=u4circleFig("r = "+x+" cm","r");
+  qR.figure=circleSVG("r = "+x+" cm","r");
   return qR;
 }, ["However a circle is drawn, the tool sets the radius; the diameter is two radii.", "Start by naming the radius the tool is set to."]);
 
@@ -979,7 +942,7 @@ E("u4-graph-combine", 4, ["11.4"], 2, "gen", function(){
     ds,
     "Read the two percents from the legend and add them: \\("+A.pct+"\\% + "+B.pct+"\\% = "+sum+"\\%\\). The answer is <b>"+sum+"%</b>.",
     {pcts:g.cats.map(function(c){return c.pct;}), i:i1, j:i2});
-  q.figure=u4pieFig(g.cats,false);
+  q.figure=pieChartSVG(g.cats,false);
   return q;
 }, ["Choosing either of two categories means adding their percents.", "Start by reading both categories' percents from the legend."]);
 
@@ -1006,6 +969,6 @@ E("u4-graph-difference", 4, ["11.5","11.4"], 2, "gen", function(){
     ds,
     "\\[ \\begin{aligned} "+A.name+" &= "+FR(A.pct,"100")+" \\times "+T+" = "+qa+" \\\\ "+B.name+" &= "+FR(B.pct,"100")+" \\times "+T+" = "+qb+" \\\\ \\text{difference} &= "+qa+" - "+qb+" = "+diff+" \\end{aligned} \\] The answer is <b>"+diff+"</b>.",
     {pcts:g.cats.map(function(c){return c.pct;}), i:i1, j:i2, T:T});
-  q.figure=u4pieFig(g.cats,false);
+  q.figure=pieChartSVG(g.cats,false);
   return q;
 }, ["Turn each percent into a count first, then compare the counts.", "Start by reading both percents from the legend and multiplying each by the total."]);

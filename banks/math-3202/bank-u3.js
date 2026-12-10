@@ -416,7 +416,7 @@ E("u3-pk-read-value", 3, ["6.13"], 1, "gen", function () {
     { t: String(ans), fb: "Yes: the top of the " + c.labels[k] + " bar lines up with " + ans + "." }, ds,
     "Read the height of the " + c.labels[k] + " bar against the scale. It reaches " + ans + ". The answer is <b>" + ans + "</b>.",
     { k: k, ans: ans });
-  q.figure = u4BarFig(c.labels, vals, u4NiceMax(Math.max.apply(null, vals)), c.unit, "");
+  q.figure = barChartSVG(c.labels, vals, chartNiceMax(Math.max.apply(null, vals)), c.unit, "");
   return q;
 }, ["Find the category named in the question along the bottom first.", "Follow the top of its bar across to the scale and read the value."]);
 
@@ -436,7 +436,7 @@ E("u3-pk-histogram-read", 3, ["6.13"], 1, "gen", function () {
     { t: String(ans), fb: "Yes: the bar for " + labels[k] + " reaches " + ans + " on the frequency axis." }, ds,
     "Find the bar labelled " + labels[k] + " and read its height on the frequency axis. It reaches " + ans + ". The answer is <b>" + ans + "</b>.",
     { k: k, ans: ans });
-  q.figure = u4HistFig(labels, freqs, u4NiceMax(Math.max.apply(null, freqs)), "Frequency", c.unit);
+  q.figure = u4HistFig(labels, freqs, chartNiceMax(Math.max.apply(null, freqs)), "Frequency", c.unit);
   return q;
 }, ["Find the interval named in the question along the horizontal axis first.", "Follow the top of that bar across to the frequency scale and read the value."]);
 
@@ -457,7 +457,7 @@ E("u3-pk-trend-basic", 3, ["6.11"], 1, "gen", function () {
     { t: correct, fb: "Yes: the points move in that one direction (or stay level) from start to finish." }, opts,
     "The first value is " + vals[0] + " and the last value is " + vals[4] + ", and every step between them moves the same way. The answer is <b>" + correct + "</b>.",
     { mode: mode, start: start, step: step });
-  q.figure = u4LineFig(c.labels, vals, u4NiceMax(Math.max.apply(null, vals)), "Value", c.x);
+  q.figure = categoryLineSVG(c.labels, vals, chartNiceMax(Math.max.apply(null, vals)), "Value", c.x);
   return q;
 }, ["Compare the first point with the last point, then check the direction in between.", "Decide whether the line climbs, drops, or stays level as you read left to right."]);
 
@@ -556,7 +556,7 @@ E("u3-pk-interpolate", 3, ["6.12"], 2, "gen", function () {
     { t: String(fmt(ans)) + "", fb: "Yes: halfway between " + vals[k] + " and " + vals[k + 1] + " is " + fmt(ans) + "." }, ds,
     "\\[ \\begin{aligned} \\text{Interpolated value} &= \\frac{" + vals[k] + " + " + vals[k + 1] + "}{2} \\\\ &= " + fmt(ans) + " \\end{aligned} \\] The answer is <b>" + fmt(ans) + " " + c.unit + "</b>.",
     { k: k, ans: ans });
-  q.figure = u4LineFig(labels, vals, u4NiceMax(vals[5]), c.y, c.x);
+  q.figure = categoryLineSVG(labels, vals, chartNiceMax(vals[5]), c.y, c.x);
   return q;
 }, ["Interpolation means reading a value between two plotted points.", "Find the two points on either side of the requested spot and take the value halfway between them."]);
 
@@ -576,7 +576,7 @@ E("u3-pk-misleading-axis", 3, ["6.13"], 2, "gen", function () {
      { t: "The graph uses bars instead of a circle format", fb: "Bars suit this comparison; the problem is where the scale begins." }],
     "The values differ by only " + gap + ", but the scale begins at " + base + ", so only the tops of the bars are compared. A scale that starts above 0 exaggerates a small difference. The answer is <b>The vertical axis starts at " + base + " instead of 0</b>.",
     { v1: v1, v2: v2, base: base });
-  q.figure = u4BarFig(c.labels, [v1, v2], yMax, c.unit, "", base);
+  q.figure = barChartSVG(c.labels, [v1, v2], yMax, c.unit, "", base);
   return q;
 }, ["Compare the size of the real difference with how big it looks on the page.", "Check where the vertical scale starts before trusting the bar heights."]);
 
@@ -600,7 +600,7 @@ E("u3-pk-two-conclusions", 3, ["6.13"], 2, "gen", function () {
      { t: "The program earned more money in Jan than in Sep", fb: "The graph counts " + c.unit + ", not money, so earnings cannot be read from it." }],
     "The graph supports readings of its own plotted values, such as comparing the first and last points. It says nothing about causes, future values, or money. The answer is <b>" + correct + "</b>.",
     { up: up, first: first, last: last });
-  q.figure = u4LineFig(labels, vals, u4NiceMax(Math.max.apply(null, vals)), c.unit, "Month");
+  q.figure = categoryLineSVG(labels, vals, chartNiceMax(Math.max.apply(null, vals)), c.unit, "Month");
   return q;
 }, ["A graph supports conclusions about the values it actually plots.", "Test each option: is it read off the plotted values, or does it add a cause, a prediction, or a new measure?"]);
 

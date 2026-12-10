@@ -50,7 +50,6 @@ function u9deg(r){return r*180/Math.PI;}
 function u9sin(d){return Math.sin(u9rad(d));}
 function u9cos(d){return Math.cos(u9rad(d));}
 function u9r1(x){return Math.round(x*10)/10;}
-function u9fig(a,b,c,sideLabs,angLabs,labels,nora){var o={side:sideLabs,ang:angLabs,L:labels||["A","B","C"]};if(nora!==undefined)o.nora=nora;return triSVG(a,b,c,o);}
 function u9mkD(cv,cands){
   var out=[], seen={}; seen[fmtF(cv,1)]=1;
   for(var i=0;i<cands.length && out.length<3;i++){
@@ -130,7 +129,7 @@ E("u9-sine-side", 9, ["5.1"], 1, "gen", function(){
     {t:fmtF(cv,1), fb:"Yes: side b comes from the sine law pair b with B and a with A."}, dists,
     "Set up the sine law first, pairing each side with its opposite angle. \\[ \\begin{aligned} \\frac{b}{\\sin "+B+"^\\circ} &= \\frac{"+a+"}{\\sin "+A+"^\\circ} \\\\ b &= \\frac{"+a+" \\sin "+B+"^\\circ}{\\sin "+A+"^\\circ} \\\\ &= "+fmtF(cv,1)+" \\end{aligned} \\] The length of side b is <b>"+fmtF(cv,1)+" m</b>.",
     {mode:"sine-side", A:A, B:B, a:a});
-  q.figure=u9fig(a,b,c,[String(a),"?", ""],[""+A+"°",""+B+"°",""]);
+  q.figure=triSVG(a,b,c,{side:[String(a),"?", ""],ang:[""+A+"°",""+B+"°",""],L:["A","B","C"]});
   return q;
 }, ["Pair each side with the angle opposite it, then look for a complete known pair.", "Start by writing the sine law with side b over the sine of angle B."]);
 
@@ -147,7 +146,7 @@ E("u9-cosine-side", 9, ["5.2"], 1, "gen", function(){
     {t:fmtF(cv,1), fb:"Yes: two sides and the contained angle call for the cosine law."}, dists,
     "Two sides and the angle between them call for the cosine law. \\[ \\begin{aligned} a^2 &= "+b+"^2 + "+c+"^2 - 2("+b+")("+c+") \\cos "+A+"^\\circ \\\\ &= "+fmtF(a*a,1)+" \\\\ a &= "+fmtF(cv,1)+" \\end{aligned} \\] The length of side a is <b>"+fmtF(cv,1)+" m</b>.",
     {mode:"cosine-side", b:b, c:c, A:A});
-  q.figure=u9fig(a,b,c,["?",String(b),String(c)],[""+A+"°","",""]);
+  q.figure=triSVG(a,b,c,{side:["?",String(b),String(c)],ang:[""+A+"°","",""],L:["A","B","C"]});
   return q;
 }, ["Check whether the known angle sits between the two known sides.", "Start with the cosine law for the side opposite the known angle."]);
 
@@ -170,23 +169,23 @@ E("u9-choose-law", 9, ["5.3"], 1, "gen", function(){
     A=ri(35,55); B=ri(40,60); if(A+B>140){A=42; B=54;}
     C=180-A-B; a=ri(10,24); b=a*u9sin(B)/u9sin(A); c=a*u9sin(C)/u9sin(A);
     givenText="angles A and B and side a, which sits opposite angle A"; correctIdx=0;
-    var fig=u9fig(a,b,c,[String(a),"",""],[""+A+"°",""+B+"°",""]);
+    var fig=triSVG(a,b,c,{side:[String(a),"",""],ang:[""+A+"°",""+B+"°",""],L:["A","B","C"]});
   } else if(mode===1){
     b=ri(8,20); c=ri(8,20); A=ri(45,115); a=Math.sqrt(b*b+c*c-2*b*c*u9cos(A));
     var angs=u9sssAngles(a,b,c); B=Math.round(angs[1]); C=Math.round(angs[2]);
     givenText="sides b and c and angle A, which sits between them"; correctIdx=1;
-    var fig=u9fig(a,b,c,["",String(b),String(c)],[""+A+"°","",""]);
+    var fig=triSVG(a,b,c,{side:["",String(b),String(c)],ang:[""+A+"°","",""],L:["A","B","C"]});
   } else if(mode===2){
     A=ri(50,95); B=ri(35,65); if(A+B>150){A=70; B=50;}
     C=180-A-B; c=16; a=c*u9sin(A)/u9sin(C); b=c*u9sin(B)/u9sin(C);
     a=u9r1(a); b=u9r1(b);
     givenText="all three side lengths"; correctIdx=2;
-    var fig=u9fig(a,b,c,[fmtF(a,1),fmtF(b,1),String(c)],["","",""]);
+    var fig=triSVG(a,b,c,{side:[fmtF(a,1),fmtF(b,1),String(c)],ang:["","",""],L:["A","B","C"]});
   } else {
     A=ri(30,50); a=ri(16,26); b=ri(10,a-4);
     var sB=b*u9sin(A)/a; B=Math.round(u9deg(Math.asin(Math.min(1,sB)))); C=180-A-B; c=a*u9sin(C)/u9sin(A);
     givenText="sides a and b and angle A, which sits opposite side a"; correctIdx=3;
-    var fig=u9fig(a,b,c,[String(a),String(b),""],[""+A+"°","",""]);
+    var fig=triSVG(a,b,c,{side:[String(a),String(b),""],ang:[""+A+"°","",""],L:["A","B","C"]});
   }
   var dists=[];
   for(var i=0;i<4;i++){ if(i!==correctIdx) dists.push({t:opts[i], fb:"That method needs a different pattern of givens than the diagram shows. Match the method to the marked information first."}); }
@@ -215,7 +214,7 @@ E("u9-sine-angle", 9, ["5.1"], 2, "gen", function(){
     {t:String(cv), fb:"Yes: the sine law with the known pair a and A gives angle B."}, dists,
     "Use the sine law with the complete known pair, side a with angle A. \\[ \\begin{aligned} \\frac{\\sin B}{"+b+"} &= \\frac{\\sin "+A+"^\\circ}{"+a+"} \\\\ \\sin B &= \\frac{"+b+" \\sin "+A+"^\\circ}{"+a+"} \\\\ B &= "+cv+"^\\circ \\end{aligned} \\] The measure of angle B is <b>"+cv+" degrees</b>.",
     {mode:"sine-angle", A:A, a:a, b:b});
-  q.figure=u9fig(a,b,c,[String(a),String(b),""],[""+A+"°","?",""]);
+  q.figure=triSVG(a,b,c,{side:[String(a),String(b),""],ang:[""+A+"°","?",""],L:["A","B","C"]});
   return q;
 }, ["Find the complete known pair first: a side together with its opposite angle.", "Start with the sine law written so the unknown angle is on one side."]);
 
@@ -238,7 +237,7 @@ E("u9-cosine-angle", 9, ["5.2"], 2, "gen", function(){
     {t:String(cv), fb:"Yes: with all three sides known, the cosine law in angle form gives angle A."}, dists,
     "All three sides are known, so use the cosine law in angle form for the angle opposite side a. \\[ \\begin{aligned} \\cos A &= \\frac{"+fmtF(b,1)+"^2 + "+c+"^2 - "+fmtF(a,1)+"^2}{2("+fmtF(b,1)+")("+c+")} \\\\ A &= "+cv+"^\\circ \\end{aligned} \\] The measure of angle A is <b>"+cv+" degrees</b>.",
     {mode:"cosine-angle", a:a, b:b, c:c});
-  q.figure=u9fig(a,b,c,[fmtF(a,1),fmtF(b,1),String(c)],["?","",""],null,true);
+  q.figure=triSVG(a,b,c,{side:[fmtF(a,1),fmtF(b,1),String(c)],ang:["?","",""],L:(null)||["A","B","C"],nora:true});
   return q;
 }, ["Three known sides point to the cosine law in angle form.", "Start by writing cos A with side a as the side being subtracted."]);
 
@@ -261,7 +260,7 @@ E("u9-sine-context", 9, ["5.1","5.3"], 2, "gen", function(){
     {t:fmtF(cv,1), fb:"Yes: the known side and its opposite angle anchor the sine law."}, dists,
     "The known side sits opposite the angle at "+L[0]+", so that pair anchors the sine law. \\[ \\begin{aligned} \\frac{x}{\\sin "+B+"^\\circ} &= \\frac{"+a+"}{\\sin "+A+"^\\circ} \\\\ x &= \\frac{"+a+" \\sin "+B+"^\\circ}{\\sin "+A+"^\\circ} \\\\ &= "+fmtF(cv,1)+" \\end{aligned} \\] The side is <b>"+fmtF(cv,1)+" m</b> long.",
     {mode:"sine-context", A:A, B:B, a:a, set:s[0]});
-  q.figure=u9fig(a,b,c,[String(a),"?",""],[""+A+"°",""+B+"°",""],L);
+  q.figure=triSVG(a,b,c,{side:[String(a),"?",""],ang:[""+A+"°",""+B+"°",""],L:(L)||["A","B","C"]});
   return q;
 }, ["Find the side that is paired with its opposite angle in the givens.", "Write the sine law with the unknown side over the sine of its opposite angle."]);
 
@@ -282,7 +281,7 @@ E("u9-cosine-context", 9, ["5.2","5.3"], 2, "gen", function(){
     {t:fmtF(cv,1), fb:"Yes: two sides with the angle between them call for the cosine law."}, dists,
     "The two known distances meet at "+L[0]+" with the angle between them, so use the cosine law. \\[ \\begin{aligned} x^2 &= "+b+"^2 + "+c+"^2 - 2("+b+")("+c+") \\cos "+A+"^\\circ \\\\ x &= "+fmtF(cv,1)+" \\end{aligned} \\] The direct distance is <b>"+fmtF(cv,1)+" m</b>.",
     {mode:"cosine-context", b:b, c:c, A:A, set:s[0]});
-  q.figure=u9fig(a,b,c,["?",String(b),String(c)],[""+A+"°","",""],L);
+  q.figure=triSVG(a,b,c,{side:["?",String(b),String(c)],ang:[""+A+"°","",""],L:(L)||["A","B","C"]});
   return q;
 }, ["Check whether the known angle sits between the two known distances.", "Start with the cosine law for the side opposite the known angle."]);
 
@@ -292,19 +291,19 @@ E("u9-applications", 9, ["5.4"], 2, "var", varset([
     [{t:"Use the sine law: any two sides give a working ratio right away at once", fb:"The sine law needs a side paired with its opposite angle. That pair is not given here."},
      {t:"Use the tangent ratio: the span is one leg of a right triangle here", fb:"The truss is stated to not be a right triangle, so a primary ratio does not apply directly."},
      {t:"Add the two members: the span equals their total length exactly", fb:"Adding the members ignores the angle at the peak, which sets how far apart their ends sit."}],
-    "The two members and the angle between them match the cosine law pattern for finding the side opposite that angle. The answer is <b>Use the cosine law: two sides and the angle between them give the span</b>.", {mode:"app-truss"}); q.figure=(function(){var span=Math.sqrt(4.2*4.2+5.0*5.0-2*4.2*5.0*u9cos(78)); return u9fig(span,4.2,5.0,["?","4.2","5.0"],["78°","",""]);})(); return q; },
+    "The two members and the angle between them match the cosine law pattern for finding the side opposite that angle. The answer is <b>Use the cosine law: two sides and the angle between them give the span</b>.", {mode:"app-truss"}); q.figure=(function(){var span=Math.sqrt(4.2*4.2+5.0*5.0-2*4.2*5.0*u9cos(78)); return triSVG(span,4.2,5.0,{side:["?","4.2","5.0"],ang:["78°","",""],L:["A","B","C"]});})(); return q; },
   function(){ var q=mcq("A surveyor needs the width of a pond. From one shore point she measures angles of 63 degrees and 48 degrees to a tree on the far shore, using a 30 m baseline on her shore. Which statement best describes the method?",
     {t:"Use the sine law: a known baseline with angles gives the distance across", fb:"Yes: the baseline and the angles form a side and angle pattern the sine law handles."},
     [{t:"Use the cosine law: three sides are needed before any work can start on it", fb:"No side across the pond is known. The baseline and angles are enough for the sine law."},
      {t:"Walk the baseline twice: the width equals twice the baseline length", fb:"The width depends on the measured angles, not just on the baseline length."},
      {t:"Use the sine law only if the pond edge forms a right triangle shape", fb:"The sine law works in any triangle, right or not, when a side and opposite angle pair is available."}],
-    "A known side with measured angles at its ends gives a complete side and opposite angle pair after the third angle is found, so the sine law gives the distance across. The answer is <b>Use the sine law: a known baseline with angles gives the distance across</b>.", {mode:"app-pond"}); q.figure=(function(){var aSide=30*u9sin(63)/u9sin(69), bSide=30*u9sin(48)/u9sin(69); return u9fig(aSide,bSide,30,["","?","30"],["63°","48°",""]);})(); return q; },
+    "A known side with measured angles at its ends gives a complete side and opposite angle pair after the third angle is found, so the sine law gives the distance across. The answer is <b>Use the sine law: a known baseline with angles gives the distance across</b>.", {mode:"app-pond"}); q.figure=(function(){var aSide=30*u9sin(63)/u9sin(69), bSide=30*u9sin(48)/u9sin(69); return triSVG(aSide,bSide,30,{side:["","?","30"],ang:["63°","48°",""],L:["A","B","C"]});})(); return q; },
   function(){ var q=mcq("In a machine shop, a triangular mounting plate has sides of 18 cm, 24 cm and 30 cm. A fitter needs the angle opposite the 30 cm side so a bracket can be set. Which statement best describes the method?",
     {t:"Use the cosine law in angle form: three sides give the angle", fb:"Yes: the angle form of the cosine law starts from the three side lengths."},
     [{t:"Use the sine law: the longest side gives the angle directly", fb:"The sine law needs a known angle to pair with a side. No angle is known yet."},
      {t:"Use the cosine law in angle form only for angles over 90 degrees", fb:"The angle form works for acute and obtuse angles alike."},
      {t:"Estimate the angle from a photo of the plate taken earlier", fb:"A photo estimate is not a calculation. The three sides determine the angle exactly."}],
-    "With all three sides known and no angle known, the cosine law in angle form is the starting method. The answer is <b>Use the cosine law in angle form: three sides give the angle</b>.", {mode:"app-plate"}); q.figure=u9fig(30,24,18,["30","24","18"],["?","",""],null,true); return q; },
+    "With all three sides known and no angle known, the cosine law in angle form is the starting method. The answer is <b>Use the cosine law in angle form: three sides give the angle</b>.", {mode:"app-plate"}); q.figure=triSVG(30,24,18,{side:["30","24","18"],ang:["?","",""],L:(null)||["A","B","C"],nora:true}); return q; },
   function(){ return mcq("A real estate agent describes a triangular lot to a buyer. Two boundary lines and the angle where they meet at the road are surveyed, and the back boundary length is still needed for a fence quote. Which statement best describes the method?",
     {t:"Use the cosine law: the two boundaries and their contained angle give the back line", fb:"Yes: that is the standard lot measurement use of the cosine law."},
     [{t:"Use the sine law: the back line pairs with the road angle automatically at once here", fb:"The sine law needs a known side paired with its opposite angle. The road angle sits between the two known boundaries."},
@@ -335,7 +334,7 @@ E("u9-sine-side-cr", 9, ["5.1"], 2, "gen", function(){
     ans, 0.2,
     "Pair each side with its opposite angle and use the sine law. \\[ \\begin{aligned} \\frac{b}{\\sin "+B+"^\\circ} &= \\frac{"+a+"}{\\sin "+A+"^\\circ} \\\\ b &= \\frac{"+a+" \\sin "+B+"^\\circ}{\\sin "+A+"^\\circ} \\\\ &= "+fmtF(ans,1)+" \\end{aligned} \\] The answer is <b>"+fmtF(ans,1)+" km</b>.",
     {mode:"sine-side-cr", A:A, B:B, a:a});
-  q.figure=u9fig(a,b,c,[String(a),"?",""],[""+A+"°",""+B+"°",""]);
+  q.figure=triSVG(a,b,c,{side:[String(a),"?",""],ang:[""+A+"°",""+B+"°",""],L:["A","B","C"]});
   return q;
 }, ["Pair each side with the angle opposite it, then look for a complete known pair.", "Start by writing the sine law with side b over the sine of angle B."]);
 
@@ -353,7 +352,7 @@ E("u9-cosine-angle-cr", 9, ["5.2"], 2, "gen", function(){
     ans, 1,
     "All three sides are known, so use the cosine law in angle form. \\[ \\begin{aligned} \\cos A &= \\frac{"+fmtF(b,1)+"^2 + "+c+"^2 - "+fmtF(a,1)+"^2}{2("+fmtF(b,1)+")("+c+")} \\\\ A &= "+ans+"^\\circ \\end{aligned} \\] The answer is <b>"+ans+" degrees</b>.",
     {mode:"cosine-angle-cr", a:a, b:b, c:c});
-  q.figure=u9fig(a,b,c,[fmtF(a,1),fmtF(b,1),String(c)],["?","",""],null,true);
+  q.figure=triSVG(a,b,c,{side:[fmtF(a,1),fmtF(b,1),String(c)],ang:["?","",""],L:(null)||["A","B","C"],nora:true});
   return q;
 }, ["Three known sides point to the cosine law in angle form.", "Start by writing cos A with side a as the side being subtracted."]);
 
@@ -366,7 +365,7 @@ E("u9-mixed-choose-cr", 9, ["5.3"], 2, "gen", function(){
     ans, 0.2,
     "The two road distances and the angle between them fit the cosine law, since the angle is contained between the known sides. \\[ \\begin{aligned} x^2 &= "+d1+"^2 + "+d2+"^2 - 2("+d1+")("+d2+") \\cos "+A+"^\\circ \\\\ x &= "+fmtF(ans,1)+" \\end{aligned} \\] The answer is <b>"+fmtF(ans,1)+" km</b>.",
     {mode:"mixed-choose-cr", d1:d1, d2:d2, A:A});
-  q.figure=u9fig(dist,d2,d1,["?",String(d2),String(d1)],[""+A+"°","",""],["T","S","C"]);
+  q.figure=triSVG(dist,d2,d1,{side:["?",String(d2),String(d1)],ang:[""+A+"°","",""],L:(["T","S","C"])||["A","B","C"]});
   return q;
 }, ["Decide which law fits the pattern of givens before calculating.", "The known angle sits between the two known distances, so start with that law in side form."]);
 
@@ -383,7 +382,7 @@ E("u9-mixed-wide", 9, ["5.1","5.2","5.3"], 2, "gen", function(){
     var q=mcq("In triangle ABC, angle A is \\("+A+"^\\circ\\), angle B is \\("+B+"^\\circ\\) and side \\(a\\) is "+a+" m. What is side \\(b\\), to one decimal place?",
       {t:fmtF(cv,1), fb:"Yes: the sine law with the known pair a and A."}, dists,
       "Use the sine law. \\[ \\begin{aligned} \\frac{b}{\\sin "+B+"^\\circ} &= \\frac{"+a+"}{\\sin "+A+"^\\circ} \\\\ b &= "+fmtF(cv,1)+" \\end{aligned} \\] The answer is <b>"+fmtF(cv,1)+" m</b>.", {mode:"wide-sine-side", A:A, B:B, a:a});
-    q.figure=u9fig(a,b,c,[String(a),"?",""],[""+A+"°",""+B+"°",""]);
+    q.figure=triSVG(a,b,c,{side:[String(a),"?",""],ang:[""+A+"°",""+B+"°",""],L:["A","B","C"]});
     return q;
   }
   if(mode===1){
@@ -393,7 +392,7 @@ E("u9-mixed-wide", 9, ["5.1","5.2","5.3"], 2, "gen", function(){
     var q2=mcq("In triangle ABC, angle A is \\("+A2+"^\\circ\\), side \\(a\\) is "+a2+" m and side \\(b\\) is "+b2+" m. What is angle B, to the nearest degree?",
       {t:String(cv2), fb:"Yes: the sine law with the known pair a and A."}, dists2,
       "Use the sine law. \\[ \\begin{aligned} \\frac{\\sin B}{"+b2+"} &= \\frac{\\sin "+A2+"^\\circ}{"+a2+"} \\\\ B &= "+cv2+"^\\circ \\end{aligned} \\] The answer is <b>"+cv2+" degrees</b>.", {mode:"wide-sine-angle", A:A2, a:a2, b:b2});
-    q2.figure=u9fig(a2,b2,c2,[String(a2),String(b2),""],[""+A2+"°","?",""],null,true);
+    q2.figure=triSVG(a2,b2,c2,{side:[String(a2),String(b2),""],ang:[""+A2+"°","?",""],L:(null)||["A","B","C"],nora:true});
     return q2;
   }
   if(mode===2){
@@ -403,7 +402,7 @@ E("u9-mixed-wide", 9, ["5.1","5.2","5.3"], 2, "gen", function(){
     var q3=mcq("In triangle ABC, sides \\(b\\) and \\(c\\) are "+b3+" m and "+c3+" m, with angle A, between them, equal to \\("+A3+"^\\circ\\). What is side \\(a\\), to one decimal place?",
       {t:fmtF(cv3,1), fb:"Yes: two sides and the contained angle call for the cosine law."}, dists3,
       "Use the cosine law. \\[ \\begin{aligned} a^2 &= "+b3+"^2 + "+c3+"^2 - 2("+b3+")("+c3+") \\cos "+A3+"^\\circ \\\\ a &= "+fmtF(cv3,1)+" \\end{aligned} \\] The answer is <b>"+fmtF(cv3,1)+" m</b>.", {mode:"wide-cosine-side", b:b3, c:c3, A:A3});
-    q3.figure=u9fig(a3,b3,c3,["?",String(b3),String(c3)],[""+A3+"°","",""]);
+    q3.figure=triSVG(a3,b3,c3,{side:["?",String(b3),String(c3)],ang:[""+A3+"°","",""],L:["A","B","C"]});
     return q3;
   }
   if(mode===3){
@@ -416,7 +415,7 @@ E("u9-mixed-wide", 9, ["5.1","5.2","5.3"], 2, "gen", function(){
     var q4=mcq("Triangle ABC has sides \\(a = "+fmtF(a4,1)+"\\) m, \\(b = "+fmtF(b4,1)+"\\) m and \\(c = "+c4+"\\) m. What is angle A, to the nearest degree?",
       {t:String(cv4), fb:"Yes: three sides call for the cosine law in angle form."}, dists4,
       "Use the cosine law in angle form. \\[ \\begin{aligned} \\cos A &= \\frac{"+fmtF(b4,1)+"^2 + "+c4+"^2 - "+fmtF(a4,1)+"^2}{2("+fmtF(b4,1)+")("+c4+")} \\\\ A &= "+cv4+"^\\circ \\end{aligned} \\] The answer is <b>"+cv4+" degrees</b>.", {mode:"wide-cosine-angle", a:a4, b:b4, c:c4});
-    q4.figure=u9fig(a4,b4,c4,[fmtF(a4,1),fmtF(b4,1),String(c4)],["?","",""],null,true);
+    q4.figure=triSVG(a4,b4,c4,{side:[fmtF(a4,1),fmtF(b4,1),String(c4)],ang:["?","",""],L:(null)||["A","B","C"],nora:true});
     return q4;
   }
   var A5=ri(30,50), b5=ri(14,24), kase=ri(0,2), h=b5*u9sin(A5), a5;
@@ -449,7 +448,7 @@ E("u9-two-step-cr", 9, ["5.3","5.2","5.1"], 2, "gen", function(){
     ans, 1,
     "Step 1 uses the cosine law, since two sides and the contained angle are known. Step 2 uses the sine law with the new known pair. \\[ \\begin{aligned} a^2 &= "+b+"^2 + "+c+"^2 - 2("+b+")("+c+") \\cos "+A+"^\\circ \\\\ a &= "+fmtF(aR,1)+" \\\\ \\frac{\\sin B}{"+b+"} &= \\frac{\\sin "+A+"^\\circ}{"+fmtF(aR,1)+"} \\\\ B &= "+ans+"^\\circ \\end{aligned} \\] Side b is shorter than side a, so angle B is the acute value. The answer is <b>"+ans+" degrees</b>.",
     {mode:"two-step-cr", b:b, c:c, A:A});
-  q.figure=u9fig(a,b,c,["?",String(b),String(c)],[""+A+"°","?",""]);
+  q.figure=triSVG(a,b,c,{side:["?",String(b),String(c)],ang:[""+A+"°","?",""],L:["A","B","C"]});
   return q;
 }, ["Plan the order first: one law creates the known pair the other law needs.", "Start with the side opposite the contained angle, using the two given sides."]);
 
@@ -467,7 +466,7 @@ E("u9-survey-application-cr", 9, ["5.4","5.3"], 2, "gen", function(){
     ans, 0.3,
     "This is a standard surveying use of the sine law: a measured baseline and two measured angles give an unreachable distance. First the third angle is \\(180 - "+A+" - "+B+" = "+C+"^\\circ\\). \\[ \\begin{aligned} \\frac{x}{\\sin "+B+"^\\circ} &= \\frac{"+base+"}{\\sin "+C+"^\\circ} \\\\ x &= \\frac{"+base+" \\sin "+B+"^\\circ}{\\sin "+C+"^\\circ} \\\\ &= "+fmtF(ans,1)+" \\end{aligned} \\] The answer is <b>"+fmtF(ans,1)+" m</b>.",
     {mode:"survey-application-cr", A:A, B:B, base:base});
-  q.figure=u9fig(aSide,dist,base,[fmtF(u9r1(aSide),1),"?",String(base)],[""+A+"°",""+B+"°",""],["A","B","C"]);
+  q.figure=triSVG(aSide,dist,base,{side:[fmtF(u9r1(aSide),1),"?",String(base)],ang:[""+A+"°",""+B+"°",""],L:(["A","B","C"])||["A","B","C"]});
   return q;
 }, ["An unreachable distance with a measured baseline and angles is a sine law job.", "Start by finding the third angle from the two measured angles."]);
 
@@ -505,7 +504,7 @@ E("u9r-ratio-value", 9, ["5.3"], 1, "gen", function(){
     {t:red(ask.n,ask.d), fb:"Yes: "+ask.label+", using sides "+ask.n+" and "+ask.d+" from the diagram."}, dists,
     "For angle B, the opposite side is "+b+", the adjacent side is "+c+" and the hypotenuse is "+a+". "+ask.label+": \\("+ask.name+" = "+FR(ask.n,ask.d)+"\\) after simplifying. The answer is <b>"+red(ask.n,ask.d)+"</b>.",
     {mode:"bridge-ratio", ask:ask.name});
-  q.figure=u9fig(a,b,c,[String(a),String(b),String(c)],["90°","",""]);
+  q.figure=triSVG(a,b,c,{side:[String(a),String(b),String(c)],ang:["90°","",""],L:["A","B","C"]});
   return q;
 }, ["Name the opposite, adjacent and hypotenuse sides for angle B first.", "Write the asked ratio from its two sides, then simplify the fraction."]);
 
@@ -535,7 +534,7 @@ E("u9r-find-side", 9, ["5.3"], 1, "gen", function(){
     {t:fmtF(ans,1), fb:"Yes: the setup "+(mode===0?"uses sine with the hypotenuse":mode===1?"uses cosine with the hypotenuse":"uses tangent with the adjacent side")+" and solves to that length."}, dists,
     "Pick the ratio built from the known side and the side being found, for angle B. \\[ \\begin{aligned} "+setup+" \\\\ x &= "+fmtF(ans,1)+" \\end{aligned} \\] The side is <b>"+fmtF(ans,1)+"</b> long.",
     {mode:"bridge-find-side", th:th, sub:mode});
-  q.figure=u9fig(a,b,c,givenLab,["90°",""+th+"°",""]);
+  q.figure=triSVG(a,b,c,{side:givenLab,ang:["90°",""+th+"°",""],L:["A","B","C"]});
   return q;
 }, ["For the marked angle, name the known side and the side being found: opposite, adjacent or hypotenuse.", "Choose the ratio that uses exactly those two sides, then solve it."]);
 
@@ -582,7 +581,7 @@ E("u9r-find-side-workplace", 9, ["5.3"], 2, "gen", function(){
     {t:fmtF(ans,1), fb:"Yes: the ratio matches the known side and the side being found, and it solves to that value."}, dists,
     "Draw the right triangle in your work and pick the ratio using the known side and the side being found. \\[ \\begin{aligned} "+setup+" \\\\ x &= "+fmtF(ans,1)+" \\end{aligned} \\] The answer is <b>"+fmtF(ans,1)+" m</b>.",
     {mode:"bridge-workplace", th:th, sub:mode, ctx:ctxNames[ctx]});
-  q.figure=u9fig(a,b,c,givenLab,["90°",""+th+"°",""]);
+  q.figure=triSVG(a,b,c,{side:givenLab,ang:["90°",""+th+"°",""],L:["A","B","C"]});
   return q;
 }, ["Sketch the right triangle and mark the known side and the side being found for the given angle.", "Choose the ratio that uses exactly those two sides, then solve it."]);
 
@@ -612,7 +611,7 @@ E("u9r-find-angle", 9, ["5.3"], 2, "gen", function(){
     {t:String(ans), fb:"Yes: the inverse ratio built from the two given sides gives angle B."}, dists,
     "Build the ratio for angle B from the two given sides, then use its inverse to get an angle. \\[ \\begin{aligned} B &= "+setup+" \\\\ &= "+ans+"^\\circ \\end{aligned} \\] The measure of angle B is <b>"+ans+" degrees</b>.",
     {mode:"bridge-find-angle", th:th, sub:mode});
-  q.figure=u9fig(hyp,opp,adj,givenLab,["90°","?",""]);
+  q.figure=triSVG(hyp,opp,adj,{side:givenLab,ang:["90°","?",""],L:["A","B","C"]});
   return q;
 }, ["Name the two given sides for angle B: opposite, adjacent or hypotenuse.", "Write the ratio from those sides, then use the inverse ratio to turn it into an angle."]);
 
@@ -646,7 +645,7 @@ E("u9r-elevation-depression", 9, ["5.3"], 2, "gen", function(){
     {t:fmtF(ans,1), fb:"Yes: the height and the ground distance are the two legs, so the tangent ratio connects them with the angle."}, dists,
     "The height and the ground distance are the opposite and adjacent legs for the marked angle, so use the tangent ratio. \\[ \\begin{aligned} "+setup+" \\\\ x &= "+fmtF(ans,1)+" \\end{aligned} \\] The answer is <b>"+fmtF(ans,1)+" m</b>.",
     {mode:"bridge-elevation", th:th, sub:mode});
-  q.figure=u9fig(hyp,h,d,givenLab,["90°",""+th+"°",""]);
+  q.figure=triSVG(hyp,h,d,{side:givenLab,ang:["90°",""+th+"°",""],L:["A","B","C"]});
   return q;
 }, ["The height and the ground distance are the two legs of a right triangle. Name them opposite and adjacent for the marked angle.", "The ratio using the two legs is tangent. Set it up with the angle, then solve."]);
 
@@ -663,7 +662,7 @@ E("u9r-reasonable-result", 9, ["5.3"], 2, "gen", function(){
        {t:"It is reasonable, because the Pythagorean relation can produce a length that is smaller than one of the sides it is built from.", fb:"The Pythagorean relation produces the hypotenuse, which is longer than either side. A result smaller than a side means the squares were subtracted instead of added, or a similar slip."}],
       "Judge the claim against the sides before anything else. The brace is the hypotenuse of a right triangle with legs "+w+" m and "+h+" m, so it must be longer than the longer leg, "+longer+" m. The claimed "+fmtF(claim,1)+" m is shorter than that, so it cannot be right; a value like this is the mark of subtracting the squares instead of adding them. Done correctly: \\[ \\begin{aligned} \\text{brace} &= \\sqrt{"+w+"^2 + "+h+"^2} \\\\ &= "+fmtF(hypR,1)+" \\text{ m} \\end{aligned} \\] The brace is <b>"+fmtF(hypR,1)+" m</b> long.",
       {mode:"bridge-reasonable", sub:0});
-    q.figure=u9fig(hyp,h,w,["?",String(h),String(w)],["90°","",""]);
+    q.figure=triSVG(hyp,h,w,{side:["?",String(h),String(w)],ang:["90°","",""],L:["A","B","C"]});
     return q;
   }
   if(mode===1){
@@ -677,7 +676,7 @@ E("u9r-reasonable-result", 9, ["5.3"], 2, "gen", function(){
        {t:"It is reasonable, because an inverse tangent calculation can return an angle larger than 90 degrees when the object is tall enough.", fb:"Inverse tangent returns the acute angle with the given tangent. In a right triangle that angle is always under 90 degrees, however tall the object is."}],
       "The tower, the ground and the line of sight form a right triangle, so the angle of elevation is one of its acute angles and has to measure under 90 degrees. The claimed "+claimA+" degrees fails that check; it is what comes from subtracting the angle from 180 degrees. Done correctly: \\[ \\begin{aligned} \\tan\\theta &= \\frac{"+H+"}{"+D+"} \\\\ \\theta &= "+correct+"^\\circ \\end{aligned} \\] The angle of elevation is <b>"+correct+" degrees</b>.",
       {mode:"bridge-reasonable", sub:1});
-    q.figure=u9fig(hypT,H,D,["",String(H),String(D)],["90°","?",""]);
+    q.figure=triSVG(hypT,H,D,{side:["",String(H),String(D)],ang:["90°","?",""],L:["A","B","C"]});
     return q;
   }
   var S=ri(12,20), T=ri(38,48);
@@ -690,7 +689,7 @@ E("u9r-reasonable-result", 9, ["5.3"], 2, "gen", function(){
      {t:"It is reasonable, because the tangent ratio often makes the height come out many times longer than the shadow that produced it in the first place.", fb:"Tangent multiplies the shadow by the tangent of the angle, which is near 1 here. It cannot stretch a "+S+" m shadow into a "+claimH+" m pole."}],
     "Compare the claim with the shadow before anything else. The height and the shadow are the two legs for the sun angle, joined by the tangent ratio: \\[ \\begin{aligned} \\text{height} &= "+S+" \\tan "+T+"^\\circ \\\\ &= "+fmtF(trueHR,1)+" \\text{ m} \\end{aligned} \\] With the angle near 45 degrees the tangent is near 1, so the height should land close to the "+S+" m shadow. The claimed "+claimH+" m is about ten times that, the mark of a slipped decimal point. The height is <b>"+fmtF(trueHR,1)+" m</b>.",
     {mode:"bridge-reasonable", sub:2});
-  q.figure=u9fig(hypS,trueH,S,["","?",String(S)],["90°",T+"°",""]);
+  q.figure=triSVG(hypS,trueH,S,{side:["","?",String(S)],ang:["90°",T+"°",""],L:["A","B","C"]});
   return q;
 }, ["Put the claimed result next to the other sizes in the problem and ask whether it could possibly fit the picture.", "Run the quick checks: the hypotenuse beats every leg, an acute angle stays under 90 degrees, and a result should match the scale of its scenario."]);
 

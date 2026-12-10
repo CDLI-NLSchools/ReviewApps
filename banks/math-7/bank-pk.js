@@ -1,3 +1,309 @@
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u1-pk-fact-recall=2
+// CRMARKS: u1-pk-fact-division=2
+// CRMARKS: u1-pk-fact-onemore=2
+// CRMARKS: u1-pk-fact-skip=2
+// CRMARKS: u1-pk-fact-halving=2
+// CRMARKS: u1-pk-mult-2by1=2
+// CRMARKS: u1-pk-mult-3by1=2
+// CRMARKS: u1-pk-mult-2by2=2
+// CRMARKS: u1-pk-mult-zeros=2
+// CRMARKS: u1-pk-mult-3by2=2
+// CRMARKS: u1-pk-div-exact=2
+// CRMARKS: u1-pk-div-remainder=2
+// CRMARKS: u1-pk-div-2digit=2
+// CRMARKS: u1-pk-div-related=2
+// CRMARKS: u1-pk-div-zeros=2
+// CRMARKS: u2-pk-add-regroup=2
+// CRMARKS: u2-pk-sub-regroup=2
+// CRMARKS: u2-pk-add-three=2
+// CRMARKS: u2-pk-sub-line=2
+// CRMARKS: u2-pk-addsub-large=2
+// CRMARKS: u2-pk-order-line=2
+// CRMARKS: u2-pk-order-missing=2
+// CRMARKS: u2-pk-order-below=2
+// CRMARKS: u7-pk-order-line=2
+// CRMARKS: u7-pk-order-below=2
+// CRMARKS: u1-pk-multiples-first=2
+// CRMARKS: u1-pk-multiples-problem=2
+// CRMARKS: u1-pk-ooo-basic=2
+// CRMARKS: u1-pk-ooo-brackets=2
+// CRMARKS: u1-pk-ooo-chain=2
+// CRMARKS: u1-pk-ooo-division=2
+// CRMARKS: u1-pk-ooo-why=2
+// CRMARKS: u2-pk-below-temp=2
+// CRMARKS: u2-pk-below-debt=2
+// CRMARKS: u2-pk-below-line=2
+// CRMARKS: u7-pk-average-whole=2
+// CRMARKS: u7-pk-average-set=2
+// CRMARKS: u7-pk-average-money=2
+// CRMARKS: u7-pk-average-decimals=2
+// CRMARKS: u7-pk-average-small=2
+// CRMARKS: u4-pk-rect-area=2
+// CRMARKS: u4-pk-rect-area-context=2
+// CRMARKS: u4-pk-rect-square=2
+// CRMARKS: u4-pk-rect-missing-side=2
+// CRMARKS: u4-pk-rect-decimals=2
+// CRMARKS: u4-pk-rect-square-decimal=2
+// CRMARKS: u4-pk-perim-rect=2
+// CRMARKS: u4-pk-perim-square=2
+// CRMARKS: u4-pk-perim-pentagon=2
+// CRMARKS: u4-pk-perim-missing-side=2
+// CRMARKS: u4-pk-perim-missing-polygon=2
+// CRMARKS: u4-pk-ruler-cm=2
+// CRMARKS: u4-pk-ruler-mm=2
+// CRMARKS: u4-pk-ruler-cm-decimal=2
+// CRMARKS: u4-pk-ruler-half=2
+// CRMARKS: u4-pk-ruler-unit-choice=2
+// CRMARKS: u4-pk-ruler-difference=2
+// CRMARKS: u4-pk-circle-radius=2
+// CRMARKS: u4-pk-circle-diameter=2
+// CRMARKS: u4-pk-circle-centre=2
+// CRMARKS: u4-pk-circle-pick=2
+// CRMARKS: u4-pk-dec-mult-whole=2
+// CRMARKS: u4-pk-dec-mult-near3=2
+// CRMARKS: u4-pk-dec-square-whole=2
+// CRMARKS: u4-pk-dec-square-decimal=2
+// CRMARKS: u1-pk-sort-venn-read=2
+// CRMARKS: u1-pk-sort-venn-place=2
+// CRMARKS: u1-pk-sort-carroll-read=2
+// CRMARKS: u1-pk-sort-carroll-total=2
+// CRMARKS: u1-pk-pattern-rule=2
+// CRMARKS: u1-pk-pattern-missing=2
+// CRMARKS: u1-pk-fq-read=2
+// CRMARKS: u1-pk-fq-which=2
+// CRMARKS: u1-pk-fq-coord=2
+// CRMARKS: u1-pk-fq-move=2
+// CRMARKS: u1-pk-fq-between=2
+// CRMARKS: u1-pk-tg-table=2
+// CRMARKS: u1-pk-tg-picto=2
+// CRMARKS: u1-pk-tg-bar=2
+// CRMARKS: u1-pk-tg-line=2
+// CRMARKS: u1-pk-tg-compare=2
+// CRMARKS: u6-pk-balance-value=2
+// CRMARKS: u6-pk-balance-change=2
+// CRMARKS: u6-pk-subst-simple=2
+// CRMARKS: u6-pk-subst-brackets=2
+// CRMARKS: u6-pk-subst-table=2
+// CRMARKS: u3-pk-fracrep-bar=2
+// CRMARKS: u3-pk-fracrep-circle=2
+// CRMARKS: u3-pk-fracrep-set=2
+// CRMARKS: u3-pk-fracrep-pick=2
+// CRMARKS: u3-pk-fracrep-line=2
+// CRMARKS: u3-pk-equiv-target=2
+// CRMARKS: u3-pk-equiv-divide=2
+// CRMARKS: u3-pk-equiv-missing=2
+// CRMARKS: u3-pk-dpv-digit-value=2
+// CRMARKS: u3-pk-dpv-expanded=2
+// CRMARKS: u3-pk-dpv-round-tenth=2
+// CRMARKS: u3-pk-dpv-round-hundredth=2
+// CRMARKS: u3-pk-dpv-place-name=2
+// CRMARKS: u3-pk-fad-to-decimal=2
+// CRMARKS: u3-pk-fad-to-fraction=2
+// CRMARKS: u3-pk-fad-line=2
+// CRMARKS: u3-pk-est-add=2
+// CRMARKS: u3-pk-est-product=2
+// CRMARKS: u3-pk-est-difference=2
+// CRMARKS: u3-pk-est-money=2
+// CRMARKS: u3-pk-pct-grid=2
+// CRMARKS: u3-pk-pct-pick=2
+// CRMARKS: u3-pk-pct-fraction=2
+// CRMARKS: u3-pk-pct-decimal=2
+// CRMARKS: u4-pk-protractor-acute=2
+// CRMARKS: u4-pk-protractor-obtuse=2
+// CRMARKS: u4-pk-protractor-five=2
+// CRMARKS: u4-pk-protractor-left=2
+// CRMARKS: u4-pk-protractor-supplement=2
+// CRMARKS: u4-pk-angle-full-turn=2
+// CRMARKS: u4-pk-angle-right-count=2
+// CRMARKS: u5-pk-mixed-from-improper=2
+// CRMARKS: u5-pk-mixed-to-improper=2
+// CRMARKS: u5-pk-mixed-slices=2
+// CRMARKS: u5-pk-mixed-which=2
+// CRMARKS: u5-pk-equiv-target=2
+// CRMARKS: u5-pk-equiv-divide=2
+// CRMARKS: u7-pk-prob-bag=2
+// CRMARKS: u7-pk-prob-percent-bag=2
+// CRMARKS: u7-pk-prob-words=2
+// CRMARKS: u7-pk-prob-spinner=2
+// CRMARKS: u7-pk-prob-die=2
+// CRMARKS: u7-pk-list-count=2
+// CRMARKS: u7-pk-list-missing=2
+// CRMARKS: u7-pk-list-outfits=2
+// CRMARKS: u7-pk-tg-table=2
+// CRMARKS: u7-pk-tg-bar=2
+// CRMARKS: u7-pk-tg-line=2
+// CRMARKS: u8-pk-angle-classify=2
+// CRMARKS: u8-pk-angle-benchmark=2
+// CRMARKS: u8-pk-angle-supplementary=2
+// CRMARKS: u8-pk-angle-complementary=2
+// CRMARKS: u8-pk-protractor-acute=2
+// CRMARKS: u8-pk-protractor-obtuse=2
+// CRMARKS: u8-pk-protractor-five=2
+// CRMARKS: u8-pk-axes-origin-point=2
+// CRMARKS: u8-pk-axes-name=2
+// CRMARKS: u8-pk-axes-on-axis=2
+// CRMARKS: u8-pk-trans-identify-slide=2
+// CRMARKS: u8-pk-trans-identify-flip=2
+// CRMARKS: u8-pk-trans-describe=2
+// CRMARKS: u8-pk-trans-identify-turn=2
+// CRMARKS: u8-pk-fq-read=2
+// CRMARKS: u8-pk-fq-which=2
+// CRMARKS: u8-pk-fq-coord=2
+// CRMARKS: u8-pk-fq-move=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u1-pk-fact-recall=a
+// BIMODAL: u1-pk-fact-division=a
+// BIMODAL: u1-pk-fact-onemore=a
+// BIMODAL: u1-pk-fact-skip=a
+// BIMODAL: u1-pk-fact-halving=a
+// BIMODAL: u1-pk-mult-2by1=a
+// BIMODAL: u1-pk-mult-3by1=a
+// BIMODAL: u1-pk-mult-2by2=a
+// BIMODAL: u1-pk-mult-zeros=a
+// BIMODAL: u1-pk-mult-3by2=a
+// BIMODAL: u1-pk-div-exact=a
+// BIMODAL: u1-pk-div-remainder=a
+// BIMODAL: u1-pk-div-2digit=a
+// BIMODAL: u1-pk-div-related=a
+// BIMODAL: u1-pk-div-zeros=a
+// BIMODAL: u2-pk-add-regroup=a
+// BIMODAL: u2-pk-sub-regroup=a
+// BIMODAL: u2-pk-add-three=a
+// BIMODAL: u2-pk-sub-line=a
+// BIMODAL: u2-pk-addsub-large=a
+// BIMODAL: u2-pk-order-line=a
+// BIMODAL: u2-pk-order-missing=a
+// BIMODAL: u2-pk-order-below=a
+// BIMODAL: u7-pk-order-line=a
+// BIMODAL: u7-pk-order-below=a
+// BIMODAL: u1-pk-multiples-first=a
+// BIMODAL: u1-pk-multiples-problem=a
+// BIMODAL: u1-pk-ooo-basic=a
+// BIMODAL: u1-pk-ooo-brackets=a
+// BIMODAL: u1-pk-ooo-chain=a
+// BIMODAL: u1-pk-ooo-division=a
+// BIMODAL: u1-pk-ooo-why=a
+// BIMODAL: u2-pk-below-temp=a
+// BIMODAL: u2-pk-below-debt=a
+// BIMODAL: u2-pk-below-line=a
+// BIMODAL: u7-pk-average-whole=a
+// BIMODAL: u7-pk-average-set=a
+// BIMODAL: u7-pk-average-money=a
+// BIMODAL: u7-pk-average-decimals=a
+// BIMODAL: u7-pk-average-small=a
+// BIMODAL: u4-pk-rect-area=a
+// BIMODAL: u4-pk-rect-area-context=a
+// BIMODAL: u4-pk-rect-square=a
+// BIMODAL: u4-pk-rect-missing-side=a
+// BIMODAL: u4-pk-rect-decimals=a
+// BIMODAL: u4-pk-rect-square-decimal=a
+// BIMODAL: u4-pk-perim-rect=a
+// BIMODAL: u4-pk-perim-square=a
+// BIMODAL: u4-pk-perim-pentagon=a
+// BIMODAL: u4-pk-perim-missing-side=a
+// BIMODAL: u4-pk-perim-missing-polygon=a
+// BIMODAL: u4-pk-ruler-cm=a
+// BIMODAL: u4-pk-ruler-mm=a
+// BIMODAL: u4-pk-ruler-cm-decimal=a
+// BIMODAL: u4-pk-ruler-half=a
+// BIMODAL: u4-pk-ruler-unit-choice=a
+// BIMODAL: u4-pk-ruler-difference=a
+// BIMODAL: u4-pk-circle-radius=a
+// BIMODAL: u4-pk-circle-diameter=a
+// BIMODAL: u4-pk-circle-centre=a
+// BIMODAL: u4-pk-circle-pick=a
+// BIMODAL: u4-pk-dec-mult-whole=a
+// BIMODAL: u4-pk-dec-mult-near3=a
+// BIMODAL: u4-pk-dec-square-whole=a
+// BIMODAL: u4-pk-dec-square-decimal=a
+// BIMODAL: u1-pk-sort-venn-read=a
+// BIMODAL: u1-pk-sort-venn-place=a
+// BIMODAL: u1-pk-sort-carroll-read=a
+// BIMODAL: u1-pk-sort-carroll-total=a
+// BIMODAL: u1-pk-pattern-rule=a
+// BIMODAL: u1-pk-pattern-missing=a
+// BIMODAL: u1-pk-fq-read=a
+// BIMODAL: u1-pk-fq-which=a
+// BIMODAL: u1-pk-fq-coord=a
+// BIMODAL: u1-pk-fq-move=a
+// BIMODAL: u1-pk-fq-between=a
+// BIMODAL: u1-pk-tg-table=a
+// BIMODAL: u1-pk-tg-picto=a
+// BIMODAL: u1-pk-tg-bar=a
+// BIMODAL: u1-pk-tg-line=a
+// BIMODAL: u1-pk-tg-compare=a
+// BIMODAL: u6-pk-balance-value=a
+// BIMODAL: u6-pk-balance-change=a
+// BIMODAL: u6-pk-subst-simple=a
+// BIMODAL: u6-pk-subst-brackets=a
+// BIMODAL: u6-pk-subst-table=a
+// BIMODAL: u3-pk-fracrep-bar=a
+// BIMODAL: u3-pk-fracrep-circle=a
+// BIMODAL: u3-pk-fracrep-set=a
+// BIMODAL: u3-pk-fracrep-pick=a
+// BIMODAL: u3-pk-fracrep-line=a
+// BIMODAL: u3-pk-equiv-target=a
+// BIMODAL: u3-pk-equiv-divide=a
+// BIMODAL: u3-pk-equiv-missing=a
+// BIMODAL: u3-pk-dpv-digit-value=a
+// BIMODAL: u3-pk-dpv-expanded=a
+// BIMODAL: u3-pk-dpv-round-tenth=a
+// BIMODAL: u3-pk-dpv-round-hundredth=a
+// BIMODAL: u3-pk-dpv-place-name=a
+// BIMODAL: u3-pk-fad-to-decimal=a
+// BIMODAL: u3-pk-fad-to-fraction=a
+// BIMODAL: u3-pk-fad-line=a
+// BIMODAL: u3-pk-est-add=a
+// BIMODAL: u3-pk-est-product=a
+// BIMODAL: u3-pk-est-difference=a
+// BIMODAL: u3-pk-est-money=a
+// BIMODAL: u3-pk-pct-grid=a
+// BIMODAL: u3-pk-pct-pick=a
+// BIMODAL: u3-pk-pct-fraction=a
+// BIMODAL: u3-pk-pct-decimal=a
+// BIMODAL: u4-pk-protractor-acute=a
+// BIMODAL: u4-pk-protractor-obtuse=a
+// BIMODAL: u4-pk-protractor-five=a
+// BIMODAL: u4-pk-protractor-left=a
+// BIMODAL: u4-pk-protractor-supplement=a
+// BIMODAL: u4-pk-angle-full-turn=a
+// BIMODAL: u4-pk-angle-right-count=a
+// BIMODAL: u5-pk-mixed-from-improper=a
+// BIMODAL: u5-pk-mixed-to-improper=a
+// BIMODAL: u5-pk-mixed-slices=a
+// BIMODAL: u5-pk-mixed-which=a
+// BIMODAL: u5-pk-equiv-target=a
+// BIMODAL: u5-pk-equiv-divide=a
+// BIMODAL: u7-pk-prob-bag=a
+// BIMODAL: u7-pk-prob-percent-bag=a
+// BIMODAL: u7-pk-prob-words=a
+// BIMODAL: u7-pk-prob-spinner=a
+// BIMODAL: u7-pk-prob-die=a
+// BIMODAL: u7-pk-list-count=a
+// BIMODAL: u7-pk-list-missing=a
+// BIMODAL: u7-pk-list-outfits=a
+// BIMODAL: u7-pk-tg-table=a
+// BIMODAL: u7-pk-tg-bar=a
+// BIMODAL: u7-pk-tg-line=a
+// BIMODAL: u8-pk-angle-classify=a
+// BIMODAL: u8-pk-angle-benchmark=a
+// BIMODAL: u8-pk-angle-supplementary=a
+// BIMODAL: u8-pk-angle-complementary=a
+// BIMODAL: u8-pk-protractor-acute=a
+// BIMODAL: u8-pk-protractor-obtuse=a
+// BIMODAL: u8-pk-protractor-five=a
+// BIMODAL: u8-pk-axes-origin-point=a
+// BIMODAL: u8-pk-axes-name=a
+// BIMODAL: u8-pk-axes-on-axis=a
+// BIMODAL: u8-pk-trans-identify-slide=a
+// BIMODAL: u8-pk-trans-identify-flip=a
+// BIMODAL: u8-pk-trans-describe=a
+// BIMODAL: u8-pk-trans-identify-turn=a
+// BIMODAL: u8-pk-fq-read=a
+// BIMODAL: u8-pk-fq-which=a
+// BIMODAL: u8-pk-fq-coord=a
+// BIMODAL: u8-pk-fq-move=a
 /* Mathematics 7 prior knowledge, Band 3 Piece 1: the fluency strand
    core (November 16, 2026), per Math-7-PK-Band-3-Specification-2026-11-16.md
    Sections 3 and 10. All 43 entries in this file are authored new;
@@ -49,21 +355,6 @@ function pk7fill(ans, ds) {
    ticks from lo to hi, a marker at each value in marks, and the
    tick at missing labelled "?" instead of its value (missing null
    for none). */
-function pk7line(lo, hi, marks, missing) {
-  var W = 340, H = 76, x0 = 28, x1 = 312, y = 34;
-  function X(v) { return x0 + (v - lo) / (hi - lo) * (x1 - x0); }
-  var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Number line from ' + lo + ' to ' + hi + '">';
-  out += '<line x1="' + (x0 - 8) + '" y1="' + y + '" x2="' + (x1 + 8) + '" y2="' + y + '" stroke="' + FIG_INK + '" stroke-width="2"/>';
-  for (var v = lo; v <= hi; v++) {
-    out += '<line x1="' + X(v) + '" y1="' + (y - 6) + '" x2="' + X(v) + '" y2="' + (y + 6) + '" stroke="' + FIG_INK + '" stroke-width="1.6"/>';
-    out += _txt(X(v), y + 24, (v === missing ? "?" : String(v)), 12, false);
-  }
-  (marks || []).forEach(function (m) {
-    out += '<circle cx="' + X(m) + '" cy="' + y + '" r="5" fill="' + FIG_ACC + '" stroke="' + FIG_INK + '" stroke-width="1.4"/>';
-    out += '<polygon points="' + (X(m) - 4.5) + ',' + (y - 16) + ' ' + (X(m) + 4.5) + ',' + (y - 16) + ' ' + X(m) + ',' + (y - 8) + '" fill="' + FIG_ACC + '"/>';
-  });
-  return out + '</svg>';
-}
 
 /* Stepped number line: ticks at the given values, equally spaced;
    the tick at index missingIdx is labelled "?" (or -1 for none);
@@ -319,7 +610,7 @@ E("u2-pk-sub-line", 2, ["6.24"], 2, "gen", function () {
     ds.map(function (d) { return { t: String(d), fb: d === p - m ? "That subtracts the distances from zero; the points are on opposite sides of zero, so their distances add." : "Count the distance in two parts: from the left point up to 0, then from 0 to the right point." }; }),
     "The marked points are " + neg + " and " + p + ". From " + neg + " to 0 is " + m + " units, and from 0 to " + p + " is " + p + " units, so the points are \\(" + m + " + " + p + " = " + ans + "\\) units apart. The answer is <b>" + ans + "</b>.",
     { p: p, m: m });
-  q.figure = pk7line(-6, 8, [neg, p], null);
+  q.figure = numberLineSVG(-6, 8, [neg, p], null);
   return q;
 }, ["Find the two marked values on the line first.", "Split the distance at zero and add the two parts."]);
 
@@ -363,7 +654,7 @@ E("u2-pk-order-line", 2, ["6.24"], 1, "gen", function () {
     ds.map(function (d) { return { t: String(d), fb: "Count the ticks one at a time from the labelled start." }; }),
     "Each tick is one more than the tick before it. Counting from " + lo + ", the marker sits at <b>" + mark + "</b>.",
     { lo: lo, mark: mark });
-  q.figure = pk7line(lo, lo + 10, [mark], null);
+  q.figure = numberLineSVG(lo, lo + 10, [mark], null);
   return q;
 }, ["Start at the labelled number on the left.", "Count one tick at a time up to the marker."]);
 
@@ -402,7 +693,7 @@ E("u2-pk-order-below", 2, ["6.24"], 2, "gen", function () {
     ds.map(function (d) { return { t: String(d), fb: d === -mark ? "That is the same distance from zero but on the positive side; the marker is on the negative side." : "Count the ticks from 0, and note which side of 0 the marker is on." }; }),
     "The marker is " + Math.abs(mark) + " tick(s) to the left of 0, so it shows <b>" + mark + "</b>.",
     { mark: mark });
-  q.figure = pk7line(-6, 6, [mark], null);
+  q.figure = numberLineSVG(-6, 6, [mark], null);
   return q;
 }, ["Find 0 first, then count the ticks to the marker.", "Numbers to the left of 0 are negative."]);
 
@@ -420,7 +711,7 @@ E("u7-pk-order-line", 7, ["11.6"], 1, "gen", function () {
     ds.map(function (d) { return { t: String(d), fb: "Count the ticks one at a time from the labelled start." }; }),
     "Each tick is one more than the tick before it. Counting from " + lo + ", the marker sits at <b>" + mark + "</b>.",
     { lo: lo, mark: mark });
-  q.figure = pk7line(lo, lo + 10, [mark], null);
+  q.figure = numberLineSVG(lo, lo + 10, [mark], null);
   return q;
 }, ["Start at the labelled number on the left.", "Count one tick at a time up to the marker."]);
 
@@ -432,7 +723,7 @@ E("u7-pk-order-below", 7, ["11.6"], 2, "gen", function () {
     ds.map(function (d) { return { t: String(d), fb: d === -mark ? "That is the same distance from zero but on the positive side; the marker is on the negative side." : "Count the ticks from 0, and note which side of 0 the marker is on." }; }),
     "The marker is " + Math.abs(mark) + " tick(s) to the left of 0, so it shows <b>" + mark + "</b>.",
     { mark: mark });
-  q.figure = pk7line(-6, 6, [mark], null);
+  q.figure = numberLineSVG(-6, 6, [mark], null);
   return q;
 }, ["Find 0 first, then count the ticks to the marker.", "Numbers to the left of 0 are negative."]);
 
@@ -588,7 +879,7 @@ E("u2-pk-below-line", 2, ["6.24"], 1, "gen", function () {
     ds.map(function (d) { return { t: String(d), fb: d === -mark ? "That is the same distance from zero but on the positive side." : "Count the ticks from 0 and note the side." }; }),
     "The marker is " + Math.abs(mark) + " tick(s) to the left of 0, so it shows <b>" + mark + "</b>.",
     { mark: mark });
-  q.figure = pk7line(-5, 5, [mark], null);
+  q.figure = numberLineSVG(-5, 5, [mark], null);
   return q;
 }, ["Find 0 first, then count the ticks to the marker.", "Numbers to the left of 0 are negative."]);
 
@@ -1510,19 +1801,6 @@ function pk7picto(rows) {
    ticks every 5 degrees and labels every 10 degrees, and the
    second ray drawn in the accent colour at exactly deg from the
    base ray. The labels increase from the base ray's zero. */
-function pk7protractor(deg, mirror) {
-  var cx = 160, cy = 178, R = 128;
-  function P(r, aDeg) { var a = aDeg * Math.PI / 180, dx = Math.cos(a) * (mirror ? -1 : 1); return [cx + dx * r, cy - Math.sin(a) * r]; }
-  var out = '<svg viewBox="0 0 320 196" width="320" height="196" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Protractor measuring an angle">';
-  var p0 = P(R, 0), p180 = P(R, 180);
-  out += '<path d="M ' + fmt(p0[0], 1) + ' ' + fmt(p0[1], 1) + ' A ' + R + ' ' + R + ' 0 0 ' + (mirror ? 1 : 0) + ' ' + fmt(p180[0], 1) + ' ' + fmt(p180[1], 1) + ' Z" fill="' + FIG_SHADE + '" fill-opacity="0.35" stroke="' + FIG_INK + '" stroke-width="1.8"/>';
-  for (var t = 0; t <= 180; t += 5) { var len = t % 10 === 0 ? 13 : 8, pa = P(R, t), pb = P(R - len, t); out += '<line x1="' + fmt(pa[0], 1) + '" y1="' + fmt(pa[1], 1) + '" x2="' + fmt(pb[0], 1) + '" y2="' + fmt(pb[1], 1) + '" stroke="' + FIG_INK + '" stroke-width="' + (t % 10 === 0 ? 1.3 : 0.8) + '"/>'; if (t % 10 === 0) { var pl = P(R - 24, t); out += '<text x="' + fmt(pl[0], 1) + '" y="' + fmt(pl[1] + 3, 1) + '" font-size="9" fill="' + FIG_INK + '" text-anchor="middle">' + t + '</text>'; } }
-  var pe = P(R, deg);
-  out += '<line x1="' + cx + '" y1="' + cy + '" x2="' + fmt(P(R + 14, 0)[0], 1) + '" y2="' + cy + '" stroke="' + FIG_INK + '" stroke-width="2.4"/>';
-  out += '<line x1="' + cx + '" y1="' + cy + '" x2="' + fmt(pe[0], 1) + '" y2="' + fmt(pe[1], 1) + '" stroke="' + FIG_ACC + '" stroke-width="2.6"/>';
-  out += '<circle cx="' + cx + '" cy="' + cy + '" r="3.4" fill="' + FIG_INK + '"/>';
-  return out + '</svg>';
-}
 
 /* A single angle drawn to its measure, with no numbers on the
    figure (the classification items). Vertex at (70, 150), base
@@ -2932,7 +3210,7 @@ function pk7ptAcuteGen() {
     pk7ptOpts(deg, 10),
     "Place the zero of the scale on the flat ray and read where the slanted ray crosses: <b>" + deg + "°</b>.",
     { deg: deg });
-  q.figure = pk7protractor(deg, false);
+  q.figure = protractorSVG(deg, false);
   return q;
 }
 
@@ -2943,7 +3221,7 @@ function pk7ptObtuseGen() {
     pk7ptOpts(deg, 10),
     "Place the zero of the scale on the flat ray and read where the slanted ray crosses: <b>" + deg + "°</b>.",
     { deg: deg });
-  q.figure = pk7protractor(deg, false);
+  q.figure = protractorSVG(deg, false);
   return q;
 }
 
@@ -2954,7 +3232,7 @@ function pk7ptFiveGen() {
     pk7ptOpts(deg, 5),
     "The numbered marks are 10° apart and the small marks are 5°. The slanted ray crosses at <b>" + deg + "°</b>.",
     { deg: deg });
-  q.figure = pk7protractor(deg, false);
+  q.figure = protractorSVG(deg, false);
   return q;
 }
 
@@ -2974,7 +3252,7 @@ E("u4-pk-protractor-left", 4, ["11.1"], 2, "gen", function () {
     pk7ptOpts(deg, 10),
     "The flat ray points left, so read the scale that starts at the left zero: the slanted ray crosses at <b>" + deg + "°</b>.",
     { deg: deg, mirror: true });
-  q.figure = pk7protractor(deg, true);
+  q.figure = protractorSVG(deg, true);
   return q;
 }, ["Find the zero on the side the flat ray points to.", "A protractor carries two scales: use the one starting at that zero."]);
 
@@ -2988,7 +3266,7 @@ E("u4-pk-protractor-supplement", 4, ["11.1"], 2, "gen", function () {
      { t: (key - 10) + "°", fb: "That is 10 too low. Read the shown angle again, then subtract it from 180." }],
     "Read the shown angle from the protractor: " + deg + "°. Angles on a straight line add to 180°, so the supplement is \\(180 - " + deg + " = " + key + "\\)°. The answer is <b>" + key + "°</b>.",
     { deg: deg, key: key });
-  q.figure = pk7protractor(deg, false);
+  q.figure = protractorSVG(deg, false);
   return q;
 }, ["First read the angle that is shown.", "Supplementary angles add to 180°: subtract."]);
 
@@ -3653,3 +3931,15 @@ BANK.forEach(function (e) {
   var m = PKT7_P3[e.id];
   if (m) { e.pkFlag = true; e.pkSrc = m.src; e.pkGroup = m.group; e.pkFor = m.for; }
 });
+
+/* Enrichment flags (November 26, 2026, Jason's rulings on the Math 7 guide
+   audit): the entries named below are kept in the bank as enrichment, the
+   house mechanism from the November 13, 2026 ruling. The flag is a property
+   on the entry, set here in the bank module the way the enrich flags are set
+   in Math 2201's bank-u7.js; flagged entries stay out of practice draws and
+   composed papers unless enrichment is deliberately included. Ruling 3 (B3):
+   u6-gap-both-sides-cr (variable on both sides) and u6-gap-divide-form-cr
+   (the x/a - b = c form); neither form appears in the guide's exhaustive
+   forms heading at MA7.8.12/8.14. */
+var ENRICH7 = ["u6-gap-both-sides-cr", "u6-gap-divide-form-cr"];
+BANK.forEach(function(e){if(ENRICH7.indexOf(e.id)>=0)e.enrich=true;});

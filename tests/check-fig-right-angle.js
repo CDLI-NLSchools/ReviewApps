@@ -13,7 +13,7 @@
         single degree off, 89 degrees) carry none; o.ra forces marks;
         the square's leg is 11 units, capped at a fifth of the shorter
         adjacent side on a skinny triangle.
-     2. The TVR family end to end: a deterministic triRotSVG render in
+     2. The TVR family end to end: a deterministic rotated triSVG render in
         the SMP47J question's own shape, plus every generated instance
         of u1-pk-hypotenuse-pick and u1-pk-role-from-diagram (all of
         them right triangles by construction), carries exactly one mark
@@ -159,10 +159,10 @@ function isTriDrawFamily(svg) {
     "unit: skinny right triangle caps the square leg at a fifth of the shorter side (want " + wantS.toFixed(2) + ", saw " + (ras.length && segLen(ras[0].pts).toFixed(2)) + ")");
 
   /* ---------- 2. the TVR family ---------- */
-  svg = T('triRotSVG(3,4,5,{L:["T","V","R"],ang:["T",null,null],side:["VR","TR","TV"],rot:12})');
+  svg = T('triSVG(3,4,5,{L:["T","V","R"],ang:["T",null,null],side:["VR","TR","TV"],rot:12})');
   pts = triPts(svg); ras = raList(svg);
   ok(ras.length === 1 && dist(impliedVertex(ras[0].pts), pts[2]) < 0.25,
-    "TVR render: the SMP47J-shaped triRotSVG(3,4,5) figure carries its mark at R (vertex slot 2)");
+    "TVR render: the SMP47J-shaped triSVG(3,4,5,{rot:12}) figure carries its mark at R (vertex slot 2)");
 
   for (const id of ["u1-pk-hypotenuse-pick", "u1-pk-role-from-diagram"]) {
     const rows = JSON.parse(ev(dom, `(function(){var e=BANK.find(function(x){return x.id==="${id}";});var out=[];for(var i=0;i<600;i++){try{var q=e.gen();out.push({p:q.prompt,f:q.figure||""});}catch(err){}}return JSON.stringify(out);})()`));
@@ -198,6 +198,7 @@ function isTriDrawFamily(svg) {
   const SUPPRESSED = new Set([
     "math-1201:u7-pk-is-right",
     "math-8:u1-is-right", "math-8:u1-right-test-decide", "math-8:u8-pk-angle-chain",
+    "math-9:u8-pk-angle-chain", /* nora:true like its math-8 twin; missed here until a random right deal tripped the sweep, Dec 10 2026 */
     "math-2201:u8-triangle-sum", "math-2201:u8-exterior", "math-2201:u8-isosceles-angles",
     "math-2201:u1-cosine-largest-angle",
     "math-2201:u1-sine-angle", "math-2201:u1-sail-angle", "math-2201:u1-meadow-angle",

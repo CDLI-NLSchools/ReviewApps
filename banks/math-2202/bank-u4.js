@@ -43,70 +43,17 @@
 // BIMODAL: u4-pk-line-graph=a
 /* ===== Unit 4 ===== */
 /* Unit 4: Interpreting Graphs (indicators 6.1 to 6.7). Figure helpers prefixed u4. */
-function u4X(i, n) { return 58 + i * (258 / Math.max(n - 1, 1)); }
-function u4Y(v, yMax) { return 186 - (v / yMax) * 148; }
-function u4Frame(yMax, yTitle, xTitle) {
-  var s = '<svg viewBox="0 0 340 232" width="340" height="232" xmlns="http://www.w3.org/2000/svg" role="img">';
-  var ticks = [0, yMax / 2, yMax];
-  for (var i = 0; i < ticks.length; i++) {
-    var y = u4Y(ticks[i], yMax);
-    s += '<line x1="52" y1="' + fmt(y, 1) + '" x2="322" y2="' + fmt(y, 1) + '" stroke="' + FIG_SHADE + '" stroke-width="1"/>';
-    s += _txt(46, y, fmt(ticks[i]), 11, false, "end");
-  }
-  s += '<line x1="52" y1="30" x2="52" y2="186" stroke="' + FIG_INK + '" stroke-width="2"/>';
-  s += '<line x1="52" y1="186" x2="322" y2="186" stroke="' + FIG_INK + '" stroke-width="2"/>';
-  s += _txt(20, 108, yTitle, 11, true);
-  if (xTitle) s += _txt(187, 224, xTitle, 11, true);
-  return s;
-}
-function u4LineFig(labels, vals, yMax, yTitle, xTitle) {
-  var s = u4Frame(yMax, yTitle, xTitle), pts = "";
-  for (var i = 0; i < vals.length; i++) {
-    var x = u4X(i, vals.length), y = u4Y(vals[i], yMax);
-    pts += fmt(x, 1) + "," + fmt(y, 1) + " ";
-    s += "";
-  }
-  s += '<polyline points="' + pts + '" fill="none" stroke="' + FIG_ACC + '" stroke-width="2.5"/>';
-  for (var j = 0; j < vals.length; j++) {
-    var x2 = u4X(j, vals.length), y2 = u4Y(vals[j], yMax);
-    s += '<circle cx="' + fmt(x2, 1) + '" cy="' + fmt(y2, 1) + '" r="4" fill="' + FIG_INK + '"/>';
-    s += _txt(x2, 202, labels[j], 11, false);
-  }
-  return s + "</svg>";
-}
-function u4BarFig(labels, vals, yMax, yTitle, xTitle, base) {
-  base = base || 0;
-  var s = '<svg viewBox="0 0 340 232" width="340" height="232" xmlns="http://www.w3.org/2000/svg" role="img">';
-  var ticks = [base, base + (yMax - base) / 2, yMax], i, y;
-  for (i = 0; i < ticks.length; i++) {
-    y = 186 - ((ticks[i] - base) / (yMax - base)) * 148;
-    s += '<line x1="52" y1="' + fmt(y, 1) + '" x2="322" y2="' + fmt(y, 1) + '" stroke="' + FIG_SHADE + '" stroke-width="1"/>';
-    s += _txt(46, y, fmt(ticks[i]), 11, false, "end");
-  }
-  s += '<line x1="52" y1="30" x2="52" y2="186" stroke="' + FIG_INK + '" stroke-width="2"/>';
-  s += '<line x1="52" y1="186" x2="322" y2="186" stroke="' + FIG_INK + '" stroke-width="2"/>';
-  s += _txt(20, 108, yTitle, 11, true);
-  if (xTitle) s += _txt(187, 224, xTitle, 11, true);
-  var bw = 258 / vals.length;
-  for (i = 0; i < vals.length; i++) {
-    var bx = 58 + i * bw + bw * 0.18, bwid = bw * 0.64;
-    var by = 186 - ((vals[i] - base) / (yMax - base)) * 148;
-    s += '<rect x="' + fmt(bx, 1) + '" y="' + fmt(by, 1) + '" width="' + fmt(bwid, 1) + '" height="' + fmt(186 - by, 1) + '" fill="' + FIG_SHADE + '" stroke="' + FIG_INK + '" stroke-width="2"/>';
-    s += _txt(bx + bwid / 2, 202, labels[i], 11, false);
-  }
-  return s + "</svg>";
-}
 function u4HistFig(labels, freqs, yMax, yTitle, xTitle) {
-  var s = u4Frame(yMax, yTitle, xTitle), bw = 264 / freqs.length;
+  var s = chartFrame(yMax, yTitle, xTitle), bw = 264 / freqs.length;
   for (var i = 0; i < freqs.length; i++) {
-    var bx = 52 + i * bw, by = u4Y(freqs[i], yMax);
+    var bx = 52 + i * bw, by = chartY(freqs[i], yMax);
     s += '<rect x="' + fmt(bx, 1) + '" y="' + fmt(by, 1) + '" width="' + fmt(bw, 1) + '" height="' + fmt(186 - by, 1) + '" fill="' + FIG_SHADE + '" stroke="' + FIG_INK + '" stroke-width="2"/>';
     s += _txt(bx + bw / 2, 202, labels[i], 10, false);
   }
   return s + "</svg>";
 }
 function u4ScatterFig(pts, xMax, yMax, yTitle, xTitle) {
-  var s = u4Frame(yMax, yTitle, xTitle);
+  var s = chartFrame(yMax, yTitle, xTitle);
   var xt = [0, xMax / 2, xMax];
   for (var i = 0; i < xt.length; i++) {
     var x = 52 + (xt[i] / xMax) * 270;
@@ -114,12 +61,11 @@ function u4ScatterFig(pts, xMax, yMax, yTitle, xTitle) {
     s += '<line x1="' + fmt(x, 1) + '" y1="186" x2="' + fmt(x, 1) + '" y2="182" stroke="' + FIG_INK + '" stroke-width="1.5"/>';
   }
   for (var j = 0; j < pts.length; j++) {
-    var px = 52 + (pts[j][0] / xMax) * 270, py = u4Y(pts[j][1], yMax);
+    var px = 52 + (pts[j][0] / xMax) * 270, py = chartY(pts[j][1], yMax);
     s += '<circle cx="' + fmt(px, 1) + '" cy="' + fmt(py, 1) + '" r="4" fill="' + FIG_ALT + '"/>';
   }
   return s + "</svg>";
 }
-function u4NiceMax(v) { var m = Math.ceil(v * 1.25); return Math.max(10, Math.ceil(m / 10) * 10); }
 function u4Distractors(ans, pool) {
   var out = [], seen = { }, c = 0;
   seen[String(ans)] = 1;
@@ -200,7 +146,7 @@ E("u4-histogram-read", 4, ["6.2"], 1, "gen", function () {
     { t: String(ans), fb: "Yes: the bar for " + labels[k] + " reaches " + ans + " on the frequency axis." }, ds,
     "Find the bar labelled " + labels[k] + " and read its height on the frequency axis. It reaches " + ans + ". The answer is <b>" + ans + "</b>.",
     { k: k, ans: ans });
-  q.figure = u4HistFig(labels, freqs, u4NiceMax(Math.max.apply(null, freqs)), "Frequency", c.unit);
+  q.figure = u4HistFig(labels, freqs, chartNiceMax(Math.max.apply(null, freqs)), "Frequency", c.unit);
   return q;
 }, ["Find the interval named in the question along the horizontal axis first.", "Follow the top of that bar across to the frequency scale and read the value."]);
 
@@ -221,7 +167,7 @@ E("u4-trend-basic", 4, ["6.4"], 1, "gen", function () {
     { t: correct, fb: "Yes: the points move in that one direction (or stay level) from start to finish." }, opts,
     "The first value is " + vals[0] + " and the last value is " + vals[4] + ", and every step between them moves the same way. The answer is <b>" + correct + "</b>.",
     { mode: mode, start: start, step: step });
-  q.figure = u4LineFig(c.labels, vals, u4NiceMax(Math.max.apply(null, vals)), "Value", c.x);
+  q.figure = categoryLineSVG(c.labels, vals, chartNiceMax(Math.max.apply(null, vals)), "Value", c.x);
   return q;
 }, ["Compare the first point with the last point, then check the direction in between.", "Decide whether the line climbs, drops, or stays level as you read left to right."]);
 
@@ -241,7 +187,7 @@ E("u4-read-value", 4, ["6.3"], 1, "gen", function () {
     { t: String(ans), fb: "Yes: the top of the " + c.labels[k] + " bar lines up with " + ans + "." }, ds,
     "Read the height of the " + c.labels[k] + " bar against the scale. It reaches " + ans + ". The answer is <b>" + ans + "</b>.",
     { k: k, ans: ans });
-  q.figure = u4BarFig(c.labels, vals, u4NiceMax(Math.max.apply(null, vals)), c.unit, "");
+  q.figure = barChartSVG(c.labels, vals, chartNiceMax(Math.max.apply(null, vals)), c.unit, "");
   return q;
 }, ["Find the category named in the question along the bottom first.", "Follow the top of its bar across to the scale and read the value."]);
 
@@ -261,7 +207,7 @@ E("u4-histogram-combine", 4, ["6.2"], 2, "gen", function () {
     { t: String(ans), fb: "Yes: " + freqs[k] + " plus " + freqs[k + 1] + " equals " + ans + "." }, ds,
     "\\[ \\begin{aligned} \\text{Combined} &= " + freqs[k] + " + " + freqs[k + 1] + " \\\\ &= " + ans + " \\end{aligned} \\] The answer is <b>" + ans + "</b>.",
     { k: k, ans: ans });
-  q.figure = u4HistFig(labels, freqs, u4NiceMax(Math.max.apply(null, freqs)), "Frequency", c.unit);
+  q.figure = u4HistFig(labels, freqs, chartNiceMax(Math.max.apply(null, freqs)), "Frequency", c.unit);
   return q;
 }, ["The word combined means add the bars for both named intervals.", "Read each of the two bar heights first, then add them."]);
 
@@ -281,7 +227,7 @@ E("u4-interpolate", 4, ["6.5"], 2, "gen", function () {
     { t: String(fmt(ans)) + "", fb: "Yes: halfway between " + vals[k] + " and " + vals[k + 1] + " is " + fmt(ans) + "." }, ds,
     "\\[ \\begin{aligned} \\text{Interpolated value} &= \\frac{" + vals[k] + " + " + vals[k + 1] + "}{2} \\\\ &= " + fmt(ans) + " \\end{aligned} \\] The answer is <b>" + fmt(ans) + " " + c.unit + "</b>.",
     { k: k, ans: ans });
-  q.figure = u4LineFig(labels, vals, u4NiceMax(vals[5]), c.y, c.x);
+  q.figure = categoryLineSVG(labels, vals, chartNiceMax(vals[5]), c.y, c.x);
   return q;
 }, ["Interpolation means reading a value between two plotted points.", "Find the two points on either side of the requested spot and take the value halfway between them."]);
 
@@ -301,7 +247,7 @@ E("u4-misleading-axis", 4, ["6.7"], 2, "gen", function () {
      { t: "The graph uses bars instead of a circle format", fb: "Bars suit this comparison; the problem is where the scale begins." }],
     "The values differ by only " + gap + ", but the scale begins at " + base + ", so only the tops of the bars are compared. A scale that starts above 0 exaggerates a small difference. The answer is <b>The vertical axis starts at " + base + " instead of 0</b>.",
     { v1: v1, v2: v2, base: base });
-  q.figure = u4BarFig(c.labels, [v1, v2], yMax, c.unit, "", base);
+  q.figure = barChartSVG(c.labels, [v1, v2], yMax, c.unit, "", base);
   return q;
 }, ["Compare the size of the real difference with how big it looks on the page.", "Check where the vertical scale starts before trusting the bar heights."]);
 
@@ -388,7 +334,7 @@ E("u4-two-conclusions", 4, ["6.6"], 2, "gen", function () {
      { t: "The program earned more money in Jan than in Sep", fb: "The graph counts " + c.unit + ", not money, so earnings cannot be read from it." }],
     "The graph supports readings of its own plotted values, such as comparing the first and last points. It says nothing about causes, future values, or money. The answer is <b>" + correct + "</b>.",
     { up: up, first: first, last: last });
-  q.figure = u4LineFig(labels, vals, u4NiceMax(Math.max.apply(null, vals)), c.unit, "Month");
+  q.figure = categoryLineSVG(labels, vals, chartNiceMax(Math.max.apply(null, vals)), c.unit, "Month");
   return q;
 }, ["A graph supports conclusions about the values it actually plots.", "Test each option: is it read off the plotted values, or does it add a cause, a prediction, or a new measure?"]);
 
@@ -405,7 +351,7 @@ E("u4-cr-histogram-total", 4, ["6.2"], 2, "gen", function () {
     total, 0,
     "\\[ \\begin{aligned} \\text{Total} &= " + freqs.join(" + ") + " \\\\ &= " + total + " \\end{aligned} \\] The answer is <b>" + total + "</b>.",
     { total: total });
-  q.figure = u4HistFig(labels, freqs, u4NiceMax(Math.max.apply(null, freqs)), "Frequency", c.unit);
+  q.figure = u4HistFig(labels, freqs, chartNiceMax(Math.max.apply(null, freqs)), "Frequency", c.unit);
   return q;
 }, ["A total from a histogram means adding the heights of all the bars.", "Read every bar height first and write the five values down before adding."]);
 
@@ -424,7 +370,7 @@ E("u4-cr-read-compare", 4, ["6.3"], 2, "gen", function () {
     diff, 0,
     "\\[ \\begin{aligned} \\text{Difference} &= " + Math.max(vals[a], vals[b]) + " - " + Math.min(vals[a], vals[b]) + " \\\\ &= " + diff + " \\end{aligned} \\] The answer is <b>" + diff + "</b>.",
     { a: a, b: b, diff: diff });
-  q.figure = u4LineFig(c.labels, vals, u4NiceMax(Math.max.apply(null, vals)), c.unit, "");
+  q.figure = categoryLineSVG(c.labels, vals, chartNiceMax(Math.max.apply(null, vals)), c.unit, "");
   return q;
 }, ["Read both named points off the graph before doing any arithmetic.", "Subtract the smaller reading from the larger reading."]);
 
@@ -443,7 +389,7 @@ E("u4-cr-extrapolate", 4, ["6.5"], 2, "gen", function () {
     ans, 0,
     "\\[ \\begin{aligned} \\text{Weekly increase} &= " + vals[1] + " - " + vals[0] + " = " + step + " \\\\ \\text{Week 6} &= " + vals[4] + " + " + step + " \\\\ &= " + ans + " \\end{aligned} \\] The answer is <b>" + ans + " " + c.unit + "</b>.",
     { start: start, step: step, ans: ans });
-  q.figure = u4LineFig(labels, vals, u4NiceMax(ans), c.y, "Week");
+  q.figure = categoryLineSVG(labels, vals, chartNiceMax(ans), c.y, "Week");
   return q;
 }, ["Extrapolation extends the pattern one step beyond the plotted points.", "Find the steady increase between neighbouring points, then add it once to the last value."]);
 
@@ -460,7 +406,7 @@ E("u4-cr-bar-total", 4, ["6.3"], 2, "gen", function () {
     total, 0,
     "\\[ \\begin{aligned} \\text{Total} &= " + vals.join(" + ") + " \\\\ &= " + total + " \\end{aligned} \\] The answer is <b>" + total + "</b>.",
     { total: total });
-  q.figure = u4BarFig(c.labels, vals, u4NiceMax(Math.max.apply(null, vals)), c.unit, "");
+  q.figure = barChartSVG(c.labels, vals, chartNiceMax(Math.max.apply(null, vals)), c.unit, "");
   return q;
 }, ["Read the height of every bar before adding anything.", "Add the four bar values in order, checking each reading against the scale."]);
 
@@ -478,7 +424,7 @@ E("u4-cr-histogram-range", 4, ["6.2", "6.3"], 2, "gen", function () {
     ans, 0,
     "\\[ \\begin{aligned} \\text{At or above } " + lo + " &= " + freqs[2] + " + " + freqs[3] + " + " + freqs[4] + " \\\\ &= " + ans + " \\end{aligned} \\] The answer is <b>" + ans + "</b>.",
     { ans: ans, lo: lo });
-  q.figure = u4HistFig(labels, freqs, u4NiceMax(Math.max.apply(null, freqs)), "Frequency", c.unit);
+  q.figure = u4HistFig(labels, freqs, chartNiceMax(Math.max.apply(null, freqs)), "Frequency", c.unit);
   return q;
 }, ["Find the first interval that starts at the named value; every interval from there on counts.", "Read those bar heights and add them."]);
 
@@ -497,7 +443,7 @@ E("u4-cr-interpolate", 4, ["6.5"], 2, "gen", function () {
     ans, 0,
     "\\[ \\begin{aligned} \\text{Rise per hour} &= \\frac{" + y2 + " - " + y1 + "}{" + span + "} = " + per + " \\\\ \\text{Value at hour } " + xq + " &= " + y1 + " + " + xq + " \\times " + per + " \\\\ &= " + ans + " \\end{aligned} \\] The answer is <b>" + ans + " " + c.unit + "</b>.",
     { y1: y1, per: per, at: at, ans: ans });
-  q.figure = u4LineFig(labels, vals, u4NiceMax(y2), c.y, "Hour");
+  q.figure = categoryLineSVG(labels, vals, chartNiceMax(y2), c.y, "Hour");
   return q;
 }, ["Interpolation uses the straight segment between two known points.", "Find the rise per unit step first, then move that many steps from the starting value."]);
 
@@ -522,7 +468,7 @@ E("u4-peak-pair",4,["6.6"],2, "gen", function () {
      { t: "It fell because a competing program opened in Yr 4", fb: "The fall is visible, but the graph gives no reason for it." }],
     "The points rise to a highest value of " + peak + " in Yr 3 and then fall, ending at " + vals[4] + " in Yr 5. Only conclusions read off the points are supported. The answer is <b>" + correct + "</b>.",
     { vals: vals });
-  q.figure = u4LineFig(labels, vals, u4NiceMax(peak), c.unit, "Year");
+  q.figure = categoryLineSVG(labels, vals, chartNiceMax(peak), c.unit, "Year");
   return q;
 }, ["Check both halves of each pair against the plotted points.", "Reject any half that adds a cause or a future promise the graph cannot show."]);
 
@@ -546,7 +492,7 @@ E("u4-misleading-actual",4,["6.7", "6.3"],2, "gen", function () {
     { t: pct + "%", fb: "Yes: the increase of " + fmt(v2 - v1) + " is " + pct + "% of the starting value " + v1 + "." }, ds,
     "\\[ \\begin{aligned} \\text{Percent higher} &= \\frac{" + fmt(v2) + " - " + v1 + "}{" + v1 + "} \\times 100 \\% \\\\ &= " + pct + "\\% \\end{aligned} \\] The answer is <b>" + pct + "%</b>.",
     { v1: v1, v2: v2, pct: pct, base: base });
-  q.figure = u4BarFig(c.labels, [v1, v2], yMax, c.unit, "", base);
+  q.figure = barChartSVG(c.labels, [v1, v2], yMax, c.unit, "", base);
   return q;
 }, ["Use the labelled values, not the visible bar heights, when the axis does not start at 0.", "Divide the increase by the starting value and multiply by 100."]);
 
@@ -567,7 +513,7 @@ E("u4-cr-predict-trend",4,["6.5", "6.4"],2, "gen", function () {
     ans, 0,
     "\\[ \\begin{aligned} \\text{Weekly increase} &= " + vals[1] + " - " + vals[0] + " = " + step + " \\\\ \\text{Week 8} &= " + vals[5] + " + 2 \\times " + step + " \\\\ &= " + ans + " \\end{aligned} \\] The answer is <b>" + ans + " " + c.unit + "</b>.",
     { start: start, step: step, ans: ans });
-  q.figure = u4LineFig(labels, vals, u4NiceMax(ans), c.y, "Week");
+  q.figure = categoryLineSVG(labels, vals, chartNiceMax(ans), c.y, "Week");
   return q;
 }, ["A steady trend extends by the same increase for each extra step.", "Work out the increase per week, then add it once for each week beyond the last point."]);
 
@@ -588,7 +534,7 @@ E("u4-cr-percent-change",4,["6.7", "6.3"],2, "gen", function () {
     pct, 0.1,
     "\\[ \\begin{aligned} \\text{Percent increase} &= \\frac{" + fmt(b) + " - " + a + "}{" + a + "} \\times 100 \\% \\\\ &= " + pct + "\\% \\end{aligned} \\] The answer is <b>" + pct + "%</b>.",
     { a: a, b: b, pct: pct });
-  q.figure = u4BarFig(c.labels, [a, b], yMax, c.unit, "", base);
+  q.figure = barChartSVG(c.labels, [a, b], yMax, c.unit, "", base);
   return q;
 }, ["Read the values off the scale rather than judging the bar heights, since the axis is cut.", "Subtract to get the increase, divide by the starting value, and multiply by 100."]);
 
@@ -633,7 +579,7 @@ E("u4-pk-graph-describe", 4, ["6.4"], 2, "gen", function () {
     var q = mcq("The graph shows a linear relation. The x-axis is measured in " + ctx.x + " and the y-axis in " + ctx.y + ". Which sentence describes the pattern in the graph?",
       { t: corr, fb: "Correct. The y-intercept is the start, and the rise per step is the step." }, ds, sol,
       { mode: "graph-describe", b: b, m: m, ctx: ctx.x });
-    q.figure = u6graph({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
+    q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
     return q;
   }
   var qf = mcq("The graph shows a linear relation. The x-axis is measured in hours and the y-axis in km. Which sentence describes the pattern in the graph?",
@@ -646,7 +592,7 @@ E("u4-pk-graph-describe", 4, ["6.4"], 2, "gen", function () {
     "The line crosses the y-axis at 2 and rises by 1 per step, so the pattern is <b>It starts at 2 and increases by 1 each step.</b>",
     { mode: "graph-describe", b: 2, m: 1, ctx: "hours" });
   var ptsf = []; for (var k2 = 0; k2 <= 5; k2++) ptsf.push({ x: k2, y: 2 + k2 });
-  qf.figure = u6graph({ xmax: 5, ymax: 7, xlab: "hours", ylab: "km", lines: [{ pts: ptsf.map(function (p) { return [p.x, p.y]; }) }], points: ptsf });
+  qf.figure = relationGraphSVG({ xmax: 5, ymax: 7, xlab: "hours", ylab: "km", lines: [{ pts: ptsf.map(function (p) { return [p.x, p.y]; }) }], points: ptsf });
   return qf;
 }, ["The start value is where the line crosses the y-axis.", "Pick two neighbouring plotted points and find how much y rises from one to the next."]);
 
@@ -670,7 +616,7 @@ E("u4-pk-point-on-graph", 4, ["6.3"], 1, "gen", function () {
       if (!ds) continue;
       var sol = "Points on the line follow its pattern, starting at " + fmt(b) + " and rising by " + fmt(m) + " per step: \\[ \\begin{aligned} y(" + x0 + ") &= " + b + " + " + fmt(m) + "(" + x0 + ") \\\\ &= " + fmt(y0) + " \\end{aligned} \\] So a point on the graph is <b>" + corr + "</b>.";
       var q = mcq("Which point lies on the graph shown?", { t: corr, fb: "Correct. That point sits exactly on the line." }, ds, sol, { mode: "point-slope", b: b, m: m, x0: x0 });
-      q.figure = u6graph({ xmax: xmax, ymax: ymax, xlab: "x", ylab: "y", lines: [{ pts: [[0, b], [xmax, ymax]] }] });
+      q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: "x", ylab: "y", lines: [{ pts: [[0, b], [xmax, ymax]] }] });
       return q;
     }
   } else if (kind === "horiz") {
@@ -686,7 +632,7 @@ E("u4-pk-point-on-graph", 4, ["6.3"], 1, "gen", function () {
     if (dsH) {
       var solH = "The graph is a horizontal line: \\[ \\begin{aligned} y &= " + fmt(c) + " \\end{aligned} \\] Every point on it has \\(y = " + fmt(c) + "\\), whatever its \\(x\\) value is. So a point on the graph is <b>" + corrH + "</b>.";
       var qH = mcq("Which point lies on the graph shown?", { t: corrH, fb: "Correct. Its y value is " + fmt(c) + ", like every point on the line." }, dsH, solH, { mode: "point-horiz", c: c, x0: x0 });
-      qH.figure = u6graph({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[0, c], [6, c]] }] });
+      qH.figure = relationGraphSVG({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[0, c], [6, c]] }] });
       return qH;
     }
   } else {
@@ -702,7 +648,7 @@ E("u4-pk-point-on-graph", 4, ["6.3"], 1, "gen", function () {
     if (dsV) {
       var solV = "The graph is a vertical line: \\[ \\begin{aligned} x &= " + fmt(cv) + " \\end{aligned} \\] Every point on it has \\(x = " + fmt(cv) + "\\), whatever its \\(y\\) value is. So a point on the graph is <b>" + corrV + "</b>.";
       var qV = mcq("Which point lies on the graph shown?", { t: corrV, fb: "Correct. Its x value is " + fmt(cv) + ", like every point on the line." }, dsV, solV, { mode: "point-vert", c: cv, y0: y0v });
-      qV.figure = u6graph({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[cv, 0], [cv, 12]] }] });
+      qV.figure = relationGraphSVG({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[cv, 0], [cv, 12]] }] });
       return qV;
     }
   }
@@ -714,7 +660,7 @@ E("u4-pk-point-on-graph", 4, ["6.3"], 1, "gen", function () {
     ],
     "The line starts at 1 and rises by 2 per step, so at x = 3, y = 7. A point on the graph is <b>(3, 7)</b>.",
     { mode: "point-slope", b: 1, m: 2, x0: 3 });
-  qf.figure = u6graph({ xmax: 6, ymax: 13, xlab: "x", ylab: "y", lines: [{ pts: [[0, 1], [6, 13]] }] });
+  qf.figure = relationGraphSVG({ xmax: 6, ymax: 13, xlab: "x", ylab: "y", lines: [{ pts: [[0, 1], [6, 13]] }] });
   return qf;
 }, ["For a sloped line, use its start and step to find the y value for a given x. For a flat or upright line, check which coordinate stays the same.", "First decide what kind of line it is: sloped, horizontal or vertical."]);
 
@@ -731,7 +677,7 @@ E("u4-pk-interpolate", 4, ["6.5"], 1, "gen", function () {
   var pts = []; for (var k = 0; k <= xmax; k++) pts.push({ x: k, y: b + m * k });
   var sol = "Read across from \\(x = " + xq + "\\) to the line, then down to the y-axis. The pattern starts at " + fmt(b) + " and steps by " + fmt(m) + ": \\[ \\begin{aligned} y &= " + b + " + " + fmt(m) + "(" + xq + ") \\\\ &= " + b + " + " + fmt(m * xq) + " \\\\ &= " + fmt(ans) + " \\end{aligned} \\] So the value at \\(x = " + xq + "\\) is <b>" + fmt(ans) + "</b>.";
   var q = numq(ctx.prompt + " " + ctx.ask.replace("XQ", xq), ans, 0.01, sol, { mode: "interpolate", b: b, m: m, xq: xq, ctx: ctx.xl + "/" + ctx.yl });
-  q.figure = u6graph({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
+  q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
   return q;
 }, ["Go across from the given x value to the line, then straight down to read the y value.", "You can also use the pattern: start value plus step times x."]);
 
@@ -754,7 +700,7 @@ E("u4-pk-graph-read", 4, ["6.3"], 1, "gen", function(){
     ds,
     "Match "+cat.name+" in the legend to its sector: it is labelled "+cat.pct+"%. The answer is <b>"+cat.pct+"%</b>.",
     {topic:g.topic, idx:idx});
-  q.figure=u4pieFig(g.cats,false);
+  q.figure=pieChartSVG(g.cats,false);
   return q;
 }, ["Use the legend to match each sector letter to its category and percent.", "Start by finding the category in the legend beside the graph."]);
 
@@ -769,7 +715,7 @@ E("u4-pk-graph-quantities", 4, ["6.3"], 1, "gen", function(){
     ds,
     "\\[ \\begin{aligned} \\text{students} &= "+FR(cat.pct,"100")+" \\times "+T+" \\\\ &= "+qty+" \\end{aligned} \\] The answer is <b>"+qty+"</b>.",
     {topic:g.topic, idx:idx, T:T});
-  q.figure=u4pieFig(g.cats,false);
+  q.figure=pieChartSVG(g.cats,false);
   return q;
 }, ["Turn the sector's percent into a count by multiplying it by the total surveyed.", "Start by reading the percent for the category from the legend."]);
 

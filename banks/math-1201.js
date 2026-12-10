@@ -51,136 +51,19 @@ function u1figCirc(cLab,kind){
 }
 /* Closed cylinder, drawn to the proportions of r and h. Either
    label may be null; an unknown dimension is passed as "?". */
-function u1figCyl(r,h,rLab,hLab){
-  var W=330,H=215,s=Math.min((W-130)/(2*r),(H-76)/h);
-  if(!(s>0))s=10;
-  var rx=r*s,ry=Math.max(4,rx*0.30),bh=h*s,cx=148,topY=(H-bh)/2,botY=topY+bh,out="";
-  out+='<ellipse cx="'+fmt(cx,1)+'" cy="'+fmt(topY,1)+'" rx="'+fmt(rx,1)+'" ry="'+fmt(ry,1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  out+=figLine(cx-rx,topY,cx-rx,botY,{w:2})+figLine(cx+rx,topY,cx+rx,botY,{w:2});
-  out+='<path d="M '+fmt(cx-rx,1)+' '+fmt(botY,1)+' Q '+fmt(cx,1)+' '+fmt(botY+2*ry,1)+' '+fmt(cx+rx,1)+' '+fmt(botY,1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  out+='<path d="M '+fmt(cx-rx,1)+' '+fmt(botY,1)+' Q '+fmt(cx,1)+' '+fmt(botY-2*ry,1)+' '+fmt(cx+rx,1)+' '+fmt(botY,1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="1.3" stroke-dasharray="4 3"/>';
-  if(rLab){
-    var ex=cx+rx*0.707,ey=topY+ry*0.707;
-    out+=figLine(cx,topY,ex,ey,{w:1.6});
-    out+=_txt((cx+ex)/2+7,(topY+ey)/2-9,rLab,12,false);
-  }
-  if(hLab){
-    var dx=cx+rx+15;
-    out+=figLine(dx,topY,dx,botY,{w:1.3})+figLine(dx-4,topY,dx+4,topY,{w:1.3})+figLine(dx-4,botY,dx+4,botY,{w:1.3});
-    out+=_txt(dx+8,(topY+botY)/2,hLab,12,false,"start");
-  }
-  return figSVG(W,H,out,"Cylinder diagram",{fixed:true});
-}
 /* Cone, drawn to the proportions of r and its vertical height vh.
    o carries the labels to show: rLab on the base radius, hLab on
    the dashed centre height, lLab on the right slant edge. */
-function u1figCone(r,vh,o){
-  o=o||{};
-  var W=330,H=215,s=Math.min((W-140)/(2*r),(H-96)/Math.max(vh,0.001));
-  if(!(s>0))s=10;
-  var rx=r*s,bh=vh*s,cx=148,topY=(H-bh)/2-4,baseY=topY+bh,ry=Math.max(4,rx*0.28),out="";
-  out+=figLine(cx,topY,cx-rx,baseY,{w:2})+figLine(cx,topY,cx+rx,baseY,{w:2});
-  out+='<path d="M '+fmt(cx-rx,1)+' '+fmt(baseY,1)+' Q '+fmt(cx,1)+' '+fmt(baseY+2*ry,1)+' '+fmt(cx+rx,1)+' '+fmt(baseY,1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  out+='<path d="M '+fmt(cx-rx,1)+' '+fmt(baseY,1)+' Q '+fmt(cx,1)+' '+fmt(baseY-2*ry,1)+' '+fmt(cx+rx,1)+' '+fmt(baseY,1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="1.2" stroke-dasharray="4 3"/>';
-  if(o.hLab){
-    out+=figLine(cx,topY,cx,baseY,{w:1.4,dash:true});
-    out+=_txt(cx-8,(topY+baseY)/2,o.hLab,12,false,"end");
-  }
-  if(o.rLab){
-    out+=figLine(cx,baseY,cx+rx,baseY,{w:1.6});
-    out+=_txt(cx+rx/2,baseY+ry+13,o.rLab,12,false);
-  }
-  if(o.lLab){
-    out+=_txt(cx+rx/2+15,(topY+baseY)/2,o.lLab,12,false);
-  }
-  return figSVG(W,H,out,"Cone diagram",{fixed:true});
-}
 /* Rectangular prism in oblique view: front face a by c, depth b.
    Any label may be null; an unknown dimension is passed as "?". */
-function u1figPrism(a,b,c,aLab,bLab,cLab){
-  var W=330,H=215,dxu=0.55,dyu=0.38;
-  var s=Math.min((W-120)/(a+b*dxu),(H-84)/(c+b*dyu));
-  if(!(s>0))s=10;
-  var fw=a*s,fh=c*s,dx=b*s*dxu,dy=-b*s*dyu;
-  var x0=(W-fw-dx)/2-14,yT=(H-fh-dy)/2,yB=yT+fh,out="";
-  var FBL=[x0,yB],FBR=[x0+fw,yB],FTR=[x0+fw,yT],FTL=[x0,yT];
-  var BBL=[x0+dx,yB+dy],BBR=[x0+fw+dx,yB+dy],BTR=[x0+fw+dx,yT+dy],BTL=[x0+dx,yT+dy];
-  out+=figLine(BTL[0],BTL[1],BTR[0],BTR[1],{w:1.6})+figLine(BTR[0],BTR[1],BBR[0],BBR[1],{w:1.6});
-  out+=figLine(BBL[0],BBL[1],BBR[0],BBR[1],{w:1.4,dash:true})+figLine(BBL[0],BBL[1],BTL[0],BTL[1],{w:1.4,dash:true});
-  out+=figLine(FBL[0],FBL[1],FBR[0],FBR[1],{w:2})+figLine(FBR[0],FBR[1],FTR[0],FTR[1],{w:2})+figLine(FTR[0],FTR[1],FTL[0],FTL[1],{w:2})+figLine(FTL[0],FTL[1],FBL[0],FBL[1],{w:2});
-  out+=figLine(FBR[0],FBR[1],BBR[0],BBR[1],{w:1.8})+figLine(FTR[0],FTR[1],BTR[0],BTR[1],{w:1.8})+figLine(FTL[0],FTL[1],BTL[0],BTL[1],{w:1.8});
-  out+=figLine(FBL[0],FBL[1],BBL[0],BBL[1],{w:1.4,dash:true});
-  if(aLab)out+=_txt(x0+fw/2,yB+17,aLab,12,false);
-  if(cLab)out+=_txt(x0-9,(yT+yB)/2,cLab,12,false,"end");
-  if(bLab)out+=_txt((FBR[0]+BBR[0])/2+5,(FBR[1]+BBR[1])/2+14,bLab,12,false);
-  return figSVG(W,H,out,"Rectangular prism diagram",{fixed:true});
-}
 /* Triangular prism: triangular end with base tb and height th,
    extruded by the length L in an oblique view. */
-function u1figTriPrism(tb,th,L,tbLab,thLab,LLab){
-  var W=330,H=215,dxu=0.55,dyu=0.38;
-  var s=Math.min((W-120)/(tb+L*dxu),(H-84)/(th+L*dyu));
-  if(!(s>0))s=10;
-  var fw=tb*s,fh=th*s,dx=L*s*dxu,dy=-L*s*dyu;
-  var x0=(W-fw-dx)/2-14,yB=(H-fh-dy)/2+fh,yT=yB-fh,out="";
-  var FBL=[x0,yB],FBR=[x0+fw,yB],FA=[x0+fw/2,yT];
-  var BBL=[x0+dx,yB+dy],BBR=[x0+fw+dx,yB+dy],BA=[x0+fw/2+dx,yT+dy];
-  out+=figLine(BBL[0],BBL[1],BBR[0],BBR[1],{w:1.4,dash:true})+figLine(BBR[0],BBR[1],BA[0],BA[1],{w:1.6})+figLine(BA[0],BA[1],BBL[0],BBL[1],{w:1.4,dash:true});
-  out+=figLine(FBL[0],FBL[1],FBR[0],FBR[1],{w:2})+figLine(FBR[0],FBR[1],FA[0],FA[1],{w:2})+figLine(FA[0],FA[1],FBL[0],FBL[1],{w:2});
-  out+=figLine(FBR[0],FBR[1],BBR[0],BBR[1],{w:1.8})+figLine(FA[0],FA[1],BA[0],BA[1],{w:1.8});
-  out+=figLine(FBL[0],FBL[1],BBL[0],BBL[1],{w:1.4,dash:true});
-  if(thLab){
-    out+=figLine(FA[0],FA[1],FA[0],yB,{w:1.4,dash:true});
-    out+=_txt(FA[0]-8,(yT+yB)/2,thLab,12,false,"end");
-  }
-  if(tbLab)out+=_txt(x0+fw/2,yB+17,tbLab,12,false);
-  if(LLab)out+=_txt((FBR[0]+BBR[0])/2+5,(FBR[1]+BBR[1])/2+14,LLab,12,false);
-  return figSVG(W,H,out,"Triangular prism diagram",{fixed:true});
-}
 /* Square pyramid in oblique view: base side bs, vertical height
    vh. o.sLab labels the front base edge; o.hLab labels the dashed
    centre height; o.lLab labels the dashed slant height drawn to
    the midpoint of the front base edge. */
-function u1figPyr(bs,vh,o){
-  o=o||{};
-  var W=330,H=215,dxu=0.5,dyu=0.34;
-  var sc=Math.min((W-120)/(bs+bs*dxu),(H-88)/(vh+bs*dyu));
-  if(!(sc>0))sc=10;
-  var fw=bs*sc,dx=bs*sc*dxu,dy=-bs*sc*dyu,hh=vh*sc;
-  var totH=hh-dy/2,x0=(W-fw-dx)/2-12,yB=(H+totH)/2,yC=yB+dy/2;
-  var FL=[x0,yB],FR=[x0+fw,yB],BR=[x0+fw+dx,yB+dy],BL=[x0+dx,yB+dy];
-  var AP=[x0+fw/2+dx/2,yC-hh],out="";
-  out+=figLine(BL[0],BL[1],BR[0],BR[1],{w:1.4,dash:true})+figLine(FL[0],FL[1],BL[0],BL[1],{w:1.4,dash:true});
-  out+=figLine(FL[0],FL[1],FR[0],FR[1],{w:2})+figLine(FR[0],FR[1],BR[0],BR[1],{w:1.8});
-  out+=figLine(AP[0],AP[1],FL[0],FL[1],{w:2})+figLine(AP[0],AP[1],FR[0],FR[1],{w:2})+figLine(AP[0],AP[1],BR[0],BR[1],{w:1.8});
-  out+=figLine(AP[0],AP[1],BL[0],BL[1],{w:1.4,dash:true});
-  if(o.hLab){
-    out+=figLine(AP[0],AP[1],AP[0],yC,{w:1.4,dash:true});
-    out+=_txt(AP[0]+9,(AP[1]+yC)/2,o.hLab,12,false,"start");
-  }
-  if(o.lLab){
-    var MF=[x0+fw/2,yB];
-    out+=figLine(AP[0],AP[1],MF[0],MF[1],{w:1.4,dash:true});
-    out+=_txt((AP[0]+MF[0])/2+14,(AP[1]+MF[1])/2,o.lLab,12,false);
-  }
-  if(o.sLab)out+=_txt(x0+fw/2,yB+17,o.sLab,12,false);
-  return figSVG(W,H,out,"Square pyramid diagram",{fixed:true});
-}
 /* Sphere: a diameter line when dLab is given, otherwise a radius
    line when rLab is given. An unknown is passed as "?". */
-function u1figSphere(rLab,dLab){
-  var W=330,H=215,cx=165,cy=107,R=76,out="";
-  out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  if(dLab){
-    out+=figLine(cx-R,cy,cx+R,cy,{w:1.6});
-    out+=_txt(cx,cy-11,dLab,12,false);
-  }else if(rLab){
-    var ex=cx+R*0.707,ey=cy-R*0.707;
-    out+=figLine(cx,cy,ex,ey,{w:1.6});
-    out+=_txt((cx+ex)/2+3,(cy+ey)/2-10,rLab,12,false);
-  }
-  return figSVG(W,H,out,"Sphere diagram",{fixed:true});
-}
 /* Silo profile: cylinder of radius r and height h with a
    hemispherical top of the same radius (volume and painted area
    composites share this outline). */
@@ -400,19 +283,6 @@ function u1Why(n,d,yes){
 }
 function u3gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a||1;}
 function u3simp(n,d){var g=u3gcd(n,d);return [n/g,d/g];}
-function u4circleFig(label, mode){
-  var out='<svg viewBox="0 0 240 190" width="240" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circle diagram">';
-  out+='<circle cx="120" cy="88" r="66" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  out+='<circle cx="120" cy="88" r="2.6" fill="'+FIG_INK+'"/>';
-  if(mode==="r"){
-    out+='<line x1="120" y1="88" x2="186" y2="88" stroke="'+FIG_ACC+'" stroke-width="2"/>';
-    out+=_txt(153,74,label,12.5,false);
-  } else {
-    out+='<line x1="54" y1="88" x2="186" y2="88" stroke="'+FIG_ACC+'" stroke-width="2"/>';
-    out+=_txt(120,74,label,12.5,false);
-  }
-  return out+'</svg>';
-}
 function m8NetAreaSVG(top,front,side){
   var s='<svg viewBox="0 0 300 212" width="300" height="212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram: the net of a right rectangular prism with the area of each face marked">';
   s+='<rect x="110" y="60" width="70" height="46" fill="'+FIG_SHADE+'" stroke="'+FIG_INK+'" stroke-width="2"/>';
@@ -447,11 +317,6 @@ function u1numLineSVG(lo,hi){
   out+='<line x1="'+x0+'" y1="38" x2="'+x1+'" y2="38" stroke="'+FIG_INK+'" stroke-width="2"/>';
   for(var v=lo;v<=hi;v++){out+='<line x1="'+X(v)+'" y1="32" x2="'+X(v)+'" y2="44" stroke="'+FIG_INK+'" stroke-width="1.6"/>';out+=_txt(X(v),58,String(v),12,false);}
   return out+'</svg>';
-}
-function u1triFig(hyp,legV,base,labHyp,labV,labB,nora){
-  var o={L:["A","B","C"],side:[labHyp,labV,labB]};
-  if(nora!==undefined)o.nora=nora;
-  return triSVG(hyp,legV,base,o);
 }
 function u4boxSVG(l,w,h){
   var s='<svg viewBox="0 0 300 190" xmlns="http://www.w3.org/2000/svg">';
@@ -658,60 +523,7 @@ function u4ok(c,ds){var all=[c];for(var i=0;i<ds.length;i++){if(all.indexOf(ds[i
 function u4p(a,b,c){return u4expr([[a,"x^{2}"],[b,"x"],[c,""]]);}
 function u4pick3(c,cands){var out=[],seen=[c];for(var i=0;i<cands.length&&out.length<3;i++){if(seen.indexOf(cands[i].t)<0){seen.push(cands[i].t);out.push(cands[i]);}}return out;}
 function u4pxy(x,y,k){return u4expr([[x,"x"],[y,"y"],[k,""]]);}
-function u5balance(a, b, c) {
-  var W = 340, H = 178, panY = 118;
-  var s = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Balance model">';
-  s += '<line x1="18" y1="34" x2="322" y2="34" stroke="' + FIG_INK + '" stroke-width="3"/>';
-  s += '<polygon points="170,34 156,66 184,66" fill="' + FIG_SHADE + '" stroke="' + FIG_INK + '" stroke-width="1.5"/>';
-  s += '<rect x="160" y="66" width="20" height="8" fill="' + FIG_INK + '"/>';
-  function pan(cx, nx, nu) {
-    var w = nx * 27 + nu * 17, x = cx - w / 2, out = "";
-    out += '<line x1="' + cx + '" y1="34" x2="' + (cx - 62) + '" y2="' + panY + '" stroke="' + FIG_INK + '" stroke-width="1.5"/>';
-    out += '<line x1="' + cx + '" y1="34" x2="' + (cx + 62) + '" y2="' + panY + '" stroke="' + FIG_INK + '" stroke-width="1.5"/>';
-    out += '<line x1="' + (cx - 72) + '" y1="' + panY + '" x2="' + (cx + 72) + '" y2="' + panY + '" stroke="' + FIG_INK + '" stroke-width="3"/>';
-    var bx = x;
-    for (var i = 0; i < nx; i++) { out += '<rect x="' + fmt(bx, 1) + '" y="' + (panY - 26) + '" width="24" height="26" fill="' + FIG_SHADE + '" stroke="' + FIG_INK + '" stroke-width="1.5"/><text x="' + fmt(bx + 12, 1) + '" y="' + (panY - 13) + '" font-size="13" fill="' + FIG_INK + '" text-anchor="middle" dominant-baseline="central">x</text>'; bx += 27; }
-    for (var j = 0; j < nu; j++) { out += '<rect x="' + fmt(bx, 1) + '" y="' + (panY - 16) + '" width="14" height="16" fill="#ffffff" stroke="' + FIG_INK + '" stroke-width="1.5"/><text x="' + fmt(bx + 7, 1) + '" y="' + (panY - 8) + '" font-size="12" fill="' + FIG_INK + '" text-anchor="middle" dominant-baseline="central">1</text>'; bx += 17; }
-    return out;
-  }
-  s += pan(85, a, b);
-  s += pan(255, 0, c);
-  s += '<text x="85" y="140" font-size="12" fill="' + FIG_INK + '" text-anchor="middle">left pan</text>';
-  s += '<text x="255" y="140" font-size="12" fill="' + FIG_INK + '" text-anchor="middle">right pan</text>';
-  s += '<text x="170" y="164" font-size="12" fill="' + FIG_INK + '" text-anchor="middle">The pans balance, so the two sides are equal.</text>';
-  return s + '</svg>';
-}
 function u5lin(a, b) { var s; if (a === 1) s = "x"; else if (a === -1) s = "-x"; else s = fmt(a) + "x"; if (b > 0) s += "+" + fmt(b); else if (b < 0) s += "-" + fmt(-b); return s; }
-function u6graph(o) {
-  var W = 360, H = 302, x0 = 56, y0 = 256, x1 = 338, y1 = 28;
-  var sx = (x1 - x0) / o.xmax, sy = (y0 - y1) / o.ymax;
-  function X(v) { return fmt(x0 + v * sx, 1); }
-  function Y(v) { return fmt(y0 - v * sy, 1); }
-  var xs = o.xstep || (o.xmax <= 10 ? 1 : 2);
-  var ys = o.ystep || (o.ymax <= 12 ? 1 : (o.ymax <= 26 ? 2 : 5));
-  var s = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Graph of a linear relation">';
-  var g;
-  for (g = xs; g < o.xmax; g += xs) s += '<line x1="' + X(g) + '" y1="' + y1 + '" x2="' + X(g) + '" y2="' + y0 + '" stroke="#dce8df" stroke-width="1"/>';
-  for (g = ys; g < o.ymax; g += ys) s += '<line x1="' + x0 + '" y1="' + Y(g) + '" x2="' + x1 + '" y2="' + Y(g) + '" stroke="#dce8df" stroke-width="1"/>';
-  (o.lines || []).forEach(function (L) {
-    var pts = L.pts.map(function (p) { return X(p[0]) + "," + Y(p[1]); }).join(" ");
-    s += '<polyline points="' + pts + '" fill="none" stroke="' + (L.col || FIG_INK) + '" stroke-width="' + (L.w || 2.5) + '"' + (L.dash ? ' stroke-dasharray="7 5"' : "") + '/>';
-    if (L.lab) { var lp = L.pts[L.pts.length - 1]; s += '<text x="' + fmt(x0 + lp[0] * sx - 4, 1) + '" y="' + fmt(y0 - lp[1] * sy - 10, 1) + '" font-size="12" font-weight="bold" fill="' + (L.col || FIG_INK) + '" text-anchor="end">' + L.lab + '</text>'; }
-  });
-  (o.points || []).forEach(function (P) {
-    s += '<circle cx="' + X(P.x) + '" cy="' + Y(P.y) + '" r="3.5" fill="' + (P.col || FIG_ACC) + '"/>';
-    if (P.lab) s += '<text x="' + fmt(x0 + P.x * sx + 8, 1) + '" y="' + fmt(y0 - P.y * sy - 8, 1) + '" font-size="12" fill="' + FIG_INK + '">' + P.lab + '</text>';
-  });
-  s += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x1 + '" y2="' + y0 + '" stroke="' + FIG_INK + '" stroke-width="2"/>';
-  s += '<polygon points="' + x1 + ',' + y0 + ' ' + (x1 - 9) + ',' + (y0 - 4) + ' ' + (x1 - 9) + ',' + (y0 + 4) + '" fill="' + FIG_INK + '"/>';
-  s += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x0 + '" y2="' + y1 + '" stroke="' + FIG_INK + '" stroke-width="2"/>';
-  s += '<polygon points="' + x0 + ',' + y1 + ' ' + (x0 - 4) + ',' + (y1 + 9) + ' ' + (x0 + 4) + ',' + (y1 + 9) + '" fill="' + FIG_INK + '"/>';
-  for (g = 0; g <= o.xmax; g += xs) s += '<line x1="' + X(g) + '" y1="' + y0 + '" x2="' + X(g) + '" y2="' + (y0 + 5) + '" stroke="' + FIG_INK + '" stroke-width="1.5"/><text x="' + X(g) + '" y="' + (y0 + 20) + '" font-size="12" fill="' + FIG_INK + '" text-anchor="middle">' + g + '</text>';
-  for (g = ys; g <= o.ymax; g += ys) s += '<line x1="' + (x0 - 5) + '" y1="' + Y(g) + '" x2="' + x0 + '" y2="' + Y(g) + '" stroke="' + FIG_INK + '" stroke-width="1.5"/><text x="' + (x0 - 10) + '" y="' + Y(g) + '" font-size="12" fill="' + FIG_INK + '" text-anchor="end" dominant-baseline="central">' + g + '</text>';
-  s += '<text x="' + x1 + '" y="' + (y0 + 38) + '" font-size="13" font-style="italic" fill="' + FIG_INK + '" text-anchor="end">' + (o.xlab || "x") + '</text>';
-  s += '<text x="' + fmt(x0 - 4, 1) + '" y="' + (y1 - 10) + '" font-size="13" font-style="italic" fill="' + FIG_INK + '" text-anchor="middle">' + (o.ylab || "y") + '</text>';
-  return s + '</svg>';
-}
 function u6lin(m, b, v) {
   var head = (m === 1 ? v : fmt(m) + v);
   if (b > 0) return head + " + " + fmt(b);
@@ -1277,14 +1089,14 @@ E("u1-sa-basic",1,["5.1","5.2"],2,"gen",function(){
       "The net of a closed cylinder is a rectangle joined to two congruent circles. The circles have radius "+r+" cm, and the rectangle has height "+h+" cm and length equal to the circumference of a circle. Sketch the net in words and determine the total surface area of the cylinder. Give your answer to the nearest tenth, in square centimetres.";
     var q=numq(prompt,ans,0.11,
       "The surface area of a closed cylinder is the two circles plus the curved rectangle: \\[ \\begin{aligned} SA &= 2\\pi r^2 + 2\\pi r h \\\\ &= 2\\pi("+r+")^2 + 2\\pi("+r+")("+h+") \\\\ &\\approx "+fmt(ans)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans)+" square centimetres</b>.",{mode:mode,r:r,h:h,shape:"cylinder"});
-    q.figure=u1figCyl(r,h,fmt(r)+" cm",fmt(h)+" cm");
+    q.figure=cylinderSVG(r,h,fmt(r)+" cm",fmt(h)+" cm");
     return q;
   }
   if(mode===3){
     var r3=ri(3,9),l3=r3+ri(2,7),ans3=u1r1(Math.PI*r3*(r3+l3));
     var q=numq("A solid cone ornament has radius "+r3+" cm and slant height "+l3+" cm. Determine its total surface area. Give your answer to the nearest tenth, in square centimetres.",ans3,0.11,
       "The surface area of a cone is the circular base plus the lateral area: \\[ \\begin{aligned} SA &= \\pi r^2 + \\pi r l \\\\ &= \\pi("+r3+")^2 + \\pi("+r3+")("+l3+") \\\\ &\\approx "+fmt(ans3)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans3)+" square centimetres</b>.",{mode:mode,r:r3,l:l3,shape:"cone"});
-    q.figure=u1figCone(r3,Math.sqrt(Math.max(l3*l3-r3*r3,0.25)),{rLab:fmt(r3)+" cm",lLab:fmt(l3)+" cm"});
+    q.figure=coneSVG(r3,Math.sqrt(Math.max(l3*l3-r3*r3,0.25)),{rLab:fmt(r3)+" cm",lLab:fmt(l3)+" cm"});
     return q;
   }
   if(mode===4||mode===5){
@@ -1294,13 +1106,13 @@ E("u1-sa-basic",1,["5.1","5.2"],2,"gen",function(){
       "The net of a closed rectangular prism is six rectangles in three congruent pairs, with dimensions "+a+" cm by "+b+" cm, "+a+" cm by "+c+" cm, and "+b+" cm by "+c+" cm. Sketch the net in words and determine the total surface area of the prism. Give your answer to the nearest tenth, in square centimetres.";
     var q=numq(prompt4,ans4,0.11,
       "Find the area of each face and add them together. Each face has a congruent partner, so the three different faces are counted twice: \\[ \\begin{aligned} SA &= 2("+a+"\\times"+b+") + 2("+a+"\\times"+c+") + 2("+b+"\\times"+c+") \\\\ &= "+(2*a*b)+" + "+(2*a*c)+" + "+(2*b*c)+" \\\\ &= "+ans4+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans4)+" square centimetres</b>.",{mode:mode,a:a,b:b,c:c,shape:"prism"});
-    q.figure=u1figPrism(a,b,c,fmt(a)+" cm",fmt(b)+" cm",fmt(c)+" cm");
+    q.figure=rectangularPrismSVG(a,b,c,fmt(a)+" cm",fmt(b)+" cm",fmt(c)+" cm");
     return q;
   }
   var s=ri(4,12),l6=s+ri(2,8),ans6=s*s+2*s*l6;
   var q=numq("A square based pyramid paperweight has base side "+s+" cm and slant height "+l6+" cm. Determine its total surface area. Give your answer to the nearest tenth, in square centimetres.",ans6,0.11,
     "The surface area is the square base plus four congruent triangular faces: \\[ \\begin{aligned} SA &= s^2 + 2sl \\\\ &= "+s+"^2 + 2("+s+")("+l6+") \\\\ &= "+ans6+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans6)+" square centimetres</b>.",{mode:mode,s:s,l:l6,shape:"pyramid"});
-  q.figure=u1figPyr(s,Math.sqrt(Math.max(l6*l6-(s/2)*(s/2),0.25)),{sLab:fmt(s)+" cm",lLab:fmt(l6)+" cm"});
+  q.figure=squarePyramidSVG(s,Math.sqrt(Math.max(l6*l6-(s/2)*(s/2),0.25)),{sLab:fmt(s)+" cm",lLab:fmt(l6)+" cm"});
   return q;
 });
 
@@ -1311,14 +1123,14 @@ E("u1-sa-unknown",1,["5.3"],2,"gen",function(){
     var r=ri(3,9),h=ri(4,14),SA=u1r1(2*Math.PI*r*(r+h));
     var q=numq("A closed cylinder has radius "+r+" cm and total surface area "+fmt(SA)+" square centimetres. Determine its height. Give your answer to the nearest tenth, in centimetres.",h,0.11,
       "Substitute into the surface area formula and solve for the height: \\[ \\begin{aligned} 2\\pi r(r + h) &= "+fmt(SA)+" \\\\ r + h &\\approx \\frac{"+fmt(SA)+"}{2\\pi("+r+")} \\\\ h &\\approx "+h+" \\end{aligned} \\] So the height is <b>"+h+" centimetres</b>.",{mode:mode,r:r,shape:"cylinder"});
-    q.figure=u1figCyl(r,h,fmt(r)+" cm","?");
+    q.figure=cylinderSVG(r,h,fmt(r)+" cm","?");
     return q;
   }
   if(mode===2){
     var w=ri(3,9),h2=ri(3,9),l=ri(4,14),SA2=2*(l*w+l*h2+w*h2);
     var q=numq("A closed rectangular box has width "+w+" cm, height "+h2+" cm and total surface area "+SA2+" square centimetres. Determine its length. Give your answer to the nearest tenth, in centimetres.",l,0.11,
       "Add the areas of the faces: two are l by w, two are l by h, and two are w by h. Collect the faces that involve l, halve both sides, and solve for l: \\[ \\begin{aligned} 2(l\\times w) + 2(l\\times h) + 2(w\\times h) &= "+SA2+" \\\\ l("+w+" + "+h2+") &= "+(SA2/2-w*h2)+" \\\\ l &= "+l+" \\end{aligned} \\] So the length is <b>"+l+" centimetres</b>.",{mode:mode,w:w,h:h2,shape:"prism"});
-    q.figure=u1figPrism(l,w,h2,"?",fmt(w)+" cm",fmt(h2)+" cm");
+    q.figure=rectangularPrismSVG(l,w,h2,"?",fmt(w)+" cm",fmt(h2)+" cm");
     return q;
   }
   if(mode===3){
@@ -1327,13 +1139,13 @@ E("u1-sa-unknown",1,["5.3"],2,"gen",function(){
     LA=u1r1(Math.PI*r3*l3);
     var q=numq("The lateral surface area of a cone is "+fmt(LA)+" square centimetres and its slant height is "+l3+" cm. Determine its radius. Give your answer to the nearest tenth, in centimetres.",r3,0.11,
       "The lateral area is pi times radius times slant height, so divide: \\[ \\begin{aligned} r &= \\frac{LA}{\\pi l} \\\\ &\\approx \\frac{"+fmt(LA)+"}{\\pi("+l3+")} \\\\ &\\approx "+r3+" \\end{aligned} \\] So the radius is <b>"+r3+" centimetres</b>.",{mode:mode,l:l3,shape:"cone"});
-    q.figure=u1figCone(r3,Math.sqrt(Math.max(l3*l3-r3*r3,0.25)),{rLab:"?",lLab:fmt(l3)+" cm"});
+    q.figure=coneSVG(r3,Math.sqrt(Math.max(l3*l3-r3*r3,0.25)),{rLab:"?",lLab:fmt(l3)+" cm"});
     return q;
   }
   var s=ri(4,12),l4=ri(5,14),SA4=s*s+2*s*l4;
   var q=numq("A square based pyramid has base side "+s+" cm and total surface area "+SA4+" square centimetres. Determine its slant height. Give your answer to the nearest tenth, in centimetres.",l4,0.11,
     "Subtract the base area, then divide by twice the base side: \\[ \\begin{aligned} 2sl &= "+SA4+" - "+s+"^2 \\\\ l &= \\frac{"+(SA4-s*s)+"}{2("+s+")} \\\\ &= "+l4+" \\end{aligned} \\] So the slant height is <b>"+l4+" centimetres</b>.",{mode:mode,s:s,shape:"pyramid"});
-  q.figure=u1figPyr(s,Math.sqrt(Math.max(l4*l4-(s/2)*(s/2),0.25)),{sLab:fmt(s)+" cm",lLab:"?"});
+  q.figure=squarePyramidSVG(s,Math.sqrt(Math.max(l4*l4-(s/2)*(s/2),0.25)),{sLab:fmt(s)+" cm",lLab:"?"});
   return q;
 });
 
@@ -1344,34 +1156,34 @@ E("u1-vol-basic",1,["5.4"],2,"gen",function(){
     var r=ri(3,10),h=ri(5,16),ans=u1r1(Math.PI*r*r*h);
     var q=numq("A cylindrical water tank has radius "+r+" cm and height "+h+" cm. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans,0.11,
       "The volume of a cylinder is the area of its base times its height, \\(V = A_b \\times h\\). First find the base area: \\[ \\begin{aligned} A_b &= \\pi r^2 = \\pi("+r+")^2 \\\\ V &= A_b \\times h = \\pi("+r+")^2("+h+") \\\\ &\\approx "+fmt(ans)+" \\end{aligned} \\] So the volume is <b>"+fmt(ans)+" cubic centimetres</b>.",{mode:mode,r:r,h:h,shape:"cylinder"});
-    q.figure=u1figCyl(r,h,fmt(r)+" cm",fmt(h)+" cm");
+    q.figure=cylinderSVG(r,h,fmt(r)+" cm",fmt(h)+" cm");
     return q;
   }
   if(mode===2){
     var r2=ri(3,9),h2=pick([6,9,12,15]),ans2=u1r1(Math.PI*r2*r2*h2/3);
     var q=numq("A cone shaped pile of sand has radius "+r2+" cm and height "+h2+" cm. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans2,0.11,
       "The volume of a cone is one third of the area of its base times its height. First find the base area: \\[ \\begin{aligned} A_b &= \\pi r^2 = \\pi("+r2+")^2 \\\\ V &= \\frac{1}{3} A_b \\times h = \\frac{1}{3}\\pi("+r2+")^2("+h2+") \\\\ &\\approx "+fmt(ans2)+" \\end{aligned} \\] So the volume is <b>"+fmt(ans2)+" cubic centimetres</b>.",{mode:mode,r:r2,h:h2,shape:"cone"});
-    q.figure=u1figCone(r2,h2,{rLab:fmt(r2)+" cm",hLab:fmt(h2)+" cm"});
+    q.figure=coneSVG(r2,h2,{rLab:fmt(r2)+" cm",hLab:fmt(h2)+" cm"});
     return q;
   }
   if(mode===3){
     var a=ri(3,14),b=ri(3,12),c=ri(3,12),ans3=a*b*c;
     var q=numq("A rectangular storage crate has length "+a+" cm, width "+b+" cm and height "+c+" cm. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans3,0.11,
       "The volume of a prism is the area of its base times its height, \\(V = A_b \\times h\\). First find the base area: \\[ \\begin{aligned} A_b &= l \\times w = "+a+" \\times "+b+" = "+(a*b)+" \\\\ V &= A_b \\times h = "+(a*b)+" \\times "+c+" \\\\ &= "+ans3+" \\end{aligned} \\] So the volume is <b>"+ans3+" cubic centimetres</b>.",{mode:mode,a:a,b:b,c:c,shape:"prism"});
-    q.figure=u1figPrism(a,b,c,fmt(a)+" cm",fmt(b)+" cm",fmt(c)+" cm");
+    q.figure=rectangularPrismSVG(a,b,c,fmt(a)+" cm",fmt(b)+" cm",fmt(c)+" cm");
     return q;
   }
   if(mode===4){
     var tb=pick([4,6,8,10,12]),th=pick([3,4,5,6]),L=ri(5,14),ans4=(tb*th/2)*L;
     var q=numq("A tent is a triangular prism. Its triangular end has base "+tb+" cm and height "+th+" cm, and the prism is "+L+" cm long. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans4,0.11,
       "The volume of a prism is the area of its base times its length. The base is the triangular end: \\[ \\begin{aligned} A_b &= \\frac{1}{2}bh = \\frac{1}{2}("+tb+")("+th+") = "+(tb*th/2)+" \\\\ V &= A_b \\times L = "+(tb*th/2)+" \\times "+L+" \\\\ &= "+ans4+" \\end{aligned} \\] So the volume is <b>"+fmt(ans4)+" cubic centimetres</b>.",{mode:mode,tb:tb,th:th,L:L,shape:"triangular prism"});
-    q.figure=u1figTriPrism(tb,th,L,fmt(tb)+" cm",fmt(th)+" cm",fmt(L)+" cm");
+    q.figure=triangularPrismSVG(tb,th,L,fmt(tb)+" cm",fmt(th)+" cm",fmt(L)+" cm");
     return q;
   }
   var s=ri(4,12),h5=pick([3,6,9,12]),ans5=s*s*h5/3;
   var q=numq("A square based pyramid ornament has base side "+s+" cm and height "+h5+" cm. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans5,0.11,
     "The volume of a pyramid is one third of the area of its base times its height. First find the base area: \\[ \\begin{aligned} A_b &= s^2 = "+s+"^2 = "+(s*s)+" \\\\ V &= \\frac{1}{3} A_b \\times h = \\frac{1}{3}("+s+")^2("+h5+") \\\\ &= "+ans5+" \\end{aligned} \\] So the volume is <b>"+fmt(ans5)+" cubic centimetres</b>.",{mode:mode,s:s,h:h5,shape:"pyramid"});
-  q.figure=u1figPyr(s,h5,{sLab:fmt(s)+" cm",hLab:fmt(h5)+" cm"});
+  q.figure=squarePyramidSVG(s,h5,{sLab:fmt(s)+" cm",hLab:fmt(h5)+" cm"});
   return q;
 });
 
@@ -1410,35 +1222,35 @@ E("u1-vol-unknown",1,["5.6"],2,"gen",function(){
     var r=ri(3,9),h=ri(4,14),V=u1r1(Math.PI*r*r*h);
     var q=numq("A cylinder has radius "+r+" cm and volume "+fmt(V)+" cubic centimetres. Determine its height. Give your answer to the nearest tenth, in centimetres.",h,0.11,
       "Substitute the known values into \\(V = A_b \\times h\\), where the base area is \\(A_b = \\pi r^2\\), and solve for the height: \\[ \\begin{aligned} "+fmt(V)+" &= \\pi("+r+")^2 \\times h \\\\ h &\\approx \\frac{"+fmt(V)+"}{\\pi("+r+")^2} \\\\ &\\approx "+h+" \\end{aligned} \\] So the height is <b>"+h+" centimetres</b>.",{mode:mode,r:r,shape:"cylinder"});
-    q.figure=u1figCyl(r,h,fmt(r)+" cm","?");
+    q.figure=cylinderSVG(r,h,fmt(r)+" cm","?");
     return q;
   }
   if(mode===2){
     var r2=ri(3,10),h2=ri(4,12),V2=u1r1(Math.PI*r2*r2*h2);
     var q=numq("A cylinder has height "+h2+" cm and volume "+fmt(V2)+" cubic centimetres. Determine its radius. Give your answer to the nearest tenth, in centimetres.",r2,0.11,
       "Substitute the known values into the volume formula \\(V = \\pi r^2 h\\) and solve for the radius: \\[ \\begin{aligned} "+fmt(V2)+" &= \\pi r^2 \\times "+h2+" \\\\ r^2 &\\approx \\frac{"+fmt(V2)+"}{\\pi \\times "+h2+"} \\\\ r &\\approx "+r2+" \\end{aligned} \\] So the radius is <b>"+r2+" centimetres</b>.",{mode:mode,h:h2,shape:"cylinder"});
-    q.figure=u1figCyl(r2,h2,"?",fmt(h2)+" cm");
+    q.figure=cylinderSVG(r2,h2,"?",fmt(h2)+" cm");
     return q;
   }
   if(mode===3){
     var r3=ri(3,9),h3=ri(4,15),V3=u1r1(Math.PI*r3*r3*h3/3);
     var q=numq("A cone has radius "+r3+" cm and volume "+fmt(V3)+" cubic centimetres. Determine its height. Give your answer to the nearest tenth, in centimetres.",h3,0.11,
       "Substitute the known values into \\(V = \\frac{1}{3} A_b \\times h\\), where the base area is \\(A_b = \\pi r^2\\), and solve for the height: \\[ \\begin{aligned} "+fmt(V3)+" &= \\frac{1}{3} \\times \\pi("+r3+")^2 \\times h \\\\ h &\\approx \\frac{3 \\times "+fmt(V3)+"}{\\pi("+r3+")^2} \\\\ &\\approx "+h3+" \\end{aligned} \\] So the height is <b>"+h3+" centimetres</b>.",{mode:mode,r:r3,shape:"cone"});
-    q.figure=u1figCone(r3,h3,{rLab:fmt(r3)+" cm",hLab:"?"});
+    q.figure=coneSVG(r3,h3,{rLab:fmt(r3)+" cm",hLab:"?"});
     return q;
   }
   if(mode===4){
     var a=ri(3,10),b=ri(3,10),c=ri(3,12),V4=a*b*c;
     var q=numq("A rectangular box has length "+a+" cm, width "+b+" cm and volume "+V4+" cubic centimetres. Determine its height. Give your answer to the nearest tenth, in centimetres.",c,0.11,
       "First find the area of the base, \\(A_b = "+a+" \\times "+b+" = "+(a*b)+"\\). Substitute the known values into \\(V = A_b \\times h\\) and solve for the height: \\[ \\begin{aligned} "+V4+" &= "+(a*b)+" \\times h \\\\ h &= \\frac{"+V4+"}{"+(a*b)+"} = "+c+" \\end{aligned} \\] So the height is <b>"+c+" centimetres</b>.",{mode:mode,a:a,b:b,shape:"prism"});
-    q.figure=u1figPrism(a,b,c,fmt(a)+" cm",fmt(b)+" cm","?");
+    q.figure=rectangularPrismSVG(a,b,c,fmt(a)+" cm",fmt(b)+" cm","?");
     return q;
   }
   var s=ri(3,9),h5=ri(3,12),V5=s*s*h5/3;
   if(V5!==Math.floor(V5)){h5=h5*3; V5=s*s*h5/3;}
   var q=numq("A square based pyramid has base side "+s+" cm and volume "+fmt(V5)+" cubic centimetres. Determine its height. Give your answer to the nearest tenth, in centimetres.",h5,0.11,
     "First find the area of the base, \\(A_b = "+s+"^2 = "+(s*s)+"\\). Substitute the known values into \\(V = \\frac{1}{3} A_b \\times h\\) and solve for the height: \\[ \\begin{aligned} "+fmt(V5)+" &= \\frac{1}{3} \\times "+(s*s)+" \\times h \\\\ h &= \\frac{3 \\times "+fmt(V5)+"}{"+(s*s)+"} = "+h5+" \\end{aligned} \\] So the height is <b>"+h5+" centimetres</b>.",{mode:mode,s:s,shape:"pyramid"});
-  q.figure=u1figPyr(s,h5,{sLab:fmt(s)+" cm",hLab:"?"});
+  q.figure=squarePyramidSVG(s,h5,{sLab:fmt(s)+" cm",hLab:"?"});
   return q;
 });
 
@@ -1457,41 +1269,41 @@ E("u1-sphere",1,["5.7","5.8"],2,"gen",function(){
     var ans=u1r1(4*Math.PI*r*r);
     var q=numq("A "+prof.name+" has radius "+r+" cm. Determine its surface area. Give your answer to the nearest tenth, in square centimetres.",ans,0.11,
       "The surface area of a sphere is four pi times radius squared: \\[ \\begin{aligned} SA &= 4\\pi r^2 \\\\ &= 4\\pi("+r+")^2 \\\\ &\\approx "+fmt(ans)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans)+" square centimetres</b>.",{mode:mode,r:r,prof:prof.name});
-    q.figure=u1figSphere(fmt(r)+" cm",null);
+    q.figure=sphereSVG(fmt(r)+" cm",null);
     return q;
   }
   if(mode===2){
     var ans2=u1r1(4*Math.PI*r*r*r/3);
     var q=numq("A "+prof.name+" has radius "+r+" cm. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans2,0.11,
       "The volume of a sphere is four thirds pi times radius cubed: \\[ \\begin{aligned} V &= \\frac{4}{3}\\pi r^3 \\\\ &= \\frac{4}{3}\\pi("+r+")^3 \\\\ &\\approx "+fmt(ans2)+" \\end{aligned} \\] So the volume is <b>"+fmt(ans2)+" cubic centimetres</b>.",{mode:mode,r:r,prof:prof.name});
-    q.figure=u1figSphere(fmt(r)+" cm",null);
+    q.figure=sphereSVG(fmt(r)+" cm",null);
     return q;
   }
   if(mode===3){
     var d=r*2,ans3=u1r1(4*Math.PI*r*r);
     var q=numq("A "+prof.name+" has diameter "+d+" cm. Determine its surface area. Give your answer to the nearest tenth, in square centimetres.",ans3,0.11,
       "Halve the diameter to get the radius, then use the sphere formula: \\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r+" \\\\ SA &= 4\\pi("+r+")^2 \\\\ &\\approx "+fmt(ans3)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans3)+" square centimetres</b>.",{mode:mode,r:r,prof:prof.name});
-    q.figure=u1figSphere(null,fmt(d)+" cm");
+    q.figure=sphereSVG(null,fmt(d)+" cm");
     return q;
   }
   if(mode===4){
     var d4=r*2,ans4=u1r1(4*Math.PI*r*r*r/3);
     var q=numq("A "+prof.name+" has diameter "+d4+" cm. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans4,0.11,
       "Halve the diameter to get the radius, then use the sphere formula: \\[ \\begin{aligned} r &= "+d4+" \\div 2 = "+r+" \\\\ V &= \\frac{4}{3}\\pi("+r+")^3 \\\\ &\\approx "+fmt(ans4)+" \\end{aligned} \\] So the volume is <b>"+fmt(ans4)+" cubic centimetres</b>.",{mode:mode,r:r,prof:prof.name});
-    q.figure=u1figSphere(null,fmt(d4)+" cm");
+    q.figure=sphereSVG(null,fmt(d4)+" cm");
     return q;
   }
   if(mode===5){
     var SA5=u1r1(4*Math.PI*r*r);
     var q=numq("A sphere has surface area "+fmt(SA5)+" square centimetres. Determine its radius. Give your answer to the nearest tenth, in centimetres.",r,0.11,
       "Substitute the known value into the surface area formula \\(SA = 4\\pi r^2\\) and solve for the radius: \\[ \\begin{aligned} "+fmt(SA5)+" &= 4\\pi r^2 \\\\ r^2 &\\approx \\frac{"+fmt(SA5)+"}{4\\pi} \\\\ r &\\approx "+r+" \\end{aligned} \\] So the radius is <b>"+r+" centimetres</b>.",{mode:mode,r:r,prof:prof.name});
-    q.figure=u1figSphere("?",null);
+    q.figure=sphereSVG("?",null);
     return q;
   }
   var SA6=u1r1(4*Math.PI*r*r);
   var q=numq("A sphere has surface area "+fmt(SA6)+" square centimetres. Determine its diameter. Give your answer to the nearest tenth, in centimetres.",r*2,0.11,
     "Substitute the known value into the surface area formula \\(SA = 4\\pi r^2\\) and solve for the radius, then double it: \\[ \\begin{aligned} "+fmt(SA6)+" &= 4\\pi r^2 \\\\ r^2 &\\approx \\frac{"+fmt(SA6)+"}{4\\pi} \\\\ r &\\approx "+r+" \\\\ d &= 2 \\times "+r+" = "+(r*2)+" \\end{aligned} \\] So the diameter is <b>"+(r*2)+" centimetres</b>.",{mode:mode,r:r,prof:prof.name});
-  q.figure=u1figSphere(null,"?");
+  q.figure=sphereSVG(null,"?");
   return q;
 });
 
@@ -1586,7 +1398,7 @@ E("u1-composite-sa",1,["5.9"],2,"gen",function(){
     var r3=ri(3,9),h3=ri(5,13),ans3=u1r1(Math.PI*r3*r3+2*Math.PI*r3*h3);
     var q=numq("An open top cylindrical bin has radius "+r3+" cm and height "+h3+" cm. Sheet metal is used for the bottom and the curved side only. Determine the area of sheet metal used. Give your answer to the nearest tenth, in square centimetres.",ans3,0.11,
       "Count the circular bottom plus the curved side. There is no lid, so no top circle is counted: \\[ \\begin{aligned} SA &= \\pi r^2 + 2\\pi r h \\\\ &= \\pi("+r3+")^2 + 2\\pi("+r3+")("+h3+") \\\\ &\\approx "+fmt(ans3)+" \\end{aligned} \\] So the area used is <b>"+fmt(ans3)+" square centimetres</b>.",{mode:mode,r:r3,h:h3,shape:"cylinder"});
-    q.figure=u1figCyl(r3,h3,fmt(r3)+" cm",fmt(h3)+" cm");
+    q.figure=cylinderSVG(r3,h3,fmt(r3)+" cm",fmt(h3)+" cm");
     return q;
   }
   var r4=ri(3,8),h4=ri(5,12),l4=r4+ri(3,7),ans4=u1r1(Math.PI*r4*r4+2*Math.PI*r4*h4+Math.PI*r4*l4);
@@ -1604,21 +1416,21 @@ E("u1-sketch-solid",1,["5.1","5.2"],2,"gen",function(){
     var r=ri(3,10),h=ri(5,15),ans=u1r1(2*Math.PI*r*(r+h));
     var q=numq("A sketch shows the net of a solid: two congruent circles of radius "+r+" cm and one rectangle. The rectangle has height "+h+" cm, and its long side wraps exactly around each circle. Determine the total surface area of the solid the net folds into. Give your answer to the nearest tenth, in square centimetres.",ans,0.11,
       "The sketch folds into a closed cylinder: the two circles are its ends and the rectangle wraps around to form the curved wall, its long side being the circumference \\(2\\pi r\\). Work through the model, then the algebra: the surface area is the two circles plus the curved rectangle: \\[ \\begin{aligned} SA &= 2\\pi r^2 + 2\\pi r h \\\\ &= 2\\pi("+r+")^2 + 2\\pi("+r+")("+h+") \\\\ &\\approx "+fmt(ans)+" \\end{aligned} \\] So the total surface area is <b>"+fmt(ans)+" square centimetres</b>.",{mode:mode,r:r,h:h,shape:"cylinder"});
-    q.figure=u1figCyl(r,h,fmt(r)+" cm",fmt(h)+" cm");
+    q.figure=cylinderSVG(r,h,fmt(r)+" cm",fmt(h)+" cm");
     return q;
   }
   if(mode===2){
     var a=ri(3,12),b=ri(3,12),c=ri(3,12),ans2=2*(a*b+a*c+b*c);
     var q=numq("A sketch shows the net of a solid: six rectangles in three congruent pairs. The pairs measure "+a+" cm by "+b+" cm, "+a+" cm by "+c+" cm, and "+b+" cm by "+c+" cm. Determine the total surface area of the solid the net folds into. Give your answer to the nearest tenth, in square centimetres.",ans2,0.11,
       "The sketch folds into a closed rectangular prism. Work through the model face by face, grouping the congruent faces, then add. The two "+a+" by "+b+" faces have area \\[ 2 \\times ("+a+" \\times "+b+") = "+(2*a*b)+" \\] The two "+a+" by "+c+" faces have area \\[ 2 \\times ("+a+" \\times "+c+") = "+(2*a*c)+" \\] The two "+b+" by "+c+" faces have area \\[ 2 \\times ("+b+" \\times "+c+") = "+(2*b*c)+" \\] Adding the faces: \\[ SA = "+(2*a*b)+" + "+(2*a*c)+" + "+(2*b*c)+" = "+ans2+" \\] So the total surface area is <b>"+ans2+" square centimetres</b>.",{mode:mode,a:a,b:b,c:c,shape:"prism"});
-    q.figure=u1figPrism(a,b,c,fmt(a)+" cm",fmt(b)+" cm",fmt(c)+" cm");
+    q.figure=rectangularPrismSVG(a,b,c,fmt(a)+" cm",fmt(b)+" cm",fmt(c)+" cm");
     return q;
   }
   var s=ri(4,12),l=ri(5,14); if(l<=s/2)l=s+2;
   var ans3=s*s+2*s*l;
   var q=numq("A sketch shows the net of a solid: one square of side "+s+" cm with a triangle attached to each of its four sides. Each triangle has base "+s+" cm and height "+l+" cm. Determine the total surface area of the solid the net folds into. Give your answer to the nearest tenth, in square centimetres.",ans3,0.11,
     "The sketch folds into a square based pyramid: the square is its base and the four triangles fold up to meet at the apex, each triangle's height becoming the slant height. Work through the model face by face, then the algebra. The square base has area \\[ "+s+"^2 = "+(s*s)+" \\] The four congruent triangles have area \\[ 4 \\times \\frac{1}{2}("+s+")("+l+") = "+(2*s*l)+" \\] Adding the faces: \\[ SA = "+(s*s)+" + "+(2*s*l)+" = "+ans3+" \\] So the total surface area is <b>"+ans3+" square centimetres</b>.",{mode:mode,s:s,l:l,shape:"pyramid"});
-  q.figure=u1figPyr(s,Math.sqrt(Math.max(l*l-(s/2)*(s/2),0.25)),{sLab:fmt(s)+" cm",lLab:fmt(l)+" cm"});
+  q.figure=squarePyramidSVG(s,Math.sqrt(Math.max(l*l-(s/2)*(s/2),0.25)),{sLab:fmt(s)+" cm",lLab:fmt(l)+" cm"});
   return q;
 });
 
@@ -1665,20 +1477,20 @@ E("u1-vol-unknown-2",1,["5.6"],2,"gen",function(){
     var r=ri(3,9),h=pick([3,6,9,12]),V=u1r1(Math.PI*r*r*h/3);
     var q=numq("A cone has height "+h+" cm and volume "+fmt(V)+" cubic centimetres. Determine its radius. Give your answer to the nearest tenth, in centimetres.",r,0.11,
       "Substitute the known values into \\(V = \\frac{1}{3} A_b \\times h\\), where the base area is \\(A_b = \\pi r^2\\), and solve for the radius: \\[ \\begin{aligned} "+fmt(V)+" &= \\frac{1}{3} \\times \\pi r^2 \\times "+h+" \\\\ r^2 &\\approx \\frac{3 \\times "+fmt(V)+"}{\\pi \\times "+h+"} \\\\ r &\\approx "+r+" \\end{aligned} \\] So the radius is <b>"+r+" centimetres</b>.",{mode:mode,h:h,shape:"cone"});
-    q.figure=u1figCone(r,h,{rLab:"?",hLab:fmt(h)+" cm"});
+    q.figure=coneSVG(r,h,{rLab:"?",hLab:fmt(h)+" cm"});
     return q;
   }
   if(mode===2){
     var tb=pick([4,6,8,10]),L=ri(5,12),th=ri(3,8),V2=(tb*th/2)*L;
     var q=numq("A triangular prism has volume "+fmt(V2)+" cubic centimetres. Its triangular end has base "+tb+" cm, and the prism is "+L+" cm long. Determine the height of the triangular end. Give your answer to the nearest tenth, in centimetres.",th,0.11,
       "The volume of a prism is the area of its base times its length, so first recover the area of the triangular end: \\[ \\begin{aligned} A_b &= \\frac{"+fmt(V2)+"}{"+L+"} = "+fmt(tb*th/2)+" \\\\ \\frac{1}{2} \\times "+tb+" \\times h &= "+fmt(tb*th/2)+" \\\\ h &= "+th+" \\end{aligned} \\] So the height of the triangular end is <b>"+th+" centimetres</b>.",{mode:mode,tb:tb,L:L,shape:"triangular prism"});
-    q.figure=u1figTriPrism(tb,th,L,fmt(tb)+" cm","?",fmt(L)+" cm");
+    q.figure=triangularPrismSVG(tb,th,L,fmt(tb)+" cm","?",fmt(L)+" cm");
     return q;
   }
   var s=ri(3,10),h3=pick([3,6,9]),V3=s*s*h3/3;
   var q=numq("A square based pyramid has height "+h3+" cm and volume "+V3+" cubic centimetres. Determine the side length of its base. Give your answer to the nearest tenth, in centimetres.",s,0.11,
     "Substitute the known values into \\(V = \\frac{1}{3} A_b \\times h\\) and solve first for the base area, then for the side: \\[ \\begin{aligned} "+V3+" &= \\frac{1}{3} \\times A_b \\times "+h3+" \\\\ A_b &= \\frac{3 \\times "+V3+"}{"+h3+"} = "+(s*s)+" \\\\ s &= \\sqrt{"+(s*s)+"} = "+s+" \\end{aligned} \\] So the base side is <b>"+s+" centimetres</b>.",{mode:mode,h:h3,shape:"pyramid"});
-  q.figure=u1figPyr(s,h3,{sLab:"?",hLab:fmt(h3)+" cm"});
+  q.figure=squarePyramidSVG(s,h3,{sLab:"?",hLab:fmt(h3)+" cm"});
   return q;
 });
 
@@ -1697,20 +1509,20 @@ E("u1-sphere-pair",1,["5.7","5.8"],2,"gen",function(){
     var ans=u1r1(4*Math.PI*r*r);
     var q=numq("The circumference of the great circle of a "+prof.name+" is \\("+(2*r)+"\\pi\\) cm. Determine the surface area of the sphere. Give your answer to the nearest tenth, in square centimetres.",ans,0.11,
       "The great circle has the same radius as the sphere, so first recover the radius from its circumference: \\[ \\begin{aligned} 2\\pi r &= "+(2*r)+"\\pi \\\\ r &= "+r+" \\\\ SA &= 4\\pi("+r+")^2 \\\\ &\\approx "+fmt(ans)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans)+" square centimetres</b>.",{mode:mode,r:r,prof:prof.name});
-    q.figure=u1figSphere("?",null);
+    q.figure=sphereSVG("?",null);
     return q;
   }
   if(mode===2){
     var ans2=u1r1(4*Math.PI*r*r*r/3);
     var q=numq("A "+prof.name+" has surface area \\("+(4*r*r)+"\\pi\\) square centimetres. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans2,0.11,
       "Substitute the known value into the surface area formula \\(SA = 4\\pi r^2\\) and solve for the radius first: \\[ \\begin{aligned} 4\\pi r^2 &= "+(4*r*r)+"\\pi \\\\ r^2 &= "+(r*r)+" \\\\ r &= "+r+" \\\\ V &= \\frac{4}{3}\\pi("+r+")^3 \\\\ &\\approx "+fmt(ans2)+" \\end{aligned} \\] So the volume is <b>"+fmt(ans2)+" cubic centimetres</b>.",{mode:mode,r:r,prof:prof.name});
-    q.figure=u1figSphere("?",null);
+    q.figure=sphereSVG("?",null);
     return q;
   }
   var r3=3*ri(Math.ceil(prof.lo/3),Math.floor(prof.hi/3)),Vc=4*r3*r3*r3/3,ans3=u1r1(4*Math.PI*r3*r3);
   var q=numq("A "+prof.name+" has volume \\("+Vc+"\\pi\\) cubic centimetres. Determine its surface area. Give your answer to the nearest tenth, in square centimetres.",ans3,0.11,
     "Substitute the known value into the volume formula \\(V = \\frac{4}{3}\\pi r^3\\) and solve for the radius first: \\[ \\begin{aligned} \\frac{4}{3}\\pi r^3 &= "+Vc+"\\pi \\\\ r^3 &= "+(r3*r3*r3)+" \\\\ r &= "+r3+" \\\\ SA &= 4\\pi("+r3+")^2 \\\\ &\\approx "+fmt(ans3)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans3)+" square centimetres</b>.",{mode:mode,r:r3,prof:prof.name});
-  q.figure=u1figSphere("?",null);
+  q.figure=sphereSVG("?",null);
   return q;
 });
 
@@ -2134,7 +1946,7 @@ E("u1-pk-area-circle", 1, ["5.2"], 2, "gen", function(){
       dsS,
       "\\[ \\begin{aligned} A &= "+FR("3.14 \\times "+rs+"^2","2")+" \\\\ &= "+fmtF(As,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(As,2)+" cm²</b>.",
       {mode:"semi", r:rs});
-    qS.figure=u4circleFig("r = "+rs+" cm","r");
+    qS.figure=circleSVG("r = "+rs+" cm","r");
     return qS;
   }
   if(modeA===0){
@@ -2151,7 +1963,7 @@ E("u1-pk-area-circle", 1, ["5.2"], 2, "gen", function(){
       ds,
       "\\[ \\begin{aligned} A &= \\pi r^2 \\\\ &= 3.14 \\times "+r+"^2 \\\\ &= "+fmtF(A,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(A,2)+" cm²</b>.",
       {mode:"r", r:r});
-    q.figure=u4circleFig("r = "+r+" cm","r");
+    q.figure=circleSVG("r = "+r+" cm","r");
     return q;
   }
   var d=2*ri(3,20), r2=d/2, A2=3.14*r2*r2;
@@ -2167,7 +1979,7 @@ E("u1-pk-area-circle", 1, ["5.2"], 2, "gen", function(){
     ds2,
     "\\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r2+" \\\\ A &= \\pi r^2 = 3.14 \\times "+r2+"^2 \\\\ &= "+fmtF(A2,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(A2,2)+" cm²</b>.",
     {mode:"d", d:d});
-  q2.figure=u4circleFig("d = "+d+" cm","d");
+  q2.figure=circleSVG("d = "+d+" cm","d");
   return q2;
 }, ["Area of a circle is pi times the radius squared.", "Start by making sure you have the radius; halve the diameter if that is what is given."]);
 E("u1-pk-circumference", 1, ["5.2"], 1, "gen", function(){
@@ -2185,7 +1997,7 @@ E("u1-pk-circumference", 1, ["5.2"], 1, "gen", function(){
       ds,
       "\\[ \\begin{aligned} C &= \\pi d \\\\ &= 3.14 \\times "+d+" \\\\ &= "+fmtF(C,2)+" \\text{ cm} \\end{aligned} \\] The answer is <b>"+fmtF(C,2)+" cm</b>.",
       {mode:"d", d:d});
-    q.figure=u4circleFig("d = "+d+" cm","d");
+    q.figure=circleSVG("d = "+d+" cm","d");
     return q;
   }
   var r=ri(2,25), C2=2*3.14*r;
@@ -2201,7 +2013,7 @@ E("u1-pk-circumference", 1, ["5.2"], 1, "gen", function(){
     ds2,
     "\\[ \\begin{aligned} C &= 2\\pi r \\\\ &= 2 \\times 3.14 \\times "+r+" \\\\ &= "+fmtF(C2,2)+" \\text{ cm} \\end{aligned} \\] The answer is <b>"+fmtF(C2,2)+" cm</b>.",
     {mode:"r", r:r});
-  q2.figure=u4circleFig("r = "+r+" cm","r");
+  q2.figure=circleSVG("r = "+r+" cm","r");
   return q2;
 }, ["Circumference is pi times the diameter, or two times pi times the radius.", "Start by deciding whether the diagram gives you the radius or the diameter."]);
 E("u1-pk-pythag-model", 1, ["5.3"], 1, "gen", function(){
@@ -2219,7 +2031,7 @@ E("u1-pk-pythag-model", 1, ["5.3"], 1, "gen", function(){
   var q=mcq("A right triangle has legs of "+a+" "+punit+" and "+b+" "+punit+" and a hypotenuse of "+c+" "+punit+", as shown. Which equation models the Pythagorean theorem for this triangle?", {t:correct, fb:"Yes: the squares of the two legs add to the square of the hypotenuse."}, opts,
     "The theorem says the squares of the legs add to the square of the hypotenuse: \\[ \\begin{aligned} "+a+"^{2} + "+b+"^{2} &= "+(a*a)+" + "+(b*b)+" \\\\ &= "+(c*c)+" \\\\ &= "+c+"^{2} \\end{aligned} \\] The modelling equation is <b>\\("+a+"^{2} + "+b+"^{2} = "+c+"^{2}\\)</b>.",
     {a:a, b:b, c:c});
-  q.figure=u1triFig(c,b,a,c+" "+punit,b+" "+punit,a+" "+punit);
+  q.figure=triSVG(c,b,a,{L:["A","B","C"],side:[c+" "+punit,b+" "+punit,a+" "+punit]});
   return q;
 }, ["The hypotenuse is the longest side, opposite the right angle.", "Square each leg, add them, and set the sum equal to the hypotenuse squared."]);
 E("u1-pk-frac-context", 1, ["6.2"], 1, "gen", function () {
@@ -6812,7 +6624,7 @@ E("u4-graph-story",4,["4.1"],2,"gen",function(){
     key,ds,
     "Read the plotted points in order. The second coordinate "+(pat==="UFD"?"rises, then stays level, then falls back to its starting value":pat==="DFU"?"falls, then stays level, then rises back to its starting value":pat==="FUF"?"stays level, then rises, then stays level again":"rises, then falls straight back to its starting value with no level part")+", and the situation has to follow that same pattern. The situation is: <b>"+key+"</b>.",
     {ctx:ctx.name,pat:pat,pts:pts,keyText:key,stmt:true});
-  q.figure=u6graph({xmax:maxX+1,ymax:maxY+Math.max(2,Math.round(maxY*0.2)),xlab:ctx.xlab,ylab:ctx.ylab,lines:[{pts:pts}],points:pts.map(function(p){return {x:p[0],y:p[1]};})});
+  q.figure=relationGraphSVG({xmax:maxX+1,ymax:maxY+Math.max(2,Math.round(maxY*0.2)),xlab:ctx.xlab,ylab:ctx.ylab,lines:[{pts:pts}],points:pts.map(function(p){return {x:p[0],y:p[1]};})});
   return q;
 });
 
@@ -6993,7 +6805,7 @@ E("u4-plot-domain-range",4,["4.9"],2,"gen",function(){
     "The domain is the set of first coordinates and the range is the set of second coordinates, with each value listed once even when it occurs more than once. From \\("+u4pairsS(pairs)+"\\), the "+(askRange?"second":"first")+" coordinates are \\("+(askRange?ys:xs).join(", ")+"\\), which as a set is \\("+u4setS(vals)+"\\). The <b>"+(askRange?"range":"domain")+" is \\("+u4setS(vals)+"\\)</b>.",
     {profName:prof.name,asked:askRange?"range":"domain",pairs:pairs,keyStr:key});
   var maxY=Math.max.apply(null,ys);
-  q.figure=u6graph({xmax:Math.max.apply(null,xs)+1,ymax:maxY+Math.max(2,Math.round(maxY*0.2)),xlab:prof.xlab,ylab:prof.ylab,points:pairs.map(function(p){return {x:p[0],y:p[1]};})});
+  q.figure=relationGraphSVG({xmax:Math.max.apply(null,xs)+1,ymax:maxY+Math.max(2,Math.round(maxY*0.2)),xlab:prof.xlab,ylab:prof.ylab,points:pairs.map(function(p){return {x:p[0],y:p[1]};})});
   return q;
 });
 
@@ -7042,7 +6854,7 @@ E("u4-points-linear",4,["4.14"],2,"gen",function(){
     "Divide the change in the second coordinates by the change in the first coordinates between consecutive points: \\[ \\begin{aligned} \\text{rates} &= "+rates.join(", ")+" \\end{aligned} \\] "+(isLin?"The rate of change is the same at every step, so the points lie on one straight line and the relation is linear.":"The rate of change is not the same at every step, so the points do not lie on one straight line and the relation is not linear.")+" The correct statement is: <b>"+key+"</b>.",
     {pts:pairs,isLin:isLin,rates:rates,keyText:key,stmt:true});
   var maxY=Math.max.apply(null,ys),minY=Math.min.apply(null,ys);
-  q.figure=u6graph({xmax:xs[3]+1,ymax:Math.max(maxY,1)+2,xlab:"x",ylab:"y",points:pairs.map(function(p){return {x:p[0],y:p[1]};})});
+  q.figure=relationGraphSVG({xmax:xs[3]+1,ymax:Math.max(maxY,1)+2,xlab:"x",ylab:"y",points:pairs.map(function(p){return {x:p[0],y:p[1]};})});
   return q;
 });
 
@@ -7393,7 +7205,7 @@ E("u4-pk-point-on-graph", 4, ["4.9"], 1, "gen", function () {
       if (!ds) continue;
       var sol = "Points on the line follow its pattern, starting at " + fmt(b) + " and rising by " + fmt(m) + " per step: \\[ \\begin{aligned} y(" + x0 + ") &= " + b + " + " + fmt(m) + "(" + x0 + ") \\\\ &= " + fmt(y0) + " \\end{aligned} \\] So a point on the graph is <b>" + corr + "</b>.";
       var q = mcq("Which point lies on the graph shown?", { t: corr, fb: "Correct. That point sits exactly on the line." }, ds, sol, { mode: "point-slope", b: b, m: m, x0: x0 });
-      q.figure = u6graph({ xmax: xmax, ymax: ymax, xlab: "x", ylab: "y", lines: [{ pts: [[0, b], [xmax, ymax]] }] });
+      q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: "x", ylab: "y", lines: [{ pts: [[0, b], [xmax, ymax]] }] });
       return q;
     }
   } else if (kind === "horiz") {
@@ -7409,7 +7221,7 @@ E("u4-pk-point-on-graph", 4, ["4.9"], 1, "gen", function () {
     if (dsH) {
       var solH = "The graph is a horizontal line: \\[ \\begin{aligned} y &= " + fmt(c) + " \\end{aligned} \\] Every point on it has \\(y = " + fmt(c) + "\\), whatever its \\(x\\) value is. So a point on the graph is <b>" + corrH + "</b>.";
       var qH = mcq("Which point lies on the graph shown?", { t: corrH, fb: "Correct. Its y value is " + fmt(c) + ", like every point on the line." }, dsH, solH, { mode: "point-horiz", c: c, x0: x0 });
-      qH.figure = u6graph({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[0, c], [6, c]] }] });
+      qH.figure = relationGraphSVG({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[0, c], [6, c]] }] });
       return qH;
     }
   } else {
@@ -7425,7 +7237,7 @@ E("u4-pk-point-on-graph", 4, ["4.9"], 1, "gen", function () {
     if (dsV) {
       var solV = "The graph is a vertical line: \\[ \\begin{aligned} x &= " + fmt(cv) + " \\end{aligned} \\] Every point on it has \\(x = " + fmt(cv) + "\\), whatever its \\(y\\) value is. So a point on the graph is <b>" + corrV + "</b>.";
       var qV = mcq("Which point lies on the graph shown?", { t: corrV, fb: "Correct. Its x value is " + fmt(cv) + ", like every point on the line." }, dsV, solV, { mode: "point-vert", c: cv, y0: y0v });
-      qV.figure = u6graph({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[cv, 0], [cv, 12]] }] });
+      qV.figure = relationGraphSVG({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[cv, 0], [cv, 12]] }] });
       return qV;
     }
   }
@@ -7437,7 +7249,7 @@ E("u4-pk-point-on-graph", 4, ["4.9"], 1, "gen", function () {
     ],
     "The line starts at 1 and rises by 2 per step, so at x = 3, y = 7. A point on the graph is <b>(3, 7)</b>.",
     { mode: "point-slope", b: 1, m: 2, x0: 3 });
-  qf.figure = u6graph({ xmax: 6, ymax: 13, xlab: "x", ylab: "y", lines: [{ pts: [[0, 1], [6, 13]] }] });
+  qf.figure = relationGraphSVG({ xmax: 6, ymax: 13, xlab: "x", ylab: "y", lines: [{ pts: [[0, 1], [6, 13]] }] });
   return qf;
 }, ["For a sloped line, use its start and step to find the y value for a given x. For a flat or upright line, check which coordinate stays the same.", "First decide what kind of line it is: sloped, horizontal or vertical."]);
 E("u4-pk-graph-describe", 4, ["4.1"], 2, "gen", function () {
@@ -7465,7 +7277,7 @@ E("u4-pk-graph-describe", 4, ["4.1"], 2, "gen", function () {
     var q = mcq("The graph shows a linear relation. The x-axis is measured in " + ctx.x + " and the y-axis in " + ctx.y + ". Which sentence describes the pattern in the graph?",
       { t: corr, fb: "Correct. The y-intercept is the start, and the rise per step is the step." }, ds, sol,
       { mode: "graph-describe", b: b, m: m, ctx: ctx.x });
-    q.figure = u6graph({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
+    q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
     return q;
   }
   var qf = mcq("The graph shows a linear relation. The x-axis is measured in hours and the y-axis in km. Which sentence describes the pattern in the graph?",
@@ -7478,7 +7290,7 @@ E("u4-pk-graph-describe", 4, ["4.1"], 2, "gen", function () {
     "The line crosses the y-axis at 2 and rises by 1 per step, so the pattern is <b>It starts at 2 and increases by 1 each step.</b>",
     { mode: "graph-describe", b: 2, m: 1, ctx: "hours" });
   var ptsf = []; for (var k2 = 0; k2 <= 5; k2++) ptsf.push({ x: k2, y: 2 + k2 });
-  qf.figure = u6graph({ xmax: 5, ymax: 7, xlab: "hours", ylab: "km", lines: [{ pts: ptsf.map(function (p) { return [p.x, p.y]; }) }], points: ptsf });
+  qf.figure = relationGraphSVG({ xmax: 5, ymax: 7, xlab: "hours", ylab: "km", lines: [{ pts: ptsf.map(function (p) { return [p.x, p.y]; }) }], points: ptsf });
   return qf;
 }, ["The start value is where the line crosses the y-axis.", "Pick two neighbouring plotted points and find how much y rises from one to the next."]);
 E("u4-pk-interpolate", 4, ["4.9"], 1, "gen", function () {
@@ -7494,7 +7306,7 @@ E("u4-pk-interpolate", 4, ["4.9"], 1, "gen", function () {
   var pts = []; for (var k = 0; k <= xmax; k++) pts.push({ x: k, y: b + m * k });
   var sol = "Read across from \\(x = " + xq + "\\) to the line, then down to the y-axis. The pattern starts at " + fmt(b) + " and steps by " + fmt(m) + ": \\[ \\begin{aligned} y &= " + b + " + " + fmt(m) + "(" + xq + ") \\\\ &= " + b + " + " + fmt(m * xq) + " \\\\ &= " + fmt(ans) + " \\end{aligned} \\] So the value at \\(x = " + xq + "\\) is <b>" + fmt(ans) + "</b>.";
   var q = numq(ctx.prompt + " " + ctx.ask.replace("XQ", xq), ans, 0.01, sol, { mode: "interpolate", b: b, m: m, xq: xq, ctx: ctx.xl + "/" + ctx.yl });
-  q.figure = u6graph({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
+  q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
   return q;
 }, ["Go across from the given x value to the line, then straight down to read the y value.", "You can also use the pattern: start value plus step times x."]);
 E("u4-pk-evaluate-expression", 4, ["4.47"], 1, "gen", function(){
@@ -8432,7 +8244,7 @@ E("u5-pk-graph-equation", 5, ["4.33"], 2, "gen", function () {
       { t: "\\(y = " + u6lin(m, -b, "x") + "\\)", fb: "That subtracts the start value. The line crosses the y-axis above zero, at " + fmt(b) + "." },
       { t: "\\(x = " + u6lin(m, b, "y") + "\\)", fb: "That exchanges the roles of x and y. On this graph, y depends on x." }
     ], sol, { mode: "graph-equation", b: b, m: m, ctx: ctx.x, xmax: xmax });
-  q.figure = u6graph({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
+  q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
   return q;
 }, ["Start with the y-intercept: it is the constant in the equation.", "Then find the step: how much y changes when x grows by 1."]);
 E("u5-pk-construct-graph", 5, ["4.35"], 1, "gen", function () {
@@ -9146,7 +8958,7 @@ E("u6-pk-balance-model", 6, ["4.55"], 1, "gen", function () {
   var ds = u5pick3(corr, cands);
   var sol = "Count the blocks on each pan: \\[ \\begin{aligned} \\text{left pan} &= " + fmt(a) + " \\text{ x blocks} + " + fmt(b) + " \\text{ unit blocks} \\\\ \\text{right pan} &= " + fmt(c) + " \\text{ unit blocks} \\end{aligned} \\] The pans balance, so the model shows <b>" + corr + "</b>.";
   var q = mcq("The diagram shows a balance model. Each large block is labelled x and each small block is labelled 1. The pans balance. Which equation does the model show?", { t: corr, fb: "Correct: the left pan gives the x terms and units, and the right pan gives the total." }, ds, sol, { mode: "balance", a: a, b: b, c: c });
-  q.figure = u5balance(a, b, c);
+  q.figure = balanceSVG(a, b, c);
   return q;
 }, ["Count the blocks on the left pan first: x blocks give the x term, small blocks give the constant.", "The left pan is one side of the equation and the right pan is the other side."]);
 E("u6-pk-solve-two-step", 6, ["4.55"], 2, "gen", function () {
@@ -9382,14 +9194,6 @@ function u7names(){return pick([["A","B","C"],["D","E","F"],["G","H","J"],["K","
 function u7side(a,b){return a+b;}
 
 /* ============ u7 scene figures: drawn from each question's own values ============ */
-function u7figArc(E,r,u,hx){
-  var sweep=(hx*u[1]>0)?1:0;
-  return '<path d="M '+fmt(E[0]+r*hx,1)+' '+fmt(E[1],1)+' A '+r+' '+r+' 0 0 '+sweep+' '+fmt(E[0]+r*u[0],1)+' '+fmt(E[1]+r*u[1],1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-}
-function u7figAngLab(E,r,u,hx,str){
-  var bx=hx+u[0],by=u[1],bl=Math.sqrt(bx*bx+by*by)||1;
-  return _txt(E[0]+(r+13)*bx/bl,E[1]+(r+13)*by/bl,str,12,false);
-}
 /* Elevation scene: a vertical object of height o.objH at o.objX (labelled
    o.objLabel), observers o.obs at ground positions with eye heights, each
    with sight lines to points on the object (sights: {y, ang}); o.base is
@@ -9432,8 +9236,8 @@ function u7elevSVG(o){
       var TT=T([o.objX,s.y]);
       out+=figLine(Ep[0],Ep[1],TT[0],TT[1],{w:2});
       var u=_vnorm(_vsub(TT,Ep));
-      out+=u7figArc(Ep,20,u,hx);
-      if(s.ang)out+=u7figAngLab(Ep,20,u,hx,s.ang);
+      out+=_figAngleArc(Ep,20,u,hx);
+      if(s.ang)out+=_figAngleLabel(Ep,20,u,hx,s.ang);
     });
   });
   (o.ground||[]).forEach(function(g){
@@ -9450,30 +9254,6 @@ function u7elevSVG(o){
    higher than the slant top (a wall above a ladder's reach); o.sill
    marks a height on the vertical; o.dashedVert draws the vertical
    dashed (a kite's height line). */
-function u7triSceneSVG(o){
-  var W=340,H=250,wallH=(o.wallH===undefined||o.wallH===null)?o.vert:o.wallH;
-  var T=_fit([[0,0],[o.ground,0],[o.ground,wallH],[o.ground,o.vert]],W,H,44);
-  var F=T([0,0]),B=T([o.ground,0]),TP=T([o.ground,o.vert]),WT=T([o.ground,wallH]);
-  var out=figLine(F[0]-22,F[1],B[0]+22,B[1],{w:2});
-  out+=figLine(B[0],B[1],WT[0],WT[1],{w:2.4,dash:o.dashedVert});
-  out+=figLine(F[0],F[1],TP[0],TP[1],{w:2});
-  if(o.vertLabel)out+=_txt(B[0]-10,(B[1]+WT[1])/2,o.vertLabel,12,false,"end");
-  if(o.groundLabel)out+=_txt((F[0]+B[0])/2,F[1]+16,o.groundLabel,12,false);
-  if(o.slantLabel){
-    var C=[(F[0]+B[0]+TP[0])/3,(F[1]+B[1]+TP[1])/3],M=[(F[0]+TP[0])/2,(F[1]+TP[1])/2],off=_sideOff(F,TP,C,15);
-    out+=_txt(M[0]+off[0],M[1]+off[1],o.slantLabel,12,false);
-  }
-  if(o.angle){
-    var u=_vnorm(_vsub(TP,F));
-    out+=u7figArc(F,20,u,1)+u7figAngLab(F,20,u,1,o.angle);
-  }
-  if(o.sill){
-    var sy=T([o.ground,o.sill.h])[1];
-    out+=figLine(B[0]-11,sy,B[0],sy,{w:2});
-    out+=_txt(B[0]-15,sy,o.sill.label,12,false,"end");
-  }
-  return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Right triangle scene diagram">'+out+'</svg>';
-}
 /* Rectangle of width w and height h with its diagonal drawn; the sides
    are labelled with their lengths and the diagonal with "?". */
 function u7rectDiagSVG(w,h){
@@ -9499,7 +9279,7 @@ function u7pairSVG(){
     out+=_txt(M[0]+off[0],M[1]+off[1],labA,12,false);
     out+=_txt((P[0][0]+P[1][0])/2,P[0][1]+15,labC,12,false);
     var u=_vnorm(_vsub(P[2],P[0]));
-    out+=u7figArc(P[0],13,u,1);
+    out+=_figAngleArc(P[0],13,u,1);
     return out;
   }
   var P1=place(triLayout(4,3,5),26,172,15),P2=place(triLayout(12,9,15),168,172,10.5);
@@ -9805,13 +9585,13 @@ E("u7-pythagoras",7,["7.5","7.7"],1,"gen",function(){
   if(ctx===2||ctx===4||ctx===7||ctx===9||ctx===10){
     q.figure=u7rectDiagSVG(legA,legB);
   }else if(ctx===5){
-    q.figure=u7triSceneSVG({vert:legB,ground:legA,slant:hyp,vertLabel:legB+" m",groundLabel:legA+" m",slantLabel:"?",dashedVert:true});
+    q.figure=rightTriangleSceneSVG({vert:legB,ground:legA,slant:hyp,vertLabel:legB+" m",groundLabel:legA+" m",slantLabel:"?",dashedVert:true});
   }else if(ctx===3){
-    q.figure=u7triSceneSVG({vert:legA,ground:ans,slant:hyp,vertLabel:legA+" m",groundLabel:"?",slantLabel:hyp+" m"});
+    q.figure=rightTriangleSceneSVG({vert:legA,ground:ans,slant:hyp,vertLabel:legA+" m",groundLabel:"?",slantLabel:hyp+" m"});
   }else if(ctx===6){
-    q.figure=u7triSceneSVG({vert:ans,ground:heightLeg,slant:hyp,vertLabel:"?",groundLabel:heightLeg+" m",slantLabel:hyp+" m"});
+    q.figure=rightTriangleSceneSVG({vert:ans,ground:heightLeg,slant:hyp,vertLabel:"?",groundLabel:heightLeg+" m",slantLabel:hyp+" m"});
   }else{
-    q.figure=u7triSceneSVG({vert:heightLeg,ground:ans,slant:hyp,vertLabel:heightLeg+" m",groundLabel:"?",slantLabel:hyp+" m"});
+    q.figure=rightTriangleSceneSVG({vert:heightLeg,ground:ans,slant:hyp,vertLabel:heightLeg+" m",groundLabel:"?",slantLabel:hyp+" m"});
   }
   return q;
 });
@@ -10004,9 +9784,9 @@ E("u7-elevation-decision",7,["7.5","7.7"],2,"gen",function(){
       "Find the cable length first, then add the fastening allowance: "+solBody+" The shortest sold length that covers \\("+u7f1(req)+"\\) m is <b>\\("+keyVal+"\\) m</b>.",
       P);
     if(sub==="angle"){
-      q.figure=u7triSceneSVG({vert:d*u7tanD(theta),ground:d,slant:raw,vertLabel:null,groundLabel:d+" m",slantLabel:"?",angle:theta+"°"});
+      q.figure=rightTriangleSceneSVG({vert:d*u7tanD(theta),ground:d,slant:raw,vertLabel:null,groundLabel:d+" m",slantLabel:"?",angle:theta+"°"});
     }else{
-      q.figure=u7triSceneSVG({vert:hL,ground:gd,slant:raw,vertLabel:hL+" m",groundLabel:gd+" m",slantLabel:"?"});
+      q.figure=rightTriangleSceneSVG({vert:hL,ground:gd,slant:raw,vertLabel:hL+" m",groundLabel:gd+" m",slantLabel:"?"});
     }
     return q;
   }
@@ -10024,7 +9804,7 @@ E("u7-elevation-decision",7,["7.5","7.7"],2,"gen",function(){
     key,ds,
     "The height the ladder reaches is the side opposite the ground angle in the triangle the ladder makes with the wall: \\[ \\begin{aligned} \\sin "+th+"^\\circ &= "+FR("h",""+L)+" \\\\ h &= "+L+" \\times \\sin "+th+"^\\circ \\\\ &\\approx "+reachS+" \\end{aligned} \\] The top reaches \\("+reachS+"\\) m and the sill is \\("+u7f1(sill)+"\\) m up, so the ladder <b>"+(reachIt?"reaches the sill":"does not reach the sill")+"</b>. (Using cosine instead would give the foot distance along the ground, \\("+wrongS+"\\) m, not the height reached.)",
     {stmt:true,keyText:key,mode:mode,L:L,theta:th,sill:sill});
-  q.figure=u7triSceneSVG({vert:reach,ground:L*u7cosD(th),slant:L,wallH:Math.max(reach,sill),vertLabel:null,groundLabel:null,slantLabel:L+" m",angle:th+"°",sill:{h:sill,label:u7f1(sill)+" m"}});
+  q.figure=rightTriangleSceneSVG({vert:reach,ground:L*u7cosD(th),slant:L,wallH:Math.max(reach,sill),vertLabel:null,groundLabel:null,slantLabel:L+" m",angle:th+"°",sill:{h:sill,label:u7f1(sill)+" m"}});
   return q;
 });
 
@@ -10147,7 +9927,7 @@ function u7slantAngle(kind){
     [""+D.ang,D.ang+"°",D.ang+" degrees"],
     "First find the height with the Pythagorean theorem, then use the tangent ratio with that height and the ground distance: \\[ \\begin{aligned} h^2 &= "+u7trim(D.hyp)+"^2 - "+u7trim(D.ground)+"^2 \\\\ h^2 &= "+u7trim(D.height*D.height)+" \\\\ h &= "+u7trim(D.height)+" \\\\ \\tan \\theta &= "+FR(u7trim(D.height),u7trim(D.ground))+" \\\\ \\theta &= \\tan^{-1}\\left("+FR(u7trim(D.height),u7trim(D.ground))+"\\right) \\\\ &\\approx "+D.ang+"^\\circ \\end{aligned} \\] The angle is <b>\\("+D.ang+"^\\circ\\)</b>.",
     {kind:kind,hyp:D.hyp,ground:D.ground,height:D.height,ang:D.ang});
-  q.figure=u7triSceneSVG({vert:D.height,ground:D.ground,slant:D.hyp,vertLabel:"?",groundLabel:u7trim(D.ground)+" m",slantLabel:u7trim(D.hyp)+" m",dashedVert:kind==="kite"});
+  q.figure=rightTriangleSceneSVG({vert:D.height,ground:D.ground,slant:D.hyp,vertLabel:"?",groundLabel:u7trim(D.ground)+" m",slantLabel:u7trim(D.hyp)+" m",dashedVert:kind==="kite"});
   return q;
 }
 E("u7-rope-angle",7,["7.3","7.7"],2,"var",varset([
@@ -10175,7 +9955,7 @@ function u7riseRun(kind){
   var q=textq(stem,u7ans1(ans),
     "The incline length comes first, from the sine ratio with the rise, rearranged; the horizontal distance then comes from that length and the cosine ratio: \\[ \\begin{aligned} \\sin "+theta+"^\\circ &= "+FR(u7trim(h),"L")+" \\\\ L &= "+FR(u7trim(h),"\\sin "+theta+"^\\circ")+" \\\\ &\\approx "+u7f1(L)+" \\\\ \\text{distance} &= "+u7f1(L)+" \\times \\cos "+theta+"^\\circ \\\\ &\\approx "+u7f1(ans)+" \\end{aligned} \\] The distance is <b>\\("+u7f1(ans)+"\\) m</b>.",
     {kind:kind,h:h,theta:theta,L:L,run:run,ans:ans});
-  q.figure=u7triSceneSVG({vert:h,ground:run,slant:L,vertLabel:u7trim(h)+" m",groundLabel:"?",slantLabel:"?",angle:theta+"°"});
+  q.figure=rightTriangleSceneSVG({vert:h,ground:run,slant:L,vertLabel:u7trim(h)+" m",groundLabel:"?",slantLabel:"?",angle:theta+"°"});
   return q;
 }
 E("u7-ramp-run",7,["7.4","7.5"],2,"var",varset([
@@ -10229,7 +10009,7 @@ E("u7-pk-hypotenuse", 7, ["7.4"], 1, "gen", function(){
   var q=numq("A right triangle has legs of "+a+" "+unit+" and "+b+" "+unit+", as shown in the diagram. Find the length of the hypotenuse, in "+unit+".", c, 0.01,
     "Use the Pythagorean theorem, with the hypotenuse as the unknown: \\[ \\begin{aligned} c^{2} &= "+a+"^{2} + "+b+"^{2} \\\\ &= "+(a*a)+" + "+(b*b)+" \\\\ &= "+(c*c)+" \\\\ c &= "+c+" \\end{aligned} \\] The hypotenuse is <b>"+c+" "+unit+"</b>.",
     {a:a, b:b, c:c});
-  q.figure=u1triFig(c,b,a,"?",b+" "+unit,a+" "+unit);
+  q.figure=triSVG(c,b,a,{L:["A","B","C"],side:["?",b+" "+unit,a+" "+unit]});
   return q;
 }, ["The hypotenuse is opposite the right angle and is found from the two legs.", "Square both legs and add, then take the square root of the sum."]);
 E("u7-pk-missing-leg", 7, ["7.4"], 1, "gen", function(){
@@ -10241,8 +10021,8 @@ E("u7-pk-missing-leg", 7, ["7.4"], 1, "gen", function(){
   var q=numq("A right triangle has a hypotenuse of "+c+" "+unit+" and one leg of "+knownLeg+" "+unit+", as shown in the diagram. Find the length of the other leg, in "+unit+".", unknown, 0.01,
     "Rearrange the theorem to solve for the missing leg: \\[ \\begin{aligned} b^{2} &= "+c+"^{2} - "+knownLeg+"^{2} \\\\ &= "+(c*c)+" - "+(knownLeg*knownLeg)+" \\\\ &= "+(unknown*unknown)+" \\\\ b &= "+unknown+" \\end{aligned} \\] The other leg is <b>"+unknown+" "+unit+"</b>.",
     {a:a, b:b, c:c, known:known});
-  if(known==="a"){ q.figure=u1triFig(c,b,a,c+" "+unit,"?",a+" "+unit); }
-  else { q.figure=u1triFig(c,b,a,c+" "+unit,b+" "+unit,"?"); }
+  if(known==="a"){ q.figure=triSVG(c,b,a,{L:["A","B","C"],side:[c+" "+unit,"?",a+" "+unit]}); }
+  else { q.figure=triSVG(c,b,a,{L:["A","B","C"],side:[c+" "+unit,b+" "+unit,"?"]}); }
   return q;
 }, ["A missing leg is found by subtracting, not adding, the squares.", "Square the hypotenuse, subtract the square of the known leg, then take the square root."]);
 E("u7-pk-is-right", 7, ["7.7"], 1, "gen", function(){
@@ -10264,7 +10044,7 @@ E("u7-pk-is-right", 7, ["7.7"], 1, "gen", function(){
   var q=mcq("A triangle has sides of "+a+" cm, "+b+" cm and "+c+" cm, as shown. Is it a right triangle?", {t:ansTxt, fb:isRight?"Yes: "+(a*a)+" + "+(b*b)+" equals "+csq+".":"Right: "+(a*a)+" + "+(b*b)+" is "+sum+", not "+csq+"."}, opts,
     "Test the longest side against the other two: \\[ \\begin{aligned} "+a+"^{2} + "+b+"^{2} &= "+(a*a)+" + "+(b*b)+" \\\\ &= "+sum+" \\\\ "+c+"^{2} &= "+csq+" \\end{aligned} \\] "+(isRight?"The two values are equal, so the triangle <b>is a right triangle</b>.":"The two values differ, so the triangle <b>is not a right triangle</b>."),
     {a:a, b:b, c:c, isRight:isRight});
-  q.figure=u1triFig(c,b,a,c+" cm",b+" cm",a+" cm",true);
+  q.figure=triSVG(c,b,a,{L:["A","B","C"],side:[c+" cm",b+" cm",a+" cm"],nora:true});
   return q;
 }, ["Square the two shorter sides and compare their sum with the square of the longest side.", "Add the squares of the two shorter sides first."]);
 E("u7-pk-ladder-context", 7, ["7.5"], 1, "gen", function(){
@@ -10277,7 +10057,7 @@ E("u7-pk-ladder-context", 7, ["7.5"], 1, "gen", function(){
     var q=numq("A ladder "+lad+" m long leans against a wall "+place+". Its foot stands "+foot+" m from the wall, and the wall meets the ground at a right angle. How high up the wall does the ladder reach, in metres?", height, 0.01,
       "The ladder is the hypotenuse: \\[ \\begin{aligned} h^{2} &= "+lad+"^{2} - "+foot+"^{2} \\\\ &= "+(lad*lad)+" - "+(foot*foot)+" \\\\ &= "+(height*height)+" \\\\ h &= "+height+" \\end{aligned} \\] The ladder reaches <b>"+height+" m</b> up the wall.",
       {mode:"reach", foot:foot, height:height, lad:lad});
-    q.figure=u1triFig(lad,height,foot,lad+" m",height+" m",foot+" m");
+    q.figure=triSVG(lad,height,foot,{L:["A","B","C"],side:[lad+" m",height+" m",foot+" m"]});
     return q;
   }
   if(mode==="foot"){
@@ -10286,7 +10066,7 @@ E("u7-pk-ladder-context", 7, ["7.5"], 1, "gen", function(){
     var q3=numq("A support cable "+ld+" m long runs from the top of a pole to a point on level ground. The cable touches the ground level at the top of the pole, which is "+ht+" m tall, and the pole meets the ground at a right angle. How far from the base of the pole is the cable anchored, in metres?", ft, 0.01,
       "The cable is the hypotenuse: \\[ \\begin{aligned} f^{2} &= "+ld+"^{2} - "+ht+"^{2} \\\\ &= "+(ld*ld)+" - "+(ht*ht)+" \\\\ &= "+(ft*ft)+" \\\\ f &= "+ft+" \\end{aligned} \\] The anchor is <b>"+ft+" m</b> from the base.",
       {mode:"foot", ft:ft, ht:ht, ld:ld});
-    q3.figure=u1triFig(ld,ht,ft,ld+" m",ht+" m","?");
+    q3.figure=triSVG(ld,ht,ft,{L:["A","B","C"],side:[ld+" m",ht+" m","?"]});
     return q3;
   }
   var tr2=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]);
@@ -10294,7 +10074,7 @@ E("u7-pk-ladder-context", 7, ["7.5"], 1, "gen", function(){
   var q2=numq("A ferry dock lies "+east+" km east and "+north+" km north of a harbour, in a straight line across open water at a right angle to both legs of the trip. What is the straight-line distance from the harbour to the dock, in kilometres?", hyp, 0.01,
     "The straight line is the hypotenuse: \\[ \\begin{aligned} d^{2} &= "+east+"^{2} + "+north+"^{2} \\\\ &= "+(east*east)+" + "+(north*north)+" \\\\ &= "+(hyp*hyp)+" \\\\ d &= "+hyp+" \\end{aligned} \\] The straight-line distance is <b>"+hyp+" km</b>.",
     {mode:"distance", east:east, north:north, hyp:hyp});
-  q2.figure=u1triFig(hyp,north,east,"?",north+" km",east+" km");
+  q2.figure=triSVG(hyp,north,east,{L:["A","B","C"],side:["?",north+" km",east+" km"]});
   return q2;
 }, ["Draw the situation as a right triangle and mark the hypotenuse.", "Decide whether the unknown is a leg (subtract the squares) or the hypotenuse (add the squares)."]);
 E("u7-pk-similar-verdict", 7, ["7.2"], 1, "gen", function () {
@@ -10483,7 +10263,7 @@ E("u7-add-ramp-angle",7,["7.3"],2,"gen",function(){
     key,ds,
     "The rise is the side opposite the angle and the run is the side adjacent to it, so use tangent and then the inverse: \\[ \\begin{aligned} \\tan \\theta &= "+FR(R,D)+" \\\\ \\theta &= \\tan^{-1}\\left("+FR(R,D)+"\\right) \\\\ &\\approx "+ans+"^\\circ \\end{aligned} \\] The angle with the horizontal is <b>\\("+ans+"^\\circ\\)</b>.",
     {ctxWhat:ctx.what,R:R,D:D,ans:ans,keyText:key});
-  q.figure=u7triSceneSVG({vert:R,ground:D,slant:Math.sqrt(R*R+D*D),vertLabel:R+" m",groundLabel:D+" m",slantLabel:"",angle:"?"});
+  q.figure=rightTriangleSceneSVG({vert:R,ground:D,slant:Math.sqrt(R*R+D*D),vertLabel:R+" m",groundLabel:D+" m",slantLabel:"",angle:"?"});
   return q;
 });
 
@@ -10630,8 +10410,8 @@ E("u1-sa-choice",1,["5.2"],2,"gen",function(){
     }
   }while(!u1setOk([fmt(ans)].concat(ds))&&tries<90);
   var q=mcq(prompt,fmt(ans),balDp(fmt(ans),ds),sol,{mode:mode,ans:ans,shape:(mode===1)?"prism":"cylinder"});
-  if(mode===1)q.figure=u1figPrism(l,w,h,fmt(l)+" cm",fmt(w)+" cm",fmt(h)+" cm");
-  else q.figure=u1figCyl(r,hh,fmt(r)+" cm",fmt(hh)+" cm");
+  if(mode===1)q.figure=rectangularPrismSVG(l,w,h,fmt(l)+" cm",fmt(w)+" cm",fmt(h)+" cm");
+  else q.figure=cylinderSVG(r,hh,fmt(r)+" cm",fmt(hh)+" cm");
   return q;
 });
 
@@ -10661,9 +10441,9 @@ E("u1-vol-choice",1,["5.4"],2,"gen",function(){
     }
   }while(!u1setOk([fmt(ans)].concat(ds))&&tries<90);
   var q=mcq(prompt,fmt(ans),balDp(fmt(ans),ds),sol,{mode:mode,ans:ans,shape:(mode===1)?"cylinder":(mode===2)?"cone":"pyramid"});
-  if(mode===1)q.figure=u1figCyl(r,h,fmt(r)+" cm",fmt(h)+" cm");
-  else if(mode===2)q.figure=u1figCone(r2,h2,{rLab:fmt(r2)+" cm",hLab:fmt(h2)+" cm"});
-  else q.figure=u1figPyr(s,h3,{sLab:fmt(s)+" cm",hLab:fmt(h3)+" cm"});
+  if(mode===1)q.figure=cylinderSVG(r,h,fmt(r)+" cm",fmt(h)+" cm");
+  else if(mode===2)q.figure=coneSVG(r2,h2,{rLab:fmt(r2)+" cm",hLab:fmt(h2)+" cm"});
+  else q.figure=squarePyramidSVG(s,h3,{sLab:fmt(s)+" cm",hLab:fmt(h3)+" cm"});
   return q;
 });
 

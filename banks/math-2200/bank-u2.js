@@ -203,7 +203,7 @@ E("u2-translations",2,["4.30","4.31"],1,"var",varset([
       key, dis,
       "The graph of \\(y = x^2\\) has its vertex at \\((0, 0)\\). The marked vertex of the shown graph is \\(("+P+", "+Q+")\\), so the graph has shifted "+move+".",
       {fam:fam, P:P, Q:Q});
-    qfig.figure=parSVG(1,-2*P,P*P+Q,{labels:"values",marks:[{x:P,y:Q}]});
+    qfig.figure=parabolaSVG(1,-2*P,P*P+Q,{labels:"values",marks:[{x:P,y:Q}]});
     return qfig;
   }
 ]));
@@ -218,7 +218,7 @@ E("u2-vertex-read",2,["4.38"],1,"gen",function(){
     u2Pair(p,q), [u2Pair(-p,q), u2Pair(p,-q), u2Pair(-p,-q)],
     "In the form \\(y = a(x - p)^2 + q\\), the vertex is \\((p, q)\\): the squared part is zero when \\(x = "+p+"\\), and the value of the function there is \\("+q+"\\). A check on a graphing utility shows the turning point at "+u2Pair(p,q)+", confirming the read-off.",
     {a:a, p:p, q:q});
-  qv.figure=parSVG(a,-2*a*p,a*p*p+q,{marks:[{x:p,y:q}]});
+  qv.figure=parabolaSVG(a,-2*a*p,a*p*p+q,{marks:[{x:p,y:q}]});
   return qv;
 });
 
@@ -254,7 +254,7 @@ E("u2-intercepts-count",2,["4.27"],1,"var",varset([
       cnt,0.011,
       "The vertex is \\(("+h+", "+k+")\\) and the parabola opens "+(a>0?"upward":"downward")+". "+(k===0?"The vertex sits right on the x-axis, so the graph touches it at exactly one point: <b>1</b> x-intercept.":(cnt===2?"The vertex is on the opposite side of the x-axis from the direction the parabola opens away from, so the graph must cross the axis twice: <b>2</b> x-intercepts.":"The vertex is on the same side of the x-axis as the opening, so the graph never reaches the axis: <b>0</b> x-intercepts.")),
       {a:a,h:h,k:k});
-    qfig.figure=parSVG(a,-2*a*h,a*h*h+k,{labels:"values",marks:mk});
+    qfig.figure=parabolaSVG(a,-2*a*h,a*h*h+k,{labels:"values",marks:mk});
     return qfig;
   }
 ]));
@@ -322,7 +322,7 @@ E("u2-vertex-standard",2,["4.32"],2,"var",varset([
       u2Pair(p,q), [u2Pair(-p,q), u2Pair(p,c), u2Pair(p,fneg2)],
       "The marked point is the turning point of the graph, its vertex: "+u2Pair(p,q)+".",
       {a:a, p:p, q:q, b:b, c:c});
-    qfig.figure=parSVG(a,b,c,{labels:"values",marks:[{x:p,y:q}]});
+    qfig.figure=parabolaSVG(a,b,c,{labels:"values",marks:[{x:p,y:q}]});
     return qfig;
   }
 ]));
@@ -351,7 +351,7 @@ E("u2-characteristics-standard",2,["4.41"],2,"gen",function(){
     opts[keyChar], ["yint","axis","open","extr"].filter(function(k){ return k!==keyChar; }).map(function(k){ return opts[k]; }),
     "Work through the characteristics one at a time. The y-intercept comes from setting \\(x = 0\\), which leaves \\(y = "+c+"\\). The axis of symmetry is \\(x = \\frac{-b}{2a} = \\frac{"+(-b)+"}{"+(2*a)+"} = "+p+"\\). Since \\(a = "+a+"\\) is "+(a>0?"positive":"negative")+", the parabola opens "+(a>0?"upward":"downward")+", so the vertex \\(("+p+", "+q+")\\) gives a "+(a>0?"minimum":"maximum")+" value of \\("+q+"\\). Only one of the four statements matches all of this.",
     {a:a, p:p, q:q, keyChar:keyChar});
-  qc.figure=parSVG(a,-2*a*p,a*p*p+q,{marks:[{x:p,y:q}]});
+  qc.figure=parabolaSVG(a,-2*a*p,a*p*p+q,{marks:[{x:p,y:q}]});
   return qc;
 });
 
@@ -507,7 +507,7 @@ E("u2-write-from-characteristics",2,["4.40"],2,"gen",function(){
       "\\[ \\begin{aligned} "+y1+" &= a("+dx+")^2"+qTail+" \\\\ "+(y1-q)+" &= "+(d*d)+"a \\\\ a &= \\frac{"+(y1-q)+"}{"+(d*d)+"} = "+a+" \\end{aligned} \\]"+
       "So the function is \\(y = "+u2VS(a,p,q)+"\\).",
       {fam:fam, a:a, p:p, q:q, x1:x1, y1:y1});
-    qw.figure=parSVG(a,-2*a*p,a*p*p+q,{marks:[{x:p,y:q},{x:x1,y:y1}]});
+    qw.figure=parabolaSVG(a,-2*a*p,a*p*p+q,{marks:[{x:p,y:q},{x:x1,y:y1}]});
     return qw;
   }
   var yi=a*p*p+q;
@@ -517,7 +517,7 @@ E("u2-write-from-characteristics",2,["4.40"],2,"gen",function(){
     "\\[ \\begin{aligned} "+yi+" &= a("+(0-p)+")^2"+qTail+" \\\\ "+(yi-q)+" &= "+(p*p)+"a \\\\ a &= \\frac{"+(yi-q)+"}{"+(p*p)+"} = "+a+" \\end{aligned} \\]"+
     "So the function is \\(y = "+u2VS(a,p,q)+"\\).",
     {fam:fam, a:a, p:p, q:q, yi:yi});
-  qw.figure=parSVG(a,-2*a*p,a*p*p+q,{marks:[{x:p,y:q},{x:0,y:yi}]});
+  qw.figure=parabolaSVG(a,-2*a*p,a*p*p+q,{marks:[{x:p,y:q},{x:0,y:yi}]});
   return qw;
 });
 
@@ -602,7 +602,7 @@ E("u2-analyze-problem",2,["4.47"],2,"gen",function(){
       "\\[ \\begin{aligned} x &= \\frac{-"+B+"}{2(-"+k+")} = "+xs+" \\end{aligned} \\]"+
       "That is "+xs+" increases of $1 on the starting price of $"+p0+", so the price that gives the maximum revenue is <b>$"+price+"</b>.",
       {fam:fam, ctx:ctx.n, k:k, p0:p0, xs:xs, n0:n0});
-    qa.figure=parSVG(-k,B,p0*n0,{xrange:[0,n0/k],xLab:"x",yLab:"R(x)",aria:"Revenue parabola"});
+    qa.figure=parabolaSVG(-k,B,p0*n0,{xrange:[0,n0/k],xLab:"x",yLab:"R(x)",aria:"Revenue parabola"});
     return qa;
   }
   var ctx2=pick([{n:"A farmer builds a rectangular pen against a long barn wall", Ws:[40,60,80,100,120]},
@@ -710,7 +710,7 @@ E("u2-evaluate-claim",2,["4.47"], 2,"gen",function(){
     "\\[ \\begin{aligned} x &= \\frac{-b}{2a} = \\frac{-"+b+"}{2("+(-a)+")} = "+xs+" \\\\ R("+xs+") &= "+u2JoinSigned([-a*xs*xs, b*xs, c])+" = "+M+" \\end{aligned} \\]"+
     "So the greatest revenue is $"+M+", after "+xs+" increases, not "+xc+". The manager divided by the coefficient of \\(x^2\\) only once instead of twice (using \\(x = "+xc+"\\)); at that point the revenue has already fallen back to $"+Mc+", the same as with no increase at all. (Revenue values check: \\(R("+x2+") = "+Rv(x2)+"\\), also less than $"+M+".)",
     {ctx:ctx.n, a:a, xs:xs, xc:xc});
-  qe.figure=parSVG(-a,b,c,{xLab:"x",yLab:"R(x)",aria:"Revenue parabola"});
+  qe.figure=parabolaSVG(-a,b,c,{xLab:"x",yLab:"R(x)",aria:"Revenue parabola"});
   return qe;
 });
 
@@ -739,7 +739,7 @@ E("u2-intercepts-count-num",2,["4.27"],2,"gen",function(){
   }
   var qn=numq("How many <b>x-intercepts</b> does the graph of \\(y = "+u2VS(a,p,q)+"\\) have?",
     cnt, 0.01, sol, {a:a, p:p, q:q, mode:mode});
-  qn.figure=parSVG(a,-2*a*p,a*p*p+q,{marks:[{x:p,y:q}]});
+  qn.figure=parabolaSVG(a,-2*a*p,a*p*p+q,{marks:[{x:p,y:q}]});
   return qn;
 });
 
@@ -814,7 +814,7 @@ E("u2-sketch-mirror",2,["4.32"],2,"gen",function(){
     "\\[ x = \\frac{-b}{2a} = \\frac{"+(-b)+"}{"+(2*a)+"} = "+p+" \\]"+
     "Points on a parabola with the same y-coordinate sit the same distance from the axis of symmetry, on opposite sides. The given point is "+d+" unit"+(d>1?"s":"")+" from the axis, so the other point with y-coordinate "+y1+" is "+d+" unit"+(d>1?"s":"")+" on the other side, at \\(x = "+x2+"\\). The x-coordinate is <b>"+x2+"</b>.",
     {a:a, p:p, x1:x1, x2:x2});
-  qn.figure=parSVG(a,b,c,{labels:"values",marks:[{x:x1,y:y1},{x:x2,y:y1}]});
+  qn.figure=parabolaSVG(a,b,c,{labels:"values",marks:[{x:x1,y:y1},{x:x2,y:y1}]});
   return qn;
 });
 
@@ -897,7 +897,7 @@ E("u2-write-from-xint",2,["4.40"],2,"gen",function(){
     "\\[ \\begin{aligned} 0 &= a("+dx+")^2 "+(q>0?"+ "+q:" - "+(-q))+" \\\\ 0 &= "+(d*d)+"a "+(q>0?"+ "+q:" - "+(-q))+" \\\\ a &= \\frac{"+(-q)+"}{"+(d*d)+"} = "+a+" \\end{aligned} \\]"+
     "So the function is <b>"+key+"</b>.",
     {a:a, p:p, q:q, r:r});
-  qw.figure=parSVG(a,-2*a*p,a*p*p+q,{marks:[{x:p,y:q},{x:r,y:0}]});
+  qw.figure=parabolaSVG(a,-2*a*p,a*p*p+q,{marks:[{x:p,y:q},{x:r,y:0}]});
   return qw;
 });
 
@@ -926,7 +926,7 @@ E("u2-range-standard",2,["4.41"],2,"gen",function(){
     "\\[ \\begin{aligned} x &= \\frac{-b}{2a} = \\frac{"+(-b)+"}{"+(2*a)+"} = "+p+" \\\\ y &= "+sub+" \\\\ &= "+u2JoinSigned([a*p*p, b*p, c])+" \\\\ &= "+q+" \\end{aligned} \\]"+
     "The vertex is \\(("+p+", "+q+")\\) and, since \\(a = "+a+"\\), the parabola opens "+(up?"upward, so \\("+q+"\\) is the smallest value the function takes":"downward, so \\("+q+"\\) is the largest value the function takes")+". The range is <b>"+key+"</b>.",
     {a:a, p:p, q:q, c:c});
-  qc.figure=parSVG(a,b,c,{marks:[{x:p,y:q}]});
+  qc.figure=parabolaSVG(a,b,c,{marks:[{x:p,y:q}]});
   return qc;
 });
 

@@ -67,14 +67,6 @@ function u7names(){return pick([["A","B","C"],["D","E","F"],["G","H","J"],["K","
 function u7side(a,b){return a+b;}
 
 /* ============ u7 scene figures: drawn from each question's own values ============ */
-function u7figArc(E,r,u,hx){
-  var sweep=(hx*u[1]>0)?1:0;
-  return '<path d="M '+fmt(E[0]+r*hx,1)+' '+fmt(E[1],1)+' A '+r+' '+r+' 0 0 '+sweep+' '+fmt(E[0]+r*u[0],1)+' '+fmt(E[1]+r*u[1],1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-}
-function u7figAngLab(E,r,u,hx,str){
-  var bx=hx+u[0],by=u[1],bl=Math.sqrt(bx*bx+by*by)||1;
-  return _txt(E[0]+(r+13)*bx/bl,E[1]+(r+13)*by/bl,str,12,false);
-}
 /* Elevation scene: a vertical object of height o.objH at o.objX (labelled
    o.objLabel), observers o.obs at ground positions with eye heights, each
    with sight lines to points on the object (sights: {y, ang}); o.base is
@@ -117,8 +109,8 @@ function u7elevSVG(o){
       var TT=T([o.objX,s.y]);
       out+=figLine(Ep[0],Ep[1],TT[0],TT[1],{w:2});
       var u=_vnorm(_vsub(TT,Ep));
-      out+=u7figArc(Ep,20,u,hx);
-      if(s.ang)out+=u7figAngLab(Ep,20,u,hx,s.ang);
+      out+=_figAngleArc(Ep,20,u,hx);
+      if(s.ang)out+=_figAngleLabel(Ep,20,u,hx,s.ang);
     });
   });
   (o.ground||[]).forEach(function(g){
@@ -135,30 +127,6 @@ function u7elevSVG(o){
    higher than the slant top (a wall above a ladder's reach); o.sill
    marks a height on the vertical; o.dashedVert draws the vertical
    dashed (a kite's height line). */
-function u7triSceneSVG(o){
-  var W=340,H=250,wallH=(o.wallH===undefined||o.wallH===null)?o.vert:o.wallH;
-  var T=_fit([[0,0],[o.ground,0],[o.ground,wallH],[o.ground,o.vert]],W,H,44);
-  var F=T([0,0]),B=T([o.ground,0]),TP=T([o.ground,o.vert]),WT=T([o.ground,wallH]);
-  var out=figLine(F[0]-22,F[1],B[0]+22,B[1],{w:2});
-  out+=figLine(B[0],B[1],WT[0],WT[1],{w:2.4,dash:o.dashedVert});
-  out+=figLine(F[0],F[1],TP[0],TP[1],{w:2});
-  if(o.vertLabel)out+=_txt(B[0]-10,(B[1]+WT[1])/2,o.vertLabel,12,false,"end");
-  if(o.groundLabel)out+=_txt((F[0]+B[0])/2,F[1]+16,o.groundLabel,12,false);
-  if(o.slantLabel){
-    var C=[(F[0]+B[0]+TP[0])/3,(F[1]+B[1]+TP[1])/3],M=[(F[0]+TP[0])/2,(F[1]+TP[1])/2],off=_sideOff(F,TP,C,15);
-    out+=_txt(M[0]+off[0],M[1]+off[1],o.slantLabel,12,false);
-  }
-  if(o.angle){
-    var u=_vnorm(_vsub(TP,F));
-    out+=u7figArc(F,20,u,1)+u7figAngLab(F,20,u,1,o.angle);
-  }
-  if(o.sill){
-    var sy=T([o.ground,o.sill.h])[1];
-    out+=figLine(B[0]-11,sy,B[0],sy,{w:2});
-    out+=_txt(B[0]-15,sy,o.sill.label,12,false,"end");
-  }
-  return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Right triangle scene diagram">'+out+'</svg>';
-}
 /* Rectangle of width w and height h with its diagonal drawn; the sides
    are labelled with their lengths and the diagonal with "?". */
 function u7rectDiagSVG(w,h){
@@ -184,7 +152,7 @@ function u7pairSVG(){
     out+=_txt(M[0]+off[0],M[1]+off[1],labA,12,false);
     out+=_txt((P[0][0]+P[1][0])/2,P[0][1]+15,labC,12,false);
     var u=_vnorm(_vsub(P[2],P[0]));
-    out+=u7figArc(P[0],13,u,1);
+    out+=_figAngleArc(P[0],13,u,1);
     return out;
   }
   var P1=place(triLayout(4,3,5),26,172,15),P2=place(triLayout(12,9,15),168,172,10.5);
@@ -490,13 +458,13 @@ E("u7-pythagoras",7,["7.5","7.7"],1,"gen",function(){
   if(ctx===2||ctx===4||ctx===7||ctx===9||ctx===10){
     q.figure=u7rectDiagSVG(legA,legB);
   }else if(ctx===5){
-    q.figure=u7triSceneSVG({vert:legB,ground:legA,slant:hyp,vertLabel:legB+" m",groundLabel:legA+" m",slantLabel:"?",dashedVert:true});
+    q.figure=rightTriangleSceneSVG({vert:legB,ground:legA,slant:hyp,vertLabel:legB+" m",groundLabel:legA+" m",slantLabel:"?",dashedVert:true});
   }else if(ctx===3){
-    q.figure=u7triSceneSVG({vert:legA,ground:ans,slant:hyp,vertLabel:legA+" m",groundLabel:"?",slantLabel:hyp+" m"});
+    q.figure=rightTriangleSceneSVG({vert:legA,ground:ans,slant:hyp,vertLabel:legA+" m",groundLabel:"?",slantLabel:hyp+" m"});
   }else if(ctx===6){
-    q.figure=u7triSceneSVG({vert:ans,ground:heightLeg,slant:hyp,vertLabel:"?",groundLabel:heightLeg+" m",slantLabel:hyp+" m"});
+    q.figure=rightTriangleSceneSVG({vert:ans,ground:heightLeg,slant:hyp,vertLabel:"?",groundLabel:heightLeg+" m",slantLabel:hyp+" m"});
   }else{
-    q.figure=u7triSceneSVG({vert:heightLeg,ground:ans,slant:hyp,vertLabel:heightLeg+" m",groundLabel:"?",slantLabel:hyp+" m"});
+    q.figure=rightTriangleSceneSVG({vert:heightLeg,ground:ans,slant:hyp,vertLabel:heightLeg+" m",groundLabel:"?",slantLabel:hyp+" m"});
   }
   return q;
 });
@@ -689,9 +657,9 @@ E("u7-elevation-decision",7,["7.5","7.7"],2,"gen",function(){
       "Find the cable length first, then add the fastening allowance: "+solBody+" The shortest sold length that covers \\("+u7f1(req)+"\\) m is <b>\\("+keyVal+"\\) m</b>.",
       P);
     if(sub==="angle"){
-      q.figure=u7triSceneSVG({vert:d*u7tanD(theta),ground:d,slant:raw,vertLabel:null,groundLabel:d+" m",slantLabel:"?",angle:theta+"°"});
+      q.figure=rightTriangleSceneSVG({vert:d*u7tanD(theta),ground:d,slant:raw,vertLabel:null,groundLabel:d+" m",slantLabel:"?",angle:theta+"°"});
     }else{
-      q.figure=u7triSceneSVG({vert:hL,ground:gd,slant:raw,vertLabel:hL+" m",groundLabel:gd+" m",slantLabel:"?"});
+      q.figure=rightTriangleSceneSVG({vert:hL,ground:gd,slant:raw,vertLabel:hL+" m",groundLabel:gd+" m",slantLabel:"?"});
     }
     return q;
   }
@@ -709,7 +677,7 @@ E("u7-elevation-decision",7,["7.5","7.7"],2,"gen",function(){
     key,ds,
     "The height the ladder reaches is the side opposite the ground angle in the triangle the ladder makes with the wall: \\[ \\begin{aligned} \\sin "+th+"^\\circ &= "+FR("h",""+L)+" \\\\ h &= "+L+" \\times \\sin "+th+"^\\circ \\\\ &\\approx "+reachS+" \\end{aligned} \\] The top reaches \\("+reachS+"\\) m and the sill is \\("+u7f1(sill)+"\\) m up, so the ladder <b>"+(reachIt?"reaches the sill":"does not reach the sill")+"</b>. (Using cosine instead would give the foot distance along the ground, \\("+wrongS+"\\) m, not the height reached.)",
     {stmt:true,keyText:key,mode:mode,L:L,theta:th,sill:sill});
-  q.figure=u7triSceneSVG({vert:reach,ground:L*u7cosD(th),slant:L,wallH:Math.max(reach,sill),vertLabel:null,groundLabel:null,slantLabel:L+" m",angle:th+"°",sill:{h:sill,label:u7f1(sill)+" m"}});
+  q.figure=rightTriangleSceneSVG({vert:reach,ground:L*u7cosD(th),slant:L,wallH:Math.max(reach,sill),vertLabel:null,groundLabel:null,slantLabel:L+" m",angle:th+"°",sill:{h:sill,label:u7f1(sill)+" m"}});
   return q;
 });
 
@@ -832,7 +800,7 @@ function u7slantAngle(kind){
     [""+D.ang,D.ang+"°",D.ang+" degrees"],
     "First find the height with the Pythagorean theorem, then use the tangent ratio with that height and the ground distance: \\[ \\begin{aligned} h^2 &= "+u7trim(D.hyp)+"^2 - "+u7trim(D.ground)+"^2 \\\\ h^2 &= "+u7trim(D.height*D.height)+" \\\\ h &= "+u7trim(D.height)+" \\\\ \\tan \\theta &= "+FR(u7trim(D.height),u7trim(D.ground))+" \\\\ \\theta &= \\tan^{-1}\\left("+FR(u7trim(D.height),u7trim(D.ground))+"\\right) \\\\ &\\approx "+D.ang+"^\\circ \\end{aligned} \\] The angle is <b>\\("+D.ang+"^\\circ\\)</b>.",
     {kind:kind,hyp:D.hyp,ground:D.ground,height:D.height,ang:D.ang});
-  q.figure=u7triSceneSVG({vert:D.height,ground:D.ground,slant:D.hyp,vertLabel:"?",groundLabel:u7trim(D.ground)+" m",slantLabel:u7trim(D.hyp)+" m",dashedVert:kind==="kite"});
+  q.figure=rightTriangleSceneSVG({vert:D.height,ground:D.ground,slant:D.hyp,vertLabel:"?",groundLabel:u7trim(D.ground)+" m",slantLabel:u7trim(D.hyp)+" m",dashedVert:kind==="kite"});
   return q;
 }
 E("u7-rope-angle",7,["7.3","7.7"],2,"var",varset([
@@ -860,7 +828,7 @@ function u7riseRun(kind){
   var q=textq(stem,u7ans1(ans),
     "The incline length comes first, from the sine ratio with the rise, rearranged; the horizontal distance then comes from that length and the cosine ratio: \\[ \\begin{aligned} \\sin "+theta+"^\\circ &= "+FR(u7trim(h),"L")+" \\\\ L &= "+FR(u7trim(h),"\\sin "+theta+"^\\circ")+" \\\\ &\\approx "+u7f1(L)+" \\\\ \\text{distance} &= "+u7f1(L)+" \\times \\cos "+theta+"^\\circ \\\\ &\\approx "+u7f1(ans)+" \\end{aligned} \\] The distance is <b>\\("+u7f1(ans)+"\\) m</b>.",
     {kind:kind,h:h,theta:theta,L:L,run:run,ans:ans});
-  q.figure=u7triSceneSVG({vert:h,ground:run,slant:L,vertLabel:u7trim(h)+" m",groundLabel:"?",slantLabel:"?",angle:theta+"°"});
+  q.figure=rightTriangleSceneSVG({vert:h,ground:run,slant:L,vertLabel:u7trim(h)+" m",groundLabel:"?",slantLabel:"?",angle:theta+"°"});
   return q;
 }
 E("u7-ramp-run",7,["7.4","7.5"],2,"var",varset([
@@ -914,7 +882,7 @@ E("u7-pk-hypotenuse", 7, ["7.4"], 1, "gen", function(){
   var q=numq("A right triangle has legs of "+a+" "+unit+" and "+b+" "+unit+", as shown in the diagram. Find the length of the hypotenuse, in "+unit+".", c, 0.01,
     "Use the Pythagorean theorem, with the hypotenuse as the unknown: \\[ \\begin{aligned} c^{2} &= "+a+"^{2} + "+b+"^{2} \\\\ &= "+(a*a)+" + "+(b*b)+" \\\\ &= "+(c*c)+" \\\\ c &= "+c+" \\end{aligned} \\] The hypotenuse is <b>"+c+" "+unit+"</b>.",
     {a:a, b:b, c:c});
-  q.figure=u1triFig(c,b,a,"?",b+" "+unit,a+" "+unit);
+  q.figure=triSVG(c,b,a,{L:["A","B","C"],side:["?",b+" "+unit,a+" "+unit]});
   return q;
 }, ["The hypotenuse is opposite the right angle and is found from the two legs.", "Square both legs and add, then take the square root of the sum."]);
 E("u7-pk-missing-leg", 7, ["7.4"], 1, "gen", function(){
@@ -926,8 +894,8 @@ E("u7-pk-missing-leg", 7, ["7.4"], 1, "gen", function(){
   var q=numq("A right triangle has a hypotenuse of "+c+" "+unit+" and one leg of "+knownLeg+" "+unit+", as shown in the diagram. Find the length of the other leg, in "+unit+".", unknown, 0.01,
     "Rearrange the theorem to solve for the missing leg: \\[ \\begin{aligned} b^{2} &= "+c+"^{2} - "+knownLeg+"^{2} \\\\ &= "+(c*c)+" - "+(knownLeg*knownLeg)+" \\\\ &= "+(unknown*unknown)+" \\\\ b &= "+unknown+" \\end{aligned} \\] The other leg is <b>"+unknown+" "+unit+"</b>.",
     {a:a, b:b, c:c, known:known});
-  if(known==="a"){ q.figure=u1triFig(c,b,a,c+" "+unit,"?",a+" "+unit); }
-  else { q.figure=u1triFig(c,b,a,c+" "+unit,b+" "+unit,"?"); }
+  if(known==="a"){ q.figure=triSVG(c,b,a,{L:["A","B","C"],side:[c+" "+unit,"?",a+" "+unit]}); }
+  else { q.figure=triSVG(c,b,a,{L:["A","B","C"],side:[c+" "+unit,b+" "+unit,"?"]}); }
   return q;
 }, ["A missing leg is found by subtracting, not adding, the squares.", "Square the hypotenuse, subtract the square of the known leg, then take the square root."]);
 E("u7-pk-is-right", 7, ["7.7"], 1, "gen", function(){
@@ -949,7 +917,7 @@ E("u7-pk-is-right", 7, ["7.7"], 1, "gen", function(){
   var q=mcq("A triangle has sides of "+a+" cm, "+b+" cm and "+c+" cm, as shown. Is it a right triangle?", {t:ansTxt, fb:isRight?"Yes: "+(a*a)+" + "+(b*b)+" equals "+csq+".":"Right: "+(a*a)+" + "+(b*b)+" is "+sum+", not "+csq+"."}, opts,
     "Test the longest side against the other two: \\[ \\begin{aligned} "+a+"^{2} + "+b+"^{2} &= "+(a*a)+" + "+(b*b)+" \\\\ &= "+sum+" \\\\ "+c+"^{2} &= "+csq+" \\end{aligned} \\] "+(isRight?"The two values are equal, so the triangle <b>is a right triangle</b>.":"The two values differ, so the triangle <b>is not a right triangle</b>."),
     {a:a, b:b, c:c, isRight:isRight});
-  q.figure=u1triFig(c,b,a,c+" cm",b+" cm",a+" cm",true);
+  q.figure=triSVG(c,b,a,{L:["A","B","C"],side:[c+" cm",b+" cm",a+" cm"],nora:true});
   return q;
 }, ["Square the two shorter sides and compare their sum with the square of the longest side.", "Add the squares of the two shorter sides first."]);
 E("u7-pk-ladder-context", 7, ["7.5"], 1, "gen", function(){
@@ -962,7 +930,7 @@ E("u7-pk-ladder-context", 7, ["7.5"], 1, "gen", function(){
     var q=numq("A ladder "+lad+" m long leans against a wall "+place+". Its foot stands "+foot+" m from the wall, and the wall meets the ground at a right angle. How high up the wall does the ladder reach, in metres?", height, 0.01,
       "The ladder is the hypotenuse: \\[ \\begin{aligned} h^{2} &= "+lad+"^{2} - "+foot+"^{2} \\\\ &= "+(lad*lad)+" - "+(foot*foot)+" \\\\ &= "+(height*height)+" \\\\ h &= "+height+" \\end{aligned} \\] The ladder reaches <b>"+height+" m</b> up the wall.",
       {mode:"reach", foot:foot, height:height, lad:lad});
-    q.figure=u1triFig(lad,height,foot,lad+" m",height+" m",foot+" m");
+    q.figure=triSVG(lad,height,foot,{L:["A","B","C"],side:[lad+" m",height+" m",foot+" m"]});
     return q;
   }
   if(mode==="foot"){
@@ -971,7 +939,7 @@ E("u7-pk-ladder-context", 7, ["7.5"], 1, "gen", function(){
     var q3=numq("A support cable "+ld+" m long runs from the top of a pole to a point on level ground. The cable touches the ground level at the top of the pole, which is "+ht+" m tall, and the pole meets the ground at a right angle. How far from the base of the pole is the cable anchored, in metres?", ft, 0.01,
       "The cable is the hypotenuse: \\[ \\begin{aligned} f^{2} &= "+ld+"^{2} - "+ht+"^{2} \\\\ &= "+(ld*ld)+" - "+(ht*ht)+" \\\\ &= "+(ft*ft)+" \\\\ f &= "+ft+" \\end{aligned} \\] The anchor is <b>"+ft+" m</b> from the base.",
       {mode:"foot", ft:ft, ht:ht, ld:ld});
-    q3.figure=u1triFig(ld,ht,ft,ld+" m",ht+" m","?");
+    q3.figure=triSVG(ld,ht,ft,{L:["A","B","C"],side:[ld+" m",ht+" m","?"]});
     return q3;
   }
   var tr2=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]);
@@ -979,7 +947,7 @@ E("u7-pk-ladder-context", 7, ["7.5"], 1, "gen", function(){
   var q2=numq("A ferry dock lies "+east+" km east and "+north+" km north of a harbour, in a straight line across open water at a right angle to both legs of the trip. What is the straight-line distance from the harbour to the dock, in kilometres?", hyp, 0.01,
     "The straight line is the hypotenuse: \\[ \\begin{aligned} d^{2} &= "+east+"^{2} + "+north+"^{2} \\\\ &= "+(east*east)+" + "+(north*north)+" \\\\ &= "+(hyp*hyp)+" \\\\ d &= "+hyp+" \\end{aligned} \\] The straight-line distance is <b>"+hyp+" km</b>.",
     {mode:"distance", east:east, north:north, hyp:hyp});
-  q2.figure=u1triFig(hyp,north,east,"?",north+" km",east+" km");
+  q2.figure=triSVG(hyp,north,east,{L:["A","B","C"],side:["?",north+" km",east+" km"]});
   return q2;
 }, ["Draw the situation as a right triangle and mark the hypotenuse.", "Decide whether the unknown is a leg (subtract the squares) or the hypotenuse (add the squares)."]);
 E("u7-pk-similar-verdict", 7, ["7.2"], 1, "gen", function () {
@@ -1168,7 +1136,7 @@ E("u7-add-ramp-angle",7,["7.3"],2,"gen",function(){
     key,ds,
     "The rise is the side opposite the angle and the run is the side adjacent to it, so use tangent and then the inverse: \\[ \\begin{aligned} \\tan \\theta &= "+FR(R,D)+" \\\\ \\theta &= \\tan^{-1}\\left("+FR(R,D)+"\\right) \\\\ &\\approx "+ans+"^\\circ \\end{aligned} \\] The angle with the horizontal is <b>\\("+ans+"^\\circ\\)</b>.",
     {ctxWhat:ctx.what,R:R,D:D,ans:ans,keyText:key});
-  q.figure=u7triSceneSVG({vert:R,ground:D,slant:Math.sqrt(R*R+D*D),vertLabel:R+" m",groundLabel:D+" m",slantLabel:"",angle:"?"});
+  q.figure=rightTriangleSceneSVG({vert:R,ground:D,slant:Math.sqrt(R*R+D*D),vertLabel:R+" m",groundLabel:D+" m",slantLabel:"",angle:"?"});
   return q;
 });
 
