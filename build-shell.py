@@ -6625,10 +6625,14 @@ rep('data-trem="\'+section+":"+i+\'">Remove</button>\'+tFlipHtml(section,it,i)+\
 # the file name." Local mode is the commission: the specs table
 # moves from the student paper to the end of the answer key, so
 # both key-bearing documents carry it and the student document
-# never does. Hosted is untouched and flagged in the report: the
-# hosted student paper still prints the table at its end, one
-# shared line with the local branch beside it, easy to move on
-# Jason's word. The local exam row gains the combined button
+# never does. Later the same day Jason ruled the same for
+# hosted ("move the table of specs off the student paper and
+# keep it included with the answer key"), so the one shared
+# line now appends the table to the key unconditionally.
+# renderExam is its only call site: sheets never carried a
+# specs table, and print, preview, Word and copy all derive
+# from this paper and key, so no student-only route can show
+# the blueprint. The local exam row gains the combined button
 # between the two that existed, all three labelled as the PDF
 # they save, and tLocalPrintDoc (snippets/localassessment.js.txt)
 # sets the distinct document title, keeps the key's page break in
@@ -6636,7 +6640,7 @@ rep('data-trem="\'+section+":"+i+\'">Remove</button>\'+tFlipHtml(section,it,i)+\
 # the page title. Word keeps working as it did: the whole preview,
 # student paper and key together, under the set file name.
 rep('  paper+=specsTableHtml(ex);\n',
-    '  if(window.__LOCAL_COURSE)key+=specsTableHtml(ex);else paper+=specsTableHtml(ex);\n', count=1)  # local: the table of specifications rides with the teacher key, never the student paper
+    '  key+=specsTableHtml(ex);\n', count=1)  # the table of specifications rides with the answer key, never the student paper (Jason, Dec 10, 2026, local then hosted)
 rep('\'<button type="button" id="printPaperBtn">\'+(window.__LOCAL_COURSE?L9("Print the assessment","Imprimer l\'évaluation"):L9("Print the exam paper","Imprimer la copie d\'examen"))+\'</button><button type="button" id="printKeyBtn" class="sec">\'+L9("Print the answer key","Imprimer le corrigé")+\'</button>',
     '\'<button type="button" id="printPaperBtn">\'+(window.__LOCAL_COURSE?L9("Student assessment (PDF)","Évaluation de l\'élève (PDF)"):L9("Print the exam paper","Imprimer la copie d\'examen"))+\'</button>\'+(window.__LOCAL_COURSE?\'<button type="button" id="printBothBtn" class="sec">\'+L9("Student and answer key (PDF)","Élève et corrigé (PDF)")+\'</button>\':"")+\'<button type="button" id="printKeyBtn" class="sec">\'+(window.__LOCAL_COURSE?L9("Answer key (PDF)","Corrigé (PDF)"):L9("Print the answer key","Imprimer le corrigé"))+\'</button>', count=1)  # local: three clearly labelled documents in the exam row
 rep('  $("printPaperBtn").addEventListener("click",function(){var pp=previewParts();if(pp){$("printArea").innerHTML=pp.paper;}else{$("printArea").innerHTML=paper;typesetMath($("printArea"));}window.print();});\n  $("printKeyBtn").addEventListener("click",function(){var pp=previewParts();if(pp){$("printArea").innerHTML=pp.key;}else{$("printArea").innerHTML=key;typesetMath($("printArea"));}window.print();});\n',

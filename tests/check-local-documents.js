@@ -171,9 +171,10 @@ async function bankReady(dom) {
   const rt = ev(dom, "(function(){var v=tSetValue();return {v:!!v,cr:examState.ex.crItems.length,sr:examState.ex.srItems.length};})()");
   ok(rt.v, "dealer: the counts-built set still serializes for the local registry");
   ok(!!d.getElementById("wordBtn"), "docs: Word download still stands in the row (whole preview, as before)");
-  /* hosted flag, asserted so it cannot drift silently */
-  ok(/if\(window\.__LOCAL_COURSE\)key\+=specsTableHtml\(ex\);else paper\+=specsTableHtml\(ex\);/.test(INDEX),
-    "hosted: the student paper still carries the specs table (flagged for Jason, not changed)");
+  /* Jason, later Dec 10, 2026: hosted too. One call site, key only */
+  ok(/\n  key\+=specsTableHtml\(ex\);\n/.test(INDEX) && !/paper\+=specsTableHtml/.test(INDEX) && !/paper\+=specsTableHtml/.test(LOCAL)
+    && (INDEX.match(/specsTableHtml\(ex\)/g) || []).length === 2,
+    "hosted: specs append to the key unconditionally, renderExam the only call site (sheets never carried one)");
 
 
   /* ---- CDLI Assessment Builder landing and course heading ---- */
@@ -211,6 +212,12 @@ async function bankReady(dom) {
     ld.getElementById("pkLang").click(); await sleep(80);
     ok(pk.querySelector(".pktag").textContent === "Review Apps Style Question Banks for Summative Assessments",
       "brand: a language toggle cannot write the hosted tagline back");
+    ok(/reste sur votre ordinateur/.test(ld.getElementById("pkPrivacy").textContent)
+      && /sans noms, sans cours et sans questions/.test(ld.getElementById("pkPrivacy").textContent),
+      "counts: the local statement survives the language toggle, in French");
+    ld.getElementById("pkLang").click(); await sleep(80);
+    ok(ld.getElementById("pkPrivacy").textContent === "Your bank folder stays on your computer: the banks, questions, assessments and codes in it are never uploaded. The page itself sends an anonymous count of visits and feature use, with no names, no courses and no questions in it. No student information is collected.",
+      "counts: and back in English, exactly");
     /* local What's new */
     const wn = ld.getElementById("pkWhatsNew"), panel = ld.getElementById("lfWhatsNew");
     ok(!!panel && panel.hidden && !wn.getAttribute("href"), "whatsnew: local card stands closed, button no longer leaves for hosted releases");
@@ -237,7 +244,30 @@ async function bankReady(dom) {
       && !hd.getElementById("pkFaq").hidden && !hd.getElementById("localCard")
       && /github.com/.test(hd.getElementById("pkWhatsNew").getAttribute("href") || "") && !hd.getElementById("lfWhatsNew"),
       "brand: hosted landing unchanged, identity, picker and accordion all standing");
+    ok(hd.getElementById("pkPrivacy").textContent === "Anonymous usage counts help us see which courses and features are used. No student information is collected.",
+      "counts: the hosted line is unchanged");
     h.window.close();
+  }
+  {
+    /* a real hosted exam: specs off the student paper, once on the key */
+    const hx = await boot("index.html", INDEX, "course=math-9&nostart=1", {});
+    const xd = hx.window.document; await bankReady(hx);
+    ev(hx, "(function(){var C=window.__COURSE;setPreset(C.allUnits?C.allUnits.slice():Object.keys(UNITS).map(Number));startExam();})()");
+    await sleep(300);
+    const pp = ev(hx, "(function(){var p=previewParts();return p?{paper:p.paper,key:p.key}:null;})()");
+    ok(!!pp, "hosted exam: preview splits into paper and key");
+    if (pp) {
+      const n = h => (h.match(/Table of Specifications/g) || []).length;
+      console.log("hosted exam specs: student " + n(pp.paper) + ", key " + n(pp.key));
+      ok(n(pp.paper) === 0, "hosted exam: no table of specifications on the student paper");
+      ok(n(pp.key) === 1 && pp.key.indexOf("Table of Specifications") > pp.key.indexOf("Answer Key"),
+        "hosted exam: the table rides once, at the end of the answer key");
+    }
+    /* a hosted sheet, with and without its key, never carried one */
+    ev(hx, "startSheet();"); await sleep(300);
+    ok(!/Table of Specifications/.test(xd.getElementById("sheetPrev").innerHTML),
+      "hosted sheet: no specs table on the sheet route at all");
+    hx.window.close();
   }
 
   if (process.argv.includes("--pdf")) {

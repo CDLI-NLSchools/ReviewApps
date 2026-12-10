@@ -8907,7 +8907,7 @@ function renderExam(){
   if(!window.__LOCAL_COURSE||ex.srItems.length)key+='<h2 style="font-size:1.05rem;">'+L9("Appendix: Section A worked solutions","Annexe : solutions détaillées de la section A")+'</h2><div class="solAppendix">';
   ex.srItems.forEach(function(it,ix){var q=it.q;key+='<div class="solp"><div class="qline"><b>'+(ix+1)+'.</b> <b>('+"ABCD"[q.correct]+')</b> '+stepHTML(q.solution)+'</div></div>';});
   if(!window.__LOCAL_COURSE||ex.srItems.length)key+='</div>';
-  if(window.__LOCAL_COURSE)key+=specsTableHtml(ex);else paper+=specsTableHtml(ex);
+  key+=specsTableHtml(ex);
   $("printArea").innerHTML=paper;
   $("session").innerHTML='<div class="card"><p>'+(window.__LOCAL_COURSE?tLocalExamReady(ex,lv):(FR9?("Ton "+(single?"test de pratique":"examen de pratique")+" est prêt : "+ex.srItems.length+" questions à réponses choisies et "+ex.crItems.length+" questions à réponses construites, "+lv.total+" points au total. La copie d'examen et le corrigé s'impriment séparément."):("Your "+(single?"practice test":"practice exam")+" is ready: "+ex.srItems.length+" selected-response questions and "+ex.crItems.length+" constructed-response questions, "+lv.total+" marks in total. The exam paper and the answer key print separately.")))+'</p>'
     +(window.__LOCAL_COURSE?tLocalExamNoticeHtml(lv):((T&&T.edited)?'<p class="thinNote">You edited this paper: it now has '+lv.sr+' selected-response marks and '+lv.cr+' constructed-response marks, '+lv.total+' marks in total. The paper, the answer key and the totals all follow the edited set.</p>':((examState.testScope?ex.short:(ex.short||examShortNow(ex)))?'<p class="thinNote">'+(examState.testScope?testShortLine(ex):L9("Heads up: the bank could not fill every exam slot for this selection yet, so this paper runs short of the full blueprint.","Attention : la banque n'a pas encore pu remplir toutes les places de l'examen pour cette sélection, alors cette copie est plus courte que le plan complet."))+'</p>':"")))
@@ -11504,6 +11504,30 @@ if(window.__NOCOURSE){(function(){
     if(lfFaq){lfFaq.hidden=true;lfFaq.style.display="none";lfFaq.setAttribute("aria-hidden","true");}
     var lfPv=document.getElementById("pkPrivacy");
     if(lfPv&&lfPv.parentNode===pk)pk.insertBefore(card,lfPv.nextSibling);else pk.appendChild(card);
+    /* The local counts statement (Jason, Dec 10, 2026), replacing
+       the hosted line, which overclaimed here. Verified in code
+       the same day: a local course id is never in the hosted
+       registry (the boot consults the registry first), so
+       analyticsCourse() returns null and is filtered out of
+       every event; the events a local course can send are the
+       landing page count, whatsnew_click, course_open,
+       teacher_open and resume_accept with no dimensions at all,
+       sheet_generate (practice, key or test), exam_compose
+       (custom, mid or final) on the address-reachable blueprint
+       route, and practice_start (a bare unit number or all,
+       teacher) when a saved set reopens. Online practice is off
+       and the copy-link buttons are not rendered locally, so the
+       practice, help, link-copy and mint events cannot fire for
+       a local bank, and nothing from the folder is uploaded.
+       The picker script rewrites this line on a language toggle,
+       so a second listener, registered after its own, puts the
+       local statement back in the new language. */
+    if(lfPv){
+      var lfPvSay=function(){lfPv.textContent=L("Your bank folder stays on your computer: the banks, questions, assessments and codes in it are never uploaded. The page itself sends an anonymous count of visits and feature use, with no names, no courses and no questions in it. No student information is collected.","Votre dossier de banques reste sur votre ordinateur : les banques, les questions, les évaluations et les codes qu'il contient ne sont jamais téléversés. La page elle-même envoie un compte anonyme des visites et de l'utilisation des fonctions, sans noms, sans cours et sans questions. Aucun renseignement sur les élèves n'est recueilli.");};
+      lfPvSay();
+      var lfLang=document.getElementById("pkLang");
+      if(lfLang)lfLang.addEventListener("click",lfPvSay);
+    }
 
     /* Local What's new: the header button opens the builder's own
        card instead of the hosted releases page. A dot marks it
