@@ -7055,6 +7055,24 @@ rep('$("editHint").hidden=true;}\n    else{prev.setAttribute("contenteditable","
 rep('$("editHint").hidden=true;}\n    else{prev.setAttribute("contenteditable","true");prev.classList.add("editing");$("editBtn").textContent=T9("Done editing","Terminer la modification");$("editHint").hidden=false;setHandles(prev);prev.focus();',
     '$("editHint").hidden=true;tEditDoneWarn(prev);}\n    else{prev.setAttribute("contenteditable","true");prev.classList.add("editing");$("editBtn").textContent=T9("Done editing","Terminer la modification");$("editHint").hidden=false;setHandles(prev);tEditSnapshot(prev);prev.focus();', count=1)  # sheet editor
 
+# ---------- specifications footer with the key (Dec 10, 2026) ----------
+# Decision-sheet item 26, approved by Jason in the Pile B batch:
+# the table of specifications already rides with the answer key
+# (item 33), but the hosted student paper still ended with the
+# blueprint sentence and its Level 3 total. One rule everywhere:
+# a student paper carries only its own Section A, Section B and
+# total marks, exactly as the local paper already did. The hosted
+# blueprint sentence, unedited and edited forms, moves to the
+# answer key directly before the table. The edited form gains the
+# French it never had on the student paper. Local keys gain no
+# blueprint claim: a teacher's counts are not a table of
+# specifications. Word and Google Docs copy the same paper and key
+# strings, so they follow; Brightspace exports questions only.
+rep('  paper+=\'<p style="font-size:.85rem;color:#555;">\'+(window.__LOCAL_COURSE?L9("Section A: "+lv.sr+" marks. Section B: "+lv.cr+" marks. Total: "+lv.total+" marks.","Section A : "+lv.sr+" points. Section B : "+lv.cr+" points. Total : "+lv.total+" points."):((T&&T.edited)?("This paper was edited from the blueprint: selected response "+lv.sr+" marks, constructed response "+lv.cr+" marks, of which Level 3 carries "+lv.l3+" marks."):(FR9?("Construit selon les tableaux de spécifications 2026-2027, aussi fidèlement que la banque de questions le permet : réponses choisies "+lv.sr+" points, réponses construites "+lv.cr+" points, dont le niveau 3 vaut "+lv.l3+" points."):("Built to the 2026-2027 tables of specifications as closely as the question bank allows: selected response "+lv.sr+" marks, constructed response "+lv.cr+" marks, of which Level 3 carries "+lv.l3+" marks."))))+\'</p>\';',
+    '  paper+=\'<p style="font-size:.85rem;color:#555;">\'+L9("Section A: "+lv.sr+" marks. Section B: "+lv.cr+" marks. Total: "+lv.total+" marks.","Section A : "+lv.sr+" points. Section B : "+lv.cr+" points. Total : "+lv.total+" points.")+\'</p>\';', count=1)  # student paper: its own totals only, hosted and local
+rep('  key+=specsTableHtml(ex);\n',
+    '  if(!window.__LOCAL_COURSE)key+=\'<p style="font-size:.85rem;color:#555;">\'+((T&&T.edited)?L9("This paper was edited from the blueprint: selected response "+lv.sr+" marks, constructed response "+lv.cr+" marks, of which Level 3 carries "+lv.l3+" marks.","Cette copie a été modifiée à partir du plan : réponses choisies "+lv.sr+" points, réponses construites "+lv.cr+" points, dont le niveau 3 vaut "+lv.l3+" points."):L9("Built to the 2026-2027 tables of specifications as closely as the question bank allows: selected response "+lv.sr+" marks, constructed response "+lv.cr+" marks, of which Level 3 carries "+lv.l3+" marks.","Construit selon les tableaux de spécifications 2026-2027, aussi fidèlement que la banque de questions le permet : réponses choisies "+lv.sr+" points, réponses construites "+lv.cr+" points, dont le niveau 3 vaut "+lv.l3+" points."))+\'</p>\';' + '\n  key+=specsTableHtml(ex);\n', count=1)  # blueprint sentence with the table, on the key
+
 # ---------- figkit: the shell diagram kit (Dec 10, 2026) ----------
 # snippets/figkit.js.txt (figSVG envelope, figEsc, figText and the
 # line/arrow/rect/dot/circle/poly/arc/dimension primitives, plus
