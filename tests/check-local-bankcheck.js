@@ -25,7 +25,11 @@
       sheet titles say what they should, the resume banner speaks
       assessment, and a stored online set is never offered at
       local boot.
-   3. A deliberately broken bank: short choices, duplicate
+   3. A deliberately broken bank: a choice count that changes
+      between deals and one under two (Jason, Dec 10, 2026: how
+      many choices is the bank's own design, so steady true/false,
+      three and five choice entries beside them must come back
+      with no listing at all), duplicate
       choices, a key among no choices, a throwing generator, a
       fixed entry, an unknown indicator, a wrong registration key,
       2/6 beside the keyed 1/3 as needs-your-eye rather than a
@@ -174,9 +178,25 @@ E("c-words",2,["2.1"],2,"sr",function(){
 const BROKEN_BANK = `
 window.__BANK_CRMARKS={"b-typo":3,"b-fixed":2};
 window.__BANK_BIMODAL={"b-fixed":"a"};
-E("b-short",1,["1.1"],1,"sr",function(){
+E("b-vary",1,["1.1"],1,"sr",function(){
+  var n=ri(5,40),collide=ri(0,1);
+  return mcq("What is "+n+" + 0?",String(n),[String(collide?n:n+3),String(n+1),String(n+2)],"It is "+n+".");
+});
+E("b-few",1,["1.1"],1,"sr",function(){
   var n=ri(5,40);
-  return mcq("What is "+n+" + 0?",String(n),[String(n),String(n+1),String(n+2)],"It is "+n+".");
+  return {prompt:"What is "+n+" + 0?",type:"mc",options:[String(n)],correct:0,solution:"It is "+n+"."};
+});
+E("b-tf",1,["1.1"],1,"sr",function(){
+  var n=ri(3,40),t=ri(0,1);
+  return {prompt:"True or false: "+n+" + 1 is "+(t?n+1:n+2)+".",type:"mc",options:["True","False"],correct:t?0:1,solution:n+" + 1 is "+(n+1)+"."};
+});
+E("b-three",1,["1.2"],1,"sr",function(){
+  var n=ri(3,40);
+  return mcq("What is "+n+" + 1?",String(n+1),[String(n),String(n+2)],"It is "+(n+1)+".");
+});
+E("b-five",1,["1.2"],1,"sr",function(){
+  var n=ri(3,40);
+  return mcq("What is "+n+" + 2?",String(n+2),[String(n),String(n+1),String(n+3),String(n+4)],"It is "+(n+2)+".");
 });
 E("b-dup",1,["1.1"],1,"sr",function(){
   var n=ri(5,40);
@@ -462,7 +482,14 @@ E("x-words",2,["2.1"],1,"sr",function(){
   console.log("  bank: " + broken.bankIssues.map((i) => i.severity + "/" + i.code + "x" + i.count).join(" "));
   const byId = {}; broken.entries.forEach((r) => { (byId[r.id] = byId[r.id] || []).push(r); });
   const has = (id, code, sev) => (byId[id] || []).some((r) => r.issues.some((i) => i.code === code && (!sev || i.severity === sev)));
-  ok(has("b-short", "optcount", "fault"), "broken: colliding distractors deal three choices, a fault");
+  ok(has("b-vary", "optcount", "fault"), "broken: a collision on some numbers changes the choice count between deals, a fault");
+  const vary = byId["b-vary"][0].issues.find((i) => i.code === "optcount");
+  ok(vary && /3 choices on \d+ deals, 4 choices on \d+ deals/.test(vary.label) && /bank's own design/.test(vary.label),
+    "broken: the varying-count fault names both counts and says a steady count is the bank's design");
+  ok(has("b-few", "optfew", "fault"), "broken: fewer than two choices is not a choice");
+  ["b-tf", "b-three", "b-five"].forEach((id) =>
+    ok(byId[id] && byId[id][0].issues.length === 0,
+      "design: " + id + " deals a steady non-four count and earns no listing at all"));
   ok(has("b-dup", "dupoption", "fault"), "broken: duplicate rendered choices");
   ok(has("b-badkey", "badkey", "fault"), "broken: the key is among no choices");
   ok(has("b-throws", "throws", "fault") && byId["b-throws"][0].ok === 0, "broken: a throwing generator, every deal counted");

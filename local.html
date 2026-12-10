@@ -9109,8 +9109,8 @@ function renderExam(){
   if(s.timer){var tc=document.createElement("div");tc.className="timerbar";tc.id="examTimer";var _card=$("session").querySelector(".card");if(_card)_card.insertBefore(tc,_card.firstChild);var _t0=examState.t0;var _tick=function(){var sec=Math.floor((Date.now()-_t0)/1000);var mm=Math.floor(sec/60),ss=sec%60;tc.textContent=FR9?("Temps écoulé : "+mm+":"+(ss<10?"0":"")+ss+"  \u00B7  "+((window.__COURSE&&window.__COURSE.timerNote)?("L'examen réel accorde "+window.__COURSE.timerNote+". Ce minuteur est seulement un guide."):"Ce minuteur est seulement un guide.")):("Time so far: "+mm+":"+(ss<10?"0":"")+ss+" \u00B7 "+((window.__COURSE&&window.__COURSE.timerNote)?("The real exam allows "+window.__COURSE.timerNote+". This timer is just a guide."):"This timer is just a guide.")+"");};_tick();window._examTimerInt=setInterval(_tick,1000);}
   if($("editExamBtn"))$("editExamBtn").addEventListener("click",function(){
     var prev=$("sheetPrev"),on=prev.getAttribute("contenteditable")==="true";
-    if(on){prev.removeAttribute("contenteditable");prev.classList.remove("editing");$("editExamBtn").textContent=window.__LOCAL_COURSE?T9("Edit the assessment","Modifier l'évaluation"):T9("Edit the exam","Modifier l'examen");$("editHint").hidden=true;}
-    else{prev.setAttribute("contenteditable","true");prev.classList.add("editing");$("editExamBtn").textContent=T9("Done editing","Terminer la modification");$("editHint").hidden=false;setHandles(prev);prev.focus();if(T&&T.view==="exam"){T.textEdited=true;tPanelPause("tExamPanel");}}
+    if(on){prev.removeAttribute("contenteditable");prev.classList.remove("editing");$("editExamBtn").textContent=window.__LOCAL_COURSE?T9("Edit the assessment","Modifier l'évaluation"):T9("Edit the exam","Modifier l'examen");$("editHint").hidden=true;tEditDoneWarn(prev);}
+    else{prev.setAttribute("contenteditable","true");prev.classList.add("editing");$("editExamBtn").textContent=T9("Done editing","Terminer la modification");$("editHint").hidden=false;setHandles(prev);tEditSnapshot(prev);prev.focus();if(T&&T.view==="exam"){T.textEdited=true;tPanelPause("tExamPanel");}}
   });
   $("wordBtn").addEventListener("click",function(){downloadWordFile($("copyStatus"));});
   var _cdb=$("copyDocsBtn");if(_cdb)_cdb.addEventListener("click",function(){copyFrom($("sheetPrev"),"docs",$("copyStatus"));});
@@ -9205,8 +9205,8 @@ function renderSheet(){
   typesetMath($("sheetPrev"));typesetMath($("printArea"));if($("tSheetPanel"))typesetMath($("tSheetPanel"));
   if($("editBtn"))$("editBtn").addEventListener("click",function(){
     var prev=$("sheetPrev"),on=prev.getAttribute("contenteditable")==="true";
-    if(on){prev.removeAttribute("contenteditable");prev.classList.remove("editing");$("editBtn").textContent=T9("Edit the sheet","Modifier la feuille");$("editHint").hidden=true;}
-    else{prev.setAttribute("contenteditable","true");prev.classList.add("editing");$("editBtn").textContent=T9("Done editing","Terminer la modification");$("editHint").hidden=false;setHandles(prev);prev.focus();if(T&&T.view==="sheet"){T.textEdited=true;tPanelPause("tSheetPanel");}}
+    if(on){prev.removeAttribute("contenteditable");prev.classList.remove("editing");$("editBtn").textContent=T9("Edit the sheet","Modifier la feuille");$("editHint").hidden=true;tEditDoneWarn(prev);}
+    else{prev.setAttribute("contenteditable","true");prev.classList.add("editing");$("editBtn").textContent=T9("Done editing","Terminer la modification");$("editHint").hidden=false;setHandles(prev);tEditSnapshot(prev);prev.focus();if(T&&T.view==="sheet"){T.textEdited=true;tPanelPause("tSheetPanel");}}
   });
   $("wordBtn").addEventListener("click",function(){downloadWordFile($("copyStatus"));});
   var _cdb=$("copyDocsBtn");if(_cdb)_cdb.addEventListener("click",function(){copyFrom($("sheetPrev"),"docs",$("copyStatus"));});
@@ -9221,6 +9221,43 @@ function renderSheet(){
 function wsBox(h){
   if(!(h>0))return "";
   return '<div class="ws wsbox" style="height:'+h+'px"><div class="wshandle" contenteditable="false"><span></span></div></div>';
+}
+/* A reminder when typed editing ends (Jason, Dec 10, 2026: "If
+   there are any on-screen edits, another warning when they're done
+   editing might be ok"). The edit hint already warns before typing;
+   this one speaks at Done editing, only when the copy actually
+   changed. Detection is a snapshot of the preview taken as editing
+   opens, compared as it closes, so typing, deleting a question and
+   dragging an answer box taller (an explicit style height) all
+   count, and merely opening and closing the editor does not. The
+   standing textEdited flag cannot do this: it is set on entering
+   edit mode, edits or not. Not a block and not at save time: one
+   dismissible note, replaced rather than stacked if a later editing
+   session changes the copy again, and silent when a session changes
+   nothing. Chrome, so T9: the paper stays in the bank's language,
+   the reminder follows the teacher. */
+function tEditSnapshot(prev){if(prev)prev._editBefore=prev.innerHTML;}
+function tEditDoneWarn(prev){
+  if(!prev||prev._editBefore==null)return;
+  var changed=prev.innerHTML!==prev._editBefore;
+  prev._editBefore=null;
+  if(!changed)return;
+  var old=document.getElementById("editDoneWarn");if(old)old.remove();
+  var w=document.createElement("p");
+  w.className="thinNote";w.id="editDoneWarn";w.setAttribute("role","status");
+  w.textContent=window.__LOCAL_COURSE
+    ?T9("You changed this copy directly on screen. Those typed changes are in this copy only: they do not change the bank files, and saving or reopening brings back the questions as the bank dealt them. Print or download this copy before saving or leaving this page.",
+        "Vous avez changé cette copie directement à l'écran. Ces changements tapés sont dans cette copie seulement : ils ne changent pas les fichiers de banque, et enregistrer ou rouvrir ramène les questions telles que la banque les a distribuées. Imprimez ou téléchargez cette copie avant d'enregistrer ou de quitter cette page.")
+    :T9("You changed this copy directly on screen. Those typed changes are in this copy only: they do not change the question bank, and no set link, code, reopening or resume carries them. Print, copy or download this copy before leaving this page.",
+        "Vous avez changé cette copie directement à l'écran. Ces changements tapés sont dans cette copie seulement : ils ne changent pas la banque de questions, et aucun lien, code, réouverture ou reprise ne les porte. Imprimez, copiez ou téléchargez cette copie avant de quitter cette page.");
+  var b=document.createElement("button");
+  b.type="button";b.className="alt";b.style.marginLeft="10px";
+  b.textContent=T9("Dismiss","Masquer");
+  b.addEventListener("click",function(){w.remove();});
+  w.appendChild(b);
+  var hint=document.getElementById("editHint");
+  if(hint&&hint.parentNode)hint.parentNode.insertBefore(w,hint.nextSibling);
+  else if(prev.parentNode)prev.parentNode.insertBefore(w,prev);
 }
 function setHandles(root){
   if(!root||!root.querySelectorAll)return;
@@ -11895,7 +11932,7 @@ if(window.__NOCOURSE){(function(){
   }
   function chkEntryState(e,ctx){
     return {e:e,ctx:ctx,deals:0,ok:0,types:{},issues:[],signatures:{},distinct:0,
-      sigCapped:false,mcDeals:0,stripTypes:{},stripSamples:0,stripWordy:0,stripWordyEx:"",katexSeen:{},katexChecked:0,chunk:0};
+      sigCapped:false,mcDeals:0,optCounts:{},optCountEx:{},stripTypes:{},stripSamples:0,stripWordy:0,stripWordyEx:"",katexSeen:{},katexChecked:0,chunk:0};
   }
   function chkScanText(st,q,key,field,text){
     if(typeof text!=="string"||!text)return;
@@ -11960,9 +11997,22 @@ if(window.__NOCOURSE){(function(){
       if(!opts){
         chkHit(st.issues,"fault","nooptions",L("multiple choice with no list of choices","choix multiple sans liste de choix"),promptEx);
       }else{
-        if(opts.length!==4)
-          chkHit(st.issues,"fault","optcount",L("multiple choice did not deal four choices (a short list usually means two choices collided and one was dropped)","le choix multiple n'a pas distribué quatre choix (une liste courte veut habituellement dire que deux choix se sont heurtés et qu'un a été retiré)"),
+        /* How many choices is the bank's own design (Jason, Dec 10,
+           2026: "Don't count four choices as a fault - these banks
+           may not be built like that, and that's ok"). A consistent
+           two (true/false), three or five earns no listing at all.
+           What stays mechanical: fewer than two choices is not a
+           choice, and a count that changes between deals of the
+           same question (finished in chkEntryFinish) usually means
+           two choices collided on some numbers and one was dropped. */
+        if(opts.length<2)
+          chkHit(st.issues,"fault","optfew",L("multiple choice dealt fewer than two choices, so there is nothing to choose between","le choix multiple a distribué moins de deux choix, alors il n'y a rien entre quoi choisir"),
             promptEx+" | "+opts.length+L(" choices: "," choix : ")+opts.map(function(o){return chkPlain(o,60);}).join(" / "));
+        else{
+          st.optCounts[opts.length]=(st.optCounts[opts.length]||0)+1;
+          if(!st.optCountEx[opts.length])
+            st.optCountEx[opts.length]=promptEx+" | "+opts.length+L(" choices: "," choix : ")+opts.map(function(o){return chkPlain(o,60);}).join(" / ");
+        }
         opts.forEach(function(o){
           if(typeof o!=="string"||!String(o).trim())
             chkHit(st.issues,"fault","emptyoption",L("an empty answer choice","un choix de réponse vide"),promptEx);
@@ -12080,6 +12130,12 @@ if(window.__NOCOURSE){(function(){
     if(st.ok>=50&&st.distinct<=1)
       chkHit(st.issues,"eye","fixed",L("only one distinct version in every deal: right for fixed material, worth knowing before it goes into a Brightspace pool or a second sitting","une seule version distincte à chaque distribution : correct pour du matériel fixe, bon à savoir avant une banque Brightspace ou une deuxième séance"),
         st.ok+L(" deals, "," distributions, ")+st.distinct+L(" distinct"," distincte"));
+    var _oc=Object.keys(st.optCounts).map(Number).sort(function(a,b){return a-b;});
+    if(_oc.length>1){
+      var _it=chkHit(st.issues,"fault","optcount",L("the number of choices changes between deals of this question ("+_oc.map(function(n){return n+" choices on "+st.optCounts[n]+" deals";}).join(", ")+"), which usually means two choices collided on some numbers and one was dropped. A steady two, three or five would be fine: how many choices is the bank's own design","le nombre de choix change d'une distribution à l'autre de cette question ("+_oc.map(function(n){return n+" choix sur "+st.optCounts[n]+" distributions";}).join(", ")+"), ce qui veut habituellement dire que deux choix se sont heurtés pour certains nombres et qu'un a été retiré. Un nombre stable de deux, trois ou cinq serait correct : le nombre de choix appartient au design de la banque"),
+        _oc.map(function(n){return st.optCountEx[n];}).join("  ||  "));
+      _it.count=st.mcDeals;
+    }
     var cls=(typeof bimodalClass==="function")?bimodalClass(e):null;
     if(cls&&st.deals>0&&!st.mcDeals)
       chkHit(st.issues,"fault","bimodalnomc",L("registered dual-form, but it never dealt as multiple choice, so there are no choices to take off","enregistrée en double forme, mais elle ne s'est jamais distribuée en choix multiple, alors il n'y a aucun choix à retirer"),
@@ -12401,9 +12457,11 @@ if(window.__NOCOURSE){(function(){
      Convention: any change a local teacher would notice adds a
      line here, newest first, dated, in plain words, and bumps
      LF_WN_LATEST so the dot shows again. Only what shipped. */
-  var LF_WN_LATEST="2026-12-10d";
+  var LF_WN_LATEST="2026-12-10e";
   var LF_WHATS_NEW=[
     {date:"December 10, 2026",dateFr:"10 décembre 2026",items:[
+      ["Check this bank no longer expects four choices. True/false questions and steady three or five choice questions are your bank's own design and pass without a word; the check still catches a question that deals fewer than two choices, or one whose number of choices changes between versions, which usually means two choices collided. And when you finish typing changes directly on an assessment or sheet, a short reminder now says those changes live in that copy only, so you can print or download it before saving or leaving.",
+       "Vérifier cette banque n'attend plus quatre choix. Les questions vrai ou faux et les questions stables à trois ou cinq choix appartiennent au design de votre banque et passent sans un mot; la vérification attrape encore une question qui distribue moins de deux choix, ou une dont le nombre de choix change d'une version à l'autre, ce qui veut habituellement dire que deux choix se sont heurtés. Et quand vous terminez de taper des changements directement sur une évaluation ou une feuille, un court rappel dit maintenant que ces changements vivent dans cette copie seulement, pour que vous puissiez l'imprimer ou la télécharger avant d'enregistrer ou de partir."],
       ["The builder now speaks your language. A Français or English button beside All courses switches everything on screen, the builder, the question editing panels, the registry and the bank check, while the paper, the answer key and the Brightspace package stay in the bank's own language. The set on screen carries across the switch, typed changes included. The landing page switches live too, folder and all, the manifest helper can now mark a bank as French, and the folder README comes in the language the page is in.",
        "Le créateur parle maintenant votre langue. Un bouton Français ou English à côté de Tous les cours change tout ce qui est à l'écran, le créateur, les panneaux de modification des questions, le registre et la vérification de la banque, pendant que la copie, le corrigé et l'ensemble Brightspace restent dans la langue de la banque. L'ensemble à l'écran traverse le changement, changements tapés compris. La page d'accueil change en direct aussi, dossier et tout, l'assistant de manifeste peut maintenant marquer une banque comme française, et le README du dossier vient dans la langue de la page."],
       ["Prior knowledge and enrichment are never used to fill a count. They stay out of every automatic assessment unless you select prior knowledge with its switch, or pick a question yourself from the bank, where both are marked. A thin selection deals short and says so instead of reaching for them, and the table of specifications shows them in their own columns, never inside the level totals.",

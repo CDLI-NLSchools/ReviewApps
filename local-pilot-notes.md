@@ -916,7 +916,9 @@ which gain the warning and their French; one CHANGELOG line).
   signatures with the figure hashed in and options sorted), plus
   gate-mathspan's tag-in-math reading and a capped KaTeX sample of
   distinct expressions. Faults are mechanical and certain: throws,
-  missing question or solution, not four choices, a key among no
+  missing question or solution, fewer than two choices or a choice
+  count that changes between deals (see the afternoon rulings
+  below; a steady non-four count is bank design), a key among no
   choices, duplicate or empty choices, a non-finite numeric answer
   or tolerance, no accepted written answers, NaN or [object ...] in
   text, broken values in a diagram, a tag in a math span, math the
@@ -1126,3 +1128,34 @@ metadata, and raw exception messages. The pool title "Question
 n" reads the same in both languages. Gate:
 tests/check-local-french-chrome.js (the four-way matrix, the
 toggle carry, the live landing, hosted control both ways).
+
+## Choice counts and the Done reminder (Dec 10, 2026, afternoon)
+
+Jason's two parked calls, ruled and built the same afternoon.
+
+Check this bank does not expect four choices: "Don't count four
+choices as a fault - these banks may not be built like that, and
+that's ok." A consistent two (true/false), three or five earns no
+listing at all, not even needs-your-eye. What stays mechanical:
+fewer than two choices (optfew, per deal), and a count that
+changes between deals of the same question (optcount, finished in
+chkEntryFinish, both counts and their deal totals named, an
+example of each), which usually means two choices collided on
+some numbers and mcq dropped one. The broken-bank fixture carries
+steady true/false, three and five choice entries that must come
+back clean beside the varying and under-two faults.
+
+Typed editing reminds at Done: "If there are any on-screen edits,
+another warning when they're done editing might be ok." Detection
+is a snapshot of the preview taken as editing opens
+(tEditSnapshot, after setHandles) and compared at Done
+(tEditDoneWarn), because T.textEdited is set on entering edit
+mode whether anything changed or not. Typing, deleting a
+question and dragging an answer box (the explicit style height)
+all change the snapshot; opening and closing untouched does not.
+One dismissible thinNote after the edit hint, replaced rather
+than stacked, silent when a later session changes nothing, no
+save-time block. Both shared editors, so local assessment,
+hosted exam and both sheets, words per surface (bank files and
+saving locally; links, codes and resume hosted), chrome T9 in
+both languages. Gate: tests/check-edit-done-warning.js.

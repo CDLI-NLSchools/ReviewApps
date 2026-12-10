@@ -9066,8 +9066,8 @@ function renderExam(){
   if(s.timer){var tc=document.createElement("div");tc.className="timerbar";tc.id="examTimer";var _card=$("session").querySelector(".card");if(_card)_card.insertBefore(tc,_card.firstChild);var _t0=examState.t0;var _tick=function(){var sec=Math.floor((Date.now()-_t0)/1000);var mm=Math.floor(sec/60),ss=sec%60;tc.textContent=FR9?("Temps écoulé : "+mm+":"+(ss<10?"0":"")+ss+"  \u00B7  "+((window.__COURSE&&window.__COURSE.timerNote)?("L'examen réel accorde "+window.__COURSE.timerNote+". Ce minuteur est seulement un guide."):"Ce minuteur est seulement un guide.")):("Time so far: "+mm+":"+(ss<10?"0":"")+ss+" \u00B7 "+((window.__COURSE&&window.__COURSE.timerNote)?("The real exam allows "+window.__COURSE.timerNote+". This timer is just a guide."):"This timer is just a guide.")+"");};_tick();window._examTimerInt=setInterval(_tick,1000);}
   if($("editExamBtn"))$("editExamBtn").addEventListener("click",function(){
     var prev=$("sheetPrev"),on=prev.getAttribute("contenteditable")==="true";
-    if(on){prev.removeAttribute("contenteditable");prev.classList.remove("editing");$("editExamBtn").textContent=window.__LOCAL_COURSE?T9("Edit the assessment","Modifier l'évaluation"):T9("Edit the exam","Modifier l'examen");$("editHint").hidden=true;}
-    else{prev.setAttribute("contenteditable","true");prev.classList.add("editing");$("editExamBtn").textContent=T9("Done editing","Terminer la modification");$("editHint").hidden=false;setHandles(prev);prev.focus();if(T&&T.view==="exam"){T.textEdited=true;tPanelPause("tExamPanel");}}
+    if(on){prev.removeAttribute("contenteditable");prev.classList.remove("editing");$("editExamBtn").textContent=window.__LOCAL_COURSE?T9("Edit the assessment","Modifier l'évaluation"):T9("Edit the exam","Modifier l'examen");$("editHint").hidden=true;tEditDoneWarn(prev);}
+    else{prev.setAttribute("contenteditable","true");prev.classList.add("editing");$("editExamBtn").textContent=T9("Done editing","Terminer la modification");$("editHint").hidden=false;setHandles(prev);tEditSnapshot(prev);prev.focus();if(T&&T.view==="exam"){T.textEdited=true;tPanelPause("tExamPanel");}}
   });
   $("wordBtn").addEventListener("click",function(){downloadWordFile($("copyStatus"));});
   var _cdb=$("copyDocsBtn");if(_cdb)_cdb.addEventListener("click",function(){copyFrom($("sheetPrev"),"docs",$("copyStatus"));});
@@ -9162,8 +9162,8 @@ function renderSheet(){
   typesetMath($("sheetPrev"));typesetMath($("printArea"));if($("tSheetPanel"))typesetMath($("tSheetPanel"));
   if($("editBtn"))$("editBtn").addEventListener("click",function(){
     var prev=$("sheetPrev"),on=prev.getAttribute("contenteditable")==="true";
-    if(on){prev.removeAttribute("contenteditable");prev.classList.remove("editing");$("editBtn").textContent=T9("Edit the sheet","Modifier la feuille");$("editHint").hidden=true;}
-    else{prev.setAttribute("contenteditable","true");prev.classList.add("editing");$("editBtn").textContent=T9("Done editing","Terminer la modification");$("editHint").hidden=false;setHandles(prev);prev.focus();if(T&&T.view==="sheet"){T.textEdited=true;tPanelPause("tSheetPanel");}}
+    if(on){prev.removeAttribute("contenteditable");prev.classList.remove("editing");$("editBtn").textContent=T9("Edit the sheet","Modifier la feuille");$("editHint").hidden=true;tEditDoneWarn(prev);}
+    else{prev.setAttribute("contenteditable","true");prev.classList.add("editing");$("editBtn").textContent=T9("Done editing","Terminer la modification");$("editHint").hidden=false;setHandles(prev);tEditSnapshot(prev);prev.focus();if(T&&T.view==="sheet"){T.textEdited=true;tPanelPause("tSheetPanel");}}
   });
   $("wordBtn").addEventListener("click",function(){downloadWordFile($("copyStatus"));});
   var _cdb=$("copyDocsBtn");if(_cdb)_cdb.addEventListener("click",function(){copyFrom($("sheetPrev"),"docs",$("copyStatus"));});
@@ -9178,6 +9178,43 @@ function renderSheet(){
 function wsBox(h){
   if(!(h>0))return "";
   return '<div class="ws wsbox" style="height:'+h+'px"><div class="wshandle" contenteditable="false"><span></span></div></div>';
+}
+/* A reminder when typed editing ends (Jason, Dec 10, 2026: "If
+   there are any on-screen edits, another warning when they're done
+   editing might be ok"). The edit hint already warns before typing;
+   this one speaks at Done editing, only when the copy actually
+   changed. Detection is a snapshot of the preview taken as editing
+   opens, compared as it closes, so typing, deleting a question and
+   dragging an answer box taller (an explicit style height) all
+   count, and merely opening and closing the editor does not. The
+   standing textEdited flag cannot do this: it is set on entering
+   edit mode, edits or not. Not a block and not at save time: one
+   dismissible note, replaced rather than stacked if a later editing
+   session changes the copy again, and silent when a session changes
+   nothing. Chrome, so T9: the paper stays in the bank's language,
+   the reminder follows the teacher. */
+function tEditSnapshot(prev){if(prev)prev._editBefore=prev.innerHTML;}
+function tEditDoneWarn(prev){
+  if(!prev||prev._editBefore==null)return;
+  var changed=prev.innerHTML!==prev._editBefore;
+  prev._editBefore=null;
+  if(!changed)return;
+  var old=document.getElementById("editDoneWarn");if(old)old.remove();
+  var w=document.createElement("p");
+  w.className="thinNote";w.id="editDoneWarn";w.setAttribute("role","status");
+  w.textContent=window.__LOCAL_COURSE
+    ?T9("You changed this copy directly on screen. Those typed changes are in this copy only: they do not change the bank files, and saving or reopening brings back the questions as the bank dealt them. Print or download this copy before saving or leaving this page.",
+        "Vous avez changé cette copie directement à l'écran. Ces changements tapés sont dans cette copie seulement : ils ne changent pas les fichiers de banque, et enregistrer ou rouvrir ramène les questions telles que la banque les a distribuées. Imprimez ou téléchargez cette copie avant d'enregistrer ou de quitter cette page.")
+    :T9("You changed this copy directly on screen. Those typed changes are in this copy only: they do not change the question bank, and no set link, code, reopening or resume carries them. Print, copy or download this copy before leaving this page.",
+        "Vous avez changé cette copie directement à l'écran. Ces changements tapés sont dans cette copie seulement : ils ne changent pas la banque de questions, et aucun lien, code, réouverture ou reprise ne les porte. Imprimez, copiez ou téléchargez cette copie avant de quitter cette page.");
+  var b=document.createElement("button");
+  b.type="button";b.className="alt";b.style.marginLeft="10px";
+  b.textContent=T9("Dismiss","Masquer");
+  b.addEventListener("click",function(){w.remove();});
+  w.appendChild(b);
+  var hint=document.getElementById("editHint");
+  if(hint&&hint.parentNode)hint.parentNode.insertBefore(w,hint.nextSibling);
+  else if(prev.parentNode)prev.parentNode.insertBefore(w,prev);
 }
 function setHandles(root){
   if(!root||!root.querySelectorAll)return;

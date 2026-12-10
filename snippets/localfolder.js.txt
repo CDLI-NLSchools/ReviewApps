@@ -790,7 +790,7 @@
   }
   function chkEntryState(e,ctx){
     return {e:e,ctx:ctx,deals:0,ok:0,types:{},issues:[],signatures:{},distinct:0,
-      sigCapped:false,mcDeals:0,stripTypes:{},stripSamples:0,stripWordy:0,stripWordyEx:"",katexSeen:{},katexChecked:0,chunk:0};
+      sigCapped:false,mcDeals:0,optCounts:{},optCountEx:{},stripTypes:{},stripSamples:0,stripWordy:0,stripWordyEx:"",katexSeen:{},katexChecked:0,chunk:0};
   }
   function chkScanText(st,q,key,field,text){
     if(typeof text!=="string"||!text)return;
@@ -855,9 +855,22 @@
       if(!opts){
         chkHit(st.issues,"fault","nooptions",L("multiple choice with no list of choices","choix multiple sans liste de choix"),promptEx);
       }else{
-        if(opts.length!==4)
-          chkHit(st.issues,"fault","optcount",L("multiple choice did not deal four choices (a short list usually means two choices collided and one was dropped)","le choix multiple n'a pas distribué quatre choix (une liste courte veut habituellement dire que deux choix se sont heurtés et qu'un a été retiré)"),
+        /* How many choices is the bank's own design (Jason, Dec 10,
+           2026: "Don't count four choices as a fault - these banks
+           may not be built like that, and that's ok"). A consistent
+           two (true/false), three or five earns no listing at all.
+           What stays mechanical: fewer than two choices is not a
+           choice, and a count that changes between deals of the
+           same question (finished in chkEntryFinish) usually means
+           two choices collided on some numbers and one was dropped. */
+        if(opts.length<2)
+          chkHit(st.issues,"fault","optfew",L("multiple choice dealt fewer than two choices, so there is nothing to choose between","le choix multiple a distribué moins de deux choix, alors il n'y a rien entre quoi choisir"),
             promptEx+" | "+opts.length+L(" choices: "," choix : ")+opts.map(function(o){return chkPlain(o,60);}).join(" / "));
+        else{
+          st.optCounts[opts.length]=(st.optCounts[opts.length]||0)+1;
+          if(!st.optCountEx[opts.length])
+            st.optCountEx[opts.length]=promptEx+" | "+opts.length+L(" choices: "," choix : ")+opts.map(function(o){return chkPlain(o,60);}).join(" / ");
+        }
         opts.forEach(function(o){
           if(typeof o!=="string"||!String(o).trim())
             chkHit(st.issues,"fault","emptyoption",L("an empty answer choice","un choix de réponse vide"),promptEx);
@@ -975,6 +988,12 @@
     if(st.ok>=50&&st.distinct<=1)
       chkHit(st.issues,"eye","fixed",L("only one distinct version in every deal: right for fixed material, worth knowing before it goes into a Brightspace pool or a second sitting","une seule version distincte à chaque distribution : correct pour du matériel fixe, bon à savoir avant une banque Brightspace ou une deuxième séance"),
         st.ok+L(" deals, "," distributions, ")+st.distinct+L(" distinct"," distincte"));
+    var _oc=Object.keys(st.optCounts).map(Number).sort(function(a,b){return a-b;});
+    if(_oc.length>1){
+      var _it=chkHit(st.issues,"fault","optcount",L("the number of choices changes between deals of this question ("+_oc.map(function(n){return n+" choices on "+st.optCounts[n]+" deals";}).join(", ")+"), which usually means two choices collided on some numbers and one was dropped. A steady two, three or five would be fine: how many choices is the bank's own design","le nombre de choix change d'une distribution à l'autre de cette question ("+_oc.map(function(n){return n+" choix sur "+st.optCounts[n]+" distributions";}).join(", ")+"), ce qui veut habituellement dire que deux choix se sont heurtés pour certains nombres et qu'un a été retiré. Un nombre stable de deux, trois ou cinq serait correct : le nombre de choix appartient au design de la banque"),
+        _oc.map(function(n){return st.optCountEx[n];}).join("  ||  "));
+      _it.count=st.mcDeals;
+    }
     var cls=(typeof bimodalClass==="function")?bimodalClass(e):null;
     if(cls&&st.deals>0&&!st.mcDeals)
       chkHit(st.issues,"fault","bimodalnomc",L("registered dual-form, but it never dealt as multiple choice, so there are no choices to take off","enregistrée en double forme, mais elle ne s'est jamais distribuée en choix multiple, alors il n'y a aucun choix à retirer"),
@@ -1296,9 +1315,11 @@
      Convention: any change a local teacher would notice adds a
      line here, newest first, dated, in plain words, and bumps
      LF_WN_LATEST so the dot shows again. Only what shipped. */
-  var LF_WN_LATEST="2026-12-10d";
+  var LF_WN_LATEST="2026-12-10e";
   var LF_WHATS_NEW=[
     {date:"December 10, 2026",dateFr:"10 décembre 2026",items:[
+      ["Check this bank no longer expects four choices. True/false questions and steady three or five choice questions are your bank's own design and pass without a word; the check still catches a question that deals fewer than two choices, or one whose number of choices changes between versions, which usually means two choices collided. And when you finish typing changes directly on an assessment or sheet, a short reminder now says those changes live in that copy only, so you can print or download it before saving or leaving.",
+       "Vérifier cette banque n'attend plus quatre choix. Les questions vrai ou faux et les questions stables à trois ou cinq choix appartiennent au design de votre banque et passent sans un mot; la vérification attrape encore une question qui distribue moins de deux choix, ou une dont le nombre de choix change d'une version à l'autre, ce qui veut habituellement dire que deux choix se sont heurtés. Et quand vous terminez de taper des changements directement sur une évaluation ou une feuille, un court rappel dit maintenant que ces changements vivent dans cette copie seulement, pour que vous puissiez l'imprimer ou la télécharger avant d'enregistrer ou de partir."],
       ["The builder now speaks your language. A Français or English button beside All courses switches everything on screen, the builder, the question editing panels, the registry and the bank check, while the paper, the answer key and the Brightspace package stay in the bank's own language. The set on screen carries across the switch, typed changes included. The landing page switches live too, folder and all, the manifest helper can now mark a bank as French, and the folder README comes in the language the page is in.",
        "Le créateur parle maintenant votre langue. Un bouton Français ou English à côté de Tous les cours change tout ce qui est à l'écran, le créateur, les panneaux de modification des questions, le registre et la vérification de la banque, pendant que la copie, le corrigé et l'ensemble Brightspace restent dans la langue de la banque. L'ensemble à l'écran traverse le changement, changements tapés compris. La page d'accueil change en direct aussi, dossier et tout, l'assistant de manifeste peut maintenant marquer une banque comme française, et le README du dossier vient dans la langue de la page."],
       ["Prior knowledge and enrichment are never used to fill a count. They stay out of every automatic assessment unless you select prior knowledge with its switch, or pick a question yourself from the bank, where both are marked. A thin selection deals short and says so instead of reaching for them, and the table of specifications shows them in their own columns, never inside the level totals.",
