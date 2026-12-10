@@ -870,12 +870,31 @@ E("u5-pk-equiv-fractions",5,["3.3"],1,"gen",function(){
     {mode:"reduce",P:P,Q:Q,g:g});
 }, ["The numerator and the denominator must change in the same way.", "Look for a factor the numerator and the denominator share."]);
 
-/* u5-pk-gcf: borrowed verbatim from math-1201 entry u3-gcf (math-1201:3.10). */
+/* u5-pk-gcf: borrowed from math-1201 entry u3-gcf (math-1201:3.10); the
+   quotient guarded unfactorable Dec 10, 2026 (below), the same hunk
+   u3-pk-gcf in bank-u3.js took the same day. */
 E("u5-pk-gcf",5,["3.5"], 2, "gen", function () {
   var gp = ri(0, 2), gn, tries = 0;
   if (gp === 0) gn = ri(2, 7); else gn = pick([1, 2, 3, 4, 5, 6]);
   var A = ri(1, 6), B = u3Nz(-6, 6), C = u3Nz(-6, 6);
-  while (u3GCD3(A, Math.abs(B), Math.abs(C)) !== 1 && tries < 60) { tries++; A = ri(1, 6); B = u3Nz(-6, 6); C = u3Nz(-6, 6); }
+  /* The stem asks for the polynomial in factored form, and a factoring
+     stem carries the full-factorization expectation whether or not it
+     says "fully" (Jason, Dec 10, 2026: students are taught to factor
+     fully or they will not receive full marks). What this entry checks
+     is the greatest common factor, so, like u3-pk-gcf, the quotient is
+     dealt unfactorable rather than the factorization being carried
+     through a trinomial step the entry was never meant to assess. The
+     quotient is always a genuine quadratic, A >= 1 with C nonzero (so
+     x is not a factor of it), and a primitive quadratic factors over
+     the integers exactly when B^2 - 4AC is a perfect square, zero
+     included; those quotients are redrawn. The monomial in front is
+     drawn first and keeps its full range. */
+  function unusable() {
+    var disc = B * B - 4 * A * C, dsq = Math.sqrt(disc);
+    return u3GCD3(A, Math.abs(B), Math.abs(C)) !== 1 ||
+           (disc >= 0 && dsq === Math.floor(dsq));
+  }
+  while (unusable() && tries < 60) { tries++; A = ri(1, 6); B = u3Nz(-6, 6); C = u3Nz(-6, 6); }
   var quo = [A, B, C];
   var polyTerms = [[gn * A, gp + 2, 0], [gn * B, gp + 1, 0], [gn * C, gp, 0]];
   var polyRaw = u3Str(polyTerms);
@@ -883,7 +902,12 @@ E("u5-pk-gcf",5,["3.5"], 2, "gen", function () {
   var keyRaw = gRaw + u3Par(quo, "x");
   var cands = [], seen = {};
   function addCand(s) { if (s !== keyRaw && !seen[s]) { seen[s] = 1; cands.push(u3M(s)); } }
-  /* partial factor: only part of the common factor is removed */
+  /* Partial factor: only part of the common factor is removed. This one
+     option is deliberately equal in value to the key, and stays: the stem
+     names the greatest common factor, and the factor in front of this
+     option is not it, so the trap assesses exactly the form the question
+     asks for. Every other candidate differs from the original, and from
+     the others, in value. */
   if (gn > 1) {
     var divs = [];
     for (var d = 1; d < gn; d++) if (gn % d === 0) divs.push(d);
@@ -898,14 +922,16 @@ E("u5-pk-gcf",5,["3.5"], 2, "gen", function () {
   addCand(gRaw + u3Par([A, B, -C], "x"));
   addCand(gRaw + u3Par([A + 1, B, C], "x"));
   var prompt = "Determine the greatest common factor of the terms of \\(" + polyRaw + "\\), and express the polynomial in factored form.";
-  var sol = "Every term contains the factor \\(" + gRaw + "\\). Dividing each term by \\(" + gRaw + "\\) leaves \\(" + u3PC(quo, "x") + "\\), whose terms share no further common factor." +
+  var sol = "Every term contains the factor \\(" + gRaw + "\\). Dividing each term by \\(" + gRaw + "\\) leaves \\(" + u3PC(quo, "x") + "\\), whose terms share no further common factor, and no two integers multiply to \\((" + A + ")(" + C + ") = " + (A * C) + "\\) and add to \\(" + B + "\\), so that trinomial does not factor further over the integers." +
     u3Alg([polyRaw + " &= " + keyRaw]) +
     "In factored form, the polynomial is <b>" + u3M(keyRaw) + "</b>.";
   return mcq(prompt, u3M(keyRaw), shuffle(cands).slice(0, 3), sol,
     { t: "fac", g: gRaw, parts: [quo], v: "x" });
 });
 
-/* u5-pk-factor-product: borrowed verbatim from math-1201 entry u3-factor-product (math-1201:3.9). */
+/* u5-pk-factor-product: borrowed from math-1201 entry u3-factor-product
+   (math-1201:3.9); the monomial-times-trinomial quotient guarded
+   unfactorable Dec 10, 2026 (below), as its math-1201 source was. */
 E("u5-pk-factor-product",5,["3.5"], 2, "gen", function () {
   var mode = pick(["bb", "mt"]);
   if (mode === "bb") {
@@ -915,7 +941,7 @@ E("u5-pk-factor-product",5,["3.5"], 2, "gen", function () {
     var facs = [[a, b], [1, c]];
     var keyRaw = u3FacRaw("", facs, "x");
     var poly = u3PC(prod, "x");
-    var sol = "Find the two binomials whose product gives the polynomial, then verify by multiplying the factors back out." +
+    var sol = "The terms have no common factor. Find the two binomials whose product gives the polynomial, then verify by multiplying the factors back out." +
       u3Alg([poly + " &= " + keyRaw,
              keyRaw + " &= " + u3StrSeq(u3Mul(u3TermsOf(facs[0], "x"), u3TermsOf(facs[1], "x"))),
              "&= " + poly]) +
@@ -926,7 +952,20 @@ E("u5-pk-factor-product",5,["3.5"], 2, "gen", function () {
   }
   var gn = ri(2, 5), gp = ri(1, 2);
   var A = ri(1, 3), B = u3Nz(-5, 5), C = u3Nz(-6, 6), t2 = 0;
-  while (u3GCD3(A, Math.abs(B), Math.abs(C)) !== 1 && t2 < 60) { t2++; A = ri(1, 3); B = u3Nz(-5, 5); C = u3Nz(-6, 6); }
+  /* As in u5-pk-gcf above (Jason, Dec 10, 2026: a factoring stem
+     carries the full-factorization expectation whether or not it says
+     "fully"): the quotient must not factor further, so the monomial
+     times quotient key is the completely factored form, not a first
+     step toward one. A primitive quadratic factors over the integers
+     exactly when B^2 - 4AC is a perfect square, zero included; those
+     quotients are redrawn. The monomial in front is drawn first and
+     keeps its full range. */
+  function unusable2() {
+    var disc = B * B - 4 * A * C, dsq = Math.sqrt(disc);
+    return u3GCD3(A, Math.abs(B), Math.abs(C)) !== 1 ||
+           (disc >= 0 && dsq === Math.floor(dsq));
+  }
+  while (unusable2() && t2 < 60) { t2++; A = ri(1, 3); B = u3Nz(-5, 5); C = u3Nz(-6, 6); }
   var quo = [A, B, C];
   var polyTerms = [[gn * A, gp + 2, 0], [gn * B, gp + 1, 0], [gn * C, gp, 0]];
   var polyRaw = u3Str(polyTerms);
@@ -939,7 +978,7 @@ E("u5-pk-factor-product",5,["3.5"], 2, "gen", function () {
   addC(gRaw + u3Par([A, B, -C], "x"));
   addC(u3Str([[gn, gp + 1, 0]]) + u3Par(quo, "x"));
   addC(gRaw + u3Par([A + 1, B, C], "x"));
-  var sol2 = "The terms share the factor \\(" + gRaw + "\\). Removing it leaves \\(" + u3PC(quo, "x") + "\\). Verify by multiplying the factors back out." +
+  var sol2 = "First remove the greatest common factor, \\(" + gRaw + "\\). Removing it leaves \\(" + u3PC(quo, "x") + "\\), whose terms share no further common factor and which does not factor further over the integers, so this is the completely factored form. Verify by multiplying the factors back out." +
     u3Alg([keyRaw2 + " &= " + u3StrSeq(prodTerms), "&= " + polyRaw]) +
     "As a product of its factors, the polynomial is <b>" + u3M(keyRaw2) + "</b>.";
   return mcq("Express the polynomial \\(" + polyRaw + "\\) as a product of its factors.",
