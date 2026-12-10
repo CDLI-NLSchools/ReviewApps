@@ -3868,6 +3868,17 @@ function u3Opts(key,cands){ /* first 3 candidate strings distinct from the key a
     if(!seen[s]){ seen[s]=1; out.push(s); if(out.length===3) break; } }
   return out;
 }
+function u3PolySig(f){ /* exact values of a degree-2 polynomial in x, y on a grid: equal signatures mean equal polynomials */
+  var xs=[-2,0,1,3], ys=[-1,0,2,4], out=[];
+  xs.forEach(function(x){ ys.forEach(function(y){ out.push(f(x,y)); }); });
+  return out.join(",");
+}
+function u3OptsV(keySig,cands){ /* first 3 [string, signature] candidates distinct in value from the key and each other */
+  var out=[], seen={}; seen[keySig]=1;
+  for(var i=0;i<cands.length;i++){
+    if(!seen[cands[i][1]]){ seen[cands[i][1]]=1; out.push(cands[i][0]); if(out.length===3) break; } }
+  return out;
+}
 function u3SignCands(r1,r2){ /* distractor solution-set options for integer roots r1, r2 */
   return [ u3PairNum(-r1,-r2), u3PairNum(-r1,r2), u3PairNum(r1,-r2),
            u3PairNum(r1+r2, r1*r2), u3PairNum(r1-1, r2), u3PairNum(r1, r2+1),
@@ -4022,31 +4033,58 @@ E("u3-factor-trinomial",3,["3.15"],1,"gen",function(){
 /* ---------- 3.15: factor non-monic trinomials (L2; split from u3-factor-trinomial under ruling 8, Nov 13, 2026) ---------- */
 E("u3-factor-trinomial-nonmonic",3,["3.15"],2,"gen",function(){
   var fam="nonmonic";
-    var att2=0, p,q,r,s,a2,b2,c2,key2;
+    var att2=0, p,q,r,s,a2,b2,c2;
     while(att2<300){
       att2++;
       p=pick([1,2,3]); r=pick([1,2,3]); q=ri(-6,6); s=ri(-6,6);
       if(q===0 || s===0) continue;
       a2=p*r; b2=p*s+q*r; c2=q*s;
       if(a2<2) continue;
-      key2=u3TwoFac(u3FacLinS(p,q), u3FacLinS(r,s));
       break;
     }
-    function expN(p1,q1,p2,q2){ return [p1*p2, p1*q2+q1*p2, q1*q2]; }
-    var specs=[[p,-q,r,s],[p,q,r,-s],[p,-q,r,-s],[p,s,r,q],[r,q,p,s],[p,q+1,r,s],[p,q,r,s+1]];
-    var cands2=[];
-    specs.forEach(function(sp){ var e=expN(sp[0],sp[1],sp[2],sp[3]);
-      if(e[0]!==a2 || e[1]!==b2 || e[2]!==c2)
-        cands2.push(u3TwoFac(u3FacLinS(sp[0],sp[1]), u3FacLinS(sp[2],sp[3]))); });
+    /* Fully factored includes the GCF first (Jason, Dec 10, 2026): each
+       dealt factor may carry a common factor of its own, and their
+       product is the trinomial's coefficient GCF, so it comes out
+       before the trinomial is factored and both factors in the key are
+       primitive. */
+    var g1=u3Gcd(p,q), g2=u3Gcd(r,s), d=g1*g2;
+    var p1=p/g1, q1=q/g1, r1=r/g2, s1=s/g2;
+    var coef=d===1?"":""+d;
+    var key2=coef+u3TwoFac(u3FacLinS(p1,q1), u3FacLinS(r1,s1));
+    var partial=1, fi;
+    for(fi=2; fi<d; fi++){ if(d%fi===0){ partial=d/fi; break; } }
+    function sigN(c,P,Q,R,S){ return [c*P*R, c*(P*S+Q*R), c*Q*S].join(","); }
+    function candN(c,P,Q,R,S){ return [ (c===1?"":""+c)+u3TwoFac(u3FacLinS(P,Q), u3FacLinS(R,S)), sigN(c,P,Q,R,S) ]; }
+    var specs=[ /* sign slip on the first constant */ [d,p1,-q1,r1,s1],
+                /* GCF dropped altogether */ [1,p1,q1,r1,s1],
+                /* constants swapped between the factors (wrong middle-term split) */ [d,p1,s1,r1,q1],
+                /* sign slip on the second constant */ [d,p1,q1,r1,-s1],
+                /* both signs slipped */ [d,p1,-q1,r1,-s1],
+                /* only part of the GCF factored out */ [partial,p1,q1,r1,s1],
+                /* leading coefficients swapped */ [d,r1,q1,p1,s1],
+                /* a constant off by one */ [d,p1,q1+1,r1,s1],
+                [d,p1,q1,r1,s1+1], [d,p1,q1-1,r1,s1], [d,p1,q1,r1,s1-1],
+                /* a leading coefficient off by one */ [d,p1+1,q1,r1,s1] ];
+    var cands2=specs.filter(function(sp){ return sp[2]!==0 && sp[4]!==0; })
+                    .map(function(sp){ return candN(sp[0],sp[1],sp[2],sp[3],sp[4]); });
     function xTerm(co){ if(co===0) return ""; var t=(Math.abs(co)===1?"x":Math.abs(co)+"x"); return (co<0?" - ":" + ")+t; }
     function cTerm(co){ if(co===0) return ""; return (co<0?" - "+(-co):" + "+co); }
-    var expLine=a2+"x^2"+xTerm(p*s)+xTerm(q*r)+cTerm(q*s);
-    return mcq("Factor: \\("+u3QuadS(a2,b2,c2)+"\\)",
-      "\\("+key2+"\\)", u3Opts("\\("+key2+"\\)", cands2.map(function(s2){ return "\\("+s2+"\\)"; })),
-      "The factor pair "+key2+" can be checked by expanding:"+
-      "\\[ \\begin{aligned} "+key2+" &= "+expLine+" \\\\ &= "+u3QuadS(a2,b2,c2)+" \\end{aligned} \\]"+
-      "which matches the given trinomial, so the factorization is <b>\\("+key2+"\\)</b>.",
-      {fam:fam});
+    var Q=u3QuadS(a2,b2,c2), Q1=u3QuadS(a2/d,b2/d,c2/d);
+    var facPair=u3TwoFac(u3FacLinS(p1,q1), u3FacLinS(r1,s1));
+    var expLine=(a2/d===1?"":a2/d)+"x^2"+xTerm(p1*s1)+xTerm(q1*r1)+cTerm(q1*s1);
+    var firstStep=d>1
+      ? "First factor out the greatest common factor. Every term is divisible by \\("+d+"\\):"+
+        "\\[ "+Q+" = "+d+"("+Q1+") \\]"+
+        "The trinomial that remains factors as "+facPair+", which can be checked by expanding:"
+      : "First check for a greatest common factor: the terms have no common factor other than \\(1\\), so there is nothing to factor out. The factor pair "+facPair+" can be checked by expanding:";
+    return mcq("Factor fully: \\("+Q+"\\)",
+      "\\("+key2+"\\)",
+      u3OptsV(sigN(d,p1,q1,r1,s1), cands2).map(function(s2){ return "\\("+s2+"\\)"; }),
+      firstStep+
+      "\\[ \\begin{aligned} "+facPair+" &= "+expLine+" \\\\ &= "+Q1+" \\end{aligned} \\]"+
+      (d>1 ? "which matches the trinomial inside the brackets, and neither factor has a common factor of its own. So the fully factored form is <b>\\("+key2+"\\)</b>."
+           : "which matches the given trinomial, so the fully factored form is <b>\\("+key2+"\\)</b>."),
+      {fam:fam, p:p, q:q, r:r, s:s, d:d});
 });
 
 /* ---------- 3.16: is a binomial a factor? Use the factor theorem (L2) ---------- */
@@ -4085,26 +4123,68 @@ E("u3-factor-test",3,["3.16"],1,"gen",function(){
 /* ---------- 3.17: factor a difference of squares with function expressions (L2) ---------- */
 E("u3-factor-func-diff",3,["3.17"],2,"gen",function(){
   var fam=pick(["xy","xx","mix"]);
-  var A=ri(2,9), B=ri(2,9), p=ri(-5,5), q=ri(-5,5);
-  if(fam==="xx" && p===q) q=q+2;
+  var A, B, p, q, g, d, A1, B1, ix, iy, att=0;
+  function gg(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ var t=a%b; a=b; b=t; } return a; }
+  function content(t){ return gg(gg(t[0],t[1]),t[2]); }
+  while(att<300){
+    att++;
+    A=ri(2,9); B=ri(2,9); p=ri(-5,5); q=ri(-5,5);
+    if(fam==="xx" && p===q) q=q+2;
+    g=u3Gcd(A,B); d=g*g; A1=A/g; B1=B/g;
+    /* Inner expressions as [x coefficient, y coefficient, constant]. The
+       key must be fully factored, so skip the deals where one of the
+       difference-of-squares factors collapses to a constant (the xx
+       family with A1 = B1) or still carries a common factor of its own
+       once expanded. */
+    ix = fam==="mix" ? [2,0,p] : [1,0,p];
+    iy = fam==="xx" ? [1,0,q] : [0,1,q];
+    var fm=[A1*ix[0]-B1*iy[0], A1*ix[1]-B1*iy[1], A1*ix[2]-B1*iy[2]];
+    var fp=[A1*ix[0]+B1*iy[0], A1*ix[1]+B1*iy[1], A1*ix[2]+B1*iy[2]];
+    if((fm[0]===0 && fm[1]===0) || (fp[0]===0 && fp[1]===0)) continue;
+    if(content(fm)!==1 || content(fp)!==1) continue;
+    break;
+  }
   var innerX, innerY;
   if(fam==="xy"){ innerX=u3InnerS(1,"x",p); innerY=u3InnerS(1,"y",q); }
   else if(fam==="xx"){ innerX=u3InnerS(1,"x",p); innerY=u3InnerS(1,"x",q); }
   else { innerX=u3InnerS(2,"x",p); innerY=u3InnerS(1,"y",q); }
-  var bigX=A+"("+innerX+")", bigY=B+"("+innerY+")";
+  /* Fully factored includes the GCF first (Jason, Dec 10, 2026): the two
+     coefficients share g^2 where g = gcd(A, B), so the common factor comes
+     out before the difference of squares, and no factor in the key still
+     carries a common factor of its own. */
+  function part(c, inner){ return (c===1?"":c)+"("+inner+")"; }
+  function sqTerm(c, inner){ return (c===1?"":c*c)+"("+inner+")^2"; }
+  var coef=d===1?"":""+d;
+  var bigX=part(A1,innerX), bigY=part(B1,innerY);
   var stemExpr=(A*A)+"("+innerX+")^2 - "+(B*B)+"("+innerY+")^2";
-  var key="("+bigX+" - "+bigY+")("+bigX+" + "+bigY+")";
-  var bigX2=(A*A)+"("+innerX+")", bigY2=(B*B)+"("+innerY+")";
-  var cands=[ "("+bigX+" - "+bigY+")("+bigX+" - "+bigY+")",
-              "("+bigX+" + "+bigY+")("+bigX+" + "+bigY+")",
-              "("+bigX2+" - "+bigY2+")("+bigX2+" + "+bigY2+")",
-              "("+bigX+" - "+bigY2+")("+bigX+" + "+bigY2+")" ];
-  return mcq("Factor: \\("+stemExpr+"\\)",
-    "\\("+key+"\\)", u3Opts("\\("+key+"\\)", cands.map(function(s){ return "\\("+s+"\\)"; })),
-    "The expression is a difference of squares, \\(\\left("+bigX+"\\right)^2 - \\left("+bigY+"\\right)^2\\), where the two squared parts are \\("+bigX+"\\) and \\("+bigY+"\\). Using \\(u^2 - v^2 = (u - v)(u + v)\\):"+
+  var restExpr=sqTerm(A1,innerX)+" - "+sqTerm(B1,innerY);
+  var key=coef+"("+bigX+" - "+bigY+")("+bigX+" + "+bigY+")";
+  function cand(c, cX, cY, s1, s2){
+    return [ (c===1?"":""+c)+"("+part(cX,innerX)+(s1<0?" - ":" + ")+part(cY,innerY)+")("+part(cX,innerX)+(s2<0?" - ":" + ")+part(cY,innerY)+")",
+             u3PolySig(function(x,y){ var u=cX*(ix[0]*x+ix[1]*y+ix[2]), v=cY*(iy[0]*x+iy[1]*y+iy[2]);
+               return c*(u+s1*v)*(u+s2*v); }) ];
+  }
+  var cands=[ /* sign slip, both factors subtracted */ cand(d,A1,B1,-1,-1),
+              /* sign slip, both factors added */ cand(d,A1,B1,1,1),
+              /* coefficients not square-rooted */ cand(d,A1*A1,B1*B1,-1,1),
+              /* only part of the GCF factored out */ cand(g,A1,B1,-1,1),
+              /* GCF dropped altogether */ cand(1,A1,B1,-1,1),
+              /* coefficients swapped between the two parts */ cand(d,B1,A1,-1,1),
+              /* second coefficient not square-rooted */ cand(d,A1,B1*B1,-1,1),
+              /* first coefficient not square-rooted */ cand(d,A1*A1,B1,-1,1) ];
+  var firstStep=d>1
+    ? "First factor out the greatest common factor. Both terms are divisible by \\("+d+"\\):"+
+      "\\[ "+stemExpr+" = "+d+"\\left("+restExpr+"\\right) \\]"+
+      "What remains is a difference of squares, \\(\\left("+bigX+"\\right)^2 - \\left("+bigY+"\\right)^2\\). "
+    : "First check for a greatest common factor: the coefficients \\("+(A*A)+"\\) and \\("+(B*B)+"\\) have no common factor other than \\(1\\), so there is nothing to factor out. The expression is a difference of squares, \\(\\left("+bigX+"\\right)^2 - \\left("+bigY+"\\right)^2\\). ";
+  return mcq("Factor fully: \\("+stemExpr+"\\)",
+    "\\("+key+"\\)",
+    u3OptsV(cand(d,A1,B1,-1,1)[1], cands).map(function(s){ return "\\("+s+"\\)"; }),
+    firstStep+
+    "Using \\(u^2 - v^2 = (u - v)(u + v)\\) with \\(u = "+bigX+"\\) and \\(v = "+bigY+"\\):"+
     "\\[ "+stemExpr+" = "+key+" \\]"+
-    "So the factorization is <b>\\("+key+"\\)</b>.",
-    {fam:fam});
+    "So the fully factored form is <b>\\("+key+"\\)</b>.",
+    {fam:fam, A:A, B:B, p:p, q:q, g:g});
 });
 
 /* ---------- 4.10: solve a quadratic equation (L2) ---------- */
@@ -4703,43 +4783,76 @@ E("u3-pk-factor-monic",3,["3.15"], 2, "gen", function () {
   return numq(prompt, ans, 0.01, sol, { t: "pair", r: r, s: s, B: B, C: C });
 });
 
-/* u3-pk-diff-squares: borrowed verbatim from math-1201 entry u3-diff-squares (math-1201:3.14). */
+/* u3-pk-diff-squares: borrowed from math-1201 entry u3-diff-squares (math-1201:3.14); GCF-first complete factorization added Dec 10, 2026. */
 E("u3-pk-diff-squares",3,["3.15"], 1, "gen", function () {
+  /* Fully factored includes the GCF first (Jason, Dec 10, 2026): the two
+     coefficients share g^2 where g = gcd of the square roots, so the
+     common factor comes out before the difference of squares and both
+     factors in the key are primitive. */
   var mode = pick(["pure", "pure", "twovar"]);
   if (mode === "twovar") {
     var a = ri(1, 4), b = ri(1, 6);
-    var polyTerms = [[a * a, 2, 0], [-b * b, 0, 2]];
-    var poly = u3Str(polyTerms);
-    var f1 = u3Str([[a, 1, 0], [b, 0, 1]]), f2 = u3Str([[a, 1, 0], [-b, 0, 1]]);
-    var keyRaw = "(" + f1 + ")(" + f2 + ")";
-    var P = [[a, 1, 0], [b, 0, 1]], Q = [[a, 1, 0], [-b, 0, 1]];
-    var cands = [], seen = {};
-    function addT(s) { if (s !== keyRaw && !seen[s]) { seen[s] = 1; cands.push(u3M(s)); } }
-    addT("(" + f2 + ")(" + f2 + ")");
-    addT("(" + f1 + ")(" + f1 + ")");
-    addT("(" + u3Str([[a, 1, 0], [b * b, 0, 1]]) + ")(" + u3Str([[a, 1, 0], [-b * b, 0, 1]]) + ")");
-    addT("(" + u3Str([[1, 1, 0], [b, 0, 1]]) + ")(" + u3Str([[1, 1, 0], [-b, 0, 1]]) + ")");
-    addT("(" + u3Str([[a, 1, 0], [b + 1, 0, 1]]) + ")(" + f2 + ")");
-    addT("(" + u3Str([[a + 1, 1, 0], [b, 0, 1]]) + ")(" + u3Str([[a + 1, 1, 0], [-b, 0, 1]]) + ")");
-    var solT = "Each term is a perfect square: \\(" + poly + " = (" + a + "x)^2 - (" + b + "y)^2\\). A difference of squares factors into a sum and a difference of the two square roots. As a trinomial the middle term is \\(0\\): a pair of numbers multiplying to the negative constant term and adding to \\(0\\) must be opposites, which is why the two factors differ only in sign." +
+    var g = u3Gcd(a, b), d = g * g, a1 = a / g, b1 = b / g;
+    var poly = u3Str([[a * a, 2, 0], [-b * b, 0, 2]]);
+    var rest = u3Str([[a1 * a1, 2, 0], [-b1 * b1, 0, 2]]);
+    var coef = d === 1 ? "" : "" + d;
+    function facT(c, cx, cy, s1, s2) {
+      function f(sgn) { return "(" + u3Str([[cx, 1, 0], [sgn * cy, 0, 1]]) + ")"; }
+      return [ (c === 1 ? "" : "" + c) + f(s1) + f(s2),
+               u3PolySig(function (x, y) { return c * (cx * x + s1 * cy * y) * (cx * x + s2 * cy * y); }) ];
+    }
+    var keyRaw = coef + "(" + u3Str([[a1, 1, 0], [b1, 0, 1]]) + ")(" + u3Str([[a1, 1, 0], [-b1, 0, 1]]) + ")";
+    var P = [[a1, 1, 0], [b1, 0, 1]], Q = [[a1, 1, 0], [-b1, 0, 1]];
+    var cands = [ /* sign slip, both factors subtracted */ facT(d, a1, b1, -1, -1),
+                  /* sign slip, both factors added */ facT(d, a1, b1, 1, 1),
+                  /* coefficients not square-rooted */ facT(d, a1 * a1, b1 * b1, 1, -1),
+                  /* only part of the GCF factored out */ facT(g, a1, b1, 1, -1),
+                  /* GCF dropped altogether */ facT(1, a1, b1, 1, -1),
+                  /* second coefficient not square-rooted */ facT(d, a1, b1 * b1, 1, -1),
+                  /* first coefficient not square-rooted */ facT(d, a1 * a1, b1, 1, -1),
+                  /* coefficients swapped between the variables */ facT(d, b1, a1, 1, -1),
+                  /* a coefficient off by one */ facT(d, a1 + 1, b1, 1, -1) ];
+    var firstStep = d > 1
+      ? "First factor out the greatest common factor. Both terms are divisible by \\(" + d + "\\): \\(" + poly + " = " + d + "(" + rest + ")\\). Each term that remains is a perfect square: \\(" + rest + " = (" + (a1 === 1 ? "x" : a1 + "x") + ")^2 - (" + (b1 === 1 ? "y" : b1 + "y") + ")^2\\). "
+      : "First check for a greatest common factor: the coefficients \\(" + (a * a) + "\\) and \\(" + (b * b) + "\\) have no common factor other than \\(1\\), so there is nothing to factor out. Each term is a perfect square: \\(" + poly + " = (" + (a1 === 1 ? "x" : a1 + "x") + ")^2 - (" + (b1 === 1 ? "y" : b1 + "y") + ")^2\\). ";
+    var solT = firstStep + "A difference of squares factors into a sum and a difference of the two square roots. As a trinomial the middle term is \\(0\\): a pair of numbers multiplying to the negative constant term and adding to \\(0\\) must be opposites, which is why the two factors differ only in sign." +
       u3Alg([poly + " &= " + keyRaw]) +
-      "The factored form is <b>" + u3M(keyRaw) + "</b>.";
-    return mcq("Factor the polynomial \\(" + poly + "\\).",
-      u3M(keyRaw), shuffle(cands).slice(0, 3), solT, { t: "facT", P: P, Q: Q, poly: poly });
+      "The fully factored form is <b>" + u3M(keyRaw) + "</b>.";
+    return mcq("Factor fully: \\(" + poly + "\\)",
+      u3M(keyRaw), u3OptsV(facT(d, a1, b1, 1, -1)[1], cands).map(u3M), solT, { t: "facT", P: P, Q: Q, poly: poly, d: d });
   }
   var v = pick(["x", "y"]);
   var a2 = ri(1, 5), b2 = ri(1, 9);
-  var prod = [a2 * a2, 0, -b2 * b2];
-  var poly2 = u3PC(prod, v);
-  var facs = [[a2, b2], [a2, -b2]];
-  var keyRaw2 = u3FacRaw("", facs, v);
-  var sqTerm = a2 === 1 ? v + "^2" : (a2 * a2) + v + "^2";
-  var sol = "Each term is a perfect square: \\(" + poly2 + " = (" + a2 + v + ")^2 - " + b2 + "^2\\). Written as a trinomial, this is \\(" + sqTerm + " + 0" + v + " - " + (b2 * b2) + "\\), the case where the middle coefficient is \\(0\\). A factor pair of \\(-" + (b2 * b2) + "\\) that adds to \\(0\\) must consist of opposites, \\(" + b2 + "\\) and \\(-" + b2 + "\\), so the factors differ only in sign." +
+  var g2 = u3Gcd(a2, b2), d2 = g2 * g2, A1 = a2 / g2, B1 = b2 / g2;
+  var poly2 = u3PC([a2 * a2, 0, -b2 * b2], v);
+  var rest2 = u3PC([A1 * A1, 0, -B1 * B1], v);
+  var coef2 = d2 === 1 ? "" : "" + d2;
+  var facs = [[A1, B1], [A1, -B1]];
+  function facP(c, cx, k, s1, s2) {
+    return [ (c === 1 ? "" : "" + c) + u3FacRaw("", [[cx, s1 * k], [cx, s2 * k]], v),
+             u3PolySig(function (x, y) { var t = v === "x" ? x : y; return c * (cx * t + s1 * k) * (cx * t + s2 * k); }) ];
+  }
+  var keyRaw2 = coef2 + u3FacRaw("", facs, v);
+  var cands2 = [ /* sign slip, both factors subtracted */ facP(d2, A1, B1, -1, -1),
+                 /* sign slip, both factors added */ facP(d2, A1, B1, 1, 1),
+                 /* coefficients not square-rooted */ facP(d2, A1 * A1, B1 * B1, 1, -1),
+                 /* only part of the GCF factored out */ facP(g2, A1, B1, 1, -1),
+                 /* GCF dropped altogether */ facP(1, A1, B1, 1, -1),
+                 /* constant not square-rooted */ facP(d2, A1, B1 * B1, 1, -1),
+                 /* leading coefficient not square-rooted */ facP(d2, A1 * A1, B1, 1, -1),
+                 /* leading coefficient dropped */ facP(d2, 1, B1, 1, -1),
+                 /* a coefficient off by one */ facP(d2, A1 + 1, B1, 1, -1) ];
+  var sqTerm = A1 === 1 ? v + "^2" : (A1 * A1) + v + "^2";
+  var firstStep2 = d2 > 1
+    ? "First factor out the greatest common factor. Both terms are divisible by \\(" + d2 + "\\): \\(" + poly2 + " = " + d2 + "(" + rest2 + ")\\). Each term that remains is a perfect square: \\(" + rest2 + " = (" + (A1 === 1 ? v : A1 + v) + ")^2 - " + B1 + "^2\\). "
+    : "First check for a greatest common factor: the coefficients \\(" + (a2 * a2) + "\\) and \\(" + (b2 * b2) + "\\) have no common factor other than \\(1\\), so there is nothing to factor out. Each term is a perfect square: \\(" + poly2 + " = (" + (A1 === 1 ? v : A1 + v) + ")^2 - " + B1 + "^2\\). ";
+  var sol = firstStep2 + "Written as a trinomial, this is \\(" + sqTerm + " + 0" + v + " - " + (B1 * B1) + "\\), the case where the middle coefficient is \\(0\\). A factor pair of \\(-" + (B1 * B1) + "\\) that adds to \\(0\\) must consist of opposites, \\(" + B1 + "\\) and \\(-" + B1 + "\\), so the factors differ only in sign." +
     u3Alg([poly2 + " &= " + keyRaw2]) +
-    "The factored form is <b>" + u3M(keyRaw2) + "</b>.";
-  return mcq("Factor the polynomial \\(" + poly2 + "\\).",
-    u3M(keyRaw2), u3FacDistr("", facs, v, prod, 3), sol,
-    { t: "fac", g: "", parts: facs, v: v });
+    "The fully factored form is <b>" + u3M(keyRaw2) + "</b>.";
+  return mcq("Factor fully: \\(" + poly2 + "\\)",
+    u3M(keyRaw2), u3OptsV(facP(d2, A1, B1, 1, -1)[1], cands2).map(u3M),
+    sol,
+    { t: "fac", g: coef2, parts: facs, v: v, d: d2 });
 });
 
 /* u3-pk-monomial-expand: borrowed verbatim from math-1201 entry u3-monomial-expand (math-1201:3.4). */
@@ -5046,18 +5159,47 @@ E("u3-factor-trinomial-two-var",3,["3.15"],2,"gen",function(){
     if(q !== 0 && s !== 0) break; }
   var A = p*r, B = p*s + q*r, C = q*s;
   var Q = u3xQuadXY(A, B, C);
-  var key = u3xTwoFacXY(u3xFacXY(p, q), u3xFacXY(r, s));
-  function expOK(p1,q1,p2,q2){ return p1*p2 === A && p1*q2 + q1*p2 === B && q1*q2 === C; }
-  var specs = [[p,-q,r,s],[p,q,r,-s],[p,-q,r,-s],[p,s,r,q],[p,q+1,r,s],[p,q,r,s+1],[r,s,p,q]];
-  var cands = [];
-  specs.forEach(function(sp){ if(!expOK(sp[0],sp[1],sp[2],sp[3])) cands.push(u3xTwoFacXY(u3xFacXY(sp[0],sp[1]), u3xFacXY(sp[2],sp[3]))); });
-  return mcq("Factor: \\(" + Q + "\\)",
+  /* Fully factored includes the GCF first (Jason, Dec 10, 2026): each
+     dealt factor may carry a common factor of its own, and their product
+     is the trinomial's coefficient GCF (there is no variable common
+     factor, since every coefficient of x^2 and y^2 is nonzero), so it
+     comes out before the trinomial is factored and both factors in the
+     key are primitive. */
+  var g1 = u3Gcd(p, q), g2 = u3Gcd(r, s), d = g1*g2;
+  var p1 = p/g1, q1 = q/g1, r1 = r/g2, s1 = s/g2;
+  var coef = d === 1 ? "" : "" + d;
+  var facPair = u3xTwoFacXY(u3xFacXY(p1, q1), u3xFacXY(r1, s1));
+  var key = coef + facPair;
+  var partial = 1, fi;
+  for(fi = 2; fi < d; fi++){ if(d % fi === 0){ partial = d/fi; break; } }
+  function sigN(c, P, Qq, R, S){ return [c*P*R, c*(P*S + Qq*R), c*Qq*S].join(","); }
+  function candN(c, P, Qq, R, S){ return [ (c === 1 ? "" : "" + c) + u3xTwoFacXY(u3xFacXY(P, Qq), u3xFacXY(R, S)), sigN(c, P, Qq, R, S) ]; }
+  var specs = [ /* sign slip on the first y coefficient */ [d,p1,-q1,r1,s1],
+                /* GCF dropped altogether */ [1,p1,q1,r1,s1],
+                /* y coefficients swapped between the factors (wrong middle-term split) */ [d,p1,s1,r1,q1],
+                /* sign slip on the second y coefficient */ [d,p1,q1,r1,-s1],
+                /* both signs slipped */ [d,p1,-q1,r1,-s1],
+                /* only part of the GCF factored out */ [partial,p1,q1,r1,s1],
+                /* leading coefficients swapped */ [d,r1,q1,p1,s1],
+                /* a coefficient off by one */ [d,p1,q1+1,r1,s1],
+                [d,p1,q1,r1,s1+1], [d,p1,q1-1,r1,s1], [d,p1,q1,r1,s1-1],
+                [d,p1+1,q1,r1,s1] ];
+  var cands = specs.filter(function(sp){ return sp[2] !== 0 && sp[4] !== 0; })
+                   .map(function(sp){ return candN(sp[0], sp[1], sp[2], sp[3], sp[4]); });
+  var Q1 = u3xQuadXY(A/d, B/d, C/d);
+  var firstStep = d > 1
+    ? "First factor out the greatest common factor. Every term is divisible by \\(" + d + "\\):" +
+      "\\[ " + Q + " = " + d + "(" + Q1 + ") \\]" +
+      "Treat the trinomial that remains as a quadratic in \\(x\\) whose coefficients involve \\(y\\). It factors as " + facPair + ", which can be checked by expanding:"
+    : "First check for a greatest common factor: the terms have no common factor other than \\(1\\), so there is nothing to factor out. Treat the trinomial as a quadratic in \\(x\\) whose coefficients involve \\(y\\). The factor pair " + facPair + " can be checked by expanding:";
+  return mcq("Factor fully: \\(" + Q + "\\)",
     "\\(" + key + "\\)",
-    u3Opts("\\(" + key + "\\)", cands.map(function(s2){ return "\\(" + s2 + "\\)"; })),
-    "Treat the trinomial as a quadratic in \\(x\\) whose coefficients involve \\(y\\). The factor pair " + key + " can be checked by expanding:" +
-    "\\[ \\begin{aligned} " + key + " &= " + u3xJoinTerms([[A, (Math.abs(A) === 1 ? "x^2" : Math.abs(A) + "x^2")], [p*s, (Math.abs(p*s) === 1 ? "xy" : Math.abs(p*s) + "xy")], [q*r, (Math.abs(q*r) === 1 ? "xy" : Math.abs(q*r) + "xy")], [C, (Math.abs(C) === 1 ? "y^2" : Math.abs(C) + "y^2")]]) + " \\\\ &= " + Q + " \\end{aligned} \\]" +
-    "which matches the given trinomial, so the factorization is <b>\\(" + key + "\\)</b>.",
-    {p:p, q:q, r:r, s:s, A:A, B:B, C:C});
+    u3OptsV(sigN(d, p1, q1, r1, s1), cands).map(function(s2){ return "\\(" + s2 + "\\)"; }),
+    firstStep +
+    "\\[ \\begin{aligned} " + facPair + " &= " + u3xJoinTerms([[A/d, (Math.abs(A/d) === 1 ? "x^2" : Math.abs(A/d) + "x^2")], [p1*s1, (Math.abs(p1*s1) === 1 ? "xy" : Math.abs(p1*s1) + "xy")], [q1*r1, (Math.abs(q1*r1) === 1 ? "xy" : Math.abs(q1*r1) + "xy")], [C/d, (Math.abs(C/d) === 1 ? "y^2" : Math.abs(C/d) + "y^2")]]) + " \\\\ &= " + Q1 + " \\end{aligned} \\]" +
+    (d > 1 ? "which matches the trinomial inside the brackets, and neither factor has a common factor of its own. So the fully factored form is <b>\\(" + key + "\\)</b>."
+           : "which matches the given trinomial, so the fully factored form is <b>\\(" + key + "\\)</b>."),
+    {p:p, q:q, r:r, s:s, A:A, B:B, C:C, d:d});
 });
 
 /* ---------- 3.15: factor a perfect square trinomial (L2) ---------- */
@@ -5327,21 +5469,44 @@ E("u3-func-diff-quad-inner",3,["3.17"],2,"gen",function(){
 E("u3-func-diff-functions",3,["3.17"],2,"gen",function(){
   var A = ri(2,9), B = ri(2,9), p = ri(-5,5), q = ri(-5,5);
   var innerX = u3InnerS(1, "x", p), innerY = u3InnerS(1, "y", q);
-  var bigX = A + "(" + innerX + ")", bigY = B + "(" + innerY + ")";
+  /* Fully factored includes the GCF first (Jason, Dec 10, 2026): the two
+     coefficients share g^2 where g = gcd(A, B), so the common factor comes
+     out before the difference of squares. The reduced parts are coprime
+     and in different variables, so neither factor carries a common
+     factor of its own or factors further. */
+  var g = u3Gcd(A, B), d = g*g, A1 = A/g, B1 = B/g;
+  function part(c, inner){ return (c === 1 ? "" : c) + "(" + inner + ")"; }
+  var coef = d === 1 ? "" : "" + d;
+  var bigX = part(A1, innerX), bigY = part(B1, innerY);
   var stemExpr = (A*A) + "(f(x))^2 - " + (B*B) + "(g(y))^2";
-  var key = "(" + bigX + " - " + bigY + ")(" + bigX + " + " + bigY + ")";
-  var bigX2 = (A*A) + "(" + innerX + ")", bigY2 = (B*B) + "(" + innerY + ")";
-  var cands = [ "(" + bigX + " - " + bigY + ")(" + bigX + " - " + bigY + ")",
-                "(" + bigX + " + " + bigY + ")(" + bigX + " + " + bigY + ")",
-                "(" + bigX2 + " - " + bigY2 + ")(" + bigX2 + " + " + bigY2 + ")",
-                "(" + bigX + " - " + bigY2 + ")(" + bigX + " + " + bigY2 + ")" ];
-  return mcq("Let \\(f(x) = " + innerX + "\\) and \\(g(y) = " + innerY + "\\). Factor: \\(" + stemExpr + "\\)",
+  var restExpr = (A1 === 1 ? "" : A1*A1) + "(f(x))^2 - " + (B1 === 1 ? "" : B1*B1) + "(g(y))^2";
+  var key = coef + "(" + bigX + " - " + bigY + ")(" + bigX + " + " + bigY + ")";
+  function cand(c, cX, cY, s1, s2){
+    return [ (c === 1 ? "" : "" + c) + "(" + part(cX, innerX) + (s1 < 0 ? " - " : " + ") + part(cY, innerY) + ")(" + part(cX, innerX) + (s2 < 0 ? " - " : " + ") + part(cY, innerY) + ")",
+             u3PolySig(function(x, y){ var u = cX*(x + p), v = cY*(y + q);
+               return c*(u + s1*v)*(u + s2*v); }) ];
+  }
+  var cands = [ /* sign slip, both factors subtracted */ cand(d, A1, B1, -1, -1),
+                /* sign slip, both factors added */ cand(d, A1, B1, 1, 1),
+                /* coefficients not square-rooted */ cand(d, A1*A1, B1*B1, -1, 1),
+                /* only part of the GCF factored out */ cand(g, A1, B1, -1, 1),
+                /* GCF dropped altogether */ cand(1, A1, B1, -1, 1),
+                /* coefficients swapped between the two parts */ cand(d, B1, A1, -1, 1),
+                /* second coefficient not square-rooted */ cand(d, A1, B1*B1, -1, 1),
+                /* first coefficient not square-rooted */ cand(d, A1*A1, B1, -1, 1) ];
+  var firstStep = d > 1
+    ? "First factor out the greatest common factor. Both terms are divisible by \\(" + d + "\\):" +
+      "\\[ " + stemExpr + " = " + d + "\\left(" + restExpr + "\\right) \\]" +
+      "Substituting the definitions, what remains is a difference of squares, \\(\\left(" + bigX + "\\right)^2 - \\left(" + bigY + "\\right)^2\\). "
+    : "First check for a greatest common factor: the coefficients \\(" + (A*A) + "\\) and \\(" + (B*B) + "\\) have no common factor other than \\(1\\), so there is nothing to factor out. Substituting the definitions, \\(" + (A*A) + "(f(x))^2 = \\left(" + bigX + "\\right)^2\\) and \\(" + (B*B) + "(g(y))^2 = \\left(" + bigY + "\\right)^2\\), so the expression is a difference of squares. ";
+  return mcq("Let \\(f(x) = " + innerX + "\\) and \\(g(y) = " + innerY + "\\). Factor fully: \\(" + stemExpr + "\\)",
     "\\(" + key + "\\)",
-    u3Opts("\\(" + key + "\\)", cands.map(function(s){ return "\\(" + s + "\\)"; })),
-    "Substituting the definitions, \\(" + (A*A) + "(f(x))^2 = \\left(" + bigX + "\\right)^2\\) and \\(" + (B*B) + "(g(y))^2 = \\left(" + bigY + "\\right)^2\\), so the expression is a difference of squares. Using \\(u^2 - v^2 = (u - v)(u + v)\\):" +
+    u3OptsV(cand(d, A1, B1, -1, 1)[1], cands).map(function(s){ return "\\(" + s + "\\)"; }),
+    firstStep +
+    "Using \\(u^2 - v^2 = (u - v)(u + v)\\) with \\(u = " + bigX + "\\) and \\(v = " + bigY + "\\):" +
     "\\[ " + stemExpr + " = " + key + " \\]" +
-    "So the factorization is <b>\\(" + key + "\\)</b>.",
-    {A:A, B:B, p:p, q:q});
+    "So the fully factored form is <b>\\(" + key + "\\)</b>.",
+    {A:A, B:B, p:p, q:q, g:g});
 });
 
 /* ---------- 3.17: factor completely, a difference of squares twice over (L2) ---------- */
