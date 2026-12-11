@@ -4186,31 +4186,78 @@ window.COURSES = {
      inputs ship at 20/60/20, lines 366 to 368). */
   defaultMix: [20, 60, 20],
 
-  /* Exam blueprint, translated from the standalone app's
-     composer (math-3208-review/index.html, composeExam, lines
-     5979 to 6025). That composer is the pooled composer Math
-     3200 and 3201 use, with three small differences: it never
-     backfills a short selected-response level from other
-     levels, it has no greedy constructed-response rescue when
-     the subset sums fail, and its Level 3 subset-sum targets
-     run 8, then 9, then 7 marks (theirs run 7, 8, 9). Every
-     multi-unit paper is 50 marks: 27 selected response at
-     levels 10/15/2, and 23 constructed response from Level 2
-     and Level 3 entries carrying 2 or more marks, with the
-     Level 3 share steered to 8 marks first (level totals
-     10/30/10, matching the standalone's blueprint note at
-     line 769: selected response 10/15/2 and constructed
-     response 0/15/8 by level). On this bank the pools fill
-     every slot: the standalone composer lands exact, totals
-     10/30/10 with Level 3 at 8, in 200 of 200 trials on every
-     scope tried, so the two latent differences never fire and
-     the pooled fallback below reproduces it (the shell's
-     composer prefers the same Level 3 totals in the crL3
-     order given). A single unit composes the unit test (see
-     unitTest). The mid-course scope never caps the pool in
-     this course (the standalone's note at lines 4807 to
-     4810: no entry carries a post-mid flag). */
+  /* Exam blueprints. The pooled shape came from the standalone
+     app's composer (math-3208-review/index.html, composeExam,
+     lines 5979 to 6025): 50 marks, 27 selected response at
+     levels 10/15/2, 23 constructed response with the Level 3
+     share steered to 8 marks first, then 9, then 7, level
+     totals 10/30/10, the official table's whole-paper cells
+     exactly. What it never had was the per-unit rows, and this
+     course's rows are the most uneven of the senior four
+     (mid-course 5/20/6/19): measured Dec 11, 2026 over 200
+     papers, the pooled draw delivered them as
+     8.6/15.7/5.6/20.1, Pre-Calculus taking up to 16 marks
+     against its official 5. The mid-course scope never caps
+     the pool in this course (no entry carries a post-mid flag).
+     The mid and final scopes below are the official per-unit
+     rows themselves (Dec 11, 2026, Jason's commission that day:
+     Mathematics 7-12 Tables of Specifications, Christopher
+     Byrne, revised Sep 18, 2026, transcribed in
+     audits/official-tos-2026-27.md and re-summed cell by cell
+     before encoding; every senior table lands at 50 marks,
+     selected response 27 at levels 10/15/2, constructed
+     response 23 at 0/15/8). srLevels carries the table's
+     selected-response cells for the unit, levels its unit
+     totals, and the written Level 3 cell follows by
+     subtraction in the composer, which composes these scopes
+     row by row and never trades a section or a unit against
+     another (see the official-row note in
+     snippets/composeexam-generic.js.txt). blueprintBimodal
+     lets a dual-form entry serve either section of the
+     blueprinted paper, never both, the rule test scope has
+     always had; without it several official cells cannot be
+     made at all. A cell the bank cannot yet fill is carried by
+     Level 2 in its own unit and section and stands short on
+     the paper's table of specifications: no entry was retagged
+     and no level inflated to hit a cell, and the surviving
+     Level 3 entries keep their natural marks, so a 4-mark
+     written question can stand against a 2 or 3-mark cell.
+     The pooled fallback stays for every other multi-unit
+     selection (a teacher's own units, or the whole course),
+     and a single unit composes the unit test (see unitTest).
+     Measured delivery, cell by cell:
+     audits/Math-PerUnit-ToS-senior-2026-12-11.md.
+     Supply, as measured that day: the mid-course written Level
+     3 cells are met exactly (4 and 4, the two entries the
+     Level 3 build planted), and the paper's only level
+     shortfall is the 2 selected-response Level 3 marks, for
+     which Units 2 and 4 hold no multiple-choice Level 3 entry;
+     end-of-course, Unit 6 holds no Level 3 at all and Unit 7's
+     one Level 3 template is multiple choice against a written
+     cell, so that paper lands at 10/36/4 with every unit and
+     section mark exact. Units 1 and 3 keep their Level 3
+     written entries for unit tests: the official mid-course
+     rows give those units no Level 3 and 2 written marks
+     apiece, and the rows are honoured as written. */
   exam: {
+    mid: {
+      units: [1, 2, 3, 4], total: 50, srCount: 27, crMarks: 23, blueprintBimodal: true,
+      perUnit: {
+        1: { sr: 3, cr: 2, levels: [1, 4, 0], srLevels: [1, 2, 0] },
+        2: { sr: 10, cr: 10, levels: [4, 11, 5], srLevels: [4, 5, 1] },
+        3: { sr: 4, cr: 2, levels: [1, 5, 0], srLevels: [1, 3, 0] },
+        4: { sr: 10, cr: 9, levels: [4, 10, 5], srLevels: [4, 5, 1] }
+      }
+    },
+    final: {
+      units: [5, 6, 7, 8], total: 50, srCount: 27, crMarks: 23, blueprintBimodal: true,
+      perUnit: {
+        5: { sr: 9, cr: 8, levels: [3, 10, 4], srLevels: [3, 5, 1] },
+        6: { sr: 8, cr: 5, levels: [3, 6, 4], srLevels: [3, 4, 1] },
+        7: { sr: 5, cr: 5, levels: [2, 6, 2], srLevels: [2, 3, 0] },
+        8: { sr: 5, cr: 5, levels: [2, 8, 0], srLevels: [2, 3, 0] }
+      }
+    },
     fallback: { srCount: 27, crMarks: 23, levels: [10, 30, 10], crL3: [8, 9, 7], total: 50 }
   },
 
@@ -4526,27 +4573,78 @@ window.COURSES = {
      Math 2201 flag above. */
   pkPracticeOnly: true,
 
-  /* Exam blueprint, translated from the standalone app's
-     composer (math-2200-review/index.html, composeExam, lines
-     7424 to 7470). That composer is the pooled composer Math
-     3200, 3201 and 3208 use, byte-identical to Math 3208's: every
-     multi-unit paper is 50 marks,
-     27 selected response at levels 10/15/2, and 23 constructed
-     response from Level 2 and Level 3 entries carrying 2 or more
-     marks, with the Level 3 share steered to 8 marks first, then
-     9, then 7 (level totals 10/30/10). Like 3208's, it never
-     backfills a short selected-response level from other levels
-     and has no greedy constructed-response rescue (the two
-     differences from the 3200 and 3201 composers); on this bank
-     the pools fill every slot on the scopes tried (see the
-     compose gate), so the pooled fallback below reproduces it. A single unit composes the
-     unit test (see unitTest). The mid-course scope never caps
-     the pool in this course (the standalone's note at line 6256:
-     Units 1 to 4 whole, no entry carries a post-mid flag), and
-     the bank carries no prior-knowledge indicators (the
-     standalone's isPK is a shim that is always false here, line
-     6624), so neither needs a config key. */
+  /* Exam blueprints. The pooled shape came from the standalone
+     app's composer (math-2200-review/index.html, composeExam,
+     lines 7424 to 7470, byte-identical to Math 3208's): 50
+     marks, 27 selected response, 23 constructed response with
+     the Level 3 share steered to 8 marks first, then 9, then 7,
+     level totals 10/30/10, the official table's whole-paper
+     cells exactly. What it never had was the per-unit rows, and
+     the pooled draw hid a worse fault than drift: measured
+     Dec 11, 2026 over 200 end-of-course papers, every paper
+     reported level totals 10/30/10 while all ten Level 3 marks
+     sat in selected response, none in Section B, and every one
+     of the ten was the same Unit 7 template dealt with fresh
+     numbers, in the one end-of-course unit whose official
+     Level 3 is zero. The mid-course scope never caps the pool
+     in this course (Units 1 to 4 whole, no post-mid flag).
+     The mid and final scopes below are the official per-unit
+     rows themselves (Dec 11, 2026, Jason's commission that day:
+     Mathematics 7-12 Tables of Specifications, Christopher
+     Byrne, revised Sep 18, 2026, transcribed in
+     audits/official-tos-2026-27.md and re-summed cell by cell
+     before encoding; every senior table lands at 50 marks,
+     selected response 27 at levels 10/15/2, constructed
+     response 23 at 0/15/8). srLevels carries the table's
+     selected-response cells for the unit, levels its unit
+     totals, and the written Level 3 cell follows by
+     subtraction in the composer, which composes these scopes
+     row by row and never trades a section or a unit against
+     another (see the official-row note in
+     snippets/composeexam-generic.js.txt). blueprintBimodal
+     lets a dual-form entry serve either section of the
+     blueprinted paper, never both, the rule test scope has
+     always had; without it several official cells cannot be
+     made at all. A cell the bank cannot yet fill is carried by
+     Level 2 in its own unit and section and stands short on
+     the paper's table of specifications: no entry was retagged
+     and no level inflated to hit a cell, and the surviving
+     Level 3 entries keep their natural marks, so a 4-mark
+     written question can stand against a 2 or 3-mark cell.
+     The pooled fallback stays for every other multi-unit
+     selection (a teacher's own units, or the whole course),
+     and a single unit composes the unit test (see unitTest).
+     Measured delivery, cell by cell:
+     audits/Math-PerUnit-ToS-senior-2026-12-11.md.
+     Supply, as measured that day: the mid-course rows deliver
+     level totals 10/30/10 on every paper, with the written
+     Level 3 at 10 against the table's 8 because the three
+     Level 3 written entries carry 4, 3 and 3 natural marks;
+     the end-of-course units that carry official Level 3 (5, 6
+     and 8) hold no Level 3 entry at all, so that paper now
+     deals its unit and section marks exactly and its Level 3
+     at zero, in the open, instead of manufacturing ten marks
+     from one template. */
   exam: {
+    mid: {
+      units: [1, 2, 3, 4], total: 50, srCount: 27, crMarks: 23, blueprintBimodal: true,
+      perUnit: {
+        1: { sr: 8, cr: 4, levels: [3, 6, 3], srLevels: [3, 4, 1] },
+        2: { sr: 5, cr: 7, levels: [2, 10, 0], srLevels: [2, 3, 0] },
+        3: { sr: 9, cr: 5, levels: [3, 7, 4], srLevels: [3, 5, 1] },
+        4: { sr: 5, cr: 7, levels: [2, 7, 3], srLevels: [2, 3, 0] }
+      }
+    },
+    final: {
+      units: [5, 6, 7, 8, 9], total: 50, srCount: 27, crMarks: 23, blueprintBimodal: true,
+      perUnit: {
+        5: { sr: 7, cr: 5, levels: [3, 5, 4], srLevels: [3, 3, 1] },
+        6: { sr: 7, cr: 4, levels: [3, 5, 3], srLevels: [3, 3, 1] },
+        7: { sr: 4, cr: 4, levels: [1, 7, 0], srLevels: [1, 3, 0] },
+        8: { sr: 4, cr: 5, levels: [1, 5, 3], srLevels: [1, 3, 0] },
+        9: { sr: 5, cr: 5, levels: [2, 8, 0], srLevels: [2, 3, 0] }
+      }
+    },
     fallback: { srCount: 27, crMarks: 23, levels: [10, 30, 10], crL3: [8, 9, 7], total: 50 }
   },
 
@@ -4828,25 +4926,76 @@ window.COURSES = {
      sets it. */
   pkPracticeOnly: true,
 
-  /* Exam blueprint, translated from the standalone app's
-     composer (math-2201-review/Math2201Review.html, composeExam,
-     lines 5029 to 5087). That composer pools every multi-unit
-     paper, like the Math 3200 and 3201 composers (it backfills a
-     short selected-response level from other levels and carries
-     the same greedy constructed-response rescue): every
-     multi-unit paper is 50 marks, 27 selected response at levels
-     10/15/2, and 23 constructed response from Level 2 and Level
-     3 entries carrying 2 or more marks, with the Level 3 share
-     steered to 8 marks first, then 9, then 7 (level totals
-     10/30/10). It also applies the two scope rules the generic
-     composer reads from this configuration: the mid-course cap
-     above whenever the paper's units are exactly the mid scope
-     (the standalone passes that same unit-set test to poolFor),
-     and the prior-knowledge exclusion above. A single unit
-     composes the unit test (see unitTest); the standalone's
-     single-unit Level 3 subset-sum targets are 5, then 4, then
-     6, inside the generic composer's 4 to 6 window. */
+  /* Exam blueprints. The pooled shape came from the standalone
+     app's composer (math-2201-review/Math2201Review.html,
+     composeExam, lines 5029 to 5087): 50 marks, 27 selected
+     response, 23 constructed response with the Level 3 share
+     steered to 8 marks first, then 9, then 7, level totals
+     10/30/10, the official table's whole-paper cells exactly,
+     plus the two scope rules this configuration still carries:
+     the mid-course cap (Radicals to 4.3, which is the official
+     table's own "Radicals (4.3)") whenever the paper's units
+     are exactly the mid scope, and the prior-knowledge
+     exclusion, universal since Dec 10, 2026. What the
+     standalone never had was the per-unit rows: measured
+     Dec 11, 2026 over 200 papers a scope, mid-course unit
+     marks of 8/15/15/12 were delivered as 10.7/17.0/10.1/12.2,
+     one paper giving Acute Triangle Trigonometry 2 marks, and
+     the end-of-course written Level 3 wandered from 0 to 9.
+     The mid and final scopes below are the official per-unit
+     rows themselves (Dec 11, 2026, Jason's commission that day:
+     Mathematics 7-12 Tables of Specifications, Christopher
+     Byrne, revised Sep 18, 2026, transcribed in
+     audits/official-tos-2026-27.md and re-summed cell by cell
+     before encoding; every senior table lands at 50 marks,
+     selected response 27 at levels 10/15/2, constructed
+     response 23 at 0/15/8). srLevels carries the table's
+     selected-response cells for the unit, levels its unit
+     totals, and the written Level 3 cell follows by
+     subtraction in the composer, which composes these scopes
+     row by row and never trades a section or a unit against
+     another (see the official-row note in
+     snippets/composeexam-generic.js.txt). blueprintBimodal
+     lets a dual-form entry serve either section of the
+     blueprinted paper, never both, the rule test scope has
+     always had; without it several official cells cannot be
+     made at all. A cell the bank cannot yet fill is carried by
+     Level 2 in its own unit and section and stands short on
+     the paper's table of specifications: no entry was retagged
+     and no level inflated to hit a cell, and the surviving
+     Level 3 entries keep their natural marks, so a 4-mark
+     written question can stand against a 2 or 3-mark cell.
+     The pooled fallback stays for every other multi-unit
+     selection (a teacher's own units, or the whole course),
+     and a single unit composes the unit test (see unitTest).
+     Measured delivery, cell by cell:
+     audits/Math-PerUnit-ToS-senior-2026-12-11.md.
+     Supply, as measured that day: Unit 1's one Level 3 written
+     entry carries 3 marks and cannot sit in a 4-mark written
+     cell beside any other entry, and capped Unit 4 holds no
+     Level 3 at all, so the mid-course paper lands at 10/32/8;
+     the end-of-course rows land at the table's 10/30/10 on
+     every paper, written Level 3 at 10 against 8 on natural
+     denominations (4, 3 and 3). */
   exam: {
+    mid: {
+      units: [1, 2, 3, 4], total: 50, srCount: 27, crMarks: 23, blueprintBimodal: true,
+      perUnit: {
+        1: { sr: 4, cr: 4, levels: [2, 4, 2], srLevels: [2, 2, 0] },
+        2: { sr: 7, cr: 8, levels: [3, 9, 3], srLevels: [3, 4, 0] },
+        3: { sr: 8, cr: 7, levels: [3, 8, 4], srLevels: [3, 4, 1] },
+        4: { sr: 8, cr: 4, levels: [2, 9, 1], srLevels: [2, 5, 1] }
+      }
+    },
+    final: {
+      units: [5, 6, 7, 8], total: 50, srCount: 27, crMarks: 23, blueprintBimodal: true,
+      perUnit: {
+        5: { sr: 7, cr: 6, levels: [3, 7, 3], srLevels: [3, 4, 0] },
+        6: { sr: 5, cr: 6, levels: [2, 9, 0], srLevels: [2, 3, 0] },
+        7: { sr: 6, cr: 5, levels: [2, 6, 3], srLevels: [2, 3, 1] },
+        8: { sr: 9, cr: 6, levels: [3, 8, 4], srLevels: [3, 5, 1] }
+      }
+    },
     fallback: { srCount: 27, crMarks: 23, levels: [10, 30, 10], crL3: [8, 9, 7], total: 50 }
   },
 
@@ -5356,23 +5505,74 @@ window.COURSES = {
      (lines 365 to 368). */
   defaultMix: [20, 60, 20],
 
-  /* Exam blueprint, translated from the standalone app's
-     composer (math-1201-review/index.html, composeExam at
-     lines 6954 to 7000). Every multi-unit paper is pooled:
-     50 marks, 27 selected response at levels 10/15/2 (line
-     6956) and 23 constructed-response marks (line 6957) whose
-     Level 3 share is subset-summed to 8, then 9, then 7 (line
-     6975), giving level totals 10/30/10; the pooled fallback
-     below reproduces it, and the mid and final scopes compose
-     through it just as the standalone's do (there are no
-     per-scope blueprints). A single unit composes the unit
-     test: 25 marks, SR 11 (the standalone's single-unit plan
-     is [4, 6, 1], line 6956; the shell guides unit-test levels
+  /* Exam blueprints. The pooled shape came from the standalone
+     app's composer (math-1201-review/index.html, composeExam at
+     lines 6954 to 7000): 50 marks, 27 selected response at
+     levels 10/15/2 and 23 constructed-response marks whose
+     Level 3 share is subset-summed to 8, then 9, then 7, giving
+     level totals 10/30/10, which are the official table's
+     whole-paper cells exactly. What the standalone never had
+     was the per-unit rows, and the pooled draw inverted them:
+     measured Dec 11, 2026 over 200 mid-course papers, official
+     unit marks 13/17/20 were delivered as 21.6/17.5/10.9, with
+     Factors and Products, the largest unit, taking half its
+     marks and as few as 5.
+     The mid and final scopes below are the official per-unit
+     rows themselves (Dec 11, 2026, Jason's commission that day:
+     Mathematics 7-12 Tables of Specifications, Christopher
+     Byrne, revised Sep 18, 2026, transcribed in
+     audits/official-tos-2026-27.md and re-summed cell by cell
+     before encoding; every senior table lands at 50 marks,
+     selected response 27 at levels 10/15/2, constructed
+     response 23 at 0/15/8). srLevels carries the table's
+     selected-response cells for the unit, levels its unit
+     totals, and the written Level 3 cell follows by
+     subtraction in the composer, which composes these scopes
+     row by row and never trades a section or a unit against
+     another (see the official-row note in
+     snippets/composeexam-generic.js.txt). blueprintBimodal
+     lets a dual-form entry serve either section of the
+     blueprinted paper, never both, the rule test scope has
+     always had; without it several official cells cannot be
+     made at all. A cell the bank cannot yet fill is carried by
+     Level 2 in its own unit and section and stands short on
+     the paper's table of specifications: no entry was retagged
+     and no level inflated to hit a cell, and the surviving
+     Level 3 entries keep their natural marks, so a 4-mark
+     written question can stand against a 2 or 3-mark cell.
+     The pooled fallback stays for every other multi-unit
+     selection (a teacher's own units, or the whole course),
+     and a single unit composes the unit test (see unitTest).
+     Measured delivery, cell by cell:
+     audits/Math-PerUnit-ToS-senior-2026-12-11.md.
+     Supply, as measured that day: Unit 2 holds no Level 3 entry
+     at all and Units 4 to 7 hold none between them, so the
+     end-of-course paper deals its official unit and section
+     marks exactly and its Level 3 at zero, in the open, until
+     the final-review Level 3 build lands. That is a bank
+     shortfall the rows now make legible, not a blueprint to
+     soften. The unit test keeps the standalone's shape (25
+     marks, SR 11 and CR 14; the shell guides unit-test levels
      at 20/60/20, the accepted translation the other pooled
-     ports carry) and CR 14 (line 6957), its Level 3 CR share
-     steered to 5, then 4, then 6 (line 6975), inside the
-     shell composer's standing 4 to 6 window. */
+     ports carry). */
   exam: {
+    mid: {
+      units: [1, 2, 3], total: 50, srCount: 27, crMarks: 23, blueprintBimodal: true,
+      perUnit: {
+        1: { sr: 6, cr: 7, levels: [2, 9, 2], srLevels: [2, 4, 0] },
+        2: { sr: 10, cr: 7, levels: [4, 9, 4], srLevels: [4, 5, 1] },
+        3: { sr: 11, cr: 9, levels: [4, 12, 4], srLevels: [4, 6, 1] }
+      }
+    },
+    final: {
+      units: [4, 5, 6, 7], total: 50, srCount: 27, crMarks: 23, blueprintBimodal: true,
+      perUnit: {
+        4: { sr: 9, cr: 5, levels: [3, 9, 2], srLevels: [3, 6, 0] },
+        5: { sr: 9, cr: 5, levels: [3, 7, 4], srLevels: [3, 5, 1] },
+        6: { sr: 4, cr: 6, levels: [2, 7, 1], srLevels: [2, 1, 1] },
+        7: { sr: 5, cr: 7, levels: [2, 7, 3], srLevels: [2, 3, 0] }
+      }
+    },
     fallback: { srCount: 27, crMarks: 23, levels: [10, 30, 10], crL3: [8, 9, 7], total: 50 }
   },
 
