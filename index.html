@@ -14831,10 +14831,10 @@ function msRecord(code,meta,origin){
     ["course","kind","units","indicators","preset","testSel","count","marks","seeded","teacherCode"].forEach(function(k){
       if(fresh[k]!==null&&fresh[k]!==undefined&&!(Array.isArray(fresh[k])&&!fresh[k].length&&old[k]&&old[k].length))old[k]=fresh[k];
     });
+    old.teacherCode=!!(old.teacherCode||fresh.teacherCode);
     old.lastUsed=now;old.failedOpen=null;
   }else store.sets.push(fresh);
-  msSave(store);
-  return old||fresh;
+  return msSave(store)?(old||fresh):null;
 }
 function msSettings(){
   try{if(typeof lastSettings!=="undefined"&&lastSettings)return lastSettings;}catch(e){}
@@ -14870,7 +14870,7 @@ function msMeta(kindHint,url){
     kind:kind,units:(s.units||[]).slice(),indicators:(s.inds||[]).slice(),
     preset:preset,testSel:s.testSel||null,count:count,marks:marks,
     seeded:!!((p&&p.get("seed"))||s.seed||(typeof sessionSeed!=="undefined"&&sessionSeed)),
-    teacherCode:!!(p&&p.get("teacher")==="1")
+    teacherCode:!!((p&&p.get("teacher")==="1")||(!url&&window.__QPAYLOAD&&new URLSearchParams(window.__QPAYLOAD).get("teacher")==="1"&&!new URLSearchParams(window.__QPAYLOAD).get("ocode")))
   };
 }
 function msOpenedCode(){
@@ -15314,8 +15314,10 @@ function msSaveButton(){
     var p=msEl("p",""),status=msEl("span","sub","");
     var b=msButton(msT("Save to My Sets","Enregistrer dans Mes ensembles"),function(){
       var code=msCode(msOpenedCode());
-      if(code&&msRecord(code,msMeta("online"),"saved")){
-        status.textContent=" "+msT("Saved in this browser. Find it under My Sets on the home page.","Enregistré dans ce navigateur. Retrouvez-le sous Mes ensembles, sur la page d'accueil.");
+      if(code){
+        status.textContent=" "+(msRecord(code,msMeta("online"),"saved")
+          ?msT("Saved in this browser. Find it under My Sets on the home page.","Enregistré dans ce navigateur. Retrouvez-le sous Mes ensembles, sur la page d'accueil.")
+          :msT("This browser would not save it, perhaps because storage is full or this is a private window.","Ce navigateur n'a pas pu l'enregistrer, peut-être parce que le stockage est plein ou que cette fenêtre est privée."));
       }else if(typeof shareCurrentSet==="function"){
         /* No code yet: the ordinary Share machinery mints or
            reuses one, and the capture hook records it. */
