@@ -204,9 +204,20 @@ function s8fForceSVG(kind) {
    relationship. O4: refraction at a boundary (toward, away,
    straight-on). O5: lens ray diagrams. O6: EM spectrum strip. */
 
-function s8fReflectSVG(angleDeg, callouts) {
+function s8fReflectSVG(angleDeg, callouts, fromSurface) {
+  /* angleDeg is the labelled given. It is the angle of incidence
+     (from the normal) unless fromSurface is set, in which case it is
+     the angle between the incident ray and the mirror's surface: the
+     rays are then drawn at the true incidence, 90 - angleDeg, and
+     the arc and label sit between the ray and the surface, so the
+     diagram states the given and does not give the answer away.
+     Fixed Dec 11, 2026: the surface mode used to draw and label the
+     surface angle from the normal, contradicting its own prompt, and
+     a fixed ray length ran rays past about 48 degrees off the top
+     and bottom of the viewBox. */
   var W = 400, H = 260, px = 300, py = 130;
-  var a = angleDeg * Math.PI / 180, L = 175;
+  var a = (fromSurface ? 90 - angleDeg : angleDeg) * Math.PI / 180;
+  var L = Math.min(175, 110 / Math.sin(a));
   var sx = px - L * Math.cos(a), sy = py - L * Math.sin(a);
   var rx = px - L * Math.cos(a), ry = py + L * Math.sin(a);
   var s = "<svg viewBox=\"0 0 " + W + " " + H + "\" width=\"100%\" style=\"max-width:400px\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"13\">";
@@ -217,9 +228,15 @@ function s8fReflectSVG(angleDeg, callouts) {
   s += "<line x1=\"" + px + "\" y1=\"" + py + "\" x2=\"" + rx + "\" y2=\"" + ry + "\" stroke=\"#2471a3\" stroke-width=\"2.5\"/>";
   s += "<polygon points=\"" + px + "," + py + " " + (px - 12) + "," + (py - 5) + " " + (px - 10) + "," + (py + 6) + "\" fill=\"#c0392b\"/>";
   s += "<polygon points=\"" + rx + "," + ry + " " + (rx + 11) + "," + (ry - 7) + " " + (rx + 3) + "," + (ry - 12) + "\" fill=\"#2471a3\"/>";
-  var arcR = 52;
-  var ax = px - arcR * Math.cos(a / 2) * 1.0, ay = py - arcR * Math.sin(a / 2);
-  s += "<path d=\"M " + (px - arcR) + " " + py + " A " + arcR + " " + arcR + " 0 0 1 " + (px - arcR * Math.cos(a)) + " " + (py - arcR * Math.sin(a)) + "\" fill=\"none\" stroke=\"#c0392b\"/>";
+  var arcR = 52, ax, ay;
+  if (fromSurface) {
+    s += "<path d=\"M " + (px - arcR * Math.cos(a)) + " " + (py - arcR * Math.sin(a)) + " A " + arcR + " " + arcR + " 0 0 1 " + px + " " + (py - arcR) + "\" fill=\"none\" stroke=\"#c0392b\"/>";
+    var b = (a + Math.PI / 2) / 2;
+    ax = px - 72 * Math.cos(b); ay = py - 72 * Math.sin(b);
+  } else {
+    ax = px - arcR * Math.cos(a / 2) * 1.0; ay = py - arcR * Math.sin(a / 2);
+    s += "<path d=\"M " + (px - arcR) + " " + py + " A " + arcR + " " + arcR + " 0 0 1 " + (px - arcR * Math.cos(a)) + " " + (py - arcR * Math.sin(a)) + "\" fill=\"none\" stroke=\"#c0392b\"/>";
+  }
   if (!callouts) {
     s += "<text x=\"" + (ax - 16) + "\" y=\"" + (ay + 4) + "\" fill=\"#c0392b\">" + angleDeg + "&deg;</text>";
   } else {
@@ -3640,7 +3657,7 @@ E("s8f-u3-law", 3, ["SC8.7.3"], 1, "var", varset([
       "L'angle d'incidence est égal à l'angle de réflexion, les deux mesurés à partir de la normale",
       ["L'angle d'incidence est égal à l'angle de réflexion, les deux mesurés à partir de la surface du miroir",
        "L'angle de réflexion est toujours le double de l'angle d'incidence mesuré à partir de la normale",
-       "La lumière se réfléchit sur une surface au même angle qu'elle y arrive, mesuré à partir de la surface"],
+       "La lumière se réfléchit toujours sur une surface le long de la normale, quel que soit l'angle auquel elle arrive"],
       "La loi de la réflexion : l'angle d'incidence est égal à l'angle de réflexion. Les deux angles se mesurent à partir de la normale, la ligne perpendiculaire à la surface au point où le rayon la frappe, et non à partir de la surface elle-même. Le laboratoire de base sur la réflexion existe pour laisser les élèves arriver à cette loi à partir de leurs propres mesures.",
       {});
   }
@@ -3668,12 +3685,18 @@ E("s8f-u3-angle-calc", 3, ["SC8.7.3"], 2, "gen", function () {
     sol = "Les " + ang + " degrés du diagramme sont mesurés à partir de la surface du miroir. Les angles d'incidence se mesurent à partir de la normale, et la normale est à 90 degrés de la surface, donc l'angle d'incidence est 90 - " + ang + " = " + (90 - ang) + " degrés.";
     q = mcq("Un rayon frappe un miroir plan de sorte que le rayon fait un angle de " + ang + " degrés avec la surface du miroir, comme montré. Quel est l'angle d'incidence?", key, dis, sol, { shape: mode === "reflect" ? "angle of reflection" : mode === "surface" ? "from surface to incidence" : "between the rays" });
   } else {
-    key = (180 - 2 * ang) + " degrés";
-    dis = dis3(180 - 2 * ang, [2 * ang, 90 - ang, 180 - ang, 180 - 2 * ang + 10, 180 - 2 * ang - 10]);
-    sol = "L'angle de réflexion est égal à l'angle d'incidence, " + ang + " degrés. Sur la ligne droite du côté de la normale, l'angle entre le rayon incident et le rayon réfléchi est 180 - " + ang + " - " + ang + " = " + (180 - 2 * ang) + " degrés.";
+    /* The two rays sit either side of the normal, each at the angle
+       of incidence, so the angle between them is twice it. (This
+       keyed 180 - 2 * ang until Dec 11, 2026, which is the sum of
+       the two surface angles, and agreed with the truth only at 45
+       degrees. That value is kept as the first distractor; dis3
+       drops it at 45 degrees, where it equals the key.) */
+    key = (2 * ang) + " degrés";
+    dis = dis3(2 * ang, [180 - 2 * ang, ang, 90 - ang, 180 - ang, 2 * ang + 10, 2 * ang - 10]);
+    sol = "L'angle de réflexion est égal à l'angle d'incidence, " + ang + " degrés, et le rayon réfléchi se trouve de l'autre côté de la normale. L'angle entre les deux rayons est donc " + ang + " + " + ang + " = " + (2 * ang) + " degrés.";
     q = mcq("Un rayon se réfléchit sur un miroir plan avec un angle d'incidence de " + ang + " degrés, comme montré. Quel est l'angle entre le rayon incident et le rayon réfléchi?", key, dis, sol, { shape: mode === "reflect" ? "angle of reflection" : mode === "surface" ? "from surface to incidence" : "between the rays" });
   }
-  q.figure = s8fReflectSVG(ang, false);
+  q.figure = s8fReflectSVG(ang, false, mode === "surface");
   return q;
 }, ["Les deux angles se mesurent à partir de la normale. Lis l'angle du diagramme attentivement : est-il à partir de la normale ou de la surface?", "La loi donne l'angle de réflexion directement; les angles à partir de la surface demandent d'abord une conversion de 90 degrés."]);
 

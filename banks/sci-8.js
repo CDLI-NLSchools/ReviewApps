@@ -200,9 +200,20 @@ function s8ForceSVG(kind) {
    relationship. O4: refraction at a boundary (toward, away,
    straight-on). O5: lens ray diagrams. O6: EM spectrum strip. */
 
-function s8ReflectSVG(angleDeg, callouts) {
+function s8ReflectSVG(angleDeg, callouts, fromSurface) {
+  /* angleDeg is the labelled given. It is the angle of incidence
+     (from the normal) unless fromSurface is set, in which case it is
+     the angle between the incident ray and the mirror's surface: the
+     rays are then drawn at the true incidence, 90 - angleDeg, and
+     the arc and label sit between the ray and the surface, so the
+     diagram states the given and does not give the answer away.
+     Fixed Dec 11, 2026: the surface mode used to draw and label the
+     surface angle from the normal, contradicting its own prompt, and
+     a fixed ray length ran rays past about 48 degrees off the top
+     and bottom of the viewBox. */
   var W = 400, H = 260, px = 300, py = 130;
-  var a = angleDeg * Math.PI / 180, L = 175;
+  var a = (fromSurface ? 90 - angleDeg : angleDeg) * Math.PI / 180;
+  var L = Math.min(175, 110 / Math.sin(a));
   var sx = px - L * Math.cos(a), sy = py - L * Math.sin(a);
   var rx = px - L * Math.cos(a), ry = py + L * Math.sin(a);
   var s = "<svg viewBox=\"0 0 " + W + " " + H + "\" width=\"100%\" style=\"max-width:400px\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"13\">";
@@ -213,9 +224,15 @@ function s8ReflectSVG(angleDeg, callouts) {
   s += "<line x1=\"" + px + "\" y1=\"" + py + "\" x2=\"" + rx + "\" y2=\"" + ry + "\" stroke=\"#2471a3\" stroke-width=\"2.5\"/>";
   s += "<polygon points=\"" + px + "," + py + " " + (px - 12) + "," + (py - 5) + " " + (px - 10) + "," + (py + 6) + "\" fill=\"#c0392b\"/>";
   s += "<polygon points=\"" + rx + "," + ry + " " + (rx + 11) + "," + (ry - 7) + " " + (rx + 3) + "," + (ry - 12) + "\" fill=\"#2471a3\"/>";
-  var arcR = 52;
-  var ax = px - arcR * Math.cos(a / 2) * 1.0, ay = py - arcR * Math.sin(a / 2);
-  s += "<path d=\"M " + (px - arcR) + " " + py + " A " + arcR + " " + arcR + " 0 0 1 " + (px - arcR * Math.cos(a)) + " " + (py - arcR * Math.sin(a)) + "\" fill=\"none\" stroke=\"#c0392b\"/>";
+  var arcR = 52, ax, ay;
+  if (fromSurface) {
+    s += "<path d=\"M " + (px - arcR * Math.cos(a)) + " " + (py - arcR * Math.sin(a)) + " A " + arcR + " " + arcR + " 0 0 1 " + px + " " + (py - arcR) + "\" fill=\"none\" stroke=\"#c0392b\"/>";
+    var b = (a + Math.PI / 2) / 2;
+    ax = px - 72 * Math.cos(b); ay = py - 72 * Math.sin(b);
+  } else {
+    ax = px - arcR * Math.cos(a / 2) * 1.0; ay = py - arcR * Math.sin(a / 2);
+    s += "<path d=\"M " + (px - arcR) + " " + py + " A " + arcR + " " + arcR + " 0 0 1 " + (px - arcR * Math.cos(a)) + " " + (py - arcR * Math.sin(a)) + "\" fill=\"none\" stroke=\"#c0392b\"/>";
+  }
   if (!callouts) {
     s += "<text x=\"" + (ax - 16) + "\" y=\"" + (ay + 4) + "\" fill=\"#c0392b\">" + angleDeg + "&deg;</text>";
   } else {
@@ -3231,8 +3248,12 @@ E("s8-u2-density-everyday", 2, ["SC8.4.6"], 2, "var", varset([
 E("s8-u2-mass-weight-places", 2, ["SC8.4.8"], 2, "gen", function () {
   var places = [["Earth", 9.8], ["the Moon", 1.6], ["Mars", 3.7], ["Jupiter", 24.8]];
   var m = pick([5.0, 10.0, 12.0, 20.0, 25.0, 40.0, 60.0]);
-  var pi = ri(0, 3), pl = places[pi];
   var mode = ri(0, 1);
+  /* Statement mode travels FROM Earth, so its destination is never
+     Earth itself (until Dec 11, 2026 about an eighth of all deals
+     read "travels from Earth to Earth" and keyed a weight change).
+     Calculate mode keeps Earth: weight there is a fair ask. */
+  var pi = mode === 0 ? ri(0, 3) : ri(1, 3), pl = places[pi];
   function sf(x) { return String(Math.round(x * 10) / 10); }
   if (mode === 0) {
     var w = m * pl[1];
@@ -3660,7 +3681,7 @@ E("s8-u3-law", 3, ["SC8.7.3"], 1, "var", varset([
       "The angle of incidence equals the angle of reflection, both measured from the normal",
       ["The angle of incidence equals the angle of reflection, both measured from the mirror's surface",
        "The angle of reflection is always twice the angle of incidence",
-       "Light reflects off a surface at the same angle it arrives, measured from the surface"],
+       "Light always reflects off a surface along the normal, whatever angle it arrives at"],
       "The law of reflection: the angle of incidence is equal to the angle of reflection. Both angles are measured from the normal, the line perpendicular to the surface at the point where the ray strikes, not from the surface itself. Core Lab 5-2B exists to let students arrive at this law from their own measurements.",
       {});
   }
@@ -3688,12 +3709,18 @@ E("s8-u3-angle-calc", 3, ["SC8.7.3"], 2, "gen", function () {
     sol = "The diagram's " + ang + " degrees is measured from the mirror's surface. Angles of incidence are measured from the normal, and the normal is 90 degrees to the surface, so the angle of incidence is 90 - " + ang + " = " + (90 - ang) + " degrees.";
     q = mcq("A ray strikes a plane mirror so that the ray makes an angle of " + ang + " degrees with the mirror's surface, as shown. What is the angle of incidence?", key, dis, sol, { shape: mode === "reflect" ? "angle of reflection" : mode === "surface" ? "from surface to incidence" : "between the rays" });
   } else {
-    key = (180 - 2 * ang) + " degrees";
-    dis = dis3(180 - 2 * ang, [2 * ang, 90 - ang, 180 - ang, 180 - 2 * ang + 10, 180 - 2 * ang - 10]);
-    sol = "The angle of reflection equals the angle of incidence, " + ang + " degrees. On the straight line along the normal's side, the angle between the incoming and outgoing rays is 180 - " + ang + " - " + ang + " = " + (180 - 2 * ang) + " degrees.";
+    /* The two rays sit either side of the normal, each at the angle
+       of incidence, so the angle between them is twice it. (This
+       keyed 180 - 2 * ang until Dec 11, 2026, which is the sum of
+       the two surface angles, and agreed with the truth only at 45
+       degrees. That value is kept as the first distractor; dis3
+       drops it at 45 degrees, where it equals the key.) */
+    key = (2 * ang) + " degrees";
+    dis = dis3(2 * ang, [180 - 2 * ang, ang, 90 - ang, 180 - ang, 2 * ang + 10, 2 * ang - 10]);
+    sol = "The angle of reflection equals the angle of incidence, " + ang + " degrees, and the reflected ray sits on the other side of the normal. The angle between the two rays is therefore " + ang + " + " + ang + " = " + (2 * ang) + " degrees.";
     q = mcq("A ray reflects off a plane mirror with an angle of incidence of " + ang + " degrees, as shown. What is the angle between the incident ray and the reflected ray?", key, dis, sol, { shape: mode === "reflect" ? "angle of reflection" : mode === "surface" ? "from surface to incidence" : "between the rays" });
   }
-  q.figure = s8ReflectSVG(ang, false);
+  q.figure = s8ReflectSVG(ang, false, mode === "surface");
   return q;
 }, ["Both angles are measured from the normal. Read the diagram's angle carefully: is it from the normal or from the surface?", "The law gives the reflection angle directly; surface angles need a 90 degree conversion first."]);
 
