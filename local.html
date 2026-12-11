@@ -10912,6 +10912,55 @@ function composeExam(units,inds,_retiredIncludePK,plan){
          above keeps one entry to one section per paper. The
          fixed-shape sibling branch always strips a bimodal
          entry it deals into Section B.
+       - Official per-unit rows (Dec 11, 2026; senior mathematics
+         Tables of Specifications, Christopher Byrne, revised
+         Sep 18, 2026, commissioned by Jason Dec 11): a configured
+         scope may carry, per unit, srLevels, the table's own
+         selected-response level cells, beside sr, cr and the unit
+         level totals. The unit's constructed-response Level 3
+         cell follows by subtraction (levels[2] less srLevels[2];
+         constructed response carries no Level 1 in these tables),
+         so the row is encoded once, in the table's own numbers,
+         with nothing to drift out of agreement. A scope whose
+         every unit carries srLevels composes row by row, never by
+         trading sections or units: crOptions enumerates the
+         written sets by their Level 3 subsets and keeps only the
+         exact sets closest to the unit's written Level 3 cell
+         (a set carrying Level 3 beats an equally distant empty
+         one, because the surviving Level 3 entries carry their
+         natural marks and a 4-mark written question against a
+         2-mark cell is the table's intent met at the bank's
+         denomination, where none at all is not); planFor takes
+         the selected-response plan as the table's cells verbatim
+         rather than as whatever room the written set left, trims
+         selected-response Level 3 slots to Level 2 only where
+         natural written denominations would otherwise carry the
+         paper past its Level 3 ceiling, and penalises a written
+         set that claims the selected-response Level 3 entries
+         its own unit's cells need; and a selected-response cell
+         the bank cannot fill is carried by Level 2, the standing
+         flex, in that unit and section. What the bank cannot
+         deliver therefore stands as a shortfall in its own cell
+         on the table of specifications, instead of being papered
+         over by another unit, another section, or one generator
+         dealt ten times, which is what the pooled draw did
+         (Math 2200 end-of-course, measured Dec 11, 2026: all ten
+         Level 3 marks selected response, every one of them the
+         same Unit 7 template). Such a scope also sets
+         blueprintBimodal: the blueprint governs the dual-form
+         toggle, exactly as it already does in test scope, so a
+         dual-form entry can serve either section, never both.
+         Without it several official cells cannot be made at all
+         (Math 1201 Unit 3 holds 7 written-only marks against a
+         9-mark cell with the choices on, and no non-dual-form
+         multiple choice at all in Unit 1 with them off), and the
+         December 10, 2026 written-thin ruling already lets a
+         dual-form entry serve either count with the choices on.
+         The key is opt-in per scope: science per-unit scopes,
+         which carry unit level totals but no section cells, and
+         every pooled, custom and single-unit composition are
+         untouched. Full record:
+         audits/Math-PerUnit-ToS-senior-2026-12-11.md.
      Constructed response is drawn only from Level 2 and Level 3 entries
      carrying CR_MARKS of 2 or more. Composition retries internally with
      fresh random subsets; when no exact composition is found the best
@@ -10925,6 +10974,12 @@ function composeExam(units,inds,_retiredIncludePK,plan){
   var key=units.slice().sort(function(a,b){return a-b;}).join();
   var scope=null;
   if(!single&&C.exam){Object.keys(C.exam).forEach(function(nm){var sc=C.exam[nm];if(sc&&sc.units&&sc.units.slice().sort(function(a,b){return a-b;}).join()===key)scope=sc;});}
+  /* An official-row scope governs the dual-form toggle the way
+     test scope does (Dec 11, 2026; see the header): testScope is
+     read only by the bimodal and one-entry-one-section rules
+     below, so setting it here gives the scope exactly those
+     rules and no other test-scope behaviour. */
+  if(scope&&scope.blueprintBimodal)testScope=true;
   var capX=scopeCap(units);
   var pool=poolFor(units,inds,capX);
   /* Jason, Dec 10, 2026: prior knowledge is never forced in to
@@ -11089,7 +11144,7 @@ function composeExam(units,inds,_retiredIncludePK,plan){
      in the header. */
   if(single&&plan){parts=[{units:units.slice(),sr:plan.sr,cr:plan.cr,levels:null,indCap:null,crPref:null,whole:levelTargets(plan.sr+plan.cr,(C.presets&&C.presets.defaultMix)||[20,60,20])}];}
   else if(single){parts=[{units:units.slice(),sr:ut.sr,cr:ut.cr,levels:null,indCap:(typeof ut.indCap==="number"?ut.indCap:null),crPref:ut.crPref?ut.crPref.slice():null}];}
-  else if(scope){parts=scope.units.map(function(u){var pu=scope.perUnit[u];return{units:[u],sr:pu.sr,cr:pu.cr,levels:pu.levels?pu.levels.slice():null,indCap:(typeof pu.indCap==="number"?pu.indCap:(typeof scope.indCap==="number"?scope.indCap:null)),crPref:pu.crPref?pu.crPref.slice():(scope.crPref?scope.crPref.slice():null)};});}
+  else if(scope){parts=scope.units.map(function(u){var pu=scope.perUnit[u];return{units:[u],sr:pu.sr,cr:pu.cr,levels:pu.levels?pu.levels.slice():null,indCap:(typeof pu.indCap==="number"?pu.indCap:(typeof scope.indCap==="number"?scope.indCap:null)),crPref:pu.crPref?pu.crPref.slice():(scope.crPref?scope.crPref.slice():null),srLevels:pu.srLevels?pu.srLevels.slice():null,crL3Tgt:(pu.srLevels&&pu.levels?pu.levels[2]-pu.srLevels[2]:null)};});}
   else{var fb=C.exam&&C.exam.fallback?C.exam.fallback:{srCount:27,crMarks:23};parts=[{units:units.slice(),sr:fb.srCount,cr:fb.crMarks,levels:fb.levels?fb.levels.slice():null,crL3:fb.crL3?fb.crL3.slice():null,indCap:(typeof fb.indCap==="number"?fb.indCap:null),crPref:fb.crPref?fb.crPref.slice():null}];}
   var expectedTotal=(single&&plan)?(plan.sr+plan.cr):(single?ut.total:(scope?scope.total:((typeof fb!=="undefined"&&fb&&fb.total)||50)));
   function genFrom(e){var q=e.gen();q._entry=e;return q;}
@@ -11143,6 +11198,35 @@ function composeExam(units,inds,_retiredIncludePK,plan){
         }
       }
     }
+    if(typeof part.crL3Tgt==="number"){
+      /* Official row (Dec 11, 2026): enumerate the written sets
+         by their Level 3 subsets first, then fill the rest of
+         the unit's written marks at Level 2, so every achievable
+         written Level 3 total is actually among the options.
+         Random subset sampling cannot promise that: a unit
+         whose Level 3 is one entry among thirty written ones
+         surfaces it in a sample of fourteen only by luck, and
+         the combo chooser then scores a cell it was never
+         offered. The Level 3 pool of a unit is small by design
+         (one to three entries in the senior banks); past ten
+         entries the enumeration stands down to singletons and
+         the random pass below, rather than walking 2^n sets. */
+      var l3P=cp.filter(function(x){return x.e.level===3;});
+      var l2P=cp.filter(function(x){return x.e.level!==3;});
+      var l3Sets=[[]];
+      if(l3P.length<=10){for(var ms=1;ms<(1<<l3P.length);ms++){var st=[];for(var mb=0;mb<l3P.length;mb++)if(ms&(1<<mb))st.push(l3P[mb]);l3Sets.push(st);}}
+      else{l3P.forEach(function(x){l3Sets.push([x]);});}
+      l3Sets.forEach(function(st){
+        var s3=st.reduce(function(a,x){return a+x.marks;},0);
+        if(s3>part.cr)return;
+        for(var tr=0;tr<10;tr++){
+          var fill=s3===part.cr?[]:subsetSumMarks(l2P,part.cr-s3);
+          if(!fill)break;
+          var sub2=st.concat(fill);
+          if(capOk(sub2))pushOpt(sub2,true);
+        }
+      });
+    }
     for(var i=0;i<48&&opts.length<14;i++){
       var sub=subsetSumMarks(cp,part.cr);
       if(!sub){if(++nulls>=5)break;continue;}
@@ -11156,6 +11240,20 @@ function composeExam(units,inds,_retiredIncludePK,plan){
       opts.push({items:got,l2:gl2,l3:gl3,exact:false});
     }
     if(!opts.length)opts.push({items:[],l2:0,l3:0,exact:false});
+    if(typeof part.crL3Tgt==="number"&&opts.length>1){
+      /* The unit's written Level 3 cell is settled here, before
+         the combo chooser weighs anything else (Dec 11, 2026):
+         only the exact sets closest to the cell stay in play,
+         a set carrying Level 3 beating an equally distant
+         empty one. The indicator floor and the level fit then
+         choose freely among sets that all meet the cell as
+         closely as the bank allows, instead of trading the
+         official cell away for one more floored outcome in a
+         part that cannot cover its outcomes in any case. */
+      var sc3=function(o){return (o.exact?0:10000)+2*Math.abs(o.l3-part.crL3Tgt)+((part.crL3Tgt>0&&o.l3===0)?1:0);};
+      var best3=Math.min.apply(null,opts.map(sc3));
+      opts=shuffle(opts.filter(function(o){return sc3(o)===best3;})).slice(0,12);
+    }
     /* The pool's natural CR character, stamped on every option
        for planFor's test-scope scoring (owner steering,
        Nov 19, 2026): natL3 is the Level 3 mark count a set of
@@ -11173,7 +11271,8 @@ function composeExam(units,inds,_retiredIncludePK,plan){
     var plans=[],dev=0,i,L;
     for(i=0;i<parts.length;i++){
       var p=parts[i],o=opts[i];
-      if(p.levels||p.whole){
+      if(p.srLevels){plans.push(p.srLevels.slice());}
+      else if(p.levels||p.whole){
         var lv=p.levels||p.whole;
         var plan=[lv[0],lv[1]-o.l2,lv[2]-o.l3];
         for(L=0;L<3;L++){if(plan[L]<0){var need=-plan[L];plan[L]=0;var best=-1;for(var M=0;M<3;M++){if(M!==L&&(best<0||plan[M]>plan[best]))best=M;}if(best>=0)plan[best]=Math.max(0,plan[best]-need);}}
@@ -11187,7 +11286,43 @@ function composeExam(units,inds,_retiredIncludePK,plan){
     }
     var scoped=parts.every(function(p){return !!p.levels;});
     var scopeDev=0;
-    if(scoped){
+    if(scoped&&parts.every(function(p){return !!p.srLevels;})){
+      /* Official rows (Dec 11, 2026): no level room is borrowed
+         across units or sections, so there is no scope
+         rebalance to run and no scope deviation to chase. The
+         one whole-paper rule that still binds is the Level 3
+         ceiling: where natural written denominations carry a
+         unit past its written cell (a 4-mark Level 3 written
+         question against a 3-mark cell, three units over), the
+         paper's planned Level 3 can pass the table's total, and
+         selected-response Level 3 slots are then trimmed to
+         Level 2 until it does not. Slots the bank could not
+         have filled anyway go first, then slots in the units
+         whose written set ran furthest over its cell, so a real
+         selected-response Level 3 question is the last thing
+         trimmed. A written set that claims the very entries
+         its unit's selected-response Level 3 cells need is
+         penalised past any indicator-floor gain: in these banks
+         that supply is often one dual-form template, and the
+         written section has other sets at the same cell. */
+      var l3Cap=0,l3Tot=0;parts.forEach(function(p,i2){l3Cap+=p.levels[2];l3Tot+=opts[i2].l3+plans[i2][2];});
+      while(l3Tot>l3Cap){
+        var trim=-1,trimKey=null;
+        for(var ti=0;ti<parts.length;ti++){if(plans[ti][2]<=0)continue;
+          var hasSR3=pool.some(function(e){return parts[ti].units.indexOf(e.unit)>=0&&e.level===3&&probeType(e)==="mc";});
+          var key3=[hasSR3?1:0,-(opts[ti].l3-parts[ti].crL3Tgt),-ti];
+          if(trim<0||key3[0]<trimKey[0]||(key3[0]===trimKey[0]&&(key3[1]<trimKey[1]||(key3[1]===trimKey[1]&&key3[2]<trimKey[2])))){trim=ti;trimKey=key3;}}
+        if(trim<0)break;
+        plans[trim][2]--;plans[trim][1]++;l3Tot--;
+      }
+      for(i=0;i<parts.length;i++){var pp0=parts[i],oo0=opts[i],pl0=plans[i];
+        if(!oo0.exact)dev+=10000;
+        if(pl0[2]>0){var cl0={};oo0.items.forEach(function(x){cl0[x.e.id]=1;});
+          var sup3=pool.filter(function(e){return pp0.units.indexOf(e.unit)>=0&&e.level===3&&probeType(e)==="mc";});
+          var rem3=sup3.filter(function(e){return !cl0[e.id];}).length;
+          dev+=2000*Math.max(0,Math.min(pl0[2],sup3.length)-rem3);}
+        dev+=Math.abs(pl0[0]-pp0.levels[0])+Math.abs(pl0[1]+oo0.l2-pp0.levels[1])+Math.abs(pl0[2]+oo0.l3-pp0.levels[2]);}
+    }else if(scoped){
       var scopeLv=[0,0,0];parts.forEach(function(p){for(var a=0;a<3;a++)scopeLv[a]+=p.levels[a];});
       var tl2=0,tl3=0;opts.forEach(function(o){tl2+=o.l2;tl3+=o.l3;});
       var target=[scopeLv[0],scopeLv[1]-tl2,scopeLv[2]-tl3];
@@ -11378,6 +11513,12 @@ function composeExam(units,inds,_retiredIncludePK,plan){
          only ever binds tighter within an attempt, never looser. */
       if(part.indCap)combo.opts[pi].items.forEach(function(x){reservedCR[x.e.id]=1;indTake(x.e);});
       function takeSR(level,count){
+        /* The Level 3 ceiling binds the band draw too in an
+           official-row part (Dec 11, 2026): planFor trimmed the
+           plan to the ceiling, but a floor reservation may have
+           dealt Level 3 since, and the shortfall is then carried
+           by Level 2 in the top-up below, never past the ceiling. */
+        if(part.srLevels&&level===3&&scopeL3Tgt!==null&&l3Dealt()>=scopeL3Tgt)return count;
         var cands=ppool.filter(function(e){return e.level===level&&probeType(e)==="mc"&&(!bmSRoff||!bimodalClass(e))&&(!testScope||!claimedCR[e.id]);});
         var tried={},guard=0;
         while(count>0&&guard++<600&&cands.length){
@@ -11474,7 +11615,7 @@ function composeExam(units,inds,_retiredIncludePK,plan){
       var miss=0;for(var L=1;L<=3;L++){miss+=takeSR(L,plan[L-1]);}
       if(miss>0){
         var allC=ppool.filter(function(e){return probeType(e)==="mc"&&(!bmSRoff||!bimodalClass(e))&&(!testScope||!claimedCR[e.id]);});var triedT={},guard2=0;
-        while(miss>0&&guard2++<900&&allC.length){allC=allC.filter(function(e){return indRoom(part,e);});if(!allC.length)break;var pickC=allC;if(scopeL3Tgt!==null&&l3Dealt()>=scopeL3Tgt){var under=allC.filter(function(e){return e.level<3;});if(under.length)pickC=under;}var eB=pickFresh(pickC,triedT);triedT[eB.id]=(triedT[eB.id]||0)+1;var qb=genFrom(eB);var cb=canonQ(qb);if(qb.type!=="mc"||seen[cb])continue;seen[cb]=1;srItems.push({q:qb,marks:1});indTake(eB);noteDealt(eB);miss--;}
+        while(miss>0&&guard2++<900&&allC.length){allC=allC.filter(function(e){return indRoom(part,e);});if(!allC.length)break;var pickC=allC;if(scopeL3Tgt!==null&&l3Dealt()>=scopeL3Tgt){var under=allC.filter(function(e){return e.level<3;});if(under.length)pickC=under;}if(part.srLevels){var l2C=pickC.filter(function(e){return e.level===2;});if(l2C.length)pickC=l2C;}var eB=pickFresh(pickC,triedT);triedT[eB.id]=(triedT[eB.id]||0)+1;var qb=genFrom(eB);var cb=canonQ(qb);if(qb.type!=="mc"||seen[cb])continue;seen[cb]=1;srItems.push({q:qb,marks:1});indTake(eB);noteDealt(eB);miss--;}
       }
       if(miss>0)short=true;
       var cp=crPoolFor(part);
