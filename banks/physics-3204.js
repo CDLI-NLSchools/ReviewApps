@@ -60,15 +60,21 @@ function p32figVecTri(v,th){
   return figSVG(330,195,s,"Right triangle diagram: a velocity arrow at the drawn angle, with dashed east and north components",{fixed:true});
 }
 function p32figVecFromComp(a,b){
-  var O=[216,164], sc=9.5, Wp=[O[0]-a*sc,O[1]], T=[O[0]-a*sc,O[1]-b*sc];
+  /* Report a problem, December 11, 2026: the angle arc ran from due
+     north (90) to 90+th, so it met neither the west leg nor the
+     resultant, and a second "?" sat at the arrow tip although the
+     direction is the only unknown. The arc now runs between the
+     resultant (180-th) and the west leg (180), the single "?" sits
+     at the mid angle, and the scale fits the longer component. */
+  var O=[216,164], sc=114/Math.max(a,b), Wp=[O[0]-a*sc,O[1]], T=[O[0]-a*sc,O[1]-b*sc];
+  var th=Math.atan2(b,a)*180/Math.PI, mid=(180-th/2)*Math.PI/180;
   var s=figLine(O[0],O[1],Wp[0],O[1],{col:FIG_INK,w:1.6,dash:true})+figLine(Wp[0],O[1],T[0],T[1],{col:FIG_INK,w:1.6,dash:true});
   s+=figArrow(O[0],O[1],T[0],T[1],{col:FIG_ACC,w:2.6});
-  s+=figArc(O[0],O[1],30,90,Math.atan2(b,a)*180/Math.PI+90);
-  s+=figText(O[0]-44,O[1]-16,"?",13,true);
+  s+=figArc(O[0],O[1],30,180-th,180);
+  s+=figText(O[0]+45*Math.cos(mid),O[1]-45*Math.sin(mid)+4,"?",13,true);
   s+=figText((O[0]+Wp[0])/2,O[1]+16,gF(a)+" m west",11,false);
   s+=figText(Wp[0]-8,(O[1]+T[1])/2,gF(b)+" m",11,false,"end");
-  s+=figText(T[0]-6,T[1]-12,"?",12,true);
-  return figSVG(330,195,s,"Diagram: a displacement with a west component and a north component, and the resultant drawn dashed in direction only",{fixed:true});
+  return figSVG(330,195,s,"Diagram: a displacement with dashed west and north components and the resultant arrow, with the angle from west marked as unknown",{fixed:true});
 }
 function p32figCollinear(a,b){
   var sc=190/Math.max(a,1), S=45, E1=S+a*sc, E2=E1-b*sc;
