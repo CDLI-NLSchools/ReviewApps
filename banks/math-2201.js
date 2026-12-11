@@ -5597,13 +5597,13 @@ E("u2-vertex-x",2,["4.12"],1,"var",varset([
   function(){
   var a=pick([1,1,2,-1]),h=ri(-5,6)||2;var b=-2*a*h;var c=a*h*h+ri(-6,6);
   return numq("What is the x-coordinate of the vertex of \\(y = "+quadB(a,b,c)+"\\)?",
-    h,0.011,"Axis of symmetry: \\(x = \\frac{-b}{2a} = \\frac{-("+b+")}{"+(2*a)+"} = \\)<b>\\("+h+"\\)</b>. The vertex sits on the axis of symmetry.",{a:a,b:b,c:c});
+    h,0.011,"Axis of symmetry: \\(x = \\frac{-b}{2a} = \\frac{-("+b+")}{"+(2*a)+"} = \\)<b>\\("+h+"\\)</b>. The vertex sits on the axis of symmetry.",{a:a,b:b,c:c,shape:"equation"});
 },
   function(){
   var a=pick([1,1,2,-1]),h=ri(-5,6)||2;var b=-2*a*h;var c=a*h*h+ri(-6,6);
   var kv=c-a*h*h;
   var qfig=numq("The graph shows a parabola with its vertex marked. What is the x-coordinate of the vertex?",
-    h,0.011,"The marked point is the vertex, \\(("+h+", "+kv+")\\). The x-coordinate of the vertex is <b>\\("+h+"\\)</b>.",{a:a,b:b,c:c});
+    h,0.011,"The marked point is the vertex, \\(("+h+", "+kv+")\\). The x-coordinate of the vertex is <b>\\("+h+"\\)</b>.",{a:a,b:b,c:c,shape:"graph"});
   qfig.figure=parabolaSVG(a,b,c,{labels:"values",marks:[{x:h,y:kv}]});
   return qfig;
 }
