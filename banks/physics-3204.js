@@ -120,7 +120,10 @@ function p32figRiver(vb,vc,w,mode){
     s+=figDot(bx,top,4)+figText(bx+10,top-4,"dock",10,false,"start");
   } else {
     s+=figArrow(bx,by,bx,top,{col:FIG_ACC,w:2.4})+figText(bx-8,(by+top)/2,gF(vb)+" m/s",11,true,"end");
-    s+=figArrow(bx,by,bx+66,by-46,{col:FIG_INK,w:2.0});
+    /* Dec 11, 2026 teacher report: a stray unlabelled diagonal arrow ran
+       from the launch to mid-river here, a fourth vector in the resultant
+       diagram and not along the resultant. Removed; the across arrow, the
+       current arrow and (in resultant mode) the dashed resultant remain. */
     s+=figArrow(bx,top,bx+66,top,{col:FIG_ALT,w:2.2})+figText(bx+36,top-12,gF(vc)+" m/s",11,false);
     if(mode==="resultant"){
       s+='<line x1="'+bx+'" y1="'+by+'" x2="'+fmt(bx+66,1)+'" y2="'+top+'" stroke="'+FIG_ALT+'" stroke-width="2.2" stroke-dasharray="6 4"/>';
