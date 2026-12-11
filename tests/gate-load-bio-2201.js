@@ -4,9 +4,11 @@
    bank evaluate cleanly; the course is registered with listed:false
    until the listing flip; the config carries the 35 tested
    indicators (all Knowledge codes plus STSE 8.1-8.3 and 9.1-9.5);
-   the presets are plain unit scopes with no caps (Jason's ruling:
-   Biology 2201 has no Table of Specifications, so no invented
-   level blueprint; mid = Units 1+2, final = Unit 3); the exam
+   the presets are plain unit scopes with no caps (mid = Units 1+2,
+   final = Unit 3; since December 11, 2026 the mid carries the
+   official Science Table of Specifications, Mid-Course 2026/27,
+   whose cells tests/check-science-tos-mid.js pins, and that table
+   stops partway through no unit, so still no caps); the exam
    fallback composes selected-response only (the books contain no
    constructed response); BANK holds all 397 converted book MC
    questions plus 10 generator entries plus the 7 tranche-2
@@ -52,7 +54,7 @@ ok(typeof mcq === "function" && typeof textq === "function" && typeof varset ===
 ok(UNITS[1] === "Ecosystem Interactions and Population Dynamics" && UNITS[2] === "Processes that Sustain Life" && UNITS[3] === "Maintaining Dynamic Equilibrium", "UNITS read from the course config");
 /* Pin update, November 22, 2026 (STSE registration): the remaining 12 STSE indicators (8.4 to 8.6, 9.6, 10.1 to 10.8) were registered for rich-task use with no bank entries; the registered count pin rises from 35 to 47. The 35 tested indicators are unchanged. No bank content was changed to fit this gate. */
 ok(Object.keys(INDICATORS).length === 47, "INDICATORS has 47 codes (35 tested + 12 STSE registered November 22, 2026), saw " + Object.keys(INDICATORS).length);
-ok(window.__COURSE.presets.mid.cap === undefined && window.__COURSE.presets.final.cap === undefined, "presets carry no caps (no Table of Specifications exists)");
+ok(window.__COURSE.presets.mid.cap === undefined && window.__COURSE.presets.final.cap === undefined, "presets carry no caps (the official mid-course table covers whole units; its cells are pinned in check-science-tos-mid.js)");
 ok(JSON.stringify(window.__COURSE.presets.mid.units) === "[1,2]" && JSON.stringify(window.__COURSE.presets.final.units) === "[3]", "preset scopes are mid = Units 1+2, final = Unit 3");
 ok(window.__COURSE.exam.fallback.total === 40 && window.__COURSE.exam.fallback.srCount === 40 && window.__COURSE.exam.fallback.crMarks === 0, "exam fallback is 40 selected-response, no CR marks");
 ok(window.__COURSE.unitTest.sr === 25 && window.__COURSE.unitTest.cr === 0, "unit test is 25 selected-response, no CR");

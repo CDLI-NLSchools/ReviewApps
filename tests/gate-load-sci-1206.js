@@ -12,9 +12,17 @@
    stated wording anywhere and is not invented); the presets are mid =
    Units 1+2 and final = Units 3+4 (Jason's house pattern, corrected
    Nov 12, 2026; the comprehensive school finals are background
-   evidence only); the exam blueprint applies the school finals'
-   per-unit pattern (10 SR + 10 CR marks per unit, level totals
-   [3, 9, 8] by judgement, no Table of Specifications exists); both
+   evidence only); the mid-course exam blueprint carries the
+   official Science Table of Specifications, Mid-Course 2026/27,
+   exactly (aligned December 11, 2026, commit 13d16888: 50 marks,
+   30 SR + 20 CR, 30/50/20, Weather Dynamics 25 at levels [8, 12, 5],
+   Chemical Reactions 25 at [7, 13, 5]; the document gives no
+   per-unit SR/CR split, so each section splits evenly between the
+   equal units, 15 SR + 10 CR a unit, as recorded in the alignment
+   report), while the final, which that mid-course-only document
+   does not cover, still applies the school finals' per-unit
+   pattern (10 SR + 10 CR marks per unit, level totals [3, 9, 8] by
+   judgement); both
    reference panels are present; the bank holds 209 entries with 18
    constructed-response entries. Unit 3's CR pool sums to exactly
    the 10 marks a paper needs; the other units' pools sum higher
@@ -49,11 +57,25 @@ ok(Object.keys(INDICATORS).length === 52, "INDICATORS has 52 codes (25 Knowledge
 ok(!("SC10.9.2" in INDICATORS), "SC10.9.2 is not registered (no stated wording exists)");
 ok(JSON.stringify(C.presets.mid.units) === "[1,2]" && JSON.stringify(C.presets.final.units) === "[3,4]", "preset scopes are mid = Units 1+2, final = Units 3+4");
 ok(C.presets.mid.cap === undefined && C.presets.final.cap === undefined, "presets carry no caps");
-for (const p of ["mid", "final"]) {
-  const ex = C.exam[p];
-  ok(ex.total === 40 && ex.srCount === 20 && ex.crMarks === 20, p + " exam is 40 total / 20 SR / 20 CR");
-  for (const u of ex.units) ok(JSON.stringify(ex.perUnit[u]) === JSON.stringify({ sr: 10, cr: 10, levels: [3, 9, 8] }), p + " per-unit blueprint for Unit " + u + " is 10 SR + 10 CR at levels [3,9,8]");
-}
+/* Pin update, December 11, 2026 (science Table of Specifications
+   alignment, commit 13d16888): this loop once applied the school
+   finals' 40-mark pattern to both scopes, on the recorded belief
+   that no table existed. The mid pins below are the official
+   Mid-Course 2026/27 cells exactly (audits/official-tos-2026-27.md
+   and audits/Science-ToS-Alignment-2026-12-11.md), not loosened:
+   50 marks, 30 SR + 20 CR, 30/50/20 (15/25/10), Weather Dynamics
+   25 (8/12/5), Chemical Reactions 25 (7/13/5), with the report's
+   recorded even 15 SR + 10 CR per-unit split, the one split the
+   document does not give. The final is untouched by that
+   mid-course-only document and keeps its original pins. No config
+   was changed to fit this gate; the shipped config already carried
+   these cells. */
+ok(C.exam.mid.total === 50 && C.exam.mid.srCount === 30 && C.exam.mid.crMarks === 20, "mid exam is 50 total / 30 SR / 20 CR (official Mid-Course 2026/27 table)");
+ok(JSON.stringify(C.exam.mid.perUnit[1]) === JSON.stringify({ sr: 15, cr: 10, levels: [8, 12, 5] }), "mid per-unit blueprint for Unit 1 (Weather Dynamics, 25 marks) is 15 SR + 10 CR at levels [8,12,5]");
+ok(JSON.stringify(C.exam.mid.perUnit[2]) === JSON.stringify({ sr: 15, cr: 10, levels: [7, 13, 5] }), "mid per-unit blueprint for Unit 2 (Chemical Reactions, 25 marks) is 15 SR + 10 CR at levels [7,13,5]");
+ok(JSON.stringify(C.presets.mid.mix) === "[30,50,20]", "mid preset level mix is the table's 30/50/20");
+ok(C.exam.final.total === 40 && C.exam.final.srCount === 20 && C.exam.final.crMarks === 20, "final exam is 40 total / 20 SR / 20 CR");
+for (const u of C.exam.final.units) ok(JSON.stringify(C.exam.final.perUnit[u]) === JSON.stringify({ sr: 10, cr: 10, levels: [3, 9, 8] }), "final per-unit blueprint for Unit " + u + " is 10 SR + 10 CR at levels [3,9,8]");
 ok(C.exam.fallback.total === 50 && C.exam.fallback.srCount === 30 && C.exam.fallback.crMarks === 20, "exam fallback is 50 total / 30 SR / 20 CR");
 ok(C.unitTest.total === 25 && C.unitTest.sr === 15 && C.unitTest.cr === 10, "unit test is 25 total / 15 SR / 10 CR");
 ok(C.panels && typeof C.panels["2"] === "string" && C.panels["2"].length > 400, "Chemistry reference panel present (Unit 2)");
