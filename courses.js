@@ -295,7 +295,7 @@ window.COURSES = {
   },
 
   presets: {
-    mid:   { units: [1, 2], label: "Mid-course review (Units 1 and 2)" },
+    mid:   { units: [1, 2], mix: [20, 60, 20], label: "Mid-course review (Units 1 and 2)" },
     final: { units: [3, 4], label: "Final review (Units 3 and 4)" }
   },
 
@@ -305,12 +305,21 @@ window.COURSES = {
   allUnits: [1, 2, 3, 4],
 
   /* Exam blueprints, translated from the standalone app's composer.
-     Mid-course: 50 marks (Kinematics 15, Dynamics 35), 30 selected
-     response and 20 constructed response, the Science Table of
-     Specifications shape the standalone shipped with. The per-unit
-     level totals take the old composer's first preference for the
-     constructed-response Level 3 share (4 of 6 CR marks in Unit 1,
-     5 of 14 in Unit 2), over selected-response levels at 20/60/20.
+     Mid-course: the official NLSchools Science Table of
+     Specifications, Mid-Course 2026/27 (Christine Elliott's
+     document, read December 11, 2026; Jason's ruling the same day
+     that our samples carry its percentages): 50 marks (Kinematics
+     15, Dynamics 35), 30 selected response and 20 constructed
+     response, levels 20/60/20 with the table's own per-unit cells
+     (3/9/3 and 7/21/7). The table gives no per-unit selected or
+     constructed split; the proportional 9/6 and 21/14 split the
+     standalone shipped with is kept. Until December 11, 2026 the
+     level cells here were the old composer's constructed-response
+     preferences (2/7/6 and 4/22/9, 12/58/30 overall), not the
+     table's. The bank currently holds no Level 3 entries in either
+     unit, so composed papers flex that share into Levels 1 and 2
+     and the table of specifications prints target against
+     achieved; no level was inflated to hit the number.
      Final: a 25-mark paper in the senior pattern (11 selected
      response, 14 constructed response) split across Work and Energy
      (13 marks) and Waves (12 marks), the shape the standalone
@@ -320,8 +329,8 @@ window.COURSES = {
     mid: {
       units: [1, 2], total: 50, srCount: 30, crMarks: 20,
       perUnit: {
-        1: { sr: 9,  cr: 6,  levels: [2, 7, 6] },
-        2: { sr: 21, cr: 14, levels: [4, 22, 9] }
+        1: { sr: 9,  cr: 6,  levels: [3, 9, 3] },
+        2: { sr: 21, cr: 14, levels: [7, 21, 7] }
       }
     },
     final: {
@@ -623,26 +632,52 @@ window.COURSES = {
   /* The syllabus places the mid-course exam at the end of Unit 2
      and the final exam on Unit 3 (course assessment: Tests and
      Quizzes 35%, Other 35%, Mid-Course Exam 15%, Final Exam 15%;
-     gradebook unit weights 14/21/35). Biology 2201 has no
-     published Table of Specifications, so the presets are plain
-     unit scopes with no caps and no imposed level blueprint:
-     practice and composed papers draw proportionally from the
-     selected units. The review books contain no constructed
-     response, so the course launches selected-response only and
-     the exam fallback below composes a 40-question
-     selected-response paper with no CR marks demanded; a single
-     unit composes a 25-question selected-response unit test. */
+     gradebook unit weights 14/21/35). Mid-course, December 11,
+     2026: the official NLSchools Science Table of Specifications,
+     Mid-Course 2026/27 (Christine Elliott's document, read that
+     day; Jason's ruling that our samples carry its percentages)
+     replaces the plain proportional scope, which had been built
+     on the belief that no table existed. The table: 60 marks, 40
+     selected response and 20 constructed response, levels
+     30/50/20, Ecosystem Dynamics 24 marks (7/12/5) and Processes
+     of Life 36 (11/18/7), our Units 1 and 2. It gives no per-unit
+     selected or constructed split, so the sections split in the
+     units' own 24 to 36 proportion, 16/8 and 24/12. What the bank
+     cannot yet deliver, measured the same day and left honest:
+     the review books contain no constructed response and no
+     Level 3 entries, and every constructed-response-marked entry
+     is dual-form, which the composer keeps out of Section B while
+     the answer choices are on. A default mid-course paper
+     therefore deals its 40 selected-response marks on the table's
+     unit split, flags itself short of the 20 constructed marks,
+     and flexes the Level 3 share. Turning the dual-form choices
+     off fills Section B with stripped dual-form entries but then
+     starves Section A (measured: 54 of 60 marks, Unit 2 short 6
+     selected-response items, and slow to compose), so neither
+     toggle position deals the whole table from this bank yet. No
+     level was inflated and no constructed response was invented
+     to hit the number. The exam fallback below still composes a
+     40-question selected-response paper for any other multi-unit
+     selection, and a single unit composes a 25-question
+     selected-response unit test. */
   presets: {
-    mid:   { units: [1, 2], label: "Mid-course review (Units 1 and 2)" },
+    mid:   { units: [1, 2], mix: [30, 50, 20], label: "Mid-course review (Units 1 and 2)" },
     final: { units: [3], label: "Final review (Unit 3)" }
   },
 
   exam: {
+    mid: {
+      units: [1, 2], total: 60, srCount: 40, crMarks: 20,
+      perUnit: {
+        1: { sr: 16, cr: 8, levels: [7, 12, 5] },
+        2: { sr: 24, cr: 12, levels: [11, 18, 7] }
+      }
+    },
     fallback: { total: 40, srCount: 40, crMarks: 0 }
   },
 
   /* Shown with the pool information whenever the final scope is selected. */
-  finalNote: "Note: the final exam covers Unit 3, and this preset's pool matches that scope. Biology 2201 has no published Table of Specifications, so this preset draws proportionally from Unit 3 with no imposed level blueprint.",
+  finalNote: "Note: the final exam covers Unit 3, and this preset's pool matches that scope. No official Table of Specifications for the Biology 2201 final is on file, so this preset draws proportionally from Unit 3 with no imposed level blueprint.",
 
   unitTest: { total: 25, sr: 25, cr: 0 },
   // Test-shaped practice blueprint (Appendix A of Spec-Test-Shaped-Practice-2026-11-19.md), adopted November 27, 2026 on Kim's review: Unit 3 groups the nervous and endocrine control systems together, with plant systems as their own test listed last (taught in spring).
@@ -763,39 +798,43 @@ window.COURSES = {
   /* Staged hints: bank entries carry one hint stage each. */
   hints: true,
 
-  /* Exam design (Jason's rulings, Nov 12, 2026, with the same-day
-     correction to the final scope). Science 1206 has no published
-     Table of Specifications and no provincial exam framework, so no
-     official level blueprint exists: levels are assigned by
-     judgement against the Levels of Questioning definitions and the
-     distribution is reported in the build record. The composition
-     pattern is taken from the school final examinations (Holy Heart
-     comprehensive finals): each unit contributes 10 selected
-     response items and 10 constructed response marks on a paper.
-     The mid preset covers Units 1 and 2 (the mid-course exam's
-     place in the syllabus sequence) and the final preset covers
-     Units 3 and 4, the second half of the course, following the
-     house pattern of the other review apps; the comprehensive
-     finals remain background evidence only. Per-unit level totals
-     are the build's judgement-based targets: 3 marks at Level 1,
-     9 at Level 2 and 8 at Level 3 in each unit of a paper (the
-     unit's constructed response carries 4 of its Level 2 marks and
-     6 of its Level 3 marks). Any other multi-unit selection uses
+  /* Exam design. Mid-course, December 11, 2026: the official
+     NLSchools Science Table of Specifications, Mid-Course 2026/27
+     (Christine Elliott's document, read that day; Jason's ruling
+     that our samples carry its percentages) replaces the November
+     12, 2026 judgement-based blueprint, which had been built on
+     the belief that no table existed. The table: 50 marks over
+     Units 1 and 2, 30 selected response and 20 constructed
+     response, levels 30/50/20, Weather Dynamics 25 marks (8/12/5)
+     and Chemical Reactions 25 (7/13/5). It gives no per-unit
+     selected or constructed split, so each equal-weight unit
+     takes half of each section, 15 and 10. The bank currently
+     holds no Level 3 entries at all, so composed papers flex the
+     20 percent Level 3 share into Levels 1 and 2 and the table of
+     specifications prints target against achieved; no level was
+     inflated to hit the number. The final preset is untouched by
+     that ruling and keeps the November 12, 2026 design: no
+     official final table is on file, Units 3 and 4, each unit 10
+     selected-response items and 10 constructed-response marks on
+     the school finals' pattern, judgement-based level targets of
+     3/9/8 per unit. Those final percentages (15/45/40) plainly
+     predate the official mid-course band and want Jason's call
+     before anyone re-derives them. Any other multi-unit selection uses
      the pooled fallback (30 selected response, 20 constructed
      response marks). A single unit composes a 25-mark unit test,
      15 selected response and 10 constructed response, matching the
      two-part shape of the school unit tests. */
   presets: {
-    mid:   { units: [1, 2], label: "Mid-course review (Units 1 and 2)" },
+    mid:   { units: [1, 2], mix: [30, 50, 20], label: "Mid-course review (Units 1 and 2)" },
     final: { units: [3, 4], label: "Final review (Units 3 and 4)" }
   },
 
   exam: {
     mid: {
-      units: [1, 2], total: 40, srCount: 20, crMarks: 20,
+      units: [1, 2], total: 50, srCount: 30, crMarks: 20,
       perUnit: {
-        1: { sr: 10, cr: 10, levels: [3, 9, 8] },
-        2: { sr: 10, cr: 10, levels: [3, 9, 8] }
+        1: { sr: 15, cr: 10, levels: [8, 12, 5] },
+        2: { sr: 15, cr: 10, levels: [7, 13, 5] }
       }
     },
     final: {
@@ -809,7 +848,7 @@ window.COURSES = {
   },
 
   /* Shown with the pool information whenever the final scope is selected. */
-  finalNote: "Note: the final exam covers the second half of the course, Units 3 and 4, and this preset's pool matches that scope. Science 1206 has no published Table of Specifications, so this preset composes each unit with 10 selected-response items and 10 constructed-response marks, the per-unit pattern of the school final examinations, with levels assigned by judgement.",
+  finalNote: "Note: the final exam covers the second half of the course, Units 3 and 4, and this preset's pool matches that scope. No official Table of Specifications for the Science 1206 final is on file, so this preset composes each unit with 10 selected-response items and 10 constructed-response marks, the per-unit pattern of the school final examinations, with levels assigned by judgement.",
 
   unitTest: { total: 25, sr: 15, cr: 10 },
 
@@ -1766,18 +1805,47 @@ window.COURSES = {
         "SC9.12.8", "SC9.12.9", "SC9.12.10"]
   },
 
-  /* No exam presets: there is no common examination at this
-     level. The empty object is required: the shell reads
-     course.presets.mid during setup and throws when the property
-     itself is absent. */
-  presets: {},
+  /* Mid-course preset, added December 11, 2026. This course
+     shipped with no exam presets on the belief that there is no
+     common examination at this level; the official NLSchools
+     Science Table of Specifications, Mid-Course 2026/27
+     (Christine Elliott's document, read December 11, 2026) carries
+     a Science 9 table, and Jason ruled the same day that our
+     samples carry its percentages. The table: 40 marks, 25
+     selected response and 15 constructed response, levels
+     30/50/20, Space 19 marks (6/10/3) and Atoms, Elements and
+     Compounds 21 (6/10/5), our Units 1 and 2. It gives no per-unit
+     selected or constructed split; 11/8 and 14/7 is the split
+     nearest the units' proportion that the bank's constructed
+     denominations can actually sum to without forcing the same
+     two questions onto every paper (Unit 2 at 8 constructed marks
+     sums only as its two 4-mark entries). Each unit holds one
+     Level 3 entry at 4 marks and no Level 3 multiple choice, so
+     the 20 percent Level 3 share mostly flexes into Levels 1 and
+     2 and the table of specifications prints target against
+     achieved; no level was inflated to hit the number. No final
+     preset: the document is mid-course only and no final table is
+     on file. */
+  presets: {
+    mid: { units: [1, 2], mix: [30, 50, 20], label: "Mid-course review (Units 1 and 2)" }
+  },
+
+  exam: {
+    mid: {
+      units: [1, 2], total: 40, srCount: 25, crMarks: 15,
+      perUnit: {
+        1: { sr: 11, cr: 8, levels: [6, 10, 3] },
+        2: { sr: 14, cr: 7, levels: [6, 10, 5] }
+      }
+    }
+  },
 
   /* Staged hints: bank entries carry two hint stages each. */
   hints: true,
 
   /* Unit test convention (carried from the Science 7 scoping,
-     Nov 15, 2026, labelled as convention: there is no common
-     examination at this level): per unit, 20 selected response
+     Nov 15, 2026, labelled as convention; the official mid-course
+     table above does not set a unit test shape): per unit, 20 selected response
      at 1 mark plus 2 constructed response at 3 marks, 26 marks.
      Composer options: indCap 2 keeps any one indicator to at
      most two items on a composed unit test, and crPref [3, 3]
@@ -1963,7 +2031,29 @@ window.COURSES = {
         "SC9.12.8", "SC9.12.9", "SC9.12.10"]
   },
 
-  presets: {},
+  /* Mid-course preset, added December 11, 2026 in step with the
+     English course: the official NLSchools Science Table of
+     Specifications, Mid-Course 2026/27 carries a Science 9 table
+     (40 marks, 25 selected response and 15 constructed response,
+     levels 30/50/20, Space 19 at 6/10/3 and Atoms, Elements and
+     Compounds 21 at 6/10/5), and Jason ruled that our samples
+     carry its percentages. Same blueprint, same per-unit split and
+     same honest limits as the English entry above: one Level 3
+     entry per unit, so the Level 3 share mostly flexes. No final
+     preset; the document is mid-course only. */
+  presets: {
+    mid: { units: [1, 2], mix: [30, 50, 20], label: "Révision de mi-parcours (unités 1 et 2)" }
+  },
+
+  exam: {
+    mid: {
+      units: [1, 2], total: 40, srCount: 25, crMarks: 15,
+      perUnit: {
+        1: { sr: 11, cr: 8, levels: [6, 10, 3] },
+        2: { sr: 14, cr: 7, levels: [6, 10, 5] }
+      }
+    }
+  },
 
   /* Staged hints: bank entries carry two hint stages each. */
   hints: true,
@@ -2377,10 +2467,10 @@ window.COURSES = {
      own verifier trials the final preset as 11 SR + 14 CR). The face
      scope wording derives from the labels, matching the standalone's
      scope strings ("Mid-course review: Units 1 and 2", "Final review:
-     Unit 3"), so no faceLabel is needed. Neither preset carries a
-     level mix, and the builder default stays 20/60/20. */
+     Unit 3"), so no faceLabel is needed. The mid preset carries the official
+     20/60/20 level mix (December 11, 2026); the final carries none. */
   presets: {
-    mid: { units: [1, 2], label: "Mid-course review (Units 1 and 2)" },
+    mid: { units: [1, 2], mix: [20, 60, 20], label: "Mid-course review (Units 1 and 2)" },
     final: { units: [3], label: "Final review (Unit 3)" }
   },
 
@@ -2393,24 +2483,33 @@ window.COURSES = {
   /* Exam blueprint, translated from the standalone app's composer
      (chem-2202-review/snippets/composeexam.js.txt, plan branches at
      lines 12 to 17). A single unit is a practice unit test (below).
-     The mid-course plan follows the 2026/27 mid-course table of
-     specifications the standalone composer cites: Units 1 and 2, 50
-     marks (30 selected response, 20 constructed response), weighted
-     45 marks to Unit 1 and 5 marks to Unit 2, cognitive levels
-     20/60/20, composed as two unit parts (Unit 1: SR levelTargets
-     (27) = [6,16,5], CR 18 with Level 3 steered to 4 first; Unit 2:
-     SR levelTargets(3) = [1,2,0], CR 2 at Level 2). The per-unit
-     level totals below are each part's own SR level targets plus its
-     CR split at the standalone composer's first Level 3 preference,
-     the same encoding as the Chemistry 3202 scope. Any other
+     The mid-course plan is the official NLSchools Science Table
+     of Specifications, Mid-Course 2026/27 (Christine Elliott's
+     document, read December 11, 2026; Jason's ruling the same day
+     that our samples carry its percentages): Units 1 and 2, 50
+     marks (30 selected response, 20 constructed response),
+     Stoichiometry 45 marks and Structures and Properties 5,
+     levels 20/60/20 with the table's own per-unit cells (9/27/9
+     and 1/3/1). The table gives no per-unit selected or
+     constructed split; the standalone's 27/18 and 3/2 split is
+     kept. Until December 11, 2026 the level cells here were the
+     standalone composer's own targets and preferences (6/30/9 and
+     1/4/0, 14/68/18 overall), not the table's. Delivery limits,
+     measured the same day: Unit 1 holds two Level 3 entries at 4
+     marks each and no Level 3 multiple choice, so its 9-mark
+     Level 3 cell tops out at 8, and Unit 2's 1-mark Level 3 cell
+     cannot be dealt at all (its Level 3 entries are 4-mark
+     constructed response, past the unit's 2 constructed marks).
+     Papers flex and the table of specifications prints target
+     against achieved; no level was inflated to hit the number. Any other
      multi-unit selection uses the standalone's pooled fallback:
      30 selected response, 20 constructed response. */
   exam: {
     mid: {
       units: [1, 2], total: 50,
       perUnit: {
-        1: { sr: 27, cr: 18, levels: [6, 30, 9] },
-        2: { sr: 3, cr: 2, levels: [1, 4, 0] }
+        1: { sr: 27, cr: 18, levels: [9, 27, 9] },
+        2: { sr: 3, cr: 2, levels: [1, 3, 1] }
       }
     },
     fallback: { srCount: 30, crMarks: 20 }
