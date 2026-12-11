@@ -58,14 +58,20 @@ E("u1-51-components",1,["PH12.5.1"],1,"gen",function(){
     {v:v,th:th}); qq3204.figure = p32figVecTri(v,th); return qq3204;
 });
 
+/* Reworded December 11, 2026 (teacher report, Jason's ruling after the
+   guide check): the stem used to give a negative east component with a
+   sign convention. Science 1206, Physics 2204 and PH12.5.1 all name the
+   direction with a positive magnitude, and signs belong to axes and
+   graphs, so the components now print in the guide's bracketed form.
+   Generator range, keys and distractors unchanged. */
 E("u1-51-direction-from-components",1,["PH12.5.1"],1,"gen",function(){
   var a=ri(3,12), b=ri(3,12), tr=0;
   while(a===b&&tr<50){b=ri(3,12);tr++;}
   var th=sfR(Math.atan2(b,a)*180/Math.PI,4), comp=sfR(90-th,4);
-  var qq3204 = mcq("A displacement has components of "+gF(-a)+" m east and "+gF(b)+" m north, using the convention that east and north are positive. In which direction is the displacement?",
+  var qq3204 = mcq("A displacement has a component of "+gF(a)+" m [W] and a component of "+gF(b)+" m [N]. In which direction is the displacement?",
     F3(th)+"° north of west",
     [F3(comp)+"° north of west", F3(th)+"° north of east", F3(comp)+"° south of west"],
-    "The east component is negative, so the displacement points partly west, while the north component is positive. The angle from the west direction is arctan("+gF(b)+" / "+gF(a)+"), which gives "+F3(th)+"°. The displacement points "+F3(th)+"° north of west.",
+    "The west and north components are perpendicular, so they form the two legs of a right triangle and the displacement points between west and north. The angle from the west direction is arctan("+gF(b)+" / "+gF(a)+"), which gives "+F3(th)+"°. The displacement points "+F3(th)+"° north of west.",
     {a:a,b:b}); qq3204.figure = p32figVecFromComp(a,b); return qq3204;
 });
 
@@ -370,7 +376,15 @@ E("u1-55-stick-1d",1,["PH12.5.5"],2,"gen",function(){
     (form==="headon"?
       " The second cart moves west, so its momentum is negative in this convention, with magnitude "+gF(m2)+" × "+gF(v2)+" = "+iF(p2)+" kg·m/s. Total momentum: "+iF(p1)+" - "+iF(p2)+" = "+iF(ptot)+" kg·m/s.":
       " The second cart is at rest, so the total momentum is "+iF(p1)+" kg·m/s.")+
-    " The combined mass is "+gF(m1)+" + "+gF(m2)+" = "+gF(mtot)+" kg. Velocity = "+iF(ptot)+" / "+gF(mtot)+" = "+iF(vf4)+" m/s. The positive sign means east, so the combined carts move at "+F3(ans)+" m/s east.";
+    " The combined mass is "+gF(m1)+" + "+gF(m2)+" = "+gF(mtot)+" kg. Velocity = "+iF(ptot)+" / "+gF(mtot)+" = "+iF(vf4)+" m/s."+
+    /* Sign branch, December 11, 2026 (negative-compass sweep): the
+       head-on guard only re-rolls 60 times, so a small share of deals
+       carries more west momentum than east, and the old closing line
+       called a negative velocity east. The signed key was always
+       right; the sentence now follows the sign. */
+    (ans>0?" The positive sign means east, so the combined carts move at "+F3(ans)+" m/s east.":
+     ans<0?" The negative sign means west, so the combined carts move at "+F3(-ans)+" m/s west.":
+           " The two momenta cancel exactly, so the combined carts are at rest.");
   return numq(prompt, ans, Math.max(0.02*Math.abs(ans),1e-9), sol, {m1:m1,v1:v1,m2:m2,v2:v2});
 });
 

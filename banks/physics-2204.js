@@ -992,7 +992,12 @@ E("u2-61-netforce-collinear",2,["PH11.6.1"],2,"gen",function(){
   var s1=sfR(A+C,4), net4=sfR(s1-B,4), ans=sfR(net,3);
   var q=numq("Take east as positive. A sled is pulled east with a force of "+gF(A)+" N, pushed east with a force of "+gF(C)+" N, and friction pulls west with a force of "+gF(B)+" N. What is the net force on the sled? Give your answer in N.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "Add the forces with signs, east positive. First add the two eastward forces: "+gF(A)+" + "+gF(C)+" = "+iF(s1)+" N. Then include the westward friction: "+iF(s1)+" - "+gF(B)+" = "+iF(net4)+" N. The net force is "+F3(ans)+" N, and a positive sign means the net force points east.",
+    /* Sign branch, December 11, 2026 (negative-compass sweep): friction
+       can out-pull the two eastward forces on a small share of deals, and
+       the old closing line still said a positive sign means east. The
+       signed key was always right; the sentence now follows the sign.
+       Zero is guarded out above. */
+    "Add the forces with signs, east positive. First add the two eastward forces: "+gF(A)+" + "+gF(C)+" = "+iF(s1)+" N. Then include the westward friction: "+iF(s1)+" - "+gF(B)+" = "+iF(net4)+" N. The net force is "+F3(ans)+" N, and the "+(ans>0?"positive":"negative")+" sign means the net force points "+(ans>0?"east":"west")+".",
     {A:A,B:B,C:C});
     q.figure=freeBodySVG([{dx:1,dy:0,len:A,t:"pull "+gF(A)+" N",oy:-14},{dx:1,dy:0,len:C,t:"push "+gF(C)+" N",oy:14},{dx:-1,dy:0,len:B,t:"friction "+gF(B)+" N",oy:0}],"sled");return q;
 });
