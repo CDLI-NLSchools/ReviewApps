@@ -742,7 +742,7 @@ E("u1-environment-pattern", 1, ["7.4"], 2, "gen", function(){
        {t:cand[1], fb:"Cela échange la croissance et la partie de départ; vérifie à n = 1."},
        {t:cand[2], fb:"Cela soustrait la partie fixe; la partie fixe est ajoutée dans cette régularité."}],
       "Les nombres augmentent de \\("+T.a+"\\) à chaque pas, et le premier nombre est \\("+(T.a+T.b)+" = "+T.a+" + "+T.b+"\\). Donc le nombre pour \\(n\\) "+T.thing+" est \\("+corr+"\\). La réponse est <b>"+corr+"</b>.",
-      {mode:"expr",a:T.a,b:T.b});
+      {mode:"expr",shape:"expr",a:T.a,b:T.b});
   }
   var k=ri(6,14), val=T.a*k+T.b;
   var cand2=[T.a*(k-1)+T.b, T.a*k, T.b*k+T.a, val+T.a];
@@ -751,7 +751,7 @@ E("u1-environment-pattern", 1, ["7.4"], 2, "gen", function(){
     {t:String(val), fb:"Exact : la régularité est "+u1Expr(T.a,T.b)+", qui à n = "+k+" donne "+val+"."},
     ds.map(function(z){return {t:String(z), fb:"Cela ne correspond pas à la régularité "+u1Expr(T.a,T.b)+" à n = "+k+"."};}),
     "Les nombres suivent \\("+u1Expr(T.a,T.b)+"\\). \\[ \\begin{aligned} \\text{nombre} &= "+T.a+" \\times "+k+" + "+T.b+" \\\\ &= "+val+" \\end{aligned} \\] La réponse est <b>"+val+"</b>.",
-    {mode:"value",a:T.a,b:T.b,k:k});
+    {mode:"value",shape:"value",a:T.a,b:T.b,k:k});
 }, ["Transforme les trois premiers cas en relation avant de répondre.", "Commence par trouver de combien le nombre augmente d'un cas au suivant."]);
 
 E("u1-match-graph-panel", 1, ["7.6"], 1, "gen", function(){
@@ -810,12 +810,12 @@ E("u1-evaluate-cr", 1, ["7.8"], 1, "gen", function(){
     var a=ri(3,9), b=ri(5,20), x=ri(4,12), val=a*x+b;
     return numq("Évalue \\("+u1Expr(a,b,v)+"\\) quand \\("+v+" = "+x+"\\). Montre ta substitution.", val, 0,
       "\\[ \\begin{aligned} "+u1Expr(a,b,v)+" &= "+a+" \\times "+x+" + "+b+" \\\\ &= "+(a*x)+" + "+b+" \\\\ &= "+val+" \\end{aligned} \\] La réponse est <b>"+val+"</b>.",
-      {mode:"lin",a:a,b:b,x:x});
+      {mode:"lin",shape:"lin",a:a,b:b,x:x});
   }
   var s=ri(3,9), c2=ri(2,15), val2=s*s+c2;
   return numq("Évalue \\("+v+"^2 + "+c2+"\\) quand \\("+v+" = "+s+"\\). Montre ta substitution.", val2, 0,
     "\\[ \\begin{aligned} "+v+"^2 + "+c2+" &= "+s+"^2 + "+c2+" \\\\ &= "+(s*s)+" + "+c2+" \\\\ &= "+val2+" \\end{aligned} \\] La réponse est <b>"+val2+"</b>.",
-    {mode:"sq",s:s,c:c2});
+    {mode:"sq",shape:"sq",s:s,c:c2});
 }, ["Substitue la valeur d'abord, puis suis la priorité des opérations.", "Commence par réécrire l'expression avec le nombre à la place de la variable."]);
 
 E("u1-table-value-cr", 1, ["7.9","7.7"], 1, "gen", function(){
@@ -1068,7 +1068,7 @@ E("u2-subtract-negative", 2, ["6.27"], 1, "gen", function(){
     {t:String(ans), fb:"Exact : "+(mode==="subneg"?"les deux signes négatifs se combinent et donnent une addition de "+Math.abs(b)+".":"soustraire "+b+" fait descendre de "+b+".")},
     ds.map(function(z){return {t:String(z), fb:fbFor(z)};}),
     u2SignRuleSol(a,b,"-")+" Alors \\("+a+" + "+u2Sg(-b)+" = "+ans+"\\). La réponse est <b>"+ans+"</b>.",
-    {a:a,b:b,mode:mode});
+    {a:a,b:b,mode:mode,shape:(mode)});
 }, ["Deux signes négatifs à la suite changent l'opération : soustraire un nombre négatif revient à additionner.", "Commence par réécrire la soustraction comme l'addition de l'opposé."]);
 
 E("u2-mixed-chain", 2, ["6.29","6.25","6.27"], 1, "gen", function(){
@@ -1165,7 +1165,7 @@ E("u2-numberline-cr", 2, ["6.26","6.28"], 1, "gen", function(){
   var end=isSub?a-b:a+b, move=isSub?-b:b;
   var q=numq("La droite numérique montre un saut qui commence à \\("+a+"\\). Le saut modélise "+(isSub?("la soustraction \\("+a+" - "+u2Sg(b)+"\\)"):("l'addition \\("+a+" + "+u2Sg(b)+"\\)"))+". À quelle valeur le saut arrive-t-il ? Compte les graduations dans ton travail.", end, 0,
     (isSub?("Soustraire revient à additionner l'opposé : \\("+a+" - "+u2Sg(b)+" = "+a+" + "+u2Sg(move)+"\\). "):"")+"En commençant à \\("+a+"\\) et en se déplaçant de "+Math.abs(move)+" unités vers la "+(move>0?"droite":"gauche")+", on arrive à \\("+end+"\\). La réponse est <b>"+end+"</b>.",
-    {a:a,b:b,isSub:isSub});
+    {a:a,b:b,isSub:isSub,shape:isSub?"subtraction":"addition"});
   q.figure=u2Line(a,end,(move>0?"+":"")+move,false);
   return q;
 }, ["La direction et la longueur de la flèche donnent le déplacement signé.", "Commence au point marqué et compte les graduations dans la direction de la flèche."]);
@@ -1419,7 +1419,7 @@ E("u3-between", 3, ["3.5","3.3"], 1, "gen", function(){
       [{t:fmtDF(a-0.02,2), fb:"Ce nombre est plus petit que "+fmtDF(a,2)+", donc il est à l'extérieur de la paire."},
        {t:fmtDF(b+0.02,2), fb:"Ce nombre est plus grand que "+fmtDF(b,2)+", donc il est à l'extérieur de la paire."},
        {t:fmtDF(b+0.07,2), fb:"Ce nombre est plus grand que "+fmtDF(b,2)+", donc il est à l'extérieur de la paire."}],
-      sol, {mode:"dec", a:a, b:b});
+      sol, {mode:"dec",shape:"dec", a:a, b:b});
   }
   var dens=[4,5,6,8,10], d=pick(dens), n=ri(1,d-2);
   var lo=[n,d], hi=[n+1,d], mid=u3simp(2*n+1,2*d);
@@ -1430,7 +1430,7 @@ E("u3-between", 3, ["3.5","3.3"], 1, "gen", function(){
     [{t:u3fr(below[0],below[1]), fb:"Cette fraction est plus petite que la première fraction donnée."},
      {t:u3fr(above[0],above[1]), fb:"Cette fraction est plus grande que la deuxième fraction donnée."},
      {t:u3fr(lo[0],lo[1]), fb:"C'est l'extrémité elle-même, pas un nombre entre les deux."}],
-    sol2, {mode:"frac", n:n, d:d});
+    sol2, {mode:"frac",shape:"frac", n:n, d:d});
 }, ["Un nombre entre deux nombres est plus grand que le plus petit et plus petit que le plus grand.", "Commence par comparer chaque choix avec les deux nombres donnés."]);
 
 E("u3-misplaced", 3, ["3.6","3.3"], 2, "var", varset([
@@ -1488,7 +1488,7 @@ E("u3-percent-convert", 3, ["3.7"], 1, "gen", function(){
       {t:"\\("+FR(s[0],s[1])+"\\)", fb:"Oui : "+p+" % = "+p+"/100, ce qui se réduit à la fraction indiquée."},
       ds,
       "\\[ \\begin{aligned} "+p+" \\% &= "+FR(p,100)+" \\\\ &= "+FR(s[0],s[1])+" \\end{aligned} \\] La réponse est <b>\\("+FR(s[0],s[1])+"\\)</b>.",
-      {mode:"frac", p:p});
+      {mode:"frac",shape:"frac", p:p});
   }
   var cor=p/100;
   var pool2=[p/10,p/1000,(100+p)/100,p,cor+0.1];
@@ -1503,7 +1503,7 @@ E("u3-percent-convert", 3, ["3.7"], 1, "gen", function(){
     {t:fmtD(cor), fb:"Oui : diviser "+p+" par 100 déplace la virgule décimale de deux positions vers la gauche."},
     ds2,
     "Un pourcentage est sur 100, donc \\("+p+" \\% = "+p+" \\div 100 = "+fmtD(cor)+"\\). La réponse est <b>"+fmtD(cor)+"</b>.",
-    {mode:"dec", p:p});
+    {mode:"dec",shape:"dec", p:p});
 }, ["Un pourcentage veut dire sur 100.", "Commence par écrire le pourcentage sur 100, puis réduis ou divise."]);
 
 E("u3-frac-to-decimal", 3, ["3.11"], 1, "gen", function(){
@@ -1538,7 +1538,7 @@ E("u3-repeating-predict", 3, ["3.8","3.11"], 1, "gen", function(){
        {t:"0,"+((d2<10?"0":"")+d2)+((d2<10?"0":"")+d2)+"...", fb:"Ce bloc est 9 fois "+(k-1)+" : un pas trop court dans la régularité."},
        {t:"0,"+k+""+k+"...", fb:"Cela répète le numérateur lui-même; le bloc des onzièmes est 9 fois le numérateur."}],
       "Chaque numérateur ajoute un autre 0,0909..., donc le bloc périodique de \\("+FR(k,11)+"\\) est \\(9 \\times "+k+" = "+dig+"\\), écrit avec deux chiffres. La réponse est <b>0,"+ds+ds+"...</b>.",
-      {mode:"p11", k:k});
+      {mode:"p11",shape:"p11", k:k});
   }
   if(mode===1){
     var m=ri(12,96);
@@ -1548,7 +1548,7 @@ E("u3-repeating-predict", 3, ["3.8","3.11"], 1, "gen", function(){
        {t:"0,"+(m-1)+""+(m-1)+"...", fb:"Ce bloc vaut un de moins que le numérateur : recopie le numérateur exactement."},
        {t:"0,"+m+"...", fb:"Cela montre le bloc une seule fois, sans répétition; un nombre décimal périodique continue sans fin."}],
       "Pour un dénominateur de 99, le numérateur à deux chiffres se répète : \\("+FR(m,99)+"\\) = 0,"+m+""+m+".... La réponse est <b>0,"+m+""+m+"...</b>.",
-      {mode:"p99", m:m});
+      {mode:"p99",shape:"p99", m:m});
   }
   var pairs=[[1,9],[2,9],[4,9],[5,9],[7,9],[8,9],[1,3],[2,3],[1,6],[5,6],[3,11],[4,11],[5,11],[6,11],[7,11],[8,11],[9,11],[10,11]];
   var pr=pick(pairs), n=pr[0], d=pr[1], cor=u3repStr(n,d);
@@ -1561,7 +1561,7 @@ E("u3-repeating-predict", 3, ["3.8","3.11"], 1, "gen", function(){
     {t:cor, fb:"Oui : diviser "+n+" par "+d+" donne ce nombre décimal périodique."},
     out.slice(0,3).map(function(x){return {t:x, fb:"Ce nombre décimal a d'autres chiffres périodiques : divise le numérateur par le dénominateur pour vérifier."};}),
     "\\("+FR(n,d)+" = "+n+" \\div "+d+" = "+cor+"\\), et les chiffres continuent de se répéter. La réponse est <b>"+cor+"</b>.",
-    {mode:"direct", n:n, d:d});
+    {mode:"direct",shape:"direct", n:n, d:d});
 }, ["Regarde comment le bloc périodique change quand le numérateur augmente.", "Commence par vérifier la régularité pour les plus petits numérateurs, puis prolonge-la."]);
 
 E("u3-match-decimals", 3, ["3.9","3.11"], 2, "var", varset([
@@ -1748,7 +1748,7 @@ E("u3-add-sub-decimals", 3, ["6.5","6.6"], 1, "gen", function(){
     : "\\[ \\begin{aligned} "+fmtDF(A,2)+" - "+fmtDF(B,2)+" &= "+fmtDF(ans,2)+" \\end{aligned} \\] La réponse est <b>"+corT+"</b>.";
   return mcq(prompt,
     {t:corT, fb:"Oui : en alignant les virgules décimales et en travaillant colonne par colonne, on obtient cette valeur."},
-    ds, sol, {mode:c.add?"add":"sub", A:A, B:B});
+    ds, sol, {mode:c.add?"add":"sub",shape:(c.add?"add":"sub"), A:A, B:B});
 }, ["Aligne les virgules décimales avant d'additionner ou de soustraire.", "Commence par réécrire les nombres avec les virgules décimales dans une même colonne."]);
 
 E("u3-frontend-sum", 3, ["6.1","6.4"], 2, "gen", function(){
@@ -1782,7 +1782,7 @@ E("u3-frontend-sum", 3, ["6.1","6.4"], 2, "gen", function(){
     {t:corStr, fb:"Oui : "+fe+", ce qui correspond à cette place."},
     ds,
     "Stratégie des premiers chiffres : "+fe+", donc la réponse est de l'ordre des "+(val>=100?"centaines":val>=10?"dizaines":"unités")+". Placer la virgule décimale pour donner "+corStr+" correspond. La réponse est <b>"+corStr+"</b>.",
-    {mode:isSum?"sum":"diff"});
+    {mode:isSum?"sum":"diff",shape:(isSum?"sum":"diff")});
 }, ["La stratégie des premiers chiffres utilise les premiers chiffres pour juger de la taille de la réponse.", "Commence par additionner ou soustraire seulement les nombres entiers du début."]);
 
 E("u3-mult-decimals", 3, ["6.7"], 1, "gen", function(){
@@ -1849,7 +1849,7 @@ E("u3-frontend-prod-quot", 3, ["6.2","6.3"], 2, "gen", function(){
     {t:corStr, fb:"Oui : "+feText+", ce qui correspond à cette place."},
     ds,
     "Stratégie des premiers chiffres : "+feText+", donc la réponse doit avoir cette taille. Seul "+corStr+" convient. La réponse est <b>"+corStr+"</b>.",
-    {mode:isProd?"prod":"quot"});
+    {mode:isProd?"prod":"quot",shape:(isProd?"prod":"quot")});
 }, ["La stratégie des premiers chiffres utilise les premiers chiffres pour juger de la taille de la réponse.", "Commence par multiplier ou diviser seulement les nombres entiers du début."]);
 
 E("u3-div-decimals", 3, ["6.8"], 1, "gen", function(){
@@ -1910,7 +1910,7 @@ E("u3-tech-multdiv", 3, ["6.9"], 1, "gen", function(){
       {t:fmtDF(total,2), fb:"Oui : "+n+" x "+fmtDF(p,2)+" $ = "+fmtDF(total,2)+" $."},
       ds,
       "\\[ \\begin{aligned} "+n+" \\times "+fmtDF(p,2)+" &= "+fmtDF(total,2)+" \\end{aligned} \\] La réponse est <b>"+fmtDF(total,2)+" $</b>.",
-      {mode:"mult", n:n, p:p});
+      {mode:"mult",shape:"mult", n:n, p:p});
   }
   var T=ri(40000,90000)/100, nv=ri(3,9);
   var each=Math.round(T/nv*100)/100;
@@ -1926,7 +1926,7 @@ E("u3-tech-multdiv", 3, ["6.9"], 1, "gen", function(){
     {t:fmtDF(each,2), fb:"Oui : "+fmtDF(T,2)+" $ divisé par "+nv+" s'arrondit à "+fmtDF(each,2)+" $."},
     ds2,
     "\\[ \\begin{aligned} "+fmtDF(T,2)+" \\div "+nv+" &= "+fmtD(T/nv,4)+" \\approx "+fmtDF(each,2)+" \\end{aligned} \\] La réponse est <b>"+fmtDF(each,2)+" $</b>.",
-    {mode:"div", T:T, n:nv});
+    {mode:"div",shape:"div", T:T, n:nv});
 }, ["Décompose le calcul en une mise en place (quelle opération, quels nombres) avant d'utiliser la technologie pour le calcul.", "Commence par écrire la multiplication ou la division que le problème décrit."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.10 names the order of operations evaluation itself; each deal executes it in the taught order. Indicator-wording ceiling.
@@ -1983,7 +1983,7 @@ E("u3-percent-of", 3, ["6.11","3.7"], 1, "gen", function(){
       {t:fmtD(ans,2), fb:"Oui : "+p+" % = "+fmtD(p/100)+", et "+fmtD(p/100)+" de "+N+" donne "+fmtD(ans,2)+"."},
       ds,
       "\\[ \\begin{aligned} "+p+" \\% \\text{ de } "+N+" &= "+fmtD(p/100)+" \\times "+N+" \\\\ &= "+fmtD(ans,2)+" \\end{aligned} \\] La réponse est <b>"+fmtD(ans,2)+"</b>.",
-      {mode:"of", N:N, p:p});
+      {mode:"of",shape:"of", N:N, p:p});
   }
   var Ns2=[40,50,60,80,100,120,150,200,240,300];
   var N2=pick(Ns2), k2=pick([5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95]);
@@ -2000,7 +2000,7 @@ E("u3-percent-of", 3, ["6.11","3.7"], 1, "gen", function(){
     {t:k2+" %", fb:"Oui : "+fmtD(part,1)+"/"+N2+" = "+fmtD(k2/100)+", ce qui donne "+k2+" %."},
     ds3,
     "\\[ \\begin{aligned} "+FR(Math.round(part*10),N2*10)+" &= "+fmtD(k2/100)+" \\\\ &= "+k2+" \\% \\end{aligned} \\] La réponse est <b>"+k2+" %</b>.",
-    {mode:"find", N:N2, k:k2});
+    {mode:"find",shape:"find", N:N2, k:k2});
 }, ["Pourcentage d'un nombre : convertis le pourcentage en nombre décimal et multiplie.", "Commence par écrire le pourcentage sous forme décimale (divise par 100)."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Percent of the price, then add it on: the two taught steps of the tax problem. Indicator-wording ceiling.
@@ -2034,7 +2034,7 @@ E("u3-reasonableness", 3, ["6.4"], 1, "gen", function(){
        {t:"Estime "+Math.round(a/10)*10+" x "+b+" = "+est+"; puisque "+fmtD(given,1)+" est un nombre entier, il doit être correct", fb:"L'estimation dit que le produit devrait être près de "+est+", loin de la valeur donnée."},
        {t:"Additionne "+a+" + "+b+" = "+(a+b)+" pour vérifier la multiplication, avec les deux mêmes nombres", fb:"Additionner ne vérifie pas un produit : utilise une estimation par multiplication arrondie."}],
       "Estime avec des nombres arrondis : "+Math.round(a/10)*10+" x "+b+" = "+est+". Le vrai produit est "+cor+", donc "+fmtD(given,1)+" est beaucoup trop petit. La réponse est <b>le contrôle par estimation</b>.",
-      {mode:"mult"});
+      {mode:"mult",shape:"mult"});
   }
   if(mode===1){
     var x=ri(210,480)+ri(1,99)/100, y=ri(110,290)+ri(1,99)/100, s=x+y, giv=Math.round(s)+100;
@@ -2045,7 +2045,7 @@ E("u3-reasonableness", 3, ["6.4"], 1, "gen", function(){
        {t:"Estime "+Math.round(x)+" + "+Math.round(y)+" = "+est2+"; puisque la réponse donnée se termine par ,00, elle doit être correcte", fb:"L'estimation dit que la somme devrait être près de "+est2+", loin de la valeur donnée."},
        {t:"Multiplie les deux nombres pour vérifier l'addition, avec les deux mêmes nombres", fb:"La multiplication ne vérifie pas une addition : utilise une estimation par addition arrondie."}],
       "Estime avec des nombres arrondis : "+Math.round(x)+" + "+Math.round(y)+" = "+est2+". La somme réelle est "+fmtD(s,2)+", donc "+fmtD(giv,2)+" est trop grand. La réponse est <b>le contrôle par estimation</b>.",
-      {mode:"add"});
+      {mode:"add",shape:"add"});
   }
   var T=ri(120,360), n=ri(4,8), per=T/n, giv2=per*10, est3=Math.round(T/10)*10/n;
   return mcq("Ravi calcule "+T+" / "+n+" = "+fmtD(giv2,1)+". Quel contrôle montre si sa réponse est raisonnable ?",
@@ -2054,7 +2054,7 @@ E("u3-reasonableness", 3, ["6.4"], 1, "gen", function(){
      {t:"Estime "+Math.round(T/10)*10+" / "+n+" = "+fmtD(est3,1)+"; puisque "+fmtD(giv2,1)+" est plus grand que "+T+" divisé par 10, il doit être correct", fb:"L'estimation dit que le quotient devrait être près de "+fmtD(est3,1)+", loin de la valeur donnée."},
      {t:"Soustrais "+n+" de "+T+" pour vérifier la division, au lieu d'estimer le quotient", fb:"La soustraction ne vérifie pas un quotient : utilise une estimation par division arrondie."}],
     "Estime avec des nombres arrondis : "+Math.round(T/10)*10+" / "+n+" = "+fmtD(est3,1)+". Le quotient réel est "+fmtD(per,2)+", donc "+fmtD(giv2,1)+" est trop grand. La réponse est <b>le contrôle par estimation</b>.",
-    {mode:"div"});
+    {mode:"div",shape:"div"});
 }, ["Une estimation rapide avec des nombres arrondis te dit la taille que la réponse devrait avoir.", "Commence par arrondir chaque nombre à une valeur facile, puis refais l'opération."]);
 
 E("u3-cr-add-sub", 3, ["6.5","6.6"], 2, "gen", function(){
@@ -2374,7 +2374,7 @@ E("u4-radius-diameter", 4, ["9.11"], 1, "gen", function(){
       {t:String(d), fb:"Oui : le diamètre est le double du rayon."},
       dsR,
       "Le diamètre passe par le centre et il est formé de deux rayons : \\(d = 2 \\times "+r+" = "+d+"\\) cm. La réponse est <b>"+d+" cm</b>.",
-      {mode:"r", r:r});
+      {mode:"r",shape:"r", r:r});
     q.figure=circleSVG("r = "+r+" cm","r");
     return q;
   }
@@ -2388,7 +2388,7 @@ E("u4-radius-diameter", 4, ["9.11"], 1, "gen", function(){
     {t:String(r2), fb:"Oui : le rayon est la moitié du diamètre."},
     dsD,
     "Le rayon est la moitié du diamètre : \\(r = "+d2+" \\div 2 = "+r2+"\\) cm. La réponse est <b>"+r2+" cm</b>.",
-    {mode:"d", d:d2});
+    {mode:"d",shape:"d", d:d2});
   q2.figure=circleSVG("d = "+d2+" cm","d");
   return q2;
 }, ["Le diamètre est formé de deux rayons placés bout à bout.", "Commence par imaginer le rayon, du centre jusqu'au bord, puis double-le ou divise-le par deux."]);
@@ -2493,7 +2493,7 @@ E("u4-circumference", 4, ["9.10","9.8"], 1, "gen", function(){
       {t:fmtDF(C,2), fb:"Oui : C = 3,14 × "+d+" = "+fmtDF(C,2)+" cm."},
       ds,
       "\\[ \\begin{aligned} C &= \\pi d \\\\ &= 3,14 \\times "+d+" \\\\ &= "+fmtDF(C,2)+" \\text{ cm} \\end{aligned} \\] La réponse est <b>"+fmtDF(C,2)+" cm</b>.",
-      {mode:"d", d:d});
+      {mode:"d",shape:"d", d:d});
     q.figure=circleSVG("d = "+d+" cm","d");
     return q;
   }
@@ -2509,7 +2509,7 @@ E("u4-circumference", 4, ["9.10","9.8"], 1, "gen", function(){
     {t:fmtDF(C2,2), fb:"Oui : C = 2 × 3,14 × "+r+" = "+fmtDF(C2,2)+" cm."},
     ds2,
     "\\[ \\begin{aligned} C &= 2\\pi r \\\\ &= 2 \\times 3,14 \\times "+r+" \\\\ &= "+fmtDF(C2,2)+" \\text{ cm} \\end{aligned} \\] La réponse est <b>"+fmtDF(C2,2)+" cm</b>.",
-    {mode:"r", r:r});
+    {mode:"r",shape:"r", r:r});
   q2.figure=circleSVG("r = "+r+" cm","r");
   return q2;
 }, ["La circonférence est pi fois le diamètre, ou deux fois pi fois le rayon.", "Commence par décider si le diagramme te donne le rayon ou le diamètre."]);
@@ -2661,7 +2661,7 @@ E("u4-area-circle", 4, ["9.9","9.3"], 2, "gen", function(){
       {t:fmtDF(As,2)+" cm²", fb:"Oui : la moitié de 3,14 × "+rs+"² est "+fmtDF(As,2)+" cm²."},
       dsS,
       "\\[ \\begin{aligned} A &= "+FR("3,14 \\times "+rs+"^2","2")+" \\\\ &= "+fmtDF(As,2)+" \\text{ cm}^2 \\end{aligned} \\] La réponse est <b>"+fmtDF(As,2)+" cm²</b>.",
-      {mode:"semi", r:rs});
+      {mode:"semi",shape:"semi", r:rs});
     qS.figure=circleSVG("r = "+rs+" cm","r");
     return qS;
   }
@@ -2678,7 +2678,7 @@ E("u4-area-circle", 4, ["9.9","9.3"], 2, "gen", function(){
       {t:fmtDF(A,2)+" cm²", fb:"Oui : A = 3,14 × "+r+"² = "+fmtDF(A,2)+" cm²."},
       ds,
       "\\[ \\begin{aligned} A &= \\pi r^2 \\\\ &= 3,14 \\times "+r+"^2 \\\\ &= "+fmtDF(A,2)+" \\text{ cm}^2 \\end{aligned} \\] La réponse est <b>"+fmtDF(A,2)+" cm²</b>.",
-      {mode:"r", r:r});
+      {mode:"r",shape:"r", r:r});
     q.figure=circleSVG("r = "+r+" cm","r");
     return q;
   }
@@ -2694,7 +2694,7 @@ E("u4-area-circle", 4, ["9.9","9.3"], 2, "gen", function(){
     {t:fmtDF(A2,2)+" cm²", fb:"Oui : le rayon est "+r2+" cm, et A = 3,14 × "+r2+"² = "+fmtDF(A2,2)+" cm²."},
     ds2,
     "\\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r2+" \\\\ A &= \\pi r^2 = 3,14 \\times "+r2+"^2 \\\\ &= "+fmtDF(A2,2)+" \\text{ cm}^2 \\end{aligned} \\] La réponse est <b>"+fmtDF(A2,2)+" cm²</b>.",
-    {mode:"d", d:d});
+    {mode:"d",shape:"d", d:d});
   q2.figure=circleSVG("d = "+d+" cm","d");
   return q2;
 }, ["L'aire d'un cercle est pi fois le rayon au carré.", "Commence par t'assurer que tu as le rayon ; divise le diamètre par deux si c'est lui qui est donné."]);
@@ -2741,7 +2741,7 @@ E("u4-circle-context", 4, ["9.10"], 2, "gen", function(){
       {t:fmtDF(dist,2), fb:"Oui : un tour couvre une circonférence, et le total se convertit en "+fmtDF(dist,2)+" m."},
       ds,
       "\\[ \\begin{aligned} C &= 3,14 \\times "+d+" = "+fmtDF(3.14*d,2)+" \\text{ cm} \\\\ \\text{distance} &= "+fmtDF(3.14*d,2)+" \\times "+n+" = "+fmtDF(3.14*d*n,2)+" \\text{ cm} \\\\ &= "+fmtDF(dist,2)+" \\text{ m} \\end{aligned} \\] La réponse est <b>"+fmtDF(dist,2)+" m</b>.",
-      {mode:"wheel", d:d, n:n}); q.figure=circleSVG("d = "+d+" cm","d"); return q;
+      {mode:"wheel",shape:"wheel", d:d, n:n}); q.figure=circleSVG("d = "+d+" cm","d"); return q;
   }
   var r=pick([3,5,6,7,8,9]), rope=2*2*3.14*r;
   var pool2=[2*3.14*r,3.14*r*r,rope+6.28,rope*1.5];
@@ -2755,7 +2755,7 @@ E("u4-circle-context", 4, ["9.10"], 2, "gen", function(){
     {t:fmtDF(rope,2), fb:"Oui : un tour mesure "+fmtDF(2*3.14*r,2)+" m, et deux tours doublent cette longueur."},
     ds2,
     "\\[ \\begin{aligned} C &= 2 \\times 3,14 \\times "+r+" = "+fmtDF(2*3.14*r,2)+" \\text{ m} \\\\ \\text{corde} &= 2 \\times "+fmtDF(2*3.14*r,2)+" = "+fmtDF(rope,2)+" \\text{ m} \\end{aligned} \\] La réponse est <b>"+fmtDF(rope,2)+" m</b>.",
-    {mode:"rope", r:r}); q.figure=circleSVG("r = "+r+" m","r"); return q;
+    {mode:"rope",shape:"rope", r:r}); q.figure=circleSVG("r = "+r+" m","r"); return q;
 }, ["Chaque tour complet d'un cercle couvre une circonférence.", "Commence par trouver la circonférence du cercle dans le problème."]);
 
 E("u4-graph-attributes", 4, ["11.2"], 1, "gen", function(){
@@ -2771,7 +2771,7 @@ E("u4-graph-attributes", 4, ["11.2"], 1, "gen", function(){
       {t:miss+" %", fb:"Oui : les pourcentages d'un diagramme circulaire s'additionnent pour donner 100 %."},
       dsP,
       "\\[ \\begin{aligned} \\text{manquant} &= 100 - ("+a+" + "+b+" + "+c+") \\\\ &= "+miss+" \\end{aligned} \\] Les pourcentages d'un diagramme circulaire s'additionnent toujours pour donner 100 %. La réponse est <b>"+miss+" %</b>.",
-      {mode:"pct"});
+      {mode:"pct",shape:"pct"});
   }
   var x=ri(9,16)*10, y=ri(7,12)*10, miss2=360-x-y-ri(6,10)*10;
   if(miss2<30){miss2=60;}
@@ -2785,7 +2785,7 @@ E("u4-graph-attributes", 4, ["11.2"], 1, "gen", function(){
     {t:miss2+"°", fb:"Oui : les angles au centre d'un diagramme circulaire s'additionnent pour donner 360°."},
     dsG,
     "\\[ \\begin{aligned} \\text{manquant} &= 360 - ("+x+" + "+y+" + "+z+") \\\\ &= "+miss2+" \\end{aligned} \\] Les angles au centre d'un diagramme circulaire s'additionnent toujours pour donner 360°. La réponse est <b>"+miss2+"°</b>.",
-    {mode:"ang"});
+    {mode:"ang",shape:"ang"});
 }, ["Deux totaux gouvernent chaque diagramme circulaire : les pourcentages s'additionnent pour donner 100 et les angles au centre pour donner 360.", "Commence par additionner les parties que l'on te donne, puis soustrais le total du tout."]);
 
 E("u4-graph-media", 4, ["11.1"], 2, "var", varset([
@@ -2919,13 +2919,13 @@ E("u4-cr-area-circle", 4, ["9.9","9.3"], 2, "gen", function(){
     var q=numq("Une aire de jeux d'eau circulaire a un diamètre de "+d+" m. En utilisant 3,14 pour pi, quelle est l'aire de cette surface ? Donne ta réponse en mètres carrés.",
       A, 0.01,
       "\\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r+" \\text{ m} \\\\ A &= 3,14 \\times "+r+"^2 \\\\ &= "+fmtDF(A,2)+" \\text{ m}^2 \\end{aligned} \\] La réponse est <b>"+fmtDF(A,2)+" m²</b>.",
-      {mode:"d", d:d}); q.figure=circleSVG("d = "+d+" m","d"); return q;
+      {mode:"d",shape:"d", d:d}); q.figure=circleSVG("d = "+d+" m","d"); return q;
   }
   var rr=ri(3,30), AA=3.14*rr*rr;
   var q=numq("Un tapis circulaire a un rayon de "+rr+" m. En utilisant 3,14 pour pi, quelle est l'aire du tapis ? Donne ta réponse en mètres carrés.",
     AA, 0.01,
     "\\[ \\begin{aligned} A &= 3,14 \\times "+rr+"^2 \\\\ &= "+fmtDF(AA,2)+" \\text{ m}^2 \\end{aligned} \\] La réponse est <b>"+fmtDF(AA,2)+" m²</b>.",
-    {mode:"r", r:rr}); q.figure=circleSVG("r = "+rr+" m","r"); return q;
+    {mode:"r",shape:"r", r:rr}); q.figure=circleSVG("r = "+rr+" m","r"); return q;
 }, ["Assure-toi d'avoir le rayon, puis utilise A = pi × r².", "Commence par trouver le rayon : divise le diamètre par deux si c'est lui qui est donné."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Rectangle area plus semicircle area, added: two taught area computations in the composite form 9.3 names. Indicator-wording ceiling.
@@ -3062,7 +3062,7 @@ E("u4-draw-string", 4, ["9.12"], 2, "gen", function(){
        {t:(L/2)+" m", fb:"Cela divise la ficelle par deux : le diamètre est plus long que le rayon, pas plus court."},
        {t:(4*L)+" m", fb:"Cela double encore le diamètre : le diamètre vaut exactement deux longueurs de ficelle."}],
       "La ficelle tendue garde chaque point marqué à la même distance du piquet, donc la ficelle est le rayon. Diamètre = \\(2 \\times "+L+" = "+D+"\\) m. La réponse est <b>"+D+" m</b>.",
-      {mode:"string", v:L});
+      {mode:"string",shape:"given radius", v:L});
     qS.figure=circleSVG("r = "+L+" m","r");
     return qS;
   }
@@ -3074,7 +3074,7 @@ E("u4-draw-string", 4, ["9.12"], 2, "gen", function(){
        {t:String(2*Dd), fb:"Cela double le diamètre : divise-le par deux pour obtenir le rayon."},
        {t:fmtD(Dd/4), fb:"C'est le quart du diamètre : le rayon est la moitié de cela, "+open+" cm."}],
       "L'ouverture du compas est le rayon du cercle qu'il trace. Rayon = \\("+Dd+" \\div 2 = "+open+"\\) cm, donc ouvre-le à <b>"+open+" cm</b>.",
-      {mode:"compassD", v:Dd});
+      {mode:"compassD",shape:"given diameter", v:Dd});
     qD.figure=circleSVG("d = "+Dd+" cm","d");
     return qD;
   }
@@ -3085,7 +3085,7 @@ E("u4-draw-string", 4, ["9.12"], 2, "gen", function(){
      {t:String(4*x), fb:"Cela double deux fois : le diamètre vaut deux rayons, "+D2+" cm."},
      {t:String(3*x), fb:"C'est trois fois l'ouverture : le diamètre vaut exactement deux rayons."}],
     "L'ouverture du compas est le rayon, "+x+" cm. Diamètre = \\(2 \\times "+x+" = "+D2+"\\) cm. La réponse est <b>"+D2+" cm</b>.",
-    {mode:"compassR", v:x});
+    {mode:"compassR",shape:"given radius", v:x});
   qR.figure=circleSVG("r = "+x+" cm","r");
   return qR;
 }, ["Peu importe comment un cercle est tracé, l'outil règle le rayon ; le diamètre vaut deux rayons.", "Commence par nommer le rayon auquel l'outil est réglé."]);
@@ -3641,7 +3641,7 @@ E("u5-three-fractions", 5, ["6.23","6.17","6.22"], 2, "gen", function(){
     prompt="Une cruche pleine contient 1 litre d'eau. Une classe verse "+u5M(ns[0],ds[0])+" d'un litre pour une expérience et "+u5M(ns[1],ds[1])+" d'un litre pour nettoyer des pinceaux. Combien de litres reste-t-il dans la cruche ? Donne ta réponse comme une fraction ou un nombre fractionnaire sous sa forme la plus simple.";
     sol="La cruche commence à 1 tout, c'est-à-dire \\(" +FR(L,L)+ "\\). Réécris les quantités versées avec le dénominateur commun "+L+" et soustrais.\\[ \\begin{aligned} 1 - "+FR(ns[0],ds[0])+" - "+FR(ns[1],ds[1])+" &= "+FR(L,L)+" - "+FR(fmtD(ns[0]*(L/ds[0])),L)+" - "+FR(fmtD(ns[1]*(L/ds[1])),L)+" \\\\ &= "+FR(fmtD(ansN),L)+" \\\\ &= "+u5disp(ansN,L)+" \\end{aligned} \\] La réponse est <b>"+u5M(ansN,L)+"</b>.";
   }
-  return textq(prompt,u5accept(ansN,L),sol,{mode:"three-"+mode,ns:ns,ds:ds});
+  return textq(prompt,u5accept(ansN,L),sol,{mode:"three-"+mode,shape:("three-"+mode),ns:ns,ds:ds});
 }, ["Utilise un seul dénominateur commun pour chaque fraction du problème.", "Commence par réécrire chaque fraction avec le plus petit commun multiple de tous les dénominateurs."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. The flawed claim is shown but never has to be identified or judged; as delivered the item is the taught unlike-denominator procedure or the taught benchmark comparison (the best-explanation variant, 16 of 60 French deals, is settled by recognizing that comparison). Error-framing principle (November 26, 2026).
@@ -3718,7 +3718,7 @@ E("u5-mixed-multistep", 5, ["6.23","6.21"], 2, "gen", function(){
     prompt="Deux planches mesurant "+"\\("+A+"\\)"+" mètres et "+"\\("+B+"\\)"+" mètres sont jointes bout à bout. Ensuite, un morceau de "+"\\("+C+"\\)"+" mètres de long est coupé de la planche jointe. Combien de mètres reste-t-il ? Donne ta réponse comme une fraction ou un nombre fractionnaire sous sa forme la plus simple.";
     sol="Joindre les planches est une addition, et couper un morceau est une soustraction.\\[ \\begin{aligned} "+A+" + "+B+" &= "+u5disp(tot,d)+" \\\\ "+u5disp(tot,d)+" - "+C+" &= "+u5disp(N,d)+" \\end{aligned} \\] La réponse est <b>"+u5M(N,d)+"</b>.";
   }
-  return textq(prompt,u5accept(N,d),sol,{mode:"mixed-multistep-"+mode,d:d});
+  return textq(prompt,u5accept(N,d),sol,{mode:"mixed-multistep-"+mode,shape:("mixed-multistep-"+mode),d:d});
 }, ["Ce problème a deux étapes : combine d'abord les quantités, ou additionne les quantités utilisées avant de soustraire.", "Commence par décider quelle opération la première étape de l'histoire demande."]);
 
 // Level 2 depth build, December 4, 2026 (post-midterm queue). Miroir de
@@ -3920,20 +3920,20 @@ E("u6-inspection-trial", 6, ["8.14"], 1, "gen", function(){
     prompt="Résous \\("+a+v+" = "+b+"\\) par inspection.";
     sol="L'inspection, c'est trouver la valeur qui rend l'équation vraie : "+a+" fois quoi donne "+b+" ?\\[ \\begin{aligned} "+a+v+" &= "+b+" \\\\ "+v+" &= "+x+" \\end{aligned} \\] La réponse est <b>\\("+v+" = "+x+"\\)</b>.";
     errs=[{v:b-a,fb:"Cela soustrait "+a+" de "+b+". Dans "+a+v+", la variable est multipliée par "+a+", alors divise plutôt."},{v:x+1,fb:"Vérifie : "+a+" fois "+(x+1)+" donne "+(a*(x+1))+", et non "+b+"."},{v:b+a,fb:"Cela additionne "+a+" et "+b+", ce qui donne une valeur beaucoup trop grande."}];
-    return mcq(prompt,{t:String(x),fb:"Oui : "+a+" fois "+x+" donne "+b+", alors l'équation est vraie."},u6iopts(x,errs),sol,{mode:mode,a:a});
+    return mcq(prompt,{t:String(x),fb:"Oui : "+a+" fois "+x+" donne "+b+", alors l'équation est vraie."},u6iopts(x,errs),sol,{mode:mode,shape:(mode),a:a});
   }else if(mode==="plus"){
     a=ri(2,15);x=ri(2,15);b=x+a;
     prompt="Résous \\("+v+" + "+a+" = "+b+"\\) par inspection.";
     sol="Trouve la valeur qui rend l'équation vraie : quoi plus "+a+" donne "+b+" ?\\[ \\begin{aligned} "+v+" + "+a+" &= "+b+" \\\\ "+v+" &= "+x+" \\end{aligned} \\] La réponse est <b>\\("+v+" = "+x+"\\)</b>.";
     errs=[{v:b+a,fb:"Cela additionne "+a+" et "+b+". La valeur ajoutée à "+a+" doit être plus petite que "+b+" ici."},{v:x+1,fb:"Vérifie : "+(x+1)+" + "+a+" donne "+(x+1+a)+", et non "+b+"."},{v:a,fb:"C'est le nombre ajouté à la variable, et non la valeur de la variable."}];
-    return mcq(prompt,{t:String(x),fb:"Oui : "+x+" + "+a+" donne "+b+", alors l'équation est vraie."},u6iopts(x,errs),sol,{mode:mode,a:a});
+    return mcq(prompt,{t:String(x),fb:"Oui : "+x+" + "+a+" donne "+b+", alors l'équation est vraie."},u6iopts(x,errs),sol,{mode:mode,shape:(mode),a:a});
   }
   a=ri(2,6);x=ri(3,9);b=ri(1,10);var c=a*x+b;
   var t1=x-1,t2=x+1;
   prompt="Un élève résout \\("+a+v+" + "+b+" = "+c+"\\) par essai systématique. L'essai \\("+v+" = "+t1+"\\) donne un côté gauche de "+(a*t1+b)+". L'essai \\("+v+" = "+t2+"\\) donne un côté gauche de "+(a*t2+b)+". Quelle est la solution ?";
   sol="Le côté gauche doit donner "+c+". L'essai "+t1+" donne "+(a*t1+b)+", ce qui est trop petit, et l'essai "+t2+" donne "+(a*t2+b)+", ce qui est trop grand, alors la solution se trouve entre les deux.\\[ \\begin{aligned} "+a+v+" + "+b+" &= "+c+" \\\\ "+a+"("+x+") + "+b+" &= "+(a*x+b)+" \\end{aligned} \\] La réponse est <b>\\("+v+" = "+x+"\\)</b>.";
   errs=[{v:t1,fb:"Cet essai donne un côté gauche de "+(a*t1+b)+", et non "+c+", alors il est trop petit."},{v:t2,fb:"Cet essai donne un côté gauche de "+(a*t2+b)+", et non "+c+", alors il est trop grand."},{v:x+2,fb:"Les essais encadrent la réponse entre "+t1+" et "+t2+", alors elle ne peut pas être aussi grande que "+(x+2)+"."}];
-  return mcq(prompt,{t:String(x),fb:"Oui : en substituant "+x+", le côté gauche donne "+c+"."},u6iopts(x,errs),sol,{mode:mode,a:a,b:b});
+  return mcq(prompt,{t:String(x),fb:"Oui : en substituant "+x+", le côté gauche donne "+c+"."},u6iopts(x,errs),sol,{mode:mode,shape:(mode),a:a,b:b});
 }, ["L'inspection, c'est trouver la valeur qui rend l'équation vraie, et l'essai, c'est tester des valeurs en ordre.", "Commence par te demander quelle valeur, placée dans l'équation, rend les deux côtés égaux."]);
 
 E("u6-preservation-next", 6, ["8.1","8.2"], 1, "gen", function(){
@@ -3965,7 +3965,7 @@ E("u6-preservation-next", 6, ["8.1","8.2"], 1, "gen", function(){
            {t:"Soustraire "+a3+" des deux côtés.",fb:"Dans "+a3+v+", la variable est multipliée par "+a3+", et la soustraction ne défait pas la multiplication."}];
     sol="Préservation de l'égalité : ce qu'on fait à un côté doit être fait à l'autre. La multiplication par "+a3+" se défait en divisant par "+a3+", et il faut le faire des deux côtés.\\[ \\begin{aligned} "+a3+v+" \\div "+a3+" &= "+b3+" \\div "+a3+" \\\\ "+v+" &= "+x3+" \\end{aligned} \\] L'étape est <b>diviser les deux côtés par "+a3+"</b>.";
   }
-  return mcq(prompt,corr,distr,sol,{mode:mode});
+  return mcq(prompt,corr,distr,sol,{mode:mode,shape:(mode)});
 }, ["Une équation reste en équilibre seulement quand la même opération est appliquée aux deux côtés.", "Commence par repérer l'opération liée à la variable, puis choisis son inverse des deux côtés."]);
 
 E("u6-one-step-balance", 6, ["8.9","8.8"], 1, "gen", function(){
@@ -4025,14 +4025,14 @@ E("u6-solve-other-forms", 6, ["8.14","8.2"], 2, "gen", function(){
     sol="Défais la soustraction d'abord, puis la multiplication, en faisant la même chose aux deux côtés chaque fois.\\[ \\begin{aligned} "+a+v+" - "+b+" &= "+c+" \\\\ "+a+v+" &= "+(c+b)+" \\\\ "+v+" &= "+x+" \\end{aligned} \\] La réponse est <b>\\("+v+" = "+x+"\\)</b>. Vérification : "+a+"("+x+") - "+b+" = "+c+".";
     corr={t:String(x),fb:"Oui : en additionnant "+b+", il reste "+a+v+" = "+(c+b)+", et en divisant par "+a+", on obtient "+x+"." };
     errs=[{v:c+b,fb:"Cela additionne "+b+", mais arrête avant de diviser par "+a+". Il reste une étape."},{v:Math.max(1,Math.floor((c-b)/a)),fb:"Cela soustrait "+b+" au lieu de le rajouter avant de diviser."},{v:x+2,fb:"Vérifie dans l'équation : "+a+"("+(x+2)+") - "+b+" donne plus que "+c+"." }];
-    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode,a:a,b:b});
+    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode,shape:(mode),a:a,b:b});
   }
   var a2=ri(2,9),x2=ri(2,12),b2=x2;
   prompt="Résous \\(\\frac{"+v+"}{"+a2+"} = "+b2+"\\).";
   sol="La variable est divisée par "+a2+", alors défais la division en multipliant les deux côtés par "+a2+".\\[ \\begin{aligned} \\frac{"+v+"}{"+a2+"} &= "+b2+" \\\\ "+v+" &= "+b2+" \\times "+a2+" \\\\ "+v+" &= "+(a2*b2)+" \\end{aligned} \\] La réponse est <b>\\("+v+" = "+(a2*b2)+"\\)</b>. Vérification : "+(a2*b2)+" divisé par "+a2+" donne "+b2+".";
   corr={t:String(a2*b2),fb:"Oui : en multipliant les deux côtés par "+a2+", on obtient "+v+" = "+b2+" fois "+a2+" = "+(a2*b2)+"." };
   errs=[{v:b2+a2,fb:"Cela additionne le diviseur. La variable est divisée par "+a2+", alors multiplie pour défaire la division."},{v:b2,fb:"C'est le résultat après la division, et non la valeur de la variable elle-même."},{v:Math.max(1,b2-a2),fb:"Cela soustrait le diviseur. La variable est divisée par "+a2+", alors multiplie pour défaire la division."}];
-  return mcq(prompt,corr,u6iopts(a2*b2,errs),sol,{mode:mode,a:a2});
+  return mcq(prompt,corr,u6iopts(a2*b2,errs),sol,{mode:mode,shape:(mode),a:a2});
 }, ["Regarde la forme de l'équation et défais chaque opération avec son inverse, des deux côtés.", "Commence par défaire l'addition ou la soustraction, ou par défaire la division si la variable est divisée."]);
 
 E("u6-equivalent-form", 6, ["8.3"], 1, "gen", function(){
@@ -4123,28 +4123,28 @@ E("u6-one-step-problem", 6, ["8.7","8.9"], 1, "gen", function(){
     sol="Soit \\(t\\) la température à l'aube. Le problème est représenté par une équation à une étape, avec des jetons ou une droite numérique en tête : monter, c'est additionner.\\[ \\begin{aligned} t + "+a+" &= "+b+" \\\\ t &= "+x+" \\end{aligned} \\] La température à l'aube était de <b>"+x+" degrés</b>.";
     corr={t:String(x),fb:"Oui : "+x+" + "+a+" = "+b+", alors l'équation est satisfaite."};
     errs=[{v:b+a,fb:"Cela additionne la hausse à la température de midi. La température à l'aube doit être plus petite que celle de midi ici."},{v:a,fb:"C'est la taille de la hausse, et non la température de départ."}];
-    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode});
+    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode,shape:({"deposit":"x plus","rise":"x plus","fall":"x minus","score":"x minus"})[(mode)]});
   }else if(mode==="fall"){
     var a2=ri(2,12);x=ri(2,16);var b2=x-a2;
     prompt="Un randonneur part d'une altitude inconnue, en mètres. Après une descente de "+a2+" mètres, le randonneur est à "+b2+" mètres. Quelle était l'altitude de départ, en mètres ?";
     sol="Soit \\(e\\) l'altitude de départ. Descendre, c'est soustraire, ce qui donne une équation à une étape.\\[ \\begin{aligned} e - "+a2+" &= "+b2+" \\\\ e &= "+x+" \\end{aligned} \\] L'altitude de départ était de <b>"+x+" mètres</b>.";
     corr={t:String(x),fb:"Oui : "+x+" - "+a2+" = "+b2+", alors l'équation est satisfaite."};
     errs=[{v:b2-a2,fb:"Cela descend une deuxième fois. Pour défaire une descente de "+a2+", additionne "+a2+" à l'altitude finale."},{v:a2,fb:"C'est la taille de la descente, et non l'altitude de départ."}];
-    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode});
+    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode,shape:({"deposit":"x plus","rise":"x plus","fall":"x minus","score":"x minus"})[(mode)]});
   }else if(mode==="deposit"){
     var a3=ri(5,40);x=ri(10,80);var b3=x+a3;
     prompt="Après un dépôt de "+a3+" $, un compte d'épargne contient "+b3+" $. Combien y avait-il dans le compte avant le dépôt, en dollars ?";
     sol="Soit \\(s\\) le montant de départ. Un dépôt s'ajoute au compte, ce qui donne une équation à une étape.\\[ \\begin{aligned} s + "+a3+" &= "+b3+" \\\\ s &= "+x+" \\end{aligned} \\] Le compte contenait <b>"+x+" $</b> avant le dépôt.";
     corr={t:String(x),fb:"Oui : "+x+" + "+a3+" = "+b3+", alors l'équation est satisfaite."};
     errs=[{v:b3+a3,fb:"Cela additionne le dépôt au solde final. Le montant de départ doit être plus petit que le solde final ici."},{v:a3,fb:"C'est la taille du dépôt, et non le montant de départ."}];
-    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode});
+    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode,shape:({"deposit":"x plus","rise":"x plus","fall":"x minus","score":"x minus"})[(mode)]});
   }
   var a4=ri(3,15);x=ri(5,30);var b4=x-a4;
   prompt="Une équipe perd "+a4+" points à cause d'une pénalité et termine avec "+b4+" points. Combien de points l'équipe avait-elle avant la pénalité ?";
   sol="Soit \\(p\\) les points avant la pénalité. Perdre des points, c'est soustraire, ce qui donne une équation à une étape.\\[ \\begin{aligned} p - "+a4+" &= "+b4+" \\\\ p &= "+x+" \\end{aligned} \\] L'équipe avait <b>"+x+" points</b> avant la pénalité.";
   corr={t:String(x),fb:"Oui : "+x+" - "+a4+" = "+b4+", alors l'équation est satisfaite."};
   errs=[{v:b4-a4,fb:"Cela soustrait la pénalité une deuxième fois. Pour défaire une perte de "+a4+" points, additionne "+a4+" au score final."},{v:a4,fb:"C'est la taille de la pénalité, et non le score de départ."}];
-  return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode});
+  return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode,shape:({"deposit":"x plus","rise":"x plus","fall":"x minus","score":"x minus"})[(mode)]});
 }, ["Représente d'abord l'histoire avec une équation à une étape : une valeur de départ plus ou moins un changement égale le résultat.", "Commence par décider si l'histoire additionne à la valeur de départ inconnue ou soustrait d'elle."]);
 
 E("u6-verify-two-step", 6, ["8.16","8.17"], 2, "gen", function(){
@@ -4276,22 +4276,22 @@ E("u6-one-step-problem-cr", 6, ["8.9","8.7"], 1, "gen", function(){
     var a=ri(3,14);x=ri(-6,12);var b=x-a;
     prompt="Pendant la nuit, la température a baissé de "+a+" degrés et a atteint "+b+" degrés le matin. Quelle était la température le soir, en degrés ?";
     sol="Soit \\(t\\) la température du soir. Une baisse, c'est une soustraction, ce qui donne une équation à une étape.\\[ \\begin{aligned} t - "+a+" &= "+b+" \\\\ t &= "+x+" \\end{aligned} \\] La température du soir était de <b>"+x+" degrés</b>. Vérification : "+x+" - "+a+" = "+b+".";
-    return numq(prompt,x,0,sol,{mode:mode});
+    return numq(prompt,x,0,sol,{mode:mode,shape:({"altitude":"x plus","tank":"x plus","owing":"x minus","temp":"x minus"})[(mode)]});
   }else if(mode==="tank"){
     var a2=ri(4,20);x=ri(15,60);var b2=x+a2;
     prompt="Un réservoir d'eau gagne "+a2+" litres lors d'une livraison et contient ensuite "+b2+" litres. Combien de litres y avait-il dans le réservoir avant la livraison ?";
     sol="Soit \\(w\\) la quantité avant la livraison. Un gain, c'est une addition, ce qui donne une équation à une étape.\\[ \\begin{aligned} w + "+a2+" &= "+b2+" \\\\ w &= "+x+" \\end{aligned} \\] Le réservoir contenait <b>"+x+" litres</b> avant la livraison. Vérification : "+x+" + "+a2+" = "+b2+".";
-    return numq(prompt,x,0,sol,{mode:mode});
+    return numq(prompt,x,0,sol,{mode:mode,shape:({"altitude":"x plus","tank":"x plus","owing":"x minus","temp":"x minus"})[(mode)]});
   }else if(mode==="owing"){
     var a3=ri(3,25);x=ri(5,50);var b3=x-a3;
     prompt="Sam paie "+a3+" $ pour un prêt et doit encore "+b3+" $. Combien Sam devait-il au départ, en dollars ?";
     sol="Soit \\(d\\) le montant dû au départ. Un paiement soustrait du montant dû, ce qui donne une équation à une étape.\\[ \\begin{aligned} d - "+a3+" &= "+b3+" \\\\ d &= "+x+" \\end{aligned} \\] Sam devait <b>"+x+" $</b> au départ. Vérification : "+x+" - "+a3+" = "+b3+".";
-    return numq(prompt,x,0,sol,{mode:mode});
+    return numq(prompt,x,0,sol,{mode:mode,shape:({"altitude":"x plus","tank":"x plus","owing":"x minus","temp":"x minus"})[(mode)]});
   }
   var a4=ri(10,60);x=ri(20,120);var b4=x+a4;
   prompt="Un drone monte de "+a4+" mètres depuis son point de lancement et atteint une altitude de "+b4+" mètres au-dessus du fond de la vallée. À quelle hauteur au-dessus du fond de la vallée se trouvait le point de lancement, en mètres ?";
   sol="Soit \\(h\\) la hauteur du point de lancement. Monter ajoute de la hauteur, ce qui donne une équation à une étape.\\[ \\begin{aligned} h + "+a4+" &= "+b4+" \\\\ h &= "+x+" \\end{aligned} \\] Le point de lancement était à <b>"+x+" mètres</b> au-dessus du fond de la vallée. Vérification : "+x+" + "+a4+" = "+b4+".";
-  return numq(prompt,x,0,sol,{mode:mode});
+  return numq(prompt,x,0,sol,{mode:mode,shape:({"altitude":"x plus","tank":"x plus","owing":"x minus","temp":"x minus"})[(mode)]});
 }, ["Représente l'histoire avec une équation à une étape : une valeur de départ plus ou moins un changement égale le résultat.", "Commence par décider si le changement s'ajoute à la valeur de départ inconnue ou s'en soustrait."]);
 
 E("u6-preservation-problem-cr", 6, ["8.2","8.15"], 1, "gen", function(){
@@ -4340,7 +4340,7 @@ E("u6-two-step-context", 6, ["8.15","8.12"], 2, "gen", function(){
     sol="Soit \\(r\\) le nombre de petits pains sur chaque plateau. Les plateaux contiennent le total moins les petits pains du panier.\\[ \\begin{aligned} "+a+"r + "+b+" &= "+total+" \\\\ "+a+"r &= "+(total-b)+" \\\\ r &= "+n+" \\end{aligned} \\] Chaque plateau contient <b>"+n+" petits pains</b>.";
     corr={t:String(n),fb:"Oui : en enlevant les "+b+" petits pains du panier, il reste "+(total-b)+" petits pains sur "+a+" plateaux, c'est-à-dire "+n+" par plateau."};
     errs=[{v:total-b,fb:"C'est le nombre de petits pains sur tous les plateaux ensemble. Divise par "+a+" pour obtenir les petits pains par plateau."},{v:Math.floor(total/a),fb:"Cela divise le total complet par "+a+", y compris les petits pains du panier. Enlève d'abord les petits pains du panier."},{v:n+a,fb:"Vérifie : "+a+" plateaux de "+(n+a)+" plus "+b+" petits pains du panier donneraient plus que "+total+"." }];
-    return mcq(prompt,corr,u6iopts(n,errs),sol,{mode:mode});
+    return mcq(prompt,corr,u6iopts(n,errs),sol,{mode:mode,shape:(mode)});
   }
   var a2=ri(3,11),x2=ri(6,18),b2=ri(4,25),c2=a2*x2-b2;
   prompt="Un traversier vend des billets à "+a2+" $ chacun. Après un rabais de groupe de "+b2+" $, une école paie "+c2+" $ pour ses billets. Combien de billets l'école a-t-elle achetés ?";
@@ -4348,7 +4348,7 @@ E("u6-two-step-context", 6, ["8.15","8.12"], 2, "gen", function(){
   sol="Soit \\(t\\) le nombre de billets. Le rabais est soustrait du coût des billets.\\[ \\begin{aligned} "+a2+"t - "+b2+" &= "+c2+" \\\\ "+a2+"t &= "+(c2+b2)+" \\\\ t &= "+x2+" \\end{aligned} \\] L'école a acheté <b>"+x2+" billets</b>. Vérification : "+a2+"("+x2+") - "+b2+" = "+c2+".";
   corr={t:String(x2),fb:"Oui : en rajoutant le rabais, on obtient "+a2+"t = "+(c2+b2)+", et en divisant par "+a2+", on obtient "+x2+"." };
   errs=[{v:c2+b2,fb:"Cela défait le rabais, mais arrête avant de diviser par le prix du billet."},{v:Math.max(1,Math.floor((c2-b2)/a2)),fb:"Cela enlève le rabais une deuxième fois. Le rabais se défait en le rajoutant."},{v:x2+3,fb:"Vérifie : "+a2+"("+ (x2+3) +") - "+b2+" donne plus que "+c2+"." }];
-  return mcq(prompt,corr,u6iopts(x2,errs),sol,{mode:mode});
+  return mcq(prompt,corr,u6iopts(x2,errs),sol,{mode:mode,shape:(mode)});
 }, ["Écris l'équation que l'histoire décrit, en surveillant les quantités ajoutées au total ou enlevées du total.", "Commence par séparer la partie par unité de la quantité fixe qui est ajoutée ou soustraite."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. The flawed work is shown but the error never has to be identified; as delivered the item is the taught solve (French mode census over 60 deals: 50 wrong-steps to 10 verify-claim; both modes are the solve as delivered). Error-framing principle (November 26, 2026).
@@ -4411,12 +4411,12 @@ E("u6-solve-challenge-cr", 6, ["8.2","8.14"], 2, "gen", function(){
     var a=ri(4,12);x=ri(8,25);var b=ri(5,a*x-10),c=a*x-b;
     prompt="Résous \\("+a+v+" - "+b+" = "+c+"\\) pour \\("+v+"\\). Montre chaque étape en équilibre dans ton travail.";
     sol="Applique la préservation de l'égalité deux fois : additionne "+b+" aux deux côtés, puis divise les deux côtés par "+a+".\\[ \\begin{aligned} "+a+v+" - "+b+" &= "+c+" \\\\ "+a+v+" &= "+(c+b)+" \\\\ "+v+" &= "+x+" \\end{aligned} \\] La réponse est <b>\\("+v+" = "+x+"\\)</b>. Vérifie par substitution : "+a+"("+x+") - "+b+" = "+c+".";
-    return numq(prompt,x,0,sol,{mode:mode,a:a,b:b});
+    return numq(prompt,x,0,sol,{mode:mode,shape:(mode),a:a,b:b});
   }
   var a2=ri(3,11);x=ri(6,20);var b2=ri(4,30),c2=a2*x+b2;
   prompt="Résous \\("+c2+" = "+a2+v+" + "+b2+"\\) pour \\("+v+"\\). Montre chaque étape en équilibre dans ton travail.";
   sol="La variable est du côté droit, mais les mêmes étapes en équilibre s'appliquent : soustrais "+b2+" des deux côtés, puis divise les deux côtés par "+a2+".\\[ \\begin{aligned} "+c2+" &= "+a2+v+" + "+b2+" \\\\ "+(c2-b2)+" &= "+a2+v+" \\\\ "+x+" &= "+v+" \\end{aligned} \\] La réponse est <b>\\("+v+" = "+x+"\\)</b>. Vérifie par substitution : "+a2+"("+x+") + "+b2+" = "+c2+".";
-  return numq(prompt,x,0,sol,{mode:mode,a:a2,b:b2});
+  return numq(prompt,x,0,sol,{mode:mode,shape:(mode),a:a2,b:b2});
 }, ["Défais les opérations dans l'ordre inverse, en gardant les deux côtés en équilibre à chaque étape.", "Commence par l'opération qui a été appliquée en dernier à la variable."]);
 
 
@@ -4653,7 +4653,7 @@ E("u7-median-mode",7,["11.6"],1,"gen",function(){
     var ds=cand.filter(function(v){return v!==correct;}).slice(0,3).map(function(v){return {t:v,fb:"Compte le nombre de fois où chaque valeur apparaît. Le mode est la valeur qui apparaît le plus souvent."};});
     while(ds.length<3){var v=String(modeV+ds.length+3);ds.push({t:v,fb:"Compte le nombre de fois où chaque valeur apparaît."});}
     return mcq("Ensemble de données : "+vals.join(", ")+". Quel est le mode ?",{t:correct,fb:"Oui : "+modeV+" apparaît trois fois, plus souvent que toute autre valeur."},ds,
-      "Compte la fréquence de chaque valeur. La valeur "+modeV+" apparaît 3 fois, plus que toute autre valeur. Le mode est <b>"+modeV+"</b>.",{mode:"mode"});
+      "Compte la fréquence de chaque valeur. La valeur "+modeV+" apparaît 3 fois, plus que toute autre valeur. Le mode est <b>"+modeV+"</b>.",{mode:"mode",shape:"mode"});
   }
   var n=pick([5,7]);vals=[];for(var i=0;i<n;i++)vals.push(ri(1,16));
   var med=u7median(vals);var srt=vals.slice().sort(function(a,b){return a-b;});
@@ -4662,7 +4662,7 @@ E("u7-median-mode",7,["11.6"],1,"gen",function(){
   while(ds2.length<3){var w=fmtD(med+ds2.length+2);ds2.push({t:w,fb:"Mets d'abord les valeurs en ordre, puis prends celle du milieu."});}
   ds2=precPair(fmtD(med),ds2);
   return mcq("Ensemble de données : "+vals.join(", ")+". Quelle est la médiane ?",{t:fmtD(med),fb:"Oui : en ordre, la liste est "+srt.join(", ")+", et la valeur du milieu est "+fmtD(med)+"."},ds2,
-    "Mets les valeurs en ordre : "+srt.join(", ")+". Avec "+n+" valeurs, la position du milieu contient <b>"+fmtD(med)+"</b>.",{mode:"median"});
+    "Mets les valeurs en ordre : "+srt.join(", ")+". Avec "+n+" valeurs, la position du milieu contient <b>"+fmtD(med)+"</b>.",{mode:"median",shape:"median"});
 },["Mets d'abord les valeurs en ordre pour la médiane; compte les fréquences pour le mode.","Commence par réécrire l'ensemble de données en ordre croissant."]);
 
 E("u7-range-basic",7,["11.7"],1,"gen",function(){
@@ -4734,7 +4734,7 @@ E("u7-bar-graph",7,["11.6","11.9"],1,"gen",function(){
     ds=u7numOpts(vals[i3],[vals[i3]+1,Math.max(vals[i3]-1,0),vals[(i3+1)%4]]).map(function(v){return {t:String(v),fb:"Trouve la barre pour "+labels[i3]+" et lis la valeur à son sommet."};});
     prompt="Le diagramme à barres montre les résultats d'un sondage. Combien de réponses y a-t-il pour "+labels[i3]+" ?";sol="Le haut de la barre pour "+labels[i3]+" est à "+vals[i3]+". La réponse est <b>"+vals[i3]+"</b>.";
   }
-  var q=mcq(prompt,{t:correct,fb:"Oui, cette lecture correspond au diagramme à barres."},ds,sol,{mode:mode});
+  var q=mcq(prompt,{t:correct,fb:"Oui, cette lecture correspond au diagramme à barres."},ds,sol,{mode:mode,shape:(mode)});
   q.figure=u7barSVG(labels,vals,"Réponses");
   return q;
 },["Lis la hauteur de chaque barre à partir du haut de la barre avant de calculer.","Commence par noter la valeur de chaque barre montrée."]);
@@ -4754,7 +4754,7 @@ E("u7-line-graph",7,["11.9"],1,"gen",function(){
     ds=u7numOpts(vals[i3],[vals[i3]+2,Math.max(vals[i3]-2,0),vals[(i3+2)%5]]).map(function(v){return {t:String(v),fb:"Trouve "+days[i3]+" sur l'axe horizontal et lis la valeur du point au-dessus."};});
     prompt="Le diagramme linéaire montre la température maximale quotidienne pendant cinq jours. Quelle était la température "+days[i3]+" ?";sol="Le point au-dessus de "+days[i3]+" est à "+vals[i3]+" degrés. La réponse est <b>"+vals[i3]+" degrés</b>.";
   }
-  var q=mcq(prompt,{t:correct,fb:"Oui, cette lecture correspond au diagramme linéaire."},ds,sol,{mode:mode});
+  var q=mcq(prompt,{t:correct,fb:"Oui, cette lecture correspond au diagramme linéaire."},ds,sol,{mode:mode,shape:(mode)});
   q.figure=u7lineSVG(days,vals,"Degrés");
   return q;
 },["Chaque point d'un diagramme linéaire donne la valeur pour ce jour.","Commence par lire les deux valeurs dont tu as besoin directement sur le diagramme."]);
@@ -4826,15 +4826,15 @@ E("u7-median-range-cr",7,["11.6","11.7"],1,"gen",function(){
   var mode=pick(["median6","median5","range"]);
   if(mode==="range"){var lo=ri(3,12),hi=lo+ri(5,16);var vals=[lo,hi];for(var i=0;i<4;i++)vals.push(ri(lo,hi));vals=shuffle(vals);
     return numq("Ensemble de données : "+vals.join(", ")+". Quelle est l'étendue ?",hi-lo,0,
-      "La plus grande valeur est "+hi+" et la plus petite est "+lo+". \\[ \\begin{aligned} \\text{étendue} &= "+hi+" - "+lo+" \\\\ &= "+(hi-lo)+" \\end{aligned} \\] L'étendue est <b>"+(hi-lo)+"</b>.",{mode:"range"});
+      "La plus grande valeur est "+hi+" et la plus petite est "+lo+". \\[ \\begin{aligned} \\text{étendue} &= "+hi+" - "+lo+" \\\\ &= "+(hi-lo)+" \\end{aligned} \\] L'étendue est <b>"+(hi-lo)+"</b>.",{mode:"range",shape:"range"});
   }
   if(mode==="median5"){var v5=[];for(var a=0;a<5;a++)v5.push(ri(2,18));var s5=v5.slice().sort(function(x,y){return x-y;});var med5=s5[2];
     return numq("Ensemble de données : "+v5.join(", ")+". Quelle est la médiane ?",med5,0,
-      "Mets les valeurs en ordre : "+s5.join(", ")+". La valeur du milieu est <b>"+med5+"</b>.",{mode:"median5"});
+      "Mets les valeurs en ordre : "+s5.join(", ")+". La valeur du milieu est <b>"+med5+"</b>.",{mode:"median5",shape:"median5"});
   }
   var v6=[];for(var b=0;b<6;b++)v6.push(ri(2,20));var s6=v6.slice().sort(function(x,y){return x-y;});var med6=(s6[2]+s6[3])/2;
   return numq("Ensemble de données : "+v6.join(", ")+". Quelle est la médiane ?",med6,0.01,
-    "Mets les valeurs en ordre : "+s6.join(", ")+". Avec six valeurs, fais la moyenne des deux valeurs du milieu. \\[ \\begin{aligned} \\text{médiane} &= \\frac{"+s6[2]+" + "+s6[3]+"}{2} \\\\ &= "+fmtD(med6)+" \\end{aligned} \\] La médiane est <b>"+fmtD(med6)+"</b>.",{mode:"median6"});
+    "Mets les valeurs en ordre : "+s6.join(", ")+". Avec six valeurs, fais la moyenne des deux valeurs du milieu. \\[ \\begin{aligned} \\text{médiane} &= \\frac{"+s6[2]+" + "+s6[3]+"}{2} \\\\ &= "+fmtD(med6)+" \\end{aligned} \\] La médiane est <b>"+fmtD(med6)+"</b>.",{mode:"median6",shape:"median6"});
 },["Mets les valeurs en ordre avant de trouver une médiane; l'étendue ne demande que les deux extrêmes.","Commence par réécrire l'ensemble de données en ordre croissant."]);
 
 E("u7-two-event-pct-cr",7,["12.4","12.5","12.7"],1,"gen",function(){
@@ -4865,7 +4865,7 @@ E("u7-sample-space",7,["12.3","12.4"],1,"gen",function(){
       var dsT=u7numOpts(total,[total+ncols,total-d,d+ncols]).map(function(v){return {t:String(v),fb:"Multiplie les résultats d'un évènement par les résultats de l'autre, ou compte chaque cellule du tableau."};});
       var qT=mcq("Le tableau montre tous les résultats quand "+(useSpin?"on fait tourner une roulette à trois sections":"on lance une pièce")+" et on lance un dé à "+d+" faces. Combien y a-t-il de résultats dans l'espace échantillonnal ?",
         {t:String(total),fb:"Oui : "+d+" résultats du dé fois "+ncols+" résultats de l'autre évènement donnent "+total+"."},dsT,
-        "Multiplie les résultats de chaque évènement : \\("+d+" \\times "+ncols+" = "+total+"\\). L'espace échantillonnal compte <b>"+total+"</b> résultats.",{mode:"table"});
+        "Multiplie les résultats de chaque évènement : \\("+d+" \\times "+ncols+" = "+total+"\\). L'espace échantillonnal compte <b>"+total+"</b> résultats.",{mode:"table",shape:"table"});
       qT.figure=u7tableSVG("Dé",colHead,rows);return qT;
     }
     if(ask==="dienum"){var target=ri(1,d);
@@ -4874,7 +4874,7 @@ E("u7-sample-space",7,["12.3","12.4"],1,"gen",function(){
       var dsD=u7numOpts(cnc,[cnc+1,ctot,d]).map(function(v){return {t:String(v),fb:"Trouve la rangée de ce numéro de dé et compte ses cellules, une pour chaque résultat de l'autre évènement."};});
       var qD=mcq("Le tableau montre tous les résultats quand on lance une pièce et un dé à "+d+" faces. Combien de résultats ont le numéro de dé "+target+" ?",
         {t:String(cnc),fb:"Oui : le numéro de dé "+target+" apparaît une fois avec face et une fois avec pile."},dsD,
-        "La rangée du numéro de dé "+target+" contient une cellule pour face et une pour pile. La réponse est <b>"+cnc+"</b> résultats.",{mode:"table"});
+        "La rangée du numéro de dé "+target+" contient une cellule pour face et une pour pile. La réponse est <b>"+cnc+"</b> résultats.",{mode:"table",shape:"table"});
       qD.figure=u7tableSVG("Dé",chead,crows);return qD;
     }
     var k=ri(1,d);var face=pick(["F","P"]);
@@ -4883,7 +4883,7 @@ E("u7-sample-space",7,["12.3","12.4"],1,"gen",function(){
     var dsS=u7numOpts(1,[2,d,ctot]).map(function(v){return {t:String(v),fb:"Une seule combinaison exacte apparaît exactement une fois dans un tableau complet des résultats."};});
     var qS=mcq("Le tableau montre tous les résultats quand on lance une pièce et un dé à "+d+" faces. Combien de résultats sont exactement "+face+k+" (résultat de la pièce "+face+", numéro du dé "+k+") ?",
       {t:"1",fb:"Oui : cette combinaison exacte remplit exactement une cellule du tableau."},dsS,
-      "Chaque cellule du tableau est une combinaison exacte, et "+face+k+" remplit une cellule. La réponse est <b>1</b>.",{mode:"table"});
+      "Chaque cellule du tableau est une combinaison exacte, et "+face+k+" remplit une cellule. La réponse est <b>1</b>.",{mode:"table",shape:"table"});
     qS.figure=u7tableSVG("Dé",chead,crows);return qS;
   }
   var devA=[["une pièce",2,"la pièce"],["une roulette à trois sections",3,"la roulette"],["une roulette à quatre sections",4,"la roulette"],["une roulette à cinq sections",5,"la roulette"],["un dé à six faces",6,"le dé"],["un dé à huit faces",8,"le dé"]];
@@ -4895,12 +4895,12 @@ E("u7-sample-space",7,["12.3","12.4"],1,"gen",function(){
     var dsF=u7numOpts(A[1],[B[1],tot,A[1]+B[1]]).map(function(v){return {t:String(v),fb:"Fixe le résultat nommé pour le deuxième évènement; le premier évènement peut encore montrer n'importe lequel de ses résultats."};});
     return mcq("On utilise "+A[0]+" avec "+B[0]+". Dans l'espace échantillonnal combiné, combien de résultats montrent un résultat précisé sur "+B[2]+" (avec n'importe quel résultat sur "+A[2]+") ?",
       {t:String(A[1]),fb:"Oui : le deuxième évènement est fixé, et "+A[2]+" peut montrer n'importe lequel de ses "+A[1]+" résultats."},dsF,
-      "Avec le deuxième évènement fixé à un résultat, le premier évènement a encore "+A[1]+" résultats possibles. La réponse est <b>"+A[1]+"</b> résultats.",{mode:"favcount"});
+      "Avec le deuxième évènement fixé à un résultat, le premier évènement a encore "+A[1]+" résultats possibles. La réponse est <b>"+A[1]+"</b> résultats.",{mode:"favcount",shape:"favcount"});
   }
   var ds3=u7numOpts(tot,[A[1]+B[1],tot+4,Math.max(tot-2,2),tot*2]).map(function(v){return {t:String(v),fb:"Pour des évènements indépendants, multiplie le nombre de résultats de chaque évènement."};});
   return mcq("On utilise "+A[0]+" avec "+B[0]+". Combien y a-t-il de résultats dans l'espace échantillonnal combiné ?",
     {t:String(tot),fb:"Oui : "+A[1]+" résultats fois "+B[1]+" résultats donnent "+tot+"."},ds3,
-    "Les évènements sont indépendants, donc multiplie : \\("+A[1]+" \\times "+B[1]+" = "+tot+"\\). L'espace échantillonnal compte <b>"+tot+"</b> résultats.",{mode:"count"});
+    "Les évènements sont indépendants, donc multiplie : \\("+A[1]+" \\times "+B[1]+" = "+tot+"\\). L'espace échantillonnal compte <b>"+tot+"</b> résultats.",{mode:"count",shape:"count"});
 },["Pour deux évènements indépendants, multiplie les nombres de résultats pour obtenir la taille de l'espace échantillonnal.","Commence par compter les résultats de chaque évènement séparément."]);
 
 E("u7-exp-vs-theor",7,["12.6"],1,"gen",function(){
@@ -4914,7 +4914,7 @@ E("u7-exp-vs-theor",7,["12.6"],1,"gen",function(){
     return mcq("En "+trials+" essais consistant à "+theo[0]+", le résultat s'est produit "+obs+" fois. Quel énoncé compare correctement les probabilités ?",
       {t:larger,fb:"Oui : la valeur expérimentale est "+u7fracStr(obs,trials)+" et la valeur théorique est "+u7fracStr(theo[1],theo[2])+", et leur comparaison donne ce résultat."},
       [{t:other,fb:"Compare directement les deux valeurs : l'expérimentale est "+obs+"/"+trials+", la théorique est "+theo[1]+"/"+theo[2]+"."},{t:"Les deux probabilités sont exactement égales",fb:"Les comptes ne correspondent pas exactement à la part théorique, donc les probabilités diffèrent."},{t:"Les deux ne peuvent pas se comparer directement",fb:"Les deux sont des fractions entre 0 et 1, donc on peut les comparer directement."}],
-      "Probabilité expérimentale : \\("+FR(obs,trials)+"\\). Probabilité théorique : \\("+FR(theo[1],theo[2])+"\\). En comparant les deux, <b>"+larger.toLowerCase()+"</b>.",{mode:"compare"});
+      "Probabilité expérimentale : \\("+FR(obs,trials)+"\\). Probabilité théorique : \\("+FR(theo[1],theo[2])+"\\). En comparant les deux, <b>"+larger.toLowerCase()+"</b>.",{mode:"compare",shape:"compare"});
   }
   var cs=u7fracStr(obs,trials);
   var seen={};seen[_vk(cs)]=1;var ds=[];
@@ -4922,7 +4922,7 @@ E("u7-exp-vs-theor",7,["12.6"],1,"gen",function(){
   var e=2;while(ds.length<3){var a2=u7fracStr(e,trials);if(!seen[_vk(a2)]){seen[_vk(a2)]=1;ds.push({t:"\\("+a2+"\\)",fb:"La probabilité expérimentale utilise le nombre observé sur le nombre d'essais, puis se simplifie."});}e++;}
   return mcq("En "+trials+" essais consistant à "+theo[0]+", le résultat s'est produit "+obs+" fois. Quelle est la probabilité expérimentale du résultat ?",
     {t:"\\("+cs+"\\)",fb:"Oui : "+obs+" réussites sur "+trials+" essais se simplifient en "+cs+"."},ds,
-    "La probabilité expérimentale est les réussites sur les essais. \\(P = "+FR(obs,trials)+" = "+cs+"\\). La probabilité expérimentale est <b>\\("+cs+"\\)</b>.",{mode:"expfrac"});
+    "La probabilité expérimentale est les réussites sur les essais. \\(P = "+FR(obs,trials)+" = "+cs+"\\). La probabilité expérimentale est <b>\\("+cs+"\\)</b>.",{mode:"expfrac",shape:"expfrac"});
 },["La probabilité expérimentale vient des résultats : les réussites divisées par les essais.","Commence par écrire le nombre observé sur le nombre total d'essais."]);
 
 E("u7-two-events-prob",7,["12.1","12.5"],2,"gen",function(){
@@ -4942,7 +4942,7 @@ E("u7-two-events-prob",7,["12.1","12.5"],2,"gen",function(){
   var e=3;while(ds.length<3){var a2=u7fracStr(e,total);if(!seen[_vk(a2)]){seen[_vk(a2)]=1;ds.push({t:"\\("+a2+"\\)",fb:"Compte les résultats combinés correspondants sur l'espace échantillonnal complet, puis simplifie."});}e++;}
   return mcq(opener+desc+", quelle est la probabilité théorique d'obtenir "+target+" ?",
     {t:"\\("+cs+"\\)",fb:"Oui : "+fav+" des "+total+" résultats combinés correspondent, ce qui se simplifie en "+cs+"."},ds,
-    "L'espace échantillonnal compte "+total+" résultats également probables et "+fav+" correspondent à la cible. \\(P = "+FR(fav,total)+" = "+cs+"\\). La probabilité est <b>\\("+cs+"\\)</b>.",{mode:"two",fam:fam});
+    "L'espace échantillonnal compte "+total+" résultats également probables et "+fav+" correspondent à la cible. \\(P = "+FR(fav,total)+" = "+cs+"\\). La probabilité est <b>\\("+cs+"\\)</b>.",{mode:"two",fam:fam,shape:(fam)});
 },["Construis d'abord l'espace échantillonnal combiné, puis compte les résultats correspondants.","Commence par multiplier les nombres de résultats des deux évènements pour obtenir la taille de l'espace échantillonnal."]);
 E("u7-outlier-effect",7,["11.11","11.8"],1,"gen",function(){
     var base=ri(8,15);var vals=[];for(var i=0;i<5;i++)vals.push(base+ri(-2,3));var out=base+ri(30,50);var all=vals.concat([out]);
@@ -4995,20 +4995,20 @@ E("u7-central-problem-cr",7,["11.9","11.11"],2,"gen",function(){
     var m5=u7mean(vals);
     return numq("Ensemble de données : "+all.join(", ")+". La plus grande valeur est une valeur aberrante. Quelle est la moyenne des cinq valeurs restantes ?",
       m5,0.01,
-      "Retire la valeur aberrante "+out+". Les valeurs restantes totalisent "+fmtD(m5*5)+". \\[ \\begin{aligned} \\text{moyenne} &= "+fmtD(m5*5)+" \\div 5 \\\\ &= "+fmtD(m5)+" \\end{aligned} \\] La moyenne est <b>"+fmtD(m5)+"</b>.",{mode:"remove"});
+      "Retire la valeur aberrante "+out+". Les valeurs restantes totalisent "+fmtD(m5*5)+". \\[ \\begin{aligned} \\text{moyenne} &= "+fmtD(m5*5)+" \\div 5 \\\\ &= "+fmtD(m5)+" \\end{aligned} \\] La moyenne est <b>"+fmtD(m5)+"</b>.",{mode:"remove",shape:"remove"});
   }
   if(mode==="combine"){
     var n1=pick([4,5]),n2=pick([4,5]);var m1=ri(6,11),m2=ri(7,13);var ans=(n1*m1+n2*m2)/(n1+n2);
     return numq("Le groupe A compte "+n1+" élèves avec un résultat moyen de "+m1+". Le groupe B compte "+n2+" élèves avec un résultat moyen de "+m2+". Quel est le résultat moyen de tous les élèves combinés ?",
       ans,0.01,
-      "Transforme chaque moyenne en total. \\[ \\begin{aligned} \\text{total} &= "+n1+" \\times "+m1+" + "+n2+" \\times "+m2+" = "+(n1*m1+n2*m2)+" \\\\ \\text{moyenne} &= "+(n1*m1+n2*m2)+" \\div "+(n1+n2)+" = "+fmtD(ans)+" \\end{aligned} \\] La moyenne combinée est <b>"+fmtD(ans)+"</b>.",{mode:"combine"});
+      "Transforme chaque moyenne en total. \\[ \\begin{aligned} \\text{total} &= "+n1+" \\times "+m1+" + "+n2+" \\times "+m2+" = "+(n1*m1+n2*m2)+" \\\\ \\text{moyenne} &= "+(n1*m1+n2*m2)+" \\div "+(n1+n2)+" = "+fmtD(ans)+" \\end{aligned} \\] La moyenne combinée est <b>"+fmtD(ans)+"</b>.",{mode:"combine",shape:"combine"});
   }
   var cur=[ri(5,9),ri(5,9),ri(5,9),ri(5,9)];var s=cur.reduce(function(a,b){return a+b;},0);var target=ri(72,88);var need=target/10*5-s;var guard=0;
   while((need<1||need>10)&&guard<30){cur=[ri(5,9),ri(5,9),ri(5,9),ri(5,9)];s=cur.reduce(function(a,b){return a+b;},0);need=target/10*5-s;guard++;}
   if(need<1||need>10){cur=[7,7,7,7];s=28;target=76;need=10;}
   return numq("Après quatre tests, les résultats d'un élève sont "+cur.join(", ")+" sur 10. Quel résultat au cinquième test donne une moyenne globale de "+fmtD(target/10,1)+" sur 10 ?",
     need,0.01,
-    "Cinq tests avec une moyenne de "+fmtD(target/10,1)+" doivent totaliser \\(5 \\times "+fmtD(target/10,1)+" = "+fmtD(target/2,1)+"\\). \\[ \\begin{aligned} \\text{cinquième résultat} &= "+fmtD(target/2,1)+" - "+s+" \\\\ &= "+fmtD(need,1)+" \\end{aligned} \\] Le cinquième résultat est <b>"+fmtD(need,1)+"</b>.",{mode:"target"});
+    "Cinq tests avec une moyenne de "+fmtD(target/10,1)+" doivent totaliser \\(5 \\times "+fmtD(target/10,1)+" = "+fmtD(target/2,1)+"\\). \\[ \\begin{aligned} \\text{cinquième résultat} &= "+fmtD(target/2,1)+" - "+s+" \\\\ &= "+fmtD(need,1)+" \\end{aligned} \\] Le cinquième résultat est <b>"+fmtD(need,1)+"</b>.",{mode:"target",shape:"target"});
 },["Transforme d'abord les moyennes en totaux; ce sont les totaux qui se combinent et se comparent.","Commence par multiplier chaque moyenne par son nombre de valeurs."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Theoretical probability, then multiply by the trials: the two taught steps of the expected count performance. Indicator-wording ceiling.
@@ -5324,20 +5324,20 @@ E("u8-bisector-reason",8,["10.15","10.16"],1,"gen",function(){
     var ds=u8numOpts(half,[A,half+4,Math.max(half-4,2)]).map(function(v){return {t:String(v),fb:"Une bissectrice partage l'angle en deux parties égales, donc divise l'angle par 2."};});
     var q=mcq("Un angle de "+A+" degrés est partagé par sa bissectrice. Quelle est la mesure de chaque angle obtenu ?",
       {t:String(half),fb:"Oui : "+A+" divisé par 2 donne "+half+"."},ds,
-      "La bissectrice donne deux angles égaux. \\[ \\begin{aligned} \\text{chaque angle} &= "+A+" \\div 2 \\\\ &= "+half+"^\\circ \\end{aligned} \\] Chaque angle mesure <b>"+half+" degrés</b>.",{mode:mode}); q.figure=figAngleBisectTotal(A+"°"); return q;
+      "La bissectrice donne deux angles égaux. \\[ \\begin{aligned} \\text{chaque angle} &= "+A+" \\div 2 \\\\ &= "+half+"^\\circ \\end{aligned} \\] Chaque angle mesure <b>"+half+" degrés</b>.",{mode:mode,shape:({"anglehalf":"angle half","equidist":"equidistant","midpoint":"midpoint","midpoint2":"midpoint"})[(mode)]}); q.figure=figAngleBisectTotal(A+"°"); return q;
   }
   if(mode==="equidist"){var d=ri(3,15);
     var cand=u8numOpts(d,[d+2,2*d,Math.max(d-1,1)]);
     var ds2=cand.map(function(v){return {t:String(v),fb:"Les points d'une médiatrice sont à la même distance des deux extrémités du segment."};});
     var q=mcq("Le point P se trouve sur la médiatrice du segment AB. La distance de P à A est de "+d+" cm. Quelle est la distance de P à B ?",
       {t:String(d),fb:"Oui : chaque point de la médiatrice est à égale distance de A et de B."},ds2,
-      "Un point de la médiatrice est à la même distance des deux extrémités, donc la distance de P à B égale la distance de P à A. La distance est <b>"+d+" cm</b>.",{mode:mode}); q.figure=figEqui(null,d+" cm"); return q;
+      "Un point de la médiatrice est à la même distance des deux extrémités, donc la distance de P à B égale la distance de P à A. La distance est <b>"+d+" cm</b>.",{mode:mode,shape:({"anglehalf":"angle half","equidist":"equidistant","midpoint":"midpoint","midpoint2":"midpoint"})[(mode)]}); q.figure=figEqui(null,d+" cm"); return q;
   }
   var L=ri(4,15)*2;var halfL=L/2;var obj=mode==="midpoint"?pick(["Un ruban","Une planche","Un tuyau d'arrosage","Une planche d'étagère"]):pick(["Une corde","Un ruban","Un bord de rampe de planche à roulettes"]);
   var ds3=u8numOpts(halfL,[L,halfL+2,Math.max(halfL-2,1)]).map(function(v){return {t:String(v),fb:"La médiatrice croise au milieu, à mi-chemin le long du segment."};});
   var q=mcq(""+obj+" mesure "+L+" cm de long. Sa médiatrice passe par le point M, au milieu. À quelle distance M se trouve-t-il de chaque extrémité ?",
     {t:String(halfL),fb:"Oui : le milieu est à mi-chemin, "+L+" divisé par 2."},ds3,
-    "La médiatrice croise au milieu. \\[ \\begin{aligned} \\text{distance} &= "+L+" \\div 2 \\\\ &= "+halfL+" \\text{ cm} \\end{aligned} \\] M se trouve à <b>"+halfL+" cm</b> de chaque extrémité.",{mode:mode}); q.figure=figSegMid(L+" cm"); return q;
+    "La médiatrice croise au milieu. \\[ \\begin{aligned} \\text{distance} &= "+L+" \\div 2 \\\\ &= "+halfL+" \\text{ cm} \\end{aligned} \\] M se trouve à <b>"+halfL+" cm</b> de chaque extrémité.",{mode:mode,shape:({"anglehalf":"angle half","equidist":"equidistant","midpoint":"midpoint","midpoint2":"midpoint"})[(mode)]}); q.figure=figSegMid(L+" cm"); return q;
 },["Une bissectrice ou une médiatrice coupe en deux parties égales : un segment en son milieu, un angle en deux angles égaux.","Commence par diviser la longueur ou l'angle donné par 2."]);
 
 E("u8-draw-reason",8,["10.13","10.14"],1,"var",varset([
@@ -5388,14 +5388,14 @@ E("u8-move-describe",8,["10.10","10.19"],1,"gen",function(){
     var ds=u8numOpts(dist,[dist+1,Math.max(dist-1,1),Math.abs(x1)+Math.abs(x2)===dist?dist+2:Math.abs(x1)+Math.abs(x2)]).map(function(v){return {t:String(v),fb:"Les points ont la même coordonnée y, donc soustrais les coordonnées x pour obtenir la distance."};});
     var q=mcq("Les points A "+u8pair(x1,y0)+" et B "+u8pair(x2,y0)+" se trouvent sur la même droite horizontale. Quelle est la distance entre eux ?",
       {t:String(dist),fb:"Oui : les coordonnées x diffèrent de "+dist+", et les coordonnées y sont égales."},ds,
-      "Même coordonnée y, donc la distance est la différence en x. \\[ \\begin{aligned} \\text{distance} &= |"+x2+" - ("+x1+")| \\\\ &= "+dist+" \\end{aligned} \\] La distance est <b>"+dist+" unités</b>.",{mode:mode}); q.figure=figWideGrid([{x:x1,y:y0,label:"A"},{x:x2,y:y0,label:"B"}],null,null); return q;
+      "Même coordonnée y, donc la distance est la différence en x. \\[ \\begin{aligned} \\text{distance} &= |"+x2+" - ("+x1+")| \\\\ &= "+dist+" \\end{aligned} \\] La distance est <b>"+dist+" unités</b>.",{mode:mode,shape:({"describe":"describe move","hdist":"grid distance","vdist":"grid distance"})[(mode)]}); q.figure=figWideGrid([{x:x1,y:y0,label:"A"},{x:x2,y:y0,label:"B"}],null,null); return q;
   }
   if(mode==="vdist"){var x0=ri(-5,5);var y1=ri(-5,2);var d2=ri(2,7);var y2=y1+d2;if(y2>5){y2=y1-d2;}
     var dist2=Math.abs(y2-y1);
     var ds2=u8numOpts(dist2,[dist2+1,Math.max(dist2-1,1),dist2+3]).map(function(v){return {t:String(v),fb:"Les points ont la même coordonnée x, donc soustrais les coordonnées y pour obtenir la distance."};});
     var q=mcq("Les points A "+u8pair(x0,y1)+" et B "+u8pair(x0,y2)+" se trouvent sur la même droite verticale. Quelle est la distance entre eux ?",
       {t:String(dist2),fb:"Oui : les coordonnées y diffèrent de "+dist2+", et les coordonnées x sont égales."},ds2,
-      "Même coordonnée x, donc la distance est la différence en y. \\[ \\begin{aligned} \\text{distance} &= |"+y2+" - ("+y1+")| \\\\ &= "+dist2+" \\end{aligned} \\] La distance est <b>"+dist2+" unités</b>.",{mode:mode}); q.figure=figWideGrid([{x:x0,y:y1,label:"A"},{x:x0,y:y2,label:"B"}],null,null); return q;
+      "Même coordonnée x, donc la distance est la différence en y. \\[ \\begin{aligned} \\text{distance} &= |"+y2+" - ("+y1+")| \\\\ &= "+dist2+" \\end{aligned} \\] La distance est <b>"+dist2+" unités</b>.",{mode:mode,shape:({"describe":"describe move","hdist":"grid distance","vdist":"grid distance"})[(mode)]}); q.figure=figWideGrid([{x:x0,y:y1,label:"A"},{x:x0,y:y2,label:"B"}],null,null); return q;
   }
   var ax=ri(-4,2),ay=ri(-4,2);var dx=pick([-3,-2,-1,1,2,3]);var dy=pick([-3,-2,-1,1,2,3]);
   var bx=ax+dx,by=ay+dy;if(bx>5||bx<-5){dx=-dx;bx=ax+dx;}if(by>5||by<-5){dy=-dy;by=ay+dy;}
@@ -5407,7 +5407,7 @@ E("u8-move-describe",8,["10.10","10.19"],1,"gen",function(){
   while(ds3.length<3&&ei<extra.length){if(!seen[extra[ei]]){seen[extra[ei]]=1;ds3.push({t:extra[ei],fb:"Compare les coordonnées : le changement en x est horizontal, le changement en y est vertical, et les signes donnent les directions."});}ei++;}
   var q=mcq("Comment te déplaces-tu du point A "+u8pair(ax,ay)+" au point B "+u8pair(bx,by)+" dans un plan cartésien ?",
     {t:correct,fb:"Oui : x change de "+dx+" et y change de "+dy+"."},ds3,
-    "Changement en x : \\("+bx+" - ("+ax+") = "+dx+"\\), donc déplace-toi de "+Math.abs(dx)+" "+(dx>0?"vers la droite":"vers la gauche")+". Changement en y : \\("+by+" - ("+ay+") = "+dy+"\\), donc déplace-toi de "+Math.abs(dy)+" "+(dy>0?"vers le haut":"vers le bas")+". Le déplacement est <b>"+correct+"</b>.",{mode:mode}); q.figure=figWideGrid([{x:ax,y:ay,label:"A"},{x:bx,y:by,label:"B"}],null,null); return q;
+    "Changement en x : \\("+bx+" - ("+ax+") = "+dx+"\\), donc déplace-toi de "+Math.abs(dx)+" "+(dx>0?"vers la droite":"vers la gauche")+". Changement en y : \\("+by+" - ("+ay+") = "+dy+"\\), donc déplace-toi de "+Math.abs(dy)+" "+(dy>0?"vers le haut":"vers le bas")+". Le déplacement est <b>"+correct+"</b>.",{mode:mode,shape:({"describe":"describe move","hdist":"grid distance","vdist":"grid distance"})[(mode)]}); q.figure=figWideGrid([{x:ax,y:ay,label:"A"},{x:bx,y:by,label:"B"}],null,null); return q;
 },["Compare les coordonnées : le changement en x est le déplacement horizontal, le changement en y est le déplacement vertical.","Commence par soustraire les coordonnées x, puis les coordonnées y."]);
 
 E("u8-distance-cr",8,["10.19"],1,"gen",function(){
@@ -5441,7 +5441,7 @@ E("u8-reflect-point",8,["10.20","10.12"],1,"gen",function(){
   var ds=raw.map(function(t,i){return {t:t,fb:i===0?"C'est le point de départ; une réflexion le déplace de l'autre côté de l'axe.":(i===1?"C'est une réflexion par rapport à l'autre axe; vérifie quel axe la question nomme.":"Cela inverse les deux coordonnées, ce qui est un demi-tour, pas une réflexion par rapport à un seul axe.")};});
   var q=mcq("Le point P "+u8pair(x,y)+" est réfléchi par rapport à l'"+axis+". Quelles sont les coordonnées de l'image ?",
     {t:correct,fb:"Oui : la réflexion par rapport à l'"+axis+" inverse le signe de la coordonnée "+(overX?"y":"x")+" seulement."},ds,
-    "La réflexion par rapport à l'"+axis+" change le signe de la coordonnée "+(overX?"y":"x")+" et laisse l'autre inchangée : "+u8pair(x,y)+" devient <b>"+correct+"</b>.",{mode:overX?"rx":"ry"});
+    "La réflexion par rapport à l'"+axis+" change le signe de la coordonnée "+(overX?"y":"x")+" et laisse l'autre inchangée : "+u8pair(x,y)+" devient <b>"+correct+"</b>.",{mode:overX?"rx":"ry",shape:(overX?"rx":"ry")});
   q.figure=u8gridSVG([{x:x,y:y,label:"P"}],null,null);
   return q;
 },["La réflexion par rapport à l'axe des x inverse le signe de y; celle par rapport à l'axe des y inverse le signe de x.","Commence par décider quelle coordonnée change de signe pour l'axe nommé."]);
@@ -5521,7 +5521,7 @@ E("u8-quadrant-locate",8,["10.7","10.18"],1,"gen",function(){
     var ds=quads.filter(function(q){return q!==correct;}).map(function(q){return {t:q,fb:"Vérifie les signes : x est "+(sx>0?"positif":"négatif")+" et y est "+(sy>0?"positif":"négatif")+" pour ce point."};});
     var q=mcq("Dans quel quadrant le point "+u8pair(x,y)+" se trouve-t-il ?",
       {t:correct,fb:"Oui : "+(sx>0?"positif":"négatif")+" pour x et "+(sy>0?"positif":"négatif")+" pour y placent le point dans le "+correct+"."},ds,
-      "x est "+(sx>0?"positif":"négatif")+" et y est "+(sy>0?"positif":"négatif")+". Ce patron de signes appartient au <b>"+correct+"</b>.",{mode:mode}); q.figure=figWideGrid([{x:x,y:y}],null,null); return q;
+      "x est "+(sx>0?"positif":"négatif")+" et y est "+(sy>0?"positif":"négatif")+". Ce patron de signes appartient au <b>"+correct+"</b>.",{mode:mode,shape:({"design":"point in quadrant","which-point":"point in quadrant","which-quad":"quadrant of point"})[(mode)]}); q.figure=figWideGrid([{x:x,y:y}],null,null); return q;
   }
   var targetQuad=ri(0,3);var signs=[[1,1],[-1,1],[-1,-1],[1,-1]];
   var pts=[];for(var i=0;i<4;i++){pts.push([signs[i][0]*ri(1,6),signs[i][1]*ri(1,6)]);}
@@ -5530,11 +5530,11 @@ E("u8-quadrant-locate",8,["10.7","10.18"],1,"gen",function(){
   if(mode==="design"){
     var q=mcq("Un point du motif doit se trouver dans le "+quads[targetQuad]+". Quel point convient au motif ?",
       {t:correctP,fb:"Oui : ses signes correspondent au "+quads[targetQuad]+"."},ds2,
-      quads[targetQuad]+" contient des points avec x "+(signs[targetQuad][0]>0?"positif":"négatif")+" et y "+(signs[targetQuad][1]>0?"positif":"négatif")+". Seul "+correctP+" convient. La réponse est <b>"+correctP+"</b>.",{mode:mode}); q.figure=figWideGrid(pts.map(function(p){return {x:p[0],y:p[1]};}),null,null); return q;
+      quads[targetQuad]+" contient des points avec x "+(signs[targetQuad][0]>0?"positif":"négatif")+" et y "+(signs[targetQuad][1]>0?"positif":"négatif")+". Seul "+correctP+" convient. La réponse est <b>"+correctP+"</b>.",{mode:mode,shape:({"design":"point in quadrant","which-point":"point in quadrant","which-quad":"quadrant of point"})[(mode)]}); q.figure=figWideGrid(pts.map(function(p){return {x:p[0],y:p[1]};}),null,null); return q;
   }
   var q=mcq("Quel point se trouve dans le "+quads[targetQuad]+"?",
     {t:correctP,fb:"Oui : ses signes correspondent au "+quads[targetQuad]+"."},ds2,
-    quads[targetQuad]+" contient des points avec x "+(signs[targetQuad][0]>0?"positif":"négatif")+" et y "+(signs[targetQuad][1]>0?"positif":"négatif")+". Le point est <b>"+correctP+"</b>.",{mode:mode}); q.figure=figWideGrid(pts.map(function(p){return {x:p[0],y:p[1]};}),null,null); return q;
+    quads[targetQuad]+" contient des points avec x "+(signs[targetQuad][0]>0?"positif":"négatif")+" et y "+(signs[targetQuad][1]>0?"positif":"négatif")+". Le point est <b>"+correctP+"</b>.",{mode:mode,shape:({"design":"point in quadrant","which-point":"point in quadrant","which-quad":"quadrant of point"})[(mode)]}); q.figure=figWideGrid(pts.map(function(p){return {x:p[0],y:p[1]};}),null,null); return q;
 },["Les quadrants sont déterminés par les signes : I (+, +), II (-, +), III (-, -), IV (+, -).","Commence par vérifier le signe de chaque coordonnée."]);
 
 E("u8-grid-scale",8,["10.6","10.9"],1,"gen",function(){
@@ -5568,17 +5568,17 @@ E("u8-bisector-cr",8,["10.15","10.16"],2,"gen",function(){
   if(mode==="supp"){var T=ri(15,80)*2;var half=T/2;var ans=180-half;
     var q=numq("Un angle de "+T+" degrés est partagé par sa bissectrice. Un des deux angles égaux se trouve sur une droite avec un angle marqué x. Trouve x, en degrés.",
       ans,0,
-      "La bissectrice coupe l'angle en deux : \\("+T+" \\div 2 = "+half+"^\\circ\\). Les angles sur une droite totalisent 180 degrés. \\[ \\begin{aligned} x &= 180 - "+half+" \\\\ &= "+ans+" \\end{aligned} \\] L'angle x est <b>"+ans+" degrés</b>.",{mode:mode}); q.figure=figBisectSupp(half+"°"); return q;
+      "La bissectrice coupe l'angle en deux : \\("+T+" \\div 2 = "+half+"^\\circ\\). Les angles sur une droite totalisent 180 degrés. \\[ \\begin{aligned} x &= 180 - "+half+" \\\\ &= "+ans+" \\end{aligned} \\] L'angle x est <b>"+ans+" degrés</b>.",{mode:mode,shape:(mode)}); q.figure=figBisectSupp(half+"°"); return q;
   }
   var L=ri(4,12)*2;var d=ri(3,14);
   if(mode==="perimeter"){
     var q=numq("Le segment AB mesure "+L+" cm de long. Le point P se trouve sur la médiatrice de AB, et la distance de P à A est de "+d+" cm. Quel est le périmètre du triangle PAB, en centimètres ?",
       2*d+L,0,
-      "Chaque point de la médiatrice est à la même distance de A et de B, donc PB vaut aussi "+d+" cm. \\[ \\begin{aligned} \\text{périmètre} &= "+d+" + "+d+" + "+L+" \\\\ &= "+(2*d+L)+" \\end{aligned} \\] Le périmètre est <b>"+(2*d+L)+" cm</b>.",{mode:mode}); q.figure=figEqui(L+" cm",d+" cm"); return q;
+      "Chaque point de la médiatrice est à la même distance de A et de B, donc PB vaut aussi "+d+" cm. \\[ \\begin{aligned} \\text{périmètre} &= "+d+" + "+d+" + "+L+" \\\\ &= "+(2*d+L)+" \\end{aligned} \\] Le périmètre est <b>"+(2*d+L)+" cm</b>.",{mode:mode,shape:(mode)}); q.figure=figEqui(L+" cm",d+" cm"); return q;
   }
   var q=numq("Un sentier de jardin va de A à un point P sur la médiatrice du bord avant AB, puis à B. La distance de P à A est de "+d+" m. Quelle est la longueur du sentier complet de A à P à B, en mètres ?",
     2*d,0,
-    "P se trouve sur la médiatrice, donc P est à la même distance de B que de A : PB vaut "+d+" m. \\[ \\begin{aligned} \\text{sentier} &= "+d+" + "+d+" \\\\ &= "+(2*d)+" \\end{aligned} \\] Le sentier est <b>"+(2*d)+" m</b>.",{mode:mode}); q.figure=figEqui(null,d+" m"); return q;
+    "P se trouve sur la médiatrice, donc P est à la même distance de B que de A : PB vaut "+d+" m. \\[ \\begin{aligned} \\text{sentier} &= "+d+" + "+d+" \\\\ &= "+(2*d)+" \\end{aligned} \\] Le sentier est <b>"+(2*d)+" m</b>.",{mode:mode,shape:(mode)}); q.figure=figEqui(null,d+" m"); return q;
 },["Les points d'une médiatrice sont à égale distance des extrémités du segment; une bissectrice coupe un angle en deux.","Commence par écrire ce que la bissectrice ou la médiatrice garantit avant de calculer."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Two named transformations applied in sequence: the taught coordinate rules chained. Indicator-wording ceiling.
@@ -5596,7 +5596,7 @@ E("u8-transform-cr",8,["10.20","10.12"],2,"gen",function(){
     "Le point P "+u8pair(x,y)+" subit une translation de "+u8moveText(dx,dy)+", puis l'image est réfléchie par rapport à l'"+axis+".";
   var q=numq(promptText+" Quelle est la coordonnée "+(askX?"x":"y")+" de l'image finale ?",
     ans,0,
-    "Applique les transformations dans l'ordre. \\[ \\begin{aligned} \\text{départ} &= "+u8pair(x,y)+" \\\\ \\text{après l'étape 1} &= "+u8pair(step1[0],step1[1])+" \\\\ \\text{image finale} &= "+u8pair(step2[0],step2[1])+" \\end{aligned} \\] La coordonnée "+(askX?"x":"y")+" du point image est <b>"+ans+"</b>.",{mode:order}); q.figure=figWideGrid([{x:x,y:y,label:"P"}],null,null); return q;
+    "Applique les transformations dans l'ordre. \\[ \\begin{aligned} \\text{départ} &= "+u8pair(x,y)+" \\\\ \\text{après l'étape 1} &= "+u8pair(step1[0],step1[1])+" \\\\ \\text{image finale} &= "+u8pair(step2[0],step2[1])+" \\end{aligned} \\] La coordonnée "+(askX?"x":"y")+" du point image est <b>"+ans+"</b>.",{mode:order,shape:(order)}); q.figure=figWideGrid([{x:x,y:y,label:"P"}],null,null); return q;
 },["Fais les transformations une à la fois, dans l'ordre donné, en mettant à jour le point après chaque étape.","Commence par appliquer la première transformation au point de départ."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 1. The stem names the single transformation, and one application of its coordinate rule to one vertex read from the figure finishes the question: the one-application disposition of Mathematics 9's u4-area-monomial. Level 1 boundary.
@@ -5619,7 +5619,7 @@ E("u8-transform-image",8,["10.11","10.12"],1,"gen",function(){
   var off=2;while(ds.length<3){var t=u8pair(im[0]+off,im[1]);if(!seen[t]){seen[t]=1;ds.push({t:t,fb:"Applique la transformation donnée au sommet "+labels[askIdx]+" lui-même."});}off++;}
   var q=mcq("Le triangle ABC "+transDesc+". Quelles sont les coordonnées de l'image du sommet "+labels[askIdx]+"?",
     {t:correct,fb:"Oui : appliquer la transformation à "+labels[askIdx]+" "+u8pair(target[0],target[1])+" donne "+correct+"."},ds,
-    "Le sommet "+labels[askIdx]+" est "+u8pair(target[0],target[1])+". Appliquer la transformation donne <b>"+correct+"</b>.",{mode:type});
+    "Le sommet "+labels[askIdx]+" est "+u8pair(target[0],target[1])+". Appliquer la transformation donne <b>"+correct+"</b>.",{mode:type,shape:(type)});
   q.figure=u8gridSVG(base.map(function(p,i){return {x:p[0],y:p[1],label:labels[i]};}),[base],null);
   return q;
 },["Applique la transformation au sommet nommé exactement comme elle est donnée.","Commence par écrire les coordonnées du sommet nommé à partir du diagramme."]);
@@ -5880,7 +5880,7 @@ E("u8-move-net",8,["10.10"],2,"gen",function(){
     ds.forEach(function(d){if(!seen[d.t]){seen[d.t]=1;dsd.push(d);}});
     var q=mcq("Le point A se trouve en "+u8pair(ax,ay)+" et le point B en "+u8pair(bx,by)+" dans un plan cartésien. Quel déplacement mène du point B au point A ?",
       {t:correct,fb:"Oui : de B à A, x change de "+(-dx)+" et y change de "+(-dy)+"."},dsd,
-      "De B à A, la coordonnée x passe de "+bx+" à "+ax+", un changement de "+(-dx)+", donc un déplacement de "+Math.abs(dx)+" "+(dx>0?"vers la gauche":"vers la droite")+". La coordonnée y passe de "+by+" à "+ay+", un changement de "+(-dy)+", donc un déplacement de "+Math.abs(dy)+" "+(dy>0?"vers le bas":"vers le haut")+". Le déplacement est <b>"+correct+"</b>.",{mode:"reverse",ax:ax,ay:ay,bx:bx,by:by});
+      "De B à A, la coordonnée x passe de "+bx+" à "+ax+", un changement de "+(-dx)+", donc un déplacement de "+Math.abs(dx)+" "+(dx>0?"vers la gauche":"vers la droite")+". La coordonnée y passe de "+by+" à "+ay+", un changement de "+(-dy)+", donc un déplacement de "+Math.abs(dy)+" "+(dy>0?"vers le bas":"vers le haut")+". Le déplacement est <b>"+correct+"</b>.",{mode:"reverse",shape:"reverse",ax:ax,ay:ay,bx:bx,by:by});
     q.figure=figWideGrid([{x:ax,y:ay,label:"A"},{x:bx,y:by,label:"B"}],null,null);
     return q;
   }
@@ -5902,7 +5902,7 @@ E("u8-move-net",8,["10.10"],2,"gen",function(){
   while(ds2.length<3&&ei<extra.length){if(!seen2[extra[ei]]){seen2[extra[ei]]=1;ds2.push({t:extra[ei],fb:"Combine les deux déplacements horizontaux, puis les deux déplacements verticaux."});}ei++;}
   var q=mcq("Un point commence en A "+u8pair(ax2,ay2)+". Il se déplace de "+u8moveText(dx1,dy1)+", puis il se déplace de "+u8moveText(dx2,dy2)+", et termine au point B. Quel déplacement unique mène le point directement de A à B ?",
     {t:correct2,fb:"Oui : les déplacements horizontaux totalisent "+ndx+" et les déplacements verticaux totalisent "+ndy+"."},ds2,
-    "Combine les déplacements par direction. Horizontal : "+dx1+" + ("+dx2+") = "+ndx+", donc un déplacement de "+Math.abs(ndx)+" "+(ndx>0?"vers la droite":"vers la gauche")+". Vertical : "+dy1+" + ("+dy2+") = "+ndy+", donc un déplacement de "+Math.abs(ndy)+" "+(ndy>0?"vers le haut":"vers le bas")+". Le déplacement direct est <b>"+correct2+"</b>.",{mode:"net",ax:ax2,ay:ay2,dx1:dx1,dy1:dy1,dx2:dx2,dy2:dy2});
+    "Combine les déplacements par direction. Horizontal : "+dx1+" + ("+dx2+") = "+ndx+", donc un déplacement de "+Math.abs(ndx)+" "+(ndx>0?"vers la droite":"vers la gauche")+". Vertical : "+dy1+" + ("+dy2+") = "+ndy+", donc un déplacement de "+Math.abs(ndy)+" "+(ndy>0?"vers le haut":"vers le bas")+". Le déplacement direct est <b>"+correct2+"</b>.",{mode:"net",shape:"net",ax:ax2,ay:ay2,dx1:dx1,dy1:dy1,dx2:dx2,dy2:dy2});
   q.figure=figWideGrid([{x:ax2,y:ay2,label:"A"},{x:bx2,y:by2,label:"B"}],null,null);
   return q;
 },["Pour inverser un déplacement, inverse les deux directions et garde les quantités; pour composer des déplacements, additionne chaque direction séparément.","Commence par écrire le changement en x et le changement en y."]);
@@ -5926,7 +5926,7 @@ E("u8-distance-two",8,["10.19"],2,"gen",function(){
     });
     var q=mcq("Les points A "+u8pair(ax,ay)+", B "+u8pair(bx,ay)+" et C "+u8pair(bx,cy)+" sont joints par des lignes de grille, avec AB horizontal et BC vertical. En voyageant le long des lignes de grille de A à C en passant par B, quelle est la distance totale, en unités ?",
       {t:String(total),fb:"Oui : les côtés sont "+legH+" et "+legV+", et "+legH+" + "+legV+" = "+total+"."},ds,
-      "Le côté horizontal AB va de x = "+ax+" à x = "+bx+" : \\("+legH+"\\) unités. Le côté vertical BC va de y = "+ay+" à y = "+cy+" : \\("+legV+"\\) unités. \\[ \\begin{aligned} \\text{distance totale} &= "+legH+" + "+legV+" \\\\ &= "+total+" \\end{aligned} \\] La distance totale est <b>"+total+" unités</b>.",{mode:"leg",ax:ax,ay:ay,bx:bx,cy:cy});
+      "Le côté horizontal AB va de x = "+ax+" à x = "+bx+" : \\("+legH+"\\) unités. Le côté vertical BC va de y = "+ay+" à y = "+cy+" : \\("+legV+"\\) unités. \\[ \\begin{aligned} \\text{distance totale} &= "+legH+" + "+legV+" \\\\ &= "+total+" \\end{aligned} \\] La distance totale est <b>"+total+" unités</b>.",{mode:"leg",shape:"leg",ax:ax,ay:ay,bx:bx,cy:cy});
     q.figure=figWideGrid([{x:ax,y:ay,label:"A"},{x:bx,y:ay,label:"B"},{x:bx,y:cy,label:"C"}],[[[ax,ay],[bx,ay]],[[bx,ay],[bx,cy]]],null);
     return q;
   }
@@ -5945,7 +5945,7 @@ E("u8-distance-two",8,["10.19"],2,"gen",function(){
   var solParts=pairs.map(function(p,i){return labels[i][0]+labels[i][1]+" = "+lens[i];}).join(", ");
   var q=mcq("Quatre paires de points se trouvent sur des droites horizontales ou verticales d'un plan cartésien : "+listText+". Quelle paire de points est la plus éloignée ?",
     {t:labels[maxI][0]+" et "+labels[maxI][1],fb:"Oui : la distance de cette paire est de "+lens[maxI]+" unités, la plus grande des quatre."},ds2,
-    "Mesure chaque paire le long de sa droite : "+solParts+". La plus grande distance est de "+lens[maxI]+" unités. La paire la plus éloignée est <b>"+labels[maxI][0]+" et "+labels[maxI][1]+"</b>.",{mode:"widest",pairs:pairs});
+    "Mesure chaque paire le long de sa droite : "+solParts+". La plus grande distance est de "+lens[maxI]+" unités. La paire la plus éloignée est <b>"+labels[maxI][0]+" et "+labels[maxI][1]+"</b>.",{mode:"widest",shape:"widest",pairs:pairs});
   q.figure=figWideGrid(pairs.reduce(function(acc,p,i){acc.push({x:p[0][0],y:p[0][1],label:labels[i][0]});acc.push({x:p[1][0],y:p[1][1],label:labels[i][1]});return acc;},[]),null,null);
   return q;
 },["Les distances le long des lignes de grille viennent de la coordonnée qui change; un trajet à deux côtés additionne ses côtés.","Commence par trouver la distance d'un côté ou d'une paire à la fois."]);
@@ -5982,7 +5982,7 @@ E("u8-image-vertices",8,["10.11"],2,"gen",function(){
   var trace=base.map(function(p,i){var s1=step1(p),s2=step2(s1);return labels[i]+" "+u8pair(p[0],p[1])+" devient "+u8pair(s1[0],s1[1])+", puis "+u8pair(s2[0],s2[1])+".";}).join(" ");
   var q=mcq("Le triangle ABC a pour sommets A "+u8pair(base[0][0],base[0][1])+", B "+u8pair(base[1][0],base[1][1])+" et C "+u8pair(base[2][0],base[2][1])+". Le triangle subit "+step1Text+", et son image subit ensuite "+step2Text+". Quelle liste donne les coordonnées des sommets de l'image finale ?",
     {t:key,fb:"Oui : les deux transformations ont été appliquées, dans l'ordre, aux trois sommets."},dsd,
-    "Applique les transformations une à la fois à chaque sommet. "+trace+" Les sommets de l'image finale sont <b>"+key+"</b>.",{mode:"seq",base:base,seq:seq,axis:axis,dx:dx,dy:dy});
+    "Applique les transformations une à la fois à chaque sommet. "+trace+" Les sommets de l'image finale sont <b>"+key+"</b>.",{mode:"seq",shape:seq+"-"+axis,base:base,seq:seq,axis:axis,dx:dx,dy:dy});
   q.figure=u8gridSVG(base.map(function(p,i){return {x:p[0],y:p[1],label:labels[i]};}),[base],null);
   return q;
 },["Applique les transformations dans l'ordre donné, à chaque sommet, en mettant à jour toutes les coordonnées après chaque étape.","Commence par appliquer la première transformation au sommet A, puis vérifie le motif sur B et C."]);

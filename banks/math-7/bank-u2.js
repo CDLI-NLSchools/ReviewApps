@@ -188,7 +188,7 @@ E("u2-subtract-negative", 2, ["6.27"], 1, "gen", function(){
     {t:String(ans), fb:"Correct: "+(mode==="subneg"?"the two negatives combine into adding "+Math.abs(b)+".":"subtracting "+b+" moves down by "+b+".")},
     ds.map(function(z){return {t:String(z), fb:fbFor(z)};}),
     u2SignRuleSol(a,b,"-")+" Then \\("+a+" + "+u2Sg(-b)+" = "+ans+"\\). The answer is <b>"+ans+"</b>.",
-    {a:a,b:b,mode:mode});
+    {a:a,b:b,mode:mode,shape:(mode)});
 }, ["Two negatives in a row change the operation: subtracting a negative adds.", "Start by rewriting the subtraction as adding the opposite."]);
 
 E("u2-mixed-chain", 2, ["6.29","6.25","6.27"], 1, "gen", function(){
@@ -285,7 +285,7 @@ E("u2-numberline-cr", 2, ["6.26","6.28"], 1, "gen", function(){
   var end=isSub?a-b:a+b, move=isSub?-b:b;
   var q=numq("The number line shows a jump starting at \\("+a+"\\). The jump models "+(isSub?("the subtraction \\("+a+" - "+u2Sg(b)+"\\)"):("the addition \\("+a+" + "+u2Sg(b)+"\\)"))+". What value does the jump land on? Count the ticks as part of your work.", end, 0,
     (isSub?("Subtracting is adding the opposite: \\("+a+" - "+u2Sg(b)+" = "+a+" + "+u2Sg(move)+"\\). "):"")+"Starting at \\("+a+"\\) and moving "+Math.abs(move)+" units to the "+(move>0?"right":"left")+" lands on \\("+end+"\\). The answer is <b>"+end+"</b>.",
-    {a:a,b:b,isSub:isSub});
+    {a:a,b:b,isSub:isSub,shape:isSub?"subtraction":"addition"});
   q.figure=u2Line(a,end,(move>0?"+":"")+move,false);
   return q;
 }, ["The arrow's direction and length give the signed move.", "Start at the marked point and count ticks in the direction of the arrow."]);

@@ -156,7 +156,7 @@ E("u4-radius-diameter", 4, ["9.11"], 1, "gen", function(){
       {t:String(d), fb:"Oui : le diamètre est le double du rayon."},
       dsR,
       "Le diamètre passe par le centre et il est formé de deux rayons : \\(d = 2 \\times "+r+" = "+d+"\\) cm. La réponse est <b>"+d+" cm</b>.",
-      {mode:"r", r:r});
+      {mode:"r",shape:"r", r:r});
     q.figure=circleSVG("r = "+r+" cm","r");
     return q;
   }
@@ -170,7 +170,7 @@ E("u4-radius-diameter", 4, ["9.11"], 1, "gen", function(){
     {t:String(r2), fb:"Oui : le rayon est la moitié du diamètre."},
     dsD,
     "Le rayon est la moitié du diamètre : \\(r = "+d2+" \\div 2 = "+r2+"\\) cm. La réponse est <b>"+r2+" cm</b>.",
-    {mode:"d", d:d2});
+    {mode:"d",shape:"d", d:d2});
   q2.figure=circleSVG("d = "+d2+" cm","d");
   return q2;
 }, ["Le diamètre est formé de deux rayons placés bout à bout.", "Commence par imaginer le rayon, du centre jusqu'au bord, puis double-le ou divise-le par deux."]);
@@ -275,7 +275,7 @@ E("u4-circumference", 4, ["9.10","9.8"], 1, "gen", function(){
       {t:fmtDF(C,2), fb:"Oui : C = 3,14 × "+d+" = "+fmtDF(C,2)+" cm."},
       ds,
       "\\[ \\begin{aligned} C &= \\pi d \\\\ &= 3,14 \\times "+d+" \\\\ &= "+fmtDF(C,2)+" \\text{ cm} \\end{aligned} \\] La réponse est <b>"+fmtDF(C,2)+" cm</b>.",
-      {mode:"d", d:d});
+      {mode:"d",shape:"d", d:d});
     q.figure=circleSVG("d = "+d+" cm","d");
     return q;
   }
@@ -291,7 +291,7 @@ E("u4-circumference", 4, ["9.10","9.8"], 1, "gen", function(){
     {t:fmtDF(C2,2), fb:"Oui : C = 2 × 3,14 × "+r+" = "+fmtDF(C2,2)+" cm."},
     ds2,
     "\\[ \\begin{aligned} C &= 2\\pi r \\\\ &= 2 \\times 3,14 \\times "+r+" \\\\ &= "+fmtDF(C2,2)+" \\text{ cm} \\end{aligned} \\] La réponse est <b>"+fmtDF(C2,2)+" cm</b>.",
-    {mode:"r", r:r});
+    {mode:"r",shape:"r", r:r});
   q2.figure=circleSVG("r = "+r+" cm","r");
   return q2;
 }, ["La circonférence est pi fois le diamètre, ou deux fois pi fois le rayon.", "Commence par décider si le diagramme te donne le rayon ou le diamètre."]);
@@ -443,7 +443,7 @@ E("u4-area-circle", 4, ["9.9","9.3"], 2, "gen", function(){
       {t:fmtDF(As,2)+" cm²", fb:"Oui : la moitié de 3,14 × "+rs+"² est "+fmtDF(As,2)+" cm²."},
       dsS,
       "\\[ \\begin{aligned} A &= "+FR("3,14 \\times "+rs+"^2","2")+" \\\\ &= "+fmtDF(As,2)+" \\text{ cm}^2 \\end{aligned} \\] La réponse est <b>"+fmtDF(As,2)+" cm²</b>.",
-      {mode:"semi", r:rs});
+      {mode:"semi",shape:"semi", r:rs});
     qS.figure=circleSVG("r = "+rs+" cm","r");
     return qS;
   }
@@ -460,7 +460,7 @@ E("u4-area-circle", 4, ["9.9","9.3"], 2, "gen", function(){
       {t:fmtDF(A,2)+" cm²", fb:"Oui : A = 3,14 × "+r+"² = "+fmtDF(A,2)+" cm²."},
       ds,
       "\\[ \\begin{aligned} A &= \\pi r^2 \\\\ &= 3,14 \\times "+r+"^2 \\\\ &= "+fmtDF(A,2)+" \\text{ cm}^2 \\end{aligned} \\] La réponse est <b>"+fmtDF(A,2)+" cm²</b>.",
-      {mode:"r", r:r});
+      {mode:"r",shape:"r", r:r});
     q.figure=circleSVG("r = "+r+" cm","r");
     return q;
   }
@@ -476,7 +476,7 @@ E("u4-area-circle", 4, ["9.9","9.3"], 2, "gen", function(){
     {t:fmtDF(A2,2)+" cm²", fb:"Oui : le rayon est "+r2+" cm, et A = 3,14 × "+r2+"² = "+fmtDF(A2,2)+" cm²."},
     ds2,
     "\\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r2+" \\\\ A &= \\pi r^2 = 3,14 \\times "+r2+"^2 \\\\ &= "+fmtDF(A2,2)+" \\text{ cm}^2 \\end{aligned} \\] La réponse est <b>"+fmtDF(A2,2)+" cm²</b>.",
-    {mode:"d", d:d});
+    {mode:"d",shape:"d", d:d});
   q2.figure=circleSVG("d = "+d+" cm","d");
   return q2;
 }, ["L'aire d'un cercle est pi fois le rayon au carré.", "Commence par t'assurer que tu as le rayon ; divise le diamètre par deux si c'est lui qui est donné."]);
@@ -523,7 +523,7 @@ E("u4-circle-context", 4, ["9.10"], 2, "gen", function(){
       {t:fmtDF(dist,2), fb:"Oui : un tour couvre une circonférence, et le total se convertit en "+fmtDF(dist,2)+" m."},
       ds,
       "\\[ \\begin{aligned} C &= 3,14 \\times "+d+" = "+fmtDF(3.14*d,2)+" \\text{ cm} \\\\ \\text{distance} &= "+fmtDF(3.14*d,2)+" \\times "+n+" = "+fmtDF(3.14*d*n,2)+" \\text{ cm} \\\\ &= "+fmtDF(dist,2)+" \\text{ m} \\end{aligned} \\] La réponse est <b>"+fmtDF(dist,2)+" m</b>.",
-      {mode:"wheel", d:d, n:n}); q.figure=circleSVG("d = "+d+" cm","d"); return q;
+      {mode:"wheel",shape:"wheel", d:d, n:n}); q.figure=circleSVG("d = "+d+" cm","d"); return q;
   }
   var r=pick([3,5,6,7,8,9]), rope=2*2*3.14*r;
   var pool2=[2*3.14*r,3.14*r*r,rope+6.28,rope*1.5];
@@ -537,7 +537,7 @@ E("u4-circle-context", 4, ["9.10"], 2, "gen", function(){
     {t:fmtDF(rope,2), fb:"Oui : un tour mesure "+fmtDF(2*3.14*r,2)+" m, et deux tours doublent cette longueur."},
     ds2,
     "\\[ \\begin{aligned} C &= 2 \\times 3,14 \\times "+r+" = "+fmtDF(2*3.14*r,2)+" \\text{ m} \\\\ \\text{corde} &= 2 \\times "+fmtDF(2*3.14*r,2)+" = "+fmtDF(rope,2)+" \\text{ m} \\end{aligned} \\] La réponse est <b>"+fmtDF(rope,2)+" m</b>.",
-    {mode:"rope", r:r}); q.figure=circleSVG("r = "+r+" m","r"); return q;
+    {mode:"rope",shape:"rope", r:r}); q.figure=circleSVG("r = "+r+" m","r"); return q;
 }, ["Chaque tour complet d'un cercle couvre une circonférence.", "Commence par trouver la circonférence du cercle dans le problème."]);
 
 E("u4-graph-attributes", 4, ["11.2"], 1, "gen", function(){
@@ -553,7 +553,7 @@ E("u4-graph-attributes", 4, ["11.2"], 1, "gen", function(){
       {t:miss+" %", fb:"Oui : les pourcentages d'un diagramme circulaire s'additionnent pour donner 100 %."},
       dsP,
       "\\[ \\begin{aligned} \\text{manquant} &= 100 - ("+a+" + "+b+" + "+c+") \\\\ &= "+miss+" \\end{aligned} \\] Les pourcentages d'un diagramme circulaire s'additionnent toujours pour donner 100 %. La réponse est <b>"+miss+" %</b>.",
-      {mode:"pct"});
+      {mode:"pct",shape:"pct"});
   }
   var x=ri(9,16)*10, y=ri(7,12)*10, miss2=360-x-y-ri(6,10)*10;
   if(miss2<30){miss2=60;}
@@ -567,7 +567,7 @@ E("u4-graph-attributes", 4, ["11.2"], 1, "gen", function(){
     {t:miss2+"°", fb:"Oui : les angles au centre d'un diagramme circulaire s'additionnent pour donner 360°."},
     dsG,
     "\\[ \\begin{aligned} \\text{manquant} &= 360 - ("+x+" + "+y+" + "+z+") \\\\ &= "+miss2+" \\end{aligned} \\] Les angles au centre d'un diagramme circulaire s'additionnent toujours pour donner 360°. La réponse est <b>"+miss2+"°</b>.",
-    {mode:"ang"});
+    {mode:"ang",shape:"ang"});
 }, ["Deux totaux gouvernent chaque diagramme circulaire : les pourcentages s'additionnent pour donner 100 et les angles au centre pour donner 360.", "Commence par additionner les parties que l'on te donne, puis soustrais le total du tout."]);
 
 E("u4-graph-media", 4, ["11.1"], 2, "var", varset([
@@ -701,13 +701,13 @@ E("u4-cr-area-circle", 4, ["9.9","9.3"], 2, "gen", function(){
     var q=numq("Une aire de jeux d'eau circulaire a un diamètre de "+d+" m. En utilisant 3,14 pour pi, quelle est l'aire de cette surface ? Donne ta réponse en mètres carrés.",
       A, 0.01,
       "\\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r+" \\text{ m} \\\\ A &= 3,14 \\times "+r+"^2 \\\\ &= "+fmtDF(A,2)+" \\text{ m}^2 \\end{aligned} \\] La réponse est <b>"+fmtDF(A,2)+" m²</b>.",
-      {mode:"d", d:d}); q.figure=circleSVG("d = "+d+" m","d"); return q;
+      {mode:"d",shape:"d", d:d}); q.figure=circleSVG("d = "+d+" m","d"); return q;
   }
   var rr=ri(3,30), AA=3.14*rr*rr;
   var q=numq("Un tapis circulaire a un rayon de "+rr+" m. En utilisant 3,14 pour pi, quelle est l'aire du tapis ? Donne ta réponse en mètres carrés.",
     AA, 0.01,
     "\\[ \\begin{aligned} A &= 3,14 \\times "+rr+"^2 \\\\ &= "+fmtDF(AA,2)+" \\text{ m}^2 \\end{aligned} \\] La réponse est <b>"+fmtDF(AA,2)+" m²</b>.",
-    {mode:"r", r:rr}); q.figure=circleSVG("r = "+rr+" m","r"); return q;
+    {mode:"r",shape:"r", r:rr}); q.figure=circleSVG("r = "+rr+" m","r"); return q;
 }, ["Assure-toi d'avoir le rayon, puis utilise A = pi × r².", "Commence par trouver le rayon : divise le diamètre par deux si c'est lui qui est donné."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Rectangle area plus semicircle area, added: two taught area computations in the composite form 9.3 names. Indicator-wording ceiling.
@@ -844,7 +844,7 @@ E("u4-draw-string", 4, ["9.12"], 2, "gen", function(){
        {t:(L/2)+" m", fb:"Cela divise la ficelle par deux : le diamètre est plus long que le rayon, pas plus court."},
        {t:(4*L)+" m", fb:"Cela double encore le diamètre : le diamètre vaut exactement deux longueurs de ficelle."}],
       "La ficelle tendue garde chaque point marqué à la même distance du piquet, donc la ficelle est le rayon. Diamètre = \\(2 \\times "+L+" = "+D+"\\) m. La réponse est <b>"+D+" m</b>.",
-      {mode:"string", v:L});
+      {mode:"string",shape:"given radius", v:L});
     qS.figure=circleSVG("r = "+L+" m","r");
     return qS;
   }
@@ -856,7 +856,7 @@ E("u4-draw-string", 4, ["9.12"], 2, "gen", function(){
        {t:String(2*Dd), fb:"Cela double le diamètre : divise-le par deux pour obtenir le rayon."},
        {t:fmtD(Dd/4), fb:"C'est le quart du diamètre : le rayon est la moitié de cela, "+open+" cm."}],
       "L'ouverture du compas est le rayon du cercle qu'il trace. Rayon = \\("+Dd+" \\div 2 = "+open+"\\) cm, donc ouvre-le à <b>"+open+" cm</b>.",
-      {mode:"compassD", v:Dd});
+      {mode:"compassD",shape:"given diameter", v:Dd});
     qD.figure=circleSVG("d = "+Dd+" cm","d");
     return qD;
   }
@@ -867,7 +867,7 @@ E("u4-draw-string", 4, ["9.12"], 2, "gen", function(){
      {t:String(4*x), fb:"Cela double deux fois : le diamètre vaut deux rayons, "+D2+" cm."},
      {t:String(3*x), fb:"C'est trois fois l'ouverture : le diamètre vaut exactement deux rayons."}],
     "L'ouverture du compas est le rayon, "+x+" cm. Diamètre = \\(2 \\times "+x+" = "+D2+"\\) cm. La réponse est <b>"+D2+" cm</b>.",
-    {mode:"compassR", v:x});
+    {mode:"compassR",shape:"given radius", v:x});
   qR.figure=circleSVG("r = "+x+" cm","r");
   return qR;
 }, ["Peu importe comment un cercle est tracé, l'outil règle le rayon ; le diamètre vaut deux rayons.", "Commence par nommer le rayon auquel l'outil est réglé."]);

@@ -307,7 +307,7 @@ E("u1-triple-find", 1, ["9.14"], 1, "gen", function(){
   var givenTxt=(miss==="a")?("une cathète de "+b+" cm et une hypoténuse de "+c+" cm"):((miss==="b")?("une cathète de "+a+" cm et une hypoténuse de "+c+" cm"):("des cathètes de "+a+" cm et "+b+" cm"));
   var q=numq("Un triangle rectangle est une copie à l'échelle du triplet "+base[0]+", "+base[1]+", "+base[2]+", avec un facteur d'échelle de "+k+". Il a "+givenTxt+". Trouve la longueur du côté manquant, en centimètres.", ans, 0.01,
     "Mets chaque côté du triplet à l'échelle par "+k+" : \\[ \\begin{aligned} "+base[0]+" \\times "+k+" &= "+a+" \\\\ "+base[1]+" \\times "+k+" &= "+b+" \\\\ "+base[2]+" \\times "+k+" &= "+c+" \\end{aligned} \\] Le côté manquant est <b>"+ans+" cm</b>.",
-    {base:base, k:k, miss:miss}); q.figure=triSVG(c,b,a,{L:["A","B","C"],side:[(miss==="c"?"?":c+" cm"),(miss==="b"?"?":b+" cm"),(miss==="a"?"?":a+" cm")]}); return q;
+    {base:base, k:k, miss:miss,shape:({"c":"hypotenuse","a":"leg","b":"leg"})[(miss)]}); q.figure=triSVG(c,b,a,{L:["A","B","C"],side:[(miss==="c"?"?":c+" cm"),(miss==="b"?"?":b+" cm"),(miss==="a"?"?":a+" cm")]}); return q;
 }, ["Mettre un triplet à l'échelle par le même facteur garde un triplet.", "Multiplie chaque côté du triplet de base par le facteur d'échelle."]);
 
 E("u1-ladder-context", 1, ["9.12"], 1, "gen", function(){
@@ -319,7 +319,7 @@ E("u1-ladder-context", 1, ["9.12"], 1, "gen", function(){
     var place=pick(["à St. John's","à Gander","à Corner Brook","à Clarenville"]);
     var q=numq("Une échelle de "+lad+" m de long est appuyée contre un mur "+place+". Son pied est à "+foot+" m du mur, et le mur rencontre le sol à angle droit. À quelle hauteur sur le mur l'échelle arrive-t-elle, en mètres ?", height, 0.01,
       "L'échelle est l'hypoténuse : \\[ \\begin{aligned} h^{2} &= "+lad+"^{2} - "+foot+"^{2} \\\\ &= "+(lad*lad)+" - "+(foot*foot)+" \\\\ &= "+(height*height)+" \\\\ h &= "+height+" \\end{aligned} \\] L'échelle arrive à <b>"+height+" m</b> sur le mur.",
-      {mode:"reach", foot:foot, height:height, lad:lad});
+      {mode:"reach",shape:"leg", foot:foot, height:height, lad:lad});
     q.figure=triSVG(lad,height,foot,{L:["A","B","C"],side:[lad+" m","?",foot+" m"]});
     return q;
   }
@@ -328,7 +328,7 @@ E("u1-ladder-context", 1, ["9.12"], 1, "gen", function(){
     var k3=ri(1,4); var ft=base3[0]*k3, ht=base3[1]*k3, ld=base3[2]*k3;
     var q3=numq("Un câble de soutien de "+ld+" m de long va du haut d'un poteau à un point sur le sol plat. Le poteau mesure "+ht+" m de haut, et le poteau rencontre le sol à angle droit. À quelle distance de la base du poteau le câble est-il ancré, en mètres ?", ft, 0.01,
       "Le câble est l'hypoténuse : \\[ \\begin{aligned} f^{2} &= "+ld+"^{2} - "+ht+"^{2} \\\\ &= "+(ld*ld)+" - "+(ht*ht)+" \\\\ &= "+(ft*ft)+" \\\\ f &= "+ft+" \\end{aligned} \\] L'ancrage est à <b>"+ft+" m</b> de la base.",
-      {mode:"foot", ft:ft, ht:ht, ld:ld});
+      {mode:"foot",shape:"leg", ft:ft, ht:ht, ld:ld});
     q3.figure=triSVG(ld,ht,ft,{L:["A","B","C"],side:[ld+" m",ht+" m","?"]});
     return q3;
   }
@@ -336,7 +336,7 @@ E("u1-ladder-context", 1, ["9.12"], 1, "gen", function(){
   var sc=ri(1,4); var east=tr2[0]*sc, north=tr2[1]*sc, hyp=tr2[2]*sc;
   var q2=numq("Un quai de traversier se trouve à "+east+" km à l'est et "+north+" km au nord d'un port, en ligne droite sur l'eau libre, à angle droit avec les deux parties du trajet. Quelle est la distance en ligne droite du port au quai, en kilomètres ?", hyp, 0.01,
     "La ligne droite est l'hypoténuse : \\[ \\begin{aligned} d^{2} &= "+east+"^{2} + "+north+"^{2} \\\\ &= "+(east*east)+" + "+(north*north)+" \\\\ &= "+(hyp*hyp)+" \\\\ d &= "+hyp+" \\end{aligned} \\] La distance en ligne droite est <b>"+hyp+" km</b>.",
-    {mode:"distance", east:east, north:north, hyp:hyp});
+    {mode:"distance",shape:"hypotenuse", east:east, north:north, hyp:hyp});
   q2.figure=triSVG(hyp,north,east,{L:["A","B","C"],side:["?",north+" km",east+" km"]});
   return q2;
 }, ["Dessine la situation comme un triangle rectangle et marque l'hypoténuse.", "Décide si l'inconnue est une cathète (soustrais les carrés) ou l'hypoténuse (additionne les carrés)."]);

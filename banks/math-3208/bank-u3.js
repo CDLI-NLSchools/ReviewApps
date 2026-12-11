@@ -294,7 +294,7 @@ E("u3-behaviour-analysis",3,["1.8","1.9"],2,"gen",function(){
       +"So \\(f(x) \\to "+(ls>0?"+\\infty":"-\\infty")+"\\) from the left and \\(f(x) \\to "+(rs>0?"+\\infty":"-\\infty")+"\\) from the right. "
       +"The behaviour near \\(x = "+a+"\\) is <b>"+"\\(f(x) \\to "+(ls>0?"+\\infty":"-\\infty")+"\\) on the left and \\(f(x) \\to "+(rs>0?"+\\infty":"-\\infty")+"\\) on the right</b>.";
   }
-  return mcq(prompt, key, dis, sol, {mode:mode, h:h, s:s, a:a});
+  return mcq(prompt, key, dis, sol, {mode:mode, shape:"mode-"+(mode), h:h, s:s, a:a});
 });
 
 /* ================= authored CR items (Nov 13, 2026) =================
@@ -382,7 +382,7 @@ function u3BuildFeat(mode){
       +"The function is \\(f(x) = "+built+"\\). Its numerator is zero at \\(x = "+r+"\\); the other numerator zero, \\(x = "+h+"\\), is the hole, not an intercept. "
       +"The \\(x\\)-intercept is <b>\\("+r+"\\)</b>.";
     fig=u3FeatSVG({va:a, ha:m, hole:{x:h, y:gN/gD, yLabel:givenP}});
-    var q1=textq(stem, [""+r, "x = "+r, "("+r+", 0)"], sol, {mode:mode, a:a, h:h, m:m, r:r, gN:gN, gD:gD});
+    var q1=textq(stem, [""+r, "x = "+r, "("+r+", 0)"], sol, {mode:mode, shape:"mode-"+(mode), a:a, h:h, m:m, r:r, gN:gN, gD:gD});
     q1.figure=fig;
     return q1;
   }
@@ -394,7 +394,7 @@ function u3BuildFeat(mode){
     +"The function is \\(f(x) = "+built+"\\). Its numerator is zero at \\(x = "+r+"\\); the other numerator zero, \\(x = "+h+"\\), is the hole, not an intercept. "
     +"The \\(x\\)-intercept is <b>\\("+r+"\\)</b>.";
   fig=u3FeatSVG({va:a, ha:m, point:{x:gX, y:gN/gD, yLabel:givenP}});
-  var q2=textq(stem, [""+r, "x = "+r, "("+r+", 0)"], sol, {mode:mode, a:a, h:h, m:m, r:r, gX:gX, gN:gN, gD:gD});
+  var q2=textq(stem, [""+r, "x = "+r, "("+r+", 0)"], sol, {mode:mode, shape:"mode-"+(mode), a:a, h:h, m:m, r:r, gX:gX, gN:gN, gD:gD});
   q2.figure=fig;
   return q2;
 }

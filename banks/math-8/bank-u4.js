@@ -209,7 +209,7 @@ E("u4-net-choose", 4, ["10.11"], 2, "gen", function(){
   var q=mcq("Four nets are shown, labelled A, B, C and D. Which net folds to make a "+names[target]+"?",
     {t:"Net "+letter, fb:"Yes: its flat shapes are exactly the faces of a "+names[target]+"."}, opts,
     "Match the flat shapes to the faces of a "+names[target]+". Only one net has the right shapes in an arrangement that folds together, and it is <b>Net "+letter+"</b>.",
-    {mode:target, letter:letter});
+    {mode:target,shape:(target), letter:letter});
   q.figure=svg;
   return q;
 }, ["List the faces the named object needs, then check each net for those shapes.", "A cylinder needs circles, a triangular prism needs triangles, and a rectangular prism needs only rectangles."]);
@@ -254,7 +254,7 @@ E("u4-net-build-parts", 4, ["10.12"], 1, "gen", function(){
        {t:"3 triangles and 2 rectangles", fb:"The counts are swapped: there are 2 ends and 3 sides on this prism."},
        {t:"2 circles and 3 rectangles", fb:"Circles belong to a cylinder net: this prism has triangular ends."}],
       "A right triangular prism has 2 triangular ends and 3 rectangular sides, so its net needs <b>2 triangles and 3 rectangles</b>.",
-      {mode:"tri-parts"}); q.figure=m8TriPrismLabSVG(at+" cm",bt+" cm",Lt+" cm"); return q;
+      {mode:"tri-parts",shape:"tri-parts"}); q.figure=m8TriPrismLabSVG(at+" cm",bt+" cm",Lt+" cm"); return q;
   }
   if(mode==="cyl"){
     var rc=ri(2,10), hc=ri(4,16);
@@ -264,7 +264,7 @@ E("u4-net-build-parts", 4, ["10.12"], 1, "gen", function(){
        {t:"1 circle and 1 rectangle", fb:"A cylinder has two round ends, top and bottom: one circle leaves an end open."},
        {t:"2 triangles and 1 rectangle", fb:"Triangles belong to a prism net: a cylinder has round ends instead."}],
       "A right cylinder has 2 circular ends and 1 curved side that unrolls into a rectangle, so its net needs <b>2 circles and 1 rectangle</b>.",
-      {mode:"cyl-parts"}); q.figure=cylinderSVG(rc,hc,rc+" cm",hc+" cm"); return q;
+      {mode:"cyl-parts",shape:"cyl-parts"}); q.figure=cylinderSVG(rc,hc,rc+" cm",hc+" cm"); return q;
   }
   if(mode==="rect"){
     var lr=ri(4,15), wr=ri(3,12), hr=ri(2,10);
@@ -274,7 +274,7 @@ E("u4-net-build-parts", 4, ["10.12"], 1, "gen", function(){
        {t:"4 rectangles and 2 squares", fb:"That set only works for one special prism: the full net is 6 rectangles in pairs."},
        {t:"5 rectangles and 1 triangle", fb:"A rectangular prism has no triangular faces at all."}],
       "A right rectangular prism has 6 faces, and opposite faces match, so its net needs <b>6 rectangles in 3 matching pairs</b>.",
-      {mode:"rect-parts"}); q.figure=rectangularPrismSVG(lr,wr,hr,lr+" cm",wr+" cm",hr+" cm"); return q;
+      {mode:"rect-parts",shape:"rect-parts"}); q.figure=rectangularPrismSVG(lr,wr,hr,lr+" cm",wr+" cm",hr+" cm"); return q;
   }
   if(mode==="incomplete-tri"){
     var L=ri(5,14);
@@ -284,7 +284,7 @@ E("u4-net-build-parts", 4, ["10.12"], 1, "gen", function(){
        {t:"1 triangle in the middle of the row", fb:"One triangle makes only one end: the prism needs an end at each side."},
        {t:"2 matching circles, one on each side of the row", fb:"Circles are the ends of a cylinder: this prism has triangular ends."}],
       "The 3 rectangles form the sides, so only the 2 ends are missing. The pieces to add are <b>2 matching triangles, one on each side of the row</b>.",
-      {mode:"incomplete-tri", L:L}); q.figure=m8NetPlainSVG("inctri",null); return q;
+      {mode:"incomplete-tri",shape:"incomplete-tri", L:L}); q.figure=m8NetPlainSVG("inctri",null); return q;
   }
   var r=ri(3,9);
   var q=mcq("An unfinished net for a right cylinder shows the long rectangle and one circle of radius "+r+" cm. Which piece must be added to complete the net?",
@@ -293,7 +293,7 @@ E("u4-net-build-parts", 4, ["10.12"], 1, "gen", function(){
      {t:"A square with side "+r+" cm", fb:"A square cannot close a round end: the missing face is a circle."},
      {t:"A second rectangle the same size as the first", fb:"The curved side is already complete: the missing piece is the other end."}],
     "A cylinder has two matching circular ends, and one is still missing. The piece to add is <b>a second circle with radius "+r+" cm</b>.",
-    {mode:"incomplete-cyl", r:r}); q.figure=m8NetPlainSVG("inccyl",r+" cm"); return q;
+    {mode:"incomplete-cyl",shape:"incomplete-cyl", r:r}); q.figure=m8NetPlainSVG("inccyl",r+" cm"); return q;
 }, ["Count the faces of the finished object, then match the flat pieces to those faces.", "Name the ends of the object first, then count the sides that join them."]);
 
 E("u4-sa-rect-prism", 4, ["9.4"], 2, "gen", function(){
@@ -335,13 +335,13 @@ E("u4-sa-problem-wrap", 4, ["9.5"], 2, "gen", function(){
     var cans=Math.ceil(sa/cover-0.0000001);
     var q=numq("A storage box shaped like a right rectangular prism measures "+l+" m long, "+w+" m wide and "+h+" m high. It is painted on all outside faces. One can of paint covers "+cover+" square metres. How many cans of paint are needed?", cans, 0.01,
       "Find the surface area first: the box's three face areas are "+fmt(l*w)+", "+fmt(l*h)+" and "+fmt(w*h)+", and each face has a matching opposite face: \\[ \\begin{aligned} SA &= 2("+fmt(l*w)+") + 2("+fmt(l*h)+") + 2("+fmt(w*h)+") \\\\ &= "+sa+" \\end{aligned} \\] Then \\("+sa+" \\div "+cover+" \\approx "+fmt(u4r2(sa/cover))+"\\), and a part can cannot be bought. The number of cans needed is <b>"+cans+"</b>.",
-      {mode:"paint-cans", l:l, w:w, h:h, cover:cover}); q.figure=m8BoxLabSVG(l+" m",w+" m",h+" m",false); return q;
+      {mode:"paint-cans",shape:"paint-cans", l:l, w:w, h:h, cover:cover}); q.figure=m8BoxLabSVG(l+" m",w+" m",h+" m",false); return q;
   }
   var l2=ri(20,60)/2, w2=ri(16,44)/2, h2=ri(12,36)/2;
   var sa2=2*(l2*w2+l2*h2+w2*h2);
   var q=numq("A gift box shaped like a right rectangular prism measures "+fmt(l2)+" cm long, "+fmt(w2)+" cm wide and "+fmt(h2)+" cm high. Wrapping paper covers all faces with no overlap. How many square centimetres of paper are needed?", sa2, 0.01,
     "The paper must cover the whole surface of the box: its three face areas are "+fmt(l2*w2)+", "+fmt(l2*h2)+" and "+fmt(w2*h2)+", and each face has a matching opposite face: \\[ \\begin{aligned} SA &= 2("+fmt(l2*w2)+") + 2("+fmt(l2*h2)+") + 2("+fmt(w2*h2)+") \\\\ &= "+fmt(sa2)+" \\end{aligned} \\] The paper needed is <b>"+fmt(sa2)+" cm\\(^{2}\\)</b>.",
-    {mode:"wrap-paper", l:l2, w:w2, h:h2}); q.figure=m8BoxLabSVG(fmt(l2)+" cm",fmt(w2)+" cm",fmt(h2)+" cm",false); return q;
+    {mode:"wrap-paper",shape:"wrap-paper", l:l2, w:w2, h:h2}); q.figure=m8BoxLabSVG(fmt(l2)+" cm",fmt(w2)+" cm",fmt(h2)+" cm",false); return q;
 }, ["Work out the total surface area before using the coverage or finishing the problem.", "Divide the surface area by the coverage per can and round up, since part cans cannot be bought."]);
 
 E("u4-vol-rect-prism", 4, ["9.11"], 1, "gen", function(){
@@ -683,7 +683,7 @@ E("u4-net-draw-dims", 4, ["10.11"], 2, "gen", function(){
     var q=mcq("Priya is drawing a net for a right cylinder with radius "+r+" cm and height "+h+" cm. In the net, the curved side is drawn as a rectangle. Use \\(\\pi = 3.14\\). What are the length and width of that rectangle?",
       {t:key, fb:"Yes: the length wraps once around the circle, so it is the circumference, and the width is the height."}, opts,
       "The rectangle wraps once around the curved side, so its length is the circumference of the circular end: \\[ \\begin{aligned} C &= 2 \\times 3.14 \\times "+r+" \\\\ &= "+fmt(C)+" \\end{aligned} \\] Its width is the height of the cylinder. The rectangle measures <b>length "+fmt(C)+" cm, width "+h+" cm</b>.",
-      {mode:"draw-cyl", r:r, h:h}); q.figure=cylinderSVG(r,h,r+" cm",h+" cm"); return q;
+      {mode:"draw-cyl",shape:"draw-cyl", r:r, h:h}); q.figure=cylinderSVG(r,h,r+" cm",h+" cm"); return q;
   }
   var tr=pick([[3,4,5],[5,12,13],[6,8,10],[8,15,17],[9,12,15],[12,16,20]]);
   var a=tr[0], b=tr[1], c=tr[2], L=ri(4,16);
@@ -693,7 +693,7 @@ E("u4-net-draw-dims", 4, ["10.11"], 2, "gen", function(){
   var q=mcq("Liam is drawing a net for a right triangular prism. The triangular ends have sides of "+a+" cm, "+b+" cm and "+c+" cm, and the prism is "+L+" cm long. In his net, the 3 rectangles are drawn in a row, joined along their long edges. What is the total width of the row, in centimetres?",
     {t:String(key), fb:"Yes: the widths of the three rectangles are the three side lengths of the triangular end."}, opts,
     "Each rectangle in the row has the width of one side of the triangular end, and all three sides appear in the row: \\[ "+a+" + "+b+" + "+c+" = "+key+" \\] The total width of the row is <b>"+key+" cm</b>.",
-    {mode:"draw-tri", a:a, b:b, c:c, L:L}); q.figure=m8NetPlainSVG("tri",null); return q;
+    {mode:"draw-tri",shape:"draw-tri", a:a, b:b, c:c, L:L}); q.figure=m8NetPlainSVG("tri",null); return q;
 }, ["Think about which measurement of the solid each part of the net has to match.", "For a cylinder, the rectangle wraps the circular end; for a triangular prism, the row of rectangles matches the sides of the triangular end."]);
 
 // 28. L2, 10.12, gen: work out the size of the piece still needed to complete a net.
@@ -715,7 +715,7 @@ E("u4-net-missing-dims", 4, ["10.12"], 2, "gen", function(){
     var q=mcq("A net for a right cylinder is being cut out. The rectangle is already cut: it is "+fmt(Cl)+" cm long and "+h+" cm high. One circle is already cut, and the second circle still has to be drawn with the correct radius. Use \\(\\pi = 3.14\\). What radius must the second circle have, in centimetres?",
       {t:String(r), fb:"Yes: both circles of a cylinder match, and the rectangle's length fixes their size."}, opts,
       "The length of the rectangle wraps exactly once around the circle, so it equals the circumference: \\[ \\begin{aligned} 2 \\times 3.14 \\times r &= "+fmt(Cl)+" \\\\ r &= "+fmt(Cl)+" \\div 6.28 \\\\ &= "+r+" \\end{aligned} \\] The radius must be <b>"+r+" cm</b>.",
-      {mode:"missing-cyl", r:r, h:h}); q.figure=m8NetPlainSVG("inccyl",null); return q;
+      {mode:"missing-cyl",shape:"missing-cyl", r:r, h:h}); q.figure=m8NetPlainSVG("inccyl",null); return q;
   }
   var l=ri(6,14), w=ri(3,11), h=ri(2,9), tries=0;
   while((w===l||h===l||h===w)&&tries<60){ l=ri(6,14); w=ri(3,11); h=ri(2,9); tries++; }
@@ -728,5 +728,5 @@ E("u4-net-missing-dims", 4, ["10.12"], 2, "gen", function(){
   var q=mcq("The diagram shows a net for a right rectangular prism that is "+l+" cm long, "+w+" cm wide and "+h+" cm high. One face, shown dashed, is still missing from the net. The missing face is opposite the shaded face, and the shaded face measures "+l+" cm by "+w+" cm. What are the measurements of the missing face?",
     {t:key, fb:"Yes: opposite faces of a rectangular prism are identical."}, opts,
     "Opposite faces of a right rectangular prism are identical. The missing face sits opposite the shaded face, so it has the same measurements as the shaded face: <b>"+l+" cm by "+w+" cm</b>.",
-    {mode:"missing-rect", l:l, w:w, h:h}); q.figure=u4missNetSVG(); return q;
+    {mode:"missing-rect",shape:"missing-rect", l:l, w:w, h:h}); q.figure=u4missNetSVG(); return q;
 }, ["The piece still needed is fixed by the pieces already there: match it to the face it has to fit.", "For a cylinder, the rectangle's length is the circumference of the missing circle; for a prism, a missing face matches the face opposite it."]);

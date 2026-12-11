@@ -224,20 +224,20 @@ E("u8-bisector-reason",8,["10.15","10.16"],1,"gen",function(){
     var ds=u8numOpts(half,[A,half+4,Math.max(half-4,2)]).map(function(v){return {t:String(v),fb:"A bisector splits the angle into two equal parts, so divide the angle by 2."};});
     var q=mcq("An angle of "+A+" degrees is bisected. What is the measure of each resulting angle?",
       {t:String(half),fb:"Yes: "+A+" divided by 2 is "+half+"."},ds,
-      "The bisector makes two equal angles. \\[ \\begin{aligned} \\text{each angle} &= "+A+" \\div 2 \\\\ &= "+half+"^\\circ \\end{aligned} \\] Each angle is <b>"+half+" degrees</b>.",{mode:mode}); q.figure=figAngleBisectTotal(A+"°"); return q;
+      "The bisector makes two equal angles. \\[ \\begin{aligned} \\text{each angle} &= "+A+" \\div 2 \\\\ &= "+half+"^\\circ \\end{aligned} \\] Each angle is <b>"+half+" degrees</b>.",{mode:mode,shape:({"anglehalf":"angle half","equidist":"equidistant","midpoint":"midpoint","midpoint2":"midpoint"})[(mode)]}); q.figure=figAngleBisectTotal(A+"°"); return q;
   }
   if(mode==="equidist"){var d=ri(3,15);
     var cand=u8numOpts(d,[d+2,2*d,Math.max(d-1,1)]);
     var ds2=cand.map(function(v){return {t:String(v),fb:"Points on a perpendicular bisector are the same distance from both endpoints of the segment."};});
     var q=mcq("Point P lies on the perpendicular bisector of segment AB. The distance from P to A is "+d+" cm. What is the distance from P to B?",
       {t:String(d),fb:"Yes: every point on the perpendicular bisector is equidistant from A and B."},ds2,
-      "A point on the perpendicular bisector is the same distance from both endpoints, so the distance from P to B equals the distance from P to A. The distance is <b>"+d+" cm</b>.",{mode:mode}); q.figure=figEqui(null,d+" cm"); return q;
+      "A point on the perpendicular bisector is the same distance from both endpoints, so the distance from P to B equals the distance from P to A. The distance is <b>"+d+" cm</b>.",{mode:mode,shape:({"anglehalf":"angle half","equidist":"equidistant","midpoint":"midpoint","midpoint2":"midpoint"})[(mode)]}); q.figure=figEqui(null,d+" cm"); return q;
   }
   var L=ri(4,15)*2;var halfL=L/2;var obj=mode==="midpoint"?pick(["ribbon","board","garden hose","shelf board"]):pick(["rope","ribbon","skateboard ramp edge"]);
   var ds3=u8numOpts(halfL,[L,halfL+2,Math.max(halfL-2,1)]).map(function(v){return {t:String(v),fb:"The perpendicular bisector crosses at the midpoint, halfway along the segment."};});
   var q=mcq("A "+obj+" is "+L+" cm long. Its perpendicular bisector crosses it at M. How far is M from each end?",
     {t:String(halfL),fb:"Yes: the midpoint is halfway along, "+L+" divided by 2."},ds3,
-    "The bisector crosses at the midpoint. \\[ \\begin{aligned} \\text{distance} &= "+L+" \\div 2 \\\\ &= "+halfL+" \\text{ cm} \\end{aligned} \\] M is <b>"+halfL+" cm</b> from each end.",{mode:mode}); q.figure=figSegMid(L+" cm"); return q;
+    "The bisector crosses at the midpoint. \\[ \\begin{aligned} \\text{distance} &= "+L+" \\div 2 \\\\ &= "+halfL+" \\text{ cm} \\end{aligned} \\] M is <b>"+halfL+" cm</b> from each end.",{mode:mode,shape:({"anglehalf":"angle half","equidist":"equidistant","midpoint":"midpoint","midpoint2":"midpoint"})[(mode)]}); q.figure=figSegMid(L+" cm"); return q;
 },["A bisector cuts into two equal parts: a segment at its midpoint, an angle into two equal angles.","Start by dividing the given length or angle by 2."]);
 
 E("u8-draw-reason",8,["10.13","10.14"],1,"var",varset([
@@ -288,14 +288,14 @@ E("u8-move-describe",8,["10.10","10.19"],1,"gen",function(){
     var ds=u8numOpts(dist,[dist+1,Math.max(dist-1,1),Math.abs(x1)+Math.abs(x2)===dist?dist+2:Math.abs(x1)+Math.abs(x2)]).map(function(v){return {t:String(v),fb:"The points share the same y-coordinate, so subtract the x-coordinates to get the distance."};});
     var q=mcq("Points A "+u8pair(x1,y0)+" and B "+u8pair(x2,y0)+" lie on the same horizontal line. What is the distance between them?",
       {t:String(dist),fb:"Yes: the x-coordinates differ by "+dist+", and the y-coordinates match."},ds,
-      "Same y-coordinate, so the distance is the difference in x. \\[ \\begin{aligned} \\text{distance} &= |"+x2+" - ("+x1+")| \\\\ &= "+dist+" \\end{aligned} \\] The distance is <b>"+dist+" units</b>.",{mode:mode}); q.figure=figWideGrid([{x:x1,y:y0,label:"A"},{x:x2,y:y0,label:"B"}],null,null); return q;
+      "Same y-coordinate, so the distance is the difference in x. \\[ \\begin{aligned} \\text{distance} &= |"+x2+" - ("+x1+")| \\\\ &= "+dist+" \\end{aligned} \\] The distance is <b>"+dist+" units</b>.",{mode:mode,shape:({"describe":"describe move","hdist":"grid distance","vdist":"grid distance"})[(mode)]}); q.figure=figWideGrid([{x:x1,y:y0,label:"A"},{x:x2,y:y0,label:"B"}],null,null); return q;
   }
   if(mode==="vdist"){var x0=ri(-5,5);var y1=ri(-5,2);var d2=ri(2,7);var y2=y1+d2;if(y2>5){y2=y1-d2;}
     var dist2=Math.abs(y2-y1);
     var ds2=u8numOpts(dist2,[dist2+1,Math.max(dist2-1,1),dist2+3]).map(function(v){return {t:String(v),fb:"The points share the same x-coordinate, so subtract the y-coordinates to get the distance."};});
     var q=mcq("Points A "+u8pair(x0,y1)+" and B "+u8pair(x0,y2)+" lie on the same vertical line. What is the distance between them?",
       {t:String(dist2),fb:"Yes: the y-coordinates differ by "+dist2+", and the x-coordinates match."},ds2,
-      "Same x-coordinate, so the distance is the difference in y. \\[ \\begin{aligned} \\text{distance} &= |"+y2+" - ("+y1+")| \\\\ &= "+dist2+" \\end{aligned} \\] The distance is <b>"+dist2+" units</b>.",{mode:mode}); q.figure=figWideGrid([{x:x0,y:y1,label:"A"},{x:x0,y:y2,label:"B"}],null,null); return q;
+      "Same x-coordinate, so the distance is the difference in y. \\[ \\begin{aligned} \\text{distance} &= |"+y2+" - ("+y1+")| \\\\ &= "+dist2+" \\end{aligned} \\] The distance is <b>"+dist2+" units</b>.",{mode:mode,shape:({"describe":"describe move","hdist":"grid distance","vdist":"grid distance"})[(mode)]}); q.figure=figWideGrid([{x:x0,y:y1,label:"A"},{x:x0,y:y2,label:"B"}],null,null); return q;
   }
   var ax=ri(-4,2),ay=ri(-4,2);var dx=pick([-3,-2,-1,1,2,3]);var dy=pick([-3,-2,-1,1,2,3]);
   var bx=ax+dx,by=ay+dy;if(bx>5||bx<-5){dx=-dx;bx=ax+dx;}if(by>5||by<-5){dy=-dy;by=ay+dy;}
@@ -307,7 +307,7 @@ E("u8-move-describe",8,["10.10","10.19"],1,"gen",function(){
   while(ds3.length<3&&ei<extra.length){if(!seen[extra[ei]]){seen[extra[ei]]=1;ds3.push({t:extra[ei],fb:"Compare coordinates: change in x is horizontal, change in y is vertical, signs give directions."});}ei++;}
   var q=mcq("How do you move from point A "+u8pair(ax,ay)+" to point B "+u8pair(bx,by)+" on a Cartesian plane?",
     {t:correct,fb:"Yes: x changes by "+dx+" and y changes by "+dy+"."},ds3,
-    "Change in x: \\("+bx+" - ("+ax+") = "+dx+"\\), so move "+Math.abs(dx)+" "+(dx>0?"right":"left")+". Change in y: \\("+by+" - ("+ay+") = "+dy+"\\), so move "+Math.abs(dy)+" "+(dy>0?"up":"down")+". The move is <b>"+correct+"</b>.",{mode:mode}); q.figure=figWideGrid([{x:ax,y:ay,label:"A"},{x:bx,y:by,label:"B"}],null,null); return q;
+    "Change in x: \\("+bx+" - ("+ax+") = "+dx+"\\), so move "+Math.abs(dx)+" "+(dx>0?"right":"left")+". Change in y: \\("+by+" - ("+ay+") = "+dy+"\\), so move "+Math.abs(dy)+" "+(dy>0?"up":"down")+". The move is <b>"+correct+"</b>.",{mode:mode,shape:({"describe":"describe move","hdist":"grid distance","vdist":"grid distance"})[(mode)]}); q.figure=figWideGrid([{x:ax,y:ay,label:"A"},{x:bx,y:by,label:"B"}],null,null); return q;
 },["Compare the coordinates: change in x is the horizontal move, change in y is the vertical move.","Start by subtracting the x-coordinates, then the y-coordinates."]);
 
 E("u8-distance-cr",8,["10.19"],1,"gen",function(){
@@ -341,7 +341,7 @@ E("u8-reflect-point",8,["10.20","10.12"],1,"gen",function(){
   var ds=raw.map(function(t,i){return {t:t,fb:i===0?"That is the original point; a reflection moves it across the axis.":(i===1?"That is a reflection across the other axis; check which axis the question names.":"That flips both coordinates, which is a half-turn, not a single-axis reflection.")};});
   var q=mcq("Point P "+u8pair(x,y)+" is reflected across the "+axis+". What are the coordinates of the image?",
     {t:correct,fb:"Yes: reflection across the "+axis+" flips the sign of the "+(overX?"y":"x")+"-coordinate only."},ds,
-    "Reflecting across the "+axis+" changes the sign of the "+(overX?"y":"x")+"-coordinate and leaves the other alone: "+u8pair(x,y)+" becomes <b>"+correct+"</b>.",{mode:overX?"rx":"ry"});
+    "Reflecting across the "+axis+" changes the sign of the "+(overX?"y":"x")+"-coordinate and leaves the other alone: "+u8pair(x,y)+" becomes <b>"+correct+"</b>.",{mode:overX?"rx":"ry",shape:(overX?"rx":"ry")});
   q.figure=u8gridSVG([{x:x,y:y,label:"P"}],null,null);
   return q;
 },["Reflection across the x-axis flips the y sign; across the y-axis flips the x sign.","Start by deciding which coordinate changes sign for the named axis."]);
@@ -421,7 +421,7 @@ E("u8-quadrant-locate",8,["10.7","10.18"],1,"gen",function(){
     var ds=quads.filter(function(q){return q!==correct;}).map(function(q){return {t:q,fb:"Check the signs: x is "+(sx>0?"positive":"negative")+" and y is "+(sy>0?"positive":"negative")+" for this point."};});
     var q=mcq("In which quadrant does the point "+u8pair(x,y)+" lie?",
       {t:correct,fb:"Yes: "+(sx>0?"positive":"negative")+" x and "+(sy>0?"positive":"negative")+" y place the point in "+correct+"."},ds,
-      "The x-coordinate is "+(sx>0?"positive":"negative")+" and the y-coordinate is "+(sy>0?"positive":"negative")+". That sign pattern belongs to <b>"+correct+"</b>.",{mode:mode}); q.figure=figWideGrid([{x:x,y:y}],null,null); return q;
+      "The x-coordinate is "+(sx>0?"positive":"negative")+" and the y-coordinate is "+(sy>0?"positive":"negative")+". That sign pattern belongs to <b>"+correct+"</b>.",{mode:mode,shape:({"design":"point in quadrant","which-point":"point in quadrant","which-quad":"quadrant of point"})[(mode)]}); q.figure=figWideGrid([{x:x,y:y}],null,null); return q;
   }
   var targetQuad=ri(0,3);var signs=[[1,1],[-1,1],[-1,-1],[1,-1]];
   var pts=[];for(var i=0;i<4;i++){pts.push([signs[i][0]*ri(1,6),signs[i][1]*ri(1,6)]);}
@@ -430,11 +430,11 @@ E("u8-quadrant-locate",8,["10.7","10.18"],1,"gen",function(){
   if(mode==="design"){
     var q=mcq("A design point must lie in "+quads[targetQuad]+". Which point fits the design?",
       {t:correctP,fb:"Yes: its signs match "+quads[targetQuad]+"."},ds2,
-      quads[targetQuad]+" holds points with x "+(signs[targetQuad][0]>0?"positive":"negative")+" and y "+(signs[targetQuad][1]>0?"positive":"negative")+". Only "+correctP+" fits. The answer is <b>"+correctP+"</b>.",{mode:mode}); q.figure=figWideGrid(pts.map(function(p){return {x:p[0],y:p[1]};}),null,null); return q;
+      quads[targetQuad]+" holds points with x "+(signs[targetQuad][0]>0?"positive":"negative")+" and y "+(signs[targetQuad][1]>0?"positive":"negative")+". Only "+correctP+" fits. The answer is <b>"+correctP+"</b>.",{mode:mode,shape:({"design":"point in quadrant","which-point":"point in quadrant","which-quad":"quadrant of point"})[(mode)]}); q.figure=figWideGrid(pts.map(function(p){return {x:p[0],y:p[1]};}),null,null); return q;
   }
   var q=mcq("Which point lies in "+quads[targetQuad]+"?",
     {t:correctP,fb:"Yes: its signs match "+quads[targetQuad]+"."},ds2,
-    quads[targetQuad]+" holds points with x "+(signs[targetQuad][0]>0?"positive":"negative")+" and y "+(signs[targetQuad][1]>0?"positive":"negative")+". The point is <b>"+correctP+"</b>.",{mode:mode}); q.figure=figWideGrid(pts.map(function(p){return {x:p[0],y:p[1]};}),null,null); return q;
+    quads[targetQuad]+" holds points with x "+(signs[targetQuad][0]>0?"positive":"negative")+" and y "+(signs[targetQuad][1]>0?"positive":"negative")+". The point is <b>"+correctP+"</b>.",{mode:mode,shape:({"design":"point in quadrant","which-point":"point in quadrant","which-quad":"quadrant of point"})[(mode)]}); q.figure=figWideGrid(pts.map(function(p){return {x:p[0],y:p[1]};}),null,null); return q;
 },["Quadrants are set by signs: I (+, +), II (-, +), III (-, -), IV (+, -).","Start by checking the sign of each coordinate."]);
 
 E("u8-grid-scale",8,["10.6","10.9"],1,"gen",function(){
@@ -468,17 +468,17 @@ E("u8-bisector-cr",8,["10.15","10.16"],2,"gen",function(){
   if(mode==="supp"){var T=ri(15,80)*2;var half=T/2;var ans=180-half;
     var q=numq("An angle of "+T+" degrees is bisected. One of the two equal angles sits on a straight line with an angle marked x. Find x, in degrees.",
       ans,0,
-      "The bisector halves the angle: \\("+T+" \\div 2 = "+half+"^\\circ\\). Angles on a straight line total 180 degrees. \\[ \\begin{aligned} x &= 180 - "+half+" \\\\ &= "+ans+" \\end{aligned} \\] The angle x is <b>"+ans+" degrees</b>.",{mode:mode}); q.figure=figBisectSupp(half+"°"); return q;
+      "The bisector halves the angle: \\("+T+" \\div 2 = "+half+"^\\circ\\). Angles on a straight line total 180 degrees. \\[ \\begin{aligned} x &= 180 - "+half+" \\\\ &= "+ans+" \\end{aligned} \\] The angle x is <b>"+ans+" degrees</b>.",{mode:mode,shape:(mode)}); q.figure=figBisectSupp(half+"°"); return q;
   }
   var L=ri(4,12)*2;var d=ri(3,14);
   if(mode==="perimeter"){
     var q=numq("Segment AB is "+L+" cm long. Point P lies on the perpendicular bisector of AB, and the distance from P to A is "+d+" cm. What is the perimeter of triangle PAB, in centimetres?",
       2*d+L,0,
-      "Every point on the perpendicular bisector is the same distance from A and B, so PB is also "+d+" cm. \\[ \\begin{aligned} \\text{perimeter} &= "+d+" + "+d+" + "+L+" \\\\ &= "+(2*d+L)+" \\end{aligned} \\] The perimeter is <b>"+(2*d+L)+" cm</b>.",{mode:mode}); q.figure=figEqui(L+" cm",d+" cm"); return q;
+      "Every point on the perpendicular bisector is the same distance from A and B, so PB is also "+d+" cm. \\[ \\begin{aligned} \\text{perimeter} &= "+d+" + "+d+" + "+L+" \\\\ &= "+(2*d+L)+" \\end{aligned} \\] The perimeter is <b>"+(2*d+L)+" cm</b>.",{mode:mode,shape:(mode)}); q.figure=figEqui(L+" cm",d+" cm"); return q;
   }
   var q=numq("A garden path goes from A to a point P on the perpendicular bisector of the front edge AB, and then to B. The distance from P to A is "+d+" m. How long is the full path from A to P to B, in metres?",
     2*d,0,
-    "P lies on the perpendicular bisector, so P is the same distance from B as from A: PB is "+d+" m. \\[ \\begin{aligned} \\text{path} &= "+d+" + "+d+" \\\\ &= "+(2*d)+" \\end{aligned} \\] The path is <b>"+(2*d)+" m</b>.",{mode:mode}); q.figure=figEqui(null,d+" m"); return q;
+    "P lies on the perpendicular bisector, so P is the same distance from B as from A: PB is "+d+" m. \\[ \\begin{aligned} \\text{path} &= "+d+" + "+d+" \\\\ &= "+(2*d)+" \\end{aligned} \\] The path is <b>"+(2*d)+" m</b>.",{mode:mode,shape:(mode)}); q.figure=figEqui(null,d+" m"); return q;
 },["Points on a perpendicular bisector are equidistant from the segment endpoints; a bisector halves an angle.","Start by writing down what the bisector guarantees before you calculate."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Two named transformations applied in sequence to one point, with one coordinate reported: the taught coordinate rules of 10.12 and 10.20 chained. Indicator-wording ceiling.
@@ -496,7 +496,7 @@ E("u8-transform-cr",8,["10.20","10.12"],2,"gen",function(){
     "Point P "+u8pair(x,y)+" is translated "+u8moveText(dx,dy)+", and the image is then reflected across the "+axis+".";
   var q=numq(promptText+" What is the "+(askX?"x":"y")+"-coordinate of the final image?",
     ans,0,
-    "Apply the transformations in order. \\[ \\begin{aligned} \\text{start} &= "+u8pair(x,y)+" \\\\ \\text{after step 1} &= "+u8pair(step1[0],step1[1])+" \\\\ \\text{final image} &= "+u8pair(step2[0],step2[1])+" \\end{aligned} \\] The "+(askX?"x":"y")+"-coordinate is <b>"+ans+"</b>.",{mode:order}); q.figure=figWideGrid([{x:x,y:y,label:"P"}],null,null); return q;
+    "Apply the transformations in order. \\[ \\begin{aligned} \\text{start} &= "+u8pair(x,y)+" \\\\ \\text{after step 1} &= "+u8pair(step1[0],step1[1])+" \\\\ \\text{final image} &= "+u8pair(step2[0],step2[1])+" \\end{aligned} \\] The "+(askX?"x":"y")+"-coordinate is <b>"+ans+"</b>.",{mode:order,shape:(order)}); q.figure=figWideGrid([{x:x,y:y,label:"P"}],null,null); return q;
 },["Do the transformations one at a time, in the order given, updating the point after each step.","Start by applying the first transformation to the original point."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 1. Level 1 boundary. The stem names the single transformation, and one application of its coordinate rule to one vertex read from the figure finishes the question: the one-application disposition of Mathematics 9's u4-area-monomial.
@@ -519,7 +519,7 @@ E("u8-transform-image",8,["10.11","10.12"],1,"gen",function(){
   var off=2;while(ds.length<3){var t=u8pair(im[0]+off,im[1]);if(!seen[t]){seen[t]=1;ds.push({t:t,fb:"Apply the stated transformation to vertex "+labels[askIdx]+" itself."});}off++;}
   var q=mcq("Triangle ABC is "+transDesc+". What are the coordinates of the image of vertex "+labels[askIdx]+"?",
     {t:correct,fb:"Yes: applying the transformation to "+labels[askIdx]+" "+u8pair(target[0],target[1])+" gives "+correct+"."},ds,
-    "Vertex "+labels[askIdx]+" is "+u8pair(target[0],target[1])+". Applying the transformation gives <b>"+correct+"</b>.",{mode:type});
+    "Vertex "+labels[askIdx]+" is "+u8pair(target[0],target[1])+". Applying the transformation gives <b>"+correct+"</b>.",{mode:type,shape:(type)});
   q.figure=u8gridSVG(base.map(function(p,i){return {x:p[0],y:p[1],label:labels[i]};}),[base],null);
   return q;
 },["Apply the transformation to the named vertex exactly as stated.","Start by writing the coordinates of the named vertex from the diagram."]);
@@ -777,7 +777,7 @@ E("u8-move-net",8,["10.10"],2,"gen",function(){
     ds.forEach(function(d){if(!seen[d.t]){seen[d.t]=1;dsd.push(d);}});
     var q=mcq("Point A is "+u8pair(ax,ay)+" and point B is "+u8pair(bx,by)+" on a Cartesian plane. How do you move to get from point B back to point A?",
       {t:correct,fb:"Yes: from B to A, x changes by "+(-dx)+" and y changes by "+(-dy)+"."},dsd,
-      "From B to A, the x-coordinate goes from "+bx+" to "+ax+", a change of "+(-dx)+", so move "+Math.abs(dx)+" "+(dx>0?"left":"right")+". The y-coordinate goes from "+by+" to "+ay+", a change of "+(-dy)+", so move "+Math.abs(dy)+" "+(dy>0?"down":"up")+". The move is <b>"+correct+"</b>.",{mode:"reverse",ax:ax,ay:ay,bx:bx,by:by});
+      "From B to A, the x-coordinate goes from "+bx+" to "+ax+", a change of "+(-dx)+", so move "+Math.abs(dx)+" "+(dx>0?"left":"right")+". The y-coordinate goes from "+by+" to "+ay+", a change of "+(-dy)+", so move "+Math.abs(dy)+" "+(dy>0?"down":"up")+". The move is <b>"+correct+"</b>.",{mode:"reverse",shape:"reverse",ax:ax,ay:ay,bx:bx,by:by});
     q.figure=figWideGrid([{x:ax,y:ay,label:"A"},{x:bx,y:by,label:"B"}],null,null);
     return q;
   }
@@ -799,7 +799,7 @@ E("u8-move-net",8,["10.10"],2,"gen",function(){
   while(ds2.length<3&&ei<extra.length){if(!seen2[extra[ei]]){seen2[extra[ei]]=1;ds2.push({t:extra[ei],fb:"Combine the two horizontal moves, then the two vertical moves."});}ei++;}
   var q=mcq("A point starts at A "+u8pair(ax2,ay2)+". It moves "+u8moveText(dx1,dy1)+", then it moves "+u8moveText(dx2,dy2)+", ending at point B. Which single move takes the point directly from A to B?",
     {t:correct2,fb:"Yes: the horizontal moves total "+ndx+" and the vertical moves total "+ndy+"."},ds2,
-    "Combine the moves by direction. Horizontal: "+dx1+" + ("+dx2+") = "+ndx+", so move "+Math.abs(ndx)+" "+(ndx>0?"right":"left")+". Vertical: "+dy1+" + ("+dy2+") = "+ndy+", so move "+Math.abs(ndy)+" "+(ndy>0?"up":"down")+". The direct move is <b>"+correct2+"</b>.",{mode:"net",ax:ax2,ay:ay2,dx1:dx1,dy1:dy1,dx2:dx2,dy2:dy2});
+    "Combine the moves by direction. Horizontal: "+dx1+" + ("+dx2+") = "+ndx+", so move "+Math.abs(ndx)+" "+(ndx>0?"right":"left")+". Vertical: "+dy1+" + ("+dy2+") = "+ndy+", so move "+Math.abs(ndy)+" "+(ndy>0?"up":"down")+". The direct move is <b>"+correct2+"</b>.",{mode:"net",shape:"net",ax:ax2,ay:ay2,dx1:dx1,dy1:dy1,dx2:dx2,dy2:dy2});
   q.figure=figWideGrid([{x:ax2,y:ay2,label:"A"},{x:bx2,y:by2,label:"B"}],null,null);
   return q;
 },["To reverse a move, flip both directions and keep the amounts; to compose moves, add each direction separately.","Start by writing the change in x and the change in y."]);
@@ -823,7 +823,7 @@ E("u8-distance-two",8,["10.19"],2,"gen",function(){
     });
     var q=mcq("Points A "+u8pair(ax,ay)+", B "+u8pair(bx,ay)+" and C "+u8pair(bx,cy)+" are joined by grid lines, with AB horizontal and BC vertical. Travelling along the grid lines from A through B to C, what is the total distance, in units?",
       {t:String(total),fb:"Yes: the legs are "+legH+" and "+legV+", and "+legH+" + "+legV+" = "+total+"."},ds,
-      "The horizontal leg AB runs from x = "+ax+" to x = "+bx+": \\("+legH+"\\) units. The vertical leg BC runs from y = "+ay+" to y = "+cy+": \\("+legV+"\\) units. \\[ \\begin{aligned} \\text{total} &= "+legH+" + "+legV+" \\\\ &= "+total+" \\end{aligned} \\] The total distance is <b>"+total+" units</b>.",{mode:"leg",ax:ax,ay:ay,bx:bx,cy:cy});
+      "The horizontal leg AB runs from x = "+ax+" to x = "+bx+": \\("+legH+"\\) units. The vertical leg BC runs from y = "+ay+" to y = "+cy+": \\("+legV+"\\) units. \\[ \\begin{aligned} \\text{total} &= "+legH+" + "+legV+" \\\\ &= "+total+" \\end{aligned} \\] The total distance is <b>"+total+" units</b>.",{mode:"leg",shape:"leg",ax:ax,ay:ay,bx:bx,cy:cy});
     q.figure=figWideGrid([{x:ax,y:ay,label:"A"},{x:bx,y:ay,label:"B"},{x:bx,y:cy,label:"C"}],[[[ax,ay],[bx,ay]],[[bx,ay],[bx,cy]]],null);
     return q;
   }
@@ -842,7 +842,7 @@ E("u8-distance-two",8,["10.19"],2,"gen",function(){
   var solParts=pairs.map(function(p,i){return labels[i][0]+labels[i][1]+" = "+lens[i];}).join(", ");
   var q=mcq("Four pairs of points lie on horizontal or vertical lines of a Cartesian plane: "+listText+". Which pair of points is farthest apart?",
     {t:labels[maxI][0]+" and "+labels[maxI][1],fb:"Yes: that pair's distance is "+lens[maxI]+" units, the largest of the four."},ds2,
-    "Measure each pair along its line: "+solParts+". The largest distance is "+lens[maxI]+" units. The farthest pair is <b>"+labels[maxI][0]+" and "+labels[maxI][1]+"</b>.",{mode:"widest",pairs:pairs});
+    "Measure each pair along its line: "+solParts+". The largest distance is "+lens[maxI]+" units. The farthest pair is <b>"+labels[maxI][0]+" and "+labels[maxI][1]+"</b>.",{mode:"widest",shape:"widest",pairs:pairs});
   q.figure=figWideGrid(pairs.reduce(function(acc,p,i){acc.push({x:p[0][0],y:p[0][1],label:labels[i][0]});acc.push({x:p[1][0],y:p[1][1],label:labels[i][1]});return acc;},[]),null,null);
   return q;
 },["Distances along grid lines come from the coordinate that changes; a two-leg trip adds its legs.","Start by finding the distance for one leg or one pair at a time."]);
@@ -879,7 +879,7 @@ E("u8-image-vertices",8,["10.11"],2,"gen",function(){
   var trace=base.map(function(p,i){var s1=step1(p),s2=step2(s1);return labels[i]+" "+u8pair(p[0],p[1])+" becomes "+u8pair(s1[0],s1[1])+", then "+u8pair(s2[0],s2[1])+".";}).join(" ");
   var q=mcq("Triangle ABC has vertices A "+u8pair(base[0][0],base[0][1])+", B "+u8pair(base[1][0],base[1][1])+" and C "+u8pair(base[2][0],base[2][1])+". The triangle is "+step1Text+", and its image is then "+step2Text+". Which list gives the coordinates of the vertices of the final image?",
     {t:key,fb:"Yes: both transformations were applied, in order, to all three vertices."},dsd,
-    "Apply the transformations one at a time to every vertex. "+trace+" The final image vertices are <b>"+key+"</b>.",{mode:"seq",base:base,seq:seq,axis:axis,dx:dx,dy:dy});
+    "Apply the transformations one at a time to every vertex. "+trace+" The final image vertices are <b>"+key+"</b>.",{mode:"seq",shape:seq+"-"+axis,base:base,seq:seq,axis:axis,dx:dx,dy:dy});
   q.figure=u8gridSVG(base.map(function(p,i){return {x:p[0],y:p[1],label:labels[i]};}),[base],null);
   return q;
 },["Apply the transformations in the order given, to every vertex, updating all coordinates after each step.","Start by applying the first transformation to vertex A, then check the pattern on B and C."]);

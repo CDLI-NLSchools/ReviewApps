@@ -266,7 +266,7 @@ E("u8-general-antiderivative",8,["4.2"],2,"gen",function(){
   var sol="Antidifferentiate term by term: raise each power by 1 and divide by the new power, divide by the coefficient of \\( x \\) inside each sine, cosine, or exponential, and give \\( \\frac{1}{x} \\) a logarithm. \\[ \\begin{aligned} \\int \\left( "+fStr+" \\right) \\, dx &= "+A.ks+" + C \\end{aligned} \\] Differentiating the result term by term returns the integrand, which confirms it. The general antiderivative is <b>\\( "+A.ks+" + C \\)</b>.";
   return mcq(prompt, "\\( "+A.ks+" + C \\)",
     ["\\( "+A.d1+" + C \\)", "\\( "+A.d2+" + C \\)", "\\( "+A.d3+" + C \\)"],
-    sol, {mode:A.mode, terms:A.terms, keyT:A.keyT, d1T:A.derT, d2T:A.flipT, d3T:A.errT});
+    sol, {mode:A.mode, shape:"mode-"+(A.mode), terms:A.terms, keyT:A.keyT, d1T:A.derT, d2T:A.flipT, d3T:A.errT});
 });
 
 /* ---------- 4.5: particular solution (L2, gen, numq) ---------- */
@@ -307,7 +307,7 @@ E("u8-motion-velocity",8,["4.6"],2,"gen",function(){
     ans=disp;
     sol="Displacement is the definite integral of velocity over the interval. \\[ \\begin{aligned} \\int_{0}^{"+T+"} \\left( "+vStr+" \\right) \\, dt &= \\left[ "+u8PFr([a/3,b/2,c,0],"t")+" \\right]_{0}^{"+T+"} \\\\ &= "+disp+" \\end{aligned} \\] The displacement is <b>"+disp+" metres</b>.";
   }
-  return numq(prompt, ans, 0.011, sol, {coeffs:[a,b,c], s0:s0, T:T, askPos:askPos});
+  return numq(prompt, ans, 0.011, sol, {coeffs:[a,b,c], s0:s0, T:T, askPos:askPos, shape:"mv-"+((askPos)?"position":"displacement")});
 });
 
 /* ---------- 4.6: motion from acceleration (L2, gen, numq) ---------- */
@@ -321,7 +321,7 @@ E("u8-motion-acceleration",8,["4.6"],2,"gen",function(){
   var aStr=u8P([p,q],"t");
   var prompt="A particle moves along a line with acceleration \\( a(t) = "+aStr+" \\) metres per second squared, where \\( t \\) is in seconds. Its initial velocity is \\( v(0) = "+v0+" \\) metres per second and its initial position is \\( s(0) = "+s0+" \\) metres. Find its "+(askV?"velocity, in metres per second,":"position, in metres,")+" at \\( t = "+T+" \\).";
   var sol="Antidifferentiate twice, using the initial velocity after the first step and the initial position after the second. \\[ \\begin{aligned} v(t) &= "+u8PFr([p/2,q,v0],"t")+" \\\\ s(t) &= "+u8PFr([p/6,q/2,v0,s0],"t")+" \\\\ "+(askV?"v("+T+")":"s("+T+")")+" &= "+ans+" \\end{aligned} \\] The "+(askV?"velocity":"position")+" at \\( t = "+T+" \\) is <b>"+ans+(askV?" metres per second":" metres")+"</b>.";
-  return numq(prompt, ans, 0.011, sol, {pq:[p,q], v0:v0, s0:s0, T:T, askV:askV});
+  return numq(prompt, ans, 0.011, sol, {pq:[p,q], v0:v0, s0:s0, T:T, askV:askV, shape:"ma-"+((askV)?"velocity":"position")});
 });
 
 /* ---------- 4.7: finite-sum area estimate (L2, gen, numq) ---------- */
@@ -349,7 +349,7 @@ E("u8-area-estimate",8,["4.7"],1,"gen",function(){
   else if(method==="right") sumStr=fmt(h)+" \\left( "+vs.slice(1,5).map(fmt).join(" + ")+" \\right)";
   else sumStr=fmt(h)+" \\left( "+fmt((vs[0]+vs[4])/2)+" + "+vs.slice(1,4).map(fmt).join(" + ")+" \\right)";
   var sol="Each subinterval has width \\( \\Delta x = "+fmt(h)+" \\). The "+mName+" sum multiplies the width by the chosen function values and adds. \\[ \\begin{aligned} A &\\approx "+sumStr+" \\\\ &= "+fmt(ans)+" \\end{aligned} \\] The estimated area is <b>"+fmt(ans)+" square units</b>.";
-  return numq(prompt, ans, 0.011, sol, {vals:vs, h:h, method:method, coeffs:[al,be,ga]});
+  return numq(prompt, ans, 0.011, sol, {vals:vs, h:h, method:method, shape:"method-"+(method), coeffs:[al,be,ga]});
 });
 
 /* ---------- 4.8, 4.9: Riemann sum to definite integral (L3, gen) ---------- */
@@ -394,7 +394,7 @@ E("u8-definite-eval",8,["4.11"],2,"gen",function(){
     var FCs=cs.map(function(c,i){ return c/(cs.length-i); }).concat([0]); // trailing constant: u8PFr reads degree from length, and the antiderivative is one degree higher
     var prompt="Evaluate \\( \\int_{"+a+"}^{"+b+"} \\left( "+u8P(cs)+" \\right) \\, dx \\). Give your answer to two decimal places.";
     var sol="Apply the Fundamental Theorem of Calculus: antidifferentiate, then subtract the values at the limits. \\[ \\begin{aligned} \\int_{"+a+"}^{"+b+"} \\left( "+u8P(cs)+" \\right) \\, dx &= \\left[ "+u8PFr(FCs)+" \\right]_{"+a+"}^{"+b+"} \\\\ &= "+fmt(F(b))+" - \\left( "+fmt(F(a))+" \\right) \\\\ &= "+fmt(ans)+" \\end{aligned} \\] The value of the integral is <b>"+fmt(ans)+"</b>.";
-    return numq(prompt, ans, 0.011, sol, {kind:"poly", coeffs:cs, a:a, b:b});
+    return numq(prompt, ans, 0.011, sol, {kind:"poly", shape:"kind-"+("poly"), coeffs:cs, a:a, b:b});
   }
   if(roll<0.78){ // property mode on a quadratic with clean values
     var A=3*pick([-2,-1,1,2]), B=2*ri(-3,3);
@@ -413,7 +413,7 @@ E("u8-definite-eval",8,["4.11"],2,"gen",function(){
       ansP=-V;
       solP="Reversing the limits of a definite integral negates its value, since the antiderivative is then subtracted in the opposite order. \\[ \\begin{aligned} \\int_{"+hi+"}^{"+lo+"} f(x) \\, dx &= -\\int_{"+lo+"}^{"+hi+"} f(x) \\, dx \\\\ &= -\\left( "+V+" \\right) = "+(-V)+" \\end{aligned} \\] The value is <b>"+(-V)+"</b>.";
     }
-    return numq(promptP, ansP, 0.011, solP, {kind:"prop", coeffs:[A,B,0], lo:lo, mid:mid, hi:hi, which:which});
+    return numq(promptP, ansP, 0.011, solP, {kind:"prop", shape:"kind-"+("prop"), coeffs:[A,B,0], lo:lo, mid:mid, hi:hi, which:which});
   }
   // curated trig / exponential / reciprocal cases
   var cases=[
@@ -431,7 +431,7 @@ E("u8-definite-eval",8,["4.11"],2,"gen",function(){
   var antiStr={sin:"-\\cos x", cos:"\\sin x", sec2:"\\tan x", exp:"e^{x}", rec:"\\ln|x|"}[C.fid];
   var prompt2="Evaluate \\( \\int_{"+C.as+"}^{"+C.bs+"} "+C.s+" \\, dx \\). Give your answer to two decimal places.";
   var sol2="Antidifferentiate and apply the Fundamental Theorem of Calculus. \\[ \\begin{aligned} \\int_{"+C.as+"}^{"+C.bs+"} "+C.s+" \\, dx &= \\left[ "+antiStr+" \\right]_{"+C.as+"}^{"+C.bs+"} \\\\ &= "+fmt(C.val)+" \\end{aligned} \\] The value of the integral is <b>"+fmt(C.val)+"</b>.";
-  return numq(prompt2, C.val, 0.011, sol2, {kind:"cur", fid:C.fid, a:C.a, b:C.b});
+  return numq(prompt2, C.val, 0.011, sol2, {kind:"cur", shape:"kind-"+("cur"), fid:C.fid, a:C.a, b:C.b});
 });
 
 /* ---------- 4.10, 4.11: area under a polynomial (L2, gen, numq) ---------- */
@@ -567,5 +567,5 @@ E("u8-add-estimate-expression",8,["4.7"],2,"gen",function(){
   var mName=(method==="left"?"left-endpoint":(method==="right"?"right-endpoint":"trapezoidal"));
   var table=vs.map(function(val,j){return "\\(f("+fmt(j*h)+") = "+val+"\\)";}).join(", ");
   var sol="Each subinterval has width \\(\\Delta x = "+h+"\\). The "+mName+" sum uses the stated function values with that width: \\[ \\begin{aligned} \\Delta x &= "+h+" \\\\ A &\\approx "+exprs[method]+" \\\\ &= "+fmt(ans)+" \\end{aligned} \\] The correct statement is <b>"+key+"</b>.";
-  return mcq("Values of a continuous function \\(f\\) at equally spaced points are given by "+table+". Which statement gives the "+mName+" estimate, using four subintervals, of the area under the graph of \\(f\\) from \\(x = 0\\) to \\(x = "+fmt(4*h)+"\\)?",key,ds,sol,{h:h,m:m,q:q,method:method,vs:vs});
+  return mcq("Values of a continuous function \\(f\\) at equally spaced points are given by "+table+". Which statement gives the "+mName+" estimate, using four subintervals, of the area under the graph of \\(f\\) from \\(x = 0\\) to \\(x = "+fmt(4*h)+"\\)?",key,ds,sol,{h:h,m:m,q:q,method:method, shape:"method-"+(method),vs:vs});
 });

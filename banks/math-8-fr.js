@@ -605,7 +605,7 @@ E("u1-triple-find", 1, ["9.14"], 1, "gen", function(){
   var givenTxt=(miss==="a")?("une cathète de "+b+" cm et une hypoténuse de "+c+" cm"):((miss==="b")?("une cathète de "+a+" cm et une hypoténuse de "+c+" cm"):("des cathètes de "+a+" cm et "+b+" cm"));
   var q=numq("Un triangle rectangle est une copie à l'échelle du triplet "+base[0]+", "+base[1]+", "+base[2]+", avec un facteur d'échelle de "+k+". Il a "+givenTxt+". Trouve la longueur du côté manquant, en centimètres.", ans, 0.01,
     "Mets chaque côté du triplet à l'échelle par "+k+" : \\[ \\begin{aligned} "+base[0]+" \\times "+k+" &= "+a+" \\\\ "+base[1]+" \\times "+k+" &= "+b+" \\\\ "+base[2]+" \\times "+k+" &= "+c+" \\end{aligned} \\] Le côté manquant est <b>"+ans+" cm</b>.",
-    {base:base, k:k, miss:miss}); q.figure=triSVG(c,b,a,{L:["A","B","C"],side:[(miss==="c"?"?":c+" cm"),(miss==="b"?"?":b+" cm"),(miss==="a"?"?":a+" cm")]}); return q;
+    {base:base, k:k, miss:miss,shape:({"c":"hypotenuse","a":"leg","b":"leg"})[(miss)]}); q.figure=triSVG(c,b,a,{L:["A","B","C"],side:[(miss==="c"?"?":c+" cm"),(miss==="b"?"?":b+" cm"),(miss==="a"?"?":a+" cm")]}); return q;
 }, ["Mettre un triplet à l'échelle par le même facteur garde un triplet.", "Multiplie chaque côté du triplet de base par le facteur d'échelle."]);
 
 E("u1-ladder-context", 1, ["9.12"], 1, "gen", function(){
@@ -617,7 +617,7 @@ E("u1-ladder-context", 1, ["9.12"], 1, "gen", function(){
     var place=pick(["à St. John's","à Gander","à Corner Brook","à Clarenville"]);
     var q=numq("Une échelle de "+lad+" m de long est appuyée contre un mur "+place+". Son pied est à "+foot+" m du mur, et le mur rencontre le sol à angle droit. À quelle hauteur sur le mur l'échelle arrive-t-elle, en mètres ?", height, 0.01,
       "L'échelle est l'hypoténuse : \\[ \\begin{aligned} h^{2} &= "+lad+"^{2} - "+foot+"^{2} \\\\ &= "+(lad*lad)+" - "+(foot*foot)+" \\\\ &= "+(height*height)+" \\\\ h &= "+height+" \\end{aligned} \\] L'échelle arrive à <b>"+height+" m</b> sur le mur.",
-      {mode:"reach", foot:foot, height:height, lad:lad});
+      {mode:"reach",shape:"leg", foot:foot, height:height, lad:lad});
     q.figure=triSVG(lad,height,foot,{L:["A","B","C"],side:[lad+" m","?",foot+" m"]});
     return q;
   }
@@ -626,7 +626,7 @@ E("u1-ladder-context", 1, ["9.12"], 1, "gen", function(){
     var k3=ri(1,4); var ft=base3[0]*k3, ht=base3[1]*k3, ld=base3[2]*k3;
     var q3=numq("Un câble de soutien de "+ld+" m de long va du haut d'un poteau à un point sur le sol plat. Le poteau mesure "+ht+" m de haut, et le poteau rencontre le sol à angle droit. À quelle distance de la base du poteau le câble est-il ancré, en mètres ?", ft, 0.01,
       "Le câble est l'hypoténuse : \\[ \\begin{aligned} f^{2} &= "+ld+"^{2} - "+ht+"^{2} \\\\ &= "+(ld*ld)+" - "+(ht*ht)+" \\\\ &= "+(ft*ft)+" \\\\ f &= "+ft+" \\end{aligned} \\] L'ancrage est à <b>"+ft+" m</b> de la base.",
-      {mode:"foot", ft:ft, ht:ht, ld:ld});
+      {mode:"foot",shape:"leg", ft:ft, ht:ht, ld:ld});
     q3.figure=triSVG(ld,ht,ft,{L:["A","B","C"],side:[ld+" m",ht+" m","?"]});
     return q3;
   }
@@ -634,7 +634,7 @@ E("u1-ladder-context", 1, ["9.12"], 1, "gen", function(){
   var sc=ri(1,4); var east=tr2[0]*sc, north=tr2[1]*sc, hyp=tr2[2]*sc;
   var q2=numq("Un quai de traversier se trouve à "+east+" km à l'est et "+north+" km au nord d'un port, en ligne droite sur l'eau libre, à angle droit avec les deux parties du trajet. Quelle est la distance en ligne droite du port au quai, en kilomètres ?", hyp, 0.01,
     "La ligne droite est l'hypoténuse : \\[ \\begin{aligned} d^{2} &= "+east+"^{2} + "+north+"^{2} \\\\ &= "+(east*east)+" + "+(north*north)+" \\\\ &= "+(hyp*hyp)+" \\\\ d &= "+hyp+" \\end{aligned} \\] La distance en ligne droite est <b>"+hyp+" km</b>.",
-    {mode:"distance", east:east, north:north, hyp:hyp});
+    {mode:"distance",shape:"hypotenuse", east:east, north:north, hyp:hyp});
   q2.figure=triSVG(hyp,north,east,{L:["A","B","C"],side:["?",north+" km",east+" km"]});
   return q2;
 }, ["Dessine la situation comme un triangle rectangle et marque l'hypoténuse.", "Décide si l'inconnue est une cathète (soustrais les carrés) ou l'hypoténuse (additionne les carrés)."]);
@@ -961,7 +961,7 @@ E("u2-mult-model-chips", 2, ["6.17"], 1, "gen", function () {
         { v: g - m, fb: "Cela soustrait la taille du groupe du nombre de groupes au lieu de multiplier." },
         { v: -(g + m), fb: "Cela additionne les deux nombres au lieu de les multiplier." }
       ]),
-      solution, { mode: "chips-groups", g: g, m: m });
+      solution, { mode: "chips-groups",shape:"chips-groups", g: g, m: m });
   }
   var val2 = g * m;
   var prompt2 = "À partir de paires nulles, un élève retire " + g + " groupes de " + m + " jetons rouges, où chaque jeton rouge représente \\(-1\\). Retirer des jetons rouges est noté comme une multiplication par \\(-" + g + "\\). Quelle est la valeur du modèle ?";
@@ -973,7 +973,7 @@ E("u2-mult-model-chips", 2, ["6.17"], 1, "gen", function () {
       { v: m - g, fb: "Cela soustrait le nombre de groupes au lieu de multiplier." },
       { v: g + m, fb: "Cela additionne les deux nombres au lieu de les multiplier." }
     ]),
-    solution2, { mode: "chips-removal", g: g, m: m });
+    solution2, { mode: "chips-removal",shape:"chips-removal", g: g, m: m });
 }, ["Compte d'abord les groupes, puis la valeur dans chaque groupe.", "Les jetons rouges représentent des négatifs, et retirer des groupes est aussi une action négative."]);
 
 // 2. L1, 6.18: apply the sign rule through a direct product.
@@ -1031,7 +1031,7 @@ E("u2-div-model-groups", 2, ["6.21"], 1, "gen", function () {
         { v: total + g, fb: "Cela additionne au lieu de diviser le total en groupes égaux." },
         { v: -g, fb: "Cela donne le nombre de groupes, pas la valeur dans chaque groupe." }
       ]),
-      solution, { mode: "div-sharing", g: g, per: per });
+      solution, { mode: "div-sharing",shape:"div-sharing", g: g, per: per });
   }
   var prompt2 = "Sur une droite numérique, un élève fait des sauts égaux de \\(-" + per + "\\) à partir de 0 et arrive exactement sur \\(" + total + "\\). Combien de sauts a-t-il faits ?";
   var solution2 = "Compter les sauts de \\(-" + per + "\\) qui arrivent à \\(" + total + "\\) est une division : \\[ \\begin{aligned} " + total + " \\div (-" + per + ") &= " + g + " \\end{aligned} \\] Donc l'élève a fait <b>" + g + "</b> sauts.";
@@ -1042,7 +1042,7 @@ E("u2-div-model-groups", 2, ["6.21"], 1, "gen", function () {
       { v: per, fb: "C'est la taille de chaque saut, pas le nombre de sauts faits." },
       { v: Math.abs(total), fb: "C'est la taille du point d'arrivée, pas le nombre de sauts." }
     ]),
-    solution2, { mode: "div-grouping", g: g, per: per });
+    solution2, { mode: "div-grouping",shape:"div-grouping", g: g, per: per });
 }, ["Partager également et compter des groupes égaux sont deux formes de division.", "Écris la division que le modèle montre, puis utilise la règle des signes."]);
 
 // 5. L2, 6.19: which context matches a given product.
@@ -2245,7 +2245,7 @@ E("u4-net-choose", 4, ["10.11"], 2, "gen", function(){
   var q=mcq("Quatre développements sont montrés, étiquetés A, B, C et D. Quel développement forme un "+names[target]+" une fois plié ?",
     {t:"Développement "+letter, fb:"Oui : ses formes plates sont exactement les faces d'un "+names[target]+"."}, opts,
     "Fais correspondre les formes plates aux faces d'un "+names[target]+". Un seul développement a les bonnes formes dans un arrangement qui se plie ensemble, et c'est le <b>développement "+letter+"</b>.",
-    {mode:target, letter:letter});
+    {mode:target,shape:(target), letter:letter});
   q.figure=svg;
   return q;
 }, ["Dresse la liste des faces dont l'objet nommé a besoin, puis vérifie chaque développement pour ces formes.", "Un cylindre a besoin de cercles, un prisme triangulaire a besoin de triangles, et un prisme rectangulaire a besoin seulement de rectangles."]);
@@ -2290,7 +2290,7 @@ E("u4-net-build-parts", 4, ["10.12"], 1, "gen", function(){
        {t:"3 triangles et 2 rectangles", fb:"Les comptes sont inversés : ce prisme a 2 extrémités et 3 côtés."},
        {t:"2 cercles et 3 rectangles", fb:"Les cercles appartiennent au développement d'un cylindre : ce prisme a des extrémités triangulaires."}],
       "Un prisme droit à base triangulaire a 2 extrémités triangulaires et 3 côtés rectangulaires, donc son développement a besoin de <b>2 triangles et 3 rectangles</b>.",
-      {mode:"tri-parts"}); q.figure=m8TriPrismLabSVG(at+" cm",bt+" cm",Lt+" cm"); return q;
+      {mode:"tri-parts",shape:"tri-parts"}); q.figure=m8TriPrismLabSVG(at+" cm",bt+" cm",Lt+" cm"); return q;
   }
   if(mode==="cyl"){
     var rc=ri(2,10), hc=ri(4,16);
@@ -2300,7 +2300,7 @@ E("u4-net-build-parts", 4, ["10.12"], 1, "gen", function(){
        {t:"1 cercle et 1 rectangle", fb:"Un cylindre a deux extrémités rondes, le dessus et le dessous : un seul cercle laisse une extrémité ouverte."},
        {t:"2 triangles et 1 rectangle", fb:"Les triangles appartiennent au développement d'un prisme : un cylindre a des extrémités rondes à la place."}],
       "Un cylindre droit a 2 extrémités circulaires et 1 côté courbé qui se déroule en un rectangle, donc son développement a besoin de <b>2 cercles et 1 rectangle</b>.",
-      {mode:"cyl-parts"}); q.figure=cylinderSVG(rc,hc,rc+" cm",hc+" cm"); return q;
+      {mode:"cyl-parts",shape:"cyl-parts"}); q.figure=cylinderSVG(rc,hc,rc+" cm",hc+" cm"); return q;
   }
   if(mode==="rect"){
     var lr=ri(4,15), wr=ri(3,12), hr=ri(2,10);
@@ -2310,7 +2310,7 @@ E("u4-net-build-parts", 4, ["10.12"], 1, "gen", function(){
        {t:"4 rectangles et 2 carrés de la même taille", fb:"Cet ensemble fonctionne seulement pour un prisme spécial : le développement complet est 6 rectangles en paires."},
        {t:"5 rectangles et 1 triangle", fb:"Un prisme rectangulaire n'a aucune face triangulaire."}],
       "Un prisme droit à base rectangulaire a 6 faces, et les faces opposées correspondent, donc son développement a besoin de <b>6 rectangles en 3 paires correspondantes</b>.",
-      {mode:"rect-parts"}); q.figure=rectangularPrismSVG(lr,wr,hr,lr+" cm",wr+" cm",hr+" cm"); return q;
+      {mode:"rect-parts",shape:"rect-parts"}); q.figure=rectangularPrismSVG(lr,wr,hr,lr+" cm",wr+" cm",hr+" cm"); return q;
   }
   if(mode==="incomplete-tri"){
     var L=ri(5,14);
@@ -2320,7 +2320,7 @@ E("u4-net-build-parts", 4, ["10.12"], 1, "gen", function(){
        {t:"1 triangle au milieu de la rangée", fb:"Un seul triangle forme une seule extrémité : le prisme a besoin d'une extrémité de chaque côté."},
        {t:"2 cercles correspondants, un de chaque côté de la rangée", fb:"Les cercles sont les extrémités d'un cylindre : ce prisme a des extrémités triangulaires."}],
       "Les 3 rectangles forment les côtés, donc il manque seulement les 2 extrémités. Les pièces à ajouter sont <b>2 triangles correspondants, un de chaque côté de la rangée</b>.",
-      {mode:"incomplete-tri", L:L}); q.figure=m8NetPlainSVG("inctri",null); return q;
+      {mode:"incomplete-tri",shape:"incomplete-tri", L:L}); q.figure=m8NetPlainSVG("inctri",null); return q;
   }
   var r=ri(3,9);
   var q=mcq("Un développement inachevé pour un cylindre droit montre le long rectangle et un cercle de rayon "+r+" cm. Quelle pièce doit-on ajouter pour compléter le développement ?",
@@ -2329,7 +2329,7 @@ E("u4-net-build-parts", 4, ["10.12"], 1, "gen", function(){
      {t:"Un carré de côté "+r+" cm", fb:"Un carré ne peut pas fermer une extrémité ronde : la face manquante est un cercle."},
      {t:"Un deuxième rectangle de la même taille que le premier", fb:"Le côté courbé est déjà complet : la pièce manquante est l'autre extrémité."}],
     "Un cylindre a deux extrémités circulaires correspondantes, et il en manque encore une. La pièce à ajouter est <b>un deuxième cercle de rayon "+r+" cm</b>.",
-    {mode:"incomplete-cyl", r:r}); q.figure=m8NetPlainSVG("inccyl",r+" cm"); return q;
+    {mode:"incomplete-cyl",shape:"incomplete-cyl", r:r}); q.figure=m8NetPlainSVG("inccyl",r+" cm"); return q;
 }, ["Compte les faces de l'objet fini, puis fais correspondre les pièces plates à ces faces.", "Nomme d'abord les extrémités de l'objet, puis compte les côtés qui les joignent."]);
 
 E("u4-sa-rect-prism", 4, ["9.4"], 2, "gen", function(){
@@ -2371,13 +2371,13 @@ E("u4-sa-problem-wrap", 4, ["9.5"], 2, "gen", function(){
     var cans=Math.ceil(sa/cover-0.0000001);
     var q=numq("Une boîte de rangement en forme de prisme droit à base rectangulaire mesure "+l+" m de long, "+w+" m de large et "+h+" m de haut. Elle est peinte sur toutes ses faces extérieures. Un pot de peinture couvre "+cover+" mètres carrés. Combien de pots de peinture sont nécessaires ?", cans, 0.01,
       "Trouve d'abord l'aire totale : les trois faces de la boîte ont des aires de "+fmtD(l*w)+", "+fmtD(l*h)+" et "+fmtD(w*h)+", et chaque face a une face opposée identique : \\[ \\begin{aligned} AT &= 2("+fmtD(l*w)+") + 2("+fmtD(l*h)+") + 2("+fmtD(w*h)+") \\\\ &= "+sa+" \\end{aligned} \\] Puis \\("+sa+" \\div "+cover+" \\approx "+fmtD(u4r2(sa/cover))+"\\), et on ne peut pas acheter un pot partiel. Le nombre de pots nécessaires est <b>"+cans+"</b>.",
-      {mode:"paint-cans", l:l, w:w, h:h, cover:cover}); q.figure=m8BoxLabSVG(l+" m",w+" m",h+" m",false); return q;
+      {mode:"paint-cans",shape:"paint-cans", l:l, w:w, h:h, cover:cover}); q.figure=m8BoxLabSVG(l+" m",w+" m",h+" m",false); return q;
   }
   var l2=ri(20,60)/2, w2=ri(16,44)/2, h2=ri(12,36)/2;
   var sa2=2*(l2*w2+l2*h2+w2*h2);
   var q=numq("Une boîte-cadeau en forme de prisme droit à base rectangulaire mesure "+fmtD(l2)+" cm de long, "+fmtD(w2)+" cm de large et "+fmtD(h2)+" cm de haut. Le papier d'emballage couvre toutes les faces sans chevauchement. Combien de centimètres carrés de papier sont nécessaires ?", sa2, 0.01,
     "Le papier doit couvrir toute la surface de la boîte : ses trois faces ont des aires de "+fmtD(l2*w2)+", "+fmtD(l2*h2)+" et "+fmtD(w2*h2)+", et chaque face a une face opposée identique : \\[ \\begin{aligned} AT &= 2("+fmtD(l2*w2)+") + 2("+fmtD(l2*h2)+") + 2("+fmtD(w2*h2)+") \\\\ &= "+fmtD(sa2)+" \\end{aligned} \\] Le papier nécessaire est <b>"+fmtD(sa2)+" cm\\(^{2}\\)</b>.",
-    {mode:"wrap-paper", l:l2, w:w2, h:h2}); q.figure=m8BoxLabSVG(fmtD(l2)+" cm",fmtD(w2)+" cm",fmtD(h2)+" cm",false); return q;
+    {mode:"wrap-paper",shape:"wrap-paper", l:l2, w:w2, h:h2}); q.figure=m8BoxLabSVG(fmtD(l2)+" cm",fmtD(w2)+" cm",fmtD(h2)+" cm",false); return q;
 }, ["Calcule l'aire totale avant d'utiliser la surface couverte ou de finir le problème.", "Divise l'aire totale par la surface couverte par pot et arrondis vers le haut, car on ne peut pas acheter un pot partiel."]);
 
 E("u4-vol-rect-prism", 4, ["9.11"], 1, "gen", function(){
@@ -2719,7 +2719,7 @@ E("u4-net-draw-dims", 4, ["10.11"], 2, "gen", function(){
     var q=mcq("Priya dessine un développement pour un cylindre droit de rayon "+r+" cm et de hauteur "+h+" cm. Dans le développement, le côté courbé est dessiné comme un rectangle. Utilise \\(\\pi = 3,14\\). Quelles sont la longueur et la largeur de ce rectangle ?",
       {t:key, fb:"Oui : la longueur s'enroule une fois autour du cercle, donc c'est la circonférence, et la largeur est la hauteur."}, opts,
       "Le rectangle s'enroule une fois autour du côté courbé, donc sa longueur est la circonférence de l'extrémité circulaire : \\[ \\begin{aligned} C &= 2 \\times 3,14 \\times "+r+" \\\\ &= "+fmtD(C)+" \\end{aligned} \\] Sa largeur est la hauteur du cylindre. Le rectangle mesure <b>longueur "+fmtD(C)+" cm, largeur "+h+" cm</b>.",
-      {mode:"draw-cyl", r:r, h:h}); q.figure=cylinderSVG(r,h,r+" cm",h+" cm"); return q;
+      {mode:"draw-cyl",shape:"draw-cyl", r:r, h:h}); q.figure=cylinderSVG(r,h,r+" cm",h+" cm"); return q;
   }
   var tr=pick([[3,4,5],[5,12,13],[6,8,10],[8,15,17],[9,12,15],[12,16,20]]);
   var a=tr[0], b=tr[1], c=tr[2], L=ri(4,16);
@@ -2729,7 +2729,7 @@ E("u4-net-draw-dims", 4, ["10.11"], 2, "gen", function(){
   var q=mcq("Liam dessine un développement pour un prisme droit à base triangulaire. Les extrémités triangulaires ont des côtés de "+a+" cm, "+b+" cm et "+c+" cm, et le prisme mesure "+L+" cm de long. Dans son développement, les 3 rectangles sont dessinés en une rangée, joints le long de leurs longs bords. Quelle est la largeur totale de la rangée, en centimètres ?",
     {t:String(key), fb:"Oui : les largeurs des trois rectangles sont les trois longueurs de côtés de l'extrémité triangulaire."}, opts,
     "Chaque rectangle de la rangée a la largeur d'un côté de l'extrémité triangulaire, et les trois côtés apparaissent dans la rangée : \\[ "+a+" + "+b+" + "+c+" = "+key+" \\] La largeur totale de la rangée est <b>"+key+" cm</b>.",
-    {mode:"draw-tri", a:a, b:b, c:c, L:L}); q.figure=m8NetPlainSVG("tri",null); return q;
+    {mode:"draw-tri",shape:"draw-tri", a:a, b:b, c:c, L:L}); q.figure=m8NetPlainSVG("tri",null); return q;
 }, ["Pense à la mesure du solide à laquelle chaque partie du développement doit correspondre.", "Pour un cylindre, le rectangle s'enroule autour de l'extrémité circulaire; pour un prisme triangulaire, la rangée de rectangles correspond aux côtés de l'extrémité triangulaire."]);
 
 // 28. L2, 10.12, gen: trouver la taille de la pièce encore nécessaire pour compléter un développement.
@@ -2751,7 +2751,7 @@ E("u4-net-missing-dims", 4, ["10.12"], 2, "gen", function(){
     var q=mcq("On découpe un développement pour un cylindre droit. Le rectangle est déjà découpé : il mesure "+fmtD(Cl)+" cm de long et "+h+" cm de haut. Un cercle est déjà découpé, et le deuxième cercle doit encore être dessiné avec le bon rayon. Utilise \\(\\pi = 3,14\\). Quel rayon le deuxième cercle doit-il avoir, en centimètres ?",
       {t:String(r), fb:"Oui : les deux cercles d'un cylindre correspondent, et la longueur du rectangle fixe leur taille."}, opts,
       "La longueur du rectangle s'enroule exactement une fois autour du cercle, donc elle est égale à la circonférence : \\[ \\begin{aligned} 2 \\times 3,14 \\times r &= "+fmtD(Cl)+" \\\\ r &= "+fmtD(Cl)+" \\div 6,28 \\\\ &= "+r+" \\end{aligned} \\] Le rayon doit être de <b>"+r+" cm</b>.",
-      {mode:"missing-cyl", r:r, h:h}); q.figure=m8NetPlainSVG("inccyl",null); return q;
+      {mode:"missing-cyl",shape:"missing-cyl", r:r, h:h}); q.figure=m8NetPlainSVG("inccyl",null); return q;
   }
   var l=ri(6,14), w=ri(3,11), h=ri(2,9), tries=0;
   while((w===l||h===l||h===w)&&tries<60){ l=ri(6,14); w=ri(3,11); h=ri(2,9); tries++; }
@@ -2764,7 +2764,7 @@ E("u4-net-missing-dims", 4, ["10.12"], 2, "gen", function(){
   var q=mcq("Le diagramme montre un développement pour un prisme droit à base rectangulaire qui mesure "+l+" cm de long, "+w+" cm de large et "+h+" cm de haut. Une face, montrée en pointillés, manque encore au développement. La face manquante est opposée à la face ombrée, et la face ombrée mesure "+l+" cm par "+w+" cm. Quelles sont les mesures de la face manquante ?",
     {t:key, fb:"Oui : les faces opposées d'un prisme rectangulaire sont identiques."}, opts,
     "Les faces opposées d'un prisme droit à base rectangulaire sont identiques. La face manquante est située en face de la face ombrée, donc elle a les mêmes mesures que la face ombrée : <b>"+l+" cm par "+w+" cm</b>.",
-    {mode:"missing-rect", l:l, w:w, h:h}); q.figure=u4missNetSVG(); return q;
+    {mode:"missing-rect",shape:"missing-rect", l:l, w:w, h:h}); q.figure=u4missNetSVG(); return q;
 }, ["La pièce qui manque est déterminée par les pièces déjà là : fais-la correspondre à la face à laquelle elle doit s'ajuster.", "Pour un cylindre, la longueur du rectangle est la circonférence du cercle manquant; pour un prisme, une face manquante correspond à la face qui lui est opposée."]);
 
 /* ----- bank-u5.js ----- */
@@ -2978,7 +2978,7 @@ E("u5-percent-convert", 5, ["3.5"], 1, "gen", function () {
     ];
     var ds = u5pick3(fmtD(dec, 4), cands);
     var sol = "Un pourcentage veut dire sur 100, donc divise par 100 : \\[ \\begin{aligned} " + it.s + " \\% &= " + it.s + " \\div 100 \\\\ &= " + fmtD(dec, 4) + " \\end{aligned} \\] Donc \\(" + it.s + " \\%\\) sous forme décimale est <b>" + fmtD(dec, 4) + "</b>.";
-    return mcq("Exprime \\(" + it.s + " \\%\\) sous forme décimale.", { t: fmtD(dec, 4), fb: "Exact : diviser le pourcentage par 100 donne le nombre décimal." }, ds, sol, { mode: "pct-dec", p: it.s });
+    return mcq("Exprime \\(" + it.s + " \\%\\) sous forme décimale.", { t: fmtD(dec, 4), fb: "Exact : diviser le pourcentage par 100 donne le nombre décimal." }, ds, sol, { mode: "pct-dec",shape:"pct-dec", p: it.s });
   }
   var fn = it.pn, fd = it.pd * 100, g = u5gcd(fn, fd); fn /= g; fd /= g;
   var fracTex = fd === 1 ? fmtD(fn, 0) : FR(fn, fd);
@@ -2992,7 +2992,7 @@ E("u5-percent-convert", 5, ["3.5"], 1, "gen", function () {
   // reduce candidate fractions for display where they are unreduced by design; keep as written except flip candidate
   var ds2 = u5pick3(corr, cands2);
   var sol2 = "Écris le pourcentage comme une fraction sur 100, puis réduis : \\[ \\begin{aligned} " + it.s + " \\% &= " + FR(it.pn, it.pd * 100) + " \\\\ &= " + fracTex + " \\end{aligned} \\] Donc \\(" + it.s + " \\%\\) sous forme de fraction irréductible est <b>" + corr + "</b>.";
-  return mcq("Exprime \\(" + it.s + " \\%\\) sous forme de fraction irréductible.", { t: corr, fb: "Exact : le pourcentage devient une fraction sur 100, réduite à sa forme irréductible." }, ds2, sol2, { mode: "pct-frac", p: it.s });
+  return mcq("Exprime \\(" + it.s + " \\%\\) sous forme de fraction irréductible.", { t: corr, fb: "Exact : le pourcentage devient une fraction sur 100, réduite à sa forme irréductible." }, ds2, sol2, { mode: "pct-frac",shape:"pct-frac", p: it.s });
 }, ["Un pourcentage veut dire sur 100, donc chaque conversion part des centièmes.", "Écris d'abord le pourcentage sur 100, puis change-le en nombre décimal ou réduis la fraction."]);
 
 // 3. L1, 3.6: express a decimal in percent or fractional form.
@@ -3008,7 +3008,7 @@ E("u5-decimal-convert", 5, ["3.6"], 1, "gen", function () {
     ];
     var ds = u5pick3(fmtD(pct, 2) + " %", cands);
     var sol = "Multiplie par 100 pour changer un nombre décimal en pourcentage : \\[ \\begin{aligned} " + fmtD(v, 3) + " \\times 100 &= " + fmtD(pct, 2) + " \\end{aligned} \\] Donc \\(" + fmtD(v, 3) + "\\) en pourcentage est <b>" + fmtD(pct, 2) + " %</b>.";
-    return mcq("Exprime \\(" + fmtD(v, 3) + "\\) en pourcentage.", { t: fmtD(pct, 2) + " %", fb: "Exact : multiplier le nombre décimal par 100 donne le pourcentage." }, ds, sol, { mode: "dec-pct", v: v });
+    return mcq("Exprime \\(" + fmtD(v, 3) + "\\) en pourcentage.", { t: fmtD(pct, 2) + " %", fb: "Exact : multiplier le nombre décimal par 100 donne le pourcentage." }, ds, sol, { mode: "dec-pct",shape:"dec-pct", v: v });
   }
   var den0 = pick([10, 100, 1000]), num0 = ri(1, den0 * 2), attD = 0;
   while (num0 === den0 && attD < 60) { num0 = ri(1, den0 * 2); attD++; }
@@ -3024,7 +3024,7 @@ E("u5-decimal-convert", 5, ["3.6"], 1, "gen", function () {
   ];
   var ds2b = u5pick3(corr2, cands2);
   var sol2 = "Écris le nombre décimal sur sa valeur de position, puis réduis : \\[ \\begin{aligned} " + fmtD(vv, decPlaces) + " &= " + FR(num0, den0) + " \\\\ &= " + fracTex2 + " \\end{aligned} \\] Donc \\(" + fmtD(vv, decPlaces) + "\\) sous forme de fraction irréductible est <b>" + corr2 + "</b>.";
-  return mcq("Exprime \\(" + fmtD(vv, decPlaces) + "\\) sous forme de fraction irréductible.", { t: corr2, fb: "Exact : le nombre décimal est écrit sur sa valeur de position, puis réduit." }, ds2b, sol2, { mode: "dec-frac", v: vv });
+  return mcq("Exprime \\(" + fmtD(vv, decPlaces) + "\\) sous forme de fraction irréductible.", { t: corr2, fb: "Exact : le nombre décimal est écrit sur sa valeur de position, puis réduit." }, ds2b, sol2, { mode: "dec-frac",shape:"dec-frac", v: vv });
 }, ["Un nombre décimal et un pourcentage diffèrent par un facteur de 100, et une fraction décimale utilise sa valeur de position comme dénominateur.", "Nomme d'abord la valeur de position du dernier chiffre décimal ; elle donne le dénominateur."]);
 
 // 4. L1, 3.7: express a fraction in decimal or percent form.
@@ -3049,7 +3049,7 @@ E("u5-fraction-convert", 5, ["3.7"], 1, "gen", function () {
     ];
     var ds = u5pick3(fmtD(val, 3), cands);
     var sol = "Une fraction veut dire le numérateur divisé par le dénominateur : \\[ \\begin{aligned} " + FR(n, d) + " &= " + n + " \\div " + d + " \\\\ &= " + fmtD(val, 3) + " \\end{aligned} \\] Donc la forme décimale est <b>" + fmtD(val, 3) + "</b>.";
-    return mcq("Exprime \\(" + FR(n, d) + "\\) sous forme décimale.", { t: fmtD(val, 3), fb: "Exact : diviser le numérateur par le dénominateur donne le nombre décimal." }, ds, sol, { mode: "frac-dec", n: n, d: d });
+    return mcq("Exprime \\(" + FR(n, d) + "\\) sous forme décimale.", { t: fmtD(val, 3), fb: "Exact : diviser le numérateur par le dénominateur donne le nombre décimal." }, ds, sol, { mode: "frac-dec",shape:"frac-dec", n: n, d: d });
   }
   var dpV2 = (fmtD(val, 3).split(",")[1] || "").length;
   var dpP2 = (fmtD(pct, 2).split(",")[1] || "").length;
@@ -3062,7 +3062,7 @@ E("u5-fraction-convert", 5, ["3.7"], 1, "gen", function () {
   ];
   var ds2 = u5pick3(fmtD(pct, 2) + " %", cands2);
   var sol2 = "Divise d'abord, puis multiplie par 100 pour un pourcentage : \\[ \\begin{aligned} " + FR(n, d) + " &= " + fmtD(val, 3) + " \\\\ " + fmtD(val, 3) + " \\times 100 &= " + fmtD(pct, 2) + " \\end{aligned} \\] Donc la forme en pourcentage est <b>" + fmtD(pct, 2) + " %</b>.";
-  return mcq("Exprime \\(" + FR(n, d) + "\\) en pourcentage.", { t: fmtD(pct, 2) + " %", fb: "Exact : la fraction est divisée, puis multipliée par 100." }, ds2, sol2, { mode: "frac-pct", n: n, d: d });
+  return mcq("Exprime \\(" + FR(n, d) + "\\) en pourcentage.", { t: fmtD(pct, 2) + " %", fb: "Exact : la fraction est divisée, puis multipliée par 100." }, ds2, sol2, { mode: "frac-pct",shape:"frac-pct", n: n, d: d });
 }, ["Une barre de fraction veut dire une division : numérateur divisé par dénominateur.", "Divise d'abord le numérateur par le dénominateur, puis décide si un pourcentage est aussi demandé."]);
 
 // 5. L1, 3.8: express a two-term ratio from a context.
@@ -3469,7 +3469,7 @@ E("u5-ratio-problem-solve", 5, ["6.28"], 2, "gen", function () {
     ];
     var prompt = pick(ctxs);
     var sol = "Chaque partie du rapport représente la même quantité d'échelle : \\[ \\begin{aligned} \\text{facteur} &= " + given + " \\div " + a + " = " + s + " \\\\ \\text{deuxième quantité} &= " + b + " \\times " + s + " = " + ans + " \\end{aligned} \\] Donc la deuxième quantité est <b>" + ans + "</b>.";
-    return numq(prompt, ans, 0.01, sol, { mode: "ratio-scale", a: a, b: b });
+    return numq(prompt, ans, 0.01, sol, { mode: "ratio-scale",shape:"ratio-scale", a: a, b: b });
   }
   var pairs2 = [[3, 2], [5, 3], [4, 3], [7, 5], [3, 5], [5, 2]];
   var pr2 = pick(pairs2), a2 = pr2[0], b2 = pr2[1], s2 = ri(2, 8), tot = (a2 + b2) * s2, ans2 = a2 * s2;
@@ -3480,7 +3480,7 @@ E("u5-ratio-problem-solve", 5, ["6.28"], 2, "gen", function () {
   ];
   var prompt2 = pick(ctxs2);
   var sol2 = "Additionne les parties du rapport pour trouver la valeur d'une partie, puis prends la première part : \\[ \\begin{aligned} \\text{une partie} &= " + tot + " \\div " + (a2 + b2) + " = " + s2 + " \\\\ \\text{première part} &= " + a2 + " \\times " + s2 + " = " + ans2 + " \\end{aligned} \\] Donc la première part est <b>" + ans2 + "</b>.";
-  return numq(prompt2, ans2, 0.01, sol2, { mode: "ratio-share", a: a2, b: b2 });
+  return numq(prompt2, ans2, 0.01, sol2, { mode: "ratio-share",shape:"ratio-share", a: a2, b: b2 });
 }, ["Trouve d'abord la valeur d'une partie du rapport. Chaque partie du rapport a cette même valeur.", "Trouve d'abord le facteur ou la valeur d'une partie à partir de la quantité donnée."]);
 
 // 21. L2, 3.17: identify and describe a rate from a real-life example.
@@ -3598,17 +3598,17 @@ E("u5-rate-problem-solve", 5, ["6.29"], 2, "gen", function () {
     var u = ri(12, 28), h1 = ri(3, 9), h2 = ri(10, 20); if (h2 === h1) h2 += 3;
     var earned = u * h1, ans = u * h2;
     var sol = "Trouve d'abord le taux unitaire, puis utilise-le pour le nouveau temps : \\[ \\begin{aligned} \\text{taux unitaire} &= " + earned + " \\div " + h1 + " = " + u + " \\text{ dollars par heure} \\\\ \\text{nouveau gain} &= " + u + " \\times " + h2 + " = " + ans + " \\end{aligned} \\] Donc le gain est <b>" + ans + " $</b>.";
-    return numq("Sam a gagné " + earned + " $ pour " + h1 + " h de travail à un taux constant. Au même taux, combien Sam gagnera-t-il pour " + h2 + " h de travail, en dollars ?", ans, 0.01, sol, { mode: "rate-earn", u: u });
+    return numq("Sam a gagné " + earned + " $ pour " + h1 + " h de travail à un taux constant. Au même taux, combien Sam gagnera-t-il pour " + h2 + " h de travail, en dollars ?", ans, 0.01, sol, { mode: "rate-earn",shape:"amount from rate", u: u });
   }
   if (mode === 1) {
     var sp = pick([40, 50, 60, 70, 80, 90, 100]), t1 = ri(2, 5), D = sp * ri(3, 7), ansT = D / sp;
     var dist1 = sp * t1;
     var sol2 = "La vitesse est le taux unitaire, et le temps est la distance divisée par ce taux : \\[ \\begin{aligned} \\text{temps} &= " + D + " \\div " + sp + " = " + ansT + " \\text{ h} \\end{aligned} \\] Donc le trajet prend <b>" + ansT + " h</b>.";
-    return numq("Un autobus roule à une vitesse constante. Il parcourt " + dist1 + " km en " + t1 + " h. À la même vitesse, combien d'heures faudra-t-il pour parcourir " + D + " km ?", ansT, 0.01, sol2, { mode: "rate-speed", sp: sp });
+    return numq("Un autobus roule à une vitesse constante. Il parcourt " + dist1 + " km en " + t1 + " h. À la même vitesse, combien d'heures faudra-t-il pour parcourir " + D + " km ?", ansT, 0.01, sol2, { mode: "rate-speed",shape:"time from rate", sp: sp });
   }
   var u3 = ri(3, 12), m1 = ri(2, 8), m2 = ri(9, 20), vol = u3 * m1, ans3 = u3 * m2;
   var sol3 = "Trouve d'abord le débit par minute, puis multiplie par le nouveau temps : \\[ \\begin{aligned} \\text{taux unitaire} &= " + vol + " \\div " + m1 + " = " + u3 + " \\text{ L par min} \\\\ \\text{nouveau volume} &= " + u3 + " \\times " + m2 + " = " + ans3 + " \\end{aligned} \\] Donc le volume est <b>" + ans3 + " L</b>.";
-  return numq("Un tuyau fournit " + vol + " L d'eau en " + m1 + " min à un taux constant. Au même taux, combien de litres fournira-t-il en " + m2 + " min ?", ans3, 0.01, sol3, { mode: "rate-flow", u: u3 });
+  return numq("Un tuyau fournit " + vol + " L d'eau en " + m1 + " min à un taux constant. Au même taux, combien de litres fournira-t-il en " + m2 + " min ?", ans3, 0.01, sol3, { mode: "rate-flow",shape:"amount from rate", u: u3 });
 }, ["Chaque problème de taux commence par le taux unitaire : la quantité pour une unité de la deuxième quantité.", "Divise d'abord pour obtenir la quantité par heure, par kilomètre ou par minute dans le problème."]);
 
 // 25. L3, 6.1, CR 3: percent increase or decrease.
@@ -3648,7 +3648,7 @@ E("u5-successive-percents", 5, ["6.2"], 2, "gen", function () {
     var ds = u5pick3(fmtDF(fin, 2), cands);
     var mid = u5r2(P * (1 - d1 / 100));
     var sol = "Chaque réduction agit sur le prix laissé par l'étape précédente : \\[ \\begin{aligned} \\text{après la première réduction} &= " + fmtDF(P, 2) + " \\times " + fmtD(1 - d1 / 100, 2) + " = " + fmtDF(mid, 2) + " \\\\ \\text{prix final} &= " + fmtDF(mid, 2) + " \\times " + fmtD(1 - d2 / 100, 2) + " = " + fmtDF(fin, 2) + " \\end{aligned} \\] Donc le prix final est <b>" + fmtDF(fin, 2) + " $</b>.";
-    return mcq("Un vélo coûte " + fmtDF(P, 2) + " $. Il est d'abord réduit de " + d1 + " %, puis le prix de solde est réduit d'un autre " + d2 + " % à la caisse. Quel est le prix final, en dollars ?", { t: fmtDF(fin, 2), fb: "Exact : la deuxième réduction est retirée du prix réduit, étape par étape." }, ds, sol, { mode: "two-discounts", p: P, d1: d1, d2: d2 });
+    return mcq("Un vélo coûte " + fmtDF(P, 2) + " $. Il est d'abord réduit de " + d1 + " %, puis le prix de solde est réduit d'un autre " + d2 + " % à la caisse. Quel est le prix final, en dollars ?", { t: fmtDF(fin, 2), fb: "Exact : la deuxième réduction est retirée du prix réduit, étape par étape." }, ds, sol, { mode: "two-discounts",shape:"two-discounts", p: P, d1: d1, d2: d2 });
   }
   var P2 = pick([100, 150, 200, 250, 300, 400]), r = pick([10, 15, 20, 25, 30]);
   var fin2 = u5r2(P2 * (1 - r / 100) * (1 + r / 100));
@@ -3660,7 +3660,7 @@ E("u5-successive-percents", 5, ["6.2"], 2, "gen", function () {
   var ds2 = u5pick3(fmtDF(fin2, 2), cands2);
   var mid2 = u5r2(P2 * (1 - r / 100));
   var sol2 = "Le pourcentage de taxe agit sur le prix de solde, qui est plus petit que le prix complet : \\[ \\begin{aligned} \\text{prix de solde} &= " + fmtDF(P2, 2) + " \\times " + fmtD(1 - r / 100, 2) + " = " + fmtDF(mid2, 2) + " \\\\ \\text{prix final} &= " + fmtDF(mid2, 2) + " \\times " + fmtD(1 + r / 100, 2) + " = " + fmtDF(fin2, 2) + " \\end{aligned} \\] Donc le prix final est <b>" + fmtDF(fin2, 2) + " $</b>, pas le prix complet.";
-  return mcq("Un manteau coûte " + fmtDF(P2, 2) + " $. Il est réduit de " + r + " %, puis une taxe de " + r + " % est ajoutée au prix de solde. Quel est le prix final, en dollars ?", { t: fmtDF(fin2, 2), fb: "Exact : la taxe est ajoutée au prix réduit, donc elle ajoute moins que ce que la réduction a retiré." }, ds2, sol2, { mode: "discount-tax-equal", p: P2, r: r });
+  return mcq("Un manteau coûte " + fmtDF(P2, 2) + " $. Il est réduit de " + r + " %, puis une taxe de " + r + " % est ajoutée au prix de solde. Quel est le prix final, en dollars ?", { t: fmtDF(fin2, 2), fb: "Exact : la taxe est ajoutée au prix réduit, donc elle ajoute moins que ce que la réduction a retiré." }, ds2, sol2, { mode: "discount-tax-equal",shape:"discount-tax-equal", p: P2, r: r });
 }, ["Les pourcentages successifs n'agissent jamais sur le même montant de départ. Chacun agit sur le montant laissé par l'étape précédente.", "Calcule d'abord le montant après le premier changement de pourcentage, et utilise-le comme nouveau montant de départ."]);
 
 // 27. L3, 6.3, CR 2: percent of a percent applied to a quantity.
@@ -3691,18 +3691,18 @@ E("u5-ratio-problem-advanced", 5, ["6.28"], 2, "gen", function () {
     var trip = pick([[2, 3, 4], [3, 2, 5], [4, 3, 2], [5, 3, 2], [2, 5, 3], [3, 4, 5]]);
     var a = trip[0], b = trip[1], c = trip[2], s = ri(3, 12), tot = (a + b + c) * s, ans = b * s;
     var sol = "Additionne les trois parties pour obtenir la valeur d'une partie, puis prends la part du milieu : \\[ \\begin{aligned} \\text{une partie} &= " + tot + " \\div " + (a + b + c) + " = " + s + " \\\\ \\text{part du milieu} &= " + b + " \\times " + s + " = " + ans + " \\end{aligned} \\] Donc la part du milieu est <b>" + ans + "</b>.";
-    return numq("Des jetons de prix sont partagés entre trois joueurs selon le rapport " + a + ":" + b + ":" + c + ". Il y a " + tot + " jetons en tout. Combien de jetons le deuxième joueur reçoit-il ?", ans, 0.01, sol, { mode: "ratio-three-total", a: a, b: b, c: c });
+    return numq("Des jetons de prix sont partagés entre trois joueurs selon le rapport " + a + ":" + b + ":" + c + ". Il y a " + tot + " jetons en tout. Combien de jetons le deuxième joueur reçoit-il ?", ans, 0.01, sol, { mode: "ratio-three-total",shape:"ratio-three-total", a: a, b: b, c: c });
   }
   if (mode === 1) {
     var pr = pick([[5, 3], [7, 4], [9, 5], [8, 3], [7, 2], [5, 2]]);
     var a2 = pr[0], b2 = pr[1], s2 = ri(2, 9), diff = (a2 - b2) * s2, ans2 = (a2 + b2) * s2;
     var sol2 = "La différence des parties donne la valeur d'une partie : \\[ \\begin{aligned} \\text{une partie} &= " + diff + " \\div " + (a2 - b2) + " = " + s2 + " \\\\ \\text{total} &= " + (a2 + b2) + " \\times " + s2 + " = " + ans2 + " \\end{aligned} \\] Donc la longueur totale est <b>" + ans2 + " cm</b>.";
-    return numq("Une planche est coupée en deux morceaux selon le rapport " + a2 + ":" + b2 + ". Le morceau le plus long mesure " + diff + " cm de plus que le morceau le plus court. Quelle est la longueur totale de la planche, en centimètres ?", ans2, 0.01, sol2, { mode: "ratio-difference", a: a2, b: b2 });
+    return numq("Une planche est coupée en deux morceaux selon le rapport " + a2 + ":" + b2 + ". Le morceau le plus long mesure " + diff + " cm de plus que le morceau le plus court. Quelle est la longueur totale de la planche, en centimètres ?", ans2, 0.01, sol2, { mode: "ratio-difference",shape:"ratio-difference", a: a2, b: b2 });
   }
   var pr3 = pick([[2, 3], [3, 5], [4, 7], [5, 4], [3, 7], [2, 5]]);
   var a3 = pr3[0], b3 = pr3[1], s3 = ri(3, 11), given = a3 * s3, ans3 = b3 * s3;
   var sol3 = "Les rapports équivalents gardent le même facteur sur les deux termes : \\[ \\begin{aligned} \\text{facteur} &= " + given + " \\div " + a3 + " = " + s3 + " \\\\ \\text{terme manquant} &= " + b3 + " \\times " + s3 + " = " + ans3 + " \\end{aligned} \\] Donc le terme manquant est <b>" + ans3 + "</b>.";
-  return numq("Deux mélanges suivent le même rapport " + a3 + ":" + b3 + " de sable à ciment. Le deuxième mélange utilise " + given + " pelletées de sable. Combien de pelletées de ciment le deuxième mélange utilise-t-il ?", ans3, 0.01, sol3, { mode: "ratio-equivalent", a: a3, b: b3 });
+  return numq("Deux mélanges suivent le même rapport " + a3 + ":" + b3 + " de sable à ciment. Le deuxième mélange utilise " + given + " pelletées de sable. Combien de pelletées de ciment le deuxième mélange utilise-t-il ?", ans3, 0.01, sol3, { mode: "ratio-equivalent",shape:"ratio-equivalent", a: a3, b: b3 });
 }, ["Transforme l'information supplémentaire, un total, une différence ou un terme connu, en valeur d'une partie du rapport.", "Décide d'abord quelle combinaison des parties du rapport correspond à la quantité donnée dans le problème."]);
 
 // 29. L3, 6.29: compare unit rates, better buy.
@@ -4323,7 +4323,7 @@ E("u6-solve-one-step", 6, ["8.4"], 1, "gen", function () {
     var sol = "Utilise l'opération inverse des deux côtés : \\[ " + steps + " \\] Donc la solution est <b>\\(x = " + fmtD(solX) + "\\)</b>.";
     return mcq("Résous l'équation \\(" + eq + "\\). Quelle est la valeur de \\(x\\) ?",
       { t: corr, fb: "Exact. L'opération inverse isole x." }, ds, sol,
-      { mode: "solve-one-step", form: form, a: a, b: b });
+      { mode: "solve-one-step", form: form,shape:(form), a: a, b: b });
   }
   return mcq("Résous l'équation \\(3x = 12\\). Quelle est la valeur de \\(x\\) ?",
     { t: "4", fb: "Exact. Divise les deux côtés par 3." },
@@ -4481,7 +4481,7 @@ E("u6-visual-step", 6, ["8.2"], 1, "gen", function () {
       var sol = "Enlever " + fmtD(b) + " jetons libres des deux côtés garde la balance en équilibre : \\[ \\begin{aligned} " + fmtD(a) + "x + " + fmtD(b) + " &= " + fmtD(c) + " \\\\ " + fmtD(a) + "x &= " + fmtD(c) + " - " + fmtD(b) + " \\\\ " + fmtD(a) + "x &= " + fmtD(c - b) + " \\end{aligned} \\] Donc l'image après cette étape montre <b>" + corr + "</b>.";
       return mcq("Un modèle de balance montre " + fmtD(a) + " sacs fermés (chacun contient x jetons) et " + fmtD(b) + " jetons libres sur le plateau de gauche, en équilibre avec " + fmtD(c) + " jetons sur le plateau de droite. L'image suivante enlève " + fmtD(b) + " jetons libres de chaque plateau. Quelle équation l'image suivante montre-t-elle ?",
         { t: corr, fb: "Exact. Le même enlèvement des deux côtés donne " + fmtD(a) + "x = " + fmtD(c - b) + "." }, ds, sol,
-        { mode: "visual-remove", a: a, b: b });
+        { mode: "visual-remove",shape:"visual-remove", a: a, b: b });
     }
     var tot = a * x, per = x;
     var corrS = "\\(x = " + fmtD(x) + "\\)";
@@ -4494,12 +4494,12 @@ E("u6-visual-step", 6, ["8.2"], 1, "gen", function () {
     var solS = "Le modèle partage " + fmtD(tot) + " jetons en " + fmtD(a) + " groupes égaux, un groupe pour chaque sac : \\[ \\begin{aligned} x &= " + fmtD(tot) + " \\div " + fmtD(a) + " \\\\ x &= " + fmtD(x) + " \\end{aligned} \\] Donc l'image finale montre <b>" + corrS + "</b>.";
     return mcq("Un modèle de balance montre " + fmtD(a) + " sacs fermés (chacun contient x jetons) en équilibre avec " + fmtD(tot) + " jetons. L'image finale partage les jetons en " + fmtD(a) + " groupes égaux et associe un groupe à un sac. Quelle équation l'image finale montre-t-elle ?",
       { t: corrS, fb: "Exact. Chaque sac correspond à un groupe égal de " + fmtD(per) + " jetons." }, dsS, solS,
-      { mode: "visual-split", a: a, c: tot });
+      { mode: "visual-split",shape:"visual-split", a: a, c: tot });
   }
   return mcq("Un modèle de balance montre 3 sacs fermés (chacun contient x jetons) et 4 jetons libres sur le plateau de gauche, en équilibre avec 19 jetons sur le plateau de droite. L'image suivante enlève 4 jetons libres de chaque plateau. Quelle équation l'image suivante montre-t-elle ?",
     { t: "\\(3x = 15\\)", fb: "Exact. Le même enlèvement des deux côtés donne 3x = 15." },
     [{ t: "\\(3x + 4 = 15\\)", fb: "Cela enlève des jetons d'un seul côté." }, { t: "\\(3x = 23\\)", fb: "Cela ajoute des jetons au lieu de les enlever." }, { t: "\\(x = 15\\)", fb: "Les sacs sont encore fermés, donc le côté gauche est encore 3x." }],
-    "On enlève 4 des deux côtés : \\[ \\begin{aligned} 3x + 4 &= 19 \\\\ 3x &= 15 \\end{aligned} \\] Donc l'image montre <b>\\(3x = 15\\)</b>.", { mode: "visual-remove-fallback" });
+    "On enlève 4 des deux côtés : \\[ \\begin{aligned} 3x + 4 &= 19 \\\\ 3x &= 15 \\end{aligned} \\] Donc l'image montre <b>\\(3x = 15\\)</b>.", { mode: "visual-remove-fallback" ,shape:"visual-remove"});
 }, ["Une image de balance change l'équation seulement quand le même changement est fait des deux côtés.", "Associe chaque partie de l'image à un terme : les sacs sont les termes en x, les jetons libres sont les nombres."]);
 
 // 9. L2, 8.5, CR 3: solve a(x + b) = c using the distributive property.
@@ -5899,7 +5899,7 @@ E("u8-around-point-num", 8, ["10.4"], 1, "gen", function () {
     n = pair[0] === "hexagone" ? 6 : 4;
   }
   var fig = figSVG(120,120,u8RegPoly(60, 60, R, n || 6, rot),"Une tuile en polygone régulier",{fixed:true});
-  var q = numq(prompt, ans, 0, sol, { mode: "around-point-" + mode, n: n, k: k || 0 });
+  var q = numq(prompt, ans, 0, sol, { mode: "around-point-" + mode,shape:("around-point-" + mode), n: n, k: k || 0 });
   q.figure = fig;
   return q;
 }, ["Les angles autour d'un point totalisent exactement 360 degrés.", "Multiplie l'angle intérieur par le nombre de tuiles placées, puis compare avec 360."]);

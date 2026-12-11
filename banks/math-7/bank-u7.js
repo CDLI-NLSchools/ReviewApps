@@ -126,7 +126,7 @@ E("u7-median-mode",7,["11.6"],1,"gen",function(){
     var ds=cand.filter(function(v){return v!==correct;}).slice(0,3).map(function(v){return {t:v,fb:"Count how often each value appears. The mode is the value that appears most often."};});
     while(ds.length<3){var v=String(modeV+ds.length+3);ds.push({t:v,fb:"Count how often each value appears."});}
     return mcq("Data set: "+vals.join(", ")+". What is the mode?",{t:correct,fb:"Yes: "+modeV+" appears three times, more often than any other value."},ds,
-      "Count the frequency of each value. The value "+modeV+" appears 3 times, more than any other value. The mode is <b>"+modeV+"</b>.",{mode:"mode"});
+      "Count the frequency of each value. The value "+modeV+" appears 3 times, more than any other value. The mode is <b>"+modeV+"</b>.",{mode:"mode",shape:"mode"});
   }
   var n=pick([5,7]);vals=[];for(var i=0;i<n;i++)vals.push(ri(1,16));
   var med=u7median(vals);var srt=vals.slice().sort(function(a,b){return a-b;});
@@ -135,7 +135,7 @@ E("u7-median-mode",7,["11.6"],1,"gen",function(){
   while(ds2.length<3){var w=fmt(med+ds2.length+2);ds2.push({t:w,fb:"Order the values first, then take the middle one."});}
   ds2=precPair(fmt(med),ds2);
   return mcq("Data set: "+vals.join(", ")+". What is the median?",{t:fmt(med),fb:"Yes: ordered, the list is "+srt.join(", ")+", and the middle value is "+fmt(med)+"."},ds2,
-    "Order the values: "+srt.join(", ")+". With "+n+" values, the middle position holds <b>"+fmt(med)+"</b>.",{mode:"median"});
+    "Order the values: "+srt.join(", ")+". With "+n+" values, the middle position holds <b>"+fmt(med)+"</b>.",{mode:"median",shape:"median"});
 },["Order the values first for the median; count frequencies for the mode.","Start by rewriting the data set in increasing order."]);
 
 E("u7-range-basic",7,["11.7"],1,"gen",function(){
@@ -207,7 +207,7 @@ E("u7-bar-graph",7,["11.6","11.9"],1,"gen",function(){
     ds=u7numOpts(vals[i3],[vals[i3]+1,Math.max(vals[i3]-1,0),vals[(i3+1)%4]]).map(function(v){return {t:String(v),fb:"Find the "+labels[i3]+" bar and read the value at its top."};});
     prompt="The bar graph shows survey results. How many responses did "+labels[i3]+" get?";sol="The top of the "+labels[i3]+" bar sits at "+vals[i3]+". The answer is <b>"+vals[i3]+"</b>.";
   }
-  var q=mcq(prompt,{t:correct,fb:"Yes, that reading matches the bar graph."},ds,sol,{mode:mode});
+  var q=mcq(prompt,{t:correct,fb:"Yes, that reading matches the bar graph."},ds,sol,{mode:mode,shape:(mode)});
   q.figure=u7barSVG(labels,vals,"Responses");
   return q;
 },["Read each bar height from the top of the bar before you calculate.","Start by listing the value of every bar shown."]);
@@ -227,7 +227,7 @@ E("u7-line-graph",7,["11.9"],1,"gen",function(){
     ds=u7numOpts(vals[i3],[vals[i3]+2,Math.max(vals[i3]-2,0),vals[(i3+2)%5]]).map(function(v){return {t:String(v),fb:"Find "+days[i3]+" on the horizontal axis and read the point value above it."};});
     prompt="The line graph shows the daily high temperature for five days. What was the temperature on "+days[i3]+"?";sol="The point above "+days[i3]+" sits at "+vals[i3]+" degrees. The answer is <b>"+vals[i3]+" degrees</b>.";
   }
-  var q=mcq(prompt,{t:correct,fb:"Yes, that reading matches the line graph."},ds,sol,{mode:mode});
+  var q=mcq(prompt,{t:correct,fb:"Yes, that reading matches the line graph."},ds,sol,{mode:mode,shape:(mode)});
   q.figure=u7lineSVG(days,vals,"Degrees");
   return q;
 },["Each point on a line graph gives the value for that day.","Start by reading the two values you need straight off the graph."]);
@@ -299,15 +299,15 @@ E("u7-median-range-cr",7,["11.6","11.7"],1,"gen",function(){
   var mode=pick(["median6","median5","range"]);
   if(mode==="range"){var lo=ri(3,12),hi=lo+ri(5,16);var vals=[lo,hi];for(var i=0;i<4;i++)vals.push(ri(lo,hi));vals=shuffle(vals);
     return numq("Data set: "+vals.join(", ")+". What is the range?",hi-lo,0,
-      "The largest value is "+hi+" and the smallest is "+lo+". \\[ \\begin{aligned} \\text{range} &= "+hi+" - "+lo+" \\\\ &= "+(hi-lo)+" \\end{aligned} \\] The range is <b>"+(hi-lo)+"</b>.",{mode:"range"});
+      "The largest value is "+hi+" and the smallest is "+lo+". \\[ \\begin{aligned} \\text{range} &= "+hi+" - "+lo+" \\\\ &= "+(hi-lo)+" \\end{aligned} \\] The range is <b>"+(hi-lo)+"</b>.",{mode:"range",shape:"range"});
   }
   if(mode==="median5"){var v5=[];for(var a=0;a<5;a++)v5.push(ri(2,18));var s5=v5.slice().sort(function(x,y){return x-y;});var med5=s5[2];
     return numq("Data set: "+v5.join(", ")+". What is the median?",med5,0,
-      "Order the values: "+s5.join(", ")+". The middle value is <b>"+med5+"</b>.",{mode:"median5"});
+      "Order the values: "+s5.join(", ")+". The middle value is <b>"+med5+"</b>.",{mode:"median5",shape:"median5"});
   }
   var v6=[];for(var b=0;b<6;b++)v6.push(ri(2,20));var s6=v6.slice().sort(function(x,y){return x-y;});var med6=(s6[2]+s6[3])/2;
   return numq("Data set: "+v6.join(", ")+". What is the median?",med6,0.01,
-    "Order the values: "+s6.join(", ")+". With six values, average the two middle values. \\[ \\begin{aligned} \\text{median} &= \\frac{"+s6[2]+" + "+s6[3]+"}{2} \\\\ &= "+fmt(med6)+" \\end{aligned} \\] The median is <b>"+fmt(med6)+"</b>.",{mode:"median6"});
+    "Order the values: "+s6.join(", ")+". With six values, average the two middle values. \\[ \\begin{aligned} \\text{median} &= \\frac{"+s6[2]+" + "+s6[3]+"}{2} \\\\ &= "+fmt(med6)+" \\end{aligned} \\] The median is <b>"+fmt(med6)+"</b>.",{mode:"median6",shape:"median6"});
 },["Order the values before finding a median; the range needs only the two extremes.","Start by rewriting the data set in increasing order."]);
 
 E("u7-two-event-pct-cr",7,["12.4","12.5","12.7"],1,"gen",function(){
@@ -338,7 +338,7 @@ E("u7-sample-space",7,["12.3","12.4"],1,"gen",function(){
       var dsT=u7numOpts(total,[total+ncols,total-d,d+ncols]).map(function(v){return {t:String(v),fb:"Multiply the outcomes of one event by the outcomes of the other, or count every cell in the table."};});
       var qT=mcq("The table shows all outcomes when a "+(useSpin?"three-section spinner is spun":"coin is tossed")+" and a "+d+"-sided die is rolled. How many outcomes are in the sample space?",
         {t:String(total),fb:"Yes: "+d+" die results times "+ncols+" results from the other event gives "+total+"."},dsT,
-        "Multiply the outcomes of each event: \\("+d+" \\times "+ncols+" = "+total+"\\). The sample space has <b>"+total+"</b> outcomes.",{mode:"table"});
+        "Multiply the outcomes of each event: \\("+d+" \\times "+ncols+" = "+total+"\\). The sample space has <b>"+total+"</b> outcomes.",{mode:"table",shape:"table"});
       qT.figure=u7tableSVG("Die",colHead,rows);return qT;
     }
     if(ask==="dienum"){var target=ri(1,d);
@@ -347,7 +347,7 @@ E("u7-sample-space",7,["12.3","12.4"],1,"gen",function(){
       var dsD=u7numOpts(cnc,[cnc+1,ctot,d]).map(function(v){return {t:String(v),fb:"Find the row for that die number and count its cells, one for each result of the other event."};});
       var qD=mcq("The table shows all outcomes when a coin is tossed and a "+d+"-sided die is rolled. How many outcomes have die number "+target+"?",
         {t:String(cnc),fb:"Yes: die number "+target+" appears once with heads and once with tails."},dsD,
-        "The row for die number "+target+" holds one cell for heads and one for tails. The answer is <b>"+cnc+"</b> outcomes.",{mode:"table"});
+        "The row for die number "+target+" holds one cell for heads and one for tails. The answer is <b>"+cnc+"</b> outcomes.",{mode:"table",shape:"table"});
       qD.figure=u7tableSVG("Die",chead,crows);return qD;
     }
     var k=ri(1,d);var face=pick(["H","T"]);
@@ -356,7 +356,7 @@ E("u7-sample-space",7,["12.3","12.4"],1,"gen",function(){
     var dsS=u7numOpts(1,[2,d,ctot]).map(function(v){return {t:String(v),fb:"A single exact combination appears exactly once in a complete outcome table."};});
     var qS=mcq("The table shows all outcomes when a coin is tossed and a "+d+"-sided die is rolled. How many outcomes are exactly "+face+k+" (coin result "+face+", die number "+k+")?",
       {t:"1",fb:"Yes: that exact combination fills exactly one cell of the table."},dsS,
-      "Each cell of the table is one exact combination, and "+face+k+" fills one cell. The answer is <b>1</b>.",{mode:"table"});
+      "Each cell of the table is one exact combination, and "+face+k+" fills one cell. The answer is <b>1</b>.",{mode:"table",shape:"table"});
     qS.figure=u7tableSVG("Die",chead,crows);return qS;
   }
   var devA=[["coin",2],["three-section spinner",3],["four-section spinner",4],["five-section spinner",5],["six-sided die",6],["eight-sided die",8]];
@@ -368,12 +368,12 @@ E("u7-sample-space",7,["12.3","12.4"],1,"gen",function(){
     var dsF=u7numOpts(A[1],[B[1],tot,A[1]+B[1]]).map(function(v){return {t:String(v),fb:"Fix the named result for the second event; the first event can still show any of its outcomes."};});
     return mcq("A "+A[0]+" is used together with a "+B[0]+". In the combined sample space, how many outcomes show one specified result on the "+B[0]+" (with any result on the "+A[0]+")?",
       {t:String(A[1]),fb:"Yes: the second event is fixed, and the "+A[0]+" can show any of its "+A[1]+" outcomes."},dsF,
-      "With the second event fixed at one result, the first event still has "+A[1]+" possible results. The answer is <b>"+A[1]+"</b> outcomes.",{mode:"favcount"});
+      "With the second event fixed at one result, the first event still has "+A[1]+" possible results. The answer is <b>"+A[1]+"</b> outcomes.",{mode:"favcount",shape:"favcount"});
   }
   var ds3=u7numOpts(tot,[A[1]+B[1],tot+4,Math.max(tot-2,2),tot*2]).map(function(v){return {t:String(v),fb:"For independent events, multiply the number of outcomes of each event."};});
   return mcq("A "+A[0]+" is used together with a "+B[0]+". How many outcomes are in the combined sample space?",
     {t:String(tot),fb:"Yes: "+A[1]+" outcomes times "+B[1]+" outcomes gives "+tot+"."},ds3,
-    "The events are independent, so multiply: \\("+A[1]+" \\times "+B[1]+" = "+tot+"\\). The sample space has <b>"+tot+"</b> outcomes.",{mode:"count"});
+    "The events are independent, so multiply: \\("+A[1]+" \\times "+B[1]+" = "+tot+"\\). The sample space has <b>"+tot+"</b> outcomes.",{mode:"count",shape:"count"});
 },["For two independent events, multiply the outcome counts to size the sample space.","Start by counting the outcomes of each event on its own."]);
 E("u7-exp-vs-theor",7,["12.6"],1,"gen",function(){
   var _vk=function(a){var p=String(a).split("/");if(p.length!==2)return String(a);var n=+p[0],d=+p[1];if(!d||isNaN(n)||isNaN(d))return String(a);if(n===0)return "0";var g=1;for(var i=2;i<=Math.min(Math.abs(n),d);i++){if(n%i===0&&d%i===0)g=i;}return (n/g)+"/"+(d/g);};
@@ -386,7 +386,7 @@ E("u7-exp-vs-theor",7,["12.6"],1,"gen",function(){
     return mcq("In "+trials+" trials of "+theo[0]+", the outcome occurred "+obs+" times. Which statement compares the probabilities correctly?",
       {t:larger,fb:"Yes: the experimental value is "+u7fracStr(obs,trials)+" and the theoretical value is "+u7fracStr(theo[1],theo[2])+", and comparing them gives this result."},
       [{t:other,fb:"Compare the two values directly: experimental is "+obs+"/"+trials+", theoretical is "+theo[1]+"/"+theo[2]+"."},{t:"The two probabilities are exactly equal",fb:"The counts do not match the theoretical share exactly, so the probabilities differ."},{t:"The two cannot be compared directly",fb:"Both are fractions between 0 and 1, so they can be compared directly."}],
-      "Experimental probability: \\("+FR(obs,trials)+"\\). Theoretical probability: \\("+FR(theo[1],theo[2])+"\\). Comparing the two, <b>"+larger.toLowerCase()+"</b>.",{mode:"compare"});
+      "Experimental probability: \\("+FR(obs,trials)+"\\). Theoretical probability: \\("+FR(theo[1],theo[2])+"\\). Comparing the two, <b>"+larger.toLowerCase()+"</b>.",{mode:"compare",shape:"compare"});
   }
   var cs=u7fracStr(obs,trials);
   var seen={};seen[_vk(cs)]=1;var ds=[];
@@ -394,7 +394,7 @@ E("u7-exp-vs-theor",7,["12.6"],1,"gen",function(){
   var e=2;while(ds.length<3){var a2=u7fracStr(e,trials);if(!seen[_vk(a2)]){seen[_vk(a2)]=1;ds.push({t:"\\("+a2+"\\)",fb:"Experimental probability uses the observed count over the number of trials, then simplifies."});}e++;}
   return mcq("In "+trials+" trials of "+theo[0]+", the outcome occurred "+obs+" times. What is the experimental probability of the outcome?",
     {t:"\\("+cs+"\\)",fb:"Yes: "+obs+" successes out of "+trials+" trials simplifies to "+cs+"."},ds,
-    "Experimental probability is successes over trials. \\(P = "+FR(obs,trials)+" = "+cs+"\\). The experimental probability is <b>\\("+cs+"\\)</b>.",{mode:"expfrac"});
+    "Experimental probability is successes over trials. \\(P = "+FR(obs,trials)+" = "+cs+"\\). The experimental probability is <b>\\("+cs+"\\)</b>.",{mode:"expfrac",shape:"expfrac"});
 },["Experimental probability comes from results: successes divided by trials.","Start by writing the observed count over the total number of trials."]);
 
 E("u7-two-events-prob",7,["12.1","12.5"],2,"gen",function(){
@@ -414,7 +414,7 @@ E("u7-two-events-prob",7,["12.1","12.5"],2,"gen",function(){
   var e=3;while(ds.length<3){var a2=u7fracStr(e,total);if(!seen[_vk(a2)]){seen[_vk(a2)]=1;ds.push({t:"\\("+a2+"\\)",fb:"Count the matching combined outcomes over the full sample space, then simplify."});}e++;}
   return mcq(opener+desc+", what is the theoretical probability of getting "+target+"?",
     {t:"\\("+cs+"\\)",fb:"Yes: "+fav+" of the "+total+" combined outcomes match, which simplifies to "+cs+"."},ds,
-    "The sample space has "+total+" equally likely outcomes and "+fav+" match the target. \\(P = "+FR(fav,total)+" = "+cs+"\\). The probability is <b>\\("+cs+"\\)</b>.",{mode:"two",fam:fam});
+    "The sample space has "+total+" equally likely outcomes and "+fav+" match the target. \\(P = "+FR(fav,total)+" = "+cs+"\\). The probability is <b>\\("+cs+"\\)</b>.",{mode:"two",fam:fam,shape:(fam)});
 },["Build the combined sample space first, then count the matching outcomes.","Start by multiplying the outcome counts of the two events to get the sample space size."]);
 E("u7-outlier-effect",7,["11.11","11.8"],1,"gen",function(){
     var base=ri(8,15);var vals=[];for(var i=0;i<5;i++)vals.push(base+ri(-2,3));var out=base+ri(30,50);var all=vals.concat([out]);
@@ -467,20 +467,20 @@ E("u7-central-problem-cr",7,["11.9","11.11"],2,"gen",function(){
     var m5=u7mean(vals);
     return numq("Data set: "+all.join(", ")+". The largest value is an outlier. What is the mean of the remaining five values?",
       m5,0.01,
-      "Remove the outlier "+out+". The remaining values total "+fmt(m5*5)+". \\[ \\begin{aligned} \\text{mean} &= "+fmt(m5*5)+" \\div 5 \\\\ &= "+fmt(m5)+" \\end{aligned} \\] The mean is <b>"+fmt(m5)+"</b>.",{mode:"remove"});
+      "Remove the outlier "+out+". The remaining values total "+fmt(m5*5)+". \\[ \\begin{aligned} \\text{mean} &= "+fmt(m5*5)+" \\div 5 \\\\ &= "+fmt(m5)+" \\end{aligned} \\] The mean is <b>"+fmt(m5)+"</b>.",{mode:"remove",shape:"remove"});
   }
   if(mode==="combine"){
     var n1=pick([4,5]),n2=pick([4,5]);var m1=ri(6,11),m2=ri(7,13);var ans=(n1*m1+n2*m2)/(n1+n2);
     return numq("Group A has "+n1+" students with a mean score of "+m1+". Group B has "+n2+" students with a mean score of "+m2+". What is the mean score of all the students combined?",
       ans,0.01,
-      "Turn each mean back into a total. \\[ \\begin{aligned} \\text{total} &= "+n1+" \\times "+m1+" + "+n2+" \\times "+m2+" = "+(n1*m1+n2*m2)+" \\\\ \\text{mean} &= "+(n1*m1+n2*m2)+" \\div "+(n1+n2)+" = "+fmt(ans)+" \\end{aligned} \\] The combined mean is <b>"+fmt(ans)+"</b>.",{mode:"combine"});
+      "Turn each mean back into a total. \\[ \\begin{aligned} \\text{total} &= "+n1+" \\times "+m1+" + "+n2+" \\times "+m2+" = "+(n1*m1+n2*m2)+" \\\\ \\text{mean} &= "+(n1*m1+n2*m2)+" \\div "+(n1+n2)+" = "+fmt(ans)+" \\end{aligned} \\] The combined mean is <b>"+fmt(ans)+"</b>.",{mode:"combine",shape:"combine"});
   }
   var cur=[ri(5,9),ri(5,9),ri(5,9),ri(5,9)];var s=cur.reduce(function(a,b){return a+b;},0);var target=ri(72,88);var need=target/10*5-s;var guard=0;
   while((need<1||need>10)&&guard<30){cur=[ri(5,9),ri(5,9),ri(5,9),ri(5,9)];s=cur.reduce(function(a,b){return a+b;},0);need=target/10*5-s;guard++;}
   if(need<1||need>10){cur=[7,7,7,7];s=28;target=76;need=10;}
   return numq("After four tests, a student's scores are "+cur.join(", ")+" out of 10. What score on the fifth test gives an overall mean of "+fmt(target/10,1)+" out of 10?",
     need,0.01,
-    "Five tests with mean "+fmt(target/10,1)+" must total \\(5 \\times "+fmt(target/10,1)+" = "+fmt(target/2,1)+"\\). \\[ \\begin{aligned} \\text{fifth score} &= "+fmt(target/2,1)+" - "+s+" \\\\ &= "+fmt(need,1)+" \\end{aligned} \\] The fifth score is <b>"+fmt(need,1)+"</b>.",{mode:"target"});
+    "Five tests with mean "+fmt(target/10,1)+" must total \\(5 \\times "+fmt(target/10,1)+" = "+fmt(target/2,1)+"\\). \\[ \\begin{aligned} \\text{fifth score} &= "+fmt(target/2,1)+" - "+s+" \\\\ &= "+fmt(need,1)+" \\end{aligned} \\] The fifth score is <b>"+fmt(need,1)+"</b>.",{mode:"target",shape:"target"});
 },["Turn means into totals first; totals are what combine and compare.","Start by multiplying each mean by its number of values."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Theoretical probability, then multiply by the number of trials: the two taught steps of the expected count work 12.6 and 12.7 name. Indicator-wording ceiling.

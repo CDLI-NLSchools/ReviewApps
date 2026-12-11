@@ -702,7 +702,7 @@ E("u4-pk-area-circle", 4, ["9.3"], 2, "gen", function(){
       {t:fmtF(As,2)+" cm²", fb:"Yes: half of 3.14 x "+rs+"² is "+fmtF(As,2)+" cm²."},
       dsS,
       "\\[ \\begin{aligned} A &= "+FR("3.14 \\times "+rs+"^2","2")+" \\\\ &= "+fmtF(As,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(As,2)+" cm²</b>.",
-      {mode:"semi", r:rs});
+      {mode:"semi",shape:"semi", r:rs});
     qS.figure=circleSVG("r = "+rs+" cm","r");
     return qS;
   }
@@ -719,7 +719,7 @@ E("u4-pk-area-circle", 4, ["9.3"], 2, "gen", function(){
       {t:fmtF(A,2)+" cm²", fb:"Yes: A = 3.14 x "+r+"² = "+fmtF(A,2)+" cm²."},
       ds,
       "\\[ \\begin{aligned} A &= \\pi r^2 \\\\ &= 3.14 \\times "+r+"^2 \\\\ &= "+fmtF(A,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(A,2)+" cm²</b>.",
-      {mode:"r", r:r});
+      {mode:"r",shape:"r", r:r});
     q.figure=circleSVG("r = "+r+" cm","r");
     return q;
   }
@@ -735,7 +735,7 @@ E("u4-pk-area-circle", 4, ["9.3"], 2, "gen", function(){
     {t:fmtF(A2,2)+" cm²", fb:"Yes: radius is "+r2+" cm, and A = 3.14 x "+r2+"² = "+fmtF(A2,2)+" cm²."},
     ds2,
     "\\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r2+" \\\\ A &= \\pi r^2 = 3.14 \\times "+r2+"^2 \\\\ &= "+fmtF(A2,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(A2,2)+" cm²</b>.",
-    {mode:"d", d:d});
+    {mode:"d",shape:"d", d:d});
   q2.figure=circleSVG("d = "+d+" cm","d");
   return q2;
 }, ["Area of a circle is pi times the radius squared.", "Start by making sure you have the radius; halve the diameter if that is what is given."]);
@@ -779,7 +779,7 @@ E("u4-pk-add-sub-decimals", 4, [], 1, "gen", function(){
     : "\\[ \\begin{aligned} "+fmtF(A,2)+" - "+fmtF(B,2)+" &= "+fmtF(ans,2)+" \\end{aligned} \\] The answer is <b>"+corT+"</b>.";
   return mcq(prompt,
     {t:corT, fb:"Yes: lining up the decimal points and working column by column gives this value."},
-    ds, sol, {mode:c.add?"add":"sub", A:A, B:B});
+    ds, sol, {mode:c.add?"add":"sub",shape:(c.add?"add":"sub"), A:A, B:B});
 }, ["Line up the decimal points before adding or subtracting.", "Start by rewriting the numbers with the decimal points in one column."]);
 E("u4-pk-mult-decimals", 4, [], 1, "gen", function(){
   var mode=ri(0,1), ans, prompt, work;
@@ -827,7 +827,7 @@ E("u5-pk-percent-convert", 5, ["3.4"], 1, "gen", function(){
       {t:"\\("+FR(s[0],s[1])+"\\)", fb:"Yes: "+p+"% = "+p+"/100, which simplifies to the fraction shown."},
       ds,
       "\\[ \\begin{aligned} "+p+"\\% &= "+FR(p,100)+" \\\\ &= "+FR(s[0],s[1])+" \\end{aligned} \\] The answer is <b>\\("+FR(s[0],s[1])+"\\)</b>.",
-      {mode:"frac", p:p});
+      {mode:"frac",shape:"frac", p:p});
   }
   var cor=p/100;
   var pool2=[p/10,p/1000,(100+p)/100,p,cor+0.1];
@@ -842,7 +842,7 @@ E("u5-pk-percent-convert", 5, ["3.4"], 1, "gen", function(){
     {t:fmt(cor), fb:"Yes: dividing "+p+" by 100 moves the decimal point two places left."},
     ds2,
     "A percent is out of 100, so \\("+p+"\\% = "+p+" \\div 100 = "+fmt(cor)+"\\). The answer is <b>"+fmt(cor)+"</b>.",
-    {mode:"dec", p:p});
+    {mode:"dec",shape:"dec", p:p});
 }, ["Percent means out of 100.", "Start by writing the percent over 100, then simplify or divide."]);
 E("u5-pk-percent-of", 5, ["3.4"], 1, "gen", function(){
   if(ri(0,1)===0){
@@ -863,7 +863,7 @@ E("u5-pk-percent-of", 5, ["3.4"], 1, "gen", function(){
       {t:fmt(ans,2), fb:"Yes: "+p+"% = "+fmt(p/100)+", and "+fmt(p/100)+" of "+N+" is "+fmt(ans,2)+"."},
       ds,
       "\\[ \\begin{aligned} "+p+"\\% \\text{ of } "+N+" &= "+fmt(p/100)+" \\times "+N+" \\\\ &= "+fmt(ans,2)+" \\end{aligned} \\] The answer is <b>"+fmt(ans,2)+"</b>.",
-      {mode:"of", N:N, p:p});
+      {mode:"of",shape:"of", N:N, p:p});
   }
   var Ns2=[40,50,60,80,100,120,150,200,240,300];
   var N2=pick(Ns2), k2=pick([5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95]);
@@ -880,7 +880,7 @@ E("u5-pk-percent-of", 5, ["3.4"], 1, "gen", function(){
     {t:k2+"%", fb:"Yes: "+fmt(part,1)+"/"+N2+" = "+fmt(k2/100)+", which is "+k2+"%."},
     ds3,
     "\\[ \\begin{aligned} "+FR(Math.round(part*10),N2*10)+" &= "+fmt(k2/100)+" \\\\ &= "+k2+"\\% \\end{aligned} \\] The answer is <b>"+k2+"%</b>.",
-    {mode:"find", N:N2, k:k2});
+    {mode:"find",shape:"find", N:N2, k:k2});
 }, ["Percent of a number: convert the percent to a decimal and multiply.", "Start by writing the percent as a decimal (divide by 100)."]);
 E("u5-pk-discount-total", 5, ["6.1"], 2, "gen", function(){
   var P=20*ri(3,12), p=pick([10,15,20,25,30,35,40,45]);
@@ -978,20 +978,20 @@ E("u6-pk-inspection-trial", 6, ["8.1"], 1, "gen", function(){
     prompt="Solve \\("+a+v+" = "+b+"\\) by inspection.";
     sol="Inspection means finding the value that makes the equation true: "+a+" times what equals "+b+"?\\[ \\begin{aligned} "+a+v+" &= "+b+" \\\\ "+v+" &= "+x+" \\end{aligned} \\] The answer is <b>\\("+v+" = "+x+"\\)</b>.";
     errs=[{v:b-a,fb:"That subtracts "+a+" from "+b+". In "+a+v+", the variable is multiplied by "+a+", so divide instead."},{v:x+1,fb:"Check it: "+a+" times "+(x+1)+" is "+(a*(x+1))+", not "+b+"."},{v:b+a,fb:"That adds "+a+" to "+b+", which makes the value far too large."}];
-    return mcq(prompt,{t:String(x),fb:"Yes: "+a+" times "+x+" equals "+b+", so the equation is true."},u6iopts(x,errs),sol,{mode:mode,a:a});
+    return mcq(prompt,{t:String(x),fb:"Yes: "+a+" times "+x+" equals "+b+", so the equation is true."},u6iopts(x,errs),sol,{mode:mode,shape:(mode),a:a});
   }else if(mode==="plus"){
     a=ri(2,15);x=ri(2,15);b=x+a;
     prompt="Solve \\("+v+" + "+a+" = "+b+"\\) by inspection.";
     sol="Find the value that makes the equation true: what plus "+a+" equals "+b+"?\\[ \\begin{aligned} "+v+" + "+a+" &= "+b+" \\\\ "+v+" &= "+x+" \\end{aligned} \\] The answer is <b>\\("+v+" = "+x+"\\)</b>.";
     errs=[{v:b+a,fb:"That adds "+a+" to "+b+". The value added to "+a+" must be smaller than "+b+" here."},{v:x+1,fb:"Check it: "+(x+1)+" + "+a+" is "+(x+1+a)+", not "+b+"."},{v:a,fb:"That is the number added to the variable, not the value of the variable."}];
-    return mcq(prompt,{t:String(x),fb:"Yes: "+x+" + "+a+" equals "+b+", so the equation is true."},u6iopts(x,errs),sol,{mode:mode,a:a});
+    return mcq(prompt,{t:String(x),fb:"Yes: "+x+" + "+a+" equals "+b+", so the equation is true."},u6iopts(x,errs),sol,{mode:mode,shape:(mode),a:a});
   }
   a=ri(2,6);x=ri(3,9);b=ri(1,10);var c=a*x+b;
   var t1=x-1,t2=x+1;
   prompt="A student solves \\("+a+v+" + "+b+" = "+c+"\\) by systematic trial. Trial \\("+v+" = "+t1+"\\) gives a left side of "+(a*t1+b)+". Trial \\("+v+" = "+t2+"\\) gives a left side of "+(a*t2+b)+". What is the solution?";
   sol="The left side must equal "+c+". The trial "+t1+" gives "+(a*t1+b)+", which is too small, and the trial "+t2+" gives "+(a*t2+b)+", which is too large, so the solution lies between them.\\[ \\begin{aligned} "+a+v+" + "+b+" &= "+c+" \\\\ "+a+"("+x+") + "+b+" &= "+(a*x+b)+" \\end{aligned} \\] The answer is <b>\\("+v+" = "+x+"\\)</b>.";
   errs=[{v:t1,fb:"That trial gives a left side of "+(a*t1+b)+", not "+c+", so it is too small."},{v:t2,fb:"That trial gives a left side of "+(a*t2+b)+", not "+c+", so it is too large."},{v:x+2,fb:"The trials bracket the answer between "+t1+" and "+t2+", so it cannot be as large as "+(x+2)+"."}];
-  return mcq(prompt,{t:String(x),fb:"Yes: substituting "+x+" makes the left side equal "+c+"."},u6iopts(x,errs),sol,{mode:mode,a:a,b:b});
+  return mcq(prompt,{t:String(x),fb:"Yes: substituting "+x+" makes the left side equal "+c+"."},u6iopts(x,errs),sol,{mode:mode,shape:(mode),a:a,b:b});
 }, ["Inspection means finding the value that makes the equation true, and trial means testing values in order.", "Start by asking what value, placed in the equation, makes the two sides equal."]);
 E("u6-pk-solve-two-step", 6, ["8.2"], 2, "gen", function(){
   var v=pick(["x","n","m","y","t"]);var a=ri(2,9),x=ri(2,12),b=ri(2,15),c=a*x+b;
@@ -1015,14 +1015,14 @@ E("u6-pk-solve-other-forms", 6, ["8.2"], 2, "gen", function(){
     sol="Undo the subtraction first, then undo the multiplication, doing the same to both sides each time.\\[ \\begin{aligned} "+a+v+" - "+b+" &= "+c+" \\\\ "+a+v+" &= "+(c+b)+" \\\\ "+v+" &= "+x+" \\end{aligned} \\] The answer is <b>\\("+v+" = "+x+"\\)</b>. Check: "+a+"("+x+") - "+b+" = "+c+".";
     corr={t:String(x),fb:"Yes: adding "+b+" leaves "+a+v+" = "+(c+b)+", and dividing by "+a+" gives "+x+"." };
     errs=[{v:c+b,fb:"That adds "+b+" but stops before dividing by "+a+". One more step is needed."},{v:Math.max(1,Math.floor((c-b)/a)),fb:"That subtracts "+b+" instead of adding it back before dividing."},{v:x+2,fb:"Check it in the equation: "+a+"("+(x+2)+") - "+b+" is more than "+c+"." }];
-    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode,a:a,b:b});
+    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode,shape:(mode),a:a,b:b});
   }
   var a2=ri(2,9),x2=ri(2,12),b2=x2;
   prompt="Solve \\(\\frac{"+v+"}{"+a2+"} = "+b2+"\\).";
   sol="The variable is divided by "+a2+", so undo the division by multiplying both sides by "+a2+".\\[ \\begin{aligned} \\frac{"+v+"}{"+a2+"} &= "+b2+" \\\\ "+v+" &= "+b2+" \\times "+a2+" \\\\ "+v+" &= "+(a2*b2)+" \\end{aligned} \\] The answer is <b>\\("+v+" = "+(a2*b2)+"\\)</b>. Check: "+(a2*b2)+" divided by "+a2+" is "+b2+".";
   corr={t:String(a2*b2),fb:"Yes: multiplying both sides by "+a2+" gives "+v+" = "+b2+" times "+a2+" = "+(a2*b2)+"." };
   errs=[{v:b2+a2,fb:"That adds the divisor. The variable is divided by "+a2+", so multiply to undo it."},{v:b2,fb:"That is the result after division, not the value of the variable itself."},{v:Math.max(1,b2-a2),fb:"That subtracts the divisor. The variable is divided by "+a2+", so multiply to undo it."}];
-  return mcq(prompt,corr,u6iopts(a2*b2,errs),sol,{mode:mode,a:a2});
+  return mcq(prompt,corr,u6iopts(a2*b2,errs),sol,{mode:mode,shape:(mode),a:a2});
 }, ["Look at the form of the equation and undo each operation with its inverse, on both sides.", "Start by undoing the addition or subtraction, or by undoing the division if the variable is divided."]);
 E("u6-pk-verify-two-step", 6, ["8.3"], 2, "gen", function(){
   var v=pick(["x","n","m"]);var a=ri(2,6),b=ri(1,10),x=ri(2,10),c=a*x+b;
@@ -1162,7 +1162,7 @@ E("u7-pk-sample-space", 7, ["12.1"],1,"gen",function(){
       var dsT=u7numOpts(total,[total+ncols,total-d,d+ncols]).map(function(v){return {t:String(v),fb:"Multiply the outcomes of one event by the outcomes of the other, or count every cell in the table."};});
       var qT=mcq("The table shows all outcomes when a "+(useSpin?"three-section spinner is spun":"coin is tossed")+" and a "+d+"-sided die is rolled. How many outcomes are in the sample space?",
         {t:String(total),fb:"Yes: "+d+" die results times "+ncols+" results from the other event gives "+total+"."},dsT,
-        "Multiply the outcomes of each event: \\("+d+" \\times "+ncols+" = "+total+"\\). The sample space has <b>"+total+"</b> outcomes.",{mode:"table"});
+        "Multiply the outcomes of each event: \\("+d+" \\times "+ncols+" = "+total+"\\). The sample space has <b>"+total+"</b> outcomes.",{mode:"table",shape:"table"});
       qT.figure=u7tableSVG("Die",colHead,rows);return qT;
     }
     if(ask==="dienum"){var target=ri(1,d);
@@ -1171,7 +1171,7 @@ E("u7-pk-sample-space", 7, ["12.1"],1,"gen",function(){
       var dsD=u7numOpts(cnc,[cnc+1,ctot,d]).map(function(v){return {t:String(v),fb:"Find the row for that die number and count its cells, one for each result of the other event."};});
       var qD=mcq("The table shows all outcomes when a coin is tossed and a "+d+"-sided die is rolled. How many outcomes have die number "+target+"?",
         {t:String(cnc),fb:"Yes: die number "+target+" appears once with heads and once with tails."},dsD,
-        "The row for die number "+target+" holds one cell for heads and one for tails. The answer is <b>"+cnc+"</b> outcomes.",{mode:"table"});
+        "The row for die number "+target+" holds one cell for heads and one for tails. The answer is <b>"+cnc+"</b> outcomes.",{mode:"table",shape:"table"});
       qD.figure=u7tableSVG("Die",chead,crows);return qD;
     }
     var k=ri(1,d);var face=pick(["H","T"]);
@@ -1180,7 +1180,7 @@ E("u7-pk-sample-space", 7, ["12.1"],1,"gen",function(){
     var dsS=u7numOpts(1,[2,d,ctot]).map(function(v){return {t:String(v),fb:"A single exact combination appears exactly once in a complete outcome table."};});
     var qS=mcq("The table shows all outcomes when a coin is tossed and a "+d+"-sided die is rolled. How many outcomes are exactly "+face+k+" (coin result "+face+", die number "+k+")?",
       {t:"1",fb:"Yes: that exact combination fills exactly one cell of the table."},dsS,
-      "Each cell of the table is one exact combination, and "+face+k+" fills one cell. The answer is <b>1</b>.",{mode:"table"});
+      "Each cell of the table is one exact combination, and "+face+k+" fills one cell. The answer is <b>1</b>.",{mode:"table",shape:"table"});
     qS.figure=u7tableSVG("Die",chead,crows);return qS;
   }
   var devA=[["coin",2],["three-section spinner",3],["four-section spinner",4],["five-section spinner",5],["six-sided die",6],["eight-sided die",8]];
@@ -1192,12 +1192,12 @@ E("u7-pk-sample-space", 7, ["12.1"],1,"gen",function(){
     var dsF=u7numOpts(A[1],[B[1],tot,A[1]+B[1]]).map(function(v){return {t:String(v),fb:"Fix the named result for the second event; the first event can still show any of its outcomes."};});
     return mcq("A "+A[0]+" is used together with a "+B[0]+". In the combined sample space, how many outcomes show one specified result on the "+B[0]+" (with any result on the "+A[0]+")?",
       {t:String(A[1]),fb:"Yes: the second event is fixed, and the "+A[0]+" can show any of its "+A[1]+" outcomes."},dsF,
-      "With the second event fixed at one result, the first event still has "+A[1]+" possible results. The answer is <b>"+A[1]+"</b> outcomes.",{mode:"favcount"});
+      "With the second event fixed at one result, the first event still has "+A[1]+" possible results. The answer is <b>"+A[1]+"</b> outcomes.",{mode:"favcount",shape:"favcount"});
   }
   var ds3=u7numOpts(tot,[A[1]+B[1],tot+4,Math.max(tot-2,2),tot*2]).map(function(v){return {t:String(v),fb:"For independent events, multiply the number of outcomes of each event."};});
   return mcq("A "+A[0]+" is used together with a "+B[0]+". How many outcomes are in the combined sample space?",
     {t:String(tot),fb:"Yes: "+A[1]+" outcomes times "+B[1]+" outcomes gives "+tot+"."},ds3,
-    "The events are independent, so multiply: \\("+A[1]+" \\times "+B[1]+" = "+tot+"\\). The sample space has <b>"+tot+"</b> outcomes.",{mode:"count"});
+    "The events are independent, so multiply: \\("+A[1]+" \\times "+B[1]+" = "+tot+"\\). The sample space has <b>"+tot+"</b> outcomes.",{mode:"count",shape:"count"});
 },["For two independent events, multiply the outcome counts to size the sample space.","Start by counting the outcomes of each event on its own."]);
 E("u7-pk-exp-vs-theor", 7, ["12.1"],1,"gen",function(){
   var _vk=function(a){var p=String(a).split("/");if(p.length!==2)return String(a);var n=+p[0],d=+p[1];if(!d||isNaN(n)||isNaN(d))return String(a);if(n===0)return "0";var g=1;for(var i=2;i<=Math.min(Math.abs(n),d);i++){if(n%i===0&&d%i===0)g=i;}return (n/g)+"/"+(d/g);};
@@ -1210,7 +1210,7 @@ E("u7-pk-exp-vs-theor", 7, ["12.1"],1,"gen",function(){
     return mcq("In "+trials+" trials of "+theo[0]+", the outcome occurred "+obs+" times. Which statement compares the probabilities correctly?",
       {t:larger,fb:"Yes: the experimental value is "+u7fracStr(obs,trials)+" and the theoretical value is "+u7fracStr(theo[1],theo[2])+", and comparing them gives this result."},
       [{t:other,fb:"Compare the two values directly: experimental is "+obs+"/"+trials+", theoretical is "+theo[1]+"/"+theo[2]+"."},{t:"The two probabilities are exactly equal",fb:"The counts do not match the theoretical share exactly, so the probabilities differ."},{t:"The two cannot be compared directly",fb:"Both are fractions between 0 and 1, so they can be compared directly."}],
-      "Experimental probability: \\("+FR(obs,trials)+"\\). Theoretical probability: \\("+FR(theo[1],theo[2])+"\\). Comparing the two, <b>"+larger.toLowerCase()+"</b>.",{mode:"compare"});
+      "Experimental probability: \\("+FR(obs,trials)+"\\). Theoretical probability: \\("+FR(theo[1],theo[2])+"\\). Comparing the two, <b>"+larger.toLowerCase()+"</b>.",{mode:"compare",shape:"compare"});
   }
   var cs=u7fracStr(obs,trials);
   var seen={};seen[_vk(cs)]=1;var ds=[];
@@ -1218,7 +1218,7 @@ E("u7-pk-exp-vs-theor", 7, ["12.1"],1,"gen",function(){
   var e=2;while(ds.length<3){var a2=u7fracStr(e,trials);if(!seen[_vk(a2)]){seen[_vk(a2)]=1;ds.push({t:"\\("+a2+"\\)",fb:"Experimental probability uses the observed count over the number of trials, then simplifies."});}e++;}
   return mcq("In "+trials+" trials of "+theo[0]+", the outcome occurred "+obs+" times. What is the experimental probability of the outcome?",
     {t:"\\("+cs+"\\)",fb:"Yes: "+obs+" successes out of "+trials+" trials simplifies to "+cs+"."},ds,
-    "Experimental probability is successes over trials. \\(P = "+FR(obs,trials)+" = "+cs+"\\). The experimental probability is <b>\\("+cs+"\\)</b>.",{mode:"expfrac"});
+    "Experimental probability is successes over trials. \\(P = "+FR(obs,trials)+" = "+cs+"\\). The experimental probability is <b>\\("+cs+"\\)</b>.",{mode:"expfrac",shape:"expfrac"});
 },["Experimental probability comes from results: successes divided by trials.","Start by writing the observed count over the total number of trials."]);
 E("u7-pk-expected-pct", 7, ["12.4"], 2, "gen", function(){
   var p=pick([10,15,20,25,30,40,50,60,75,80]), N=pick([120,160,200,240,300,400]);
@@ -1244,7 +1244,7 @@ E("u8-pk-reflect-point", 8, ["10.7"],1,"gen",function(){
   var ds=raw.map(function(t,i){return {t:t,fb:i===0?"That is the original point; a reflection moves it across the axis.":(i===1?"That is a reflection across the other axis; check which axis the question names.":"That flips both coordinates, which is a half-turn, not a single-axis reflection.")};});
   var q=mcq("Point P "+u8pair(x,y)+" is reflected across the "+axis+". What are the coordinates of the image?",
     {t:correct,fb:"Yes: reflection across the "+axis+" flips the sign of the "+(overX?"y":"x")+"-coordinate only."},ds,
-    "Reflecting across the "+axis+" changes the sign of the "+(overX?"y":"x")+"-coordinate and leaves the other alone: "+u8pair(x,y)+" becomes <b>"+correct+"</b>.",{mode:overX?"rx":"ry"});
+    "Reflecting across the "+axis+" changes the sign of the "+(overX?"y":"x")+"-coordinate and leaves the other alone: "+u8pair(x,y)+" becomes <b>"+correct+"</b>.",{mode:overX?"rx":"ry",shape:(overX?"rx":"ry")});
   q.figure=u8gridSVG([{x:x,y:y,label:"P"}],null,null);
   return q;
 },["Reflection across the x-axis flips the y sign; across the y-axis flips the x sign.","Start by deciding which coordinate changes sign for the named axis."]);
@@ -2115,7 +2115,7 @@ E("u5-pkf-write-percent", 5, ["3.4"], 1, "gen", function(){
     [ { t: compT, fb: compFb },
       { t: fmt(p/10) + "%", fb: "That is one tenth of the correct percent. A percent counts parts out of 100, not out of 10." },
       { t: (p*10) + "%", fb: "That is ten times the correct percent. A percent counts parts out of 100, not out of 1000." } ],
-    sol, { mode: mode, p: p });
+    sol, { mode: mode,shape:(mode), p: p });
 }, ["A percent is a part out of 100.", "Start by writing the given value as a part out of 100."]);
 
 E("u5-pkf-find-whole", 5, ["6.1"], 2, "gen", function(){

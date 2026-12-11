@@ -61,14 +61,14 @@ E("u5-poly-features",5,["3.24"],1,"gen",function(){
     var d2="\\( x = "+p+" \\) and \\( x = "+q+" \\) only";
     var d3="\\( x = "+chosen[1][0]+" \\), \\( x = "+chosen[1][1]+" \\), and \\( x = "+chosen[1][2]+" \\)";
     var sol="A factor \\( (x - r) \\) makes the function zero at \\( x = r \\), and a factor \\( (x + r) \\) makes it zero at \\( x = -r \\). Reading the three factors gives zeros at \\( "+p+" \\), \\( "+q+" \\), and \\( "+w+" \\). The \\( x \\)-intercepts are <b>"+key+"</b>.";
-    return mcq(prompt, key, [d1,d2,d3], sol, {mode:"zeros"});
+    return mcq(prompt, key, [d1,d2,d3], sol, {mode:"zeros", shape:"pf-"+(("zeros")==="zeros"?"zeros":"yint")});
   }
   if(mode===1){
     var roots=[]; while(roots.length<3){ var r=ri(-6,6); if(roots.indexOf(r)<0) roots.push(r); }
     var p=roots[0], q=roots[1], w=roots[2], ans=-p*q*w;
     var prompt="What is the \\( y \\)-intercept of the graph of \\( f(x) = "+fac(p)+fac(q)+fac(w)+" \\)?";
     var sol="The \\( y \\)-intercept is the value at \\( x = 0 \\): each factor contributes its constant term. \\[ \\begin{aligned} f(0) &= ("+(-p)+")("+(-q)+")("+(-w)+") \\\\ &= "+ans+" \\end{aligned} \\] The \\( y \\)-intercept is <b>"+ans+"</b>.";
-    return numq(prompt, ans, 0.011, sol, {mode:"yint3"});
+    return numq(prompt, ans, 0.011, sol, {mode:"yint3", shape:"pf-"+(("yint3")==="zeros"?"zeros":"yint")});
   }
   var a=pick([1,2,3]), p2=pick([-5,-4,-3,-2,-1,1,2,3,4,5]), q2=pick([-5,-4,-3,-2,-1,1,2,3,4,5]);
   while(q2===p2) q2=pick([-5,-4,-3,-2,-1,1,2,3,4,5]);
@@ -76,7 +76,7 @@ E("u5-poly-features",5,["3.24"],1,"gen",function(){
   var prompt="What is the \\( y \\)-intercept of the graph of \\( f(x) = "+lead+fac(p2)+fac(q2)+" \\)?";
   var ans=a*p2*q2;
   var sol="The \\( y \\)-intercept is the value at \\( x = 0 \\): each factor contributes its constant term. \\[ \\begin{aligned} f(0) &= "+a+"("+(-p2)+")("+(-q2)+") \\\\ &= "+ans+" \\end{aligned} \\] The \\( y \\)-intercept is <b>"+ans+"</b>.";
-  return numq(prompt, ans, 0.011, sol, {mode:"yint2"});
+  return numq(prompt, ans, 0.011, sol, {mode:"yint2", shape:"pf-"+(("yint2")==="zeros"?"zeros":"yint")});
 });
 
 E("u5-concavity-meaning",5,["3.22"],1,"var",varset([
@@ -117,16 +117,16 @@ E("u5-rat-features",5,["3.28"],1,"gen",function(){
   if(mode===0){
     var prompt="The vertical asymptote of the graph of \\( f(x) = "+fstr+" \\) is the line \\( x = k \\). What is \\( k \\)?";
     var sol="The function is undefined where its denominator is zero, at \\( x = "+h+" \\), and the numerator is not zero there, so the graph shoots off to infinity on at least one side. The vertical asymptote is <b>\\( x = "+h+" \\)</b>.";
-    return numq(prompt, h, 0.011, sol, {mode:"va"});
+    return numq(prompt, h, 0.011, sol, {mode:"va", shape:"mode-"+("va")});
   }
   if(mode===1){
     var prompt="The horizontal asymptote of the graph of \\( f(x) = "+fstr+" \\) is the line \\( y = k \\). What is \\( k \\)?";
     var sol="The numerator and denominator have the same degree, so the horizontal asymptote is the ratio of the leading coefficients, \\( y = \\frac{"+a+"}{1} = "+a+" \\). The horizontal asymptote is <b>\\( y = "+a+" \\)</b>.";
-    return numq(prompt, a, 0.011, sol, {mode:"ha"});
+    return numq(prompt, a, 0.011, sol, {mode:"ha", shape:"mode-"+("ha")});
   }
   var prompt="What is the \\( x \\)-intercept of the graph of \\( f(x) = "+fstr+" \\)?";
   var sol="The \\( x \\)-intercept is where the numerator is zero: \\( "+numStr+" = 0 \\) gives \\( x = "+x0+" \\), and this value does not make the denominator zero. The \\( x \\)-intercept is <b>"+x0+"</b>.";
-  return numq(prompt, x0, 0.011, sol, {mode:"xint"});
+  return numq(prompt, x0, 0.011, sol, {mode:"xint", shape:"mode-"+("xint")});
 });
 
 E("u5-poly-critical",5,["3.21"],2,"gen",function(){
@@ -141,16 +141,16 @@ E("u5-poly-critical",5,["3.21"],2,"gen",function(){
     var key="\\( x = "+r1+" \\) and \\( x = "+r2+" \\)";
     var prompt="Find the critical numbers of \\( f(x) = "+fstr+" \\).";
     var sol="Differentiate and factor. \\[ \\begin{aligned} f'(x) &= 3x^2 "+( -3*s>=0?"+ ":"- ")+Math.abs(3*s)+"x "+(3*d>=0?"+ ":"- ")+Math.abs(3*d)+" \\\\ &= 3(x - ("+r1+"))(x - ("+r2+")) \\end{aligned} \\] The derivative is zero at \\( x = "+r1+" \\) and at \\( x = "+r2+" \\), and it exists everywhere. The critical numbers are <b>"+key+"</b>.";
-    return mcq(prompt, key, ["\\( x = "+r1+" \\) only","\\( x = "+r2+" \\) only","\\( x = "+(-r1)+" \\) and \\( x = "+(-r2)+" \\)"], sol, {mode:"crit"});
+    return mcq(prompt, key, ["\\( x = "+r1+" \\) only","\\( x = "+r2+" \\) only","\\( x = "+(-r1)+" \\) and \\( x = "+(-r2)+" \\)"], sol, {mode:"crit", shape:"pc-"+(("crit")==="crit"?"critical":"extremum")});
   }
   if(mode===1){
     var prompt="For \\( f(x) = "+fstr+" \\), at what value of \\( x \\) does \\( f \\) have a local maximum?";
     var sol="The derivative factors as \\( f'(x) = 3(x - ("+r1+"))(x - ("+r2+")) \\). Its sign is positive before \\( "+r1+" \\), negative between \\( "+r1+" \\) and \\( "+r2+" \\), and positive after \\( "+r2+" \\). So \\( f \\) rises, then falls, then rises: the change from increasing to decreasing happens at \\( x = "+r1+" \\). The local maximum occurs at <b>\\( x = "+r1+" \\)</b>.";
-    return numq(prompt, r1, 0.011, sol, {mode:"max"});
+    return numq(prompt, r1, 0.011, sol, {mode:"max", shape:"pc-"+(("max")==="crit"?"critical":"extremum")});
   }
   var prompt="For \\( f(x) = "+fstr+" \\), at what value of \\( x \\) does \\( f \\) have a local minimum?";
   var sol="The derivative factors as \\( f'(x) = 3(x - ("+r1+"))(x - ("+r2+")) \\). Its sign is positive before \\( "+r1+" \\), negative between \\( "+r1+" \\) and \\( "+r2+" \\), and positive after \\( "+r2+" \\). So \\( f \\) falls, then rises, starting at \\( x = "+r2+" \\): the change from decreasing to increasing happens there. The local minimum occurs at <b>\\( x = "+r2+" \\)</b>.";
-  return numq(prompt, r2, 0.011, sol, {mode:"min"});
+  return numq(prompt, r2, 0.011, sol, {mode:"min", shape:"pc-"+(("min")==="crit"?"critical":"extremum")});
 });
 
 E("u5-poly-intervals",5,["3.21"],2,"gen",function(){
@@ -182,18 +182,18 @@ E("u5-poly-second",5,["3.22"],2,"gen",function(){
   if(mode===0){
     var prompt="Find the \\( x \\)-coordinate of the point of inflection of \\( f(x) = "+fstr+" \\).";
     var sol="Differentiate twice. \\[ \\begin{aligned} f'(x) &= "+P([3,6*m,b])+" \\\\ f''(x) &= 6x "+(6*m>=0?"+ ":"- ")+Math.abs(6*m)+" \\end{aligned} \\] Setting \\( f''(x) = 0 \\) gives \\( x = "+infl+" \\), and \\( f'' \\) changes sign there, so the concavity reverses. The point of inflection has \\( x \\)-coordinate <b>"+infl+"</b>.";
-    return numq(prompt, infl, 0.011, sol, {mode:"inflx"});
+    return numq(prompt, infl, 0.011, sol, {mode:"inflx", shape:"ps-"+(("inflx")==="up"?"concavity":"inflection")});
   }
   if(mode===1){
     var key="\\( ("+infl+", \\infty) \\)";
     var prompt="On which interval is \\( f(x) = "+fstr+" \\) concave up?";
     var sol="The second derivative is \\( f''(x) = 6x "+(6*m>=0?"+ ":"- ")+Math.abs(6*m)+" = 6(x - ("+infl+")) \\), which is positive when \\( x > "+infl+" \\). The graph is concave up where the second derivative is positive. The function is concave up on <b>"+key+"</b>.";
-    return mcq(prompt, key, ["\\( (-\\infty, "+infl+") \\)","\\( (-\\infty, \\infty) \\)","\\( ("+(infl-2)+", "+(infl+2)+") \\)"], sol, {mode:"up"});
+    return mcq(prompt, key, ["\\( (-\\infty, "+infl+") \\)","\\( (-\\infty, \\infty) \\)","\\( ("+(infl-2)+", "+(infl+2)+") \\)"], sol, {mode:"up", shape:"ps-"+(("up")==="up"?"concavity":"inflection")});
   }
   var yv=2*m*m*m-b*m+c;
   var prompt="Find the \\( y \\)-coordinate of the point of inflection of \\( f(x) = "+fstr+" \\).";
   var sol="The second derivative \\( f''(x) = 6x "+(6*m>=0?"+ ":"- ")+Math.abs(6*m)+" \\) is zero at \\( x = "+infl+" \\), and it changes sign there, so the inflection point sits above \\( x = "+infl+" \\). \\[ \\begin{aligned} f("+infl+") &= "+yv+" \\end{aligned} \\] The point of inflection has \\( y \\)-coordinate <b>"+yv+"</b>.";
-  return numq(prompt, yv, 0.011, sol, {mode:"infly"});
+  return numq(prompt, yv, 0.011, sol, {mode:"infly", shape:"ps-"+(("infly")==="up"?"concavity":"inflection")});
 });
 
 // Level 3 audit Nov 29, 2026: retagged 3 to 2. With f' and f'' handed over in factored form, each option is settled by the taught readings (roots and leading sign, f'' root); indicators 3.21 and 3.22 name those identifications.
@@ -225,12 +225,12 @@ E("u5-rat-critical",5,["3.25"],2,"gen",function(){
       var key="\\( x = "+h+" \\) and \\( x = "+(h+2)+" \\)";
       var prompt="Find the critical numbers of \\( f(x) = "+fstr+" \\).";
       var sol="Substitute \\( u = x - ("+h+") \\) to see the shape, or differentiate directly: \\( f'(x) = \\frac{(x - ("+h+"))(x - ("+(h+2)+"))}{("+denS+")^2} \\). The numerator is zero at \\( x = "+h+" \\) and \\( x = "+(h+2)+" \\), and the derivative exists at both points since the denominator only fails at \\( x = "+(h+1)+" \\). The critical numbers are <b>"+key+"</b>.";
-      return mcq(prompt, key, ["\\( x = "+h+" \\) only","\\( x = "+(h+2)+" \\) only","\\( x = "+(h+1)+" \\) and \\( x = "+(h+2)+" \\)"], sol, {mode:"critA"});
+      return mcq(prompt, key, ["\\( x = "+h+" \\) only","\\( x = "+(h+2)+" \\) only","\\( x = "+(h+1)+" \\) and \\( x = "+(h+2)+" \\)"], sol, {mode:"critA", shape:"rc-"+(/^crit/.test(("critA"))?"critical":(/^class/.test(("critA"))?"classify":"value"))});
     }
     var key2="a local maximum at \\( x = "+h+" \\) and a local minimum at \\( x = "+(h+2)+" \\)";
     var prompt="For \\( f(x) = "+fstr+" \\), which statement about its extrema is correct?";
     var sol="The derivative \\( f'(x) = \\frac{(x - ("+h+"))(x - ("+(h+2)+"))}{("+denS+")^2} \\) has the sign of its numerator away from the asymptote \\( x = "+(h+1)+" \\): positive before \\( "+h+" \\), negative from \\( "+h+" \\) to \\( "+(h+2)+" \\) on both sides of the asymptote, and positive after \\( "+(h+2)+" \\). So \\( f \\) switches from increasing to decreasing at \\( x = "+h+" \\) and back at \\( x = "+(h+2)+" \\). The function has <b>"+key2+"</b>.";
-    return mcq(prompt, key2, ["a local minimum at \\( x = "+h+" \\) and a local maximum at \\( x = "+(h+2)+" \\)","a local maximum at \\( x = "+(h+1)+" \\) and a local minimum at \\( x = "+(h+2)+" \\)","a local maximum at \\( x = "+h+" \\) and a local minimum at \\( x = "+(h+1)+" \\)"], sol, {mode:"classA"});
+    return mcq(prompt, key2, ["a local minimum at \\( x = "+h+" \\) and a local maximum at \\( x = "+(h+2)+" \\)","a local maximum at \\( x = "+(h+1)+" \\) and a local minimum at \\( x = "+(h+2)+" \\)","a local maximum at \\( x = "+h+" \\) and a local minimum at \\( x = "+(h+1)+" \\)"], sol, {mode:"classA", shape:"rc-"+(/^crit/.test(("classA"))?"critical":(/^class/.test(("classA"))?"classify":"value"))});
   }
   if(fam<0.7){
   var k=pick([4,9,16,25,36]), r=Math.sqrt(k);
@@ -240,16 +240,16 @@ E("u5-rat-critical",5,["3.25"],2,"gen",function(){
     var key="\\( x = "+(-r)+" \\) and \\( x = "+r+" \\)";
     var prompt="Find the critical numbers of \\( f(x) = "+fstr+" \\).";
     var sol="Write \\( f(x) = x + \\frac{"+k+"}{x} \\), so \\( f'(x) = 1 - \\frac{"+k+"}{x^2} = \\frac{x^2 - "+k+"}{x^2} \\). The numerator is zero at \\( x = \\pm "+r+" \\), and the derivative exists at both points since the denominator only fails at \\( x = 0 \\). The critical numbers are <b>"+key+"</b>.";
-    return mcq(prompt, key, ["\\( x = "+r+" \\) only","\\( x = "+(-r)+" \\) only","\\( x = "+(-k)+" \\) and \\( x = "+k+" \\)"], sol, {mode:"critB"});
+    return mcq(prompt, key, ["\\( x = "+r+" \\) only","\\( x = "+(-r)+" \\) only","\\( x = "+(-k)+" \\) and \\( x = "+k+" \\)"], sol, {mode:"critB", shape:"rc-"+(/^crit/.test(("critB"))?"critical":(/^class/.test(("critB"))?"classify":"value"))});
   }
   if(bmode===1){
     var prompt="For \\( f(x) = "+fstr+" \\), find the local minimum value of \\( f \\).";
     var sol="Write \\( f(x) = x + \\frac{"+k+"}{x} \\), so \\( f'(x) = 1 - \\frac{"+k+"}{x^2} = \\frac{x^2 - "+k+"}{x^2} \\). The critical numbers are \\( x = \\pm "+r+" \\); on the right branch the derivative changes from negative to positive at \\( x = "+r+" \\), giving the local minimum. \\[ \\begin{aligned} f("+r+") &= \\frac{"+(r*r)+" + "+k+"}{"+r+"} = "+(2*r)+" \\end{aligned} \\] The local minimum value is <b>"+(2*r)+"</b>.";
-    return numq(prompt, 2*r, 0.011, sol, {mode:"minB"});
+    return numq(prompt, 2*r, 0.011, sol, {mode:"minB", shape:"rc-"+(/^crit/.test(("minB"))?"critical":(/^class/.test(("minB"))?"classify":"value"))});
   }
   var prompt="For \\( f(x) = "+fstr+" \\), find the local maximum value of \\( f \\).";
   var sol="Write \\( f(x) = x + \\frac{"+k+"}{x} \\), so \\( f'(x) = 1 - \\frac{"+k+"}{x^2} = \\frac{x^2 - "+k+"}{x^2} \\). The critical numbers are \\( x = \\pm "+r+" \\); on the left branch the derivative changes from positive to negative at \\( x = "+(-r)+" \\), giving the local maximum. \\[ \\begin{aligned} f("+(-r)+") &= \\frac{"+(r*r)+" + "+k+"}{"+(-r)+"} = "+(-2*r)+" \\end{aligned} \\] The local maximum value is <b>"+(-2*r)+"</b>.";
-  return numq(prompt, -2*r, 0.011, sol, {mode:"maxB"});
+  return numq(prompt, -2*r, 0.011, sol, {mode:"maxB", shape:"rc-"+(/^crit/.test(("maxB"))?"critical":(/^class/.test(("maxB"))?"classify":"value"))});
   }
   var h=ri(-4,4), m=ri(Math.abs(h)+1,6), a=m*m-h*h;
   var denC = h===0 ? "x" : (h>0 ? "x - "+h : "x + "+(-h));
@@ -259,16 +259,16 @@ E("u5-rat-critical",5,["3.25"],2,"gen",function(){
     var key="\\( x = "+(h-m)+" \\) and \\( x = "+(h+m)+" \\)";
     var prompt="Find the critical numbers of \\( f(x) = "+fstr+" \\).";
     var sol="The quotient rule gives \\( f'(x) = \\frac{(x - ("+(h-m)+"))(x - ("+(h+m)+"))}{("+denC+")^2} \\). The numerator is zero at \\( x = "+(h-m)+" \\) and \\( x = "+(h+m)+" \\), and the derivative exists at both points since the denominator only fails at \\( x = "+h+" \\). The critical numbers are <b>"+key+"</b>.";
-    return mcq(prompt, key, ["\\( x = "+(h-m)+" \\) only","\\( x = "+(h+m)+" \\) only","\\( x = "+h+" \\) and \\( x = "+(h+m)+" \\)"], sol, {mode:"critC"});
+    return mcq(prompt, key, ["\\( x = "+(h-m)+" \\) only","\\( x = "+(h+m)+" \\) only","\\( x = "+h+" \\) and \\( x = "+(h+m)+" \\)"], sol, {mode:"critC", shape:"rc-"+(/^crit/.test(("critC"))?"critical":(/^class/.test(("critC"))?"classify":"value"))});
   }
   if(cmode===1){
     var prompt="For \\( f(x) = "+fstr+" \\), find the local maximum value of \\( f \\).";
     var sol="The derivative \\( f'(x) = \\frac{(x - ("+(h-m)+"))(x - ("+(h+m)+"))}{("+denC+")^2} \\) has the sign of its numerator: positive, then negative, then positive, so the local maximum is at \\( x = "+(h-m)+" \\). \\[ \\begin{aligned} f("+(h-m)+") &= "+(2*h-2*m)+" \\end{aligned} \\] The local maximum value is <b>"+(2*h-2*m)+"</b>.";
-    return numq(prompt, 2*h-2*m, 0.011, sol, {mode:"maxCv"});
+    return numq(prompt, 2*h-2*m, 0.011, sol, {mode:"maxCv", shape:"rc-"+(/^crit/.test(("maxCv"))?"critical":(/^class/.test(("maxCv"))?"classify":"value"))});
   }
   var prompt="For \\( f(x) = "+fstr+" \\), find the local minimum value of \\( f \\).";
   var sol="The derivative \\( f'(x) = \\frac{(x - ("+(h-m)+"))(x - ("+(h+m)+"))}{("+denC+")^2} \\) has the sign of its numerator: positive, then negative, then positive, so the local minimum is at \\( x = "+(h+m)+" \\). \\[ \\begin{aligned} f("+(h+m)+") &= "+(2*h+2*m)+" \\end{aligned} \\] The local minimum value is <b>"+(2*h+2*m)+"</b>.";
-  return numq(prompt, 2*h+2*m, 0.011, sol, {mode:"minCv"});
+  return numq(prompt, 2*h+2*m, 0.011, sol, {mode:"minCv", shape:"rc-"+(/^crit/.test(("minCv"))?"critical":(/^class/.test(("minCv"))?"classify":"value"))});
 });
 
 E("u5-rat-second",5,["3.26"],2,"gen",function(){
@@ -282,18 +282,18 @@ E("u5-rat-second",5,["3.26"],2,"gen",function(){
       var key="\\( ("+a1+", \\infty) \\)";
       var prompt="On which interval is \\( f(x) = "+fstr+" \\) concave up?";
       var sol="The second derivative is \\( f''(x) = \\frac{2}{("+denS+")^3} \\). Its sign is the sign of \\( "+denS+" \\): negative before \\( x = "+a1+" \\) and positive after it. The graph is concave up where the second derivative is positive. The function is concave up on <b>"+key+"</b>.";
-      return mcq(prompt, key, ["\\( (-\\infty, "+a1+") \\)","\\( ("+h+", "+(h+2)+") \\)","\\( (-\\infty, \\infty) \\)"], sol, {mode:"up"});
+      return mcq(prompt, key, ["\\( (-\\infty, "+a1+") \\)","\\( ("+h+", "+(h+2)+") \\)","\\( (-\\infty, \\infty) \\)"], sol, {mode:"up", shape:"rs-"+(("up")==="infl"?"inflection":"concavity")});
     }
     if(mode===1){
       var key="\\( (-\\infty, "+a1+") \\)";
       var prompt="On which interval is \\( f(x) = "+fstr+" \\) concave down?";
       var sol="The second derivative is \\( f''(x) = \\frac{2}{("+denS+")^3} \\). Its sign is the sign of \\( "+denS+" \\): negative before \\( x = "+a1+" \\) and positive after it. The graph is concave down where the second derivative is negative. The function is concave down on <b>"+key+"</b>.";
-      return mcq(prompt, key, ["\\( ("+a1+", \\infty) \\)","\\( ("+h+", "+(h+2)+") \\)","\\( (-\\infty, \\infty) \\)"], sol, {mode:"down"});
+      return mcq(prompt, key, ["\\( ("+a1+", \\infty) \\)","\\( ("+h+", "+(h+2)+") \\)","\\( (-\\infty, \\infty) \\)"], sol, {mode:"down", shape:"rs-"+(("down")==="infl"?"inflection":"concavity")});
     }
     var key="There is no point of inflection: the concavity changes across the asymptote \\( x = "+a1+" \\), where \\( f \\) is undefined";
     var prompt="Which statement about points of inflection of \\( f(x) = "+fstr+" \\) is correct?";
     var sol="The second derivative \\( f''(x) = \\frac{2}{("+denS+")^3} \\) is never zero; it only fails to exist at \\( x = "+a1+" \\), where the function itself is undefined and the graph has its vertical asymptote. Concavity does reverse there, from down to up, but a point of inflection must be a point on the graph. The correct statement is: <b>"+key+"</b>.";
-    return mcq(prompt, key, ["There is a point of inflection at \\( x = "+a1+" \\), where the concavity changes from down to up across the vertical asymptote","There is a point of inflection at \\( x = "+h+" \\), the location of the local maximum of \\( f \\) on its graph","There is a point of inflection at \\( x = "+(h+2)+" \\), the location of the local minimum of \\( f \\) on its graph"], sol, {mode:"infl"});
+    return mcq(prompt, key, ["There is a point of inflection at \\( x = "+a1+" \\), where the concavity changes from down to up across the vertical asymptote","There is a point of inflection at \\( x = "+h+" \\), the location of the local maximum of \\( f \\) on its graph","There is a point of inflection at \\( x = "+(h+2)+" \\), the location of the local minimum of \\( f \\) on its graph"], sol, {mode:"infl", shape:"rs-"+(("infl")==="infl"?"inflection":"concavity")});
   }
   var k=pick([4,9,16,25,36]), r=Math.sqrt(k);
   var fstr="\\frac{x^2 + "+k+"}{x}";
@@ -302,18 +302,18 @@ E("u5-rat-second",5,["3.26"],2,"gen",function(){
     var key="\\( (0, \\infty) \\)";
     var prompt="On which interval is \\( f(x) = "+fstr+" \\) concave up?";
     var sol="Write \\( f(x) = x + \\frac{"+k+"}{x} \\); then \\( f'(x) = 1 - \\frac{"+k+"}{x^2} \\) and \\( f''(x) = \\frac{"+(2*k)+"}{x^3} \\). The sign of \\( f'' \\) is the sign of \\( x \\): positive for \\( x > 0 \\). The function is concave up on <b>"+key+"</b>.";
-    return mcq(prompt, key, ["\\( (-\\infty, 0) \\)","\\( (-"+r+", "+r+") \\)","\\( (-\\infty, \\infty) \\)"], sol, {mode:"up"});
+    return mcq(prompt, key, ["\\( (-\\infty, 0) \\)","\\( (-"+r+", "+r+") \\)","\\( (-\\infty, \\infty) \\)"], sol, {mode:"up", shape:"rs-"+(("up")==="infl"?"inflection":"concavity")});
   }
   if(mode===1){
     var key="\\( (-\\infty, 0) \\)";
     var prompt="On which interval is \\( f(x) = "+fstr+" \\) concave down?";
     var sol="Write \\( f(x) = x + \\frac{"+k+"}{x} \\); then \\( f'(x) = 1 - \\frac{"+k+"}{x^2} \\) and \\( f''(x) = \\frac{"+(2*k)+"}{x^3} \\). The sign of \\( f'' \\) is the sign of \\( x \\): negative for \\( x < 0 \\). The function is concave down on <b>"+key+"</b>.";
-    return mcq(prompt, key, ["\\( (0, \\infty) \\)","\\( (-"+r+", "+r+") \\)","\\( (-\\infty, \\infty) \\)"], sol, {mode:"down"});
+    return mcq(prompt, key, ["\\( (0, \\infty) \\)","\\( (-"+r+", "+r+") \\)","\\( (-\\infty, \\infty) \\)"], sol, {mode:"down", shape:"rs-"+(("down")==="infl"?"inflection":"concavity")});
   }
   var key="There is no point of inflection: the concavity changes across the asymptote \\( x = 0 \\), where \\( f \\) is undefined";
   var prompt="Which statement about points of inflection of \\( f(x) = "+fstr+" \\) is correct?";
   var sol="The second derivative \\( f''(x) = \\frac{"+(2*k)+"}{x^3} \\) is never zero; it only fails to exist at \\( x = 0 \\), where the function itself is undefined and the graph has its vertical asymptote. Concavity does reverse there, from down to up, but a point of inflection must be a point on the graph. The correct statement is: <b>"+key+"</b>.";
-  return mcq(prompt, key, ["There is a point of inflection at \\( x = 0 \\), where the concavity changes from down to up across the vertical asymptote","There is a point of inflection at \\( x = "+r+" \\), the location of the local minimum of \\( f \\) on its graph","There is a point of inflection at \\( x = "+(-r)+" \\), the location of the local maximum of \\( f \\) on its graph"], sol, {mode:"infl"});
+  return mcq(prompt, key, ["There is a point of inflection at \\( x = 0 \\), where the concavity changes from down to up across the vertical asymptote","There is a point of inflection at \\( x = "+r+" \\), the location of the local minimum of \\( f \\) on its graph","There is a point of inflection at \\( x = "+(-r)+" \\), the location of the local maximum of \\( f \\) on its graph"], sol, {mode:"infl", shape:"rs-"+(("infl")==="infl"?"inflection":"concavity")});
 });
 
 // Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the oblique asymptote must be produced by division and the inflection-at-the-asymptote option is a real judgement, but with f' and f'' given the rest is the taught readings of indicators 3.25 to 3.28.
@@ -406,11 +406,11 @@ E("u5-rr-separation",5,["3.29"],2,"gen",function(){
   if(Math.random()<0.5){
     var prompt="Two vehicles leave the same intersection at the same time, one travelling "+pair[1]+" and the other travelling "+pair[2]+" along straight roads. At a certain instant the first is \\( "+x+" \\) km from the intersection and moving at \\( "+vx+" \\) km/h, and the second is \\( "+y+" \\) km from the intersection and moving at \\( "+vy+" \\) km/h. At that instant, how fast is the distance between them increasing, in kilometres per hour?";
     var sol="Their distances \\( x \\) and \\( y \\) from the intersection and the separation \\( z \\) form a right triangle: \\( z^2 = x^2 + y^2 \\), with \\( z = "+z+" \\) km at this instant. Differentiating and solving: \\[ \\begin{aligned} 2z \\frac{dz}{dt} &= 2x \\frac{dx}{dt} + 2y \\frac{dy}{dt} \\\\ \\frac{dz}{dt} &= \\frac{"+x+" \\times "+vx+" + "+y+" \\times "+vy+"}{"+z+"} = "+dz+" \\end{aligned} \\] The distance between them is increasing at <b>"+dz+" kilometres per hour</b>.";
-    return numq(prompt, dz, 0.011, sol, {mode:"sep"});
+    return numq(prompt, dz, 0.011, sol, {mode:"sep", shape:"mode-"+("sep")});
   }
   var prompt="Two vehicles leave the same intersection at the same time, one travelling "+pair[1]+" and the other travelling "+pair[2]+" along straight roads. At a certain instant the first is \\( "+x+" \\) km from the intersection and the second is \\( "+y+" \\) km from the intersection, the second moving at \\( "+vy+" \\) km/h, and the distance between them is increasing at \\( "+dz+" \\) km/h. How fast is the first vehicle moving, in kilometres per hour?";
   var sol="With separation \\( z = "+z+" \\) km at this instant, the relation \\( z^2 = x^2 + y^2 \\) differentiates to \\( z \\frac{dz}{dt} = x \\frac{dx}{dt} + y \\frac{dy}{dt} \\). Solving for the unknown speed: \\[ \\begin{aligned} \\frac{dx}{dt} &= \\frac{"+z+" \\times "+dz+" - "+y+" \\times "+vy+"}{"+x+"} = "+vx+" \\end{aligned} \\] The first vehicle is moving at <b>"+vx+" kilometres per hour</b>.";
-  return numq(prompt, vx, 0.011, sol, {mode:"one"});
+  return numq(prompt, vx, 0.011, sol, {mode:"one", shape:"mode-"+("one")});
 });
 
 // Level 3 audit Nov 29, 2026: retagged 3 to 2. The tracking-camera setup is the unit's related-rates template (tangent relation, differentiate, solve for the unknown rate); only the direction of the unknown changes between deals.
@@ -427,11 +427,11 @@ E("u5-rr-tracking",5,["3.29"],2,"gen",function(){
   if(Math.random()<0.5){
     var prompt=sk.obj+". "+sk.cam+" \\( "+d+" \\) "+sk.unit+" from the launch point and tracks the object as it rises. When the object is \\( "+hh+" \\) "+sk.unit+" above the ground, it is climbing at \\( "+fmt(vh)+" \\) "+sk.tunit+". At that instant, how fast is the camera's angle of elevation changing, in radians per minute?";
     var sol="Let \\( \\theta \\) be the angle of elevation and \\( h \\) the height. The geometry gives \\( \\tan \\theta = \\frac{h}{"+d+"} \\), but the height itself is not the given rate's variable until it is substituted: the current height \\( h = "+hh+" \\) fixes both \\( \\sec^2 \\theta = 1 + \\frac{"+(hh*hh)+"}{"+(d*d)+"} \\) and the derivative. Differentiating the relation: \\[ \\begin{aligned} \\sec^2 \\theta \\, \\frac{d\\theta}{dt} &= \\frac{1}{"+d+"} \\frac{dh}{dt} \\\\ \\frac{d\\theta}{dt} &= \\frac{"+d+" \\times "+fmt(vh)+"}{"+(d*d)+" + "+(hh*hh)+"} = "+fmt(dth,3)+" \\end{aligned} \\] The angle of elevation is changing at <b>"+fmt(dth,3)+" radians per minute</b>.";
-    return numq(prompt, dth, 0.005, sol, {mode:"angle"});
+    return numq(prompt, dth, 0.005, sol, {mode:"angle", shape:"mode-"+("angle")});
   }
   var prompt=sk.obj+". "+sk.cam+" \\( "+d+" \\) "+sk.unit+" from the launch point and tracks the object as it rises. When the object is \\( "+hh+" \\) "+sk.unit+" above the ground, the camera's angle of elevation is increasing at \\( "+fmt(dth,3)+" \\) radians per minute. At that instant, how fast is the object climbing, in "+sk.tunit+"?";
   var sol="Let \\( \\theta \\) be the angle of elevation and \\( h \\) the height, so \\( \\tan \\theta = \\frac{h}{"+d+"} \\). Differentiating and using the current height \\( h = "+hh+" \\): \\[ \\begin{aligned} \\sec^2 \\theta \\, \\frac{d\\theta}{dt} &= \\frac{1}{"+d+"} \\frac{dh}{dt} \\\\ \\frac{dh}{dt} &= \\frac{"+(d*d+hh*hh)+"}{"+d+"} \\times "+fmt(dth,3)+" = "+fmt(vh)+" \\end{aligned} \\] The object is climbing at <b>"+fmt(vh)+" "+sk.tunit+"</b>.";
-  return numq(prompt, vh, 0.011, sol, {mode:"climb"});
+  return numq(prompt, vh, 0.011, sol, {mode:"climb", shape:"mode-"+("climb")});
 });
 
 E("u5-rr-interpret",5,["3.30"],1,"var",varset([
@@ -474,28 +474,28 @@ E("u5-opt-setup",5,["3.31","3.32"],2,"gen",function(){
     var prompt="An open-top box is made by cutting squares of side \\( x \\) from the corners of a \\( "+A+" \\) cm by \\( "+B+" \\) cm sheet of cardboard and folding up the sides. Which function gives the volume of the box in terms of \\( x \\)?";
     var key="\\( V(x) = x("+A+" - 2x)("+B+" - 2x) \\)";
     var sol="Each cut removes \\( x \\) from both ends of each side, so the base measures \\( "+A+" - 2x \\) by \\( "+B+" - 2x \\), and the height is \\( x \\). Volume is height times base area. The volume function is <b>"+key+"</b>.";
-    return mcq(prompt, key, ["\\( V(x) = x("+A+" - x)("+B+" - x) \\)","\\( V(x) = ("+A+" - 2x)("+B+" - 2x) \\)","\\( V(x) = x("+A+" - 2x)("+B+" - x) \\)"], sol, {mode:"box"});
+    return mcq(prompt, key, ["\\( V(x) = x("+A+" - x)("+B+" - x) \\)","\\( V(x) = ("+A+" - 2x)("+B+" - 2x) \\)","\\( V(x) = x("+A+" - 2x)("+B+" - x) \\)"], sol, {mode:"box", shape:"mode-"+("box")});
   }
   if(mode===1){
     var F=pick([40,48,60,80,96,100,120]);
     var prompt="A farmer uses \\( "+F+" \\) m of fencing to enclose a rectangular pen against an existing straight wall, so the fence covers three sides. With \\( x \\) the length of each side perpendicular to the wall, which function gives the area of the pen in terms of \\( x \\)?";
     var key="\\( A(x) = x("+F+" - 2x) \\)";
     var sol="The two sides of length \\( x \\) use \\( 2x \\) of the fence, leaving \\( "+F+" - 2x \\) for the side parallel to the wall. Area is the product of the two side lengths. The area function is <b>"+key+"</b>.";
-    return mcq(prompt, key, ["\\( A(x) = x("+F+" - x) \\)","\\( A(x) = x("+F+" - 4x) \\)","\\( A(x) = (x + 2)("+F+" - 2x) \\)"], sol, {mode:"fence"});
+    return mcq(prompt, key, ["\\( A(x) = x("+F+" - x) \\)","\\( A(x) = x("+F+" - 4x) \\)","\\( A(x) = (x + 2)("+F+" - 2x) \\)"], sol, {mode:"fence", shape:"mode-"+("fence")});
   }
   if(mode===2){
     var V0=pick([250,400,500,640,750,1000]);
     var prompt="A closed cylindrical can must hold \\( "+V0+" \\) cubic centimetres. Which equation expresses the height \\( h \\) of the can in terms of its radius \\( r \\)?";
     var key="\\( h = \\frac{"+V0+"}{\\pi r^2} \\)";
     var sol="The volume constraint is \\( \\pi r^2 h = "+V0+" \\). Solving the constraint for \\( h \\) gives the parameter equation. The height is <b>"+key+"</b>.";
-    return mcq(prompt, key, ["\\( h = \\frac{"+V0+"}{2\\pi r} \\)","\\( h = "+V0+"\\pi r^2 \\)","\\( h = \\frac{\\pi r^2}{"+V0+"} \\)"], sol, {mode:"canparam"});
+    return mcq(prompt, key, ["\\( h = \\frac{"+V0+"}{2\\pi r} \\)","\\( h = "+V0+"\\pi r^2 \\)","\\( h = \\frac{\\pi r^2}{"+V0+"} \\)"], sol, {mode:"canparam", shape:"mode-"+("canparam")});
   }
   if(mode===3){
     var V0=pick([250,400,500,640,750,1000]);
     var prompt="A closed cylindrical can must hold \\( "+V0+" \\) cubic centimetres. Which function gives the surface area of the can in terms of its radius \\( r \\) alone?";
     var key="\\( S(r) = 2\\pi r^2 + \\frac{"+(2*V0)+"}{r} \\)";
     var sol="The constraint gives \\( h = \\frac{"+V0+"}{\\pi r^2} \\). The surface area is two caps plus the lateral area: \\( S = 2\\pi r^2 + 2\\pi r h \\), and substituting the constraint turns the second term into \\( \\frac{"+(2*V0)+"}{r} \\). The surface area function is <b>"+key+"</b>.";
-    return mcq(prompt, key, ["\\( S(r) = 2\\pi r^2 + \\frac{"+V0+"}{r} \\)","\\( S(r) = \\pi r^2 + \\frac{"+(2*V0)+"}{r} \\)","\\( S(r) = 2\\pi r^2 + "+(2*V0)+"r \\)"], sol, {mode:"canobj"});
+    return mcq(prompt, key, ["\\( S(r) = 2\\pi r^2 + \\frac{"+V0+"}{r} \\)","\\( S(r) = \\pi r^2 + \\frac{"+(2*V0)+"}{r} \\)","\\( S(r) = 2\\pi r^2 + "+(2*V0)+"r \\)"], sol, {mode:"canobj", shape:"mode-"+("canobj")});
   }
   if(mode===5){
     /* Scenario arm added Nov 13, 2026 (build order step 9): the tiered
@@ -504,13 +504,13 @@ E("u5-opt-setup",5,["3.31","3.32"],2,"gen",function(){
     var key="\\( R(n) = n("+(P0+d*T)+" - "+(d===1?"n":d+"n")+") \\)";
     var prompt="A tour boat charges "+P0+" dollars per person when at most "+T+" people board. If more than "+T+" people board, the fare for every passenger drops by "+d+(d===1?" dollar":" dollars")+" for each passenger beyond "+T+". For \\( n > "+T+" \\), which function gives the total revenue \\( R(n) \\) in dollars?";
     var sol="With \\( n > "+T+" \\) passengers, each passenger beyond "+T+" lowers every fare by "+d+(d===1?" dollar":" dollars")+", so the fare per person is \\( "+P0+" - "+d+"(n - "+T+") = "+(P0+d*T)+" - "+d+"n \\) dollars. Revenue is the number of passengers times the fare each one pays. The revenue function is <b>"+key+"</b>.";
-    return mcq(prompt, key, ["\\( R(n) = n("+P0+" - "+(d===1?"n":d+"n")+") \\)","\\( R(n) = "+P0+"n - "+d+"(n - "+T+") \\)","\\( R(n) = n("+(P0+d*T)+" + "+(d===1?"n":d+"n")+") \\)"], sol, {mode:"charter",P0:P0,T:T,d:d});
+    return mcq(prompt, key, ["\\( R(n) = n("+P0+" - "+(d===1?"n":d+"n")+") \\)","\\( R(n) = "+P0+"n - "+d+"(n - "+T+") \\)","\\( R(n) = n("+(P0+d*T)+" + "+(d===1?"n":d+"n")+") \\)"], sol, {mode:"charter", shape:"mode-"+("charter"),P0:P0,T:T,d:d});
   }
   var P=pick([24,32,40,48,60,80,100]), half=P/2;
   var prompt="A rectangular garden plot is to be enclosed with \\( "+P+" \\) m of fencing on all four sides. With \\( x \\) one side length, which function gives the area in terms of \\( x \\)?";
   var key="\\( A(x) = x("+half+" - x) \\)";
   var sol="The perimeter constraint \\( 2x + 2y = "+P+" \\) gives the other side as \\( y = "+half+" - x \\). Area is the product of the sides. The area function is <b>"+key+"</b>.";
-  return mcq(prompt, key, ["\\( A(x) = x("+P+" - x) \\)","\\( A(x) = x("+half+" - 2x) \\)","\\( A(x) = (x + 1)("+half+" - x) \\)"], sol, {mode:"perim"});
+  return mcq(prompt, key, ["\\( A(x) = x("+P+" - x) \\)","\\( A(x) = x("+half+" - 2x) \\)","\\( A(x) = (x + 1)("+half+" - x) \\)"], sol, {mode:"perim", shape:"mode-"+("perim")});
 });
 
 E("u5-opt-solve-a",5,["3.33"],2,"gen",function(){
@@ -528,16 +528,16 @@ E("u5-opt-solve-a",5,["3.33"],2,"gen",function(){
     if(ask===0){
       var prompt="An open-top box is made by cutting squares of side \\( x \\) from the corners of a square sheet of cardboard \\( "+a+" \\) cm by \\( "+a+" \\) cm and folding up the sides. Find the value of \\( x \\), in centimetres, that maximizes the volume.";
       var sol="The volume is \\( V(x) = x("+a+" - 2x)^2 \\) for \\( 0 < x < "+(a/2)+" \\). Differentiating: \\[ \\begin{aligned} V'(x) &= "+vpS+" \\end{aligned} \\] The interior critical value is \\( x = \\frac{"+a+"}{6} = "+fmt(x)+" \\) (the other zero, \\( x = "+(a/2)+" \\), is the endpoint where the volume is zero), and \\( V' \\) changes from positive to negative there, so it gives the maximum. The maximizing cut is <b>"+fmt(x)+" centimetres</b>.";
-      return numq(prompt, x, 0.011, sol, {mode:"boxsqx"});
+      return numq(prompt, x, 0.011, sol, {mode:"boxsqx", shape:"opt-"+(/^fence/.test(("boxsqx"))?"fence":(/^perim/.test(("boxsqx"))?"perimeter":"box"))});
     }
     if(ask===1){
       var prompt="An open-top box is made by cutting squares of side \\( x \\) from the corners of a square sheet of cardboard \\( "+a+" \\) cm by \\( "+a+" \\) cm and folding up the sides. Find the maximum volume of the box, in cubic centimetres.";
       var sol="The volume is \\( V(x) = x("+a+" - 2x)^2 \\), with \\( V'(x) = "+vpS+" \\). The maximum occurs at \\( x = "+fmt(x)+" \\), where the base side is \\( "+a+" - 2x = "+fmt(base)+" \\) cm. \\[ \\begin{aligned} V("+fmt(x)+") &= "+fmt(x)+" \\times "+fmt(base)+"^2 = "+V+" \\end{aligned} \\] The maximum volume is <b>"+V+" cubic centimetres</b>.";
-      return numq(prompt, V, 0.011, sol, {mode:"boxsqV"});
+      return numq(prompt, V, 0.011, sol, {mode:"boxsqV", shape:"opt-"+(/^fence/.test(("boxsqV"))?"fence":(/^perim/.test(("boxsqV"))?"perimeter":"box"))});
     }
     var prompt="An open-top box is made by cutting squares of side \\( x \\) from the corners of a square sheet of cardboard \\( "+a+" \\) cm by \\( "+a+" \\) cm and folding up the sides. When the volume is maximized, what is the side length of the square base, in centimetres?";
     var sol="The volume is \\( V(x) = x("+a+" - 2x)^2 \\), maximized at \\( x = "+fmt(x)+" \\) from \\( V'(x) = "+vpS+" = 0 \\). The base side is \\( "+a+" - 2x \\). \\[ \\begin{aligned} "+a+" - 2 \\times "+fmt(x)+" &= "+fmt(base)+" \\end{aligned} \\] The base side at the maximum is <b>"+fmt(base)+" centimetres</b>.";
-    return numq(prompt, base, 0.011, sol, {mode:"boxsqbase"});
+    return numq(prompt, base, 0.011, sol, {mode:"boxsqbase", shape:"opt-"+(/^fence/.test(("boxsqbase"))?"fence":(/^perim/.test(("boxsqbase"))?"perimeter":"box"))});
   }
   if(mode===1){
     var rects=[[10,16,2,144],[15,24,3,486],[25,40,5,2250],[30,48,6,3888]];
@@ -545,11 +545,11 @@ E("u5-opt-solve-a",5,["3.33"],2,"gen",function(){
     if(Math.random()<0.5){
       var prompt="An open-top box is made by cutting squares of side \\( x \\) from the corners of a \\( "+A+" \\) cm by \\( "+B+" \\) cm sheet of cardboard and folding up the sides. Find the value of \\( x \\), in centimetres, that maximizes the volume.";
       var sol="The volume is \\( V(x) = x("+A+" - 2x)("+B+" - 2x) \\). Its derivative \\( V'(x) = "+(A*B)+" - "+(4*(A+B))+"x + 12x^2 \\) factors with zeros at \\( x = "+xx+" \\) and at a value beyond the feasible range \\( 0 < x < "+(A/2)+" \\); the sign change of \\( V' \\) at \\( x = "+xx+" \\) is from positive to negative. The maximizing cut is <b>"+xx+" centimetres</b>.";
-      return numq(prompt, xx, 0.011, sol, {mode:"boxrect"});
+      return numq(prompt, xx, 0.011, sol, {mode:"boxrect", shape:"opt-"+(/^fence/.test(("boxrect"))?"fence":(/^perim/.test(("boxrect"))?"perimeter":"box"))});
     }
     var prompt="An open-top box is made by cutting squares of side \\( x \\) from the corners of a \\( "+A+" \\) cm by \\( "+B+" \\) cm sheet of cardboard and folding up the sides. Find the maximum volume of the box, in cubic centimetres.";
     var sol="The volume is \\( V(x) = x("+A+" - 2x)("+B+" - 2x) \\), and \\( V'(x) = "+(A*B)+" - "+(4*(A+B))+"x + 12x^2 \\) is zero in the feasible range at \\( x = "+xx+" \\), where the base measures \\( "+(A-2*xx)+" \\) cm by \\( "+(B-2*xx)+" \\) cm. \\[ \\begin{aligned} V("+xx+") &= "+xx+" \\times "+(A-2*xx)+" \\times "+(B-2*xx)+" = "+VV+" \\end{aligned} \\] The maximum volume is <b>"+VV+" cubic centimetres</b>.";
-    return numq(prompt, VV, 0.011, sol, {mode:"boxrectV"});
+    return numq(prompt, VV, 0.011, sol, {mode:"boxrectV", shape:"opt-"+(/^fence/.test(("boxrectV"))?"fence":(/^perim/.test(("boxrectV"))?"perimeter":"box"))});
   }
   if(mode===2){
     var F=pick([24,32,40,48,60,80,100,120,160,200]), ask=ri(0,2);
@@ -557,26 +557,26 @@ E("u5-opt-solve-a",5,["3.33"],2,"gen",function(){
     if(ask===0){
       var prompt="A farmer uses \\( "+F+" \\) m of fencing to enclose a rectangular pen against an existing straight wall, the fence covering three sides. Find the length, in metres, of each side perpendicular to the wall that maximizes the area.";
       var sol="With \\( x \\) the perpendicular side, the area is \\( A(x) = x("+F+" - 2x) \\). \\[ \\begin{aligned} A'(x) &= "+F+" - 4x \\\\ x &= \\frac{"+F+"}{4} = "+xs+" \\end{aligned} \\] The derivative changes from positive to negative there, so this is the maximum. The perpendicular sides should be <b>"+xs+" metres</b>.";
-      return numq(prompt, xs, 0.011, sol, {mode:"fencex"});
+      return numq(prompt, xs, 0.011, sol, {mode:"fencex", shape:"opt-"+(/^fence/.test(("fencex"))?"fence":(/^perim/.test(("fencex"))?"perimeter":"box"))});
     }
     if(ask===1){
       var prompt="A farmer uses \\( "+F+" \\) m of fencing to enclose a rectangular pen against an existing straight wall, the fence covering three sides. Find the maximum area of the pen, in square metres.";
       var sol="With \\( x \\) the perpendicular side, \\( A(x) = x("+F+" - 2x) \\) and \\( A'(x) = "+F+" - 4x \\), so the maximum is at \\( x = "+xs+" \\), where the parallel side is \\( "+F+" - 2 \\times "+xs+" = "+par+" \\) m. \\[ \\begin{aligned} A("+xs+") &= "+xs+" \\times "+par+" = "+Amax+" \\end{aligned} \\] The maximum area is <b>"+Amax+" square metres</b>.";
-      return numq(prompt, Amax, 0.011, sol, {mode:"fenceA"});
+      return numq(prompt, Amax, 0.011, sol, {mode:"fenceA", shape:"opt-"+(/^fence/.test(("fenceA"))?"fence":(/^perim/.test(("fenceA"))?"perimeter":"box"))});
     }
     var prompt="A farmer uses \\( "+F+" \\) m of fencing to enclose a rectangular pen against an existing straight wall, the fence covering three sides. When the area is maximized, how long is the side parallel to the wall, in metres?";
     var sol="With \\( x \\) the perpendicular side, \\( A(x) = x("+F+" - 2x) \\) is maximized at \\( x = "+xs+" \\) (where \\( A'(x) = "+F+" - 4x = 0 \\)). The parallel side is what remains of the fence: \\[ \\begin{aligned} "+F+" - 2 \\times "+xs+" &= "+par+" \\end{aligned} \\] The parallel side is <b>"+par+" metres</b>.";
-    return numq(prompt, par, 0.011, sol, {mode:"fencepar"});
+    return numq(prompt, par, 0.011, sol, {mode:"fencepar", shape:"opt-"+(/^fence/.test(("fencepar"))?"fence":(/^perim/.test(("fencepar"))?"perimeter":"box"))});
   }
   var P=pick([16,20,24,28,32,36,40,48,56,60,80,100]);
   if(Math.random()<0.5){
     var prompt="A rectangular plot is enclosed with \\( "+P+" \\) m of fencing on all four sides. Find the side length, in metres, of the plot of maximum area.";
     var sol="With side \\( x \\), the other side is \\( "+(P/2)+" - x \\) and \\( A(x) = x("+ (P/2) +" - x) \\). Then \\( A'(x) = "+(P/2)+" - 2x = 0 \\) gives \\( x = "+(P/4)+" \\), a maximum by the sign change of \\( A' \\). The maximum-area plot is a square with side <b>"+(P/4)+" metres</b>.";
-    return numq(prompt, P/4, 0.011, sol, {mode:"perimx"});
+    return numq(prompt, P/4, 0.011, sol, {mode:"perimx", shape:"opt-"+(/^fence/.test(("perimx"))?"fence":(/^perim/.test(("perimx"))?"perimeter":"box"))});
   }
   var prompt="A rectangular plot is enclosed with \\( "+P+" \\) m of fencing on all four sides. Find the maximum area, in square metres.";
   var sol="With side \\( x \\), \\( A(x) = x("+(P/2)+" - x) \\), maximized at \\( x = "+(P/4)+" \\) where \\( A'(x) = "+(P/2)+" - 2x = 0 \\). Both sides are then \\( "+(P/4)+" \\) m. \\[ \\begin{aligned} A &= "+(P/4)+" \\times "+(P/4)+" = "+(P*P/16)+" \\end{aligned} \\] The maximum area is <b>"+(P*P/16)+" square metres</b>.";
-  return numq(prompt, P*P/16, 0.011, sol, {mode:"perimA"});
+  return numq(prompt, P*P/16, 0.011, sol, {mode:"perimA", shape:"opt-"+(/^fence/.test(("perimA"))?"fence":(/^perim/.test(("perimA"))?"perimeter":"box"))});
 });
 
 E("u5-opt-solve-b",5,["3.33"],2,"gen",function(){
@@ -586,22 +586,22 @@ E("u5-opt-solve-b",5,["3.33"],2,"gen",function(){
     if(Math.random()<0.5){
       var prompt="A closed cylindrical can must hold \\( "+V0+"\\pi \\) cubic centimetres and use the least possible material. Find the radius of the can, in centimetres.";
       var sol="With \\( h = \\frac{"+V0+"}{r^2} \\) from the volume constraint (the \\( \\pi \\) cancels), the surface area is \\( S(r) = 2\\pi r^2 + \\frac{"+(2*V0)+"\\pi}{r} \\). \\[ \\begin{aligned} S'(r) &= 4\\pi r - \\frac{"+(2*V0)+"\\pi}{r^2} = 0 \\\\ r^3 &= \\frac{"+V0+"}{2} = "+(m*m*m)+" \\\\ r &= "+m+" \\end{aligned} \\] The derivative changes from negative to positive there, so the material is minimized. The radius is <b>"+m+" centimetres</b>.";
-      return numq(prompt, m, 0.011, sol, {mode:"canr"});
+      return numq(prompt, m, 0.011, sol, {mode:"canr", shape:"opt-"+(/^post/.test(("canr"))?"poster":(/^num/.test(("canr"))?"numbers":(/^can/.test(("canr"))?"closedcan":(/^ocan/.test(("canr"))?"opencan":(/^box/.test(("canr"))?"box":"enclosure")))))});
     }
     var prompt="A closed cylindrical can must hold \\( "+V0+"\\pi \\) cubic centimetres and use the least possible material. Find the height of the can, in centimetres.";
     var sol="Minimizing \\( S(r) = 2\\pi r^2 + \\frac{"+(2*V0)+"\\pi}{r} \\) gives \\( r^3 = "+(m*m*m)+" \\), so \\( r = "+m+" \\) cm. The constraint \\( \\pi r^2 h = "+V0+"\\pi \\) then gives the height. \\[ \\begin{aligned} h &= \\frac{"+V0+"}{"+(m*m)+"} = "+(2*m)+" \\end{aligned} \\] The height is <b>"+(2*m)+" centimetres</b>, twice the radius.";
-    return numq(prompt, 2*m, 0.011, sol, {mode:"canh"});
+    return numq(prompt, 2*m, 0.011, sol, {mode:"canh", shape:"opt-"+(/^post/.test(("canh"))?"poster":(/^num/.test(("canh"))?"numbers":(/^can/.test(("canh"))?"closedcan":(/^ocan/.test(("canh"))?"opencan":(/^box/.test(("canh"))?"box":"enclosure")))))});
   }
   if(mode===1){
     var m=pick([1,2,3,4,5,6]), V0=m*m*m;
     if(Math.random()<0.5){
       var prompt="An open-top cylindrical can must hold \\( "+V0+"\\pi \\) cubic centimetres and use the least possible material. Find the radius of the can, in centimetres.";
       var sol="With \\( h = \\frac{"+V0+"}{r^2} \\) from the volume constraint, the material is one base plus the lateral area: \\( S(r) = \\pi r^2 + \\frac{"+(2*V0)+"\\pi}{r} \\). \\[ \\begin{aligned} S'(r) &= 2\\pi r - \\frac{"+(2*V0)+"\\pi}{r^2} = 0 \\\\ r^3 &= "+V0+" \\\\ r &= "+m+" \\end{aligned} \\] The derivative changes from negative to positive there, so the material is minimized. The radius is <b>"+m+" centimetres</b>.";
-      return numq(prompt, m, 0.011, sol, {mode:"ocanr"});
+      return numq(prompt, m, 0.011, sol, {mode:"ocanr", shape:"opt-"+(/^post/.test(("ocanr"))?"poster":(/^num/.test(("ocanr"))?"numbers":(/^can/.test(("ocanr"))?"closedcan":(/^ocan/.test(("ocanr"))?"opencan":(/^box/.test(("ocanr"))?"box":"enclosure")))))});
     }
     var prompt="An open-top cylindrical can must hold \\( "+V0+"\\pi \\) cubic centimetres and use the least possible material. Find the height of the can, in centimetres.";
     var sol="Minimizing \\( S(r) = \\pi r^2 + \\frac{"+(2*V0)+"\\pi}{r} \\) gives \\( r^3 = "+V0+" \\), so \\( r = "+m+" \\) cm. The constraint \\( \\pi r^2 h = "+V0+"\\pi \\) then gives \\[ \\begin{aligned} h &= \\frac{"+V0+"}{"+(m*m)+"} = "+m+" \\end{aligned} \\] The height is <b>"+m+" centimetres</b>, equal to the radius.";
-    return numq(prompt, m, 0.011, sol, {mode:"ocanh"});
+    return numq(prompt, m, 0.011, sol, {mode:"ocanh", shape:"opt-"+(/^post/.test(("ocanh"))?"poster":(/^num/.test(("ocanh"))?"numbers":(/^can/.test(("ocanh"))?"closedcan":(/^ocan/.test(("ocanh"))?"opencan":(/^box/.test(("ocanh"))?"box":"enclosure")))))});
   }
   if(mode===2){
     var m=pick([2,3,4,5,6]), V0=m*m*m/2;
@@ -609,16 +609,16 @@ E("u5-opt-solve-b",5,["3.33"],2,"gen",function(){
     if(ask===0){
       var prompt="An open-top box with a square base must hold \\( "+fmt(V0)+" \\) cubic metres and use the least possible material. Find the side length of the base, in metres.";
       var sol="With base side \\( x \\), the height is \\( h = \\frac{"+fmt(V0)+"}{x^2} \\) and the material is \\( S(x) = x^2 + \\frac{"+(4*V0)+"}{x} \\). \\[ \\begin{aligned} S'(x) &= 2x - \\frac{"+(4*V0)+"}{x^2} = 0 \\\\ x^3 &= "+(2*V0)+" \\\\ x &= "+m+" \\end{aligned} \\] The derivative changes from negative to positive there. The base side is <b>"+m+" metres</b>.";
-      return numq(prompt, m, 0.011, sol, {mode:"boxx"});
+      return numq(prompt, m, 0.011, sol, {mode:"boxx", shape:"opt-"+(/^post/.test(("boxx"))?"poster":(/^num/.test(("boxx"))?"numbers":(/^can/.test(("boxx"))?"closedcan":(/^ocan/.test(("boxx"))?"opencan":(/^box/.test(("boxx"))?"box":"enclosure")))))});
     }
     if(ask===1){
       var prompt="An open-top box with a square base must hold \\( "+fmt(V0)+" \\) cubic metres and use the least possible material. Find the height of the box, in metres.";
       var sol="Minimizing \\( S(x) = x^2 + \\frac{"+(4*V0)+"}{x} \\) gives \\( x^3 = "+(2*V0)+" \\), so the base side is \\( x = "+m+" \\) m. The height follows from the volume: \\[ \\begin{aligned} h &= \\frac{"+fmt(V0)+"}{"+(m*m)+"} = "+fmt(hh)+" \\end{aligned} \\] The height is <b>"+fmt(hh)+" metres</b>.";
-      return numq(prompt, hh, 0.011, sol, {mode:"boxh"});
+      return numq(prompt, hh, 0.011, sol, {mode:"boxh", shape:"opt-"+(/^post/.test(("boxh"))?"poster":(/^num/.test(("boxh"))?"numbers":(/^can/.test(("boxh"))?"closedcan":(/^ocan/.test(("boxh"))?"opencan":(/^box/.test(("boxh"))?"box":"enclosure")))))});
     }
     var prompt="An open-top box with a square base must hold \\( "+fmt(V0)+" \\) cubic metres. Find the least possible amount of material, in square metres.";
     var sol="Minimizing \\( S(x) = x^2 + \\frac{"+(4*V0)+"}{x} \\) gives the base side \\( x = "+m+" \\) m and height \\( h = "+fmt(hh)+" \\) m. The material is the base plus four sides: \\[ \\begin{aligned} S &= "+(m*m)+" + 4 \\times "+m+" \\times "+fmt(hh)+" = "+Smin+" \\end{aligned} \\] The least possible material is <b>"+Smin+" square metres</b>.";
-    return numq(prompt, Smin, 0.011, sol, {mode:"boxS"});
+    return numq(prompt, Smin, 0.011, sol, {mode:"boxS", shape:"opt-"+(/^post/.test(("boxS"))?"poster":(/^num/.test(("boxS"))?"numbers":(/^can/.test(("boxS"))?"closedcan":(/^ocan/.test(("boxS"))?"opencan":(/^box/.test(("boxS"))?"box":"enclosure")))))});
   }
   if(mode===3){
     var mg=pick([[3,2,96,12,8,24],[1,2,72,6,12,32],[2,1,50,10,5,18],[5,2,90,15,6,10],[2,3,96,8,12,24],[4,2,72,12,6,8]]);
@@ -627,16 +627,16 @@ E("u5-opt-solve-b",5,["3.33"],2,"gen",function(){
     if(ask===0){
       var prompt=setup+" Find the width of the poster, in centimetres.";
       var sol="With width \\( w \\), the height is \\( \\frac{"+A0+"}{w} \\) and the printed area is \\( P(w) = (w - "+(2*sm)+") \\left( \\frac{"+A0+"}{w} - "+(2*tm)+" \\right) = "+A0+" - "+(2*tm)+"w - \\frac{"+(2*sm*A0)+"}{w} + "+(4*sm*tm)+" \\). \\[ \\begin{aligned} P'(w) &= -"+(2*tm)+" + \\frac{"+(2*sm*A0)+"}{w^2} = 0 \\\\ w^2 &= "+(w*w)+" \\\\ w &= "+w+" \\end{aligned} \\] The poster width is <b>"+w+" centimetres</b>.";
-      return numq(prompt, w, 0.011, sol, {mode:"postw"});
+      return numq(prompt, w, 0.011, sol, {mode:"postw", shape:"opt-"+(/^post/.test(("postw"))?"poster":(/^num/.test(("postw"))?"numbers":(/^can/.test(("postw"))?"closedcan":(/^ocan/.test(("postw"))?"opencan":(/^box/.test(("postw"))?"box":"enclosure")))))});
     }
     if(ask===1){
       var prompt=setup+" Find the height of the poster, in centimetres.";
       var sol="Maximizing the printed area \\( P(w) = "+A0+" - "+(2*tm)+"w - \\frac{"+(2*sm*A0)+"}{w} + "+(4*sm*tm)+" \\) gives the width \\( w = "+w+" \\) cm (from \\( P'(w) = 0 \\)). The height is \\( \\frac{"+A0+"}{"+w+"} = "+hg+" \\) cm. The poster height is <b>"+hg+" centimetres</b>.";
-      return numq(prompt, hg, 0.011, sol, {mode:"posth"});
+      return numq(prompt, hg, 0.011, sol, {mode:"posth", shape:"opt-"+(/^post/.test(("posth"))?"poster":(/^num/.test(("posth"))?"numbers":(/^can/.test(("posth"))?"closedcan":(/^ocan/.test(("posth"))?"opencan":(/^box/.test(("posth"))?"box":"enclosure")))))});
     }
     var prompt=setup+" Find the maximum printed area, in square centimetres.";
     var sol="The printed area is maximized at poster width \\( w = "+w+" \\) cm and height \\( "+hg+" \\) cm. Removing the margins leaves a printed region of \\( "+w+" - "+(2*sm)+" = "+(w-2*sm)+" \\) cm by \\( "+hg+" - "+(2*tm)+" = "+(hg-2*tm)+" \\) cm. \\[ \\begin{aligned} P &= "+(w-2*sm)+" \\times "+(hg-2*tm)+" = "+pr+" \\end{aligned} \\] The maximum printed area is <b>"+pr+" square centimetres</b>.";
-    return numq(prompt, pr, 0.011, sol, {mode:"postP"});
+    return numq(prompt, pr, 0.011, sol, {mode:"postP", shape:"opt-"+(/^post/.test(("postP"))?"poster":(/^num/.test(("postP"))?"numbers":(/^can/.test(("postP"))?"closedcan":(/^ocan/.test(("postP"))?"opencan":(/^box/.test(("postP"))?"box":"enclosure")))))});
   }
   if(mode===5){
     /* Scenario arm added Nov 13, 2026 (build order step 9): the
@@ -647,31 +647,31 @@ E("u5-opt-solve-b",5,["3.33"],2,"gen",function(){
       if(askN===0){
         var prompt="Two positive numbers add to "+S+". Find the minimum possible value of the sum of their squares.";
         var sol="Let one number be \\( x \\); the other is \\( "+S+" - x \\). The sum of the squares is \\( Q(x) = x^2 + ("+S+" - x)^2 = 2x^2 - "+(2*S)+"x + "+(S*S)+" \\). \\[ \\begin{aligned} Q'(x) &= 4x - "+(2*S)+" = 0 \\\\ x &= "+half2+" \\end{aligned} \\] The second derivative is positive, so this is the minimum, reached when both numbers equal \\( "+half2+" \\). \\[ \\begin{aligned} Q("+half2+") &= "+half2+"^2 + "+half2+"^2 = "+minV+" \\end{aligned} \\] The minimum sum of squares is <b>"+minV+"</b>.";
-        return numq(prompt, minV, 0.011, sol, {mode:"numsumsq",S:S,ask:"value",ans:minV});
+        return numq(prompt, minV, 0.011, sol, {mode:"numsumsq", shape:"opt-"+(/^post/.test(("numsumsq"))?"poster":(/^num/.test(("numsumsq"))?"numbers":(/^can/.test(("numsumsq"))?"closedcan":(/^ocan/.test(("numsumsq"))?"opencan":(/^box/.test(("numsumsq"))?"box":"enclosure"))))),S:S,ask:"value",ans:minV});
       }
       var prompt="Two positive numbers add to "+S+". The sum of their squares is as small as possible. What is the value of each number?";
       var sol="With the numbers \\( x \\) and \\( "+S+" - x \\), the sum of the squares is \\( Q(x) = 2x^2 - "+(2*S)+"x + "+(S*S)+" \\), and \\( Q'(x) = 4x - "+(2*S)+" = 0 \\) gives \\( x = "+half2+" \\). The other number is \\( "+S+" - "+half2+" = "+half2+" \\) as well: the sum of squares is least when the total is split evenly. Each number is <b>"+half2+"</b>.";
-      return numq(prompt, half2, 0.011, sol, {mode:"numsumsq",S:S,ask:"each",ans:half2});
+      return numq(prompt, half2, 0.011, sol, {mode:"numsumsq", shape:"opt-"+(/^post/.test(("numsumsq"))?"poster":(/^num/.test(("numsumsq"))?"numbers":(/^can/.test(("numsumsq"))?"closedcan":(/^ocan/.test(("numsumsq"))?"opencan":(/^box/.test(("numsumsq"))?"box":"enclosure"))))),S:S,ask:"each",ans:half2});
     }
     var maxV=half2*half2;
     if(askN===0){
       var prompt="Two positive numbers add to "+S+". Find the maximum possible value of their product.";
       var sol="Let one number be \\( x \\); the other is \\( "+S+" - x \\). The product is \\( P(x) = x("+S+" - x) = "+S+"x - x^2 \\). \\[ \\begin{aligned} P'(x) &= "+S+" - 2x = 0 \\\\ x &= "+half2+" \\end{aligned} \\] The second derivative is negative, so this is the maximum, reached when both numbers equal \\( "+half2+" \\). \\[ \\begin{aligned} P("+half2+") &= "+half2+" \\times "+half2+" = "+maxV+" \\end{aligned} \\] The maximum product is <b>"+maxV+"</b>.";
-      return numq(prompt, maxV, 0.011, sol, {mode:"numprod",S:S,ask:"value",ans:maxV});
+      return numq(prompt, maxV, 0.011, sol, {mode:"numprod", shape:"opt-"+(/^post/.test(("numprod"))?"poster":(/^num/.test(("numprod"))?"numbers":(/^can/.test(("numprod"))?"closedcan":(/^ocan/.test(("numprod"))?"opencan":(/^box/.test(("numprod"))?"box":"enclosure"))))),S:S,ask:"value",ans:maxV});
     }
     var prompt="Two positive numbers add to "+S+". Their product is as large as possible. What is the value of each number?";
     var sol="With the numbers \\( x \\) and \\( "+S+" - x \\), the product is \\( P(x) = "+S+"x - x^2 \\), and \\( P'(x) = "+S+" - 2x = 0 \\) gives \\( x = "+half2+" \\). The other number is \\( "+S+" - "+half2+" = "+half2+" \\) as well: the product is greatest when the total is split evenly. Each number is <b>"+half2+"</b>.";
-    return numq(prompt, half2, 0.011, sol, {mode:"numprod",S:S,ask:"each",ans:half2});
+    return numq(prompt, half2, 0.011, sol, {mode:"numprod", shape:"opt-"+(/^post/.test(("numprod"))?"poster":(/^num/.test(("numprod"))?"numbers":(/^can/.test(("numprod"))?"closedcan":(/^ocan/.test(("numprod"))?"opencan":(/^box/.test(("numprod"))?"box":"enclosure"))))),S:S,ask:"each",ans:half2});
   }
   var A0=pick([36,64,100,144,225,400,900]), sd=Math.sqrt(A0);
   if(Math.random()<0.5){
     var prompt="A rectangular enclosure must have area \\( "+A0+" \\) square metres and use the least possible fencing on all four sides. Find the side length, in metres, of the enclosure.";
     var sol="With sides \\( x \\) and \\( \\frac{"+A0+"}{x} \\), the fencing is \\( P(x) = 2x + \\frac{"+(2*A0)+"}{x} \\). \\[ \\begin{aligned} P'(x) &= 2 - \\frac{"+(2*A0)+"}{x^2} = 0 \\\\ x^2 &= "+A0+" \\\\ x &= "+sd+" \\end{aligned} \\] The derivative changes from negative to positive there. The enclosure is a square with side <b>"+sd+" metres</b>.";
-    return numq(prompt, sd, 0.011, sol, {mode:"minside"});
+    return numq(prompt, sd, 0.011, sol, {mode:"minside", shape:"opt-"+(/^post/.test(("minside"))?"poster":(/^num/.test(("minside"))?"numbers":(/^can/.test(("minside"))?"closedcan":(/^ocan/.test(("minside"))?"opencan":(/^box/.test(("minside"))?"box":"enclosure")))))});
   }
   var prompt="A rectangular enclosure must have area \\( "+A0+" \\) square metres. Find the least possible amount of fencing, in metres, needed on all four sides.";
   var sol="Minimizing \\( P(x) = 2x + \\frac{"+(2*A0)+"}{x} \\) gives \\( x = "+sd+" \\) m, and the other side is also \\( \\frac{"+A0+"}{"+sd+"} = "+sd+" \\) m. \\[ \\begin{aligned} P &= 4 \\times "+sd+" = "+(4*sd)+" \\end{aligned} \\] The least possible fencing is <b>"+(4*sd)+" metres</b>.";
-  return numq(prompt, 4*sd, 0.011, sol, {mode:"minper"});
+  return numq(prompt, 4*sd, 0.011, sol, {mode:"minper", shape:"opt-"+(/^post/.test(("minper"))?"poster":(/^num/.test(("minper"))?"numbers":(/^can/.test(("minper"))?"closedcan":(/^ocan/.test(("minper"))?"opencan":(/^box/.test(("minper"))?"box":"enclosure")))))});
 });
 
 E("u5-opt-endpoint",5,["3.33","3.34"],3,"gen",function(){

@@ -131,20 +131,20 @@ E("u6-inspection-trial", 6, ["8.14"], 1, "gen", function(){
     prompt="Résous \\("+a+v+" = "+b+"\\) par inspection.";
     sol="L'inspection, c'est trouver la valeur qui rend l'équation vraie : "+a+" fois quoi donne "+b+" ?\\[ \\begin{aligned} "+a+v+" &= "+b+" \\\\ "+v+" &= "+x+" \\end{aligned} \\] La réponse est <b>\\("+v+" = "+x+"\\)</b>.";
     errs=[{v:b-a,fb:"Cela soustrait "+a+" de "+b+". Dans "+a+v+", la variable est multipliée par "+a+", alors divise plutôt."},{v:x+1,fb:"Vérifie : "+a+" fois "+(x+1)+" donne "+(a*(x+1))+", et non "+b+"."},{v:b+a,fb:"Cela additionne "+a+" et "+b+", ce qui donne une valeur beaucoup trop grande."}];
-    return mcq(prompt,{t:String(x),fb:"Oui : "+a+" fois "+x+" donne "+b+", alors l'équation est vraie."},u6iopts(x,errs),sol,{mode:mode,a:a});
+    return mcq(prompt,{t:String(x),fb:"Oui : "+a+" fois "+x+" donne "+b+", alors l'équation est vraie."},u6iopts(x,errs),sol,{mode:mode,shape:(mode),a:a});
   }else if(mode==="plus"){
     a=ri(2,15);x=ri(2,15);b=x+a;
     prompt="Résous \\("+v+" + "+a+" = "+b+"\\) par inspection.";
     sol="Trouve la valeur qui rend l'équation vraie : quoi plus "+a+" donne "+b+" ?\\[ \\begin{aligned} "+v+" + "+a+" &= "+b+" \\\\ "+v+" &= "+x+" \\end{aligned} \\] La réponse est <b>\\("+v+" = "+x+"\\)</b>.";
     errs=[{v:b+a,fb:"Cela additionne "+a+" et "+b+". La valeur ajoutée à "+a+" doit être plus petite que "+b+" ici."},{v:x+1,fb:"Vérifie : "+(x+1)+" + "+a+" donne "+(x+1+a)+", et non "+b+"."},{v:a,fb:"C'est le nombre ajouté à la variable, et non la valeur de la variable."}];
-    return mcq(prompt,{t:String(x),fb:"Oui : "+x+" + "+a+" donne "+b+", alors l'équation est vraie."},u6iopts(x,errs),sol,{mode:mode,a:a});
+    return mcq(prompt,{t:String(x),fb:"Oui : "+x+" + "+a+" donne "+b+", alors l'équation est vraie."},u6iopts(x,errs),sol,{mode:mode,shape:(mode),a:a});
   }
   a=ri(2,6);x=ri(3,9);b=ri(1,10);var c=a*x+b;
   var t1=x-1,t2=x+1;
   prompt="Un élève résout \\("+a+v+" + "+b+" = "+c+"\\) par essai systématique. L'essai \\("+v+" = "+t1+"\\) donne un côté gauche de "+(a*t1+b)+". L'essai \\("+v+" = "+t2+"\\) donne un côté gauche de "+(a*t2+b)+". Quelle est la solution ?";
   sol="Le côté gauche doit donner "+c+". L'essai "+t1+" donne "+(a*t1+b)+", ce qui est trop petit, et l'essai "+t2+" donne "+(a*t2+b)+", ce qui est trop grand, alors la solution se trouve entre les deux.\\[ \\begin{aligned} "+a+v+" + "+b+" &= "+c+" \\\\ "+a+"("+x+") + "+b+" &= "+(a*x+b)+" \\end{aligned} \\] La réponse est <b>\\("+v+" = "+x+"\\)</b>.";
   errs=[{v:t1,fb:"Cet essai donne un côté gauche de "+(a*t1+b)+", et non "+c+", alors il est trop petit."},{v:t2,fb:"Cet essai donne un côté gauche de "+(a*t2+b)+", et non "+c+", alors il est trop grand."},{v:x+2,fb:"Les essais encadrent la réponse entre "+t1+" et "+t2+", alors elle ne peut pas être aussi grande que "+(x+2)+"."}];
-  return mcq(prompt,{t:String(x),fb:"Oui : en substituant "+x+", le côté gauche donne "+c+"."},u6iopts(x,errs),sol,{mode:mode,a:a,b:b});
+  return mcq(prompt,{t:String(x),fb:"Oui : en substituant "+x+", le côté gauche donne "+c+"."},u6iopts(x,errs),sol,{mode:mode,shape:(mode),a:a,b:b});
 }, ["L'inspection, c'est trouver la valeur qui rend l'équation vraie, et l'essai, c'est tester des valeurs en ordre.", "Commence par te demander quelle valeur, placée dans l'équation, rend les deux côtés égaux."]);
 
 E("u6-preservation-next", 6, ["8.1","8.2"], 1, "gen", function(){
@@ -176,7 +176,7 @@ E("u6-preservation-next", 6, ["8.1","8.2"], 1, "gen", function(){
            {t:"Soustraire "+a3+" des deux côtés.",fb:"Dans "+a3+v+", la variable est multipliée par "+a3+", et la soustraction ne défait pas la multiplication."}];
     sol="Préservation de l'égalité : ce qu'on fait à un côté doit être fait à l'autre. La multiplication par "+a3+" se défait en divisant par "+a3+", et il faut le faire des deux côtés.\\[ \\begin{aligned} "+a3+v+" \\div "+a3+" &= "+b3+" \\div "+a3+" \\\\ "+v+" &= "+x3+" \\end{aligned} \\] L'étape est <b>diviser les deux côtés par "+a3+"</b>.";
   }
-  return mcq(prompt,corr,distr,sol,{mode:mode});
+  return mcq(prompt,corr,distr,sol,{mode:mode,shape:(mode)});
 }, ["Une équation reste en équilibre seulement quand la même opération est appliquée aux deux côtés.", "Commence par repérer l'opération liée à la variable, puis choisis son inverse des deux côtés."]);
 
 E("u6-one-step-balance", 6, ["8.9","8.8"], 1, "gen", function(){
@@ -236,14 +236,14 @@ E("u6-solve-other-forms", 6, ["8.14","8.2"], 2, "gen", function(){
     sol="Défais la soustraction d'abord, puis la multiplication, en faisant la même chose aux deux côtés chaque fois.\\[ \\begin{aligned} "+a+v+" - "+b+" &= "+c+" \\\\ "+a+v+" &= "+(c+b)+" \\\\ "+v+" &= "+x+" \\end{aligned} \\] La réponse est <b>\\("+v+" = "+x+"\\)</b>. Vérification : "+a+"("+x+") - "+b+" = "+c+".";
     corr={t:String(x),fb:"Oui : en additionnant "+b+", il reste "+a+v+" = "+(c+b)+", et en divisant par "+a+", on obtient "+x+"." };
     errs=[{v:c+b,fb:"Cela additionne "+b+", mais arrête avant de diviser par "+a+". Il reste une étape."},{v:Math.max(1,Math.floor((c-b)/a)),fb:"Cela soustrait "+b+" au lieu de le rajouter avant de diviser."},{v:x+2,fb:"Vérifie dans l'équation : "+a+"("+(x+2)+") - "+b+" donne plus que "+c+"." }];
-    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode,a:a,b:b});
+    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode,shape:(mode),a:a,b:b});
   }
   var a2=ri(2,9),x2=ri(2,12),b2=x2;
   prompt="Résous \\(\\frac{"+v+"}{"+a2+"} = "+b2+"\\).";
   sol="La variable est divisée par "+a2+", alors défais la division en multipliant les deux côtés par "+a2+".\\[ \\begin{aligned} \\frac{"+v+"}{"+a2+"} &= "+b2+" \\\\ "+v+" &= "+b2+" \\times "+a2+" \\\\ "+v+" &= "+(a2*b2)+" \\end{aligned} \\] La réponse est <b>\\("+v+" = "+(a2*b2)+"\\)</b>. Vérification : "+(a2*b2)+" divisé par "+a2+" donne "+b2+".";
   corr={t:String(a2*b2),fb:"Oui : en multipliant les deux côtés par "+a2+", on obtient "+v+" = "+b2+" fois "+a2+" = "+(a2*b2)+"." };
   errs=[{v:b2+a2,fb:"Cela additionne le diviseur. La variable est divisée par "+a2+", alors multiplie pour défaire la division."},{v:b2,fb:"C'est le résultat après la division, et non la valeur de la variable elle-même."},{v:Math.max(1,b2-a2),fb:"Cela soustrait le diviseur. La variable est divisée par "+a2+", alors multiplie pour défaire la division."}];
-  return mcq(prompt,corr,u6iopts(a2*b2,errs),sol,{mode:mode,a:a2});
+  return mcq(prompt,corr,u6iopts(a2*b2,errs),sol,{mode:mode,shape:(mode),a:a2});
 }, ["Regarde la forme de l'équation et défais chaque opération avec son inverse, des deux côtés.", "Commence par défaire l'addition ou la soustraction, ou par défaire la division si la variable est divisée."]);
 
 E("u6-equivalent-form", 6, ["8.3"], 1, "gen", function(){
@@ -334,28 +334,28 @@ E("u6-one-step-problem", 6, ["8.7","8.9"], 1, "gen", function(){
     sol="Soit \\(t\\) la température à l'aube. Le problème est représenté par une équation à une étape, avec des jetons ou une droite numérique en tête : monter, c'est additionner.\\[ \\begin{aligned} t + "+a+" &= "+b+" \\\\ t &= "+x+" \\end{aligned} \\] La température à l'aube était de <b>"+x+" degrés</b>.";
     corr={t:String(x),fb:"Oui : "+x+" + "+a+" = "+b+", alors l'équation est satisfaite."};
     errs=[{v:b+a,fb:"Cela additionne la hausse à la température de midi. La température à l'aube doit être plus petite que celle de midi ici."},{v:a,fb:"C'est la taille de la hausse, et non la température de départ."}];
-    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode});
+    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode,shape:({"deposit":"x plus","rise":"x plus","fall":"x minus","score":"x minus"})[(mode)]});
   }else if(mode==="fall"){
     var a2=ri(2,12);x=ri(2,16);var b2=x-a2;
     prompt="Un randonneur part d'une altitude inconnue, en mètres. Après une descente de "+a2+" mètres, le randonneur est à "+b2+" mètres. Quelle était l'altitude de départ, en mètres ?";
     sol="Soit \\(e\\) l'altitude de départ. Descendre, c'est soustraire, ce qui donne une équation à une étape.\\[ \\begin{aligned} e - "+a2+" &= "+b2+" \\\\ e &= "+x+" \\end{aligned} \\] L'altitude de départ était de <b>"+x+" mètres</b>.";
     corr={t:String(x),fb:"Oui : "+x+" - "+a2+" = "+b2+", alors l'équation est satisfaite."};
     errs=[{v:b2-a2,fb:"Cela descend une deuxième fois. Pour défaire une descente de "+a2+", additionne "+a2+" à l'altitude finale."},{v:a2,fb:"C'est la taille de la descente, et non l'altitude de départ."}];
-    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode});
+    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode,shape:({"deposit":"x plus","rise":"x plus","fall":"x minus","score":"x minus"})[(mode)]});
   }else if(mode==="deposit"){
     var a3=ri(5,40);x=ri(10,80);var b3=x+a3;
     prompt="Après un dépôt de "+a3+" $, un compte d'épargne contient "+b3+" $. Combien y avait-il dans le compte avant le dépôt, en dollars ?";
     sol="Soit \\(s\\) le montant de départ. Un dépôt s'ajoute au compte, ce qui donne une équation à une étape.\\[ \\begin{aligned} s + "+a3+" &= "+b3+" \\\\ s &= "+x+" \\end{aligned} \\] Le compte contenait <b>"+x+" $</b> avant le dépôt.";
     corr={t:String(x),fb:"Oui : "+x+" + "+a3+" = "+b3+", alors l'équation est satisfaite."};
     errs=[{v:b3+a3,fb:"Cela additionne le dépôt au solde final. Le montant de départ doit être plus petit que le solde final ici."},{v:a3,fb:"C'est la taille du dépôt, et non le montant de départ."}];
-    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode});
+    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode,shape:({"deposit":"x plus","rise":"x plus","fall":"x minus","score":"x minus"})[(mode)]});
   }
   var a4=ri(3,15);x=ri(5,30);var b4=x-a4;
   prompt="Une équipe perd "+a4+" points à cause d'une pénalité et termine avec "+b4+" points. Combien de points l'équipe avait-elle avant la pénalité ?";
   sol="Soit \\(p\\) les points avant la pénalité. Perdre des points, c'est soustraire, ce qui donne une équation à une étape.\\[ \\begin{aligned} p - "+a4+" &= "+b4+" \\\\ p &= "+x+" \\end{aligned} \\] L'équipe avait <b>"+x+" points</b> avant la pénalité.";
   corr={t:String(x),fb:"Oui : "+x+" - "+a4+" = "+b4+", alors l'équation est satisfaite."};
   errs=[{v:b4-a4,fb:"Cela soustrait la pénalité une deuxième fois. Pour défaire une perte de "+a4+" points, additionne "+a4+" au score final."},{v:a4,fb:"C'est la taille de la pénalité, et non le score de départ."}];
-  return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode});
+  return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode,shape:({"deposit":"x plus","rise":"x plus","fall":"x minus","score":"x minus"})[(mode)]});
 }, ["Représente d'abord l'histoire avec une équation à une étape : une valeur de départ plus ou moins un changement égale le résultat.", "Commence par décider si l'histoire additionne à la valeur de départ inconnue ou soustrait d'elle."]);
 
 E("u6-verify-two-step", 6, ["8.16","8.17"], 2, "gen", function(){
@@ -487,22 +487,22 @@ E("u6-one-step-problem-cr", 6, ["8.9","8.7"], 1, "gen", function(){
     var a=ri(3,14);x=ri(-6,12);var b=x-a;
     prompt="Pendant la nuit, la température a baissé de "+a+" degrés et a atteint "+b+" degrés le matin. Quelle était la température le soir, en degrés ?";
     sol="Soit \\(t\\) la température du soir. Une baisse, c'est une soustraction, ce qui donne une équation à une étape.\\[ \\begin{aligned} t - "+a+" &= "+b+" \\\\ t &= "+x+" \\end{aligned} \\] La température du soir était de <b>"+x+" degrés</b>. Vérification : "+x+" - "+a+" = "+b+".";
-    return numq(prompt,x,0,sol,{mode:mode});
+    return numq(prompt,x,0,sol,{mode:mode,shape:({"altitude":"x plus","tank":"x plus","owing":"x minus","temp":"x minus"})[(mode)]});
   }else if(mode==="tank"){
     var a2=ri(4,20);x=ri(15,60);var b2=x+a2;
     prompt="Un réservoir d'eau gagne "+a2+" litres lors d'une livraison et contient ensuite "+b2+" litres. Combien de litres y avait-il dans le réservoir avant la livraison ?";
     sol="Soit \\(w\\) la quantité avant la livraison. Un gain, c'est une addition, ce qui donne une équation à une étape.\\[ \\begin{aligned} w + "+a2+" &= "+b2+" \\\\ w &= "+x+" \\end{aligned} \\] Le réservoir contenait <b>"+x+" litres</b> avant la livraison. Vérification : "+x+" + "+a2+" = "+b2+".";
-    return numq(prompt,x,0,sol,{mode:mode});
+    return numq(prompt,x,0,sol,{mode:mode,shape:({"altitude":"x plus","tank":"x plus","owing":"x minus","temp":"x minus"})[(mode)]});
   }else if(mode==="owing"){
     var a3=ri(3,25);x=ri(5,50);var b3=x-a3;
     prompt="Sam paie "+a3+" $ pour un prêt et doit encore "+b3+" $. Combien Sam devait-il au départ, en dollars ?";
     sol="Soit \\(d\\) le montant dû au départ. Un paiement soustrait du montant dû, ce qui donne une équation à une étape.\\[ \\begin{aligned} d - "+a3+" &= "+b3+" \\\\ d &= "+x+" \\end{aligned} \\] Sam devait <b>"+x+" $</b> au départ. Vérification : "+x+" - "+a3+" = "+b3+".";
-    return numq(prompt,x,0,sol,{mode:mode});
+    return numq(prompt,x,0,sol,{mode:mode,shape:({"altitude":"x plus","tank":"x plus","owing":"x minus","temp":"x minus"})[(mode)]});
   }
   var a4=ri(10,60);x=ri(20,120);var b4=x+a4;
   prompt="Un drone monte de "+a4+" mètres depuis son point de lancement et atteint une altitude de "+b4+" mètres au-dessus du fond de la vallée. À quelle hauteur au-dessus du fond de la vallée se trouvait le point de lancement, en mètres ?";
   sol="Soit \\(h\\) la hauteur du point de lancement. Monter ajoute de la hauteur, ce qui donne une équation à une étape.\\[ \\begin{aligned} h + "+a4+" &= "+b4+" \\\\ h &= "+x+" \\end{aligned} \\] Le point de lancement était à <b>"+x+" mètres</b> au-dessus du fond de la vallée. Vérification : "+x+" + "+a4+" = "+b4+".";
-  return numq(prompt,x,0,sol,{mode:mode});
+  return numq(prompt,x,0,sol,{mode:mode,shape:({"altitude":"x plus","tank":"x plus","owing":"x minus","temp":"x minus"})[(mode)]});
 }, ["Représente l'histoire avec une équation à une étape : une valeur de départ plus ou moins un changement égale le résultat.", "Commence par décider si le changement s'ajoute à la valeur de départ inconnue ou s'en soustrait."]);
 
 E("u6-preservation-problem-cr", 6, ["8.2","8.15"], 1, "gen", function(){
@@ -551,7 +551,7 @@ E("u6-two-step-context", 6, ["8.15","8.12"], 2, "gen", function(){
     sol="Soit \\(r\\) le nombre de petits pains sur chaque plateau. Les plateaux contiennent le total moins les petits pains du panier.\\[ \\begin{aligned} "+a+"r + "+b+" &= "+total+" \\\\ "+a+"r &= "+(total-b)+" \\\\ r &= "+n+" \\end{aligned} \\] Chaque plateau contient <b>"+n+" petits pains</b>.";
     corr={t:String(n),fb:"Oui : en enlevant les "+b+" petits pains du panier, il reste "+(total-b)+" petits pains sur "+a+" plateaux, c'est-à-dire "+n+" par plateau."};
     errs=[{v:total-b,fb:"C'est le nombre de petits pains sur tous les plateaux ensemble. Divise par "+a+" pour obtenir les petits pains par plateau."},{v:Math.floor(total/a),fb:"Cela divise le total complet par "+a+", y compris les petits pains du panier. Enlève d'abord les petits pains du panier."},{v:n+a,fb:"Vérifie : "+a+" plateaux de "+(n+a)+" plus "+b+" petits pains du panier donneraient plus que "+total+"." }];
-    return mcq(prompt,corr,u6iopts(n,errs),sol,{mode:mode});
+    return mcq(prompt,corr,u6iopts(n,errs),sol,{mode:mode,shape:(mode)});
   }
   var a2=ri(3,11),x2=ri(6,18),b2=ri(4,25),c2=a2*x2-b2;
   prompt="Un traversier vend des billets à "+a2+" $ chacun. Après un rabais de groupe de "+b2+" $, une école paie "+c2+" $ pour ses billets. Combien de billets l'école a-t-elle achetés ?";
@@ -559,7 +559,7 @@ E("u6-two-step-context", 6, ["8.15","8.12"], 2, "gen", function(){
   sol="Soit \\(t\\) le nombre de billets. Le rabais est soustrait du coût des billets.\\[ \\begin{aligned} "+a2+"t - "+b2+" &= "+c2+" \\\\ "+a2+"t &= "+(c2+b2)+" \\\\ t &= "+x2+" \\end{aligned} \\] L'école a acheté <b>"+x2+" billets</b>. Vérification : "+a2+"("+x2+") - "+b2+" = "+c2+".";
   corr={t:String(x2),fb:"Oui : en rajoutant le rabais, on obtient "+a2+"t = "+(c2+b2)+", et en divisant par "+a2+", on obtient "+x2+"." };
   errs=[{v:c2+b2,fb:"Cela défait le rabais, mais arrête avant de diviser par le prix du billet."},{v:Math.max(1,Math.floor((c2-b2)/a2)),fb:"Cela enlève le rabais une deuxième fois. Le rabais se défait en le rajoutant."},{v:x2+3,fb:"Vérifie : "+a2+"("+ (x2+3) +") - "+b2+" donne plus que "+c2+"." }];
-  return mcq(prompt,corr,u6iopts(x2,errs),sol,{mode:mode});
+  return mcq(prompt,corr,u6iopts(x2,errs),sol,{mode:mode,shape:(mode)});
 }, ["Écris l'équation que l'histoire décrit, en surveillant les quantités ajoutées au total ou enlevées du total.", "Commence par séparer la partie par unité de la quantité fixe qui est ajoutée ou soustraite."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. The flawed work is shown but the error never has to be identified; as delivered the item is the taught solve (French mode census over 60 deals: 50 wrong-steps to 10 verify-claim; both modes are the solve as delivered). Error-framing principle (November 26, 2026).
@@ -622,12 +622,12 @@ E("u6-solve-challenge-cr", 6, ["8.2","8.14"], 2, "gen", function(){
     var a=ri(4,12);x=ri(8,25);var b=ri(5,a*x-10),c=a*x-b;
     prompt="Résous \\("+a+v+" - "+b+" = "+c+"\\) pour \\("+v+"\\). Montre chaque étape en équilibre dans ton travail.";
     sol="Applique la préservation de l'égalité deux fois : additionne "+b+" aux deux côtés, puis divise les deux côtés par "+a+".\\[ \\begin{aligned} "+a+v+" - "+b+" &= "+c+" \\\\ "+a+v+" &= "+(c+b)+" \\\\ "+v+" &= "+x+" \\end{aligned} \\] La réponse est <b>\\("+v+" = "+x+"\\)</b>. Vérifie par substitution : "+a+"("+x+") - "+b+" = "+c+".";
-    return numq(prompt,x,0,sol,{mode:mode,a:a,b:b});
+    return numq(prompt,x,0,sol,{mode:mode,shape:(mode),a:a,b:b});
   }
   var a2=ri(3,11);x=ri(6,20);var b2=ri(4,30),c2=a2*x+b2;
   prompt="Résous \\("+c2+" = "+a2+v+" + "+b2+"\\) pour \\("+v+"\\). Montre chaque étape en équilibre dans ton travail.";
   sol="La variable est du côté droit, mais les mêmes étapes en équilibre s'appliquent : soustrais "+b2+" des deux côtés, puis divise les deux côtés par "+a2+".\\[ \\begin{aligned} "+c2+" &= "+a2+v+" + "+b2+" \\\\ "+(c2-b2)+" &= "+a2+v+" \\\\ "+x+" &= "+v+" \\end{aligned} \\] La réponse est <b>\\("+v+" = "+x+"\\)</b>. Vérifie par substitution : "+a2+"("+x+") + "+b2+" = "+c2+".";
-  return numq(prompt,x,0,sol,{mode:mode,a:a2,b:b2});
+  return numq(prompt,x,0,sol,{mode:mode,shape:(mode),a:a2,b:b2});
 }, ["Défais les opérations dans l'ordre inverse, en gardant les deux côtés en équilibre à chaque étape.", "Commence par l'opération qui a été appliquée en dernier à la variable."]);
 
 

@@ -485,7 +485,7 @@ E("u8-around-point-num", 8, ["10.4"], 1, "gen", function () {
     n = pair[0] === "hexagon" ? 6 : 4;
   }
   var fig = figSVG(120,120,u8RegPoly(60, 60, R, n || 6, rot),"A regular polygon tile",{fixed:true});
-  var q = numq(prompt, ans, 0, sol, { mode: "around-point-" + mode, n: n, k: k || 0 });
+  var q = numq(prompt, ans, 0, sol, { mode: "around-point-" + mode,shape:("around-point-" + mode), n: n, k: k || 0 });
   q.figure = fig;
   return q;
 }, ["Angles around a point add to exactly 360 degrees.", "Multiply the interior angle by the number of tiles placed, then compare with 360."]);

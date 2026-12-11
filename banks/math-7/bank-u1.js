@@ -472,7 +472,7 @@ E("u1-environment-pattern", 1, ["7.4"], 2, "gen", function(){
        {t:cand[1], fb:"That swaps the growth and the starting part; check it at n = 1."},
        {t:cand[2], fb:"That subtracts the fixed part; the fixed part is added in this pattern."}],
       "The counts rise by \\("+T.a+"\\) each step, and the first count is \\("+(T.a+T.b)+" = "+T.a+" + "+T.b+"\\). So the count for \\(n\\) "+T.thing+" is \\("+corr+"\\). The answer is <b>"+corr+"</b>.",
-      {mode:"expr",a:T.a,b:T.b});
+      {mode:"expr",shape:"expr",a:T.a,b:T.b});
   }
   var k=ri(6,14), val=T.a*k+T.b;
   var cand2=[T.a*(k-1)+T.b, T.a*k, T.b*k+T.a, val+T.a];
@@ -481,7 +481,7 @@ E("u1-environment-pattern", 1, ["7.4"], 2, "gen", function(){
     {t:String(val), fb:"Correct: the pattern is "+u1Expr(T.a,T.b)+", which at n = "+k+" gives "+val+"."},
     ds.map(function(z){return {t:String(z), fb:"That does not match the pattern "+u1Expr(T.a,T.b)+" at n = "+k+"."};}),
     "The counts follow \\("+u1Expr(T.a,T.b)+"\\). \\[ \\begin{aligned} \\text{count} &= "+T.a+" \\times "+k+" + "+T.b+" \\\\ &= "+val+" \\end{aligned} \\] The answer is <b>"+val+"</b>.",
-    {mode:"value",a:T.a,b:T.b,k:k});
+    {mode:"value",shape:"value",a:T.a,b:T.b,k:k});
 }, ["Turn the first three cases into a relation before answering.", "Start by finding how much the count grows from one case to the next."]);
 
 E("u1-match-graph-panel", 1, ["7.6"], 1, "gen", function(){
@@ -540,12 +540,12 @@ E("u1-evaluate-cr", 1, ["7.8"], 1, "gen", function(){
     var a=ri(3,9), b=ri(5,20), x=ri(4,12), val=a*x+b;
     return numq("Evaluate \\("+u1Expr(a,b,v)+"\\) when \\("+v+" = "+x+"\\). Show your substitution.", val, 0,
       "\\[ \\begin{aligned} "+u1Expr(a,b,v)+" &= "+a+" \\times "+x+" + "+b+" \\\\ &= "+(a*x)+" + "+b+" \\\\ &= "+val+" \\end{aligned} \\] The answer is <b>"+val+"</b>.",
-      {mode:"lin",a:a,b:b,x:x});
+      {mode:"lin",shape:"lin",a:a,b:b,x:x});
   }
   var s=ri(3,9), c2=ri(2,15), val2=s*s+c2;
   return numq("Evaluate \\("+v+"^2 + "+c2+"\\) when \\("+v+" = "+s+"\\). Show your substitution.", val2, 0,
     "\\[ \\begin{aligned} "+v+"^2 + "+c2+" &= "+s+"^2 + "+c2+" \\\\ &= "+(s*s)+" + "+c2+" \\\\ &= "+val2+" \\end{aligned} \\] The answer is <b>"+val2+"</b>.",
-    {mode:"sq",s:s,c:c2});
+    {mode:"sq",shape:"sq",s:s,c:c2});
 }, ["Substitute the value first, then follow the order of operations.", "Start by rewriting the expression with the number in place of the variable."]);
 
 E("u1-table-value-cr", 1, ["7.9","7.7"], 1, "gen", function(){

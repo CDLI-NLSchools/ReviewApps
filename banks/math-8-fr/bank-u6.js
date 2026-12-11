@@ -118,7 +118,7 @@ E("u6-solve-one-step", 6, ["8.4"], 1, "gen", function () {
     var sol = "Utilise l'opération inverse des deux côtés : \\[ " + steps + " \\] Donc la solution est <b>\\(x = " + fmtD(solX) + "\\)</b>.";
     return mcq("Résous l'équation \\(" + eq + "\\). Quelle est la valeur de \\(x\\) ?",
       { t: corr, fb: "Exact. L'opération inverse isole x." }, ds, sol,
-      { mode: "solve-one-step", form: form, a: a, b: b });
+      { mode: "solve-one-step", form: form,shape:(form), a: a, b: b });
   }
   return mcq("Résous l'équation \\(3x = 12\\). Quelle est la valeur de \\(x\\) ?",
     { t: "4", fb: "Exact. Divise les deux côtés par 3." },
@@ -276,7 +276,7 @@ E("u6-visual-step", 6, ["8.2"], 1, "gen", function () {
       var sol = "Enlever " + fmtD(b) + " jetons libres des deux côtés garde la balance en équilibre : \\[ \\begin{aligned} " + fmtD(a) + "x + " + fmtD(b) + " &= " + fmtD(c) + " \\\\ " + fmtD(a) + "x &= " + fmtD(c) + " - " + fmtD(b) + " \\\\ " + fmtD(a) + "x &= " + fmtD(c - b) + " \\end{aligned} \\] Donc l'image après cette étape montre <b>" + corr + "</b>.";
       return mcq("Un modèle de balance montre " + fmtD(a) + " sacs fermés (chacun contient x jetons) et " + fmtD(b) + " jetons libres sur le plateau de gauche, en équilibre avec " + fmtD(c) + " jetons sur le plateau de droite. L'image suivante enlève " + fmtD(b) + " jetons libres de chaque plateau. Quelle équation l'image suivante montre-t-elle ?",
         { t: corr, fb: "Exact. Le même enlèvement des deux côtés donne " + fmtD(a) + "x = " + fmtD(c - b) + "." }, ds, sol,
-        { mode: "visual-remove", a: a, b: b });
+        { mode: "visual-remove",shape:"visual-remove", a: a, b: b });
     }
     var tot = a * x, per = x;
     var corrS = "\\(x = " + fmtD(x) + "\\)";
@@ -289,12 +289,12 @@ E("u6-visual-step", 6, ["8.2"], 1, "gen", function () {
     var solS = "Le modèle partage " + fmtD(tot) + " jetons en " + fmtD(a) + " groupes égaux, un groupe pour chaque sac : \\[ \\begin{aligned} x &= " + fmtD(tot) + " \\div " + fmtD(a) + " \\\\ x &= " + fmtD(x) + " \\end{aligned} \\] Donc l'image finale montre <b>" + corrS + "</b>.";
     return mcq("Un modèle de balance montre " + fmtD(a) + " sacs fermés (chacun contient x jetons) en équilibre avec " + fmtD(tot) + " jetons. L'image finale partage les jetons en " + fmtD(a) + " groupes égaux et associe un groupe à un sac. Quelle équation l'image finale montre-t-elle ?",
       { t: corrS, fb: "Exact. Chaque sac correspond à un groupe égal de " + fmtD(per) + " jetons." }, dsS, solS,
-      { mode: "visual-split", a: a, c: tot });
+      { mode: "visual-split",shape:"visual-split", a: a, c: tot });
   }
   return mcq("Un modèle de balance montre 3 sacs fermés (chacun contient x jetons) et 4 jetons libres sur le plateau de gauche, en équilibre avec 19 jetons sur le plateau de droite. L'image suivante enlève 4 jetons libres de chaque plateau. Quelle équation l'image suivante montre-t-elle ?",
     { t: "\\(3x = 15\\)", fb: "Exact. Le même enlèvement des deux côtés donne 3x = 15." },
     [{ t: "\\(3x + 4 = 15\\)", fb: "Cela enlève des jetons d'un seul côté." }, { t: "\\(3x = 23\\)", fb: "Cela ajoute des jetons au lieu de les enlever." }, { t: "\\(x = 15\\)", fb: "Les sacs sont encore fermés, donc le côté gauche est encore 3x." }],
-    "On enlève 4 des deux côtés : \\[ \\begin{aligned} 3x + 4 &= 19 \\\\ 3x &= 15 \\end{aligned} \\] Donc l'image montre <b>\\(3x = 15\\)</b>.", { mode: "visual-remove-fallback" });
+    "On enlève 4 des deux côtés : \\[ \\begin{aligned} 3x + 4 &= 19 \\\\ 3x &= 15 \\end{aligned} \\] Donc l'image montre <b>\\(3x = 15\\)</b>.", { mode: "visual-remove-fallback" ,shape:"visual-remove"});
 }, ["Une image de balance change l'équation seulement quand le même changement est fait des deux côtés.", "Associe chaque partie de l'image à un terme : les sacs sont les termes en x, les jetons libres sont les nombres."]);
 
 // 9. L2, 8.5, CR 3: solve a(x + b) = c using the distributive property.

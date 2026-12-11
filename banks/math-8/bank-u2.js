@@ -61,7 +61,7 @@ E("u2-mult-model-chips", 2, ["6.17"], 1, "gen", function () {
         { v: g - m, fb: "That subtracts the group size from the number of groups instead of multiplying." },
         { v: -(g + m), fb: "That adds the two numbers instead of multiplying them." }
       ]),
-      solution, { mode: "chips-groups", g: g, m: m });
+      solution, { mode: "chips-groups",shape:"chips-groups", g: g, m: m });
   }
   var val2 = g * m;
   var prompt2 = "Starting from zero pairs, a student takes away " + g + " groups of " + m + " red chips, where each red chip stands for \\(-1\\). Taking away red chips is recorded as multiplying by \\(-" + g + "\\). What is the value of the model?";
@@ -73,7 +73,7 @@ E("u2-mult-model-chips", 2, ["6.17"], 1, "gen", function () {
       { v: m - g, fb: "That subtracts the numbers of groups instead of multiplying." },
       { v: g + m, fb: "That adds the two numbers instead of multiplying them." }
     ]),
-    solution2, { mode: "chips-removal", g: g, m: m });
+    solution2, { mode: "chips-removal",shape:"chips-removal", g: g, m: m });
 }, ["Count the groups first, then the value in each group.", "Red chips stand for negatives, and taking groups away is also a negative action."]);
 
 // 2. L1, 6.18: apply the sign rule through a direct product.
@@ -131,7 +131,7 @@ E("u2-div-model-groups", 2, ["6.21"], 1, "gen", function () {
         { v: total + g, fb: "That adds instead of dividing the total into equal groups." },
         { v: -g, fb: "That gives the number of groups, not the value inside each group." }
       ]),
-      solution, { mode: "div-sharing", g: g, per: per });
+      solution, { mode: "div-sharing",shape:"div-sharing", g: g, per: per });
   }
   var prompt2 = "On a number line, a student makes equal jumps of \\(-" + per + "\\) starting at 0 and lands exactly on \\(" + total + "\\). How many jumps were made?";
   var solution2 = "Counting jumps of \\(-" + per + "\\) that reach \\(" + total + "\\) is division: \\[ \\begin{aligned} " + total + " \\div (-" + per + ") &= " + g + " \\end{aligned} \\] So the student made <b>" + g + "</b> jumps.";
@@ -142,7 +142,7 @@ E("u2-div-model-groups", 2, ["6.21"], 1, "gen", function () {
       { v: per, fb: "That is the size of each jump, not how many jumps were made." },
       { v: Math.abs(total), fb: "That is the landing point's size, not the number of jumps." }
     ]),
-    solution2, { mode: "div-grouping", g: g, per: per });
+    solution2, { mode: "div-grouping",shape:"div-grouping", g: g, per: per });
 }, ["Sharing equally and counting equal groups are both division.", "Write the division the model shows, then use the sign rule."]);
 
 // 5. L2, 6.19: which context matches a given product.

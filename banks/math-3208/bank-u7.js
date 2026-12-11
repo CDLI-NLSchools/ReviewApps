@@ -111,7 +111,7 @@ E("u7-deriv-exponential",7,["3.42"],2,"gen",function(){
       {t:"\\( "+(-a)+"e^{"+u+"} \\)",f:function(x){return -a*Math.exp(a*x+b);}},
       {t:"\\( \\left( "+u+" \\right) e^{"+u+"} \\)",f:function(x){return (a*x+b)*Math.exp(a*x+b);}}];
     var sol="The derivative of \\( e^{u} \\) is \\( e^{u} \\) times the derivative of the exponent. Here the exponent is \\( "+u+" \\), whose derivative is \\( "+a+" \\). \\[ \\begin{aligned} f(x) &= e^{"+u+"} \\\\ f'(x) &= "+a+"e^{"+u+"} \\end{aligned} \\] The derivative is <b>\\( "+a+"e^{"+u+"} \\)</b>.";
-    return mcq("Find the derivative of \\( f(x) = e^{"+u+"} \\).",key.t,ds.map(function(d){return d.t;}),sol,{mode:1,a:a,b:b,x0:X0});
+    return mcq("Find the derivative of \\( f(x) = e^{"+u+"} \\).",key.t,ds.map(function(d){return d.t;}),sol,{mode:1, shape:"de-"+((1)===3?"product":"chain"),a:a,b:b,x0:X0});
   }
   if(mode===2){
     var A=pick([2,3,4,5,10]), b2=pick([-3,-2,-1,2,3]);
@@ -122,7 +122,7 @@ E("u7-deriv-exponential",7,["3.42"],2,"gen",function(){
       {t:"\\( "+b2+" \\cdot "+A+"^{"+exp+"} \\)",f:function(x){return b2*Math.pow(A,b2*x);}},
       {t:"\\( "+b2+"x \\cdot "+A+"^{"+expM1+"} \\)",f:function(x){return b2*x*Math.pow(A,b2*x-1);}}];
     var sol2="Write \\( "+A+"^{"+exp+"} \\) as \\( e^{"+exp+" \\ln "+A+"} \\) and use the chain rule: the result is the function itself times \\( \\ln "+A+" \\) times the derivative of the exponent, which is \\( "+b2+" \\). \\[ \\begin{aligned} f(x) &= "+A+"^{"+exp+"} \\\\ f'(x) &= "+b2+" \\ln "+A+" \\cdot "+A+"^{"+exp+"} \\end{aligned} \\] The derivative is <b>\\( "+b2+" \\ln "+A+" \\cdot "+A+"^{"+exp+"} \\)</b>.";
-    return mcq("Find the derivative of \\( f(x) = "+A+"^{"+exp+"} \\).",key2.t,ds2.map(function(d){return d.t;}),sol2,{mode:2,A:A,b:b2,x0:X0});
+    return mcq("Find the derivative of \\( f(x) = "+A+"^{"+exp+"} \\).",key2.t,ds2.map(function(d){return d.t;}),sol2,{mode:2, shape:"de-"+((2)===3?"product":"chain"),A:A,b:b2,x0:X0});
   }
   if(mode===3){
     var n=pick([2,3]), a3=pick([-3,-2,-1,1,2,3]);
@@ -139,7 +139,7 @@ E("u7-deriv-exponential",7,["3.42"],2,"gen",function(){
        keys and options are untouched. */
     var g3=u7gcd(a3,n), both3=" This can also be written as \\( f'(x) = "+(g3===1?"":g3)+(n===2?"x":"x^"+(n-1))+" e^{"+ax+"} \\left( "+u7lin(a3/g3,n/g3)+" \\right) \\), and either form is acceptable as a final answer.";
     var sol3="Use the product rule: differentiate each factor in turn and add. The derivative of \\( x^{"+n+"} \\) is \\( "+n+"x^{"+(n-1)+"} \\), and the derivative of \\( e^{"+ax+"} \\) is \\( "+a3+"e^{"+ax+"} \\). \\[ \\begin{aligned} f'(x) &= "+n+"x^{"+(n-1)+"} e^{"+ax+"} + x^{"+n+"} \\cdot "+a3+"e^{"+ax+"} \\\\ &= e^{"+ax+"} \\left( "+keyP+" \\right) \\end{aligned} \\] The derivative is <b>\\( e^{"+ax+"} \\left( "+keyP+" \\right) \\)</b>."+both3;
-    return mcq("Find the derivative of \\( f(x) = x^{"+n+"} e^{"+ax+"} \\).",key3.t,ds3.map(function(d){return d.t;}),sol3,{mode:3,n:n,a:a3,x0:X0});
+    return mcq("Find the derivative of \\( f(x) = x^{"+n+"} e^{"+ax+"} \\).",key3.t,ds3.map(function(d){return d.t;}),sol3,{mode:3, shape:"de-"+((3)===3?"product":"chain"),n:n,a:a3,x0:X0});
   }
   var b4=pick([-4,-3,-2,-1,1,2,3,4]);
   var quad=u7poly([[1,2],[b4,1]]), du=u7lin(2,b4);
@@ -150,7 +150,7 @@ E("u7-deriv-exponential",7,["3.42"],2,"gen",function(){
     {t:"\\( \\left( "+du+" \\right) e^{"+du+"} \\)",f:function(x){return (2*x+b4)*Math.exp(2*x+b4);}}];
   var both4=b4%2===0?" This can also be written as \\( f'(x) = 2 \\left( "+u7lin(1,b4/2)+" \\right) e^{"+quad+"} \\), and either form is acceptable as a final answer.":"";
   var sol4="The exponent is the quadratic \\( "+quad+" \\), whose derivative is \\( "+du+" \\). The chain rule multiplies the exponential by that derivative. \\[ \\begin{aligned} f(x) &= e^{"+quad+"} \\\\ f'(x) &= \\left( "+du+" \\right) e^{"+quad+"} \\end{aligned} \\] The derivative is <b>\\( \\left( "+du+" \\right) e^{"+quad+"} \\)</b>."+both4;
-  return mcq("Find the derivative of \\( f(x) = e^{"+quad+"} \\).",key4.t,ds4.map(function(d){return d.t;}),sol4,{mode:4,b:b4,x0:X0});
+  return mcq("Find the derivative of \\( f(x) = e^{"+quad+"} \\).",key4.t,ds4.map(function(d){return d.t;}),sol4,{mode:4, shape:"de-"+((4)===3?"product":"chain"),b:b4,x0:X0});
 });
 
 E("u7-deriv-log",7,["3.44"],2,"gen",function(){
@@ -206,7 +206,7 @@ E("u7-tangent-extremum",7,["3.43"],2,"gen",function(){
     var key="\\( y = "+u7lin(a*c,c)+" \\)";
     var ds=["\\( y = "+u7lin(a,c)+" \\)","\\( y = "+u7lin(a*c,-c)+" \\)","\\( y = "+u7lin(c,a*c)+" \\)"];
     var sol="At \\( x = 0 \\) the point on the curve is \\( (0, "+c+") \\) because \\( e^0 = 1 \\). The derivative is \\( y' = "+(a*c)+"e^{"+ex+"} \\), so the slope there is \\( "+(a*c)+" \\). \\[ \\begin{aligned} y &= "+u7lin(a*c,c)+" \\end{aligned} \\] The tangent line is <b>\\( y = "+u7lin(a*c,c)+" \\)</b>.";
-    return mcq("Find the equation of the tangent line to \\( y = "+c+"e^{"+ex+"} \\) at \\( x = 0 \\).",key,ds,sol,{mode:1,c:c,a:a});
+    return mcq("Find the equation of the tangent line to \\( y = "+c+"e^{"+ex+"} \\) at \\( x = 0 \\).",key,ds,sol,{mode:1, shape:"te-"+((1)===3?"extremum":"tangent"),c:c,a:a});
   }
   if(mode===2){
     var a2=pick([2,3,4,5]), d=pick([-2,-1,1,2]);
@@ -214,7 +214,7 @@ E("u7-tangent-extremum",7,["3.43"],2,"gen",function(){
     var key2="\\( y = "+u7lin(a2,d-a2)+" \\)";
     var ds2=["\\( y = "+u7lin(1,d-1)+" \\)","\\( y = "+u7lin(a2,d)+" \\)","\\( y = "+u7lin(a2+1,d-a2)+" \\)"];
     var sol2="At \\( x = 1 \\) the point on the curve is \\( (1, "+d+") \\) because \\( \\ln 1 = 0 \\). The derivative is \\( y' = \\frac{"+a2+"}{x} \\), so the slope at \\( x = 1 \\) is \\( "+a2+" \\). \\[ \\begin{aligned} y - "+d+" &= "+a2+"(x - 1) \\\\ y &= "+u7lin(a2,d-a2)+" \\end{aligned} \\] The tangent line is <b>\\( y = "+u7lin(a2,d-a2)+" \\)</b>.";
-    return mcq("Find the equation of the tangent line to \\( y = "+a2+" \\ln x"+dstr+" \\) at \\( x = 1 \\).",key2,ds2,sol2,{mode:2,a:a2,d:d});
+    return mcq("Find the equation of the tangent line to \\( y = "+a2+" \\ln x"+dstr+" \\) at \\( x = 1 \\).",key2,ds2,sol2,{mode:2, shape:"te-"+((2)===3?"extremum":"tangent"),a:a2,d:d});
   }
   var b=ri(-4,4), c3=pick([1,2,-1]);
   var ex3=(c3===1?"x":c3===-1?"-x":c3+"x");
@@ -222,7 +222,7 @@ E("u7-tangent-extremum",7,["3.43"],2,"gen",function(){
   var fs="\\left( "+u7lin(1,b)+" \\right) e^{"+ex3+"}";
   var dInner=u7poly([[c3,1],[c3*b+1,0]]);
   var sol3="Differentiate with the product rule. \\[ \\begin{aligned} f'(x) &= e^{"+ex3+"} + "+c3+" \\left( "+u7lin(1,b)+" \\right) e^{"+ex3+"} \\\\ &= e^{"+ex3+"} \\left( "+dInner+" \\right) \\end{aligned} \\] The exponential factor is always positive, so \\( f'(x) = 0 \\) where \\( "+dInner+" = 0 \\), giving \\( x = "+fmt(xs)+" \\). The sign of \\( f' \\) changes from "+(c3>0?"negative to positive":"positive to negative")+" there, so this is the "+kind+" point. The \\( x \\)-coordinate is <b>"+fmt(xs)+"</b>.";
-  return numq("Find the \\( x \\)-coordinate of the "+kind+" point on the graph of \\( f(x) = "+fs+" \\).",xs,0.011,sol3,{mode:3,b:b,c:c3});
+  return numq("Find the \\( x \\)-coordinate of the "+kind+" point on the graph of \\( f(x) = "+fs+" \\).",xs,0.011,sol3,{mode:3, shape:"te-"+((3)===3?"extremum":"tangent"),b:b,c:c3});
 });
 
 E("u7-growth-decay",7,["3.43"],2,"gen",function(){
@@ -265,7 +265,7 @@ E("u7-log-diff-compute",7,["3.45"],2,"gen",function(){
       solBody="\\( \\ln y = "+(n>1?n+"x \\ln "+baseIn:"x \\ln "+baseIn)+" \\), and differentiating gives \\( \\frac{y'}{y} = "+(n>1?n+" \\ln "+baseIn+" + "+n:"\\ln "+baseIn+" + 1")+" \\) by the product rule.";
     }
     var sol="Take the natural logarithm of both sides and differentiate. "+solBody+" Multiplying both sides by \\( y \\) gives the derivative. The derivative is <b>"+key+"</b>.";
-    return mcq("Use logarithmic differentiation to find the derivative of \\( y = "+fstr+" \\).",key,ds,sol,{mode:1,m:m,n:n,x0:2});
+    return mcq("Use logarithmic differentiation to find the derivative of \\( y = "+fstr+" \\).",key,ds,sol,{mode:1, shape:"mode-"+(1),m:m,n:n,x0:2});
   }
   var a=pick([2,3,4]), c=pick([1,2,3]), d=pick([1,2,3]), pt=pick([1,2]);
   var ans=(function(){var y=Math.pow(pt,a-1)*Math.pow(pt+c,d-1)*(a*(pt+c)+d*pt);return y;})();
@@ -273,7 +273,7 @@ E("u7-log-diff-compute",7,["3.45"],2,"gen",function(){
   var ratio=FR(a*(pt+c)+d*pt,""+(pt*(pt+c)));
   var fac=(d===1?"\\left( x + "+c+" \\right)":"\\left( x + "+c+" \\right)^{"+d+"}");
   var sol2="Take the natural logarithm of both sides, then differentiate. \\[ \\begin{aligned} \\ln y &= "+a+" \\ln x + "+d+" \\ln(x + "+c+") \\\\ \\frac{y'}{y} &= \\frac{"+a+"}{x} + \\frac{"+d+"}{x + "+c+"} \\end{aligned} \\] At \\( x = "+pt+" \\), \\( \\frac{y'}{y} = "+ratio+" \\) and \\( y = "+yv+" \\), so \\( y' = "+yv+" \\cdot "+ratio+" = "+ans+" \\). The value is <b>"+ans+"</b>.";
-  return numq("Let \\( y = x^{"+a+"} "+fac+" \\). Use logarithmic differentiation to find \\( y'("+pt+") \\).",ans,0.011,sol2,{mode:2,a:a,c:c,d:d,pt:pt});
+  return numq("Let \\( y = x^{"+a+"} "+fac+" \\). Use logarithmic differentiation to find \\( y'("+pt+") \\).",ans,0.011,sol2,{mode:2, shape:"mode-"+(2),a:a,c:c,d:d,pt:pt});
 });
 
 E("u7-hyperbolic-values",7,["3.46","3.47","3.48"],2,"gen",function(){
@@ -293,7 +293,7 @@ E("u7-hyperbolic-values",7,["3.46","3.47","3.48"],2,"gen",function(){
     var ds=[], usedV={}; usedV[kf[0]/kf[1]]=1;
     for(var i=0;i<sibs.length&&ds.length<3;i++){var sf=fracFor(sibs[i]);var v=sf[0]/sf[1];if(usedV[v])continue;usedV[v]=1;ds.push("\\( "+u7fracR(sf[0],sf[1])+" \\)");}
     var sol="Use the exponential definitions with \\( e^{\\ln "+n+"} = "+n+" \\) and \\( e^{-\\ln "+n+"} = \\frac{1}{"+n+"} \\). For \\( "+fnTex(fn)+"(\\ln "+n+") \\), substituting those values and simplifying the fraction gives \\( "+u7fracR(kf[0],kf[1])+" \\). The exact value is <b>\\( "+u7fracR(kf[0],kf[1])+" \\)</b>.";
-    return mcq("What is the exact value of \\( "+fnTex(fn)+"(\\ln "+n+") \\)?",key,ds,sol,{mode:"val",fn:fn,n:n});
+    return mcq("What is the exact value of \\( "+fnTex(fn)+"(\\ln "+n+") \\)?",key,ds,sol,{mode:"val", shape:"mode-"+("val"),fn:fn,n:n});
   }
   var fn2=pick(["sinh","cosh","tanh"]), a=pick([2,3,4,5]), arg=a+"x";
   var key2, ds2;
@@ -308,7 +308,7 @@ E("u7-hyperbolic-values",7,["3.46","3.47","3.48"],2,"gen",function(){
     ds2=["\\( \\operatorname{sech}^2("+arg+") \\)","\\( -"+a+" \\operatorname{sech}^2("+arg+") \\)","\\( "+a+" \\operatorname{sech}^2(x) \\)"];
   }
   var sol2="The derivatives of the hyperbolic functions mirror the circular ones, with \\( \\sinh \\) and \\( \\cosh \\) trading places and \\( \\tanh \\) giving \\( \\operatorname{sech}^2 \\). The chain rule then multiplies by the derivative of the inside, which is \\( "+a+" \\). The derivative is <b>"+key2+"</b>.";
-  return mcq("Find the derivative of \\( y = \\"+fn2+"("+arg+") \\).",key2,ds2,sol2,{mode:"der",fn:fn2,a:a,x0:0.7});
+  return mcq("Find the derivative of \\( y = \\"+fn2+"("+arg+") \\).",key2,ds2,sol2,{mode:"der", shape:"mode-"+("der"),fn:fn2,a:a,x0:0.7});
 });
 
 E("u7-log-diff-error",7,["3.45"],3,"var",varset([
@@ -378,19 +378,19 @@ E("u7-hyperbolic-solve",7,["3.46"],2,"gen",function(){
     var ds=["\\( \\ln "+d1arg+" \\)","\\( \\ln "+(p*p)+" \\)","\\( \\ln "+(p+q)+" \\)"];
     var twoF=u7fracR(p*p-q*q,p*q);
     var sol="Write \\( \\sinh x \\) with exponentials and multiply through by \\( 2e^x \\) to clear the negative power. \\[ \\begin{aligned} \\frac{e^x - e^{-x}}{2} &= "+u7fracR(F[0],F[1])+" \\\\ e^{2x} - "+twoF+" e^x - 1 &= 0 \\\\ e^x &= "+u7fracR(F[0],F[1])+" + \\sqrt{\\left( "+u7fracR(F[0],F[1])+" \\right)^2 + 1} = "+u7fracR(F[0],F[1])+" + "+u7fracR(C[0],C[1])+" = "+lnArg+" \\end{aligned} \\] The other root is negative and \\( e^x \\) is always positive, so it is rejected. Taking logarithms gives \\( x = \\ln "+lnArg+" \\). The solution is <b>\\( \\ln "+lnArg+" \\)</b>.";
-    return mcq("Solve the equation \\( \\sinh x = "+u7fracR(F[0],F[1])+" \\) for \\( x \\).",key,ds,sol,{mode:1,p:p,q:q});
+    return mcq("Solve the equation \\( \\sinh x = "+u7fracR(F[0],F[1])+" \\) for \\( x \\).",key,ds,sol,{mode:1, shape:"hs-"+((1)===1?"solve":"identity"),p:p,q:q});
   }
   if(mode===2){
     var pos=Math.random()<0.5, sgn=pos?1:-1;
     var key2="\\( "+u7fracR(sgn*F[0],F[1])+" \\)";
     var ds2=["\\( "+u7fracR(-sgn*F[0],F[1])+" \\)","\\( "+u7fracR(Tv[0],Tv[1])+" \\)","\\( "+u7fracR(C[0],C[1])+" \\)"];
     var sol2="Use the identity \\( \\cosh^2 x - \\sinh^2 x = 1 \\). Then \\( \\sinh^2 x = \\cosh^2 x - 1 = \\left( "+u7fracR(C[0],C[1])+" \\right)^2 - 1 = \\left( "+u7fracR(F[0],F[1])+" \\right)^2 \\), so \\( \\sinh x = \\pm "+u7fracR(F[0],F[1])+" \\). Since \\( x "+(pos?">":"<")+" 0 \\) and \\( \\sinh \\) has the same sign as its input, the "+(pos?"positive":"negative")+" value is the one that fits. The value is <b>\\( "+u7fracR(sgn*F[0],F[1])+" \\)</b>.";
-    return mcq("If \\( \\cosh x = "+u7fracR(C[0],C[1])+" \\) and \\( x "+(pos?">":"<")+" 0 \\), what is the exact value of \\( \\sinh x \\)?",key2,ds2,sol2,{mode:2,p:p,q:q,sgn:sgn});
+    return mcq("If \\( \\cosh x = "+u7fracR(C[0],C[1])+" \\) and \\( x "+(pos?">":"<")+" 0 \\), what is the exact value of \\( \\sinh x \\)?",key2,ds2,sol2,{mode:2, shape:"hs-"+((2)===1?"solve":"identity"),p:p,q:q,sgn:sgn});
   }
   var key3="\\( "+u7fracR(C[0],C[1])+" \\)";
   var ds3=["\\( "+u7fracR(F[0],F[1])+" \\)","\\( "+u7fracR(C[0],F[0])+" \\)","\\( "+u7fracR(2*p*q,C[0])+" \\)"];
   var sol3="Use \\( \\operatorname{sech}^2 x = 1 - \\tanh^2 x \\), the reciprocal form of the main identity. Then \\( \\cosh^2 x = \\frac{1}{1 - \\tanh^2 x} = \\frac{1}{1 - \\left( "+u7fracR(Tv[0],Tv[1])+" \\right)^2} = \\left( "+u7fracR(C[0],C[1])+" \\right)^2 \\). Since \\( \\cosh x \\) is always positive, the positive root is taken. The value is <b>\\( "+u7fracR(C[0],C[1])+" \\)</b>.";
-  return mcq("If \\( \\tanh x = "+u7fracR(Tv[0],Tv[1])+" \\), what is the exact value of \\( \\cosh x \\)?",key3,ds3,sol3,{mode:3,p:p,q:q});
+  return mcq("If \\( \\tanh x = "+u7fracR(Tv[0],Tv[1])+" \\), what is the exact value of \\( \\cosh x \\)?",key3,ds3,sol3,{mode:3, shape:"hs-"+((3)===1?"solve":"identity"),p:p,q:q});
 });
 
 /* Bimodal build additions (Nov 19, 2026): one written-form entry for Unit 7 on indicator 3.48, which carries only one written entry, and one selected-response entry on indicator 3.47, which carries only one entry in total. SME-flagged for the specialist pass. */

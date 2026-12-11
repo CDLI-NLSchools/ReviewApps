@@ -239,7 +239,7 @@ E("u4-net-choose", 4, ["10.11"], 2, "gen", function(){
   var q=mcq("Quatre développements sont montrés, étiquetés A, B, C et D. Quel développement forme un "+names[target]+" une fois plié ?",
     {t:"Développement "+letter, fb:"Oui : ses formes plates sont exactement les faces d'un "+names[target]+"."}, opts,
     "Fais correspondre les formes plates aux faces d'un "+names[target]+". Un seul développement a les bonnes formes dans un arrangement qui se plie ensemble, et c'est le <b>développement "+letter+"</b>.",
-    {mode:target, letter:letter});
+    {mode:target,shape:(target), letter:letter});
   q.figure=svg;
   return q;
 }, ["Dresse la liste des faces dont l'objet nommé a besoin, puis vérifie chaque développement pour ces formes.", "Un cylindre a besoin de cercles, un prisme triangulaire a besoin de triangles, et un prisme rectangulaire a besoin seulement de rectangles."]);
@@ -284,7 +284,7 @@ E("u4-net-build-parts", 4, ["10.12"], 1, "gen", function(){
        {t:"3 triangles et 2 rectangles", fb:"Les comptes sont inversés : ce prisme a 2 extrémités et 3 côtés."},
        {t:"2 cercles et 3 rectangles", fb:"Les cercles appartiennent au développement d'un cylindre : ce prisme a des extrémités triangulaires."}],
       "Un prisme droit à base triangulaire a 2 extrémités triangulaires et 3 côtés rectangulaires, donc son développement a besoin de <b>2 triangles et 3 rectangles</b>.",
-      {mode:"tri-parts"}); q.figure=m8TriPrismLabSVG(at+" cm",bt+" cm",Lt+" cm"); return q;
+      {mode:"tri-parts",shape:"tri-parts"}); q.figure=m8TriPrismLabSVG(at+" cm",bt+" cm",Lt+" cm"); return q;
   }
   if(mode==="cyl"){
     var rc=ri(2,10), hc=ri(4,16);
@@ -294,7 +294,7 @@ E("u4-net-build-parts", 4, ["10.12"], 1, "gen", function(){
        {t:"1 cercle et 1 rectangle", fb:"Un cylindre a deux extrémités rondes, le dessus et le dessous : un seul cercle laisse une extrémité ouverte."},
        {t:"2 triangles et 1 rectangle", fb:"Les triangles appartiennent au développement d'un prisme : un cylindre a des extrémités rondes à la place."}],
       "Un cylindre droit a 2 extrémités circulaires et 1 côté courbé qui se déroule en un rectangle, donc son développement a besoin de <b>2 cercles et 1 rectangle</b>.",
-      {mode:"cyl-parts"}); q.figure=cylinderSVG(rc,hc,rc+" cm",hc+" cm"); return q;
+      {mode:"cyl-parts",shape:"cyl-parts"}); q.figure=cylinderSVG(rc,hc,rc+" cm",hc+" cm"); return q;
   }
   if(mode==="rect"){
     var lr=ri(4,15), wr=ri(3,12), hr=ri(2,10);
@@ -304,7 +304,7 @@ E("u4-net-build-parts", 4, ["10.12"], 1, "gen", function(){
        {t:"4 rectangles et 2 carrés de la même taille", fb:"Cet ensemble fonctionne seulement pour un prisme spécial : le développement complet est 6 rectangles en paires."},
        {t:"5 rectangles et 1 triangle", fb:"Un prisme rectangulaire n'a aucune face triangulaire."}],
       "Un prisme droit à base rectangulaire a 6 faces, et les faces opposées correspondent, donc son développement a besoin de <b>6 rectangles en 3 paires correspondantes</b>.",
-      {mode:"rect-parts"}); q.figure=rectangularPrismSVG(lr,wr,hr,lr+" cm",wr+" cm",hr+" cm"); return q;
+      {mode:"rect-parts",shape:"rect-parts"}); q.figure=rectangularPrismSVG(lr,wr,hr,lr+" cm",wr+" cm",hr+" cm"); return q;
   }
   if(mode==="incomplete-tri"){
     var L=ri(5,14);
@@ -314,7 +314,7 @@ E("u4-net-build-parts", 4, ["10.12"], 1, "gen", function(){
        {t:"1 triangle au milieu de la rangée", fb:"Un seul triangle forme une seule extrémité : le prisme a besoin d'une extrémité de chaque côté."},
        {t:"2 cercles correspondants, un de chaque côté de la rangée", fb:"Les cercles sont les extrémités d'un cylindre : ce prisme a des extrémités triangulaires."}],
       "Les 3 rectangles forment les côtés, donc il manque seulement les 2 extrémités. Les pièces à ajouter sont <b>2 triangles correspondants, un de chaque côté de la rangée</b>.",
-      {mode:"incomplete-tri", L:L}); q.figure=m8NetPlainSVG("inctri",null); return q;
+      {mode:"incomplete-tri",shape:"incomplete-tri", L:L}); q.figure=m8NetPlainSVG("inctri",null); return q;
   }
   var r=ri(3,9);
   var q=mcq("Un développement inachevé pour un cylindre droit montre le long rectangle et un cercle de rayon "+r+" cm. Quelle pièce doit-on ajouter pour compléter le développement ?",
@@ -323,7 +323,7 @@ E("u4-net-build-parts", 4, ["10.12"], 1, "gen", function(){
      {t:"Un carré de côté "+r+" cm", fb:"Un carré ne peut pas fermer une extrémité ronde : la face manquante est un cercle."},
      {t:"Un deuxième rectangle de la même taille que le premier", fb:"Le côté courbé est déjà complet : la pièce manquante est l'autre extrémité."}],
     "Un cylindre a deux extrémités circulaires correspondantes, et il en manque encore une. La pièce à ajouter est <b>un deuxième cercle de rayon "+r+" cm</b>.",
-    {mode:"incomplete-cyl", r:r}); q.figure=m8NetPlainSVG("inccyl",r+" cm"); return q;
+    {mode:"incomplete-cyl",shape:"incomplete-cyl", r:r}); q.figure=m8NetPlainSVG("inccyl",r+" cm"); return q;
 }, ["Compte les faces de l'objet fini, puis fais correspondre les pièces plates à ces faces.", "Nomme d'abord les extrémités de l'objet, puis compte les côtés qui les joignent."]);
 
 E("u4-sa-rect-prism", 4, ["9.4"], 2, "gen", function(){
@@ -365,13 +365,13 @@ E("u4-sa-problem-wrap", 4, ["9.5"], 2, "gen", function(){
     var cans=Math.ceil(sa/cover-0.0000001);
     var q=numq("Une boîte de rangement en forme de prisme droit à base rectangulaire mesure "+l+" m de long, "+w+" m de large et "+h+" m de haut. Elle est peinte sur toutes ses faces extérieures. Un pot de peinture couvre "+cover+" mètres carrés. Combien de pots de peinture sont nécessaires ?", cans, 0.01,
       "Trouve d'abord l'aire totale : les trois faces de la boîte ont des aires de "+fmtD(l*w)+", "+fmtD(l*h)+" et "+fmtD(w*h)+", et chaque face a une face opposée identique : \\[ \\begin{aligned} AT &= 2("+fmtD(l*w)+") + 2("+fmtD(l*h)+") + 2("+fmtD(w*h)+") \\\\ &= "+sa+" \\end{aligned} \\] Puis \\("+sa+" \\div "+cover+" \\approx "+fmtD(u4r2(sa/cover))+"\\), et on ne peut pas acheter un pot partiel. Le nombre de pots nécessaires est <b>"+cans+"</b>.",
-      {mode:"paint-cans", l:l, w:w, h:h, cover:cover}); q.figure=m8BoxLabSVG(l+" m",w+" m",h+" m",false); return q;
+      {mode:"paint-cans",shape:"paint-cans", l:l, w:w, h:h, cover:cover}); q.figure=m8BoxLabSVG(l+" m",w+" m",h+" m",false); return q;
   }
   var l2=ri(20,60)/2, w2=ri(16,44)/2, h2=ri(12,36)/2;
   var sa2=2*(l2*w2+l2*h2+w2*h2);
   var q=numq("Une boîte-cadeau en forme de prisme droit à base rectangulaire mesure "+fmtD(l2)+" cm de long, "+fmtD(w2)+" cm de large et "+fmtD(h2)+" cm de haut. Le papier d'emballage couvre toutes les faces sans chevauchement. Combien de centimètres carrés de papier sont nécessaires ?", sa2, 0.01,
     "Le papier doit couvrir toute la surface de la boîte : ses trois faces ont des aires de "+fmtD(l2*w2)+", "+fmtD(l2*h2)+" et "+fmtD(w2*h2)+", et chaque face a une face opposée identique : \\[ \\begin{aligned} AT &= 2("+fmtD(l2*w2)+") + 2("+fmtD(l2*h2)+") + 2("+fmtD(w2*h2)+") \\\\ &= "+fmtD(sa2)+" \\end{aligned} \\] Le papier nécessaire est <b>"+fmtD(sa2)+" cm\\(^{2}\\)</b>.",
-    {mode:"wrap-paper", l:l2, w:w2, h:h2}); q.figure=m8BoxLabSVG(fmtD(l2)+" cm",fmtD(w2)+" cm",fmtD(h2)+" cm",false); return q;
+    {mode:"wrap-paper",shape:"wrap-paper", l:l2, w:w2, h:h2}); q.figure=m8BoxLabSVG(fmtD(l2)+" cm",fmtD(w2)+" cm",fmtD(h2)+" cm",false); return q;
 }, ["Calcule l'aire totale avant d'utiliser la surface couverte ou de finir le problème.", "Divise l'aire totale par la surface couverte par pot et arrondis vers le haut, car on ne peut pas acheter un pot partiel."]);
 
 E("u4-vol-rect-prism", 4, ["9.11"], 1, "gen", function(){
@@ -713,7 +713,7 @@ E("u4-net-draw-dims", 4, ["10.11"], 2, "gen", function(){
     var q=mcq("Priya dessine un développement pour un cylindre droit de rayon "+r+" cm et de hauteur "+h+" cm. Dans le développement, le côté courbé est dessiné comme un rectangle. Utilise \\(\\pi = 3,14\\). Quelles sont la longueur et la largeur de ce rectangle ?",
       {t:key, fb:"Oui : la longueur s'enroule une fois autour du cercle, donc c'est la circonférence, et la largeur est la hauteur."}, opts,
       "Le rectangle s'enroule une fois autour du côté courbé, donc sa longueur est la circonférence de l'extrémité circulaire : \\[ \\begin{aligned} C &= 2 \\times 3,14 \\times "+r+" \\\\ &= "+fmtD(C)+" \\end{aligned} \\] Sa largeur est la hauteur du cylindre. Le rectangle mesure <b>longueur "+fmtD(C)+" cm, largeur "+h+" cm</b>.",
-      {mode:"draw-cyl", r:r, h:h}); q.figure=cylinderSVG(r,h,r+" cm",h+" cm"); return q;
+      {mode:"draw-cyl",shape:"draw-cyl", r:r, h:h}); q.figure=cylinderSVG(r,h,r+" cm",h+" cm"); return q;
   }
   var tr=pick([[3,4,5],[5,12,13],[6,8,10],[8,15,17],[9,12,15],[12,16,20]]);
   var a=tr[0], b=tr[1], c=tr[2], L=ri(4,16);
@@ -723,7 +723,7 @@ E("u4-net-draw-dims", 4, ["10.11"], 2, "gen", function(){
   var q=mcq("Liam dessine un développement pour un prisme droit à base triangulaire. Les extrémités triangulaires ont des côtés de "+a+" cm, "+b+" cm et "+c+" cm, et le prisme mesure "+L+" cm de long. Dans son développement, les 3 rectangles sont dessinés en une rangée, joints le long de leurs longs bords. Quelle est la largeur totale de la rangée, en centimètres ?",
     {t:String(key), fb:"Oui : les largeurs des trois rectangles sont les trois longueurs de côtés de l'extrémité triangulaire."}, opts,
     "Chaque rectangle de la rangée a la largeur d'un côté de l'extrémité triangulaire, et les trois côtés apparaissent dans la rangée : \\[ "+a+" + "+b+" + "+c+" = "+key+" \\] La largeur totale de la rangée est <b>"+key+" cm</b>.",
-    {mode:"draw-tri", a:a, b:b, c:c, L:L}); q.figure=m8NetPlainSVG("tri",null); return q;
+    {mode:"draw-tri",shape:"draw-tri", a:a, b:b, c:c, L:L}); q.figure=m8NetPlainSVG("tri",null); return q;
 }, ["Pense à la mesure du solide à laquelle chaque partie du développement doit correspondre.", "Pour un cylindre, le rectangle s'enroule autour de l'extrémité circulaire; pour un prisme triangulaire, la rangée de rectangles correspond aux côtés de l'extrémité triangulaire."]);
 
 // 28. L2, 10.12, gen: trouver la taille de la pièce encore nécessaire pour compléter un développement.
@@ -745,7 +745,7 @@ E("u4-net-missing-dims", 4, ["10.12"], 2, "gen", function(){
     var q=mcq("On découpe un développement pour un cylindre droit. Le rectangle est déjà découpé : il mesure "+fmtD(Cl)+" cm de long et "+h+" cm de haut. Un cercle est déjà découpé, et le deuxième cercle doit encore être dessiné avec le bon rayon. Utilise \\(\\pi = 3,14\\). Quel rayon le deuxième cercle doit-il avoir, en centimètres ?",
       {t:String(r), fb:"Oui : les deux cercles d'un cylindre correspondent, et la longueur du rectangle fixe leur taille."}, opts,
       "La longueur du rectangle s'enroule exactement une fois autour du cercle, donc elle est égale à la circonférence : \\[ \\begin{aligned} 2 \\times 3,14 \\times r &= "+fmtD(Cl)+" \\\\ r &= "+fmtD(Cl)+" \\div 6,28 \\\\ &= "+r+" \\end{aligned} \\] Le rayon doit être de <b>"+r+" cm</b>.",
-      {mode:"missing-cyl", r:r, h:h}); q.figure=m8NetPlainSVG("inccyl",null); return q;
+      {mode:"missing-cyl",shape:"missing-cyl", r:r, h:h}); q.figure=m8NetPlainSVG("inccyl",null); return q;
   }
   var l=ri(6,14), w=ri(3,11), h=ri(2,9), tries=0;
   while((w===l||h===l||h===w)&&tries<60){ l=ri(6,14); w=ri(3,11); h=ri(2,9); tries++; }
@@ -758,5 +758,5 @@ E("u4-net-missing-dims", 4, ["10.12"], 2, "gen", function(){
   var q=mcq("Le diagramme montre un développement pour un prisme droit à base rectangulaire qui mesure "+l+" cm de long, "+w+" cm de large et "+h+" cm de haut. Une face, montrée en pointillés, manque encore au développement. La face manquante est opposée à la face ombrée, et la face ombrée mesure "+l+" cm par "+w+" cm. Quelles sont les mesures de la face manquante ?",
     {t:key, fb:"Oui : les faces opposées d'un prisme rectangulaire sont identiques."}, opts,
     "Les faces opposées d'un prisme droit à base rectangulaire sont identiques. La face manquante est située en face de la face ombrée, donc elle a les mêmes mesures que la face ombrée : <b>"+l+" cm par "+w+" cm</b>.",
-    {mode:"missing-rect", l:l, w:w, h:h}); q.figure=u4missNetSVG(); return q;
+    {mode:"missing-rect",shape:"missing-rect", l:l, w:w, h:h}); q.figure=u4missNetSVG(); return q;
 }, ["La pièce qui manque est déterminée par les pièces déjà là : fais-la correspondre à la face à laquelle elle doit s'ajuster.", "Pour un cylindre, la longueur du rectangle est la circonférence du cercle manquant; pour un prisme, une face manquante correspond à la face qui lui est opposée."]);

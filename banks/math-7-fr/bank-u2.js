@@ -213,7 +213,7 @@ E("u2-subtract-negative", 2, ["6.27"], 1, "gen", function(){
     {t:String(ans), fb:"Exact : "+(mode==="subneg"?"les deux signes négatifs se combinent et donnent une addition de "+Math.abs(b)+".":"soustraire "+b+" fait descendre de "+b+".")},
     ds.map(function(z){return {t:String(z), fb:fbFor(z)};}),
     u2SignRuleSol(a,b,"-")+" Alors \\("+a+" + "+u2Sg(-b)+" = "+ans+"\\). La réponse est <b>"+ans+"</b>.",
-    {a:a,b:b,mode:mode});
+    {a:a,b:b,mode:mode,shape:(mode)});
 }, ["Deux signes négatifs à la suite changent l'opération : soustraire un nombre négatif revient à additionner.", "Commence par réécrire la soustraction comme l'addition de l'opposé."]);
 
 E("u2-mixed-chain", 2, ["6.29","6.25","6.27"], 1, "gen", function(){
@@ -310,7 +310,7 @@ E("u2-numberline-cr", 2, ["6.26","6.28"], 1, "gen", function(){
   var end=isSub?a-b:a+b, move=isSub?-b:b;
   var q=numq("La droite numérique montre un saut qui commence à \\("+a+"\\). Le saut modélise "+(isSub?("la soustraction \\("+a+" - "+u2Sg(b)+"\\)"):("l'addition \\("+a+" + "+u2Sg(b)+"\\)"))+". À quelle valeur le saut arrive-t-il ? Compte les graduations dans ton travail.", end, 0,
     (isSub?("Soustraire revient à additionner l'opposé : \\("+a+" - "+u2Sg(b)+" = "+a+" + "+u2Sg(move)+"\\). "):"")+"En commençant à \\("+a+"\\) et en se déplaçant de "+Math.abs(move)+" unités vers la "+(move>0?"droite":"gauche")+", on arrive à \\("+end+"\\). La réponse est <b>"+end+"</b>.",
-    {a:a,b:b,isSub:isSub});
+    {a:a,b:b,isSub:isSub,shape:isSub?"subtraction":"addition"});
   q.figure=u2Line(a,end,(move>0?"+":"")+move,false);
   return q;
 }, ["La direction et la longueur de la flèche donnent le déplacement signé.", "Commence au point marqué et compte les graduations dans la direction de la flèche."]);

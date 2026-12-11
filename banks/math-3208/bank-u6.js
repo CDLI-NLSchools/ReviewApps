@@ -380,7 +380,7 @@ E("u6-deriv-proof",6,["3.35"],1,"var",varset([
 ]));
 
 E("u6-trig-deriv",6,["3.36"],2,"gen",function(){
-  var mode=ri(0,6), chkX=0.9, chkVal, prompt, key, ds, sol, prm={mode:mode, chkX:chkX};
+  var mode=ri(0,6), chkX=0.9, chkVal, prompt, key, ds, sol, prm={mode:mode, shape:"td-"+((mode)===2?"product":((mode)===5?"quotient":"chain")), chkX:chkX};
   if(mode===0){
     var a=ri(2,5), b=ri(2,6); prm.a=a; prm.b=b;
     chkVal=a*b*Math.cos(b*chkX);

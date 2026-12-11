@@ -199,7 +199,7 @@ E("u4-definition-point",4,["3.4"],2,"gen",function(){
       if(!parts.length)return "0";var s=parts[0].neg?"-"+parts[0].term:parts[0].term;for(var j=1;j<parts.length;j++)s+=parts[j].neg?" - "+parts[j].term:" + "+parts[j].term;return s;}
     var prompt="Use the limit definition to find \\( f'("+p+") \\) for \\( f(x) = "+P2([a,b,c0])+" \\).";
     var sol="Apply the definition of the derivative at a point and simplify before taking the limit. \\[ \\begin{aligned} f'("+p+") &= \\lim_{x \\to "+p+"} \\frac{f(x) - f("+p+")}{"+xs+"} \\\\ &= \\lim_{x \\to "+p+"} \\frac{"+a+"\\left(x^2 - "+(p*p)+"\\right) "+sgt(b)+" \\left("+xs+"\\right)}{"+xs+"} \\\\ &= \\lim_{x \\to "+p+"} \\left( "+a+"\\left("+xp+"\\right) "+sgt(b)+" \\right) \\\\ &= "+a+"\\left("+(2*p)+"\\right) "+sgt(b)+" = "+ans+" \\end{aligned} \\] The derivative at the point is <b>"+ans+"</b>.";
-    return numq(prompt, ans, 0.011, sol, {mode:"quad"});
+    return numq(prompt, ans, 0.011, sol, {mode:"quad", shape:"mode-"+("quad")});
   }
   var s=pick([2,3,4,5,6,10]), c=ri(-4,9), a0=s*s-c, guard=0;
   while((a0<1||a0>45)&&guard<40){ c=ri(-4,9); a0=s*s-c; guard++; }
@@ -207,7 +207,7 @@ E("u4-definition-point",4,["3.4"],2,"gen",function(){
   var ansR=1/(2*s);
   var promptR="Use the limit definition to find \\( f'("+a0+") \\) for \\( f(x) = \\sqrt{"+rad+"} \\).";
   var solR="Apply the \\( h \\) form of the definition and multiply by the conjugate to remove the square roots from the numerator. \\[ \\begin{aligned} f'("+a0+") &= \\lim_{h \\to 0} \\frac{\\sqrt{"+(s*s)+" + h} - "+s+"}{h} \\\\ &= \\lim_{h \\to 0} \\frac{h}{h\\left( \\sqrt{"+(s*s)+" + h} + "+s+" \\right)} \\\\ &= \\frac{1}{"+s+" + "+s+"} = "+fmt(ansR)+" \\end{aligned} \\] The derivative at the point is <b>"+fmt(ansR)+"</b>.";
-  return numq(promptR, ansR, 0.011, solR, {mode:"root"});
+  return numq(promptR, ansR, 0.011, solR, {mode:"root", shape:"mode-"+("root")});
 });
 
 E("u4-first-principles",4,["3.6"],2,"gen",function(){
@@ -298,13 +298,13 @@ E("u4-product-quotient",4,["3.13","3.14"],2,"gen",function(){
     var a=ri(1,4), b=ri(-6,6), c=ri(1,4), d=ri(-6,6);
     var prompt="Find \\( f'(x) \\) for \\( f(x) = \\left( "+L(a,b)+" \\right) \\left( "+P([c,0,d])+" \\right) \\).";
     var sol="Use the product rule: \\( (uv)' = u'v + uv' \\). Here the derivative of the first factor is \\( "+a+" \\) and the derivative of the second is \\( "+(2*c)+"x \\). \\[ \\begin{aligned} f'(x) &= "+a+" \\left( "+P([c,0,d])+" \\right) + \\left( "+L(a,b)+" \\right) \\left( "+(2*c)+"x \\right) \\\\ &= "+P([3*a*c,2*b*c,a*d])+" \\end{aligned} \\] The derivative is <b>\\( f'(x) = "+P([3*a*c,2*b*c,a*d])+" \\)</b>.";
-    return mcq(prompt, "\\( "+P([3*a*c,2*b*c,a*d])+" \\)", ["\\( "+P([2*a*c,0])+" \\)","\\( "+P([2*a*c,2*b*c,0])+" \\)","\\( "+P([a*c,0,a*d])+" \\)"], sol, {mode:"prodA"});
+    return mcq(prompt, "\\( "+P([3*a*c,2*b*c,a*d])+" \\)", ["\\( "+P([2*a*c,0])+" \\)","\\( "+P([2*a*c,2*b*c,0])+" \\)","\\( "+P([a*c,0,a*d])+" \\)"], sol, {mode:"prodA", shape:"pq-"+((("prodA")==="prodA"||("prodA")==="prodB")?"product":("prodA"))});
   }
   if(mode===1){
     var a=ri(1,4), b=ri(-6,6), c=ri(1,4), d=ri(-6,6);
     var prompt="Find \\( f'(x) \\) for \\( f(x) = \\left( "+P([a,0,b])+" \\right) \\left( "+L(c,d)+" \\right) \\).";
     var sol="Use the product rule: \\( (uv)' = u'v + uv' \\). Here the derivative of the first factor is \\( "+(2*a)+"x \\) and the derivative of the second is \\( "+c+" \\). \\[ \\begin{aligned} f'(x) &= "+(2*a)+"x \\left( "+L(c,d)+" \\right) + \\left( "+P([a,0,b])+" \\right) \\left( "+c+" \\right) \\\\ &= "+P([3*a*c,2*a*d,b*c])+" \\end{aligned} \\] The derivative is <b>\\( f'(x) = "+P([3*a*c,2*a*d,b*c])+" \\)</b>.";
-    return mcq(prompt, "\\( "+P([3*a*c,2*a*d,b*c])+" \\)", ["\\( "+P([2*a*c,0])+" \\)","\\( "+P([a*c,0,b*c])+" \\)","\\( "+P([2*a*c,2*a*d,0])+" \\)"], sol, {mode:"prodB"});
+    return mcq(prompt, "\\( "+P([3*a*c,2*a*d,b*c])+" \\)", ["\\( "+P([2*a*c,0])+" \\)","\\( "+P([a*c,0,b*c])+" \\)","\\( "+P([2*a*c,2*a*d,0])+" \\)"], sol, {mode:"prodB", shape:"pq-"+((("prodB")==="prodA"||("prodB")==="prodB")?"product":("prodB"))});
   }
   if(mode===2){
     var a=ri(1,5), b=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]), c=ri(1,5), d=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]), guard=0;
@@ -315,7 +315,7 @@ E("u4-product-quotient",4,["3.13","3.14"],2,"gen",function(){
       both=" This can also be written as \\( f'(x) = \\frac{"+(num/h)+"}{"+(k===1?"":k)+"("+L(c/g,d/g)+")^2} \\), and either form is acceptable as a final answer.";}
     var prompt="Find \\( f'(x) \\) for \\( f(x) = \\frac{"+L(a,b)+"}{"+L(c,d)+"} \\).";
     var sol="Use the quotient rule: the derivative of the top times the bottom, minus the top times the derivative of the bottom, over the bottom squared. \\[ \\begin{aligned} f'(x) &= \\frac{"+a+" \\left( "+L(c,d)+" \\right) - "+c+" \\left( "+L(a,b)+" \\right)}{"+den+"} \\\\ &= \\frac{"+num+"}{"+den+"} \\end{aligned} \\] The derivative is <b>\\( f'(x) = \\frac{"+num+"}{"+den+"} \\)</b>."+both;
-    return mcq(prompt, "\\( \\frac{"+num+"}{"+den+"} \\)", ["\\( \\frac{"+(-num)+"}{"+den+"} \\)","\\( \\frac{"+(a*d+b*c)+"}{"+den+"} \\)","\\( \\frac{"+a+"}{"+c+"} \\)"], sol, {mode:"quot"});
+    return mcq(prompt, "\\( \\frac{"+num+"}{"+den+"} \\)", ["\\( \\frac{"+(-num)+"}{"+den+"} \\)","\\( \\frac{"+(a*d+b*c)+"}{"+den+"} \\)","\\( \\frac{"+a+"}{"+c+"} \\)"], sol, {mode:"quot", shape:"pq-"+((("quot")==="prodA"||("quot")==="prodB")?"product":("quot"))});
   }
   var prompt="The product rule is derived from the definition \\( (fg)'(x) = \\lim_{h \\to 0} \\frac{f(x + h)g(x + h) - f(x)g(x)}{h} \\). Which step makes the derivation work?";
   var sol="The numerator involves both functions at once. Adding and subtracting the mixed term \\( f(x + h)g(x) \\) splits it into two pieces: \\( g(x) \\) times the difference quotient of \\( f \\), plus \\( f(x + h) \\) times the difference quotient of \\( g \\). Taking the limit then gives \\( (fg)' = f'g + fg' \\). The key step is <b>adding and subtracting \\( f(x + h)g(x) \\) in the numerator and regrouping into two difference quotients</b>.";
@@ -324,7 +324,7 @@ E("u4-product-quotient",4,["3.13","3.14"],2,"gen",function(){
     ["Replace \\( g(x + h) \\) by \\( g(x) \\) in the numerator, since \\( h \\) is close to 0 anyway",
      "Factor \\( h \\) out of the numerator, then cancel it with the \\( h \\) in the denominator",
      "Set \\( h = 0 \\) in the numerator first, then divide the result by the remaining denominator"],
-    sol, {mode:"proof"});
+    sol, {mode:"proof", shape:"pq-"+((("proof")==="prodA"||("proof")==="prodB")?"product":("proof"))});
 });
 
 E("u4-higher-derivatives",4,["3.15"],2,"gen",function(){
@@ -423,7 +423,7 @@ E("u4-tangent-normal",4,["3.5","3.19"],2,"gen",function(){
     var sol="Differentiate the relation implicitly: \\( 2x + 2y \\frac{dy}{dx} = 0 \\), so \\( \\frac{dy}{dx} = -\\frac{x}{y} \\). At \\( ("+x0+", "+y0+") \\) the slope is \\( -\\frac{"+x0+"}{"+y0+"} \\). Using this slope with the point gives \\[ \\begin{aligned} y - ("+y0+") &= -\\frac{"+x0+"}{"+y0+"} \\left( x - ("+x0+") \\right) \\\\ "+tv(x0,y0,r*r)+" \\end{aligned} \\] "
       +(g>1?"Dividing through by \\( "+g+" \\) puts the equation in lowest terms, which is how a line equation is usually left. The tangent line is <b>\\( "+red(x0,y0,r*r)+" \\)</b>. The unreduced equation \\( "+tv(x0,y0,r*r)+" \\) names the same line."
            :"The tangent line is <b>\\( "+red(x0,y0,r*r)+" \\)</b>.");
-    return mcq(prompt, "\\( "+red(x0,y0,r*r)+" \\)", ["\\( "+red(y0,x0,r*r)+" \\)","\\( "+red(x0,-y0,r*r)+" \\)","\\( "+red(x0,y0,r)+" \\)"], sol, {mode:"implicit"});
+    return mcq(prompt, "\\( "+red(x0,y0,r*r)+" \\)", ["\\( "+red(y0,x0,r*r)+" \\)","\\( "+red(x0,-y0,r*r)+" \\)","\\( "+red(x0,y0,r)+" \\)"], sol, {mode:"implicit", shape:"mode-"+("implicit")});
   }
   var askNormal = Math.random()<0.45, ok=false, tries=0, m, x0, a, b, c, y0, ti, ni, nnum, nden, correct, cands;
   while(!ok&&tries<80){ tries++;
@@ -448,7 +448,7 @@ E("u4-tangent-normal",4,["3.5","3.19"],2,"gen",function(){
   } else {
     sol="The point on the graph is \\( ("+x0+", "+y0+") \\) and \\( f'(x) = "+P([2*a,b])+" \\) gives the slope \\( f'("+x0+") = "+m+" \\). A line with this slope through \\( ("+x0+", "+y0+") \\) has equation \\( y = "+m+"x + "+ti+" \\) after rearranging. The tangent line is <b>"+correct+"</b>.";
   }
-  return mcq(prompt, correct, dists.slice(0,3), sol, {mode:askNormal?"normal":"tangent"});
+  return mcq(prompt, correct, dists.slice(0,3), sol, {mode:askNormal?"normal":"tangent", shape:"mode-"+(askNormal?"normal":"tangent")});
 });
 
 E("u4-motion",4,["3.17"],2,"gen",function(){
@@ -460,7 +460,7 @@ E("u4-motion",4,["3.17"],2,"gen",function(){
     var pr=pick(pairs), r1=pr[0], r2=pr[1], S=r1+r2, Pp=r1*r2;
     var prompt="A particle moves along a straight line with position \\( s(t) = "+P([1,-3*S/2,3*Pp,0])+" \\) metres after \\( t \\) seconds. The particle is momentarily at rest at two times with \\( t > 0 \\). Find the later of these two times, in seconds.";
     var sol="Velocity is the derivative of position. \\[ \\begin{aligned} v(t) = s'(t) &= "+P([3,-3*S,3*Pp])+" \\\\ &= 3 \\left( t - "+r1+" \\right) \\left( t - "+r2+" \\right) \\end{aligned} \\] The particle is at rest when \\( v(t) = 0 \\), at \\( t = "+r1+" \\) and \\( t = "+r2+" \\). The later time is <b>"+r2+" seconds</b>.";
-    return numq(prompt, r2, 0.011, sol, {mode:"rest"});
+    return numq(prompt, r2, 0.011, sol, {mode:"rest", shape:"mode-"+("rest")});
   }
   var a3=pick([-2,-1,1,2,3]), b2=ri(-6,6), c1=ri(-9,9), d0=ri(0,20), t0=ri(1,5);
   var v=P([3*a3,2*b2,c1]), acc=P([6*a3,2*b2]);
@@ -468,12 +468,12 @@ E("u4-motion",4,["3.17"],2,"gen",function(){
     var ansV=3*a3*t0*t0+2*b2*t0+c1;
     var prompt="A particle moves along a straight line with position \\( s(t) = "+P([a3,b2,c1,d0])+" \\) metres after \\( t \\) seconds. Find its velocity, in metres per second, at \\( t = "+t0+" \\).";
     var sol="Velocity is the derivative of position. \\[ \\begin{aligned} v(t) = s'(t) &= "+v+" \\\\ v("+t0+") &= "+ansV+" \\end{aligned} \\] The velocity is <b>"+ansV+" metres per second</b>.";
-    return numq(prompt, ansV, 0.011, sol, {mode:"vel"});
+    return numq(prompt, ansV, 0.011, sol, {mode:"vel", shape:"mode-"+("vel")});
   }
   var ansA=6*a3*t0+2*b2;
   var prompt="A particle moves along a straight line with position \\( s(t) = "+P([a3,b2,c1,d0])+" \\) metres after \\( t \\) seconds. Find its acceleration, in metres per second squared, at \\( t = "+t0+" \\).";
   var sol="Acceleration is the derivative of velocity, the second derivative of position. \\[ \\begin{aligned} v(t) &= "+v+" \\\\ a(t) &= "+acc+" \\\\ a("+t0+") &= "+ansA+" \\end{aligned} \\] The acceleration is <b>"+ansA+" metres per second squared</b>.";
-  return numq(prompt, ansA, 0.011, sol, {mode:"acc"});
+  return numq(prompt, ansA, 0.011, sol, {mode:"acc", shape:"mode-"+("acc")});
 });
 
 E("u4-differentiability-why",4,["3.8","3.9"],1,"var",varset([
@@ -563,7 +563,7 @@ E("u4-implicit",4,["3.18"],2,"gen",function(){
     var tr=pick(triples), x0=pick([-1,1])*tr[0], y0=pick([-1,1])*tr[1], r=tr[2], ans=-x0/y0;
     var prompt="For the circle \\( x^2 + y^2 = "+(r*r)+" \\), find \\( \\frac{dy}{dx} \\) at the point \\( ("+x0+", "+y0+") \\).";
     var sol="Differentiate both sides with respect to \\( x \\), treating \\( y \\) as a function of \\( x \\). \\[ \\begin{aligned} 2x + 2y \\frac{dy}{dx} &= 0 \\\\ \\frac{dy}{dx} &= -\\frac{x}{y} \\\\ &= \\frac{"+(-x0)+"}{"+y0+"} = "+fmt(ans)+" \\end{aligned} \\] At the point, <b>\\( \\frac{dy}{dx} = "+fmt(ans)+" \\)</b>.";
-    return numq(prompt, ans, 0.011, sol, {mode:"circle"});
+    return numq(prompt, ans, 0.011, sol, {mode:"circle", shape:"imp-"+(("circle")==="expr"?"expression":"atpoint")});
   }
   if(mode===1){
     var x0=ri(-4,4), y0=ri(-4,4), guard=0;
@@ -571,12 +571,12 @@ E("u4-implicit",4,["3.18"],2,"gen",function(){
     var K=x0*x0+x0*y0+y0*y0, ans=-(2*x0+y0)/(x0+2*y0);
     var prompt="For the curve \\( x^2 + xy + y^2 = "+K+" \\), find \\( \\frac{dy}{dx} \\) at the point \\( ("+x0+", "+y0+") \\).";
     var sol="Differentiate term by term, using the product rule on the \\( xy \\) term and the chain rule on terms in \\( y \\). \\[ \\begin{aligned} 2x + y + x \\frac{dy}{dx} + 2y \\frac{dy}{dx} &= 0 \\\\ \\frac{dy}{dx} \\left( x + 2y \\right) &= - \\left( 2x + y \\right) \\\\ \\frac{dy}{dx} &= -\\frac{2x + y}{x + 2y} \\\\ &= -\\frac{"+(2*x0+y0)+"}{"+(x0+2*y0)+"} = "+fmt(ans)+" \\end{aligned} \\] At the point, <b>\\( \\frac{dy}{dx} = "+fmt(ans)+" \\)</b>.";
-    return numq(prompt, ans, 0.011, sol, {mode:"curve"});
+    return numq(prompt, ans, 0.011, sol, {mode:"curve", shape:"imp-"+(("curve")==="expr"?"expression":"atpoint")});
   }
   var a=pick([2,3,4,5,9]), K=ri(10,60);
   var prompt="Find \\( \\frac{dy}{dx} \\) for the relation \\( x^2 + "+a+"y^2 = "+K+" \\).";
   var sol="Differentiate both sides with respect to \\( x \\), applying the chain rule to the term in \\( y \\), then solve for \\( \\frac{dy}{dx} \\). \\[ \\begin{aligned} 2x + "+(2*a)+"y \\frac{dy}{dx} &= 0 \\\\ \\frac{dy}{dx} &= \\frac{-2x}{"+(2*a)+"y} = \\frac{-x}{"+a+"y} \\end{aligned} \\] The derivative is <b>\\( \\frac{dy}{dx} = \\frac{-x}{"+a+"y} \\)</b>.";
-  return mcq(prompt, "\\( \\frac{-x}{"+a+"y} \\)", ["\\( \\frac{x}{"+a+"y} \\)","\\( \\frac{-"+a+"y}{x} \\)","\\( \\frac{-x}{y} \\)"], sol, {mode:"expr"});
+  return mcq(prompt, "\\( \\frac{-x}{"+a+"y} \\)", ["\\( \\frac{x}{"+a+"y} \\)","\\( \\frac{-"+a+"y}{x} \\)","\\( \\frac{-x}{y} \\)"], sol, {mode:"expr", shape:"imp-"+(("expr")==="expr"?"expression":"atpoint")});
 });
 
 // Level 3 audit Nov 29, 2026: retagged 3 to 2. Indicator 3.20 names the performance (second derivative by implicit differentiation); a longer chain, but the taught one.
@@ -841,7 +841,7 @@ E("u4-tangent-point-slope",4,["3.5"],2,"gen",function(){
   return numq("Find the \\(y\\)-intercept of the "+lineType+" to the graph of \\(f(x) = "+P(a,b,c,d)+"\\) at \\(x = "+x0+"\\).",
     ans,0.011,
     "First find the point on the curve: \\(f("+x0+") = "+y0+"\\), giving \\(("+x0+", "+y0+")\\). Differentiate to find the tangent slope:\\[f'(x) = "+(3*a)+"x^2"+(2*b>=0?" + "+(2*b):" - "+Math.abs(2*b))+"x"+(c>=0?" + "+c:" - "+Math.abs(c))+",\\quad f'("+x0+") = "+m+".\\]"+(isNormal?"The normal slope is the negative reciprocal, \\(m_{\\perp} = "+mStr+"\\). ":"")+"Using point-slope form \\(y - ("+y0+") = "+mStr+"(x - ("+x0+"))\\) and setting \\(x = 0\\) gives \\(y = "+y0+" - ("+mLine+")("+x0+") = "+ans+"\\). The \\(y\\)-intercept is <b>\\("+ans+"\\)</b>.",
-    {a:a,b:b,c:c,d:d,x0:x0,isNormal:isNormal});
+    {a:a,b:b,c:c,d:d,x0:x0,isNormal:isNormal, shape:"line-"+((isNormal)?"normal":"tangent")});
 });
 
 E("u4-first-principles-setup",4,["3.6"],2,"gen",function(){

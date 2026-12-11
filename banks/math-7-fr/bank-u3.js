@@ -221,7 +221,7 @@ E("u3-between", 3, ["3.5","3.3"], 1, "gen", function(){
       [{t:fmtDF(a-0.02,2), fb:"Ce nombre est plus petit que "+fmtDF(a,2)+", donc il est à l'extérieur de la paire."},
        {t:fmtDF(b+0.02,2), fb:"Ce nombre est plus grand que "+fmtDF(b,2)+", donc il est à l'extérieur de la paire."},
        {t:fmtDF(b+0.07,2), fb:"Ce nombre est plus grand que "+fmtDF(b,2)+", donc il est à l'extérieur de la paire."}],
-      sol, {mode:"dec", a:a, b:b});
+      sol, {mode:"dec",shape:"dec", a:a, b:b});
   }
   var dens=[4,5,6,8,10], d=pick(dens), n=ri(1,d-2);
   var lo=[n,d], hi=[n+1,d], mid=u3simp(2*n+1,2*d);
@@ -232,7 +232,7 @@ E("u3-between", 3, ["3.5","3.3"], 1, "gen", function(){
     [{t:u3fr(below[0],below[1]), fb:"Cette fraction est plus petite que la première fraction donnée."},
      {t:u3fr(above[0],above[1]), fb:"Cette fraction est plus grande que la deuxième fraction donnée."},
      {t:u3fr(lo[0],lo[1]), fb:"C'est l'extrémité elle-même, pas un nombre entre les deux."}],
-    sol2, {mode:"frac", n:n, d:d});
+    sol2, {mode:"frac",shape:"frac", n:n, d:d});
 }, ["Un nombre entre deux nombres est plus grand que le plus petit et plus petit que le plus grand.", "Commence par comparer chaque choix avec les deux nombres donnés."]);
 
 E("u3-misplaced", 3, ["3.6","3.3"], 2, "var", varset([
@@ -290,7 +290,7 @@ E("u3-percent-convert", 3, ["3.7"], 1, "gen", function(){
       {t:"\\("+FR(s[0],s[1])+"\\)", fb:"Oui : "+p+" % = "+p+"/100, ce qui se réduit à la fraction indiquée."},
       ds,
       "\\[ \\begin{aligned} "+p+" \\% &= "+FR(p,100)+" \\\\ &= "+FR(s[0],s[1])+" \\end{aligned} \\] La réponse est <b>\\("+FR(s[0],s[1])+"\\)</b>.",
-      {mode:"frac", p:p});
+      {mode:"frac",shape:"frac", p:p});
   }
   var cor=p/100;
   var pool2=[p/10,p/1000,(100+p)/100,p,cor+0.1];
@@ -305,7 +305,7 @@ E("u3-percent-convert", 3, ["3.7"], 1, "gen", function(){
     {t:fmtD(cor), fb:"Oui : diviser "+p+" par 100 déplace la virgule décimale de deux positions vers la gauche."},
     ds2,
     "Un pourcentage est sur 100, donc \\("+p+" \\% = "+p+" \\div 100 = "+fmtD(cor)+"\\). La réponse est <b>"+fmtD(cor)+"</b>.",
-    {mode:"dec", p:p});
+    {mode:"dec",shape:"dec", p:p});
 }, ["Un pourcentage veut dire sur 100.", "Commence par écrire le pourcentage sur 100, puis réduis ou divise."]);
 
 E("u3-frac-to-decimal", 3, ["3.11"], 1, "gen", function(){
@@ -340,7 +340,7 @@ E("u3-repeating-predict", 3, ["3.8","3.11"], 1, "gen", function(){
        {t:"0,"+((d2<10?"0":"")+d2)+((d2<10?"0":"")+d2)+"...", fb:"Ce bloc est 9 fois "+(k-1)+" : un pas trop court dans la régularité."},
        {t:"0,"+k+""+k+"...", fb:"Cela répète le numérateur lui-même; le bloc des onzièmes est 9 fois le numérateur."}],
       "Chaque numérateur ajoute un autre 0,0909..., donc le bloc périodique de \\("+FR(k,11)+"\\) est \\(9 \\times "+k+" = "+dig+"\\), écrit avec deux chiffres. La réponse est <b>0,"+ds+ds+"...</b>.",
-      {mode:"p11", k:k});
+      {mode:"p11",shape:"p11", k:k});
   }
   if(mode===1){
     var m=ri(12,96);
@@ -350,7 +350,7 @@ E("u3-repeating-predict", 3, ["3.8","3.11"], 1, "gen", function(){
        {t:"0,"+(m-1)+""+(m-1)+"...", fb:"Ce bloc vaut un de moins que le numérateur : recopie le numérateur exactement."},
        {t:"0,"+m+"...", fb:"Cela montre le bloc une seule fois, sans répétition; un nombre décimal périodique continue sans fin."}],
       "Pour un dénominateur de 99, le numérateur à deux chiffres se répète : \\("+FR(m,99)+"\\) = 0,"+m+""+m+".... La réponse est <b>0,"+m+""+m+"...</b>.",
-      {mode:"p99", m:m});
+      {mode:"p99",shape:"p99", m:m});
   }
   var pairs=[[1,9],[2,9],[4,9],[5,9],[7,9],[8,9],[1,3],[2,3],[1,6],[5,6],[3,11],[4,11],[5,11],[6,11],[7,11],[8,11],[9,11],[10,11]];
   var pr=pick(pairs), n=pr[0], d=pr[1], cor=u3repStr(n,d);
@@ -363,7 +363,7 @@ E("u3-repeating-predict", 3, ["3.8","3.11"], 1, "gen", function(){
     {t:cor, fb:"Oui : diviser "+n+" par "+d+" donne ce nombre décimal périodique."},
     out.slice(0,3).map(function(x){return {t:x, fb:"Ce nombre décimal a d'autres chiffres périodiques : divise le numérateur par le dénominateur pour vérifier."};}),
     "\\("+FR(n,d)+" = "+n+" \\div "+d+" = "+cor+"\\), et les chiffres continuent de se répéter. La réponse est <b>"+cor+"</b>.",
-    {mode:"direct", n:n, d:d});
+    {mode:"direct",shape:"direct", n:n, d:d});
 }, ["Regarde comment le bloc périodique change quand le numérateur augmente.", "Commence par vérifier la régularité pour les plus petits numérateurs, puis prolonge-la."]);
 
 E("u3-match-decimals", 3, ["3.9","3.11"], 2, "var", varset([
@@ -550,7 +550,7 @@ E("u3-add-sub-decimals", 3, ["6.5","6.6"], 1, "gen", function(){
     : "\\[ \\begin{aligned} "+fmtDF(A,2)+" - "+fmtDF(B,2)+" &= "+fmtDF(ans,2)+" \\end{aligned} \\] La réponse est <b>"+corT+"</b>.";
   return mcq(prompt,
     {t:corT, fb:"Oui : en alignant les virgules décimales et en travaillant colonne par colonne, on obtient cette valeur."},
-    ds, sol, {mode:c.add?"add":"sub", A:A, B:B});
+    ds, sol, {mode:c.add?"add":"sub",shape:(c.add?"add":"sub"), A:A, B:B});
 }, ["Aligne les virgules décimales avant d'additionner ou de soustraire.", "Commence par réécrire les nombres avec les virgules décimales dans une même colonne."]);
 
 E("u3-frontend-sum", 3, ["6.1","6.4"], 2, "gen", function(){
@@ -584,7 +584,7 @@ E("u3-frontend-sum", 3, ["6.1","6.4"], 2, "gen", function(){
     {t:corStr, fb:"Oui : "+fe+", ce qui correspond à cette place."},
     ds,
     "Stratégie des premiers chiffres : "+fe+", donc la réponse est de l'ordre des "+(val>=100?"centaines":val>=10?"dizaines":"unités")+". Placer la virgule décimale pour donner "+corStr+" correspond. La réponse est <b>"+corStr+"</b>.",
-    {mode:isSum?"sum":"diff"});
+    {mode:isSum?"sum":"diff",shape:(isSum?"sum":"diff")});
 }, ["La stratégie des premiers chiffres utilise les premiers chiffres pour juger de la taille de la réponse.", "Commence par additionner ou soustraire seulement les nombres entiers du début."]);
 
 E("u3-mult-decimals", 3, ["6.7"], 1, "gen", function(){
@@ -651,7 +651,7 @@ E("u3-frontend-prod-quot", 3, ["6.2","6.3"], 2, "gen", function(){
     {t:corStr, fb:"Oui : "+feText+", ce qui correspond à cette place."},
     ds,
     "Stratégie des premiers chiffres : "+feText+", donc la réponse doit avoir cette taille. Seul "+corStr+" convient. La réponse est <b>"+corStr+"</b>.",
-    {mode:isProd?"prod":"quot"});
+    {mode:isProd?"prod":"quot",shape:(isProd?"prod":"quot")});
 }, ["La stratégie des premiers chiffres utilise les premiers chiffres pour juger de la taille de la réponse.", "Commence par multiplier ou diviser seulement les nombres entiers du début."]);
 
 E("u3-div-decimals", 3, ["6.8"], 1, "gen", function(){
@@ -712,7 +712,7 @@ E("u3-tech-multdiv", 3, ["6.9"], 1, "gen", function(){
       {t:fmtDF(total,2), fb:"Oui : "+n+" x "+fmtDF(p,2)+" $ = "+fmtDF(total,2)+" $."},
       ds,
       "\\[ \\begin{aligned} "+n+" \\times "+fmtDF(p,2)+" &= "+fmtDF(total,2)+" \\end{aligned} \\] La réponse est <b>"+fmtDF(total,2)+" $</b>.",
-      {mode:"mult", n:n, p:p});
+      {mode:"mult",shape:"mult", n:n, p:p});
   }
   var T=ri(40000,90000)/100, nv=ri(3,9);
   var each=Math.round(T/nv*100)/100;
@@ -728,7 +728,7 @@ E("u3-tech-multdiv", 3, ["6.9"], 1, "gen", function(){
     {t:fmtDF(each,2), fb:"Oui : "+fmtDF(T,2)+" $ divisé par "+nv+" s'arrondit à "+fmtDF(each,2)+" $."},
     ds2,
     "\\[ \\begin{aligned} "+fmtDF(T,2)+" \\div "+nv+" &= "+fmtD(T/nv,4)+" \\approx "+fmtDF(each,2)+" \\end{aligned} \\] La réponse est <b>"+fmtDF(each,2)+" $</b>.",
-    {mode:"div", T:T, n:nv});
+    {mode:"div",shape:"div", T:T, n:nv});
 }, ["Décompose le calcul en une mise en place (quelle opération, quels nombres) avant d'utiliser la technologie pour le calcul.", "Commence par écrire la multiplication ou la division que le problème décrit."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.10 names the order of operations evaluation itself; each deal executes it in the taught order. Indicator-wording ceiling.
@@ -785,7 +785,7 @@ E("u3-percent-of", 3, ["6.11","3.7"], 1, "gen", function(){
       {t:fmtD(ans,2), fb:"Oui : "+p+" % = "+fmtD(p/100)+", et "+fmtD(p/100)+" de "+N+" donne "+fmtD(ans,2)+"."},
       ds,
       "\\[ \\begin{aligned} "+p+" \\% \\text{ de } "+N+" &= "+fmtD(p/100)+" \\times "+N+" \\\\ &= "+fmtD(ans,2)+" \\end{aligned} \\] La réponse est <b>"+fmtD(ans,2)+"</b>.",
-      {mode:"of", N:N, p:p});
+      {mode:"of",shape:"of", N:N, p:p});
   }
   var Ns2=[40,50,60,80,100,120,150,200,240,300];
   var N2=pick(Ns2), k2=pick([5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95]);
@@ -802,7 +802,7 @@ E("u3-percent-of", 3, ["6.11","3.7"], 1, "gen", function(){
     {t:k2+" %", fb:"Oui : "+fmtD(part,1)+"/"+N2+" = "+fmtD(k2/100)+", ce qui donne "+k2+" %."},
     ds3,
     "\\[ \\begin{aligned} "+FR(Math.round(part*10),N2*10)+" &= "+fmtD(k2/100)+" \\\\ &= "+k2+" \\% \\end{aligned} \\] La réponse est <b>"+k2+" %</b>.",
-    {mode:"find", N:N2, k:k2});
+    {mode:"find",shape:"find", N:N2, k:k2});
 }, ["Pourcentage d'un nombre : convertis le pourcentage en nombre décimal et multiplie.", "Commence par écrire le pourcentage sous forme décimale (divise par 100)."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Percent of the price, then add it on: the two taught steps of the tax problem. Indicator-wording ceiling.
@@ -836,7 +836,7 @@ E("u3-reasonableness", 3, ["6.4"], 1, "gen", function(){
        {t:"Estime "+Math.round(a/10)*10+" x "+b+" = "+est+"; puisque "+fmtD(given,1)+" est un nombre entier, il doit être correct", fb:"L'estimation dit que le produit devrait être près de "+est+", loin de la valeur donnée."},
        {t:"Additionne "+a+" + "+b+" = "+(a+b)+" pour vérifier la multiplication, avec les deux mêmes nombres", fb:"Additionner ne vérifie pas un produit : utilise une estimation par multiplication arrondie."}],
       "Estime avec des nombres arrondis : "+Math.round(a/10)*10+" x "+b+" = "+est+". Le vrai produit est "+cor+", donc "+fmtD(given,1)+" est beaucoup trop petit. La réponse est <b>le contrôle par estimation</b>.",
-      {mode:"mult"});
+      {mode:"mult",shape:"mult"});
   }
   if(mode===1){
     var x=ri(210,480)+ri(1,99)/100, y=ri(110,290)+ri(1,99)/100, s=x+y, giv=Math.round(s)+100;
@@ -847,7 +847,7 @@ E("u3-reasonableness", 3, ["6.4"], 1, "gen", function(){
        {t:"Estime "+Math.round(x)+" + "+Math.round(y)+" = "+est2+"; puisque la réponse donnée se termine par ,00, elle doit être correcte", fb:"L'estimation dit que la somme devrait être près de "+est2+", loin de la valeur donnée."},
        {t:"Multiplie les deux nombres pour vérifier l'addition, avec les deux mêmes nombres", fb:"La multiplication ne vérifie pas une addition : utilise une estimation par addition arrondie."}],
       "Estime avec des nombres arrondis : "+Math.round(x)+" + "+Math.round(y)+" = "+est2+". La somme réelle est "+fmtD(s,2)+", donc "+fmtD(giv,2)+" est trop grand. La réponse est <b>le contrôle par estimation</b>.",
-      {mode:"add"});
+      {mode:"add",shape:"add"});
   }
   var T=ri(120,360), n=ri(4,8), per=T/n, giv2=per*10, est3=Math.round(T/10)*10/n;
   return mcq("Ravi calcule "+T+" / "+n+" = "+fmtD(giv2,1)+". Quel contrôle montre si sa réponse est raisonnable ?",
@@ -856,7 +856,7 @@ E("u3-reasonableness", 3, ["6.4"], 1, "gen", function(){
      {t:"Estime "+Math.round(T/10)*10+" / "+n+" = "+fmtD(est3,1)+"; puisque "+fmtD(giv2,1)+" est plus grand que "+T+" divisé par 10, il doit être correct", fb:"L'estimation dit que le quotient devrait être près de "+fmtD(est3,1)+", loin de la valeur donnée."},
      {t:"Soustrais "+n+" de "+T+" pour vérifier la division, au lieu d'estimer le quotient", fb:"La soustraction ne vérifie pas un quotient : utilise une estimation par division arrondie."}],
     "Estime avec des nombres arrondis : "+Math.round(T/10)*10+" / "+n+" = "+fmtD(est3,1)+". Le quotient réel est "+fmtD(per,2)+", donc "+fmtD(giv2,1)+" est trop grand. La réponse est <b>le contrôle par estimation</b>.",
-    {mode:"div"});
+    {mode:"div",shape:"div"});
 }, ["Une estimation rapide avec des nombres arrondis te dit la taille que la réponse devrait avoir.", "Commence par arrondir chaque nombre à une valeur facile, puis refais l'opération."]);
 
 E("u3-cr-add-sub", 3, ["6.5","6.6"], 2, "gen", function(){

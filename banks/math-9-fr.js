@@ -440,7 +440,7 @@ E("u1-between-two", 1, ["3.2"], 1, "gen", function () {
         { v: high, fb: "Ce nombre est plus grand que la borne de droite." },
         { v: a, fb: "C'est la borne de gauche elle-même, pas un nombre entre les deux." }
       ]),
-      solD, { mode: "between-dec", a: a, b: b });
+      solD, { mode: "between-dec",shape:"between-dec", a: a, b: b });
   }
   var den = pick([6, 8, 10, 12]);
   var an = ri(-12, 12);
@@ -458,7 +458,7 @@ E("u1-between-two", 1, ["3.2"], 1, "gen", function () {
       { t: u1frac(highN, den), fb: "Ce nombre est plus grand que la borne de droite." },
       { t: u1frac(an, den), fb: "C'est la borne de gauche elle-même, pas un nombre entre les deux." }
     ],
-    solF, { mode: "between-frac", a: an, b: bn, d: den });
+    solF, { mode: "between-frac",shape:"between-frac", a: an, b: bn, d: den });
 }, ["Un nombre entre deux autres est plus grand que le plus petit et plus petit que le plus grand.", "Compare chaque choix avec les deux bornes, une à la fois."]);
 
 // 3. L2, 6.1, CR 3: add or subtract fractions in context, answer as a decimal.
@@ -481,7 +481,7 @@ E("u1-frac-context", 1, ["6.1"], 1, "gen", function () {
     ? "Un projet commence avec " + u1frac(n1, d1) + " " + thing + ". Ensuite, on utilise " + u1frac(n2, d2) + " " + thing + ". Combien en reste-t-il ? Donne ta réponse sous forme décimale."
     : "Un projet utilise " + u1frac(n1, d1) + " " + thing + " le matin et " + u1frac(n2, d2) + " " + thing + " l'après-midi. Combien utilise-t-on en tout ? Donne ta réponse sous forme décimale.";
   var solution = "Utilise le dénominateur commun \\(" + lcm + "\\) : \\[ \\begin{aligned} " + FR(n1, d1) + (sub ? " - " : " + ") + FR(n2, d2) + " &= " + FR(e1, lcm) + (sub ? " - " : " + ") + FR(e2, lcm) + " \\\\ &= " + FR(resN, lcm) + " = " + fmtD(ans, 3) + " \\end{aligned} \\] Donc la réponse est <b>" + fmtD(ans, 3) + "</b>.";
-  return numq(prompt, ans, 0.01, solution, { mode: sub ? "sub-frac-ctx" : "add-frac-ctx", a: n1, b: d1, c: n2, d: d2 });
+  return numq(prompt, ans, 0.01, solution, { mode: sub ? "sub-frac-ctx" : "add-frac-ctx",shape:(sub ? "sub-frac-ctx" : "add-frac-ctx"), a: n1, b: d1, c: n2, d: d2 });
 }, ["Des fractions avec des dénominateurs différents ont d'abord besoin d'un dénominateur commun.", "Écris les deux fractions avec le plus petit dénominateur commun, puis combine les numérateurs."]);
 
 // 4. L2, 6.1, CR 3: money with decimals, total cost or change.
@@ -493,14 +493,14 @@ E("u1-money-decimals", 1, ["6.1"], 1, "gen", function () {
     var tot = (p1 + p2 + p3) / 100;
     var promptT = "Sam achète " + set[0] + " pour " + fmtDF(p1 / 100, 2) + " $, " + set[1] + " pour " + fmtDF(p2 / 100, 2) + " $ et " + set[2] + " pour " + fmtDF(p3 / 100, 2) + " $. Quel est le coût total, en dollars ?";
     var solT = "Additionne les trois prix : \\[ \\begin{aligned} " + fmtDF(p1 / 100, 2) + " + " + fmtDF(p2 / 100, 2) + " + " + fmtDF(p3 / 100, 2) + " &= " + fmtDF(tot, 2) + " \\end{aligned} \\] Donc le coût total est <b>" + fmtDF(tot, 2) + " $</b>.";
-    return numq(promptT, u1round(tot, 2), 0.005, solT, { mode: "money-total", p1: p1, p2: p2, p3: p3 });
+    return numq(promptT, u1round(tot, 2), 0.005, solT, { mode: "money-total",shape:"money-total", p1: p1, p2: p2, p3: p3 });
   }
   var bill = pick([20, 50, 100]);
   var cost = ri(350, bill * 100 - 250);
   var change = (bill * 100 - cost) / 100;
   var promptC = "Un chandail à capuchon scolaire coûte " + fmtDF(cost / 100, 2) + " $. Priya paie avec un billet de " + bill + " $. Combien de monnaie reçoit-elle, en dollars ?";
   var solC = "Soustrais le coût du montant payé : \\[ \\begin{aligned} " + fmtDF(bill, 2) + " - " + fmtDF(cost / 100, 2) + " &= " + fmtDF(change, 2) + " \\end{aligned} \\] Donc la monnaie est <b>" + fmtDF(change, 2) + " $</b>.";
-  return numq(promptC, u1round(change, 2), 0.005, solC, { mode: "money-change", bill: bill, cost: cost });
+  return numq(promptC, u1round(change, 2), 0.005, solC, { mode: "money-change",shape:"money-change", bill: bill, cost: cost });
 }, ["Aligne les virgules décimales avant d'additionner ou de soustraire des montants d'argent.", "Travaille en dollars et en cents, avec deux décimales pour les cents."]);
 
 // 5. L2, 6.2, CR 3: order of operations without technology, MC with complete-instruction prompt.
@@ -667,14 +667,14 @@ E("u1-multistep-rational", 1, ["6.1"], 2, "gen", function () {
     var ans = u1round(start + r1 - f1 + r2, 4);
     var promptT = "À 6 h, la température à St. John's est de " + fmtD(start) + " degrés. À midi, elle monte de " + fmtD(r1) + " degrés, à 18 h elle baisse de " + fmtD(f1) + " degrés et à minuit elle monte de " + fmtD(r2) + " degrés. Détermine la température à minuit, en degrés.";
     var solT = "Applique chaque changement dans l'ordre : \\[ \\begin{aligned} " + fmtD(start) + " + " + fmtD(r1) + " - " + fmtD(f1) + " + " + fmtD(r2) + " &= " + fmtD(u1round(start + r1, 4)) + " - " + fmtD(f1) + " + " + fmtD(r2) + " \\\\ &= " + fmtD(ans) + " \\end{aligned} \\] Donc la température à minuit est <b>" + fmtD(ans) + " degrés</b>.";
-    return numq(promptT, ans, 0.01, solT, { mode: "temp-change", start: start });
+    return numq(promptT, ans, 0.01, solT, { mode: "temp-change",shape:"temp-change", start: start });
   }
   if (mode === 1) {
     var startC = ri(2000, 20000), depC = ri(500, 8000), w1C = ri(400, 6000), w2C = ri(300, 5000);
     var ansB = u1round((startC + depC - w1C - w2C) / 100, 2);
     var promptB = "Un compte bancaire commence avec " + fmtDF(startC / 100, 2) + " $. On fait un dépôt de " + fmtDF(depC / 100, 2) + " $, puis des retraits de " + fmtDF(w1C / 100, 2) + " $ et de " + fmtDF(w2C / 100, 2) + " $. Détermine le solde final, en dollars.";
     var solB = "Additionne le dépôt et soustrais les deux retraits : \\[ \\begin{aligned} " + fmtDF(startC / 100, 2) + " + " + fmtDF(depC / 100, 2) + " - " + fmtDF(w1C / 100, 2) + " - " + fmtDF(w2C / 100, 2) + " &= " + fmtDF((startC + depC) / 100, 2) + " - " + fmtDF(w1C / 100, 2) + " - " + fmtDF(w2C / 100, 2) + " \\\\ &= " + fmtDF(ansB, 2) + " \\end{aligned} \\] Donc le solde final est <b>" + fmtDF(ansB, 2) + " $</b>.";
-    return numq(promptB, ansB, 0.01, solB, { mode: "bank-balance", start: startC });
+    return numq(promptB, ansB, 0.01, solB, { mode: "bank-balance",shape:"bank-balance", start: startC });
   }
   var dens = [2, 4, 5, 8, 10];
   var dA = pick(dens), dB = pick(dens), dC = pick(dens);
@@ -682,7 +682,7 @@ E("u1-multistep-rational", 1, ["6.1"], 2, "gen", function () {
   var ansD = u1round(nA / dA + nB / dB + nC / dC, 4);
   var promptD = "Lors d'une randonnée de trois jours, un groupe marche " + u1frac(nA, dA) + " km le jour 1, " + u1frac(nB, dB) + " km le jour 2 et " + u1frac(nC, dC) + " km le jour 3. Détermine la distance totale marchée, en kilomètres, sous forme décimale.";
   var solD = "Additionne les trois distances sous forme décimale : \\[ \\begin{aligned} " + FR(nA, dA) + " + " + FR(nB, dB) + " + " + FR(nC, dC) + " &= " + fmtD(u1round(nA / dA, 4), 3) + " + " + fmtD(u1round(nB / dB, 4), 3) + " + " + fmtD(u1round(nC / dC, 4), 3) + " \\\\ &= " + fmtD(ansD, 3) + " \\end{aligned} \\] Donc la distance totale est <b>" + fmtD(ansD, 3) + " km</b>.";
-  return numq(promptD, ansD, 0.01, solD, { mode: "distance-3day", a: nA, b: nB, c: nC });
+  return numq(promptD, ansD, 0.01, solD, { mode: "distance-3day",shape:"distance-3day", a: nA, b: nB, c: nC });
 }, ["Divise le problème en un changement ou une partie à la fois, dans l'ordre.", "Pars de la valeur de départ et applique chaque étape avant de passer à la suivante."]);
 
 /* Bimodal build additions (Nov 19, 2026): selected-response entries for the thinnest Unit 1 indicators in the SR pool (6.1 has no SR entry and 6.3 has one). SME-flagged for the specialist pass. */
@@ -784,7 +784,7 @@ E("u2-sqrt-perfect", 2, ["6.9"], 1, "gen", function(){
     var opts=ds.map(function(d){return {t:String(d), fb:fmtD(d)+" au carré donne "+fmtD(d*d)+", pas "+n+" : essaie une autre valeur."};});
     var q = mcq("Que vaut \\(\\sqrt{"+n+"}\\) ?", {t:String(r), fb:"Oui : "+r+" fois "+r+" égale "+n+"."}, opts,
       "\\("+r+" \\times "+r+" = "+n+"\\), donc \\(\\sqrt{"+n+"} = "+r+"\\). La racine carrée est <b>"+r+"</b>.",
-      {mode:"whole", n:n});
+      {mode:"whole",shape:"whole", n:n});
     q.figure = solSquare(String(n), "?", "Carré avec l'aire étiquetée et le côté inconnu");
     return q;
   }
@@ -794,7 +794,7 @@ E("u2-sqrt-perfect", 2, ["6.9"], 1, "gen", function(){
     var dopts=dc.map(function(d){return {t:fmtD(d), fb:fmtD(d)+" au carré donne "+fmtD(u2r2(d*d))+", pas "+fmtD(nd)+"."};});
     var q = mcq("Que vaut \\(\\sqrt{"+fmtD(nd)+"}\\) ?", {t:fmtD(rd), fb:"Oui : "+fmtD(rd)+" fois "+fmtD(rd)+" égale "+fmtD(nd)+"."}, dopts,
       "\\("+fmtD(rd)+" \\times "+fmtD(rd)+" = "+fmtD(nd)+"\\), donc \\(\\sqrt{"+fmtD(nd)+"} = "+fmtD(rd)+"\\). La racine carrée est <b>"+fmtD(rd)+"</b>.",
-      {mode:"decimal", n:nd});
+      {mode:"decimal",shape:"decimal", n:nd});
     q.figure = solSquare(fmtD(nd), "?", "Carré avec l'aire étiquetée et le côté inconnu");
     return q;
   }
@@ -805,7 +805,7 @@ E("u2-sqrt-perfect", 2, ["6.9"], 1, "gen", function(){
   for(var fi=0;fi<fcands.length&&fopts.length<3;fi++){var fa=fcands[fi][0],fb2=fcands[fi][1],fg=u2gcd(fa,fb2),fk=(fa/fg)+"/"+(fb2/fg);if(fa<1||fb2<2||fseen[fk])continue;fseen[fk]=1;fopts.push({t:"\\("+FR(fa,fb2)+"\\)", fb:fcands[fi][2]});}
   var qq = mcq("Que vaut \\(\\sqrt{"+FR(p*p,q*q)+"}\\) ?", {t:"\\("+FR(p,q)+"\\)", fb:"Oui : les deux parties au carré donnent les parties montrées."}, fopts,
     "Le numérateur "+(p*p)+" est "+p+" au carré, et le dénominateur "+(q*q)+" est "+q+" au carré. \\[ \\sqrt{"+FR(p*p,q*q)+"} = "+FR(p,q)+" \\] La racine carrée est <b>\\("+FR(p,q)+"\\)</b>.",
-    {mode:"fraction", p:p, q:q});
+    {mode:"fraction",shape:"fraction", p:p, q:q});
   qq.figure = solSquare((p*p)+"/"+(q*q), "?", "Carré avec l'aire étiquetée et le côté inconnu");
   return qq;
 }, ["Pense au nombre qui, multiplié par lui-même, donne la valeur sous le signe de racine.", "Essaie les petits carrés dans l'ordre jusqu'à ce qu'un d'eux donne exactement le nombre montré."]);
@@ -818,7 +818,7 @@ E("u2-square-from-root", 2, ["6.11"], 1, "gen", function(){
     var opts=ds.map(function(d){return {t:String(d), fb:"Cette valeur ne vient pas de "+r+" au carré : essaie "+r+" fois "+r+"."};});
     var q = mcq("Un nombre positif a pour racine carrée "+r+". Quel est ce nombre ?", {t:String(n), fb:"Oui : mettre la racine au carré redonne le nombre."}, opts,
       "Mettre au carré défait une racine carrée : \\[ "+r+"^{2} = "+r+" \\times "+r+" = "+n+" \\] Le nombre est <b>"+n+"</b>.",
-      {mode:"whole", r:r});
+      {mode:"whole",shape:"whole", r:r});
     q.figure = solSquare("?", String(r), "Carré avec le côté étiqueté et l'aire inconnue");
     return q;
   }
@@ -828,7 +828,7 @@ E("u2-square-from-root", 2, ["6.11"], 1, "gen", function(){
     var dopts=fmtPairDsD(fmtD(nd), dc.map(function(d){return {v:d, fb:"Ce n'est pas "+fmtD(rd)+" fois "+fmtD(rd)+" : mets la racine elle-même au carré."};}));
     var q = mcq("Un nombre positif a pour racine carrée "+fmtD(rd)+". Quel est ce nombre ?", {t:fmtD(nd), fb:"Oui : "+fmtD(rd)+" au carré égale "+fmtD(nd)+"."}, dopts,
       "Mettre au carré défait une racine carrée : \\[ "+fmtD(rd)+"^{2} = "+fmtD(rd)+" \\times "+fmtD(rd)+" = "+fmtD(nd)+" \\] Le nombre est <b>"+fmtD(nd)+"</b>.",
-      {mode:"decimal", r:rd});
+      {mode:"decimal",shape:"decimal", r:rd});
     q.figure = solSquare("?", fmtD(rd), "Carré avec le côté étiqueté et l'aire inconnue");
     return q;
   }
@@ -839,7 +839,7 @@ E("u2-square-from-root", 2, ["6.11"], 1, "gen", function(){
              {t:"\\("+FR(p*p,q*q+q)+"\\)", fb:"Mets la partie du bas au carré : ne l'additionne pas à elle-même."}];
   var qq = mcq("Un nombre positif a pour racine carrée \\("+FR(p,q)+"\\) . Quel est ce nombre ?", {t:"\\("+FR(p*p,q*q)+"\\)", fb:"Oui : mets le haut et le bas au carré séparément."}, fopts,
     "Mets le haut et le bas au carré : \\[ \\left("+FR(p,q)+"\\right)^{2} = "+FR(p*p,q*q)+" \\] Le nombre est <b>\\("+FR(p*p,q*q)+"\\)</b>.",
-    {mode:"fraction", p:p, q:q});
+    {mode:"fraction",shape:"fraction", p:p, q:q});
   qq.figure = solSquare("?", p+"/"+q, "Carré avec le côté étiqueté et l'aire inconnue");
   return qq;
 }, ["Mettre au carré et prendre la racine carrée se défont l'un l'autre, donc mets la racine donnée au carré.", "Multiplie la racine par elle-même, en mettant le haut et le bas au carré séparément pour une fraction."]);
@@ -881,14 +881,14 @@ E("u2-estimate-between", 2, ["6.5"], 1, "gen", function(){
     var opts=pairs.slice(1).map(function(pr){return {t:pr[0]+" et "+pr[1], fb:"Mets les deux nombres au carré : "+n+" ne se trouve pas entre leurs carrés."};});
     return mcq("Entre quels deux nombres entiers se trouve la racine carrée de "+n+" ?", {t:k+" et "+(k+1), fb:"Oui : "+n+" se trouve entre "+(k*k)+" et "+((k+1)*(k+1))+"."}, opts,
       "\\("+k+"^{2} = "+(k*k)+"\\) et \\("+(k+1)+"^{2} = "+((k+1)*(k+1))+"\\), et "+n+" se trouve entre eux. Donc \\(\\sqrt{"+n+"}\\) se trouve entre <b>"+k+" et "+(k+1)+"</b>.",
-      {mode:"between", n:n});
+      {mode:"between",shape:"between", n:n});
   }
   var c=((n-k*k)<((k+1)*(k+1)-n))?k:k+1;
   var ds=u2d3(c,[c+1,c-1,c+2,c-2]);
   var opts2=ds.map(function(d){return {t:String(d), fb:"Mets-le au carré : "+(d*d)+" est plus loin de "+n+" que le meilleur choix."};});
   return mcq("Quel nombre entier est le plus proche de \\(\\sqrt{"+n+"}\\) ?", {t:String(c), fb:"Oui : "+(c*c)+" est le carré le plus proche de "+n+"."}, opts2,
     "\\("+k+"^{2} = "+(k*k)+"\\) et \\("+(k+1)+"^{2} = "+((k+1)*(k+1))+"\\). Le nombre "+n+" est plus proche de "+(c*c)+", donc le nombre entier le plus proche est <b>"+c+"</b>.",
-    {mode:"closest", n:n});
+    {mode:"closest",shape:"closest", n:n});
 }, ["Trouve les carrés parfaits juste en dessous et juste au-dessus du nombre.", "Mets au carré les nombres entiers près de la racine et vois quels carrés encadrent le nombre."]);
 
 E("u2-calc-root", 2, ["6.6"], 1, "gen", function(){
@@ -994,7 +994,7 @@ E("u2-sa-tri-context", 2, ["9.2"], 2, "gen", function(){
     var sat=a*b+(a+c)*L;
     var q = numq("Une tente adossée a la forme d'un prisme droit à base triangulaire. Chaque extrémité triangulaire a un côté vertical de "+a+" cm, une base de "+b+" cm et un côté incliné de "+c+" cm, et la tente mesure "+L+" cm de long. La face rectangulaire au sol, "+b+" cm sur "+L+" cm, n'a pas de matériau. Trouve l'aire de matériau nécessaire, en centimètres carrés.", sat, 0.01,
       "Compte deux extrémités triangulaires et les deux rectangles couverts, sans la face au sol. Chaque extrémité triangulaire a une aire de "+fmtD(a*b/2)+", et les rectangles couverts ont des aires de "+fmtD(a*L)+" et "+fmtD(c*L)+" : \\[ \\begin{aligned} SA &= 2("+fmtD(a*b/2)+") + "+fmtD(a*L)+" + "+fmtD(c*L)+" \\\\ &= "+fmtD(sat)+" \\end{aligned} \\] L'aire de matériau nécessaire est <b>"+fmtD(sat)+" cm\\(^{2}\\)</b>.",
-      {mode:"tent-no-floor", a:a, b:b, c:c, L:L});
+      {mode:"tent-no-floor",shape:"tent no floor", a:a, b:b, c:c, L:L});
     q.figure = solTriPrism(a, b, c, L, fmtD(a) + " cm", fmtD(b) + " cm", fmtD(c) + " cm", fmtD(L) + " cm", "Tente en prisme triangulaire avec des dimensions étiquetées");
     return q;
   }
@@ -1002,13 +1002,13 @@ E("u2-sa-tri-context", 2, ["9.2"], 2, "gen", function(){
   if(mode==="ramp"){
     var q = numq("Une rampe d'exposition a la forme d'un prisme droit à base triangulaire et est couverte sur toutes ses faces. Chaque extrémité triangulaire a des côtés de "+a+" cm, "+b+" cm et "+c+" cm, qui forment un triangle rectangle, et la rampe mesure "+L+" cm de long. Trouve l'aire de la surface de la rampe, en centimètres carrés.", sa, 0.01,
       "Deux extrémités triangulaires plus trois rectangles le long de la longueur. Chaque extrémité triangulaire a une aire de "+fmtD(a*b/2)+", et les trois rectangles ont des aires de "+fmtD(a*L)+", "+fmtD(b*L)+" et "+fmtD(c*L)+" : \\[ \\begin{aligned} SA &= 2("+fmtD(a*b/2)+") + "+fmtD(a*L)+" + "+fmtD(b*L)+" + "+fmtD(c*L)+" \\\\ &= "+fmtD(sa)+" \\end{aligned} \\] L'aire de la surface est <b>"+fmtD(sa)+" cm\\(^{2}\\)</b>.",
-      {mode:"ramp", a:a, b:b, c:c, L:L});
+      {mode:"ramp",shape:"closed prism", a:a, b:b, c:c, L:L});
     q.figure = solTriPrism(a, b, c, L, fmtD(a) + " cm", fmtD(b) + " cm", fmtD(c) + " cm", fmtD(L) + " cm", "Rampe en prisme triangulaire avec des dimensions étiquetées");
     return q;
   }
   var q = numq("Une boîte de barre de chocolat a la forme d'un prisme droit à base triangulaire, fermée sur toutes ses faces. Chaque extrémité triangulaire a des côtés de "+a+" cm, "+b+" cm et "+c+" cm, qui forment un triangle rectangle, et la boîte mesure "+L+" cm de long. Trouve l'aire de la surface de la boîte, en centimètres carrés.", sa, 0.01,
     "Deux extrémités triangulaires plus trois rectangles le long de la longueur. Chaque extrémité triangulaire a une aire de "+fmtD(a*b/2)+", et les trois rectangles ont des aires de "+fmtD(a*L)+", "+fmtD(b*L)+" et "+fmtD(c*L)+" : \\[ \\begin{aligned} SA &= 2("+fmtD(a*b/2)+") + "+fmtD(a*L)+" + "+fmtD(b*L)+" + "+fmtD(c*L)+" \\\\ &= "+fmtD(sa)+" \\end{aligned} \\] L'aire de la surface est <b>"+fmtD(sa)+" cm\\(^{2}\\)</b>.",
-    {mode:"bar-box", a:a, b:b, c:c, L:L});
+    {mode:"bar-box",shape:"closed prism", a:a, b:b, c:c, L:L});
     q.figure = solTriPrism(a, b, c, L, fmtD(a) + " cm", fmtD(b) + " cm", fmtD(c) + " cm", fmtD(L) + " cm", "Boîte en prisme triangulaire avec des dimensions étiquetées");
     return q;
 }, ["Dessine le prisme et étiquette chaque face avant de calculer.", "Trouve d'abord les deux extrémités triangulaires, puis additionne les rectangles le long de la longueur."]);
@@ -1053,7 +1053,7 @@ E("u2-sa-problem", 2, ["9.3"], 2, "gen", function(){
     var cans=Math.ceil(sa/cover-0.0000001);
     var q = numq("Un réservoir en forme de prisme droit à base rectangulaire mesure "+fmtD(l)+" m de long, "+fmtD(w)+" m de large et "+fmtD(h)+" m de haut. On le peint à l'extérieur, sur toutes ses faces. Un pot de peinture couvre "+cover+" mètres carrés. Combien de pots de peinture faut-il ?", cans, 0.01,
       "Trouve d'abord l'aire de la surface : les trois faces du réservoir ont des aires de "+fmtD(l*w)+", "+fmtD(l*h)+" et "+fmtD(w*h)+", et chaque face a une face opposée identique : \\[ \\begin{aligned} SA &= 2("+fmtD(l*w)+") + 2("+fmtD(l*h)+") + 2("+fmtD(w*h)+") \\\\ &= "+fmtD(sa)+" \\end{aligned} \\] Alors \\("+fmtD(sa)+" \\div "+cover+" \\approx "+fmtD(u2r2(sa/cover))+"\\), donc un pot partiel ne suffit pas. Le nombre de pots nécessaire est <b>"+cans+"</b>.",
-      {mode:"paint-cans", l:l, w:w, h:h, cover:cover});
+      {mode:"paint-cans",shape:"paint-cans", l:l, w:w, h:h, cover:cover});
     q.figure = solRectPrism(l, w, h, fmtD(l) + " m", fmtD(w) + " m", fmtD(h) + " m", "Réservoir en prisme rectangulaire avec des dimensions étiquetées");
     return q;
   }
@@ -1063,7 +1063,7 @@ E("u2-sa-problem", 2, ["9.3"], 2, "gen", function(){
   var cost=u2r2(sa2*price);
   var q = numq("Une boîte-cadeau en forme de prisme droit à base rectangulaire mesure "+fmtD(l2)+" m de long, "+fmtD(w2)+" m de large et "+fmtD(h2)+" m de haut. Elle est couverte sur toutes ses faces d'un tissu qui coûte "+price+" $ par mètre carré. Quel est le coût total du tissu, en dollars, au cent près ?", cost, 0.05,
     "Trouve d'abord l'aire de la surface : les trois faces de la boîte ont des aires de "+fmtD(u2r2(l2*w2))+", "+fmtD(u2r2(l2*h2))+" et "+fmtD(u2r2(w2*h2))+", et chaque face a une face opposée identique : \\[ \\begin{aligned} SA &= 2("+fmtD(u2r2(l2*w2))+") + 2("+fmtD(u2r2(l2*h2))+") + 2("+fmtD(u2r2(w2*h2))+") \\\\ &= "+fmtD(u2r2(sa2))+" \\end{aligned} \\] Alors \\("+fmtD(u2r2(sa2))+" \\times "+price+" = "+fmtDF(cost, 2)+"\\). Le coût total est <b>"+fmtDF(cost, 2)+" $</b>.",
-    {mode:"fabric-cost", l:l2, w:w2, h:h2, price:price});
+    {mode:"fabric-cost",shape:"fabric-cost", l:l2, w:w2, h:h2, price:price});
     q.figure = solRectPrism(l2, w2, h2, fmtD(l2) + " m", fmtD(w2) + " m", fmtD(h2) + " m", "Boîte en prisme rectangulaire avec des dimensions étiquetées");
     return q;
 }, ["Calcule l'aire de la surface avant d'utiliser la couverture ou le prix.", "Divise l'aire de la surface par la couverture par pot, ou multiplie-la par le prix par mètre carré."]);
@@ -1338,7 +1338,7 @@ E("u3-interchanged-base-exponent", 3, ["3.4", "3.5"], 1, "gen", function () {
         { t: "\\(" + b + "^{" + b + "}\\)", fb: "Cela change l'exposant pour qu'il égale la base." }
       ],
       "Développe chaque puissance : \\[ \\begin{aligned} " + a + "^{" + b + "} &= " + fmtD(va) + " \\\\ " + b + "^{" + a + "} &= " + fmtD(vb) + " \\end{aligned} \\] En comparant les valeurs, la plus grande puissance est <b>" + greater + "</b>.",
-      { mode: "which-greater", a: a, b: b });
+      { mode: "which-greater",shape:"which-greater", a: a, b: b });
   }
   if (mode === "difference") {
     var diff = Math.abs(va - vb);
@@ -1352,7 +1352,7 @@ E("u3-interchanged-base-exponent", 3, ["3.4", "3.5"], 1, "gen", function () {
     return mcq("Quelle est la différence entre \\(" + a + "^{" + b + "}\\) et \\(" + b + "^{" + a + "}\\) ?",
       { t: fmtD(diff), fb: "Exact. Tu as trouvé les deux valeurs et tu les as soustraites." }, ds,
       "Trouve d'abord chaque valeur : \\[ \\begin{aligned} " + a + "^{" + b + "} &= " + fmtD(va) + " \\\\ " + b + "^{" + a + "} &= " + fmtD(vb) + " \\end{aligned} \\] La différence est \\(" + fmtD(Math.max(va, vb)) + "-" + fmtD(Math.min(va, vb)) + "=" + fmtD(diff) + "\\). Donc la différence est <b>" + fmtD(diff) + "</b>.",
-      { mode: "difference-interchanged", a: a, b: b });
+      { mode: "difference-interchanged",shape:"difference-interchanged", a: a, b: b });
   }
   var isA = (mode === "evalA");
   var base = isA ? a : b, exp = isA ? b : a, val = isA ? va : vb;
@@ -1366,7 +1366,7 @@ E("u3-interchanged-base-exponent", 3, ["3.4", "3.5"], 1, "gen", function () {
   return mcq("Quelle est la valeur de \\(" + base + "^{" + exp + "}\\) ?",
     { t: fmtD(val), fb: "Exact. La base se répète autant de fois que l'exposant l'indique." }, ds2,
     "La base \\(" + base + "\\) se répète \\(" + exp + "\\) fois : \\[ \\begin{aligned} " + base + "^{" + exp + "} &= " + fmtD(val) + " \\end{aligned} \\] Donc la valeur est <b>" + fmtD(val) + "</b>.",
-    { mode: "evaluate-interchanged", base: base, exp: exp });
+    { mode: "evaluate-interchanged",shape:"evaluate-interchanged", base: base, exp: exp });
 }, ["Développe les deux puissances en multiplication répétée avant de comparer ou de soustraire.", "Écris la première puissance au complet, en multipliant la base par elle-même."]);
 
 E("u3-parentheses-sign", 3, ["3.8"], 1, "gen", function () {
@@ -1389,7 +1389,7 @@ E("u3-parentheses-sign", 3, ["3.8"], 1, "gen", function () {
   return mcq("Calcule \\(" + shown + "\\).",
     { t: fmtD(val), fb: "Exact. Tu as bien tenu compte des parenthèses et du signe." }, ds,
     explain + " \\[ \\begin{aligned} " + shown + " &= " + fmtD(val) + " \\end{aligned} \\] Donc la valeur est <b>" + fmtD(val) + "</b>.",
-    { mode: "parentheses-" + form, b: b, e: e });
+    { mode: "parentheses-" + form,shape:("parentheses-" + form), b: b, e: e });
 }, ["Regarde ce que les parenthèses couvrent. Cela te dit quelle est la base.", "Calcule d'abord la partie avec la puissance, puis applique le signe donné par les parenthèses."]);
 
 E("u3-zero-exponent", 3, ["3.9"], 1, "gen", function () {
@@ -1404,7 +1404,7 @@ E("u3-zero-exponent", 3, ["3.9"], 1, "gen", function () {
     return mcq("Une régularité montre \\(" + a + "^{3}=" + fmtD(Math.pow(a, 3)) + "\\), \\(" + a + "^{2}=" + fmtD(Math.pow(a, 2)) + "\\) et \\(" + a + "^{1}=" + fmtD(a) + "\\). Chaque étape divise par \\(" + a + "\\). Que vaut \\(" + a + "^{0}\\) ?",
       { t: "1", fb: "Exact. Diviser une fois de plus par la base donne un." }, ds,
       "Chaque étape vers le bas divise par \\(" + a + "\\) : \\[ \\begin{aligned} " + a + "^{1}\\div " + a + " &= " + fmtD(a) + "\\div " + a + " \\\\ &= 1 \\end{aligned} \\] Donc la valeur est <b>1</b>.",
-      { mode: "zero-pattern", a: a });
+      { mode: "zero-pattern",shape:"zero-pattern", a: a });
   }
   var aList = [];
   for (var ai = -20; ai <= 20; ai++) { if (ai !== 0 && ai !== 1 && ai !== -1) aList.push(ai); }
@@ -1420,7 +1420,7 @@ E("u3-zero-exponent", 3, ["3.9"], 1, "gen", function () {
   return mcq("Calcule \\(" + shownA + "\\).",
     { t: "1", fb: "Exact. Toute base non nulle à la puissance zéro égale un." }, ds2,
     "Une puissance d'exposant \\(0\\) avec une base non nulle égale \\(1\\) : \\[ \\begin{aligned} " + shownA + " &= 1 \\end{aligned} \\] Donc la valeur est <b>1</b>.",
-    { mode: "zero-direct", a: a2 });
+    { mode: "zero-direct",shape:"zero-direct", a: a2 });
 }, ["Pense à la régularité quand l'exposant diminue de un chaque fois.", "Divise la valeur de la puissance d'exposant 1 par la base pour arriver à la puissance d'exposant 0."]);
 
 E("u3-product-law", 3, ["3.11"], 1, "gen", function () {
@@ -1490,7 +1490,7 @@ E("u3-two-laws-evaluate", 3, ["3.12"], 1, "gen", function () {
   }
   return numq("Calcule \\(" + expr + "\\) en l'écrivant d'abord comme une seule puissance.", val, 0,
     "Applique d'abord la loi des exposants, puis calcule : \\[ \\begin{aligned} " + steps + " \\end{aligned} \\] Donc la valeur est <b>" + fmtD(val) + "</b>.",
-    { mode: "two-laws-" + mode, a: a });
+    { mode: "two-laws-" + mode,shape:("two-laws-" + mode), a: a });
 }, ["Utilise une loi des exposants pour écrire d'abord l'expression comme une seule puissance.", "Combine les exposants avec la loi qui correspond, puis calcule cette puissance."]);
 
 // Solution display fix Nov 29, 2026 (quotDec mode only): the squared value printed with fmtD's default 2 decimals, so exact values showed rounded (1,75^2 = 3,0625 shown as 3,06 against the key 3,0625). dval now prints at 4 decimals; every dealt dv has at most 2 decimals, so its square has at most 4 and the display is exact on every deal. Key unchanged. (Mirror of the math-9 fix.)
@@ -1501,7 +1501,7 @@ E("u3-power-of-product-quotient", 3, ["3.12"], 1, "gen", function () {
     var val = Math.pow(a * b, n);
     return numq("Calcule \\((" + a + "\\times " + b + ")^{" + n + "}\\).", val, 0,
       "Calcule d'abord la valeur entre parenthèses, puis applique la puissance : \\[ \\begin{aligned} (" + a + "\\times " + b + ")^{" + n + "} &= " + fmtD(a * b) + "^{" + n + "} \\\\ &= " + fmtD(val) + " \\end{aligned} \\] Donc la valeur est <b>" + fmtD(val) + "</b>.",
-      { mode: "power-of-product", a: a, b: b, n: n });
+      { mode: "power-of-product",shape:"power of product", a: a, b: b, n: n });
   }
   if (mode === "quotInt") {
     var pairs = [[6, 2], [6, 3], [8, 2], [8, 4], [9, 3], [10, 2], [10, 5], [12, 3], [12, 4], [15, 3], [15, 5], [20, 4]];
@@ -1509,13 +1509,13 @@ E("u3-power-of-product-quotient", 3, ["3.12"], 1, "gen", function () {
     var val2 = Math.pow(q, n2);
     return numq("Calcule \\((" + pr[0] + "\\div " + pr[1] + ")^{" + n2 + "}\\).", val2, 0,
       "Calcule d'abord la valeur entre parenthèses, puis applique la puissance : \\[ \\begin{aligned} (" + pr[0] + "\\div " + pr[1] + ")^{" + n2 + "} &= " + fmtD(q) + "^{" + n2 + "} \\\\ &= " + fmtD(val2) + " \\end{aligned} \\] Donc la valeur est <b>" + fmtD(val2) + "</b>.",
-      { mode: "power-of-quotient-int", a: pr[0], b: pr[1], n: n2 });
+      { mode: "power-of-quotient-int",shape:"power of quotient", a: pr[0], b: pr[1], n: n2 });
   }
   var dpairs = [[3, 2], [5, 2], [7, 2], [9, 2], [5, 4], [3, 4], [7, 4], [9, 4], [6, 4], [10, 4]];
   var dp = pick(dpairs), dv = dp[0] / dp[1], dval = dv * dv;
   return numq("Calcule \\((" + dp[0] + "\\div " + dp[1] + ")^{2}\\). Donne ta réponse comme nombre décimal.", dval, 0.01,
     "Calcule d'abord la valeur entre parenthèses, puis mets-la au carré : \\[ \\begin{aligned} (" + dp[0] + "\\div " + dp[1] + ")^{2} &= " + fmtD(dv) + "^{2} \\\\ &= " + fmtD(dval, 4) + " \\end{aligned} \\] Donc la valeur est <b>" + fmtD(dval, 4) + "</b>.",
-    { mode: "power-of-quotient-dec", a: dp[0], b: dp[1], n: 2 });
+    { mode: "power-of-quotient-dec",shape:"power of quotient", a: dp[0], b: dp[1], n: 2 });
 }, ["Commence par la valeur entre parenthèses.", "Calcule entre les parenthèses, puis applique la puissance extérieure à cette valeur."]);
 
 E("u3-sum-of-powers", 3, ["3.13"], 1, "gen", function () {
@@ -1603,7 +1603,7 @@ E("u3-three-laws-evaluate", 3, ["3.12"], 2, "gen", function () {
     if (Math.abs(val) > 90000) { f = 1; v2 = b; val = v1 * v2; }
     return numq("Calcule \\((-" + b + ")^{" + e + "}\\times " + b + "^{" + f + "}\\).", val, 0,
       "Calcule d'abord chaque puissance, en surveillant les parenthèses pour le signe : \\[ \\begin{aligned} (-" + b + ")^{" + e + "}\\times " + b + "^{" + f + "} &= " + fmtD(v1) + "\\times " + fmtD(v2) + " \\\\ &= " + fmtD(val) + " \\end{aligned} \\] Donc la valeur est <b>" + fmtD(val) + "</b>.",
-      { mode: "three-laws-negbase", b: b, e: e, f: f });
+      { mode: "three-laws-negbase",shape:"three-laws-negbase", b: b, e: e, f: f });
   }
   var tuples = [];
   for (var a = 2; a <= 5; a++) for (var m = 2; m <= 3; m++) for (var n = 2; n <= 3; n++) for (var p = 1; p <= 3; p++) {
@@ -1615,7 +1615,7 @@ E("u3-three-laws-evaluate", 3, ["3.12"], 2, "gen", function () {
   var val2 = Math.pow(a2, tot2);
   return numq("Calcule \\(((" + a2 + "^{" + m2 + "})^{" + n2 + "}\\times " + a2 + "^{" + p2 + "})\\div " + a2 + "\\).", val2, 0,
     "Applique les lois une à la fois : \\[ \\begin{aligned} ((" + a2 + "^{" + m2 + "})^{" + n2 + "}\\times " + a2 + "^{" + p2 + "})\\div " + a2 + " &= " + a2 + "^{" + tot2 + "} \\\\ &= " + fmtD(val2) + " \\end{aligned} \\] Donc la valeur est <b>" + fmtD(val2) + "</b>.",
-    { mode: "three-laws-chain", a: a2, m: m2, n: n2, p: p2 });
+    { mode: "three-laws-chain",shape:"three-laws-chain", a: a2, m: m2, n: n2, p: p2 });
 }, ["Travaille avec les lois dans un ordre logique, une loi à la fois.", "Commence par la puissance d'une puissance entre parenthèses."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. 3.13 and 3.14 name determining the sum and the difference of two powers and recording the process; the stem also names the first step outright.
@@ -1858,7 +1858,7 @@ E("u4-addsub-xy", 4, ["8.11"], 2, "gen", function(){
       var sol="Combine chaque sorte de terme séparément : le résultat est <b>"+corr+"</b>.";
       if(sub){sol="Change chaque signe dans le deuxième polynôme, puis combine chaque sorte de terme séparément : \\[ \\begin{aligned} ("+u4pxy(x1,y1,k1)+")-("+u4pxy(x2,y2,k2)+") &= ("+u4pxy(x1,y1,k1)+")+("+u4pxy(-x2,-y2,-k2)+") \\\\ &= "+u4pxy(sx,sy,sk)+" \\end{aligned} \\] La différence est donc <b>"+corr+"</b>.";}
       else{sol="Regroupe les termes semblables : \\[ \\begin{aligned} ("+u4pxy(x1,y1,k1)+")+("+u4pxy(x2,y2,k2)+") &= ("+u4expr([[x1,"x"],[x2,"x"]])+")+("+u4expr([[y1,"y"],[y2,"y"]])+")+("+u4expr([[k1,""],[k2,""]])+") \\\\ &= "+u4pxy(sx,sy,sk)+" \\end{aligned} \\] La somme est donc <b>"+corr+"</b>.";}
-      return mcq((sub?"Soustrais : \\((":"Additionne : \\((")+u4pxy(x1,y1,k1)+")"+op+"("+u4pxy(x2,y2,k2)+")\\)",{t:corr,fb:"Exact : les termes en x, les termes en y et les constantes sont traités séparément."},ds,sol,{mode:sub?"xy-sub":"xy-add",x1:x1,y1:y1,k1:k1,x2:x2,y2:y2,k2:k2});
+      return mcq((sub?"Soustrais : \\((":"Additionne : \\((")+u4pxy(x1,y1,k1)+")"+op+"("+u4pxy(x2,y2,k2)+")\\)",{t:corr,fb:"Exact : les termes en x, les termes en y et les constantes sont traités séparément."},ds,sol,{mode:sub?"xy-sub":"xy-add",shape:(sub?"xy-sub":"xy-add"),x1:x1,y1:y1,k1:k1,x2:x2,y2:y2,k2:k2});
     }else{
       var a=u4nz(-5,5),b=u4nz(-8,8),c=u4nz(-8,8);
       var d=ri(-5,5),e=-u4nz(2,8),f=-u4nz(2,8);
@@ -1867,10 +1867,10 @@ E("u4-addsub-xy", 4, ["8.11"], 2, "gen", function(){
       var ds2=[{t:u4m(sa,b+e,sc),fb:"Soustraire un terme en x négatif ajoute sa valeur ; l'étape du changement de signe a été manquée."},{t:u4m(sa,sb,c+f),fb:"Soustraire une constante négative ajoute sa valeur ; l'étape du changement de signe a été manquée."},{t:u4m(a+d,sb,sc),fb:"Les termes en x carré ont été additionnés ; c'est une soustraction."}];
       if(!u4ok(corr2,ds2))continue;
       var sol2="Change chaque signe dans le deuxième polynôme, puis additionne : \\[ \\begin{aligned} ("+u4p(a,b,c)+")-("+u4p(d,e,f)+") &= ("+u4p(a,b,c)+")+("+u4p(-d,-e,-f)+") \\\\ &= "+u4p(sa,sb,sc)+" \\end{aligned} \\] La différence est donc <b>"+corr2+"</b>.";
-      return mcq("Soustrais : \\(("+u4p(a,b,c)+")-("+u4p(d,e,f)+")\\)",{t:corr2,fb:"Exact : soustraire un terme négatif ajoute sa valeur."},ds2,sol2,{mode:"sub-neg",a:a,b:b,c:c,d:d,e:e,f:f});
+      return mcq("Soustrais : \\(("+u4p(a,b,c)+")-("+u4p(d,e,f)+")\\)",{t:corr2,fb:"Exact : soustraire un terme négatif ajoute sa valeur."},ds2,sol2,{mode:"sub-neg",shape:"sub-neg",a:a,b:b,c:c,d:d,e:e,f:f});
     }
   }
-  return mcq("Additionne : \\((2x+3y)+(x-2y)\\)",{t:u4mxy(3,1,0),fb:"Exact : les termes en x, les termes en y et les constantes sont traités séparément."},[{t:u4mxy(3,5,0),fb:"Les coefficients de y ont été traités avec le mauvais signe."},{t:u4mxy(4,1,0),fb:"Cela combine les termes en x et en y, qui sont non semblables."},{t:u4mxy(2,1,0),fb:"Les coefficients de x n'ont pas été additionnés."}],"La combinaison des termes semblables donne <b>"+u4mxy(3,1,0)+"</b>.",{mode:"xy-add"});
+  return mcq("Additionne : \\((2x+3y)+(x-2y)\\)",{t:u4mxy(3,1,0),fb:"Exact : les termes en x, les termes en y et les constantes sont traités séparément."},[{t:u4mxy(3,5,0),fb:"Les coefficients de y ont été traités avec le mauvais signe."},{t:u4mxy(4,1,0),fb:"Cela combine les termes en x et en y, qui sont non semblables."},{t:u4mxy(2,1,0),fb:"Les coefficients de x n'ont pas été additionnés."}],"La combinaison des termes semblables donne <b>"+u4mxy(3,1,0)+"</b>.",{mode:"xy-add",shape:"xy-add"});
 }, ["Garde les termes en x, les termes en y et les constantes dans des groupes séparés ; les termes non semblables restent séparés.", "Combine d'abord les coefficients de x, puis fais la même chose pour les coefficients de y."]);
 
 E("u4-multiply-monomial", 4, ["8.8"], 1, "gen", function(){
@@ -1883,7 +1883,7 @@ E("u4-multiply-monomial", 4, ["8.8"], 1, "gen", function(){
       if(!u4ok(corr,ds))continue;
       ds=ds.slice(0,3);
       var sol="Multiplie chaque terme par \\(x\\): \\[ \\begin{aligned} x("+u4p(0,b,c)+") &= x \\cdot "+u4expr([[b,"x"]])+" + x \\cdot ("+fmtD(c)+") \\\\ &= "+u4p(b,c,0)+" \\end{aligned} \\] Le produit est donc <b>"+corr+"</b>.";
-      return mcq("Multiplie : \\(x("+u4p(0,b,c)+")\\)",{t:corr,fb:"Exact : x multiplie chaque terme et chaque puissance augmente de un."},ds,sol,{mode:"x-times-bi",b:b,c:c,cr:3});
+      return mcq("Multiplie : \\(x("+u4p(0,b,c)+")\\)",{t:corr,fb:"Exact : x multiplie chaque terme et chaque puissance augmente de un."},ds,sol,{mode:"x-times-bi",shape:"x times binomial",b:b,c:c,cr:3});
     }
     var k=pick([-5,-4,-3,-2,2,3,4,5]);
     var tri=mode===1;
@@ -1894,9 +1894,9 @@ E("u4-multiply-monomial", 4, ["8.8"], 1, "gen", function(){
     ds2=ds2.slice(0,3);
     var prts=[];if(a!==0)prts.push("("+u4expr([[k*a,"x^{2}"]])+")");prts.push("("+u4expr([[k*b2,"x"]])+")");prts.push("("+fmtD(k*c2)+")");
     var sol2="Multiplie chaque terme par \\("+fmtD(k)+"\\): \\[ \\begin{aligned} "+fmtD(k)+"("+u4p(a,b2,c2)+") &= "+prts.join("+")+" \\\\ &= "+u4p(k*a,k*b2,k*c2)+" \\end{aligned} \\] Le produit est donc <b>"+corr2+"</b>.";
-    return mcq("Multiplie : \\("+fmtD(k)+"("+u4p(a,b2,c2)+")\\)",{t:corr2,fb:"Exact : le monôme multiplie chaque terme."},ds2,sol2,{mode:tri?"const-times-tri":"const-times-bi",k:k,a:a,b:b2,c:c2,cr:3});
+    return mcq("Multiplie : \\("+fmtD(k)+"("+u4p(a,b2,c2)+")\\)",{t:corr2,fb:"Exact : le monôme multiplie chaque terme."},ds2,sol2,{mode:tri?"const-times-tri":"const-times-bi",shape:({"const-times-bi":"constant times polynomial","const-times-tri":"constant times polynomial","x-times-bi":"x times binomial"})[(tri?"const-times-tri":"const-times-bi")],k:k,a:a,b:b2,c:c2,cr:3});
   }
-  return mcq("Multiplie : \\(3(2x+5)\\)",{t:u4m(0,6,15),fb:"Exact : le monôme multiplie chaque terme."},[{t:u4m(0,6,5),fb:"La constante n'a pas été multipliée."},{t:u4m(0,5,15),fb:"Le terme en x n'a pas été multiplié."},{t:u4m(0,6,-15),fb:"Le produit de la constante a le mauvais signe."}],"La multiplication de chaque terme donne <b>"+u4m(0,6,15)+"</b>.",{mode:"const-times-bi",cr:3});
+  return mcq("Multiplie : \\(3(2x+5)\\)",{t:u4m(0,6,15),fb:"Exact : le monôme multiplie chaque terme."},[{t:u4m(0,6,5),fb:"La constante n'a pas été multipliée."},{t:u4m(0,5,15),fb:"Le terme en x n'a pas été multiplié."},{t:u4m(0,6,-15),fb:"Le produit de la constante a le mauvais signe."}],"La multiplication de chaque terme donne <b>"+u4m(0,6,15)+"</b>.",{mode:"const-times-bi",shape:"constant times polynomial",cr:3});
 }, ["Le monôme multiplie chaque terme dans les parenthèses, pas seulement le premier.", "Multiplie d'abord le monôme par le premier terme, puis par chaque terme restant."]);
 
 E("u4-divide-monomial", 4, ["8.9"], 1, "gen", function(){
@@ -1908,7 +1908,7 @@ E("u4-divide-monomial", 4, ["8.9"], 1, "gen", function(){
       if(!u4ok(corr,ds))continue;
       ds=ds.slice(0,3);
       var sol="Divise chaque terme par \\(x\\): \\[ \\begin{aligned} ("+u4p(a,b,0)+") \\div x &= "+u4expr([[a,"x^{2}"]])+" \\div x + "+u4expr([[b,"x"]])+" \\div x \\\\ &= "+u4p(0,a,b)+" \\end{aligned} \\] Le quotient est donc <b>"+corr+"</b>.";
-      return mcq("Divise : \\(("+u4p(a,b,0)+") \\div x\\)",{t:corr,fb:"Exact : chaque terme est divisé et chaque puissance baisse de un."},ds,sol,{mode:"div-x",a:a,b:b,cr:2});
+      return mcq("Divise : \\(("+u4p(a,b,0)+") \\div x\\)",{t:corr,fb:"Exact : chaque terme est divisé et chaque puissance baisse de un."},ds,sol,{mode:"div-x",shape:"div-x",a:a,b:b,cr:2});
     }
     var d=pick([-4,-3,-2,2,3,4,5]);
     var q1=ri(0,1)===1?u4nz(-5,5):0,q2=u4nz(-6,6),q3=u4nz(-6,6);
@@ -1919,9 +1919,9 @@ E("u4-divide-monomial", 4, ["8.9"], 1, "gen", function(){
     ds2=ds2.slice(0,3);
     var dparts=[];if(A!==0)dparts.push("("+u4expr([[A,"x^{2}"]])+") \\div ("+fmtD(d)+")");dparts.push("("+u4expr([[B,"x"]])+") \\div ("+fmtD(d)+")");dparts.push("("+fmtD(C)+") \\div ("+fmtD(d)+")");
     var sol2="Divise chaque terme par \\("+fmtD(d)+"\\): \\[ \\begin{aligned} ("+u4p(A,B,C)+") \\div ("+fmtD(d)+") &= "+dparts.join(" + ")+" \\\\ &= "+u4p(q1,q2,q3)+" \\end{aligned} \\] Le quotient est donc <b>"+corr2+"</b>.";
-    return mcq("Divise : \\(("+u4p(A,B,C)+") \\div ("+fmtD(d)+")\\)",{t:corr2,fb:"Exact : chaque terme est divisé par le monôme."},ds2,sol2,{mode:"div-const",d:d,q1:q1,q2:q2,q3:q3,cr:2});
+    return mcq("Divise : \\(("+u4p(A,B,C)+") \\div ("+fmtD(d)+")\\)",{t:corr2,fb:"Exact : chaque terme est divisé par le monôme."},ds2,sol2,{mode:"div-const",shape:"div-const",d:d,q1:q1,q2:q2,q3:q3,cr:2});
   }
-  return mcq("Divise : \\((6x+9) \\div 3\\)",{t:u4m(0,2,3),fb:"Exact : chaque terme est divisé par le monôme."},[{t:u4m(0,2,9),fb:"La constante n'a pas été divisée."},{t:u4m(0,3,6),fb:"Cela soustrait le diviseur de chaque coefficient."},{t:u4m(0,2,-3),fb:"Le quotient de la constante a le mauvais signe."}],"La division de chaque terme donne <b>"+u4m(0,2,3)+"</b>.",{mode:"div-const",cr:2});
+  return mcq("Divise : \\((6x+9) \\div 3\\)",{t:u4m(0,2,3),fb:"Exact : chaque terme est divisé par le monôme."},[{t:u4m(0,2,9),fb:"La constante n'a pas été divisée."},{t:u4m(0,3,6),fb:"Cela soustrait le diviseur de chaque coefficient."},{t:u4m(0,2,-3),fb:"Le quotient de la constante a le mauvais signe."}],"La division de chaque terme donne <b>"+u4m(0,2,3)+"</b>.",{mode:"div-const",shape:"div-const",cr:2});
 }, ["Chaque terme du polynôme est divisé par le monôme, un terme à la fois.", "Divise d'abord le premier terme, puis divise chaque terme restant par le même monôme."]);
 
 E("u4-mult-div-mixed", 4, ["8.12"], 1, "gen", function(){
@@ -1933,7 +1933,7 @@ E("u4-mult-div-mixed", 4, ["8.12"], 1, "gen", function(){
       var ds=[{t:u4m(0,k*b,c),fb:"La constante n'a pas été multipliée ; le monôme multiplie chaque terme."},{t:u4m(0,b,k*c),fb:"Le terme en x n'a pas été multiplié ; le monôme multiplie chaque terme."},{t:u4m(0,k*b,-k*c),fb:"Le produit de la constante a le mauvais signe."}];
       if(!u4ok(corr,ds))continue;
       var sol="Multiplie chaque terme par \\("+fmtD(k)+"\\): le produit est <b>"+corr+"</b>.";
-      return mcq("Multiplie : \\("+fmtD(k)+"("+u4p(0,b,c)+")\\)",{t:corr,fb:"Exact : le monôme multiplie chaque terme."},ds,sol,{mode:"multiply",k:k,b:b,c:c,cr:2});
+      return mcq("Multiplie : \\("+fmtD(k)+"("+u4p(0,b,c)+")\\)",{t:corr,fb:"Exact : le monôme multiplie chaque terme."},ds,sol,{mode:"multiply",shape:"multiply",k:k,b:b,c:c,cr:2});
     }else{
       var d=pick([-4,-3,-2,2,3,4,5]);
       var q2=u4nz(-6,6),q3=u4nz(-6,6);
@@ -1941,10 +1941,10 @@ E("u4-mult-div-mixed", 4, ["8.12"], 1, "gen", function(){
       var ds2=[{t:u4m(0,q2,d*q3),fb:"La constante n'a pas été divisée ; chaque terme est divisé."},{t:u4m(0,d*q2-d,q3),fb:"Une partie soustrait le diviseur ; chaque terme est divisé à la place."},{t:u4m(0,-q2,q3),fb:"Le premier terme du quotient a le mauvais signe."}];
       if(!u4ok(corr2,ds2))continue;
       var sol2="Divise chaque terme par \\("+fmtD(d)+"\\): le quotient est <b>"+corr2+"</b>.";
-      return mcq("Divise : \\(("+u4p(0,d*q2,d*q3)+") \\div ("+fmtD(d)+")\\)",{t:corr2,fb:"Exact : chaque terme est divisé par le monôme."},ds2,sol2,{mode:"divide",d:d,q2:q2,q3:q3,cr:2});
+      return mcq("Divise : \\(("+u4p(0,d*q2,d*q3)+") \\div ("+fmtD(d)+")\\)",{t:corr2,fb:"Exact : chaque terme est divisé par le monôme."},ds2,sol2,{mode:"divide",shape:"divide",d:d,q2:q2,q3:q3,cr:2});
     }
   }
-  return mcq("Multiplie : \\(2(3x+4)\\)",{t:u4m(0,6,8),fb:"Exact : le monôme multiplie chaque terme."},[{t:u4m(0,6,4),fb:"La constante n'a pas été multipliée."},{t:u4m(0,3,8),fb:"Le terme en x n'a pas été multiplié."},{t:u4m(0,6,-8),fb:"Le produit de la constante a le mauvais signe."}],"La multiplication de chaque terme donne <b>"+u4m(0,6,8)+"</b>.",{mode:"multiply",cr:2});
+  return mcq("Multiplie : \\(2(3x+4)\\)",{t:u4m(0,6,8),fb:"Exact : le monôme multiplie chaque terme."},[{t:u4m(0,6,4),fb:"La constante n'a pas été multipliée."},{t:u4m(0,3,8),fb:"Le terme en x n'a pas été multiplié."},{t:u4m(0,6,-8),fb:"Le produit de la constante a le mauvais signe."}],"La multiplication de chaque terme donne <b>"+u4m(0,6,8)+"</b>.",{mode:"multiply",shape:"multiply",cr:2});
 }, ["Décide d'abord si le monôme multiplie ou divise, puis applique-le à chaque terme.", "Applique d'abord l'opération au premier terme, puis à chaque terme restant."]);
 
 E("u4-error-step", 4, ["8.13"], 2, "gen", function(){
@@ -2010,9 +2010,9 @@ E("u4-tiles-addsub", 4, ["8.6","8.7"], 1, "gen", function(){
     if(!u4ok(corr,ds))continue;
     var prompt=sub?("Un modèle de tuiles montre "+u4tiles(a1,b1,c1)+". On enlève ensuite les tuiles de "+u4m(a2,b2,c2)+". Quelle expression montre le résultat ?"):("Un modèle de tuiles montre "+u4tiles(a1,b1,c1)+". On ajoute un deuxième groupe de tuiles, "+u4tiles(a2,b2,c2)+". Quelle expression montre le résultat ?");
     var sol=(sub?"Enlever des tuiles soustrait chaque nombre : ":"Combiner les groupes additionne chaque nombre : ")+"le résultat est <b>"+corr+"</b>.";
-    return mcq(prompt,{t:corr,fb:sub?"Exact : chaque nombre de tuiles est soustrait.":"Exact : chaque nombre de tuiles est additionné."},ds,sol,{mode:sub?"tiles-sub":"tiles-add",a1:a1,b1:b1,c1:c1,a2:a2,b2:b2,c2:c2});
+    return mcq(prompt,{t:corr,fb:sub?"Exact : chaque nombre de tuiles est soustrait.":"Exact : chaque nombre de tuiles est additionné."},ds,sol,{mode:sub?"tiles-sub":"tiles-add",shape:(sub?"tiles-sub":"tiles-add"),a1:a1,b1:b1,c1:c1,a2:a2,b2:b2,c2:c2});
   }
-  return mcq("Un modèle de tuiles montre 3 tuiles positives de x, 2 tuiles positives d'unité. On ajoute un deuxième groupe, 1 tuile positive de x et 1 tuile positive d'unité. Quelle expression montre le résultat ?",{t:u4m(0,4,3),fb:"Exact : chaque nombre de tuiles est additionné."},[{t:u4m(0,2,1),fb:"Cela soustrait le deuxième groupe."},{t:u4m(0,4,1),fb:"Les tuiles d'unité ont été soustraites au lieu d'être additionnées."},{t:u4m(0,2,3),fb:"Les tuiles de x ont été soustraites au lieu d'être additionnées."}],"L'addition des nombres donne <b>"+u4m(0,4,3)+"</b>.",{mode:"tiles-add"});
+  return mcq("Un modèle de tuiles montre 3 tuiles positives de x, 2 tuiles positives d'unité. On ajoute un deuxième groupe, 1 tuile positive de x et 1 tuile positive d'unité. Quelle expression montre le résultat ?",{t:u4m(0,4,3),fb:"Exact : chaque nombre de tuiles est additionné."},[{t:u4m(0,2,1),fb:"Cela soustrait le deuxième groupe."},{t:u4m(0,4,1),fb:"Les tuiles d'unité ont été soustraites au lieu d'être additionnées."},{t:u4m(0,2,3),fb:"Les tuiles de x ont été soustraites au lieu d'être additionnées."}],"L'addition des nombres donne <b>"+u4m(0,4,3)+"</b>.",{mode:"tiles-add",shape:"tiles-add"});
 }, ["Travaille une sorte de tuile à la fois : combine ou enlève d'abord ces nombres.", "Traite d'abord les tuiles de x carré, en additionnant les nombres si les groupes se combinent et en soustrayant si on enlève des tuiles."]);
 
 E("u4-equiv-var", 4, ["8.5"], 2, "var", varset([
@@ -2072,7 +2072,7 @@ E("u4-area-monomial", 4, ["8.12"], 1, "gen", function(){
         var ds=[{t:u4m(0,b+c,0),fb:"Multiplier par x augmente chaque puissance ; les termes restent séparés."},{t:u4m(b,0,0),fb:"Cela utilise seulement le premier terme ; la longueur multiplie chaque terme de la largeur."},{t:u4m(-b,c,0),fb:"Le premier produit a le mauvais signe."}];
         if(!u4ok(corr,ds))continue;
         var sol="L'aire est la longueur fois la largeur : \\[ \\begin{aligned} A &= x("+u4p(0,b,c)+") \\\\ &= "+u4p(b,c,0)+" \\end{aligned} \\] L'aire est donc <b>"+corr+"</b>.";
-        return mcq("Un rectangle a une longueur de \\(x\\) et une largeur de "+u4m(0,b,c)+". Quelle expression donne son aire ?",{t:corr,fb:"Exact : la longueur multiplie chaque terme de la largeur."},ds,sol,{mode:"area-mult-x",cr:2});
+        return mcq("Un rectangle a une longueur de \\(x\\) et une largeur de "+u4m(0,b,c)+". Quelle expression donne son aire ?",{t:corr,fb:"Exact : la longueur multiplie chaque terme de la largeur."},ds,sol,{mode:"area-mult-x",shape:"area-mult-x",cr:2});
       }
       var k=pick([2,3,4]);
       var b2=u4nz(-6,6),c2=u4nz(-7,7);
@@ -2080,7 +2080,7 @@ E("u4-area-monomial", 4, ["8.12"], 1, "gen", function(){
       var ds2=[{t:u4m(0,k*b2,c2),fb:"Le deuxième terme de la largeur n'a pas été multiplié ; la longueur multiplie chaque terme."},{t:u4m(0,b2+k,c2+k),fb:"Cela additionne la longueur à chaque terme ; l'aire multiplie."},{t:u4m(0,k*b2,-k*c2),fb:"Le deuxième produit a le mauvais signe."}];
       if(!u4ok(corr2,ds2))continue;
       var sol2="L'aire est la longueur fois la largeur : \\[ \\begin{aligned} A &= "+fmtD(k)+"("+u4p(0,b2,c2)+") \\\\ &= "+u4p(0,k*b2,k*c2)+" \\end{aligned} \\] L'aire est donc <b>"+corr2+"</b>.";
-      return mcq("Un rectangle a une longueur de \\("+fmtD(k)+"\\) et une largeur de "+u4m(0,b2,c2)+". Quelle expression donne son aire ?",{t:corr2,fb:"Exact : la longueur multiplie chaque terme de la largeur."},ds2,sol2,{mode:"area-mult-const",k:k,cr:2});
+      return mcq("Un rectangle a une longueur de \\("+fmtD(k)+"\\) et une largeur de "+u4m(0,b2,c2)+". Quelle expression donne son aire ?",{t:corr2,fb:"Exact : la longueur multiplie chaque terme de la largeur."},ds2,sol2,{mode:"area-mult-const",shape:"area-mult-const",k:k,cr:2});
     }else{
       var d=pick([2,3,4,5]);
       var q2=u4nz(-6,6),q3=u4nz(-6,6);
@@ -2088,10 +2088,10 @@ E("u4-area-monomial", 4, ["8.12"], 1, "gen", function(){
       var ds3=[{t:u4m(0,q2,d*q3),fb:"Le deuxième terme n'a pas été divisé ; chaque terme de l'aire est divisé."},{t:u4m(0,d*q2-d,q3),fb:"Une partie soustrait la longueur du côté ; pour trouver un côté, on divise."},{t:u4m(0,-q2,q3),fb:"Le premier terme du côté a le mauvais signe."}];
       if(!u4ok(corr3,ds3))continue;
       var sol3="Divise l'aire par le côté connu : \\[ \\begin{aligned} \\text{autre côté} &= ("+u4p(0,d*q2,d*q3)+") \\div ("+fmtD(d)+") \\\\ &= "+u4p(0,q2,q3)+" \\end{aligned} \\] L'autre côté est donc <b>"+corr3+"</b>.";
-      return mcq("Un rectangle a une aire de "+u4m(0,d*q2,d*q3)+" et un côté de longueur \\("+fmtD(d)+"\\) . Quelle expression donne l'autre côté ?",{t:corr3,fb:"Exact : l'aire divisée par le côté connu donne l'autre côté."},ds3,sol3,{mode:"area-div",d:d,cr:2});
+      return mcq("Un rectangle a une aire de "+u4m(0,d*q2,d*q3)+" et un côté de longueur \\("+fmtD(d)+"\\) . Quelle expression donne l'autre côté ?",{t:corr3,fb:"Exact : l'aire divisée par le côté connu donne l'autre côté."},ds3,sol3,{mode:"area-div",shape:"area-div",d:d,cr:2});
     }
   }
-  return mcq("Un rectangle a une longueur de \\(3\\) et une largeur de "+u4m(0,2,5)+". Quelle expression donne son aire ?",{t:u4m(0,6,15),fb:"Exact : la longueur multiplie chaque terme de la largeur."},[{t:u4m(0,6,5),fb:"Le deuxième terme de la largeur n'a pas été multiplié."},{t:u4m(0,5,8),fb:"Cela additionne la longueur à chaque terme ; l'aire multiplie."},{t:u4m(0,6,-15),fb:"Le deuxième produit a le mauvais signe."}],"La longueur fois la largeur donne <b>"+u4m(0,6,15)+"</b>.",{mode:"area-mult-const",cr:2});
+  return mcq("Un rectangle a une longueur de \\(3\\) et une largeur de "+u4m(0,2,5)+". Quelle expression donne son aire ?",{t:u4m(0,6,15),fb:"Exact : la longueur multiplie chaque terme de la largeur."},[{t:u4m(0,6,5),fb:"Le deuxième terme de la largeur n'a pas été multiplié."},{t:u4m(0,5,8),fb:"Cela additionne la longueur à chaque terme ; l'aire multiplie."},{t:u4m(0,6,-15),fb:"Le deuxième produit a le mauvais signe."}],"La longueur fois la largeur donne <b>"+u4m(0,6,15)+"</b>.",{mode:"area-mult-const",shape:"area-mult-const",cr:2});
 }, ["L'aire d'un rectangle est la longueur fois la largeur ; un côté manquant est l'aire divisée par le côté connu.", "Multiplie ou divise d'abord le premier terme, puis fais la même chose à chaque terme restant."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. The equivalence variant is 8.10's named performance; the error variants never ask for the error to be identified, only for the correct simplification, so as delivered each is one taught simplification (error-framing principle).
@@ -2380,7 +2380,7 @@ E("u2-sqrt-fraction", 2, ["6.9"], 1, "gen", function(){
     for(var i=0;i<cands.length&&opts.length<3;i++){var mm=cands[i].t.match(/frac\{(\d+)\}\{(\d+)\}/);var kk=cands[i].t;if(mm){var gn=u2gcd(+mm[1],+mm[2]);kk=(+mm[1]/gn)+"/"+(+mm[2]/gn);}if(cands[i].t!==correct&&!seen[kk]){seen[kk]=1;opts.push(cands[i]);}}
     var q = mcq("Que vaut \\(\\sqrt{"+FR(a*a,b*b)+"}\\) ? Donne la valeur exacte.", {t:correct, fb:"Oui : "+a+" au carré donne "+(a*a)+" et "+b+" au carré donne "+(b*b)+"."}, opts,
       "Prends la racine du haut et du bas séparément : \\[ \\begin{aligned} \\sqrt{"+FR(a*a,b*b)+"} &= "+FR(a,b)+" \\end{aligned} \\] La racine carrée est <b>\\("+FR(a,b)+"\\)</b>.",
-      {mode:"fraction", a:a, b:b});
+      {mode:"fraction",shape:"fraction", a:a, b:b});
     q.figure = solSquare((a*a)+"/"+(b*b), "?", "Carré avec l'aire étiquetée et le côté inconnu");
     return q;
   }
@@ -2389,7 +2389,7 @@ E("u2-sqrt-fraction", 2, ["6.9"], 1, "gen", function(){
   var dopts=fmtPairDsD(fmtD(rd), dc.map(function(d){return {v:d, fb:fmtD(d)+" au carré donne "+fmtD(u2r2(d*d))+", et non "+fmtD(nd)+" : essaie un autre dixième."};}));
   var q = mcq("Que vaut \\(\\sqrt{"+fmtD(nd)+"}\\) ? Donne la valeur exacte.", {t:fmtD(rd), fb:"Oui : "+fmtD(rd)+" fois "+fmtD(rd)+" donne "+fmtD(nd)+"."}, dopts,
     "Trouve le nombre décimal qui, multiplié par lui-même, donne "+fmtD(nd)+": \\[ \\begin{aligned} "+fmtD(rd)+" \\times "+fmtD(rd)+" &= "+fmtD(nd)+" \\\\ \\sqrt{"+fmtD(nd)+"} &= "+fmtD(rd)+" \\end{aligned} \\] La racine carrée est <b>"+fmtD(rd)+"</b>.",
-    {mode:"decimal", n:nd});
+    {mode:"decimal",shape:"decimal", n:nd});
   q.figure = solSquare(fmtD(nd), "?", "Carré avec l'aire étiquetée et le côté inconnu");
   return q;
 }, ["Pour une fraction, prends la racine du haut et du bas séparément ; pour un nombre décimal, cherche parmi les dixièmes.", "Demande-toi quel nombre, multiplié par lui-même, donne exactement la valeur sous le signe de racine."]);
@@ -2410,7 +2410,7 @@ E("u2-number-from-root", 2, ["6.11"], 1, "gen", function(){
     for(var i=0;i<cands.length&&opts.length<3;i++){var mm=cands[i].t.match(/frac\{(\d+)\}\{(\d+)\}/);var kk=cands[i].t;if(mm){var gn=u2gcd(+mm[1],+mm[2]);kk=(+mm[1]/gn)+"/"+(+mm[2]/gn);}if(cands[i].t!==correct&&!seen[kk]){seen[kk]=1;opts.push(cands[i]);}}
     var qq = mcq("Un nombre positif a pour racine carrée \\("+FR(p,q)+"\\) . Quel est ce nombre ?", {t:correct, fb:"Oui : mets le haut et le bas au carré séparément."}, opts,
       "Mettre au carré annule une racine carrée, et les deux parties sont mises au carré : \\[ \\begin{aligned} \\left("+FR(p,q)+"\\right)^{2} &= "+FR(p,q)+" \\times "+FR(p,q)+" \\\\ &= "+FR(p*p,q*q)+" \\end{aligned} \\] Le nombre est <b>\\("+FR(p*p,q*q)+"\\)</b>.",
-      {mode:"fraction", p:p, q:q});
+      {mode:"fraction",shape:"fraction", p:p, q:q});
     qq.figure = solSquare("?", p+"/"+q, "Carré avec le côté étiqueté et l'aire inconnue");
     return qq;
   }
@@ -2429,7 +2429,7 @@ E("u2-number-from-root", 2, ["6.11"], 1, "gen", function(){
   dopts=fmtPairDsD(fmtD(nd), dopts);
   var q = mcq("Un nombre positif a pour racine carrée "+fmtD(rd)+". Quel est ce nombre ?", {t:fmtD(nd), fb:"Oui : "+fmtD(rd)+" fois "+fmtD(rd)+" donne "+fmtD(nd)+"."}, dopts,
     "Mettre au carré annule une racine carrée : \\[ \\begin{aligned} "+fmtD(rd)+"^{2} &= "+fmtD(rd)+" \\times "+fmtD(rd)+" \\\\ &= "+fmtD(nd)+" \\end{aligned} \\] Le nombre est <b>"+fmtD(nd)+"</b>.",
-    {mode:"decimal", r:rd});
+    {mode:"decimal",shape:"decimal", r:rd});
   q.figure = solSquare("?", fmtD(rd), "Carré avec le côté étiqueté et l'aire inconnue");
   return q;
 }, ["Mettre au carré et prendre la racine carrée s'annulent, donc mets la racine donnée au carré.", "Multiplie la racine par elle-même ; pour une fraction, mets le haut et le bas au carré séparément."]);
@@ -2504,7 +2504,7 @@ E("u2-overlap-pair", 2, ["9.1"], 2, "gen", function(){
     var tot=boxSA+triSA-2*contact;
     var q = numq("Un modèle est bâti en joignant deux solides face à face. Le solide du bas est un prisme rectangulaire droit de "+l+" cm de long, "+w+" cm de large et "+h+" cm de haut. Au-dessus se trouve un prisme triangulaire droit, un prisme avec des bouts en triangle rectangle et des côtés rectangulaires. Ses bouts triangulaires ont des cathètes de "+a+" cm et "+b+" cm et une hypoténuse de "+c+" cm ; le prisme mesure "+l+" cm de long, et sa face du bas, "+a+" cm sur "+l+" cm, couvre exactement la face du haut du prisme du bas. La face où les deux solides se joignent est cachée dans le modèle. Trouve l'aire de la surface du modèle, en centimètres carrés.", tot, 0.01,
       "Trouve d'abord chaque solide à partir de ses faces. Le prisme du bas a des faces d'aires "+fmtD(l*w)+", "+fmtD(l*h)+" et "+fmtD(w*h)+", chacune deux fois, ce qui donne "+boxSA+". Le prisme triangulaire a deux extrémités triangulaires d'aire "+fmtD(a*b/2)+" chacune et trois rectangles d'aires "+fmtD(a*l)+", "+fmtD(b*l)+" et "+fmtD(c*l)+", ce qui donne "+triSA+". Le chevauchement est le rectangle de "+a+" cm sur "+l+" cm où les deux prismes se joignent, d'aire "+contact+". C'est une face de chaque solide, donc elle est cachée deux fois et elle s'enlève des deux aires totales : \\[ \\begin{aligned} AS &= "+boxSA+" + "+triSA+" - 2("+contact+") \\\\ &= "+tot+" \\end{aligned} \\] L'aire de la surface est <b>"+tot+" cm\\(^{2}\\)</b>.",
-      {mode:"tri-on-rect", a:a, b:b, c:c, l:l, h:h});
+      {mode:"tri-on-rect",shape:"tri-on-rect", a:a, b:b, c:c, l:l, h:h});
     q.figure = solBoxTri(a, b, c, l, a, h, fmtD(a) + " cm", fmtD(b) + " cm", fmtD(c) + " cm", fmtD(l) + " cm", "", fmtD(h) + " cm", "Prisme triangulaire sur une boîte avec des dimensions étiquetées");
     return q;
   }
@@ -2519,7 +2519,7 @@ E("u2-overlap-pair", 2, ["9.1"], 2, "gen", function(){
   var tot2=u2r1(triSA2+cylSA-2*circ);
   var q = numq("Un cylindre droit se trouve sur un prisme triangulaire droit, un prisme avec des bouts en triangle rectangle et des côtés rectangulaires. Les bouts triangulaires ont des cathètes de "+a2+" cm et "+b2+" cm et une hypoténuse de "+c2+" cm, et le prisme mesure "+L+" cm de long. Le cylindre a un rayon de "+r+" cm et une hauteur de "+hc+" cm, et il se trouve sur la face rectangulaire du prisme qui mesure "+a2+" cm sur "+L+" cm, avec toute sa base sur cette face. La partie où les deux solides se touchent est cachée dans l'objet fini. Trouve l'aire de la surface, en centimètres carrés. Utilise \\(\\pi = 3,14\\) et donne ta réponse à une décimale.", tot2, 0.6,
     "Trouve d'abord chaque solide à partir de ses faces. Le prisme triangulaire a deux extrémités triangulaires d'aire "+fmtD(a2*b2/2)+" chacune et trois rectangles d'aires "+fmtD(a2*L)+", "+fmtD(b2*L)+" et "+fmtD(c2*L)+", ce qui donne "+triSA2+". Le cylindre a deux cercles d'aire "+fmtD(circ)+" chacun et une face courbe qui se déroule en un rectangle d'aire "+fmtD(u2r2(2*3.14*r*hc))+", ce qui donne "+fmtD(cylSA)+". Le chevauchement est le cercle où le cylindre rencontre le prisme, d'aire "+fmtD(circ)+". Il est caché sur la face du prisme et c'est la base du cylindre, donc son aire s'enlève deux fois : \\[ \\begin{aligned} AS &= "+triSA2+" + "+fmtD(cylSA)+" - 2("+fmtD(circ)+") \\\\ &= "+fmtD(tot2)+" \\end{aligned} \\] L'aire de la surface est <b>"+fmtD(tot2)+" cm\\(^{2}\\)</b>.",
-    {mode:"cyl-on-tri", a:a2, b:b2, c:c2, L:L, r:r, hc:hc});
+    {mode:"cyl-on-tri",shape:"cyl-on-tri", a:a2, b:b2, c:c2, L:L, r:r, hc:hc});
     q.figure = solCylOnTri(a2, b2, c2, L, r, hc, fmtD(a2) + " cm", fmtD(b2) + " cm", fmtD(c2) + " cm", fmtD(L) + " cm", fmtD(r) + " cm", fmtD(hc) + " cm", "Cylindre sur un prisme triangulaire avec des dimensions étiquetées");
     return q;
 }, ["Additionne d'abord les aires totales des deux solides séparés, puis occupe-toi du joint.", "Trouve l'aire de la face où les solides se touchent, et soustrais-la deux fois parce qu'elle est cachée sur les deux solides."]);
@@ -2989,7 +2989,7 @@ E("u3-two-laws-context", 3, ["3.12"], 2, "gen", function () {
     ]);
     return numq(ctx, val, 0,
       "Multiplie d'abord avec la loi du produit, puis divise avec la loi du quotient : \\[ \\begin{aligned} " + a + "^{" + m + "}\\times " + a + "^{" + n + "} &= " + a + "^{" + (m + n) + "} \\\\ " + a + "^{" + (m + n) + "}\\div " + a + "^{" + p + "} &= " + a + "^{" + tot + "} \\\\ &= " + fmtD(val) + " \\end{aligned} \\] Donc la réponse est <b>" + fmtD(val) + "</b>.",
-      { mode: "topup-context-prodquot", a: a, m: m, n: n, p: p });
+      { mode: "topup-context-prodquot",shape:"topup-context-prodquot", a: a, m: m, n: n, p: p });
   }
   var a2 = ri(2, 4), m2 = ri(2, 3), p2 = ri(1, 3);
   var tot2 = 2 * m2 + p2, val2 = Math.pow(a2, tot2);
@@ -3001,7 +3001,7 @@ E("u3-two-laws-context", 3, ["3.12"], 2, "gen", function () {
   ]);
   return numq(ctx2, val2, 0,
     "Mets le côté au carré avec la loi de la puissance d'une puissance, puis multiplie avec la loi du produit : \\[ \\begin{aligned} (" + a2 + "^{" + m2 + "})^{2} &= " + a2 + "^{" + (2 * m2) + "} \\\\ " + a2 + "^{" + (2 * m2) + "}\\times " + a2 + "^{" + p2 + "} &= " + a2 + "^{" + tot2 + "} \\\\ &= " + fmtD(val2) + " \\end{aligned} \\] Donc la réponse est <b>" + fmtD(val2) + "</b>.",
-    { mode: "topup-context-powprod", a: a2, m: m2, p: p2 });
+    { mode: "topup-context-powprod",shape:"topup-context-powprod", a: a2, m: m2, p: p2 });
 }, ["Transforme d'abord le contexte en puissances d'une même base, puis choisis les lois.", "Écris le total comme un produit ou un quotient de puissances avant de calculer quoi que ce soit."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. 3.12 names the performance; each deal chains the taught product, quotient and power of a power laws.
@@ -3027,18 +3027,18 @@ E("u3-laws-mixed-eval", 3, ["3.12"], 2, "gen", function () {
     var expr = "\\frac{(" + t.a + "\\times " + t.b + ")^{" + t.n + "}}{" + t.a + "^{" + t.p + "}\\times " + t.b + "^{" + t.q + "}}";
     return numq("Calcule \\(" + expr + "\\).", t.val, 0,
       "Commence par la puissance d'un produit, puis utilise la loi du quotient sur chaque base : \\[ \\begin{aligned} " + expr + " &= \\frac{" + t.a + "^{" + t.n + "}\\times " + t.b + "^{" + t.n + "}}{" + t.a + "^{" + t.p + "}\\times " + t.b + "^{" + t.q + "}} \\\\ &= " + t.a + "^{" + (t.n - t.p) + "}\\times " + t.b + "^{" + (t.n - t.q) + "} \\\\ &= " + fmtD(t.val) + " \\end{aligned} \\] Donc la valeur est <b>" + fmtD(t.val) + "</b>.",
-      { mode: "topup-mixed-prodquot", a: t.a, b: t.b, n: t.n, p: t.p, q: t.q });
+      { mode: "topup-mixed-prodquot",shape:"topup-mixed-prodquot", a: t.a, b: t.b, n: t.n, p: t.p, q: t.q });
   }
   if (t.kind === "quotprod") {
     var expr2 = "\\frac{(" + t.big + "\\div " + t.b + ")^{" + t.n + "}\\times " + t.b + "^{" + t.n + "}}{" + t.big + "^{" + t.p + "}}";
     return numq("Calcule \\(" + expr2 + "\\).", t.val, 0,
       "Commence par la puissance d'un quotient, puis termine avec les lois du produit et du quotient : \\[ \\begin{aligned} " + expr2 + " &= \\frac{" + t.big + "^{" + t.n + "}}{" + t.big + "^{" + t.p + "}} \\\\ &= " + t.big + "^{" + (t.n - t.p) + "} \\\\ &= " + fmtD(t.val) + " \\end{aligned} \\] Donc la valeur est <b>" + fmtD(t.val) + "</b>.",
-      { mode: "topup-mixed-quotprod", big: t.big, b: t.b, n: t.n, p: t.p });
+      { mode: "topup-mixed-quotprod",shape:"topup-mixed-quotprod", big: t.big, b: t.b, n: t.n, p: t.p });
   }
   var expr3 = "\\frac{((" + t.a + "\\times " + t.b + ")^{2})^{2}}{(" + t.a + "\\times " + t.b + ")^{" + t.p + "}}";
   return numq("Calcule \\(" + expr3 + "\\).", t.val, 0,
     "Commence par la puissance d'une puissance sur la base produit, puis utilise la loi du quotient : \\[ \\begin{aligned} " + expr3 + " &= \\frac{(" + t.a + "\\times " + t.b + ")^{4}}{(" + t.a + "\\times " + t.b + ")^{" + t.p + "}} \\\\ &= (" + t.a + "\\times " + t.b + ")^{" + (4 - t.p) + "} \\\\ &= " + fmtD(t.val) + " \\end{aligned} \\] Donc la valeur est <b>" + fmtD(t.val) + "</b>.",
-    { mode: "topup-mixed-powpow", a: t.a, b: t.b, p: t.p });
+    { mode: "topup-mixed-powpow",shape:"topup-mixed-powpow", a: t.a, b: t.b, p: t.p });
 }, ["Divise l'expression en étapes : une loi à la fois, en commençant à l'intérieur des parenthèses.", "Applique d'abord la loi de la puissance d'un produit ou de la puissance d'un quotient, puis combine ce qui reste."]);
 
 /* Level retagged 3 to 2, Nov 26, 2026 (Jason's ruling on a dealt
@@ -3089,7 +3089,7 @@ E("u3-error-two-laws", 3, ["3.15"], 2, "gen", function () {
   return mcq(prompt,
     { t: "\\(" + a + "^{" + ec + "}\\)", fb: "Exact. Tu as refait les deux étapes de lois et corrigé la loi mal appliquée." }, ds,
     errNote + " Le calcul correct est \\[ \\begin{aligned} ((" + a + "^{" + m + "})^{" + n + "}) &= " + a + "^{" + e1ok + "} \\\\ " + step2ok + " \\end{aligned} \\] Donc le résultat simplifié correct est <b>\\(" + a + "^{" + ec + "}\\)</b>.",
-    { mode: "topup-error-" + fam + "-" + err, a: a, m: m, n: n, p: p });
+    { mode: "topup-error-" + fam + "-" + err,shape:({"topup-error-prod-1":"product law","topup-error-prod-2":"product law","topup-error-quot-1":"quotient law","topup-error-quot-2":"quotient law"})[("topup-error-" + fam + "-" + err)], a: a, m: m, n: n, p: p });
 }, ["Refais la simplification toi-même, une loi à la fois, avant de regarder les choix.", "Commence par la puissance d'une puissance, puis applique la deuxième loi à ton propre résultat."]);
 
 
@@ -3239,7 +3239,7 @@ E("u3-test-the-claim", 3, ["3.11"], 2, "gen", function () {
   return mcq(prompt,
     { t: opt(count, count), fb: "Exact. Compter les facteurs de la multiplication donne l'exposant de la puissance unique." }, ds,
     solBody + " Donc la réponse est <b>" + opt(count, count) + "</b>.",
-    { mode: "claim-" + law, a: a, m: m, n: n });
+    { mode: "claim-" + law,shape:("claim-" + law), a: a, m: m, n: n });
 }, ["Développe chaque puissance comme multiplication répétée avant de compter quoi que ce soit.", "Compte les facteurs de la base dans la multiplication. Ce nombre est l'exposant de la puissance unique."]);
 
 /* ----- bank-u4-topup.js ----- */
@@ -3594,19 +3594,19 @@ E("u5-solve-two-step", 5, ["8.18"], 2, "gen", function () {
     var b = ri(-12, 12); if (b === 0) b = 5;
     var c = a * x0 + b;
     var sol = "Défais d'abord la constante, puis défais la multiplication : \\[ \\begin{aligned} " + u5lin(a, b) + " &= " + fmtD(c) + " \\\\ " + fmtD(a) + "x &= " + fmtD(c - b) + " \\\\ x &= " + fmtD(x0) + " \\end{aligned} \\] Donc la solution est <b>\\(x = " + fmtD(x0) + "\\)</b>.";
-    return numq("Résous l'équation \\(" + u5lin(a, b) + " = " + fmtD(c) + "\\). Quelle est la valeur de \\(x\\) ?", x0, 0.01, sol, { mode: "ax+b", a: a, b: b, c: c });
+    return numq("Résous l'équation \\(" + u5lin(a, b) + " = " + fmtD(c) + "\\). Quelle est la valeur de \\(x\\) ?", x0, 0.01, sol, { mode: "ax+b",shape:"ax+b", a: a, b: b, c: c });
   }
   if (form === 1) {
     var a2 = ri(2, 6), k = ri(-6, 6); if (k === 0) k = 3;
     var x1 = a2 * k, b2 = ri(-9, 9); if (b2 === 0) b2 = -4;
     var c2 = k + b2;
     var sol2 = "Défais d'abord la constante, puis défais la division : \\[ \\begin{aligned} " + FR("x", a2) + (b2 >= 0 ? "+" + fmtD(b2) : "-" + fmtD(-b2)) + " &= " + fmtD(c2) + " \\\\ " + FR("x", a2) + " &= " + fmtD(k) + " \\\\ x &= " + fmtD(x1) + " \\end{aligned} \\] Donc la solution est <b>\\(x = " + fmtD(x1) + "\\)</b>.";
-    return numq("Résous l'équation \\(" + FR("x", a2) + (b2 >= 0 ? " + " + fmtD(b2) : " - " + fmtD(-b2)) + " = " + fmtD(c2) + "\\). Quelle est la valeur de \\(x\\) ?", x1, 0.01, sol2, { mode: "x/a+b", a: a2, b: b2, c: c2 });
+    return numq("Résous l'équation \\(" + FR("x", a2) + (b2 >= 0 ? " + " + fmtD(b2) : " - " + fmtD(-b2)) + " = " + fmtD(c2) + "\\). Quelle est la valeur de \\(x\\) ?", x1, 0.01, sol2, { mode: "x/a+b",shape:"x/a+b", a: a2, b: b2, c: c2 });
   }
   var x2 = ri(-8, 8); if (x2 === 0) x2 = 5;
   var a3 = ri(3, 9), c3 = ri(2, a3 - 1), b3 = (a3 - c3) * x2;
   var sol3 = "Regroupe d'abord les termes en x d'un même côté : \\[ \\begin{aligned} " + fmtD(a3) + "x &= " + u5lin(c3, b3) + " \\\\ " + fmtD(a3 - c3) + "x &= " + fmtD(b3) + " \\\\ x &= " + fmtD(x2) + " \\end{aligned} \\] Donc la solution est <b>\\(x = " + fmtD(x2) + "\\)</b>.";
-  return numq("Résous l'équation \\(" + fmtD(a3) + "x = " + u5lin(c3, b3) + "\\). Quelle est la valeur de \\(x\\) ?", x2, 0.01, sol3, { mode: "ax=cx+b", a: a3, b: b3, c: c3 });
+  return numq("Résous l'équation \\(" + fmtD(a3) + "x = " + u5lin(c3, b3) + "\\). Quelle est la valeur de \\(x\\) ?", x2, 0.01, sol3, { mode: "ax=cx+b",shape:"ax=cx+b", a: a3, b: b3, c: c3 });
 }, ["Défais les opérations dans l'ordre inverse : occupe-toi du terme constant avant le terme lié à x.", "Isole d'abord le terme en x d'un côté, avec la même opération des deux côtés."]);
 
 // 3. L2, 8.18, CR 3: brackets and variables on both sides.
@@ -3621,7 +3621,7 @@ E("u5-solve-brackets-both", 5, ["8.18"], 2, "gen", function () {
       var x0 = num / den;
       if (x0 === 0 || Math.abs(x0) > 9) continue;
       var sol = "Développe les deux parenthèses, puis regroupe les termes : \\[ \\begin{aligned} " + a + "(" + u5lin(b, c) + ") &= " + d + "(" + u5lin(e, f) + ") \\\\ " + u5lin(a * b, a * c) + " &= " + u5lin(d * e, d * f) + " \\\\ " + fmtD(den) + "x &= " + fmtD(num) + " \\\\ x &= " + fmtD(x0) + " \\end{aligned} \\] Donc la solution est <b>\\(x = " + fmtD(x0) + "\\)</b>.";
-      return numq("Résous l'équation \\(" + a + "(" + u5lin(b, c) + ") = " + d + "(" + u5lin(e, f) + ")\\). Quelle est la valeur de \\(x\\) ?", x0, 0.01, sol, { mode: "brackets", a: a, b: b, c: c, d: d, e: e, f: f });
+      return numq("Résous l'équation \\(" + a + "(" + u5lin(b, c) + ") = " + d + "(" + u5lin(e, f) + ")\\). Quelle est la valeur de \\(x\\) ?", x0, 0.01, sol, { mode: "brackets",shape:"brackets", a: a, b: b, c: c, d: d, e: e, f: f });
     }
     var a1 = ri(2, 9), c1 = ri(2, 9), b1 = ri(-12, 12), d1 = ri(-12, 12);
     if (a1 === c1) continue;
@@ -3630,9 +3630,9 @@ E("u5-solve-brackets-both", 5, ["8.18"], 2, "gen", function () {
     var x1 = num1 / den1;
     if (x1 === 0 || Math.abs(x1) > 9) continue;
     var sol1 = "Regroupe les termes en x d'un côté et les constantes de l'autre : \\[ \\begin{aligned} " + u5lin(a1, b1) + " &= " + u5lin(c1, d1) + " \\\\ " + fmtD(den1) + "x &= " + fmtD(num1) + " \\\\ x &= " + fmtD(x1) + " \\end{aligned} \\] Donc la solution est <b>\\(x = " + fmtD(x1) + "\\)</b>.";
-    return numq("Résous l'équation \\(" + u5lin(a1, b1) + " = " + u5lin(c1, d1) + "\\). Quelle est la valeur de \\(x\\) ?", x1, 0.01, sol1, { mode: "both-sides", a: a1, b: b1, c: c1, d: d1 });
+    return numq("Résous l'équation \\(" + u5lin(a1, b1) + " = " + u5lin(c1, d1) + "\\). Quelle est la valeur de \\(x\\) ?", x1, 0.01, sol1, { mode: "both-sides",shape:"both-sides", a: a1, b: b1, c: c1, d: d1 });
   }
-  return numq("Résous l'équation \\(5x + 3 = 2x + 12\\). Quelle est la valeur de \\(x\\) ?", 3, 0.01, "Regroupe les termes : \\[ \\begin{aligned} 5x+3 &= 2x+12 \\\\ 3x &= 9 \\\\ x &= 3 \\end{aligned} \\] Donc la solution est <b>\\(x = 3\\)</b>.", { mode: "both-sides", a: 5, b: 3, c: 2, d: 12 });
+  return numq("Résous l'équation \\(5x + 3 = 2x + 12\\). Quelle est la valeur de \\(x\\) ?", 3, 0.01, "Regroupe les termes : \\[ \\begin{aligned} 5x+3 &= 2x+12 \\\\ 3x &= 9 \\\\ x &= 3 \\end{aligned} \\] Donc la solution est <b>\\(x = 3\\)</b>.", { mode: "both-sides",shape:"both-sides", a: 5, b: 3, c: 2, d: 12 });
 }, ["Développe d'abord les parenthèses, puis rassemble tous les termes en x d'un même côté.", "Développe d'abord les parenthèses pour que chaque terme soit visible, puis regroupe séparément les termes en x et les constantes."]);
 
 // 4. L1, 8.19: solve by inspection.
@@ -3649,7 +3649,7 @@ E("u5-inspection-basic", 5, ["8.19"], 1, "gen", function () {
     ];
     var ds = u5pick3(fmtD(x0), cands);
     var sol = "Demande-toi quel nombre multiplié par \\(" + fmtD(a) + "\\) donne \\(" + fmtD(b) + "\\) : \\[ \\begin{aligned} " + fmtD(a) + " \\times " + fmtD(x0) + " &= " + fmtD(b) + " \\end{aligned} \\] Donc la solution est <b>\\(x = " + fmtD(x0) + "\\)</b>.";
-    return mcq("Résous \\(" + fmtD(a) + "x = " + fmtD(b) + "\\) par inspection. Par inspection veut dire repérer la valeur qui fonctionne, sans étapes écrites.", { t: fmtD(x0), fb: "Exact : " + fmtD(a) + " fois cette valeur donne " + fmtD(b) + "." }, ds, sol, { mode: "ax=b", a: a, b: b });
+    return mcq("Résous \\(" + fmtD(a) + "x = " + fmtD(b) + "\\) par inspection. Par inspection veut dire repérer la valeur qui fonctionne, sans étapes écrites.", { t: fmtD(x0), fb: "Exact : " + fmtD(a) + " fois cette valeur donne " + fmtD(b) + "." }, ds, sol, { mode: "ax=b",shape:"ax=b", a: a, b: b });
   }
   var a2 = ri(2, 6), b2 = ri(-8, 8); if (b2 === 0) b2 = 5;
   var x1 = a2 * b2;
@@ -3661,7 +3661,7 @@ E("u5-inspection-basic", 5, ["8.19"], 1, "gen", function () {
   ];
   var ds2 = u5pick3(fmtD(x1), cands2);
   var sol2 = "Demande-toi quel nombre divisé par \\(" + fmtD(a2) + "\\) donne \\(" + fmtD(b2) + "\\) : \\[ \\begin{aligned} " + fmtD(x1) + " \\div " + fmtD(a2) + " &= " + fmtD(b2) + " \\end{aligned} \\] Donc la solution est <b>\\(x = " + fmtD(x1) + "\\)</b>.";
-  return mcq("Résous \\(" + FR("x", a2) + " = " + fmtD(b2) + "\\) par inspection. Par inspection veut dire repérer la valeur qui fonctionne, sans étapes écrites.", { t: fmtD(x1), fb: "Exact : cette valeur divisée par " + fmtD(a2) + " donne " + fmtD(b2) + "." }, ds2, sol2, { mode: "x/a=b", a: a2, b: b2 });
+  return mcq("Résous \\(" + FR("x", a2) + " = " + fmtD(b2) + "\\) par inspection. Par inspection veut dire repérer la valeur qui fonctionne, sans étapes écrites.", { t: fmtD(x1), fb: "Exact : cette valeur divisée par " + fmtD(a2) + " donne " + fmtD(b2) + "." }, ds2, sol2, { mode: "x/a=b",shape:"x/a=b", a: a2, b: b2 });
 }, ["Pense au fait de multiplication ou de division caché dans l'équation.", "Demande-toi d'abord : quel nombre, multiplié par le coefficient (ou divisé par lui), donne le côté droit ?"]);
 
 // 5. L2, 8.19: systematic trial with tried values shown.
@@ -3778,16 +3778,16 @@ E("u5-word-two-step", 5, ["8.22"], 2, "gen", function () {
   if (form === 0) {
     var a = ri(3, 9), n = ri(3, 14), b = ri(2, 12), c = a * n + b;
     var sol = "Soit n le nombre de billets. Le coût donne l'équation et sa solution : \\[ \\begin{aligned} " + fmtD(a) + "n+" + fmtD(b) + " &= " + fmtD(c) + " \\\\ " + fmtD(a) + "n &= " + fmtD(c - b) + " \\\\ n &= " + fmtD(n) + " \\end{aligned} \\] Donc le groupe a acheté <b>" + fmtD(n) + " billets</b>.";
-    return numq("Un groupe achète des billets qui coûtent " + fmtDF(a, 2) + " $ chacun, plus des frais de réservation de " + fmtDF(b, 2) + " $ payés une fois. Le coût total est de " + fmtDF(c, 2) + " $. Combien de billets le groupe a-t-il achetés ?", n, 0.01, sol, { mode: "word-tickets", a: a, b: b, c: c });
+    return numq("Un groupe achète des billets qui coûtent " + fmtDF(a, 2) + " $ chacun, plus des frais de réservation de " + fmtDF(b, 2) + " $ payés une fois. Le coût total est de " + fmtDF(c, 2) + " $. Combien de billets le groupe a-t-il achetés ?", n, 0.01, sol, { mode: "word-tickets",shape:"fee plus rate", a: a, b: b, c: c });
   }
   if (form === 1) {
     var L = ri(4, 15), w = ri(3, 14), P = 2 * w + 2 * L;
     var sol2 = "Soit w la largeur. Le périmètre donne l'équation et sa solution : \\[ \\begin{aligned} 2w+" + fmtD(2 * L) + " &= " + fmtD(P) + " \\\\ 2w &= " + fmtD(P - 2 * L) + " \\\\ w &= " + fmtD(w) + " \\end{aligned} \\] Donc la largeur est de <b>" + fmtD(w) + " cm</b>.";
-    return numq("Un rectangle a une longueur de " + fmtD(L) + " cm et un périmètre de " + fmtD(P) + " cm. Quelle est sa largeur, en centimètres ?", w, 0.01, sol2, { mode: "word-perimeter", a: L, b: P });
+    return numq("Un rectangle a une longueur de " + fmtD(L) + " cm et un périmètre de " + fmtD(P) + " cm. Quelle est sa largeur, en centimètres ?", w, 0.01, sol2, { mode: "word-perimeter",shape:"perimeter", a: L, b: P });
   }
   var a3 = ri(2, 8), n3 = ri(4, 16), b3 = ri(3, 15), c3 = a3 * n3 + b3;
   var sol3 = "Soit n le nombre de cahiers. Le coût donne l'équation et sa solution : \\[ \\begin{aligned} " + fmtD(a3) + "n+" + fmtD(b3) + " &= " + fmtD(c3) + " \\\\ " + fmtD(a3) + "n &= " + fmtD(c3 - b3) + " \\\\ n &= " + fmtD(n3) + " \\end{aligned} \\] Donc Sara a acheté <b>" + fmtD(n3) + " cahiers</b>.";
-  return numq("Sara achète des cahiers qui coûtent " + fmtDF(a3, 2) + " $ chacun, plus un stylo pour " + fmtDF(b3, 2) + " $. Elle dépense " + fmtDF(c3, 2) + " $ en tout. Combien de cahiers a-t-elle achetés ?", n3, 0.01, sol3, { mode: "word-notebooks", a: a3, b: b3, c: c3 });
+  return numq("Sara achète des cahiers qui coûtent " + fmtDF(a3, 2) + " $ chacun, plus un stylo pour " + fmtDF(b3, 2) + " $. Elle dépense " + fmtDF(c3, 2) + " $ en tout. Combien de cahiers a-t-elle achetés ?", n3, 0.01, sol3, { mode: "word-notebooks",shape:"fee plus rate", a: a3, b: b3, c: c3 });
 }, ["Écris d'abord une équation pour l'histoire : un taux fois l'inconnue, plus un montant fixe, égale le total.", "Décide d'abord ce que la variable compte, puis construis l'équation à partir de l'histoire."]);
 
 // 10. L2, 8.22, CR 2: word problem, brackets or both sides.
@@ -3797,11 +3797,11 @@ E("u5-word-brackets", 5, ["8.22"], 2, "gen", function () {
   if (Math.random() < 0.5) {
     var x0 = ri(3, 12), a = ri(3, 8), c = ri(1, a - 1), b = ri(5, 30), d = b + (a - c) * x0;
     var sol = "Soit g les gigaoctets utilisés. Égaler les coûts des deux forfaits donne : \\[ \\begin{aligned} " + fmtD(a) + "g+" + fmtD(b) + " &= " + fmtD(c) + "g+" + fmtD(d) + " \\\\ " + fmtD(a - c) + "g &= " + fmtD(d - b) + " \\\\ g &= " + fmtD(x0) + " \\end{aligned} \\] Donc les forfaits coûtent le même prix à <b>" + fmtD(x0) + " Go</b>.";
-    return numq("Le forfait A coûte " + fmtDF(b, 2) + " $ par mois plus " + fmtDF(a, 2) + " $ pour chaque gigaoctet (Go) de données. Le forfait B coûte " + fmtDF(d, 2) + " $ par mois plus " + fmtDF(c, 2) + " $ pour chaque Go. Pour combien de Go les deux forfaits coûtent-ils le même prix, en dollars ?", x0, 0.01, sol, { mode: "word-plans", a: a, b: b, c: c, d: d });
+    return numq("Le forfait A coûte " + fmtDF(b, 2) + " $ par mois plus " + fmtDF(a, 2) + " $ pour chaque gigaoctet (Go) de données. Le forfait B coûte " + fmtDF(d, 2) + " $ par mois plus " + fmtDF(c, 2) + " $ pour chaque Go. Pour combien de Go les deux forfaits coûtent-ils le même prix, en dollars ?", x0, 0.01, sol, { mode: "word-plans",shape:"word-plans", a: a, b: b, c: c, d: d });
   }
   var a2 = ri(2, 6), c2 = ri(2, 9), x1 = ri(3, 15), T = a2 * (x1 + c2);
   var sol2 = "Soit s les sièges dans la partie courte de chaque rangée. Le total donne l'équation et sa solution : \\[ \\begin{aligned} " + fmtD(a2) + "(s+" + fmtD(c2) + ") &= " + fmtD(T) + " \\\\ s+" + fmtD(c2) + " &= " + fmtD(T / a2) + " \\\\ s &= " + fmtD(x1) + " \\end{aligned} \\] Donc la partie courte de chaque rangée a <b>" + fmtD(x1) + " sièges</b>.";
-  return numq("Un théâtre a " + fmtD(a2) + " rangées identiques. Chaque rangée a une partie courte avec s sièges et une partie longue avec " + fmtD(c2) + " sièges de plus que la partie courte, donc chaque rangée a s + " + fmtD(c2) + " sièges en tout. Le théâtre a " + fmtD(T) + " sièges en tout. Combien de sièges y a-t-il dans la partie courte de chaque rangée ?", x1, 0.01, sol2, { mode: "word-rows", a: a2, b: c2, c: T });
+  return numq("Un théâtre a " + fmtD(a2) + " rangées identiques. Chaque rangée a une partie courte avec s sièges et une partie longue avec " + fmtD(c2) + " sièges de plus que la partie courte, donc chaque rangée a s + " + fmtD(c2) + " sièges en tout. Le théâtre a " + fmtD(T) + " sièges en tout. Combien de sièges y a-t-il dans la partie courte de chaque rangée ?", x1, 0.01, sol2, { mode: "word-rows",shape:"word-rows", a: a2, b: c2, c: T });
 }, ["Mets en place l'équation décrite par l'histoire, parenthèses ou deux côtés inclus, avant de résoudre.", "Écris d'abord le coût ou le total de chaque côté de l'histoire comme une expression en l'inconnue."]);
 
 // 11. L1, 8.1: translate a word statement into an inequality.
@@ -3949,11 +3949,11 @@ E("u5-solve-ineq-multistep-neg", 5, ["8.27"], 2, "gen", function () {
   if (Math.random() < 0.5) {
     var a = ri(2, 6), k = ri(-6, 7), b = ri(-10, 15), c = b - a * k;
     var sol = "Traite le terme comme un coefficient négatif et inverse le signe à l'étape de la division : \\[ \\begin{aligned} " + fmtD(b) + "-" + fmtD(a) + "x &" + (r === "lt" || r === "le" ? "<" : ">") + " " + fmtD(c) + " \\\\ " + fmtD(-a) + "x &" + (r === "lt" || r === "le" ? "<" : ">") + " " + fmtD(c - b) + " \\\\ x &" + fsym + " " + fmtD(k) + " \\end{aligned} \\] Donc la valeur limite est <b>" + fmtD(k) + "</b>.";
-    return numq("Résous l'inéquation \\(" + fmtD(b) + " - " + fmtD(a) + "x " + u5sym(r) + " " + fmtD(c) + "\\). La solution a la forme \\(x " + u5sym(fr) + " k\\). Que vaut \\(k\\) ?", k, 0.01, sol, { mode: "b-ax", a: a, b: b, c: c, r: r });
+    return numq("Résous l'inéquation \\(" + fmtD(b) + " - " + fmtD(a) + "x " + u5sym(r) + " " + fmtD(c) + "\\). La solution a la forme \\(x " + u5sym(fr) + " k\\). Que vaut \\(k\\) ?", k, 0.01, sol, { mode: "b-ax",shape:"b-ax", a: a, b: b, c: c, r: r });
   }
   var a2 = ri(2, 5), c0 = ri(2, 8), k2 = ri(-5, 7), d = a2 * (c0 - k2);
   var sol2 = "Développe d'abord la parenthèse, puis inverse le signe quand tu divises par le coefficient négatif : \\[ \\begin{aligned} " + fmtD(a2) + "(" + fmtD(c0) + "-x) &" + (r === "lt" || r === "le" ? "<" : ">") + " " + fmtD(d) + " \\\\ " + fmtD(a2 * c0) + "-" + fmtD(a2) + "x &" + (r === "lt" || r === "le" ? "<" : ">") + " " + fmtD(d) + " \\\\ " + fmtD(-a2) + "x &" + (r === "lt" || r === "le" ? "<" : ">") + " " + fmtD(d - a2 * c0) + " \\\\ x &" + fsym + " " + fmtD(k2) + " \\end{aligned} \\] Donc la valeur limite est <b>" + fmtD(k2) + "</b>.";
-  return numq("Résous l'inéquation \\(" + fmtD(a2) + "(" + fmtD(c0) + " - x) " + u5sym(r) + " " + fmtD(d) + "\\). La solution a la forme \\(x " + u5sym(fr) + " k\\). Que vaut \\(k\\) ?", k2, 0.01, sol2, { mode: "a(c-x)", a: a2, b: c0, c: d, r: r });
+  return numq("Résous l'inéquation \\(" + fmtD(a2) + "(" + fmtD(c0) + " - x) " + u5sym(r) + " " + fmtD(d) + "\\). La solution a la forme \\(x " + u5sym(fr) + " k\\). Que vaut \\(k\\) ?", k2, 0.01, sol2, { mode: "a(c-x)",shape:"a(c-x)", a: a2, b: c0, c: d, r: r });
 }, ["Développe les parenthèses et regroupe d'abord le terme en x ; l'inversion du signe se fait à la division finale par un nombre négatif.", "Développe ou simplifie d'abord le côté gauche jusqu'à ce que le terme en x ait un coefficient négatif."]);
 
 // 20. L2, 8.27: choose the fully correct two-step solution.
@@ -4176,10 +4176,10 @@ E("u5-count-satisfying", 5, ["8.3"], 1, "gen", function () {
     var listStr = vals.map(fmtD).join(", ");
     var lines = vals.map(function (v, i) { return fmtD(tests[i]) + " &" + u5sym(r) + " " + fmtD(k) + " \\quad \\text{" + (u5holds(tests[i], r, k) ? "vrai" : "faux") + "}"; }).join(" \\\\ ");
     var sol = "Substitue chaque valeur listée" + (form === 1 ? " dans \\(x + " + fmtD(b) + "\\), ce qui donne " + tests.map(fmtD).join(", ") + " dans l'ordre," : "") + " et vérifie chaque résultat contre " + fmtD(k) + " : \\[ \\begin{aligned} " + lines + " \\end{aligned} \\] Compter les énoncés vrais donne <b>" + fmtD(cnt) + "</b> des valeurs listées qui satisfont l'inéquation.";
-    return numq("Combien des valeurs " + listStr + " satisfont l'inéquation \\(" + lhs + " " + u5sym(r) + " " + fmtD(k) + "\\) ?", cnt, 0.01, sol, { mode: form === 0 ? "count-x" : "count-x+b", r: r, k: k, b: b, n: n });
+    return numq("Combien des valeurs " + listStr + " satisfont l'inéquation \\(" + lhs + " " + u5sym(r) + " " + fmtD(k) + "\\) ?", cnt, 0.01, sol, { mode: form === 0 ? "count-x" : "count-x+b",shape:(form === 0 ? "count-x" : "count-x+b"), r: r, k: k, b: b, n: n });
   }
   var solF = "Substitue chaque valeur listée et vérifie l'énoncé : \\[ \\begin{aligned} -1 &\\le 3 \\quad \\text{vrai} \\\\ 2 &\\le 3 \\quad \\text{vrai} \\\\ 3 &\\le 3 \\quad \\text{vrai} \\\\ 5 &\\le 3 \\quad \\text{faux} \\end{aligned} \\] Compter les énoncés vrais donne <b>3</b> des valeurs listées qui satisfont l'inéquation.";
-  return numq("Combien des valeurs -1, 2, 3, 5 satisfont l'inéquation \\(x \\le 3\\) ?", 3, 0.01, solF, { mode: "count-x", r: "le", k: 3, b: 0, n: 4 });
+  return numq("Combien des valeurs -1, 2, 3, 5 satisfont l'inéquation \\(x \\le 3\\) ?", 3, 0.01, solF, { mode: "count-x",shape:"count-x", r: "le", k: 3, b: 0, n: 4 });
 }, ["Teste chaque valeur listée dans l'inéquation, une à la fois, et garde un compte courant.", "Teste d'abord la valeur limite elle-même, car la partie « égal » du signe décide si elle compte."]);
 
 // 28. L2, 8.25: choose the correct solution of an inequality that needs only addition or subtraction.
@@ -4558,7 +4558,7 @@ E("u6-point-on-graph", 6, ["7.7"], 1, "gen", function () {
       var ds = u6pick3(corr, cands);
       if (!ds) continue;
       var sol = "Les points de la droite suivent sa régularité, en commençant à " + fmtD(b) + " et en montant de " + fmtD(m) + " par pas : \\[ \\begin{aligned} y(" + x0 + ") &= " + b + " + " + fmtD(m) + "(" + x0 + ") \\\\ &= " + fmtD(y0) + " \\end{aligned} \\] Donc un point du graphique est <b>" + corr + "</b>.";
-      var q = mcq("Quel point se trouve sur le graphique montré ?", { t: corr, fb: "Exact. Ce point est exactement sur la droite." }, ds, sol, { mode: "point-slope", b: b, m: m, x0: x0 });
+      var q = mcq("Quel point se trouve sur le graphique montré ?", { t: corr, fb: "Exact. Ce point est exactement sur la droite." }, ds, sol, { mode: "point-slope",shape:"point-slope", b: b, m: m, x0: x0 });
       q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: "x", ylab: "y", lines: [{ pts: [[0, b], [xmax, ymax]] }] });
       return q;
     }
@@ -4574,7 +4574,7 @@ E("u6-point-on-graph", 6, ["7.7"], 1, "gen", function () {
     var dsH = u6pick3(corrH, candsH);
     if (dsH) {
       var solH = "Le graphique est une droite horizontale : \\[ \\begin{aligned} y &= " + fmtD(c) + " \\end{aligned} \\] Chaque point de cette droite a \\(y = " + fmtD(c) + "\\), peu importe sa valeur de \\(x\\). Donc un point du graphique est <b>" + corrH + "</b>.";
-      var qH = mcq("Quel point se trouve sur le graphique montré ?", { t: corrH, fb: "Exact. Sa valeur de y est " + fmtD(c) + ", comme chaque point de la droite." }, dsH, solH, { mode: "point-horiz", c: c, x0: x0 });
+      var qH = mcq("Quel point se trouve sur le graphique montré ?", { t: corrH, fb: "Exact. Sa valeur de y est " + fmtD(c) + ", comme chaque point de la droite." }, dsH, solH, { mode: "point-horiz",shape:"point-horiz", c: c, x0: x0 });
       qH.figure = relationGraphSVG({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[0, c], [6, c]] }] });
       return qH;
     }
@@ -4590,7 +4590,7 @@ E("u6-point-on-graph", 6, ["7.7"], 1, "gen", function () {
     var dsV = u6pick3(corrV, candsV);
     if (dsV) {
       var solV = "Le graphique est une droite verticale : \\[ \\begin{aligned} x &= " + fmtD(cv) + " \\end{aligned} \\] Chaque point de cette droite a \\(x = " + fmtD(cv) + "\\), peu importe sa valeur de \\(y\\). Donc un point du graphique est <b>" + corrV + "</b>.";
-      var qV = mcq("Quel point se trouve sur le graphique montré ?", { t: corrV, fb: "Exact. Sa valeur de x est " + fmtD(cv) + ", comme chaque point de la droite." }, dsV, solV, { mode: "point-vert", c: cv, y0: y0v });
+      var qV = mcq("Quel point se trouve sur le graphique montré ?", { t: corrV, fb: "Exact. Sa valeur de x est " + fmtD(cv) + ", comme chaque point de la droite." }, dsV, solV, { mode: "point-vert",shape:"point-vert", c: cv, y0: y0v });
       qV.figure = relationGraphSVG({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[cv, 0], [cv, 12]] }] });
       return qV;
     }
@@ -4602,7 +4602,7 @@ E("u6-point-on-graph", 6, ["7.7"], 1, "gen", function () {
       { t: "(4, 7)", fb: "À x = 4, la droite a y = 9." }
     ],
     "La droite commence à 1 et monte de 2 par pas, donc à x = 3, y = 7. Un point du graphique est <b>(3, 7)</b>.",
-    { mode: "point-slope", b: 1, m: 2, x0: 3 });
+    { mode: "point-slope",shape:"point-slope", b: 1, m: 2, x0: 3 });
   qf.figure = relationGraphSVG({ xmax: 6, ymax: 13, xlab: "x", ylab: "y", lines: [{ pts: [[0, 1], [6, 13]] }] });
   return qf;
 }, ["Pour une droite inclinée, utilise son départ et son pas pour trouver la valeur de y pour un x donné. Pour une droite horizontale ou verticale, vérifie quelle coordonnée reste la même.", "Décide d'abord quel type de droite c'est : inclinée, horizontale ou verticale."]);
@@ -4687,7 +4687,7 @@ E("u6-two-plans-graph", 6, ["7.10"], 2, "gen", function () {
     ans = cA - cB;
     sol = "Calcule le coût de chaque forfait à " + u + " " + ctx.xu + ", puis soustrais : \\[ \\begin{aligned} \\text{Plan A} &= " + bA + " + " + fmtD(mA) + "(" + u + ") = " + fmtD(cA) + " \\\\ \\text{Plan B} &= " + bB + " + " + fmtD(mB) + "(" + u + ") = " + fmtD(cB) + " \\\\ \\text{difference} &= " + fmtD(cA) + " - " + fmtD(cB) + " = " + fmtD(ans) + " \\end{aligned} \\] Donc le forfait B est moins cher de <b>" + fmtDF(ans, 2) + " $</b>.";
   }
-  var q = numq(prompt, ans, 0.01, sol, { mode: "two-plans-" + mode, d: d, xs: xs, bA: bA, mA: mA, bB: bB, mB: mB, ctx: ctx.thing });
+  var q = numq(prompt, ans, 0.01, sol, { mode: "two-plans-" + mode,shape:("two-plans-" + mode), d: d, xs: xs, bA: bA, mA: mA, bB: bB, mB: mB, ctx: ctx.thing });
   q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [
     { pts: [[0, bA], [xmax, bA + mA * xmax]], col: FIG_INK, lab: "Forfait A" },
     { pts: [[0, bB], [xmax, bB + mB * xmax]], col: FIG_ALT, dash: true, lab: "Forfait B" }
@@ -4724,12 +4724,12 @@ E("u6-pattern-large", 6, ["8.23"], 2, "gen", function () {
     var nT = ri(15, 36), T = (Fh + sh * (nT - 1)) / 2;
     var promptA = ctx + " Dans quelle semaine la valeur atteint-elle exactement " + fmtD(T) + " " + unit + " ?";
     var solA = "Soit \\(n\\) le numéro de semaine. La première valeur est " + fmtD(F) + " et le pas est " + fmtD(step) + " : \\[ \\begin{aligned} " + fmtD(F) + " + " + fmtD(step) + "(n - 1) &= " + fmtD(T) + " \\\\ " + fmtD(step) + "(n - 1) &= " + fmtD(T) + " - " + fmtD(F) + " = " + fmtD(T - F) + " \\\\ n - 1 &= " + fmtD((T - F) / step) + " \\\\ n &= " + fmtD(nT) + " \\end{aligned} \\] Donc la valeur atteint " + fmtD(T) + " " + unit + " à <b>la semaine " + fmtD(nT) + "</b>.";
-    return numq(promptA, nT, 0.01, solA, { mode: "pattern-large-solve", Fh: Fh, sh: sh, nT: nT, unit: unit });
+    return numq(promptA, nT, 0.01, solA, { mode: "pattern-large-solve",shape:"pattern-large-solve", Fh: Fh, sh: sh, nT: nT, unit: unit });
   }
   var N = ri(24, 60), ans = (Fh + sh * (N - 1)) / 2;
   var promptB = ctx + " Quelle est la valeur à la semaine " + N + ", en " + unit + " ?";
   var solB = "La première valeur est " + fmtD(F) + " et le pas est " + fmtD(step) + ", donc la semaine \\(n\\) a la valeur " + fmtD(F) + " plus le pas pris \\(n - 1\\) fois : \\[ \\begin{aligned} \\text{valeur} &= " + fmtD(F) + " + " + fmtD(step) + "(" + N + " - 1) \\\\ &= " + fmtD(F) + " + " + fmtD(step) + "(" + (N - 1) + ") \\\\ &= " + fmtD(F) + " + " + fmtD(step * (N - 1)) + " \\\\ &= " + fmtD(ans) + " \\end{aligned} \\] Donc la valeur à la semaine " + N + " est <b>" + fmtD(ans) + " " + unit + "</b>.";
-  return numq(promptB, ans, 0.01, solB, { mode: "pattern-large-total", Fh: Fh, sh: sh, N: N, unit: unit });
+  return numq(promptB, ans, 0.01, solB, { mode: "pattern-large-total",shape:"pattern-large-total", Fh: Fh, sh: sh, N: N, unit: unit });
 }, ["Écris la régularité comme une première valeur plus un pas pris une fois pour chaque passage à la semaine suivante.", "Pour trouver la semaine, défais les étapes en sens inverse : soustrais la première valeur, divise par le pas, puis ajoute 1."]);
 /* Bimodal build additions (Nov 19, 2026): selected-response entries for the Unit 6 indicators with no SR entry (7.8 and 7.10). SME-flagged for the specialist pass. */
 
@@ -5314,7 +5314,7 @@ E("u7-similar-two-step-num", 7, ["10.15"], 2, "gen", function () {
     var ans = Math.round(P * k * 100) / 100;
     var prompt = "Deux rectangles sont semblables. Dans le plus petit rectangle, un côté mesure " + fmtD(so) + " cm et le périmètre est de " + fmtD(P) + " cm. Le côté correspondant dans le plus grand rectangle mesure " + fmtD(si) + " cm. Quel est le périmètre du plus grand rectangle, en centimètres ?";
     var sol = "Trouve d'abord le facteur d'échelle à partir des côtés correspondants, puis applique-le au périmètre : \\[ \\begin{aligned} \\text{facteur d'échelle} &= " + fmtD(si) + " \\div " + fmtD(so) + " = " + fmtD(k) + " \\\\ \\text{grand périmètre} &= " + fmtD(P) + " \\times " + fmtD(k) + " \\\\ &= " + fmtD(ans) + " \\end{aligned} \\] Donc le périmètre du plus grand rectangle est <b>" + fmtD(ans) + " cm</b>.";
-    var q = numq(prompt, ans, 0.01, sol, { mode: "perimeter-scale", so: so, si: si, P: P });
+    var q = numq(prompt, ans, 0.01, sol, { mode: "perimeter-scale",shape:"perimeter-scale", so: so, si: si, P: P });
     q.figure = solRectPair({ w1: so, h1: P / 2 - so, wLab1: fmtD(so) + " cm", hLab1: fmtD(P / 2 - so) + " cm", cap1: "Plus petit", w2: si, h2: (P / 2 - so) * k, wLab2: fmtD(si) + " cm", hLab2: fmtD((P / 2 - so) * k) + " cm", cap2: "Plus grand", aria: "Deux rectangles semblables avec des côtés étiquetés" });
     return q;
   }
@@ -5325,7 +5325,7 @@ E("u7-similar-two-step-num", 7, ["10.15"], 2, "gen", function () {
     var ans2 = Math.round(2 * (W + H) * 100) / 100;
     var prompt2 = "Un rectangle mesure " + fmtD(w) + " cm sur " + fmtD(h) + " cm. Un rectangle semblable a une largeur de " + fmtD(W) + " cm. Quel est le périmètre du rectangle semblable, en centimètres ?";
     var sol2 = "Trouve le facteur d'échelle, puis la nouvelle hauteur, puis le périmètre : \\[ \\begin{aligned} \\text{facteur d'échelle} &= " + fmtD(W) + " \\div " + fmtD(w) + " = " + fmtD(k2) + " \\\\ \\text{nouvelle hauteur} &= " + fmtD(h) + " \\times " + fmtD(k2) + " = " + fmtD(H) + " \\\\ \\text{périmètre} &= 2 \\times (" + fmtD(W) + " + " + fmtD(H) + ") \\\\ &= " + fmtD(ans2) + " \\end{aligned} \\] Donc le périmètre est <b>" + fmtD(ans2) + " cm</b>.";
-    var q = numq(prompt2, ans2, 0.01, sol2, { mode: "rect-perimeter", w: w, h: h, k: k2 });
+    var q = numq(prompt2, ans2, 0.01, sol2, { mode: "rect-perimeter",shape:"rect-perimeter", w: w, h: h, k: k2 });
     q.figure = solRectPair({ w1: w, h1: h, wLab1: fmtD(w) + " cm", hLab1: fmtD(h) + " cm", cap1: "Figure d'origine", w2: W, h2: H, wLab2: fmtD(W) + " cm", hLab2: "?", cap2: "Semblable", aria: "Un rectangle et un rectangle semblable avec des côtés étiquetés" });
     return q;
   }
@@ -5333,7 +5333,7 @@ E("u7-similar-two-step-num", 7, ["10.15"], 2, "gen", function () {
   var sB = sA * kA, ans3 = Math.round(sB * kB * 100) / 100;
   var prompt3 = "Les figures A, B et C sont toutes semblables. Un côté de la figure A mesure " + fmtD(sA) + " cm, et le côté correspondant de la figure B mesure " + fmtD(sB) + " cm. La figure C est tracée à partir de la figure B avec un facteur d'échelle de " + fmtD(kB) + ". Quelle est la longueur, en centimètres, du côté de la figure C qui correspond au côté de " + fmtD(sA) + " cm de la figure A ?";
   var sol3 = "Passe d'abord par la figure B, puis applique le deuxième facteur d'échelle : \\[ \\begin{aligned} \\text{côté dans B} &= " + fmtD(sB) + " \\\\ \\text{côté dans C} &= " + fmtD(sB) + " \\times " + fmtD(kB) + " \\\\ &= " + fmtD(ans3) + " \\end{aligned} \\] Donc le côté correspondant de la figure C mesure <b>" + fmtD(ans3) + " cm</b>.";
-  var q = numq(prompt3, ans3, 0.01, sol3, { mode: "chain-scale", sA: sA, sB: sB, kB: kB });
+  var q = numq(prompt3, ans3, 0.01, sol3, { mode: "chain-scale",shape:"chain-scale", sA: sA, sB: sB, kB: kB });
     q.figure = solBarsFig([{ name: "Figure A", len: sA, lab: fmtD(sA) + " cm" }, { name: "Figure B", len: sB, lab: fmtD(sB) + " cm" }, { name: "Figure C", len: ans3, lab: "?" }], "Côtés correspondants de trois figures semblables en barres");
     return q;
 }, ["Divise le problème en étapes : trouve d'abord un facteur d'échelle, puis utilise-le.", "Utilise la paire de longueurs correspondantes qu'on te donne pour obtenir le facteur d'échelle avant de chercher autre chose."]);
@@ -5349,7 +5349,7 @@ E("u7-indirect-measure-num", 7, ["10.19"], 2, "gen", function () {
     var sTree = Math.round(ss * mult * 10) / 10, ans = Math.round(hs * mult * 100) / 100;
     var prompt = "Un bâton de " + fmtD(hs) + " m projette une ombre de " + fmtD(ss) + " m. Au même moment, un arbre projette une ombre de " + fmtD(sTree) + " m. Les triangles de l'arbre et du bâton sont semblables. Quelle est la hauteur de l'arbre, en mètres ?";
     var sol = "L'ombre de l'arbre est un multiple de l'ombre du bâton : \\[ \\begin{aligned} " + fmtD(sTree) + " \\div " + fmtD(ss) + " &= " + fmtD(mult) + " \\\\ \\text{hauteur de l'arbre} &= " + fmtD(hs) + " \\times " + fmtD(mult) + " \\\\ &= " + fmtD(ans) + " \\end{aligned} \\] Donc l'arbre mesure <b>" + fmtD(ans) + " m</b> de hauteur.";
-    var q = numq(prompt, ans, 0.01, sol, { mode: "tree-shadow", hs: hs, ss: ss, mult: mult });
+    var q = numq(prompt, ans, 0.01, sol, { mode: "tree-shadow",shape:"shadow triangles", hs: hs, ss: ss, mult: mult });
     q.figure = solShadowFig([{ name: "Bâton", h: hs, s: ss, hLab: fmtD(hs) + " m", sLab: fmtD(ss) + " m" }, { name: "Arbre", h: ans, s: sTree, hLab: "?", sLab: fmtD(sTree) + " m" }], "Un bâton et un arbre avec leurs ombres");
     return q;
   }
@@ -5359,7 +5359,7 @@ E("u7-indirect-measure-num", 7, ["10.19"], 2, "gen", function () {
     var sB = Math.round(sp * mult2 * 10) / 10, ans2 = Math.round(hp * mult2 * 100) / 100;
     var prompt2 = "Pour mesurer un bâtiment, une élève de " + fmtD(hp) + " m se place de façon que son ombre mesure " + fmtD(sp) + " m. L'ombre du bâtiment au même moment mesure " + fmtD(sB) + " m. À l'aide de triangles semblables, quelle est la hauteur du bâtiment, en mètres ?";
     var sol2 = "Compare d'abord les ombres, puis multiplie la hauteur par le même facteur : \\[ \\begin{aligned} " + fmtD(sB) + " \\div " + fmtD(sp) + " &= " + fmtD(mult2) + " \\\\ \\text{hauteur du bâtiment} &= " + fmtD(hp) + " \\times " + fmtD(mult2) + " \\\\ &= " + fmtD(ans2) + " \\end{aligned} \\] Donc le bâtiment mesure <b>" + fmtD(ans2) + " m</b> de hauteur.";
-    var q = numq(prompt2, ans2, 0.01, sol2, { mode: "building-shadow", hp: hp, sp: sp, mult: mult2 });
+    var q = numq(prompt2, ans2, 0.01, sol2, { mode: "building-shadow",shape:"shadow triangles", hp: hp, sp: sp, mult: mult2 });
     q.figure = solShadowFig([{ name: "Élève", h: hp, s: sp, hLab: fmtD(hp) + " m", sLab: fmtD(sp) + " m" }, { name: "Bâtiment", h: ans2, s: sB, hLab: "?", sLab: fmtD(sB) + " m" }], "Un élève et un bâtiment avec leurs ombres");
     return q;
   }
@@ -5367,7 +5367,7 @@ E("u7-indirect-measure-num", 7, ["10.19"], 2, "gen", function () {
   var ans3 = Math.round(d * per * 100) / 100;
   var prompt3 = "Sur un diagramme à l'échelle d'un étang, la distance à travers l'étang mesure " + fmtD(d) + " cm. L'échelle du diagramme est : 1 cm représente " + fmtD(per) + " m. Quelle est la distance réelle à travers l'étang, en mètres ?";
   var sol3 = "Multiplie la distance du diagramme par la longueur réelle que représente chaque centimètre : \\[ \\begin{aligned} \\text{distance réelle} &= " + fmtD(d) + " \\times " + fmtD(per) + " \\\\ &= " + fmtD(ans3) + " \\end{aligned} \\] Donc la distance réelle à travers l'étang est <b>" + fmtD(ans3) + " m</b>.";
-  var q = numq(prompt3, ans3, 0.01, sol3, { mode: "pond-scale", d: d, per: per });
+  var q = numq(prompt3, ans3, 0.01, sol3, { mode: "pond-scale",shape:"scale diagram", d: d, per: per });
     var figB = '<ellipse cx="170" cy="98" rx="118" ry="52" fill="#ffffff" stroke="' + FIG_INK + '" stroke-width="2"/>';
     figB += figLine(52,98,288,98,{dash:true,w:1.6});
     figB += solT(170, 72, fmtD(d) + " cm", 12, false);
@@ -5437,14 +5437,14 @@ E("u7-complete-half", 7, ["10.9"], 1, "gen", function () {
         { t: u7Coord(cand[1]), fb: "C'est P lui-même; l'image miroir doit être de l'autre côté de la droite." },
         { t: u7Coord(cand[2]), fb: "La distance à la droite est bonne, mais le point est déplacé d'une unité le long de la droite." },
         { t: u7Coord(cand[3]), fb: vert ? "Cela déplace P latéralement à travers la droite, mais pas de la bonne distance." : "Cela déplace P à travers la droite, mais pas de la bonne distance." }
-      ], sol, { mode: vert ? "complete-vert" : "complete-horiz", P: P.join(","), Pp: Pp.join(","), m: m });
+      ], sol, { mode: vert ? "complete-vert" : "complete-horiz",shape:(vert ? "complete-vert" : "complete-horiz"), P: P.join(","), Pp: Pp.join(","), m: m });
     q.figure = grid;
     return q;
   }
   var qf = mcq("Le diagramme montre la moitié d'une forme sur une grille, avec un axe de symétrie en tirets. Le sommet P est à (-2, 1). Quel point est l'image miroir de P qui complète la forme ?",
     { t: "(2, 1)", fb: "Exact." },
     [{ t: "(-2, 1)", fb: "C'est P lui-même." }, { t: "(2, 2)", fb: "Le point est déplacé d'une unité le long de la droite." }, { t: "(1, -2)", fb: "Cela échange les coordonnées." }],
-    "P est à 2 unités à gauche de l'axe des ordonnées, donc son image miroir est à 2 unités à droite, à la même hauteur : <b>(2, 1)</b>.", { mode: "complete-vert", P: "-2,1", Pp: "2,1", m: 0 });
+    "P est à 2 unités à gauche de l'axe des ordonnées, donc son image miroir est à 2 unités à droite, à la même hauteur : <b>(2, 1)</b>.", { mode: "complete-vert",shape:"complete-vert", P: "-2,1", Pp: "2,1", m: 0 });
   qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, lines: [{ a: [0, -6], b: [0, 6], dash: true, w: 2 }], shapes: [{ pts: [[0, 3], [-1, 2], [-2, 1], [0, -1]], fill: FIG_SHADE }], marks: [{ p: [-2, 1], label: "P", dx: -12, dy: 0 }], aria: "La moitié d'une forme sur une grille avec un axe de symétrie en tirets" });
   return qf;
 }, ["Compte la distance entre P et la droite en tirets; le point miroir est à la même distance de l'autre côté.", "Le point miroir garde la coordonnée le long de la droite et inverse la distance à travers elle."]);
@@ -5559,14 +5559,14 @@ E("u7-rotate-vertex", 7, ["10.10"], 2, "gen", function () {
         { t: u7Coord(wrong), fb: "Cela tourne le déplacement dans l'autre sens; vérifie la direction donnée." },
         { t: u7Coord(aboutOrigin), fb: "Cela fait une rotation autour de l'origine; cette rotation se fait autour du sommet " + names[pivotIdx] + "." },
         { t: u7Coord(P), fb: "C'est le point de départ du sommet " + names[askIdx] + "; seul le pivot reste en place." }
-      ], sol, { mode: cw ? "rot-cw" : "rot-ccw", V: V.join(","), P: P.join(","), img: img.join(",") });
+      ], sol, { mode: cw ? "rot-cw" : "rot-ccw",shape:(cw ? "rot-cw" : "rot-ccw"), V: V.join(","), P: P.join(","), img: img.join(",") });
     q.figure = grid;
     return q;
   }
   var qf = mcq("Le triangle ABC a pour sommets A(0, 0), B(3, 0) et C(0, 2). Le triangle subit une rotation de 90° dans le sens horaire autour du sommet A. Quelles sont les coordonnées de l'image du sommet B ?",
     { t: "(0, -3)", fb: "Exact." },
     [{ t: "(0, 3)", fb: "Cela tourne le déplacement dans l'autre sens." }, { t: "(3, 0)", fb: "C'est le point de départ de B." }, { t: "(-3, 0)", fb: "C'est un demi-tour, pas un quart de tour." }],
-    "Le déplacement de A à B est (3, 0); une rotation de 90° dans le sens horaire le transforme en (0, -3), donc l'image de B est <b>(0, -3)</b>.", { mode: "rot-cw", V: "0,0", P: "3,0", img: "0,-3" });
+    "Le déplacement de A à B est (3, 0); une rotation de 90° dans le sens horaire le transforme en (0, -3), donc l'image de B est <b>(0, -3)</b>.", { mode: "rot-cw",shape:"rot-cw", V: "0,0", P: "3,0", img: "0,-3" });
   qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[0, 0], [3, 0], [0, 2]], fill: FIG_SHADE }], marks: [{ p: [0, 0], label: "A", dx: -11, dy: -11 }, { p: [3, 0], label: "B", dx: 11, dy: -11 }, { p: [0, 2], label: "C", dx: -11, dy: -11 }], aria: "Un triangle sur une grille" });
   return qf;
 }, ["Le sommet pivot reste fixe; chaque autre sommet tourne autour de lui.", "Trouve le déplacement du pivot au sommet nommé, tourne ce déplacement de 90 degrés, puis ajoute-le au pivot."]);
@@ -5845,14 +5845,14 @@ E("u7-complete-transformation", 7, ["10.12"], 2, "gen", function () {
         { t: d1, fb: "La partie symétrie est bonne, mais ce point utilise la mauvaise règle pour B." },
         { t: d2, fb: "Le point pour B est bon, mais l'ensemble n'a pas cette symétrie." },
         { t: d3, fb: "Les deux parties sont fausses : le point utilise la mauvaise règle, et la symétrie ne correspond pas." }
-      ], sol, { mode: "complete-" + mode, A: A.join(","), B: B.join(","), Bp: Bp.join(",") });
+      ], sol, { mode: "complete-" + mode,shape:("complete-" + mode), A: A.join(","), B: B.join(","), Bp: Bp.join(",") });
     q.figure = grid;
     return q;
   }
   var qf = mcq("Le triangle ABC a pour sommets A(1, 1), B(4, 2) et C(2, 4). Il est reflété par rapport à l'axe des ordonnées. L'image de A est A' à (-1, 1), comme montré. Quel énoncé complète correctement la transformation et décrit la symétrie de l'ensemble ?",
     { t: "B' est à (-4, 2), et l'ensemble a une symétrie linéaire par rapport à l'axe des ordonnées.", fb: "Exact." },
     [{ t: "B' est à (4, -2), et l'ensemble a une symétrie linéaire par rapport à l'axe des ordonnées.", fb: "Ce point utilise la mauvaise règle pour B." }, { t: "B' est à (-4, 2), et l'ensemble a une symétrie de rotation d'ordre 2 autour de l'origine.", fb: "Le point est bon, mais la symétrie est fausse." }, { t: "B' est à (4, -2), et l'ensemble a une symétrie de rotation d'ordre 2 autour de l'origine.", fb: "Les deux parties sont fausses." }],
-    "La règle est \\((x, y) \\to (-x, y)\\), donc B aboutit à (-4, 2), et la paire se plie le long de l'axe des ordonnées.", { mode: "complete-reflY", A: "1,1", B: "4,2", Bp: "-4,2" });
+    "La règle est \\((x, y) \\to (-x, y)\\), donc B aboutit à (-4, 2), et la paire se plie le long de l'axe des ordonnées.", { mode: "complete-reflY",shape:"complete-reflY", A: "1,1", B: "4,2", Bp: "-4,2" });
   qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[1, 1], [4, 2], [2, 4]], fill: FIG_SHADE }], marks: [{ p: [1, 1], label: "A", dx: 11, dy: -11 }, { p: [4, 2], label: "B", dx: 11, dy: -11 }, { p: [2, 4], label: "C", dx: 11, dy: -11 }, { p: [-1, 1], label: "A'", dx: -13, dy: -11 }], aria: "Un triangle et un sommet image sur une grille" });
   return qf;
 }, ["Applique au sommet nommé la même règle que montre le sommet image donné.", "Trouve d'abord où B aboutit avec la règle, puis nomme la symétrie de la forme et de l'image ensemble."]);
@@ -6272,14 +6272,14 @@ E("u7-complete-pair", 7, ["10.9"], 2, "gen", function () {
         { t: swapT, fb: "Ce sont les deux bons points, mais ils sont attribués aux mauvais sommets; P' va avec P." },
         { t: shiftT, fb: "P' est décalé d'une unité le long de la droite; sa distance à travers la droite est bonne, mais sa hauteur doit correspondre à P." },
         { t: axisT, fb: m === 0 ? "Q' est décalé d'une unité le long de la droite; sa distance à travers la droite est bonne, mais sa position doit correspondre à Q." : "P' y est reflété par rapport à l'axe au lieu de la droite en tirets; utilise la position de la droite en tirets." }
-      ], sol, { mode: vert ? "complete-pair-vert" : "complete-pair-horiz", P: P.join(","), Q: Q.join(","), Pp: Pp.join(","), Qp: Qp.join(","), m: m });
+      ], sol, { mode: vert ? "complete-pair-vert" : "complete-pair-horiz",shape:(vert ? "complete-pair-vert" : "complete-pair-horiz"), P: P.join(","), Q: Q.join(","), Pp: Pp.join(","), Qp: Qp.join(","), m: m });
     q.figure = grid;
     return q;
   }
   var qf = mcq("Le diagramme montre la moitié d'une forme sur une grille, avec un axe de symétrie en tirets. Les sommets P et Q de la moitié sont marqués. Quel énoncé donne les images miroirs P' et Q' qui complètent la forme ?",
     { t: "P' est à (2, 1) et Q' est à (3, -2).", fb: "Exact." },
     [{ t: "P' est à (3, -2) et Q' est à (2, 1).", fb: "Les points sont attribués aux mauvais sommets." }, { t: "P' est à (2, 2) et Q' est à (3, -2).", fb: "P' est décalé d'une unité le long de la droite." }, { t: "P' est à (2, 1) et Q' est à (3, -1).", fb: "Q' est décalé d'une unité le long de la droite." }],
-    "P est à 2 unités à gauche de l'axe des ordonnées, donc P' est (2, 1); Q est à 3 unités à gauche, donc Q' est (3, -2). Les images miroirs sont donc : <b>P' est à (2, 1) et Q' est à (3, -2).</b>", { mode: "complete-pair-vert", P: "-2,1", Q: "-3,-2", Pp: "2,1", Qp: "3,-2", m: 0 });
+    "P est à 2 unités à gauche de l'axe des ordonnées, donc P' est (2, 1); Q est à 3 unités à gauche, donc Q' est (3, -2). Les images miroirs sont donc : <b>P' est à (2, 1) et Q' est à (3, -2).</b>", { mode: "complete-pair-vert",shape:"complete-pair-vert", P: "-2,1", Q: "-3,-2", Pp: "2,1", Qp: "3,-2", m: 0 });
   qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, lines: [{ a: [0, -6], b: [0, 6], dash: true, w: 2 }], shapes: [{ pts: [[0, 3], [-2, 1], [-3, -2], [0, -4]], fill: FIG_SHADE }], marks: [{ p: [-2, 1], label: "P", dx: -12, dy: 0 }, { p: [-3, -2], label: "Q", dx: -12, dy: 0 }], aria: "La moitié d'une forme sur une grille avec un axe de symétrie en tirets" });
   return qf;
 }, ["Compte la distance de chaque sommet marqué à la droite en tirets; chaque point miroir est à la même distance de l'autre côté.", "Reflète les deux sommets un à la fois, en gardant la position de chacun le long de la droite."]);
@@ -6345,14 +6345,14 @@ E("u7-rotate-pair", 7, ["10.10"], 2, "gen", function () {
         { t: dBoth, fb: "Les deux sommets y sont tournés dans le mauvais sens; un tour " + dirW + " échange le pas horizontal et le pas vertical et inverse un signe." },
         { t: dMix1, fb: NAMES[iX] + "' est correct, mais " + NAMES[iY] + "' est tourné dans le mauvais sens; utilise le même sens de tour pour les deux." },
         { t: dMix2, fb: NAMES[iY] + "' est correct, mais " + NAMES[iX] + "' est tourné dans le mauvais sens; utilise le même sens de tour pour les deux." }
-      ], sol, { mode: "rotate-pair", cw: cw, pivot: NAMES[pts.indexOf(V)], pts: pts.join(";"), imgs: imgs.join(";") });
+      ], sol, { mode: "rotate-pair", shape: cw ? "clockwise" : "counterclockwise", cw: cw, pivot: NAMES[pts.indexOf(V)], pts: pts.join(";"), imgs: imgs.join(";") });
     q.figure = grid;
     return q;
   }
   var qf = mcq("Le triangle ABC a pour sommets A(-2, 1), B(1, 1) et C(1, 3). Le triangle est tourné de 90° dans le sens horaire autour du sommet B. Quel énoncé donne les images des sommets A et C ?",
     { t: "A' est à (1, 4) et C' est à (3, 1).", fb: "Exact." },
     [{ t: "A' est à (1, -2) et C' est à (-1, 1).", fb: "Les deux sommets sont tournés dans le mauvais sens." }, { t: "A' est à (1, 4) et C' est à (-1, 1).", fb: "C' est tourné dans le mauvais sens." }, { t: "A' est à (1, -2) et C' est à (3, 1).", fb: "A' est tourné dans le mauvais sens." }],
-    "A est à 3 à gauche de B; un quart de tour dans le sens horaire autour de B envoie ce pas à 3 vers le haut, donc A' est (1, 4). C est à 2 vers le haut de B, ce qui devient 2 à droite, donc C' est (3, 1). Les images sont donc : <b>A' est à (1, 4) et C' est à (3, 1).</b>", { mode: "rotate-pair", cw: true, pivot: "B", pts: "-2,1;1,1;1,3", imgs: "1,4;1,1;3,1" });
+    "A est à 3 à gauche de B; un quart de tour dans le sens horaire autour de B envoie ce pas à 3 vers le haut, donc A' est (1, 4). C est à 2 vers le haut de B, ce qui devient 2 à droite, donc C' est (3, 1). Les images sont donc : <b>A' est à (1, 4) et C' est à (3, 1).</b>", { mode: "rotate-pair", shape: "clockwise", cw: true, pivot: "B", pts: "-2,1;1,1;1,3", imgs: "1,4;1,1;3,1" });
   qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[-2, 1], [1, 1], [1, 3]], fill: FIG_SHADE }], marks: [{ p: [-2, 1], label: "A" }, { p: [1, 1], label: "B" }, { p: [1, 3], label: "C" }], aria: "Un triangle ABC sur une grille" });
   return qf;
 }, ["Le sommet pivot reste fixe; trouve le pas de chaque autre sommet à partir du pivot et tourne ce pas d'un quart de tour.", "Un quart de tour dans le sens horaire envoie un pas (à droite a, vers le haut b) à (à droite b, vers le bas a); dans le sens antihoraire, il l'envoie à (à gauche b, vers le haut a)."]);
@@ -6779,7 +6779,7 @@ E("u8-tangent-length", 8, ["9.4"], 1, "gen", function () {
     sol = "Le triangle OTP est rectangle en T, car le rayon qui va au point de tangence est perpendiculaire à la tangente. Utilise le théorème de Pythagore : \\[ \\begin{aligned} OT^{2} &= OP^{2} - PT^{2} \\\\ &= " + fmtD(OP) + "^{2} - " + fmtD(PT) + "^{2} = " + fmtD(OP * OP - PT * PT) + " \\\\ OT &= \\sqrt{" + fmtD(OP * OP - PT * PT) + "} = " + fmtD(OT) + " \\end{aligned} \\] Donc le rayon est <b>" + fmtD(OT) + " cm</b>.";
   }
   var prompt = "Dans le diagramme, P est un point à l'extérieur du cercle de centre O. La droite qui passe par P et T est une tangente (elle touche le cercle en un seul point, T), et " + given + ". Trouve la longueur de " + ask + ", en centimètres.";
-  var q = numq(prompt, vals[mode], 0.01, sol, { mode: "tangent-" + mode, OT: OT, PT: PT, OP: OP, tAng: tAng });
+  var q = numq(prompt, vals[mode], 0.01, sol, { mode: "tangent-" + mode,shape:({"tangent-OP":"hypotenuse","tangent-OT":"leg","tangent-PT":"leg"})[("tangent-" + mode)], OT: OT, PT: PT, OP: OP, tAng: tAng });
   q.figure = fig;
   return q;
 }, ["Le rayon qui va au point de tangence est perpendiculaire à la tangente, donc le triangle OTP est rectangle en T.", "Marque l'angle droit en T, puis utilise la relation de Pythagore dans le triangle OTP."]);
@@ -6843,7 +6843,7 @@ E("u8-central-inscribed", 8, ["9.7"], 1, "gen", function () {
     solution = "L'angle au centre sur un arc vaut le double de l'angle inscrit sur le même arc : \\[ \\begin{aligned} \\angle AOB &= 2 \\times " + fmtD(th) + "^{\\circ} \\\\ &= " + fmtD(cen) + "^{\\circ} \\end{aligned} \\] Donc l'angle AOB mesure <b>\\(" + fmtD(cen) + "^{\\circ}\\)</b>.";
     ans = cen;
   }
-  var q = numq(prompt, ans, 0.01, solution, { mode: dbl ? "inscribed-to-central" : "central-to-inscribed", th: th, rot: rot });
+  var q = numq(prompt, ans, 0.01, solution, { mode: dbl ? "inscribed-to-central" : "central-to-inscribed",shape:(dbl ? "inscribed-to-central" : "central-to-inscribed"), th: th, rot: rot });
   q.figure = fig;
   return q;
 }, ["L'angle au centre qui intercepte un arc vaut le double de l'angle inscrit qui intercepte le même arc.", "Décide si l'angle demandé est le double ou la moitié, puis calcule."]);
@@ -6874,7 +6874,7 @@ E("u8-inscribed-reflex", 8, ["9.7"], 2, "gen", function () {
     solution = "L'angle ACB intercepte l'arc majeur, donc trouve d'abord l'angle au centre réflexe sur cet arc, puis prends sa moitié : \\[ \\begin{aligned} \\text{réflexe } \\angle AOB &= 360^{\\circ} - " + fmtD(minor) + "^{\\circ} = " + fmtD(reflex) + "^{\\circ} \\\\ \\angle ACB &= " + fmtD(reflex) + "^{\\circ} \\div 2 = " + fmtD(ans) + "^{\\circ} \\end{aligned} \\] Donc l'angle ACB mesure <b>\\(" + fmtD(ans) + "^{\\circ}\\)</b>.";
   }
   var fig = circleGeomSVG({ pts: { A: A, B: B, C: C }, segs: [["O", "A"], ["O", "B"], ["C", "A"], ["C", "B"]], angles: angs });
-  var q = numq(prompt, ans, 0.01, solution, { mode: "reflex-" + mode, th: th, rot: rot });
+  var q = numq(prompt, ans, 0.01, solution, { mode: "reflex-" + mode,shape:("reflex-" + mode), th: th, rot: rot });
   q.figure = fig;
   return q;
 }, ["Un angle inscrit vaut la moitié de l'angle au centre sur le même arc, et l'arc qu'il intercepte décide quel angle au centre utiliser.", "Vérifie sur quel arc C se trouve : l'angle inscrit utilise l'angle au centre sur l'arc opposé, l'angle réflexe au besoin."]);

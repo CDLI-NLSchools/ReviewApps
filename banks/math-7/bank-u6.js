@@ -97,20 +97,20 @@ E("u6-inspection-trial", 6, ["8.14"], 1, "gen", function(){
     prompt="Solve \\("+a+v+" = "+b+"\\) by inspection.";
     sol="Inspection means finding the value that makes the equation true: "+a+" times what equals "+b+"?\\[ \\begin{aligned} "+a+v+" &= "+b+" \\\\ "+v+" &= "+x+" \\end{aligned} \\] The answer is <b>\\("+v+" = "+x+"\\)</b>.";
     errs=[{v:b-a,fb:"That subtracts "+a+" from "+b+". In "+a+v+", the variable is multiplied by "+a+", so divide instead."},{v:x+1,fb:"Check it: "+a+" times "+(x+1)+" is "+(a*(x+1))+", not "+b+"."},{v:b+a,fb:"That adds "+a+" to "+b+", which makes the value far too large."}];
-    return mcq(prompt,{t:String(x),fb:"Yes: "+a+" times "+x+" equals "+b+", so the equation is true."},u6iopts(x,errs),sol,{mode:mode,a:a});
+    return mcq(prompt,{t:String(x),fb:"Yes: "+a+" times "+x+" equals "+b+", so the equation is true."},u6iopts(x,errs),sol,{mode:mode,shape:(mode),a:a});
   }else if(mode==="plus"){
     a=ri(2,15);x=ri(2,15);b=x+a;
     prompt="Solve \\("+v+" + "+a+" = "+b+"\\) by inspection.";
     sol="Find the value that makes the equation true: what plus "+a+" equals "+b+"?\\[ \\begin{aligned} "+v+" + "+a+" &= "+b+" \\\\ "+v+" &= "+x+" \\end{aligned} \\] The answer is <b>\\("+v+" = "+x+"\\)</b>.";
     errs=[{v:b+a,fb:"That adds "+a+" to "+b+". The value added to "+a+" must be smaller than "+b+" here."},{v:x+1,fb:"Check it: "+(x+1)+" + "+a+" is "+(x+1+a)+", not "+b+"."},{v:a,fb:"That is the number added to the variable, not the value of the variable."}];
-    return mcq(prompt,{t:String(x),fb:"Yes: "+x+" + "+a+" equals "+b+", so the equation is true."},u6iopts(x,errs),sol,{mode:mode,a:a});
+    return mcq(prompt,{t:String(x),fb:"Yes: "+x+" + "+a+" equals "+b+", so the equation is true."},u6iopts(x,errs),sol,{mode:mode,shape:(mode),a:a});
   }
   a=ri(2,6);x=ri(3,9);b=ri(1,10);var c=a*x+b;
   var t1=x-1,t2=x+1;
   prompt="A student solves \\("+a+v+" + "+b+" = "+c+"\\) by systematic trial. Trial \\("+v+" = "+t1+"\\) gives a left side of "+(a*t1+b)+". Trial \\("+v+" = "+t2+"\\) gives a left side of "+(a*t2+b)+". What is the solution?";
   sol="The left side must equal "+c+". The trial "+t1+" gives "+(a*t1+b)+", which is too small, and the trial "+t2+" gives "+(a*t2+b)+", which is too large, so the solution lies between them.\\[ \\begin{aligned} "+a+v+" + "+b+" &= "+c+" \\\\ "+a+"("+x+") + "+b+" &= "+(a*x+b)+" \\end{aligned} \\] The answer is <b>\\("+v+" = "+x+"\\)</b>.";
   errs=[{v:t1,fb:"That trial gives a left side of "+(a*t1+b)+", not "+c+", so it is too small."},{v:t2,fb:"That trial gives a left side of "+(a*t2+b)+", not "+c+", so it is too large."},{v:x+2,fb:"The trials bracket the answer between "+t1+" and "+t2+", so it cannot be as large as "+(x+2)+"."}];
-  return mcq(prompt,{t:String(x),fb:"Yes: substituting "+x+" makes the left side equal "+c+"."},u6iopts(x,errs),sol,{mode:mode,a:a,b:b});
+  return mcq(prompt,{t:String(x),fb:"Yes: substituting "+x+" makes the left side equal "+c+"."},u6iopts(x,errs),sol,{mode:mode,shape:(mode),a:a,b:b});
 }, ["Inspection means finding the value that makes the equation true, and trial means testing values in order.", "Start by asking what value, placed in the equation, makes the two sides equal."]);
 
 E("u6-preservation-next", 6, ["8.1","8.2"], 1, "gen", function(){
@@ -142,7 +142,7 @@ E("u6-preservation-next", 6, ["8.1","8.2"], 1, "gen", function(){
            {t:"Subtract "+a3+" from both sides.",fb:"In "+a3+v+" the variable is multiplied by "+a3+", and subtraction does not undo multiplication."}];
     sol="Preservation of equality: whatever is done to one side must be done to the other. The multiplication by "+a3+" is undone by dividing by "+a3+", and it must happen on both sides.\\[ \\begin{aligned} "+a3+v+" \\div "+a3+" &= "+b3+" \\div "+a3+" \\\\ "+v+" &= "+x3+" \\end{aligned} \\] The step is <b>divide both sides by "+a3+"</b>.";
   }
-  return mcq(prompt,corr,distr,sol,{mode:mode});
+  return mcq(prompt,corr,distr,sol,{mode:mode,shape:(mode)});
 }, ["An equation stays balanced only when the same operation is applied to both sides.", "Start by spotting the operation attached to the variable, then choose its inverse on both sides."]);
 
 E("u6-one-step-balance", 6, ["8.9","8.8"], 1, "gen", function(){
@@ -202,14 +202,14 @@ E("u6-solve-other-forms", 6, ["8.14","8.2"], 2, "gen", function(){
     sol="Undo the subtraction first, then undo the multiplication, doing the same to both sides each time.\\[ \\begin{aligned} "+a+v+" - "+b+" &= "+c+" \\\\ "+a+v+" &= "+(c+b)+" \\\\ "+v+" &= "+x+" \\end{aligned} \\] The answer is <b>\\("+v+" = "+x+"\\)</b>. Check: "+a+"("+x+") - "+b+" = "+c+".";
     corr={t:String(x),fb:"Yes: adding "+b+" leaves "+a+v+" = "+(c+b)+", and dividing by "+a+" gives "+x+"." };
     errs=[{v:c+b,fb:"That adds "+b+" but stops before dividing by "+a+". One more step is needed."},{v:Math.max(1,Math.floor((c-b)/a)),fb:"That subtracts "+b+" instead of adding it back before dividing."},{v:x+2,fb:"Check it in the equation: "+a+"("+(x+2)+") - "+b+" is more than "+c+"." }];
-    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode,a:a,b:b});
+    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode,shape:(mode),a:a,b:b});
   }
   var a2=ri(2,9),x2=ri(2,12),b2=x2;
   prompt="Solve \\(\\frac{"+v+"}{"+a2+"} = "+b2+"\\).";
   sol="The variable is divided by "+a2+", so undo the division by multiplying both sides by "+a2+".\\[ \\begin{aligned} \\frac{"+v+"}{"+a2+"} &= "+b2+" \\\\ "+v+" &= "+b2+" \\times "+a2+" \\\\ "+v+" &= "+(a2*b2)+" \\end{aligned} \\] The answer is <b>\\("+v+" = "+(a2*b2)+"\\)</b>. Check: "+(a2*b2)+" divided by "+a2+" is "+b2+".";
   corr={t:String(a2*b2),fb:"Yes: multiplying both sides by "+a2+" gives "+v+" = "+b2+" times "+a2+" = "+(a2*b2)+"." };
   errs=[{v:b2+a2,fb:"That adds the divisor. The variable is divided by "+a2+", so multiply to undo it."},{v:b2,fb:"That is the result after division, not the value of the variable itself."},{v:Math.max(1,b2-a2),fb:"That subtracts the divisor. The variable is divided by "+a2+", so multiply to undo it."}];
-  return mcq(prompt,corr,u6iopts(a2*b2,errs),sol,{mode:mode,a:a2});
+  return mcq(prompt,corr,u6iopts(a2*b2,errs),sol,{mode:mode,shape:(mode),a:a2});
 }, ["Look at the form of the equation and undo each operation with its inverse, on both sides.", "Start by undoing the addition or subtraction, or by undoing the division if the variable is divided."]);
 
 E("u6-equivalent-form", 6, ["8.3"], 1, "gen", function(){
@@ -300,28 +300,28 @@ E("u6-one-step-problem", 6, ["8.7","8.9"], 1, "gen", function(){
     sol="Let \\(t\\) be the dawn temperature. The problem is represented by a one-step equation with counters or a number line in mind: rising means adding.\\[ \\begin{aligned} t + "+a+" &= "+b+" \\\\ t &= "+x+" \\end{aligned} \\] The dawn temperature was <b>"+x+" degrees</b>.";
     corr={t:String(x),fb:"Yes: "+x+" + "+a+" = "+b+", so the equation is satisfied."};
     errs=[{v:b+a,fb:"That adds the rise to the noon temperature. The dawn temperature must be smaller than the noon temperature here."},{v:a,fb:"That is the size of the rise, not the starting temperature."}];
-    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode});
+    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode,shape:({"deposit":"x plus","rise":"x plus","fall":"x minus","score":"x minus"})[(mode)]});
   }else if(mode==="fall"){
     var a2=ri(2,12);x=ri(2,16);var b2=x-a2;
     prompt="A hiker starts at an unknown elevation, in metres. After descending "+a2+" metres, the hiker is at "+b2+" metres. What was the starting elevation, in metres?";
     sol="Let \\(e\\) be the starting elevation. Descending means subtracting, giving a one-step equation.\\[ \\begin{aligned} e - "+a2+" &= "+b2+" \\\\ e &= "+x+" \\end{aligned} \\] The starting elevation was <b>"+x+" metres</b>.";
     corr={t:String(x),fb:"Yes: "+x+" - "+a2+" = "+b2+", so the equation is satisfied."};
     errs=[{v:b2-a2,fb:"That descends a second time. To undo a descent of "+a2+", add "+a2+" to the final elevation."},{v:a2,fb:"That is the size of the descent, not the starting elevation."}];
-    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode});
+    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode,shape:({"deposit":"x plus","rise":"x plus","fall":"x minus","score":"x minus"})[(mode)]});
   }else if(mode==="deposit"){
     var a3=ri(5,40);x=ri(10,80);var b3=x+a3;
     prompt="After depositing $"+a3+", a savings account holds $"+b3+". How much was in the account before the deposit, in dollars?";
     sol="Let \\(s\\) be the starting amount. A deposit adds to the account, giving a one-step equation.\\[ \\begin{aligned} s + "+a3+" &= "+b3+" \\\\ s &= "+x+" \\end{aligned} \\] The account held <b>$"+x+"</b> before the deposit.";
     corr={t:String(x),fb:"Yes: "+x+" + "+a3+" = "+b3+", so the equation is satisfied."};
     errs=[{v:b3+a3,fb:"That adds the deposit to the final balance. The starting amount must be smaller than the final balance here."},{v:a3,fb:"That is the size of the deposit, not the starting amount."}];
-    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode});
+    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode,shape:({"deposit":"x plus","rise":"x plus","fall":"x minus","score":"x minus"})[(mode)]});
   }
   var a4=ri(3,15);x=ri(5,30);var b4=x-a4;
   prompt="A team loses "+a4+" points to a penalty and ends with "+b4+" points. How many points did the team have before the penalty?";
   sol="Let \\(p\\) be the points before the penalty. Losing points means subtracting, giving a one-step equation.\\[ \\begin{aligned} p - "+a4+" &= "+b4+" \\\\ p &= "+x+" \\end{aligned} \\] The team had <b>"+x+" points</b> before the penalty.";
   corr={t:String(x),fb:"Yes: "+x+" - "+a4+" = "+b4+", so the equation is satisfied."};
   errs=[{v:b4-a4,fb:"That subtracts the penalty a second time. To undo losing "+a4+" points, add "+a4+" to the final score."},{v:a4,fb:"That is the size of the penalty, not the starting score."}];
-  return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode});
+  return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode,shape:({"deposit":"x plus","rise":"x plus","fall":"x minus","score":"x minus"})[(mode)]});
 }, ["Represent the story with a one-step equation first: a starting value plus or minus a change equals the result.", "Start by deciding whether the story adds to or subtracts from the unknown starting value."]);
 
 E("u6-verify-two-step", 6, ["8.16","8.17"], 2, "gen", function(){
@@ -453,22 +453,22 @@ E("u6-one-step-problem-cr", 6, ["8.9","8.7"], 1, "gen", function(){
     var a=ri(3,14);x=ri(-6,12);var b=x-a;
     prompt="Overnight, the temperature fell "+a+" degrees and reached "+b+" degrees by morning. What was the temperature in the evening, in degrees?";
     sol="Let \\(t\\) be the evening temperature. A fall is a subtraction, giving a one-step equation.\\[ \\begin{aligned} t - "+a+" &= "+b+" \\\\ t &= "+x+" \\end{aligned} \\] The evening temperature was <b>"+x+" degrees</b>. Check: "+x+" - "+a+" = "+b+".";
-    return numq(prompt,x,0,sol,{mode:mode});
+    return numq(prompt,x,0,sol,{mode:mode,shape:({"altitude":"x plus","tank":"x plus","owing":"x minus","temp":"x minus"})[(mode)]});
   }else if(mode==="tank"){
     var a2=ri(4,20);x=ri(15,60);var b2=x+a2;
     prompt="A water tank gains "+a2+" litres from a delivery and then holds "+b2+" litres. How many litres were in the tank before the delivery?";
     sol="Let \\(w\\) be the amount before the delivery. A gain is an addition, giving a one-step equation.\\[ \\begin{aligned} w + "+a2+" &= "+b2+" \\\\ w &= "+x+" \\end{aligned} \\] The tank held <b>"+x+" litres</b> before the delivery. Check: "+x+" + "+a2+" = "+b2+".";
-    return numq(prompt,x,0,sol,{mode:mode});
+    return numq(prompt,x,0,sol,{mode:mode,shape:({"altitude":"x plus","tank":"x plus","owing":"x minus","temp":"x minus"})[(mode)]});
   }else if(mode==="owing"){
     var a3=ri(3,25);x=ri(5,50);var b3=x-a3;
     prompt="Sam pays $"+a3+" toward a loan and still owes $"+b3+". How much did Sam owe at the start, in dollars?";
     sol="Let \\(d\\) be the starting amount owed. A payment subtracts from the amount owed, giving a one-step equation.\\[ \\begin{aligned} d - "+a3+" &= "+b3+" \\\\ d &= "+x+" \\end{aligned} \\] Sam owed <b>$"+x+"</b> at the start. Check: "+x+" - "+a3+" = "+b3+".";
-    return numq(prompt,x,0,sol,{mode:mode});
+    return numq(prompt,x,0,sol,{mode:mode,shape:({"altitude":"x plus","tank":"x plus","owing":"x minus","temp":"x minus"})[(mode)]});
   }
   var a4=ri(10,60);x=ri(20,120);var b4=x+a4;
   prompt="A drone climbs "+a4+" metres from its launch point and reaches an altitude of "+b4+" metres above the valley floor. How high above the valley floor was the launch point, in metres?";
   sol="Let \\(h\\) be the height of the launch point. Climbing adds height, giving a one-step equation.\\[ \\begin{aligned} h + "+a4+" &= "+b4+" \\\\ h &= "+x+" \\end{aligned} \\] The launch point was <b>"+x+" metres</b> above the valley floor. Check: "+x+" + "+a4+" = "+b4+".";
-  return numq(prompt,x,0,sol,{mode:mode});
+  return numq(prompt,x,0,sol,{mode:mode,shape:({"altitude":"x plus","tank":"x plus","owing":"x minus","temp":"x minus"})[(mode)]});
 }, ["Represent the story with a one-step equation: a starting value plus or minus a change equals the result.", "Start by deciding whether the change adds to or subtracts from the unknown starting value."]);
 
 E("u6-preservation-problem-cr", 6, ["8.2","8.15"], 1, "gen", function(){
@@ -517,7 +517,7 @@ E("u6-two-step-context", 6, ["8.15","8.12"], 2, "gen", function(){
     sol="Let \\(r\\) be the number of rolls on each tray. The trays hold the total minus the basket rolls.\\[ \\begin{aligned} "+a+"r + "+b+" &= "+total+" \\\\ "+a+"r &= "+(total-b)+" \\\\ r &= "+n+" \\end{aligned} \\] Each tray holds <b>"+n+" rolls</b>.";
     corr={t:String(n),fb:"Yes: removing the "+b+" basket rolls leaves "+(total-b)+" rolls on "+a+" trays, which is "+n+" per tray."};
     errs=[{v:total-b,fb:"That is the number of rolls on all the trays together. Divide by "+a+" to get the rolls per tray."},{v:Math.floor(total/a),fb:"That divides the whole total by "+a+", including the basket rolls. Remove the basket rolls first."},{v:n+a,fb:"Check it: "+a+" trays of "+(n+a)+" plus "+b+" basket rolls would be more than "+total+"." }];
-    return mcq(prompt,corr,u6iopts(n,errs),sol,{mode:mode});
+    return mcq(prompt,corr,u6iopts(n,errs),sol,{mode:mode,shape:(mode)});
   }
   var a2=ri(3,11),x2=ri(6,18),b2=ri(4,25),c2=a2*x2-b2;
   prompt="A ferry sells tickets at $"+a2+" each. After a group discount of $"+b2+" is taken off, a school pays $"+c2+" for its tickets. How many tickets did the school buy?";
@@ -525,7 +525,7 @@ E("u6-two-step-context", 6, ["8.15","8.12"], 2, "gen", function(){
   sol="Let \\(t\\) be the number of tickets. The discount is subtracted from the ticket cost.\\[ \\begin{aligned} "+a2+"t - "+b2+" &= "+c2+" \\\\ "+a2+"t &= "+(c2+b2)+" \\\\ t &= "+x2+" \\end{aligned} \\] The school bought <b>"+x2+" tickets</b>. Verify: "+a2+"("+x2+") - "+b2+" = "+c2+".";
   corr={t:String(x2),fb:"Yes: adding the discount back gives "+a2+"t = "+(c2+b2)+", and dividing by "+a2+" gives "+x2+"." };
   errs=[{v:c2+b2,fb:"That undoes the discount but stops before dividing by the ticket price."},{v:Math.max(1,Math.floor((c2-b2)/a2)),fb:"That takes the discount off a second time. The discount is undone by adding it back."},{v:x2+3,fb:"Check it: "+a2+"("+ (x2+3) +") - "+b2+" is more than "+c2+"." }];
-  return mcq(prompt,corr,u6iopts(x2,errs),sol,{mode:mode});
+  return mcq(prompt,corr,u6iopts(x2,errs),sol,{mode:mode,shape:(mode)});
 }, ["Write the equation the story describes, watching for amounts added or taken off the total.", "Start by separating the per-unit part from the fixed amount that is added or subtracted."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Error framing without error identification: flawed work is shown, but the student is asked only for the correct solution, so as delivered the item is the taught two-step solve (the typical deal, 47 of 60 in a mode census, is a two-step equation). Error-framing principle (November 26, 2026).
@@ -588,12 +588,12 @@ E("u6-solve-challenge-cr", 6, ["8.2","8.14"], 2, "gen", function(){
     var a=ri(4,12);x=ri(8,25);var b=ri(5,a*x-10),c=a*x-b;
     prompt="Solve \\("+a+v+" - "+b+" = "+c+"\\) for \\("+v+"\\). Show each balanced step in your work.";
     sol="Apply the preservation of equality twice: add "+b+" to both sides, then divide both sides by "+a+".\\[ \\begin{aligned} "+a+v+" - "+b+" &= "+c+" \\\\ "+a+v+" &= "+(c+b)+" \\\\ "+v+" &= "+x+" \\end{aligned} \\] The answer is <b>\\("+v+" = "+x+"\\)</b>. Verify by substitution: "+a+"("+x+") - "+b+" = "+c+".";
-    return numq(prompt,x,0,sol,{mode:mode,a:a,b:b});
+    return numq(prompt,x,0,sol,{mode:mode,shape:(mode),a:a,b:b});
   }
   var a2=ri(3,11);x=ri(6,20);var b2=ri(4,30),c2=a2*x+b2;
   prompt="Solve \\("+c2+" = "+a2+v+" + "+b2+"\\) for \\("+v+"\\). Show each balanced step in your work.";
   sol="The variable is on the right side, but the same balanced steps apply: subtract "+b2+" from both sides, then divide both sides by "+a2+".\\[ \\begin{aligned} "+c2+" &= "+a2+v+" + "+b2+" \\\\ "+(c2-b2)+" &= "+a2+v+" \\\\ "+x+" &= "+v+" \\end{aligned} \\] The answer is <b>\\("+v+" = "+x+"\\)</b>. Verify by substitution: "+a2+"("+x+") + "+b2+" = "+c2+".";
-  return numq(prompt,x,0,sol,{mode:mode,a:a2,b:b2});
+  return numq(prompt,x,0,sol,{mode:mode,shape:(mode),a:a2,b:b2});
 }, ["Undo the operations in reverse order, keeping both sides balanced at every step.", "Start with the operation that was applied last to the variable."]);
 
 // Level 2 depth build, December 4, 2026 (post-midterm queue).

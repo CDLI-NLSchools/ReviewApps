@@ -695,7 +695,7 @@ E("u1-environment-pattern", 1, ["7.4"], 2, "gen", function(){
        {t:cand[1], fb:"That swaps the growth and the starting part; check it at n = 1."},
        {t:cand[2], fb:"That subtracts the fixed part; the fixed part is added in this pattern."}],
       "The counts rise by \\("+T.a+"\\) each step, and the first count is \\("+(T.a+T.b)+" = "+T.a+" + "+T.b+"\\). So the count for \\(n\\) "+T.thing+" is \\("+corr+"\\). The answer is <b>"+corr+"</b>.",
-      {mode:"expr",a:T.a,b:T.b});
+      {mode:"expr",shape:"expr",a:T.a,b:T.b});
   }
   var k=ri(6,14), val=T.a*k+T.b;
   var cand2=[T.a*(k-1)+T.b, T.a*k, T.b*k+T.a, val+T.a];
@@ -704,7 +704,7 @@ E("u1-environment-pattern", 1, ["7.4"], 2, "gen", function(){
     {t:String(val), fb:"Correct: the pattern is "+u1Expr(T.a,T.b)+", which at n = "+k+" gives "+val+"."},
     ds.map(function(z){return {t:String(z), fb:"That does not match the pattern "+u1Expr(T.a,T.b)+" at n = "+k+"."};}),
     "The counts follow \\("+u1Expr(T.a,T.b)+"\\). \\[ \\begin{aligned} \\text{count} &= "+T.a+" \\times "+k+" + "+T.b+" \\\\ &= "+val+" \\end{aligned} \\] The answer is <b>"+val+"</b>.",
-    {mode:"value",a:T.a,b:T.b,k:k});
+    {mode:"value",shape:"value",a:T.a,b:T.b,k:k});
 }, ["Turn the first three cases into a relation before answering.", "Start by finding how much the count grows from one case to the next."]);
 
 E("u1-match-graph-panel", 1, ["7.6"], 1, "gen", function(){
@@ -763,12 +763,12 @@ E("u1-evaluate-cr", 1, ["7.8"], 1, "gen", function(){
     var a=ri(3,9), b=ri(5,20), x=ri(4,12), val=a*x+b;
     return numq("Evaluate \\("+u1Expr(a,b,v)+"\\) when \\("+v+" = "+x+"\\). Show your substitution.", val, 0,
       "\\[ \\begin{aligned} "+u1Expr(a,b,v)+" &= "+a+" \\times "+x+" + "+b+" \\\\ &= "+(a*x)+" + "+b+" \\\\ &= "+val+" \\end{aligned} \\] The answer is <b>"+val+"</b>.",
-      {mode:"lin",a:a,b:b,x:x});
+      {mode:"lin",shape:"lin",a:a,b:b,x:x});
   }
   var s=ri(3,9), c2=ri(2,15), val2=s*s+c2;
   return numq("Evaluate \\("+v+"^2 + "+c2+"\\) when \\("+v+" = "+s+"\\). Show your substitution.", val2, 0,
     "\\[ \\begin{aligned} "+v+"^2 + "+c2+" &= "+s+"^2 + "+c2+" \\\\ &= "+(s*s)+" + "+c2+" \\\\ &= "+val2+" \\end{aligned} \\] The answer is <b>"+val2+"</b>.",
-    {mode:"sq",s:s,c:c2});
+    {mode:"sq",shape:"sq",s:s,c:c2});
 }, ["Substitute the value first, then follow the order of operations.", "Start by rewriting the expression with the number in place of the variable."]);
 
 E("u1-table-value-cr", 1, ["7.9","7.7"], 1, "gen", function(){
@@ -996,7 +996,7 @@ E("u2-subtract-negative", 2, ["6.27"], 1, "gen", function(){
     {t:String(ans), fb:"Correct: "+(mode==="subneg"?"the two negatives combine into adding "+Math.abs(b)+".":"subtracting "+b+" moves down by "+b+".")},
     ds.map(function(z){return {t:String(z), fb:fbFor(z)};}),
     u2SignRuleSol(a,b,"-")+" Then \\("+a+" + "+u2Sg(-b)+" = "+ans+"\\). The answer is <b>"+ans+"</b>.",
-    {a:a,b:b,mode:mode});
+    {a:a,b:b,mode:mode,shape:(mode)});
 }, ["Two negatives in a row change the operation: subtracting a negative adds.", "Start by rewriting the subtraction as adding the opposite."]);
 
 E("u2-mixed-chain", 2, ["6.29","6.25","6.27"], 1, "gen", function(){
@@ -1093,7 +1093,7 @@ E("u2-numberline-cr", 2, ["6.26","6.28"], 1, "gen", function(){
   var end=isSub?a-b:a+b, move=isSub?-b:b;
   var q=numq("The number line shows a jump starting at \\("+a+"\\). The jump models "+(isSub?("the subtraction \\("+a+" - "+u2Sg(b)+"\\)"):("the addition \\("+a+" + "+u2Sg(b)+"\\)"))+". What value does the jump land on? Count the ticks as part of your work.", end, 0,
     (isSub?("Subtracting is adding the opposite: \\("+a+" - "+u2Sg(b)+" = "+a+" + "+u2Sg(move)+"\\). "):"")+"Starting at \\("+a+"\\) and moving "+Math.abs(move)+" units to the "+(move>0?"right":"left")+" lands on \\("+end+"\\). The answer is <b>"+end+"</b>.",
-    {a:a,b:b,isSub:isSub});
+    {a:a,b:b,isSub:isSub,shape:isSub?"subtraction":"addition"});
   q.figure=u2Line(a,end,(move>0?"+":"")+move,false);
   return q;
 }, ["The arrow's direction and length give the signed move.", "Start at the marked point and count ticks in the direction of the arrow."]);
@@ -1293,7 +1293,7 @@ E("u3-between", 3, ["3.5","3.3"], 1, "gen", function(){
       [{t:fmtF(a-0.02,2), fb:"That number is smaller than "+fmtF(a,2)+", so it is outside the pair."},
        {t:fmtF(b+0.02,2), fb:"That number is larger than "+fmtF(b,2)+", so it is outside the pair."},
        {t:fmtF(b+0.07,2), fb:"That number is larger than "+fmtF(b,2)+", so it is outside the pair."}],
-      sol, {mode:"dec", a:a, b:b});
+      sol, {mode:"dec",shape:"dec", a:a, b:b});
   }
   var dens=[4,5,6,8,10], d=pick(dens), n=ri(1,d-2);
   var lo=[n,d], hi=[n+1,d], mid=u3simp(2*n+1,2*d);
@@ -1304,7 +1304,7 @@ E("u3-between", 3, ["3.5","3.3"], 1, "gen", function(){
     [{t:u3fr(below[0],below[1]), fb:"That fraction is smaller than the first given fraction."},
      {t:u3fr(above[0],above[1]), fb:"That fraction is larger than the second given fraction."},
      {t:u3fr(lo[0],lo[1]), fb:"That is the endpoint itself, not a number between the pair."}],
-    sol2, {mode:"frac", n:n, d:d});
+    sol2, {mode:"frac",shape:"frac", n:n, d:d});
 }, ["A number between two numbers is larger than the smaller one and smaller than the larger one.", "Start by comparing each choice with both given numbers."]);
 
 E("u3-misplaced", 3, ["3.6","3.3"], 2, "var", varset([
@@ -1362,7 +1362,7 @@ E("u3-percent-convert", 3, ["3.7"], 1, "gen", function(){
       {t:"\\("+FR(s[0],s[1])+"\\)", fb:"Yes: "+p+"% = "+p+"/100, which simplifies to the fraction shown."},
       ds,
       "\\[ \\begin{aligned} "+p+"\\% &= "+FR(p,100)+" \\\\ &= "+FR(s[0],s[1])+" \\end{aligned} \\] The answer is <b>\\("+FR(s[0],s[1])+"\\)</b>.",
-      {mode:"frac", p:p});
+      {mode:"frac",shape:"frac", p:p});
   }
   var cor=p/100;
   var pool2=[p/10,p/1000,(100+p)/100,p,cor+0.1];
@@ -1377,7 +1377,7 @@ E("u3-percent-convert", 3, ["3.7"], 1, "gen", function(){
     {t:fmt(cor), fb:"Yes: dividing "+p+" by 100 moves the decimal point two places left."},
     ds2,
     "A percent is out of 100, so \\("+p+"\\% = "+p+" \\div 100 = "+fmt(cor)+"\\). The answer is <b>"+fmt(cor)+"</b>.",
-    {mode:"dec", p:p});
+    {mode:"dec",shape:"dec", p:p});
 }, ["Percent means out of 100.", "Start by writing the percent over 100, then simplify or divide."]);
 
 E("u3-frac-to-decimal", 3, ["3.11"], 1, "gen", function(){
@@ -1412,7 +1412,7 @@ E("u3-repeating-predict", 3, ["3.8","3.11"], 1, "gen", function(){
        {t:"0."+((d2<10?"0":"")+d2)+((d2<10?"0":"")+d2)+"...", fb:"That block is 9 times "+(k-1)+": one step short in the pattern."},
        {t:"0."+k+""+k+"...", fb:"That repeats the numerator itself; the block for elevenths is 9 times the numerator."}],
       "Each numerator adds another 0.0909..., so the repeating block for \\("+FR(k,11)+"\\) is \\(9 \\times "+k+" = "+dig+"\\), written with two digits. The answer is <b>0."+ds+ds+"...</b>.",
-      {mode:"p11", k:k});
+      {mode:"p11",shape:"p11", k:k});
   }
   if(mode===1){
     var m=ri(12,96);
@@ -1422,7 +1422,7 @@ E("u3-repeating-predict", 3, ["3.8","3.11"], 1, "gen", function(){
        {t:"0."+(m-1)+""+(m-1)+"...", fb:"That block is one less than the numerator: copy the numerator exactly."},
        {t:"0."+m+"...", fb:"That shows the block only once with no repeat shown; a repeating decimal keeps going."}],
       "For ninety-ninths, the two-digit numerator repeats: \\("+FR(m,99)+"\\) = 0."+m+""+m+".... The answer is <b>0."+m+""+m+"...</b>.",
-      {mode:"p99", m:m});
+      {mode:"p99",shape:"p99", m:m});
   }
   var pairs=[[1,9],[2,9],[4,9],[5,9],[7,9],[8,9],[1,3],[2,3],[1,6],[5,6],[3,11],[4,11],[5,11],[6,11],[7,11],[8,11],[9,11],[10,11]];
   var pr=pick(pairs), n=pr[0], d=pr[1], cor=u3repStr(n,d);
@@ -1435,7 +1435,7 @@ E("u3-repeating-predict", 3, ["3.8","3.11"], 1, "gen", function(){
     {t:cor, fb:"Yes: dividing "+n+" by "+d+" gives this repeating decimal."},
     out.slice(0,3).map(function(x){return {t:x, fb:"That decimal has different repeating digits: divide the numerator by the denominator to check."};}),
     "\\("+FR(n,d)+" = "+n+" \\div "+d+" = "+cor+"\\), and the digits keep repeating. The answer is <b>"+cor+"</b>.",
-    {mode:"direct", n:n, d:d});
+    {mode:"direct",shape:"direct", n:n, d:d});
 }, ["Look at how the repeating block changes as the numerator grows.", "Start by checking the pattern for the smallest numerators, then extend it."]);
 
 E("u3-match-decimals", 3, ["3.9","3.11"], 2, "var", varset([
@@ -1621,7 +1621,7 @@ E("u3-add-sub-decimals", 3, ["6.5","6.6"], 1, "gen", function(){
     : "\\[ \\begin{aligned} "+fmtF(A,2)+" - "+fmtF(B,2)+" &= "+fmtF(ans,2)+" \\end{aligned} \\] The answer is <b>"+corT+"</b>.";
   return mcq(prompt,
     {t:corT, fb:"Yes: lining up the decimal points and working column by column gives this value."},
-    ds, sol, {mode:c.add?"add":"sub", A:A, B:B});
+    ds, sol, {mode:c.add?"add":"sub",shape:(c.add?"add":"sub"), A:A, B:B});
 }, ["Line up the decimal points before adding or subtracting.", "Start by rewriting the numbers with the decimal points in one column."]);
 
 E("u3-frontend-sum", 3, ["6.1","6.4"], 2, "gen", function(){
@@ -1654,7 +1654,7 @@ E("u3-frontend-sum", 3, ["6.1","6.4"], 2, "gen", function(){
     {t:corStr, fb:"Yes: "+fe+", which matches this placement."},
     ds,
     "Front-end estimation: "+fe+", so the answer is in the "+(val>=100?"hundreds":val>=10?"tens":"ones")+" range. Placing the decimal point to give "+corStr+" matches. The answer is <b>"+corStr+"</b>.",
-    {mode:isSum?"sum":"diff"});
+    {mode:isSum?"sum":"diff",shape:(isSum?"sum":"diff")});
 }, ["Front-end estimation uses the leading digits to judge the size of the answer.", "Start by adding or subtracting just the whole-number front ends."]);
 
 E("u3-mult-decimals", 3, ["6.7"], 1, "gen", function(){
@@ -1722,7 +1722,7 @@ E("u3-frontend-prod-quot", 3, ["6.2","6.3"], 2, "gen", function(){
     {t:corStr, fb:"Yes: "+feText+", which matches this placement."},
     ds,
     "Front-end estimation: "+feText+", so the answer must be that size. Only "+corStr+" fits. The answer is <b>"+corStr+"</b>.",
-    {mode:isProd?"prod":"quot"});
+    {mode:isProd?"prod":"quot",shape:(isProd?"prod":"quot")});
 }, ["Front-end estimation uses the leading digits to judge the size of the answer.", "Start by multiplying or dividing just the front-end whole numbers."]);
 
 E("u3-div-decimals", 3, ["6.8"], 1, "gen", function(){
@@ -1782,7 +1782,7 @@ E("u3-tech-multdiv", 3, ["6.9"], 1, "gen", function(){
       {t:"$"+fmtF(total,2), fb:"Yes: "+n+" x $"+fmtF(p,2)+" = $"+fmtF(total,2)+"."},
       ds,
       "\\[ \\begin{aligned} "+n+" \\times "+fmtF(p,2)+" &= "+fmtF(total,2)+" \\end{aligned} \\] The answer is <b>$"+fmtF(total,2)+"</b>.",
-      {mode:"mult", n:n, p:p});
+      {mode:"mult",shape:"mult", n:n, p:p});
   }
   var T=ri(40000,90000)/100, nv=ri(3,9);
   var each=Math.round(T/nv*100)/100;
@@ -1798,7 +1798,7 @@ E("u3-tech-multdiv", 3, ["6.9"], 1, "gen", function(){
     {t:"$"+fmtF(each,2), fb:"Yes: $"+fmtF(T,2)+" divided by "+nv+" rounds to $"+fmtF(each,2)+"."},
     ds2,
     "\\[ \\begin{aligned} "+fmtF(T,2)+" \\div "+nv+" &= "+fmt(T/nv,4)+" \\approx "+fmtF(each,2)+" \\end{aligned} \\] The answer is <b>$"+fmtF(each,2)+"</b>.",
-    {mode:"div", T:T, n:nv});
+    {mode:"div",shape:"div", T:T, n:nv});
 }, ["Break the calculation into a setup (what operation, which numbers) before using technology for the arithmetic.", "Start by writing the multiplication or division the problem describes."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. A two-to-three operation decimal evaluation under order of operations: the performance 6.10 names, executed in the taught order. Indicator-wording ceiling.
@@ -1855,7 +1855,7 @@ E("u3-percent-of", 3, ["6.11","3.7"], 1, "gen", function(){
       {t:fmt(ans,2), fb:"Yes: "+p+"% = "+fmt(p/100)+", and "+fmt(p/100)+" of "+N+" is "+fmt(ans,2)+"."},
       ds,
       "\\[ \\begin{aligned} "+p+"\\% \\text{ of } "+N+" &= "+fmt(p/100)+" \\times "+N+" \\\\ &= "+fmt(ans,2)+" \\end{aligned} \\] The answer is <b>"+fmt(ans,2)+"</b>.",
-      {mode:"of", N:N, p:p});
+      {mode:"of",shape:"of", N:N, p:p});
   }
   var Ns2=[40,50,60,80,100,120,150,200,240,300];
   var N2=pick(Ns2), k2=pick([5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95]);
@@ -1872,7 +1872,7 @@ E("u3-percent-of", 3, ["6.11","3.7"], 1, "gen", function(){
     {t:k2+"%", fb:"Yes: "+fmt(part,1)+"/"+N2+" = "+fmt(k2/100)+", which is "+k2+"%."},
     ds3,
     "\\[ \\begin{aligned} "+FR(Math.round(part*10),N2*10)+" &= "+fmt(k2/100)+" \\\\ &= "+k2+"\\% \\end{aligned} \\] The answer is <b>"+k2+"%</b>.",
-    {mode:"find", N:N2, k:k2});
+    {mode:"find",shape:"find", N:N2, k:k2});
 }, ["Percent of a number: convert the percent to a decimal and multiply.", "Start by writing the percent as a decimal (divide by 100)."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Percent of the price, then add it on: the two taught steps of the tax problem 6.12 names. Indicator-wording ceiling.
@@ -1906,7 +1906,7 @@ E("u3-reasonableness", 3, ["6.4"], 1, "gen", function(){
        {t:"Estimate "+Math.round(a/10)*10+" x "+b+" = "+est+"; since "+fmt(given,1)+" is a whole number it must be right", fb:"The estimate says the product should be near "+est+", far from the given value."},
        {t:"Add "+a+" + "+b+" = "+(a+b)+" to check the multiplication, using the same two numbers", fb:"Adding does not check a product: use a rounded multiplication estimate."}],
       "Estimate with rounded numbers: "+Math.round(a/10)*10+" x "+b+" = "+est+". The true product is "+cor+", so "+fmt(given,1)+" is far too small. The answer is <b>the estimate check</b>.",
-      {mode:"mult"});
+      {mode:"mult",shape:"mult"});
   }
   if(mode===1){
     var x=ri(210,480)+ri(1,99)/100, y=ri(110,290)+ri(1,99)/100, s=x+y, giv=Math.round(s)+100;
@@ -1917,7 +1917,7 @@ E("u3-reasonableness", 3, ["6.4"], 1, "gen", function(){
        {t:"Estimate "+Math.round(x)+" + "+Math.round(y)+" = "+est2+"; since the given answer ends in .00 it must be right", fb:"The estimate says the sum should be near "+est2+", far from the given value."},
        {t:"Multiply the two numbers to check the addition, with the same two numbers", fb:"Multiplication does not check an addition: use a rounded addition estimate."}],
       "Estimate with rounded numbers: "+Math.round(x)+" + "+Math.round(y)+" = "+est2+". The true sum is "+fmt(s,2)+", so "+fmt(giv,2)+" is too large. The answer is <b>the estimate check</b>.",
-      {mode:"add"});
+      {mode:"add",shape:"add"});
   }
   var T=ri(120,360), n=ri(4,8), per=T/n, giv2=per*10, est3=Math.round(T/10)*10/n;
   return mcq("Ravi calculates "+T+" / "+n+" = "+fmt(giv2,1)+". Which check shows whether his answer is reasonable?",
@@ -1926,7 +1926,7 @@ E("u3-reasonableness", 3, ["6.4"], 1, "gen", function(){
      {t:"Estimate "+Math.round(T/10)*10+" / "+n+" = "+fmt(est3,1)+"; since "+fmt(giv2,1)+" beats a tenth of "+T+" it must be right", fb:"The estimate says the quotient should be near "+fmt(est3,1)+", far from the given value."},
      {t:"Subtract "+n+" from "+T+" to check the division, rather than estimating the quotient", fb:"Subtraction does not check a quotient: use a rounded division estimate."}],
     "Estimate with rounded numbers: "+Math.round(T/10)*10+" / "+n+" = "+fmt(est3,1)+". The true quotient is "+fmt(per,2)+", so "+fmt(giv2,1)+" is too large. The answer is <b>the estimate check</b>.",
-    {mode:"div"});
+    {mode:"div",shape:"div"});
 }, ["A quick estimate with rounded numbers tells you the size the answer should be.", "Start by rounding each number to a friendly value and redoing the operation."]);
 
 E("u3-cr-add-sub", 3, ["6.5","6.6"], 2, "gen", function(){
@@ -2217,7 +2217,7 @@ E("u4-radius-diameter", 4, ["9.11"], 1, "gen", function(){
       {t:String(d), fb:"Yes: the diameter is twice the radius."},
       dsR,
       "The diameter passes through the centre and is made of two radii: \\(d = 2 \\times "+r+" = "+d+"\\) cm. The answer is <b>"+d+" cm</b>.",
-      {mode:"r", r:r});
+      {mode:"r",shape:"r", r:r});
     q.figure=circleSVG("r = "+r+" cm","r");
     return q;
   }
@@ -2231,7 +2231,7 @@ E("u4-radius-diameter", 4, ["9.11"], 1, "gen", function(){
     {t:String(r2), fb:"Yes: the radius is half the diameter."},
     dsD,
     "The radius is half the diameter: \\(r = "+d2+" \\div 2 = "+r2+"\\) cm. The answer is <b>"+r2+" cm</b>.",
-    {mode:"d", d:d2});
+    {mode:"d",shape:"d", d:d2});
   q2.figure=circleSVG("d = "+d2+" cm","d");
   return q2;
 }, ["The diameter is two radii end to end.", "Start by picturing the radius from the centre to the edge, then double or halve."]);
@@ -2335,7 +2335,7 @@ E("u4-circumference", 4, ["9.10","9.8"], 1, "gen", function(){
       {t:fmtF(C,2), fb:"Yes: C = 3.14 x "+d+" = "+fmtF(C,2)+" cm."},
       ds,
       "\\[ \\begin{aligned} C &= \\pi d \\\\ &= 3.14 \\times "+d+" \\\\ &= "+fmtF(C,2)+" \\text{ cm} \\end{aligned} \\] The answer is <b>"+fmtF(C,2)+" cm</b>.",
-      {mode:"d", d:d});
+      {mode:"d",shape:"d", d:d});
     q.figure=circleSVG("d = "+d+" cm","d");
     return q;
   }
@@ -2351,7 +2351,7 @@ E("u4-circumference", 4, ["9.10","9.8"], 1, "gen", function(){
     {t:fmtF(C2,2), fb:"Yes: C = 2 x 3.14 x "+r+" = "+fmtF(C2,2)+" cm."},
     ds2,
     "\\[ \\begin{aligned} C &= 2\\pi r \\\\ &= 2 \\times 3.14 \\times "+r+" \\\\ &= "+fmtF(C2,2)+" \\text{ cm} \\end{aligned} \\] The answer is <b>"+fmtF(C2,2)+" cm</b>.",
-    {mode:"r", r:r});
+    {mode:"r",shape:"r", r:r});
   q2.figure=circleSVG("r = "+r+" cm","r");
   return q2;
 }, ["Circumference is pi times the diameter, or two times pi times the radius.", "Start by deciding whether the diagram gives you the radius or the diameter."]);
@@ -2503,7 +2503,7 @@ E("u4-area-circle", 4, ["9.9","9.3"], 2, "gen", function(){
       {t:fmtF(As,2)+" cm²", fb:"Yes: half of 3.14 x "+rs+"² is "+fmtF(As,2)+" cm²."},
       dsS,
       "\\[ \\begin{aligned} A &= "+FR("3.14 \\times "+rs+"^2","2")+" \\\\ &= "+fmtF(As,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(As,2)+" cm²</b>.",
-      {mode:"semi", r:rs});
+      {mode:"semi",shape:"semi", r:rs});
     qS.figure=circleSVG("r = "+rs+" cm","r");
     return qS;
   }
@@ -2520,7 +2520,7 @@ E("u4-area-circle", 4, ["9.9","9.3"], 2, "gen", function(){
       {t:fmtF(A,2)+" cm²", fb:"Yes: A = 3.14 x "+r+"² = "+fmtF(A,2)+" cm²."},
       ds,
       "\\[ \\begin{aligned} A &= \\pi r^2 \\\\ &= 3.14 \\times "+r+"^2 \\\\ &= "+fmtF(A,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(A,2)+" cm²</b>.",
-      {mode:"r", r:r});
+      {mode:"r",shape:"r", r:r});
     q.figure=circleSVG("r = "+r+" cm","r");
     return q;
   }
@@ -2536,7 +2536,7 @@ E("u4-area-circle", 4, ["9.9","9.3"], 2, "gen", function(){
     {t:fmtF(A2,2)+" cm²", fb:"Yes: radius is "+r2+" cm, and A = 3.14 x "+r2+"² = "+fmtF(A2,2)+" cm²."},
     ds2,
     "\\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r2+" \\\\ A &= \\pi r^2 = 3.14 \\times "+r2+"^2 \\\\ &= "+fmtF(A2,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(A2,2)+" cm²</b>.",
-    {mode:"d", d:d});
+    {mode:"d",shape:"d", d:d});
   q2.figure=circleSVG("d = "+d+" cm","d");
   return q2;
 }, ["Area of a circle is pi times the radius squared.", "Start by making sure you have the radius; halve the diameter if that is what is given."]);
@@ -2583,7 +2583,7 @@ E("u4-circle-context", 4, ["9.10"], 2, "gen", function(){
       {t:fmtF(dist,2), fb:"Yes: one turn covers one circumference, and the total converts to "+fmtF(dist,2)+" m."},
       ds,
       "\\[ \\begin{aligned} C &= 3.14 \\times "+d+" = "+fmtF(3.14*d,2)+" \\text{ cm} \\\\ \\text{distance} &= "+fmtF(3.14*d,2)+" \\times "+n+" = "+fmtF(3.14*d*n,2)+" \\text{ cm} \\\\ &= "+fmtF(dist,2)+" \\text{ m} \\end{aligned} \\] The answer is <b>"+fmtF(dist,2)+" m</b>.",
-      {mode:"wheel", d:d, n:n}); q.figure=circleSVG("d = "+d+" cm","d"); return q;
+      {mode:"wheel",shape:"wheel", d:d, n:n}); q.figure=circleSVG("d = "+d+" cm","d"); return q;
   }
   var r=pick([3,5,6,7,8,9]), rope=2*2*3.14*r;
   var pool2=[2*3.14*r,3.14*r*r,rope+6.28,rope*1.5];
@@ -2597,7 +2597,7 @@ E("u4-circle-context", 4, ["9.10"], 2, "gen", function(){
     {t:fmtF(rope,2), fb:"Yes: one loop is "+fmtF(2*3.14*r,2)+" m, and two loops double it."},
     ds2,
     "\\[ \\begin{aligned} C &= 2 \\times 3.14 \\times "+r+" = "+fmtF(2*3.14*r,2)+" \\text{ m} \\\\ \\text{rope} &= 2 \\times "+fmtF(2*3.14*r,2)+" = "+fmtF(rope,2)+" \\text{ m} \\end{aligned} \\] The answer is <b>"+fmtF(rope,2)+" m</b>.",
-    {mode:"rope", r:r}); q.figure=circleSVG("r = "+r+" m","r"); return q;
+    {mode:"rope",shape:"rope", r:r}); q.figure=circleSVG("r = "+r+" m","r"); return q;
 }, ["Each full turn or loop of a circle covers one circumference.", "Start by finding the circumference of the circle in the problem."]);
 
 E("u4-graph-attributes", 4, ["11.2"], 1, "gen", function(){
@@ -2613,7 +2613,7 @@ E("u4-graph-attributes", 4, ["11.2"], 1, "gen", function(){
       {t:miss+"%", fb:"Yes: the percents in a circle graph add to 100%."},
       dsP,
       "\\[ \\begin{aligned} \\text{missing} &= 100 - ("+a+" + "+b+" + "+c+") \\\\ &= "+miss+" \\end{aligned} \\] The percents in a circle graph always add to 100%. The answer is <b>"+miss+"%</b>.",
-      {mode:"pct"});
+      {mode:"pct",shape:"pct"});
   }
   var x=ri(9,16)*10, y=ri(7,12)*10, miss2=360-x-y-ri(6,10)*10;
   if(miss2<30){miss2=60;}
@@ -2627,7 +2627,7 @@ E("u4-graph-attributes", 4, ["11.2"], 1, "gen", function(){
     {t:miss2+"°", fb:"Yes: the central angles in a circle graph add to 360°."},
     dsG,
     "\\[ \\begin{aligned} \\text{missing} &= 360 - ("+x+" + "+y+" + "+z+") \\\\ &= "+miss2+" \\end{aligned} \\] The central angles in a circle graph always add to 360°. The answer is <b>"+miss2+"°</b>.",
-    {mode:"ang"});
+    {mode:"ang",shape:"ang"});
 }, ["Two totals rule every circle graph: percents add to 100 and central angles add to 360.", "Start by adding the parts you are given, then subtract from the full total."]);
 
 E("u4-graph-media", 4, ["11.1"], 2, "var", varset([
@@ -2761,13 +2761,13 @@ E("u4-cr-area-circle", 4, ["9.9","9.3"], 2, "gen", function(){
     var q=numq("A circular splash pad has diameter "+d+" m. Using 3.14 for pi, what is the area of the splash pad? Give your answer in square metres.",
       A, 0.01,
       "\\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r+" \\text{ m} \\\\ A &= 3.14 \\times "+r+"^2 \\\\ &= "+fmtF(A,2)+" \\text{ m}^2 \\end{aligned} \\] The answer is <b>"+fmtF(A,2)+" m²</b>.",
-      {mode:"d", d:d}); q.figure=circleSVG("d = "+d+" m","d"); return q;
+      {mode:"d",shape:"d", d:d}); q.figure=circleSVG("d = "+d+" m","d"); return q;
   }
   var rr=ri(3,30), AA=3.14*rr*rr;
   var q=numq("A circular rug has radius "+rr+" m. Using 3.14 for pi, what is the area of the rug? Give your answer in square metres.",
     AA, 0.01,
     "\\[ \\begin{aligned} A &= 3.14 \\times "+rr+"^2 \\\\ &= "+fmtF(AA,2)+" \\text{ m}^2 \\end{aligned} \\] The answer is <b>"+fmtF(AA,2)+" m²</b>.",
-    {mode:"r", r:rr}); q.figure=circleSVG("r = "+rr+" m","r"); return q;
+    {mode:"r",shape:"r", r:rr}); q.figure=circleSVG("r = "+rr+" m","r"); return q;
 }, ["Make sure you have the radius, then use A = pi x r².", "Start by finding the radius: halve the diameter if that is what is given."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Rectangle area plus semicircle area, added together: two taught area computations in the composite form 9.3 names. Indicator-wording ceiling.
@@ -2903,7 +2903,7 @@ E("u4-draw-string", 4, ["9.12"], 2, "gen", function(){
        {t:(L/2)+" m", fb:"That halves the string: the diameter is longer than the radius, not shorter."},
        {t:(4*L)+" m", fb:"That doubles the diameter again: the diameter is exactly two string lengths."}],
       "The tight string holds every marked point the same distance from the stake, so the string is the radius. Diameter = \\(2 \\times "+L+" = "+D+"\\) m. The answer is <b>"+D+" m</b>.",
-      {mode:"string", v:L});
+      {mode:"string",shape:"given radius", v:L});
     qS.figure=circleSVG("r = "+L+" m","r");
     return qS;
   }
@@ -2915,7 +2915,7 @@ E("u4-draw-string", 4, ["9.12"], 2, "gen", function(){
        {t:String(2*Dd), fb:"That doubles the diameter: halve it to get the radius."},
        {t:fmt(Dd/4), fb:"That is a quarter of the diameter: the radius is half of it, "+open+" cm."}],
       "The compass opening is the radius of the circle it draws. Radius = \\("+Dd+" \\div 2 = "+open+"\\) cm, so open it <b>"+open+" cm</b>.",
-      {mode:"compassD", v:Dd});
+      {mode:"compassD",shape:"given diameter", v:Dd});
     qD.figure=circleSVG("d = "+Dd+" cm","d");
     return qD;
   }
@@ -2926,7 +2926,7 @@ E("u4-draw-string", 4, ["9.12"], 2, "gen", function(){
      {t:String(4*x), fb:"That doubles twice: the diameter is two radii, "+D2+" cm."},
      {t:String(3*x), fb:"That is three times the opening: the diameter is exactly two radii."}],
     "The compass opening is the radius, "+x+" cm. Diameter = \\(2 \\times "+x+" = "+D2+"\\) cm. The answer is <b>"+D2+" cm</b>.",
-    {mode:"compassR", v:x});
+    {mode:"compassR",shape:"given radius", v:x});
   qR.figure=circleSVG("r = "+x+" cm","r");
   return qR;
 }, ["However a circle is drawn, the tool sets the radius; the diameter is two radii.", "Start by naming the radius the tool is set to."]);
@@ -3437,7 +3437,7 @@ E("u5-three-fractions", 5, ["6.23","6.17","6.22"], 2, "gen", function(){
     prompt="A full jug holds 1 litre of water. A class pours out "+u5M(ns[0],ds[0])+" of a litre for an experiment and "+u5M(ns[1],ds[1])+" of a litre for cleaning brushes. How many litres are left in the jug? Give your answer as a fraction or mixed number in lowest terms.";
     sol="The jug starts at 1 whole, which is \\(" +FR(L,L)+ "\\). Rewrite the amounts poured out over the common denominator "+L+" and subtract.\\[ \\begin{aligned} 1 - "+FR(ns[0],ds[0])+" - "+FR(ns[1],ds[1])+" &= "+FR(L,L)+" - "+FR(ns[0]*(L/ds[0]),L)+" - "+FR(ns[1]*(L/ds[1]),L)+" \\\\ &= "+FR(ansN,L)+" \\\\ &= "+u5disp(ansN,L)+" \\end{aligned} \\] The answer is <b>"+u5M(ansN,L)+"</b>.";
   }
-  return textq(prompt,u5accept(ansN,L),sol,{mode:"three-"+mode,ns:ns,ds:ds});
+  return textq(prompt,u5accept(ansN,L),sol,{mode:"three-"+mode,shape:("three-"+mode),ns:ns,ds:ds});
 }, ["Work with one common denominator for every fraction in the problem.", "Start by rewriting each fraction over the least common multiple of all the denominators."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Error framing without error identification: the flawed claim is shown, but the student is asked only for the correct sum or difference, so as delivered the item is the taught unlike-denominator procedure (rewrite over a common denominator, then operate). Error-framing principle (November 26, 2026).
@@ -3514,7 +3514,7 @@ E("u5-mixed-multistep", 5, ["6.23","6.21"], 2, "gen", function(){
     prompt="Two boards measuring "+"\\("+A+"\\)"+" metres and "+"\\("+B+"\\)"+" metres are joined end to end. Then a piece "+"\\("+C+"\\)"+" metres long is cut off the joined board. How many metres are left? Give your answer as a fraction or mixed number in lowest terms.";
     sol="Joining the boards is an addition, and cutting a piece off is a subtraction.\\[ \\begin{aligned} "+A+" + "+B+" &= "+u5disp(tot,d)+" \\\\ "+u5disp(tot,d)+" - "+C+" &= "+u5disp(N,d)+" \\end{aligned} \\] The answer is <b>"+u5M(N,d)+"</b>.";
   }
-  return textq(prompt,u5accept(N,d),sol,{mode:"mixed-multistep-"+mode,d:d});
+  return textq(prompt,u5accept(N,d),sol,{mode:"mixed-multistep-"+mode,shape:("mixed-multistep-"+mode),d:d});
 }, ["This problem has two steps: combine amounts first, or add the amounts used before subtracting.", "Start by deciding which operation the first step of the story calls for."]);
 
 /* Bimodal build additions (Nov 19, 2026): two selected-response generators for Unit 5, on the thinnest indicators 6.13, 6.14, 6.18 and 6.19. SME-flagged for the specialist pass. */
@@ -3709,20 +3709,20 @@ E("u6-inspection-trial", 6, ["8.14"], 1, "gen", function(){
     prompt="Solve \\("+a+v+" = "+b+"\\) by inspection.";
     sol="Inspection means finding the value that makes the equation true: "+a+" times what equals "+b+"?\\[ \\begin{aligned} "+a+v+" &= "+b+" \\\\ "+v+" &= "+x+" \\end{aligned} \\] The answer is <b>\\("+v+" = "+x+"\\)</b>.";
     errs=[{v:b-a,fb:"That subtracts "+a+" from "+b+". In "+a+v+", the variable is multiplied by "+a+", so divide instead."},{v:x+1,fb:"Check it: "+a+" times "+(x+1)+" is "+(a*(x+1))+", not "+b+"."},{v:b+a,fb:"That adds "+a+" to "+b+", which makes the value far too large."}];
-    return mcq(prompt,{t:String(x),fb:"Yes: "+a+" times "+x+" equals "+b+", so the equation is true."},u6iopts(x,errs),sol,{mode:mode,a:a});
+    return mcq(prompt,{t:String(x),fb:"Yes: "+a+" times "+x+" equals "+b+", so the equation is true."},u6iopts(x,errs),sol,{mode:mode,shape:(mode),a:a});
   }else if(mode==="plus"){
     a=ri(2,15);x=ri(2,15);b=x+a;
     prompt="Solve \\("+v+" + "+a+" = "+b+"\\) by inspection.";
     sol="Find the value that makes the equation true: what plus "+a+" equals "+b+"?\\[ \\begin{aligned} "+v+" + "+a+" &= "+b+" \\\\ "+v+" &= "+x+" \\end{aligned} \\] The answer is <b>\\("+v+" = "+x+"\\)</b>.";
     errs=[{v:b+a,fb:"That adds "+a+" to "+b+". The value added to "+a+" must be smaller than "+b+" here."},{v:x+1,fb:"Check it: "+(x+1)+" + "+a+" is "+(x+1+a)+", not "+b+"."},{v:a,fb:"That is the number added to the variable, not the value of the variable."}];
-    return mcq(prompt,{t:String(x),fb:"Yes: "+x+" + "+a+" equals "+b+", so the equation is true."},u6iopts(x,errs),sol,{mode:mode,a:a});
+    return mcq(prompt,{t:String(x),fb:"Yes: "+x+" + "+a+" equals "+b+", so the equation is true."},u6iopts(x,errs),sol,{mode:mode,shape:(mode),a:a});
   }
   a=ri(2,6);x=ri(3,9);b=ri(1,10);var c=a*x+b;
   var t1=x-1,t2=x+1;
   prompt="A student solves \\("+a+v+" + "+b+" = "+c+"\\) by systematic trial. Trial \\("+v+" = "+t1+"\\) gives a left side of "+(a*t1+b)+". Trial \\("+v+" = "+t2+"\\) gives a left side of "+(a*t2+b)+". What is the solution?";
   sol="The left side must equal "+c+". The trial "+t1+" gives "+(a*t1+b)+", which is too small, and the trial "+t2+" gives "+(a*t2+b)+", which is too large, so the solution lies between them.\\[ \\begin{aligned} "+a+v+" + "+b+" &= "+c+" \\\\ "+a+"("+x+") + "+b+" &= "+(a*x+b)+" \\end{aligned} \\] The answer is <b>\\("+v+" = "+x+"\\)</b>.";
   errs=[{v:t1,fb:"That trial gives a left side of "+(a*t1+b)+", not "+c+", so it is too small."},{v:t2,fb:"That trial gives a left side of "+(a*t2+b)+", not "+c+", so it is too large."},{v:x+2,fb:"The trials bracket the answer between "+t1+" and "+t2+", so it cannot be as large as "+(x+2)+"."}];
-  return mcq(prompt,{t:String(x),fb:"Yes: substituting "+x+" makes the left side equal "+c+"."},u6iopts(x,errs),sol,{mode:mode,a:a,b:b});
+  return mcq(prompt,{t:String(x),fb:"Yes: substituting "+x+" makes the left side equal "+c+"."},u6iopts(x,errs),sol,{mode:mode,shape:(mode),a:a,b:b});
 }, ["Inspection means finding the value that makes the equation true, and trial means testing values in order.", "Start by asking what value, placed in the equation, makes the two sides equal."]);
 
 E("u6-preservation-next", 6, ["8.1","8.2"], 1, "gen", function(){
@@ -3754,7 +3754,7 @@ E("u6-preservation-next", 6, ["8.1","8.2"], 1, "gen", function(){
            {t:"Subtract "+a3+" from both sides.",fb:"In "+a3+v+" the variable is multiplied by "+a3+", and subtraction does not undo multiplication."}];
     sol="Preservation of equality: whatever is done to one side must be done to the other. The multiplication by "+a3+" is undone by dividing by "+a3+", and it must happen on both sides.\\[ \\begin{aligned} "+a3+v+" \\div "+a3+" &= "+b3+" \\div "+a3+" \\\\ "+v+" &= "+x3+" \\end{aligned} \\] The step is <b>divide both sides by "+a3+"</b>.";
   }
-  return mcq(prompt,corr,distr,sol,{mode:mode});
+  return mcq(prompt,corr,distr,sol,{mode:mode,shape:(mode)});
 }, ["An equation stays balanced only when the same operation is applied to both sides.", "Start by spotting the operation attached to the variable, then choose its inverse on both sides."]);
 
 E("u6-one-step-balance", 6, ["8.9","8.8"], 1, "gen", function(){
@@ -3814,14 +3814,14 @@ E("u6-solve-other-forms", 6, ["8.14","8.2"], 2, "gen", function(){
     sol="Undo the subtraction first, then undo the multiplication, doing the same to both sides each time.\\[ \\begin{aligned} "+a+v+" - "+b+" &= "+c+" \\\\ "+a+v+" &= "+(c+b)+" \\\\ "+v+" &= "+x+" \\end{aligned} \\] The answer is <b>\\("+v+" = "+x+"\\)</b>. Check: "+a+"("+x+") - "+b+" = "+c+".";
     corr={t:String(x),fb:"Yes: adding "+b+" leaves "+a+v+" = "+(c+b)+", and dividing by "+a+" gives "+x+"." };
     errs=[{v:c+b,fb:"That adds "+b+" but stops before dividing by "+a+". One more step is needed."},{v:Math.max(1,Math.floor((c-b)/a)),fb:"That subtracts "+b+" instead of adding it back before dividing."},{v:x+2,fb:"Check it in the equation: "+a+"("+(x+2)+") - "+b+" is more than "+c+"." }];
-    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode,a:a,b:b});
+    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode,shape:(mode),a:a,b:b});
   }
   var a2=ri(2,9),x2=ri(2,12),b2=x2;
   prompt="Solve \\(\\frac{"+v+"}{"+a2+"} = "+b2+"\\).";
   sol="The variable is divided by "+a2+", so undo the division by multiplying both sides by "+a2+".\\[ \\begin{aligned} \\frac{"+v+"}{"+a2+"} &= "+b2+" \\\\ "+v+" &= "+b2+" \\times "+a2+" \\\\ "+v+" &= "+(a2*b2)+" \\end{aligned} \\] The answer is <b>\\("+v+" = "+(a2*b2)+"\\)</b>. Check: "+(a2*b2)+" divided by "+a2+" is "+b2+".";
   corr={t:String(a2*b2),fb:"Yes: multiplying both sides by "+a2+" gives "+v+" = "+b2+" times "+a2+" = "+(a2*b2)+"." };
   errs=[{v:b2+a2,fb:"That adds the divisor. The variable is divided by "+a2+", so multiply to undo it."},{v:b2,fb:"That is the result after division, not the value of the variable itself."},{v:Math.max(1,b2-a2),fb:"That subtracts the divisor. The variable is divided by "+a2+", so multiply to undo it."}];
-  return mcq(prompt,corr,u6iopts(a2*b2,errs),sol,{mode:mode,a:a2});
+  return mcq(prompt,corr,u6iopts(a2*b2,errs),sol,{mode:mode,shape:(mode),a:a2});
 }, ["Look at the form of the equation and undo each operation with its inverse, on both sides.", "Start by undoing the addition or subtraction, or by undoing the division if the variable is divided."]);
 
 E("u6-equivalent-form", 6, ["8.3"], 1, "gen", function(){
@@ -3912,28 +3912,28 @@ E("u6-one-step-problem", 6, ["8.7","8.9"], 1, "gen", function(){
     sol="Let \\(t\\) be the dawn temperature. The problem is represented by a one-step equation with counters or a number line in mind: rising means adding.\\[ \\begin{aligned} t + "+a+" &= "+b+" \\\\ t &= "+x+" \\end{aligned} \\] The dawn temperature was <b>"+x+" degrees</b>.";
     corr={t:String(x),fb:"Yes: "+x+" + "+a+" = "+b+", so the equation is satisfied."};
     errs=[{v:b+a,fb:"That adds the rise to the noon temperature. The dawn temperature must be smaller than the noon temperature here."},{v:a,fb:"That is the size of the rise, not the starting temperature."}];
-    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode});
+    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode,shape:({"deposit":"x plus","rise":"x plus","fall":"x minus","score":"x minus"})[(mode)]});
   }else if(mode==="fall"){
     var a2=ri(2,12);x=ri(2,16);var b2=x-a2;
     prompt="A hiker starts at an unknown elevation, in metres. After descending "+a2+" metres, the hiker is at "+b2+" metres. What was the starting elevation, in metres?";
     sol="Let \\(e\\) be the starting elevation. Descending means subtracting, giving a one-step equation.\\[ \\begin{aligned} e - "+a2+" &= "+b2+" \\\\ e &= "+x+" \\end{aligned} \\] The starting elevation was <b>"+x+" metres</b>.";
     corr={t:String(x),fb:"Yes: "+x+" - "+a2+" = "+b2+", so the equation is satisfied."};
     errs=[{v:b2-a2,fb:"That descends a second time. To undo a descent of "+a2+", add "+a2+" to the final elevation."},{v:a2,fb:"That is the size of the descent, not the starting elevation."}];
-    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode});
+    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode,shape:({"deposit":"x plus","rise":"x plus","fall":"x minus","score":"x minus"})[(mode)]});
   }else if(mode==="deposit"){
     var a3=ri(5,40);x=ri(10,80);var b3=x+a3;
     prompt="After depositing $"+a3+", a savings account holds $"+b3+". How much was in the account before the deposit, in dollars?";
     sol="Let \\(s\\) be the starting amount. A deposit adds to the account, giving a one-step equation.\\[ \\begin{aligned} s + "+a3+" &= "+b3+" \\\\ s &= "+x+" \\end{aligned} \\] The account held <b>$"+x+"</b> before the deposit.";
     corr={t:String(x),fb:"Yes: "+x+" + "+a3+" = "+b3+", so the equation is satisfied."};
     errs=[{v:b3+a3,fb:"That adds the deposit to the final balance. The starting amount must be smaller than the final balance here."},{v:a3,fb:"That is the size of the deposit, not the starting amount."}];
-    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode});
+    return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode,shape:({"deposit":"x plus","rise":"x plus","fall":"x minus","score":"x minus"})[(mode)]});
   }
   var a4=ri(3,15);x=ri(5,30);var b4=x-a4;
   prompt="A team loses "+a4+" points to a penalty and ends with "+b4+" points. How many points did the team have before the penalty?";
   sol="Let \\(p\\) be the points before the penalty. Losing points means subtracting, giving a one-step equation.\\[ \\begin{aligned} p - "+a4+" &= "+b4+" \\\\ p &= "+x+" \\end{aligned} \\] The team had <b>"+x+" points</b> before the penalty.";
   corr={t:String(x),fb:"Yes: "+x+" - "+a4+" = "+b4+", so the equation is satisfied."};
   errs=[{v:b4-a4,fb:"That subtracts the penalty a second time. To undo losing "+a4+" points, add "+a4+" to the final score."},{v:a4,fb:"That is the size of the penalty, not the starting score."}];
-  return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode});
+  return mcq(prompt,corr,u6iopts(x,errs),sol,{mode:mode,shape:({"deposit":"x plus","rise":"x plus","fall":"x minus","score":"x minus"})[(mode)]});
 }, ["Represent the story with a one-step equation first: a starting value plus or minus a change equals the result.", "Start by deciding whether the story adds to or subtracts from the unknown starting value."]);
 
 E("u6-verify-two-step", 6, ["8.16","8.17"], 2, "gen", function(){
@@ -4065,22 +4065,22 @@ E("u6-one-step-problem-cr", 6, ["8.9","8.7"], 1, "gen", function(){
     var a=ri(3,14);x=ri(-6,12);var b=x-a;
     prompt="Overnight, the temperature fell "+a+" degrees and reached "+b+" degrees by morning. What was the temperature in the evening, in degrees?";
     sol="Let \\(t\\) be the evening temperature. A fall is a subtraction, giving a one-step equation.\\[ \\begin{aligned} t - "+a+" &= "+b+" \\\\ t &= "+x+" \\end{aligned} \\] The evening temperature was <b>"+x+" degrees</b>. Check: "+x+" - "+a+" = "+b+".";
-    return numq(prompt,x,0,sol,{mode:mode});
+    return numq(prompt,x,0,sol,{mode:mode,shape:({"altitude":"x plus","tank":"x plus","owing":"x minus","temp":"x minus"})[(mode)]});
   }else if(mode==="tank"){
     var a2=ri(4,20);x=ri(15,60);var b2=x+a2;
     prompt="A water tank gains "+a2+" litres from a delivery and then holds "+b2+" litres. How many litres were in the tank before the delivery?";
     sol="Let \\(w\\) be the amount before the delivery. A gain is an addition, giving a one-step equation.\\[ \\begin{aligned} w + "+a2+" &= "+b2+" \\\\ w &= "+x+" \\end{aligned} \\] The tank held <b>"+x+" litres</b> before the delivery. Check: "+x+" + "+a2+" = "+b2+".";
-    return numq(prompt,x,0,sol,{mode:mode});
+    return numq(prompt,x,0,sol,{mode:mode,shape:({"altitude":"x plus","tank":"x plus","owing":"x minus","temp":"x minus"})[(mode)]});
   }else if(mode==="owing"){
     var a3=ri(3,25);x=ri(5,50);var b3=x-a3;
     prompt="Sam pays $"+a3+" toward a loan and still owes $"+b3+". How much did Sam owe at the start, in dollars?";
     sol="Let \\(d\\) be the starting amount owed. A payment subtracts from the amount owed, giving a one-step equation.\\[ \\begin{aligned} d - "+a3+" &= "+b3+" \\\\ d &= "+x+" \\end{aligned} \\] Sam owed <b>$"+x+"</b> at the start. Check: "+x+" - "+a3+" = "+b3+".";
-    return numq(prompt,x,0,sol,{mode:mode});
+    return numq(prompt,x,0,sol,{mode:mode,shape:({"altitude":"x plus","tank":"x plus","owing":"x minus","temp":"x minus"})[(mode)]});
   }
   var a4=ri(10,60);x=ri(20,120);var b4=x+a4;
   prompt="A drone climbs "+a4+" metres from its launch point and reaches an altitude of "+b4+" metres above the valley floor. How high above the valley floor was the launch point, in metres?";
   sol="Let \\(h\\) be the height of the launch point. Climbing adds height, giving a one-step equation.\\[ \\begin{aligned} h + "+a4+" &= "+b4+" \\\\ h &= "+x+" \\end{aligned} \\] The launch point was <b>"+x+" metres</b> above the valley floor. Check: "+x+" + "+a4+" = "+b4+".";
-  return numq(prompt,x,0,sol,{mode:mode});
+  return numq(prompt,x,0,sol,{mode:mode,shape:({"altitude":"x plus","tank":"x plus","owing":"x minus","temp":"x minus"})[(mode)]});
 }, ["Represent the story with a one-step equation: a starting value plus or minus a change equals the result.", "Start by deciding whether the change adds to or subtracts from the unknown starting value."]);
 
 E("u6-preservation-problem-cr", 6, ["8.2","8.15"], 1, "gen", function(){
@@ -4129,7 +4129,7 @@ E("u6-two-step-context", 6, ["8.15","8.12"], 2, "gen", function(){
     sol="Let \\(r\\) be the number of rolls on each tray. The trays hold the total minus the basket rolls.\\[ \\begin{aligned} "+a+"r + "+b+" &= "+total+" \\\\ "+a+"r &= "+(total-b)+" \\\\ r &= "+n+" \\end{aligned} \\] Each tray holds <b>"+n+" rolls</b>.";
     corr={t:String(n),fb:"Yes: removing the "+b+" basket rolls leaves "+(total-b)+" rolls on "+a+" trays, which is "+n+" per tray."};
     errs=[{v:total-b,fb:"That is the number of rolls on all the trays together. Divide by "+a+" to get the rolls per tray."},{v:Math.floor(total/a),fb:"That divides the whole total by "+a+", including the basket rolls. Remove the basket rolls first."},{v:n+a,fb:"Check it: "+a+" trays of "+(n+a)+" plus "+b+" basket rolls would be more than "+total+"." }];
-    return mcq(prompt,corr,u6iopts(n,errs),sol,{mode:mode});
+    return mcq(prompt,corr,u6iopts(n,errs),sol,{mode:mode,shape:(mode)});
   }
   var a2=ri(3,11),x2=ri(6,18),b2=ri(4,25),c2=a2*x2-b2;
   prompt="A ferry sells tickets at $"+a2+" each. After a group discount of $"+b2+" is taken off, a school pays $"+c2+" for its tickets. How many tickets did the school buy?";
@@ -4137,7 +4137,7 @@ E("u6-two-step-context", 6, ["8.15","8.12"], 2, "gen", function(){
   sol="Let \\(t\\) be the number of tickets. The discount is subtracted from the ticket cost.\\[ \\begin{aligned} "+a2+"t - "+b2+" &= "+c2+" \\\\ "+a2+"t &= "+(c2+b2)+" \\\\ t &= "+x2+" \\end{aligned} \\] The school bought <b>"+x2+" tickets</b>. Verify: "+a2+"("+x2+") - "+b2+" = "+c2+".";
   corr={t:String(x2),fb:"Yes: adding the discount back gives "+a2+"t = "+(c2+b2)+", and dividing by "+a2+" gives "+x2+"." };
   errs=[{v:c2+b2,fb:"That undoes the discount but stops before dividing by the ticket price."},{v:Math.max(1,Math.floor((c2-b2)/a2)),fb:"That takes the discount off a second time. The discount is undone by adding it back."},{v:x2+3,fb:"Check it: "+a2+"("+ (x2+3) +") - "+b2+" is more than "+c2+"." }];
-  return mcq(prompt,corr,u6iopts(x2,errs),sol,{mode:mode});
+  return mcq(prompt,corr,u6iopts(x2,errs),sol,{mode:mode,shape:(mode)});
 }, ["Write the equation the story describes, watching for amounts added or taken off the total.", "Start by separating the per-unit part from the fixed amount that is added or subtracted."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Error framing without error identification: flawed work is shown, but the student is asked only for the correct solution, so as delivered the item is the taught two-step solve (the typical deal, 47 of 60 in a mode census, is a two-step equation). Error-framing principle (November 26, 2026).
@@ -4200,12 +4200,12 @@ E("u6-solve-challenge-cr", 6, ["8.2","8.14"], 2, "gen", function(){
     var a=ri(4,12);x=ri(8,25);var b=ri(5,a*x-10),c=a*x-b;
     prompt="Solve \\("+a+v+" - "+b+" = "+c+"\\) for \\("+v+"\\). Show each balanced step in your work.";
     sol="Apply the preservation of equality twice: add "+b+" to both sides, then divide both sides by "+a+".\\[ \\begin{aligned} "+a+v+" - "+b+" &= "+c+" \\\\ "+a+v+" &= "+(c+b)+" \\\\ "+v+" &= "+x+" \\end{aligned} \\] The answer is <b>\\("+v+" = "+x+"\\)</b>. Verify by substitution: "+a+"("+x+") - "+b+" = "+c+".";
-    return numq(prompt,x,0,sol,{mode:mode,a:a,b:b});
+    return numq(prompt,x,0,sol,{mode:mode,shape:(mode),a:a,b:b});
   }
   var a2=ri(3,11);x=ri(6,20);var b2=ri(4,30),c2=a2*x+b2;
   prompt="Solve \\("+c2+" = "+a2+v+" + "+b2+"\\) for \\("+v+"\\). Show each balanced step in your work.";
   sol="The variable is on the right side, but the same balanced steps apply: subtract "+b2+" from both sides, then divide both sides by "+a2+".\\[ \\begin{aligned} "+c2+" &= "+a2+v+" + "+b2+" \\\\ "+(c2-b2)+" &= "+a2+v+" \\\\ "+x+" &= "+v+" \\end{aligned} \\] The answer is <b>\\("+v+" = "+x+"\\)</b>. Verify by substitution: "+a2+"("+x+") + "+b2+" = "+c2+".";
-  return numq(prompt,x,0,sol,{mode:mode,a:a2,b:b2});
+  return numq(prompt,x,0,sol,{mode:mode,shape:(mode),a:a2,b:b2});
 }, ["Undo the operations in reverse order, keeping both sides balanced at every step.", "Start with the operation that was applied last to the variable."]);
 
 // Level 2 depth build, December 4, 2026 (post-midterm queue).
@@ -4395,7 +4395,7 @@ E("u7-median-mode",7,["11.6"],1,"gen",function(){
     var ds=cand.filter(function(v){return v!==correct;}).slice(0,3).map(function(v){return {t:v,fb:"Count how often each value appears. The mode is the value that appears most often."};});
     while(ds.length<3){var v=String(modeV+ds.length+3);ds.push({t:v,fb:"Count how often each value appears."});}
     return mcq("Data set: "+vals.join(", ")+". What is the mode?",{t:correct,fb:"Yes: "+modeV+" appears three times, more often than any other value."},ds,
-      "Count the frequency of each value. The value "+modeV+" appears 3 times, more than any other value. The mode is <b>"+modeV+"</b>.",{mode:"mode"});
+      "Count the frequency of each value. The value "+modeV+" appears 3 times, more than any other value. The mode is <b>"+modeV+"</b>.",{mode:"mode",shape:"mode"});
   }
   var n=pick([5,7]);vals=[];for(var i=0;i<n;i++)vals.push(ri(1,16));
   var med=u7median(vals);var srt=vals.slice().sort(function(a,b){return a-b;});
@@ -4404,7 +4404,7 @@ E("u7-median-mode",7,["11.6"],1,"gen",function(){
   while(ds2.length<3){var w=fmt(med+ds2.length+2);ds2.push({t:w,fb:"Order the values first, then take the middle one."});}
   ds2=precPair(fmt(med),ds2);
   return mcq("Data set: "+vals.join(", ")+". What is the median?",{t:fmt(med),fb:"Yes: ordered, the list is "+srt.join(", ")+", and the middle value is "+fmt(med)+"."},ds2,
-    "Order the values: "+srt.join(", ")+". With "+n+" values, the middle position holds <b>"+fmt(med)+"</b>.",{mode:"median"});
+    "Order the values: "+srt.join(", ")+". With "+n+" values, the middle position holds <b>"+fmt(med)+"</b>.",{mode:"median",shape:"median"});
 },["Order the values first for the median; count frequencies for the mode.","Start by rewriting the data set in increasing order."]);
 
 E("u7-range-basic",7,["11.7"],1,"gen",function(){
@@ -4476,7 +4476,7 @@ E("u7-bar-graph",7,["11.6","11.9"],1,"gen",function(){
     ds=u7numOpts(vals[i3],[vals[i3]+1,Math.max(vals[i3]-1,0),vals[(i3+1)%4]]).map(function(v){return {t:String(v),fb:"Find the "+labels[i3]+" bar and read the value at its top."};});
     prompt="The bar graph shows survey results. How many responses did "+labels[i3]+" get?";sol="The top of the "+labels[i3]+" bar sits at "+vals[i3]+". The answer is <b>"+vals[i3]+"</b>.";
   }
-  var q=mcq(prompt,{t:correct,fb:"Yes, that reading matches the bar graph."},ds,sol,{mode:mode});
+  var q=mcq(prompt,{t:correct,fb:"Yes, that reading matches the bar graph."},ds,sol,{mode:mode,shape:(mode)});
   q.figure=u7barSVG(labels,vals,"Responses");
   return q;
 },["Read each bar height from the top of the bar before you calculate.","Start by listing the value of every bar shown."]);
@@ -4496,7 +4496,7 @@ E("u7-line-graph",7,["11.9"],1,"gen",function(){
     ds=u7numOpts(vals[i3],[vals[i3]+2,Math.max(vals[i3]-2,0),vals[(i3+2)%5]]).map(function(v){return {t:String(v),fb:"Find "+days[i3]+" on the horizontal axis and read the point value above it."};});
     prompt="The line graph shows the daily high temperature for five days. What was the temperature on "+days[i3]+"?";sol="The point above "+days[i3]+" sits at "+vals[i3]+" degrees. The answer is <b>"+vals[i3]+" degrees</b>.";
   }
-  var q=mcq(prompt,{t:correct,fb:"Yes, that reading matches the line graph."},ds,sol,{mode:mode});
+  var q=mcq(prompt,{t:correct,fb:"Yes, that reading matches the line graph."},ds,sol,{mode:mode,shape:(mode)});
   q.figure=u7lineSVG(days,vals,"Degrees");
   return q;
 },["Each point on a line graph gives the value for that day.","Start by reading the two values you need straight off the graph."]);
@@ -4568,15 +4568,15 @@ E("u7-median-range-cr",7,["11.6","11.7"],1,"gen",function(){
   var mode=pick(["median6","median5","range"]);
   if(mode==="range"){var lo=ri(3,12),hi=lo+ri(5,16);var vals=[lo,hi];for(var i=0;i<4;i++)vals.push(ri(lo,hi));vals=shuffle(vals);
     return numq("Data set: "+vals.join(", ")+". What is the range?",hi-lo,0,
-      "The largest value is "+hi+" and the smallest is "+lo+". \\[ \\begin{aligned} \\text{range} &= "+hi+" - "+lo+" \\\\ &= "+(hi-lo)+" \\end{aligned} \\] The range is <b>"+(hi-lo)+"</b>.",{mode:"range"});
+      "The largest value is "+hi+" and the smallest is "+lo+". \\[ \\begin{aligned} \\text{range} &= "+hi+" - "+lo+" \\\\ &= "+(hi-lo)+" \\end{aligned} \\] The range is <b>"+(hi-lo)+"</b>.",{mode:"range",shape:"range"});
   }
   if(mode==="median5"){var v5=[];for(var a=0;a<5;a++)v5.push(ri(2,18));var s5=v5.slice().sort(function(x,y){return x-y;});var med5=s5[2];
     return numq("Data set: "+v5.join(", ")+". What is the median?",med5,0,
-      "Order the values: "+s5.join(", ")+". The middle value is <b>"+med5+"</b>.",{mode:"median5"});
+      "Order the values: "+s5.join(", ")+". The middle value is <b>"+med5+"</b>.",{mode:"median5",shape:"median5"});
   }
   var v6=[];for(var b=0;b<6;b++)v6.push(ri(2,20));var s6=v6.slice().sort(function(x,y){return x-y;});var med6=(s6[2]+s6[3])/2;
   return numq("Data set: "+v6.join(", ")+". What is the median?",med6,0.01,
-    "Order the values: "+s6.join(", ")+". With six values, average the two middle values. \\[ \\begin{aligned} \\text{median} &= \\frac{"+s6[2]+" + "+s6[3]+"}{2} \\\\ &= "+fmt(med6)+" \\end{aligned} \\] The median is <b>"+fmt(med6)+"</b>.",{mode:"median6"});
+    "Order the values: "+s6.join(", ")+". With six values, average the two middle values. \\[ \\begin{aligned} \\text{median} &= \\frac{"+s6[2]+" + "+s6[3]+"}{2} \\\\ &= "+fmt(med6)+" \\end{aligned} \\] The median is <b>"+fmt(med6)+"</b>.",{mode:"median6",shape:"median6"});
 },["Order the values before finding a median; the range needs only the two extremes.","Start by rewriting the data set in increasing order."]);
 
 E("u7-two-event-pct-cr",7,["12.4","12.5","12.7"],1,"gen",function(){
@@ -4607,7 +4607,7 @@ E("u7-sample-space",7,["12.3","12.4"],1,"gen",function(){
       var dsT=u7numOpts(total,[total+ncols,total-d,d+ncols]).map(function(v){return {t:String(v),fb:"Multiply the outcomes of one event by the outcomes of the other, or count every cell in the table."};});
       var qT=mcq("The table shows all outcomes when a "+(useSpin?"three-section spinner is spun":"coin is tossed")+" and a "+d+"-sided die is rolled. How many outcomes are in the sample space?",
         {t:String(total),fb:"Yes: "+d+" die results times "+ncols+" results from the other event gives "+total+"."},dsT,
-        "Multiply the outcomes of each event: \\("+d+" \\times "+ncols+" = "+total+"\\). The sample space has <b>"+total+"</b> outcomes.",{mode:"table"});
+        "Multiply the outcomes of each event: \\("+d+" \\times "+ncols+" = "+total+"\\). The sample space has <b>"+total+"</b> outcomes.",{mode:"table",shape:"table"});
       qT.figure=u7tableSVG("Die",colHead,rows);return qT;
     }
     if(ask==="dienum"){var target=ri(1,d);
@@ -4616,7 +4616,7 @@ E("u7-sample-space",7,["12.3","12.4"],1,"gen",function(){
       var dsD=u7numOpts(cnc,[cnc+1,ctot,d]).map(function(v){return {t:String(v),fb:"Find the row for that die number and count its cells, one for each result of the other event."};});
       var qD=mcq("The table shows all outcomes when a coin is tossed and a "+d+"-sided die is rolled. How many outcomes have die number "+target+"?",
         {t:String(cnc),fb:"Yes: die number "+target+" appears once with heads and once with tails."},dsD,
-        "The row for die number "+target+" holds one cell for heads and one for tails. The answer is <b>"+cnc+"</b> outcomes.",{mode:"table"});
+        "The row for die number "+target+" holds one cell for heads and one for tails. The answer is <b>"+cnc+"</b> outcomes.",{mode:"table",shape:"table"});
       qD.figure=u7tableSVG("Die",chead,crows);return qD;
     }
     var k=ri(1,d);var face=pick(["H","T"]);
@@ -4625,7 +4625,7 @@ E("u7-sample-space",7,["12.3","12.4"],1,"gen",function(){
     var dsS=u7numOpts(1,[2,d,ctot]).map(function(v){return {t:String(v),fb:"A single exact combination appears exactly once in a complete outcome table."};});
     var qS=mcq("The table shows all outcomes when a coin is tossed and a "+d+"-sided die is rolled. How many outcomes are exactly "+face+k+" (coin result "+face+", die number "+k+")?",
       {t:"1",fb:"Yes: that exact combination fills exactly one cell of the table."},dsS,
-      "Each cell of the table is one exact combination, and "+face+k+" fills one cell. The answer is <b>1</b>.",{mode:"table"});
+      "Each cell of the table is one exact combination, and "+face+k+" fills one cell. The answer is <b>1</b>.",{mode:"table",shape:"table"});
     qS.figure=u7tableSVG("Die",chead,crows);return qS;
   }
   var devA=[["coin",2],["three-section spinner",3],["four-section spinner",4],["five-section spinner",5],["six-sided die",6],["eight-sided die",8]];
@@ -4637,12 +4637,12 @@ E("u7-sample-space",7,["12.3","12.4"],1,"gen",function(){
     var dsF=u7numOpts(A[1],[B[1],tot,A[1]+B[1]]).map(function(v){return {t:String(v),fb:"Fix the named result for the second event; the first event can still show any of its outcomes."};});
     return mcq("A "+A[0]+" is used together with a "+B[0]+". In the combined sample space, how many outcomes show one specified result on the "+B[0]+" (with any result on the "+A[0]+")?",
       {t:String(A[1]),fb:"Yes: the second event is fixed, and the "+A[0]+" can show any of its "+A[1]+" outcomes."},dsF,
-      "With the second event fixed at one result, the first event still has "+A[1]+" possible results. The answer is <b>"+A[1]+"</b> outcomes.",{mode:"favcount"});
+      "With the second event fixed at one result, the first event still has "+A[1]+" possible results. The answer is <b>"+A[1]+"</b> outcomes.",{mode:"favcount",shape:"favcount"});
   }
   var ds3=u7numOpts(tot,[A[1]+B[1],tot+4,Math.max(tot-2,2),tot*2]).map(function(v){return {t:String(v),fb:"For independent events, multiply the number of outcomes of each event."};});
   return mcq("A "+A[0]+" is used together with a "+B[0]+". How many outcomes are in the combined sample space?",
     {t:String(tot),fb:"Yes: "+A[1]+" outcomes times "+B[1]+" outcomes gives "+tot+"."},ds3,
-    "The events are independent, so multiply: \\("+A[1]+" \\times "+B[1]+" = "+tot+"\\). The sample space has <b>"+tot+"</b> outcomes.",{mode:"count"});
+    "The events are independent, so multiply: \\("+A[1]+" \\times "+B[1]+" = "+tot+"\\). The sample space has <b>"+tot+"</b> outcomes.",{mode:"count",shape:"count"});
 },["For two independent events, multiply the outcome counts to size the sample space.","Start by counting the outcomes of each event on its own."]);
 E("u7-exp-vs-theor",7,["12.6"],1,"gen",function(){
   var _vk=function(a){var p=String(a).split("/");if(p.length!==2)return String(a);var n=+p[0],d=+p[1];if(!d||isNaN(n)||isNaN(d))return String(a);if(n===0)return "0";var g=1;for(var i=2;i<=Math.min(Math.abs(n),d);i++){if(n%i===0&&d%i===0)g=i;}return (n/g)+"/"+(d/g);};
@@ -4655,7 +4655,7 @@ E("u7-exp-vs-theor",7,["12.6"],1,"gen",function(){
     return mcq("In "+trials+" trials of "+theo[0]+", the outcome occurred "+obs+" times. Which statement compares the probabilities correctly?",
       {t:larger,fb:"Yes: the experimental value is "+u7fracStr(obs,trials)+" and the theoretical value is "+u7fracStr(theo[1],theo[2])+", and comparing them gives this result."},
       [{t:other,fb:"Compare the two values directly: experimental is "+obs+"/"+trials+", theoretical is "+theo[1]+"/"+theo[2]+"."},{t:"The two probabilities are exactly equal",fb:"The counts do not match the theoretical share exactly, so the probabilities differ."},{t:"The two cannot be compared directly",fb:"Both are fractions between 0 and 1, so they can be compared directly."}],
-      "Experimental probability: \\("+FR(obs,trials)+"\\). Theoretical probability: \\("+FR(theo[1],theo[2])+"\\). Comparing the two, <b>"+larger.toLowerCase()+"</b>.",{mode:"compare"});
+      "Experimental probability: \\("+FR(obs,trials)+"\\). Theoretical probability: \\("+FR(theo[1],theo[2])+"\\). Comparing the two, <b>"+larger.toLowerCase()+"</b>.",{mode:"compare",shape:"compare"});
   }
   var cs=u7fracStr(obs,trials);
   var seen={};seen[_vk(cs)]=1;var ds=[];
@@ -4663,7 +4663,7 @@ E("u7-exp-vs-theor",7,["12.6"],1,"gen",function(){
   var e=2;while(ds.length<3){var a2=u7fracStr(e,trials);if(!seen[_vk(a2)]){seen[_vk(a2)]=1;ds.push({t:"\\("+a2+"\\)",fb:"Experimental probability uses the observed count over the number of trials, then simplifies."});}e++;}
   return mcq("In "+trials+" trials of "+theo[0]+", the outcome occurred "+obs+" times. What is the experimental probability of the outcome?",
     {t:"\\("+cs+"\\)",fb:"Yes: "+obs+" successes out of "+trials+" trials simplifies to "+cs+"."},ds,
-    "Experimental probability is successes over trials. \\(P = "+FR(obs,trials)+" = "+cs+"\\). The experimental probability is <b>\\("+cs+"\\)</b>.",{mode:"expfrac"});
+    "Experimental probability is successes over trials. \\(P = "+FR(obs,trials)+" = "+cs+"\\). The experimental probability is <b>\\("+cs+"\\)</b>.",{mode:"expfrac",shape:"expfrac"});
 },["Experimental probability comes from results: successes divided by trials.","Start by writing the observed count over the total number of trials."]);
 
 E("u7-two-events-prob",7,["12.1","12.5"],2,"gen",function(){
@@ -4683,7 +4683,7 @@ E("u7-two-events-prob",7,["12.1","12.5"],2,"gen",function(){
   var e=3;while(ds.length<3){var a2=u7fracStr(e,total);if(!seen[_vk(a2)]){seen[_vk(a2)]=1;ds.push({t:"\\("+a2+"\\)",fb:"Count the matching combined outcomes over the full sample space, then simplify."});}e++;}
   return mcq(opener+desc+", what is the theoretical probability of getting "+target+"?",
     {t:"\\("+cs+"\\)",fb:"Yes: "+fav+" of the "+total+" combined outcomes match, which simplifies to "+cs+"."},ds,
-    "The sample space has "+total+" equally likely outcomes and "+fav+" match the target. \\(P = "+FR(fav,total)+" = "+cs+"\\). The probability is <b>\\("+cs+"\\)</b>.",{mode:"two",fam:fam});
+    "The sample space has "+total+" equally likely outcomes and "+fav+" match the target. \\(P = "+FR(fav,total)+" = "+cs+"\\). The probability is <b>\\("+cs+"\\)</b>.",{mode:"two",fam:fam,shape:(fam)});
 },["Build the combined sample space first, then count the matching outcomes.","Start by multiplying the outcome counts of the two events to get the sample space size."]);
 E("u7-outlier-effect",7,["11.11","11.8"],1,"gen",function(){
     var base=ri(8,15);var vals=[];for(var i=0;i<5;i++)vals.push(base+ri(-2,3));var out=base+ri(30,50);var all=vals.concat([out]);
@@ -4736,20 +4736,20 @@ E("u7-central-problem-cr",7,["11.9","11.11"],2,"gen",function(){
     var m5=u7mean(vals);
     return numq("Data set: "+all.join(", ")+". The largest value is an outlier. What is the mean of the remaining five values?",
       m5,0.01,
-      "Remove the outlier "+out+". The remaining values total "+fmt(m5*5)+". \\[ \\begin{aligned} \\text{mean} &= "+fmt(m5*5)+" \\div 5 \\\\ &= "+fmt(m5)+" \\end{aligned} \\] The mean is <b>"+fmt(m5)+"</b>.",{mode:"remove"});
+      "Remove the outlier "+out+". The remaining values total "+fmt(m5*5)+". \\[ \\begin{aligned} \\text{mean} &= "+fmt(m5*5)+" \\div 5 \\\\ &= "+fmt(m5)+" \\end{aligned} \\] The mean is <b>"+fmt(m5)+"</b>.",{mode:"remove",shape:"remove"});
   }
   if(mode==="combine"){
     var n1=pick([4,5]),n2=pick([4,5]);var m1=ri(6,11),m2=ri(7,13);var ans=(n1*m1+n2*m2)/(n1+n2);
     return numq("Group A has "+n1+" students with a mean score of "+m1+". Group B has "+n2+" students with a mean score of "+m2+". What is the mean score of all the students combined?",
       ans,0.01,
-      "Turn each mean back into a total. \\[ \\begin{aligned} \\text{total} &= "+n1+" \\times "+m1+" + "+n2+" \\times "+m2+" = "+(n1*m1+n2*m2)+" \\\\ \\text{mean} &= "+(n1*m1+n2*m2)+" \\div "+(n1+n2)+" = "+fmt(ans)+" \\end{aligned} \\] The combined mean is <b>"+fmt(ans)+"</b>.",{mode:"combine"});
+      "Turn each mean back into a total. \\[ \\begin{aligned} \\text{total} &= "+n1+" \\times "+m1+" + "+n2+" \\times "+m2+" = "+(n1*m1+n2*m2)+" \\\\ \\text{mean} &= "+(n1*m1+n2*m2)+" \\div "+(n1+n2)+" = "+fmt(ans)+" \\end{aligned} \\] The combined mean is <b>"+fmt(ans)+"</b>.",{mode:"combine",shape:"combine"});
   }
   var cur=[ri(5,9),ri(5,9),ri(5,9),ri(5,9)];var s=cur.reduce(function(a,b){return a+b;},0);var target=ri(72,88);var need=target/10*5-s;var guard=0;
   while((need<1||need>10)&&guard<30){cur=[ri(5,9),ri(5,9),ri(5,9),ri(5,9)];s=cur.reduce(function(a,b){return a+b;},0);need=target/10*5-s;guard++;}
   if(need<1||need>10){cur=[7,7,7,7];s=28;target=76;need=10;}
   return numq("After four tests, a student's scores are "+cur.join(", ")+" out of 10. What score on the fifth test gives an overall mean of "+fmt(target/10,1)+" out of 10?",
     need,0.01,
-    "Five tests with mean "+fmt(target/10,1)+" must total \\(5 \\times "+fmt(target/10,1)+" = "+fmt(target/2,1)+"\\). \\[ \\begin{aligned} \\text{fifth score} &= "+fmt(target/2,1)+" - "+s+" \\\\ &= "+fmt(need,1)+" \\end{aligned} \\] The fifth score is <b>"+fmt(need,1)+"</b>.",{mode:"target"});
+    "Five tests with mean "+fmt(target/10,1)+" must total \\(5 \\times "+fmt(target/10,1)+" = "+fmt(target/2,1)+"\\). \\[ \\begin{aligned} \\text{fifth score} &= "+fmt(target/2,1)+" - "+s+" \\\\ &= "+fmt(need,1)+" \\end{aligned} \\] The fifth score is <b>"+fmt(need,1)+"</b>.",{mode:"target",shape:"target"});
 },["Turn means into totals first; totals are what combine and compare.","Start by multiplying each mean by its number of values."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Theoretical probability, then multiply by the number of trials: the two taught steps of the expected count work 12.6 and 12.7 name. Indicator-wording ceiling.
@@ -5020,20 +5020,20 @@ E("u8-bisector-reason",8,["10.15","10.16"],1,"gen",function(){
     var ds=u8numOpts(half,[A,half+4,Math.max(half-4,2)]).map(function(v){return {t:String(v),fb:"A bisector splits the angle into two equal parts, so divide the angle by 2."};});
     var q=mcq("An angle of "+A+" degrees is bisected. What is the measure of each resulting angle?",
       {t:String(half),fb:"Yes: "+A+" divided by 2 is "+half+"."},ds,
-      "The bisector makes two equal angles. \\[ \\begin{aligned} \\text{each angle} &= "+A+" \\div 2 \\\\ &= "+half+"^\\circ \\end{aligned} \\] Each angle is <b>"+half+" degrees</b>.",{mode:mode}); q.figure=figAngleBisectTotal(A+"°"); return q;
+      "The bisector makes two equal angles. \\[ \\begin{aligned} \\text{each angle} &= "+A+" \\div 2 \\\\ &= "+half+"^\\circ \\end{aligned} \\] Each angle is <b>"+half+" degrees</b>.",{mode:mode,shape:({"anglehalf":"angle half","equidist":"equidistant","midpoint":"midpoint","midpoint2":"midpoint"})[(mode)]}); q.figure=figAngleBisectTotal(A+"°"); return q;
   }
   if(mode==="equidist"){var d=ri(3,15);
     var cand=u8numOpts(d,[d+2,2*d,Math.max(d-1,1)]);
     var ds2=cand.map(function(v){return {t:String(v),fb:"Points on a perpendicular bisector are the same distance from both endpoints of the segment."};});
     var q=mcq("Point P lies on the perpendicular bisector of segment AB. The distance from P to A is "+d+" cm. What is the distance from P to B?",
       {t:String(d),fb:"Yes: every point on the perpendicular bisector is equidistant from A and B."},ds2,
-      "A point on the perpendicular bisector is the same distance from both endpoints, so the distance from P to B equals the distance from P to A. The distance is <b>"+d+" cm</b>.",{mode:mode}); q.figure=figEqui(null,d+" cm"); return q;
+      "A point on the perpendicular bisector is the same distance from both endpoints, so the distance from P to B equals the distance from P to A. The distance is <b>"+d+" cm</b>.",{mode:mode,shape:({"anglehalf":"angle half","equidist":"equidistant","midpoint":"midpoint","midpoint2":"midpoint"})[(mode)]}); q.figure=figEqui(null,d+" cm"); return q;
   }
   var L=ri(4,15)*2;var halfL=L/2;var obj=mode==="midpoint"?pick(["ribbon","board","garden hose","shelf board"]):pick(["rope","ribbon","skateboard ramp edge"]);
   var ds3=u8numOpts(halfL,[L,halfL+2,Math.max(halfL-2,1)]).map(function(v){return {t:String(v),fb:"The perpendicular bisector crosses at the midpoint, halfway along the segment."};});
   var q=mcq("A "+obj+" is "+L+" cm long. Its perpendicular bisector crosses it at M. How far is M from each end?",
     {t:String(halfL),fb:"Yes: the midpoint is halfway along, "+L+" divided by 2."},ds3,
-    "The bisector crosses at the midpoint. \\[ \\begin{aligned} \\text{distance} &= "+L+" \\div 2 \\\\ &= "+halfL+" \\text{ cm} \\end{aligned} \\] M is <b>"+halfL+" cm</b> from each end.",{mode:mode}); q.figure=figSegMid(L+" cm"); return q;
+    "The bisector crosses at the midpoint. \\[ \\begin{aligned} \\text{distance} &= "+L+" \\div 2 \\\\ &= "+halfL+" \\text{ cm} \\end{aligned} \\] M is <b>"+halfL+" cm</b> from each end.",{mode:mode,shape:({"anglehalf":"angle half","equidist":"equidistant","midpoint":"midpoint","midpoint2":"midpoint"})[(mode)]}); q.figure=figSegMid(L+" cm"); return q;
 },["A bisector cuts into two equal parts: a segment at its midpoint, an angle into two equal angles.","Start by dividing the given length or angle by 2."]);
 
 E("u8-draw-reason",8,["10.13","10.14"],1,"var",varset([
@@ -5084,14 +5084,14 @@ E("u8-move-describe",8,["10.10","10.19"],1,"gen",function(){
     var ds=u8numOpts(dist,[dist+1,Math.max(dist-1,1),Math.abs(x1)+Math.abs(x2)===dist?dist+2:Math.abs(x1)+Math.abs(x2)]).map(function(v){return {t:String(v),fb:"The points share the same y-coordinate, so subtract the x-coordinates to get the distance."};});
     var q=mcq("Points A "+u8pair(x1,y0)+" and B "+u8pair(x2,y0)+" lie on the same horizontal line. What is the distance between them?",
       {t:String(dist),fb:"Yes: the x-coordinates differ by "+dist+", and the y-coordinates match."},ds,
-      "Same y-coordinate, so the distance is the difference in x. \\[ \\begin{aligned} \\text{distance} &= |"+x2+" - ("+x1+")| \\\\ &= "+dist+" \\end{aligned} \\] The distance is <b>"+dist+" units</b>.",{mode:mode}); q.figure=figWideGrid([{x:x1,y:y0,label:"A"},{x:x2,y:y0,label:"B"}],null,null); return q;
+      "Same y-coordinate, so the distance is the difference in x. \\[ \\begin{aligned} \\text{distance} &= |"+x2+" - ("+x1+")| \\\\ &= "+dist+" \\end{aligned} \\] The distance is <b>"+dist+" units</b>.",{mode:mode,shape:({"describe":"describe move","hdist":"grid distance","vdist":"grid distance"})[(mode)]}); q.figure=figWideGrid([{x:x1,y:y0,label:"A"},{x:x2,y:y0,label:"B"}],null,null); return q;
   }
   if(mode==="vdist"){var x0=ri(-5,5);var y1=ri(-5,2);var d2=ri(2,7);var y2=y1+d2;if(y2>5){y2=y1-d2;}
     var dist2=Math.abs(y2-y1);
     var ds2=u8numOpts(dist2,[dist2+1,Math.max(dist2-1,1),dist2+3]).map(function(v){return {t:String(v),fb:"The points share the same x-coordinate, so subtract the y-coordinates to get the distance."};});
     var q=mcq("Points A "+u8pair(x0,y1)+" and B "+u8pair(x0,y2)+" lie on the same vertical line. What is the distance between them?",
       {t:String(dist2),fb:"Yes: the y-coordinates differ by "+dist2+", and the x-coordinates match."},ds2,
-      "Same x-coordinate, so the distance is the difference in y. \\[ \\begin{aligned} \\text{distance} &= |"+y2+" - ("+y1+")| \\\\ &= "+dist2+" \\end{aligned} \\] The distance is <b>"+dist2+" units</b>.",{mode:mode}); q.figure=figWideGrid([{x:x0,y:y1,label:"A"},{x:x0,y:y2,label:"B"}],null,null); return q;
+      "Same x-coordinate, so the distance is the difference in y. \\[ \\begin{aligned} \\text{distance} &= |"+y2+" - ("+y1+")| \\\\ &= "+dist2+" \\end{aligned} \\] The distance is <b>"+dist2+" units</b>.",{mode:mode,shape:({"describe":"describe move","hdist":"grid distance","vdist":"grid distance"})[(mode)]}); q.figure=figWideGrid([{x:x0,y:y1,label:"A"},{x:x0,y:y2,label:"B"}],null,null); return q;
   }
   var ax=ri(-4,2),ay=ri(-4,2);var dx=pick([-3,-2,-1,1,2,3]);var dy=pick([-3,-2,-1,1,2,3]);
   var bx=ax+dx,by=ay+dy;if(bx>5||bx<-5){dx=-dx;bx=ax+dx;}if(by>5||by<-5){dy=-dy;by=ay+dy;}
@@ -5103,7 +5103,7 @@ E("u8-move-describe",8,["10.10","10.19"],1,"gen",function(){
   while(ds3.length<3&&ei<extra.length){if(!seen[extra[ei]]){seen[extra[ei]]=1;ds3.push({t:extra[ei],fb:"Compare coordinates: change in x is horizontal, change in y is vertical, signs give directions."});}ei++;}
   var q=mcq("How do you move from point A "+u8pair(ax,ay)+" to point B "+u8pair(bx,by)+" on a Cartesian plane?",
     {t:correct,fb:"Yes: x changes by "+dx+" and y changes by "+dy+"."},ds3,
-    "Change in x: \\("+bx+" - ("+ax+") = "+dx+"\\), so move "+Math.abs(dx)+" "+(dx>0?"right":"left")+". Change in y: \\("+by+" - ("+ay+") = "+dy+"\\), so move "+Math.abs(dy)+" "+(dy>0?"up":"down")+". The move is <b>"+correct+"</b>.",{mode:mode}); q.figure=figWideGrid([{x:ax,y:ay,label:"A"},{x:bx,y:by,label:"B"}],null,null); return q;
+    "Change in x: \\("+bx+" - ("+ax+") = "+dx+"\\), so move "+Math.abs(dx)+" "+(dx>0?"right":"left")+". Change in y: \\("+by+" - ("+ay+") = "+dy+"\\), so move "+Math.abs(dy)+" "+(dy>0?"up":"down")+". The move is <b>"+correct+"</b>.",{mode:mode,shape:({"describe":"describe move","hdist":"grid distance","vdist":"grid distance"})[(mode)]}); q.figure=figWideGrid([{x:ax,y:ay,label:"A"},{x:bx,y:by,label:"B"}],null,null); return q;
 },["Compare the coordinates: change in x is the horizontal move, change in y is the vertical move.","Start by subtracting the x-coordinates, then the y-coordinates."]);
 
 E("u8-distance-cr",8,["10.19"],1,"gen",function(){
@@ -5137,7 +5137,7 @@ E("u8-reflect-point",8,["10.20","10.12"],1,"gen",function(){
   var ds=raw.map(function(t,i){return {t:t,fb:i===0?"That is the original point; a reflection moves it across the axis.":(i===1?"That is a reflection across the other axis; check which axis the question names.":"That flips both coordinates, which is a half-turn, not a single-axis reflection.")};});
   var q=mcq("Point P "+u8pair(x,y)+" is reflected across the "+axis+". What are the coordinates of the image?",
     {t:correct,fb:"Yes: reflection across the "+axis+" flips the sign of the "+(overX?"y":"x")+"-coordinate only."},ds,
-    "Reflecting across the "+axis+" changes the sign of the "+(overX?"y":"x")+"-coordinate and leaves the other alone: "+u8pair(x,y)+" becomes <b>"+correct+"</b>.",{mode:overX?"rx":"ry"});
+    "Reflecting across the "+axis+" changes the sign of the "+(overX?"y":"x")+"-coordinate and leaves the other alone: "+u8pair(x,y)+" becomes <b>"+correct+"</b>.",{mode:overX?"rx":"ry",shape:(overX?"rx":"ry")});
   q.figure=u8gridSVG([{x:x,y:y,label:"P"}],null,null);
   return q;
 },["Reflection across the x-axis flips the y sign; across the y-axis flips the x sign.","Start by deciding which coordinate changes sign for the named axis."]);
@@ -5217,7 +5217,7 @@ E("u8-quadrant-locate",8,["10.7","10.18"],1,"gen",function(){
     var ds=quads.filter(function(q){return q!==correct;}).map(function(q){return {t:q,fb:"Check the signs: x is "+(sx>0?"positive":"negative")+" and y is "+(sy>0?"positive":"negative")+" for this point."};});
     var q=mcq("In which quadrant does the point "+u8pair(x,y)+" lie?",
       {t:correct,fb:"Yes: "+(sx>0?"positive":"negative")+" x and "+(sy>0?"positive":"negative")+" y place the point in "+correct+"."},ds,
-      "The x-coordinate is "+(sx>0?"positive":"negative")+" and the y-coordinate is "+(sy>0?"positive":"negative")+". That sign pattern belongs to <b>"+correct+"</b>.",{mode:mode}); q.figure=figWideGrid([{x:x,y:y}],null,null); return q;
+      "The x-coordinate is "+(sx>0?"positive":"negative")+" and the y-coordinate is "+(sy>0?"positive":"negative")+". That sign pattern belongs to <b>"+correct+"</b>.",{mode:mode,shape:({"design":"point in quadrant","which-point":"point in quadrant","which-quad":"quadrant of point"})[(mode)]}); q.figure=figWideGrid([{x:x,y:y}],null,null); return q;
   }
   var targetQuad=ri(0,3);var signs=[[1,1],[-1,1],[-1,-1],[1,-1]];
   var pts=[];for(var i=0;i<4;i++){pts.push([signs[i][0]*ri(1,6),signs[i][1]*ri(1,6)]);}
@@ -5226,11 +5226,11 @@ E("u8-quadrant-locate",8,["10.7","10.18"],1,"gen",function(){
   if(mode==="design"){
     var q=mcq("A design point must lie in "+quads[targetQuad]+". Which point fits the design?",
       {t:correctP,fb:"Yes: its signs match "+quads[targetQuad]+"."},ds2,
-      quads[targetQuad]+" holds points with x "+(signs[targetQuad][0]>0?"positive":"negative")+" and y "+(signs[targetQuad][1]>0?"positive":"negative")+". Only "+correctP+" fits. The answer is <b>"+correctP+"</b>.",{mode:mode}); q.figure=figWideGrid(pts.map(function(p){return {x:p[0],y:p[1]};}),null,null); return q;
+      quads[targetQuad]+" holds points with x "+(signs[targetQuad][0]>0?"positive":"negative")+" and y "+(signs[targetQuad][1]>0?"positive":"negative")+". Only "+correctP+" fits. The answer is <b>"+correctP+"</b>.",{mode:mode,shape:({"design":"point in quadrant","which-point":"point in quadrant","which-quad":"quadrant of point"})[(mode)]}); q.figure=figWideGrid(pts.map(function(p){return {x:p[0],y:p[1]};}),null,null); return q;
   }
   var q=mcq("Which point lies in "+quads[targetQuad]+"?",
     {t:correctP,fb:"Yes: its signs match "+quads[targetQuad]+"."},ds2,
-    quads[targetQuad]+" holds points with x "+(signs[targetQuad][0]>0?"positive":"negative")+" and y "+(signs[targetQuad][1]>0?"positive":"negative")+". The point is <b>"+correctP+"</b>.",{mode:mode}); q.figure=figWideGrid(pts.map(function(p){return {x:p[0],y:p[1]};}),null,null); return q;
+    quads[targetQuad]+" holds points with x "+(signs[targetQuad][0]>0?"positive":"negative")+" and y "+(signs[targetQuad][1]>0?"positive":"negative")+". The point is <b>"+correctP+"</b>.",{mode:mode,shape:({"design":"point in quadrant","which-point":"point in quadrant","which-quad":"quadrant of point"})[(mode)]}); q.figure=figWideGrid(pts.map(function(p){return {x:p[0],y:p[1]};}),null,null); return q;
 },["Quadrants are set by signs: I (+, +), II (-, +), III (-, -), IV (+, -).","Start by checking the sign of each coordinate."]);
 
 E("u8-grid-scale",8,["10.6","10.9"],1,"gen",function(){
@@ -5264,17 +5264,17 @@ E("u8-bisector-cr",8,["10.15","10.16"],2,"gen",function(){
   if(mode==="supp"){var T=ri(15,80)*2;var half=T/2;var ans=180-half;
     var q=numq("An angle of "+T+" degrees is bisected. One of the two equal angles sits on a straight line with an angle marked x. Find x, in degrees.",
       ans,0,
-      "The bisector halves the angle: \\("+T+" \\div 2 = "+half+"^\\circ\\). Angles on a straight line total 180 degrees. \\[ \\begin{aligned} x &= 180 - "+half+" \\\\ &= "+ans+" \\end{aligned} \\] The angle x is <b>"+ans+" degrees</b>.",{mode:mode}); q.figure=figBisectSupp(half+"°"); return q;
+      "The bisector halves the angle: \\("+T+" \\div 2 = "+half+"^\\circ\\). Angles on a straight line total 180 degrees. \\[ \\begin{aligned} x &= 180 - "+half+" \\\\ &= "+ans+" \\end{aligned} \\] The angle x is <b>"+ans+" degrees</b>.",{mode:mode,shape:(mode)}); q.figure=figBisectSupp(half+"°"); return q;
   }
   var L=ri(4,12)*2;var d=ri(3,14);
   if(mode==="perimeter"){
     var q=numq("Segment AB is "+L+" cm long. Point P lies on the perpendicular bisector of AB, and the distance from P to A is "+d+" cm. What is the perimeter of triangle PAB, in centimetres?",
       2*d+L,0,
-      "Every point on the perpendicular bisector is the same distance from A and B, so PB is also "+d+" cm. \\[ \\begin{aligned} \\text{perimeter} &= "+d+" + "+d+" + "+L+" \\\\ &= "+(2*d+L)+" \\end{aligned} \\] The perimeter is <b>"+(2*d+L)+" cm</b>.",{mode:mode}); q.figure=figEqui(L+" cm",d+" cm"); return q;
+      "Every point on the perpendicular bisector is the same distance from A and B, so PB is also "+d+" cm. \\[ \\begin{aligned} \\text{perimeter} &= "+d+" + "+d+" + "+L+" \\\\ &= "+(2*d+L)+" \\end{aligned} \\] The perimeter is <b>"+(2*d+L)+" cm</b>.",{mode:mode,shape:(mode)}); q.figure=figEqui(L+" cm",d+" cm"); return q;
   }
   var q=numq("A garden path goes from A to a point P on the perpendicular bisector of the front edge AB, and then to B. The distance from P to A is "+d+" m. How long is the full path from A to P to B, in metres?",
     2*d,0,
-    "P lies on the perpendicular bisector, so P is the same distance from B as from A: PB is "+d+" m. \\[ \\begin{aligned} \\text{path} &= "+d+" + "+d+" \\\\ &= "+(2*d)+" \\end{aligned} \\] The path is <b>"+(2*d)+" m</b>.",{mode:mode}); q.figure=figEqui(null,d+" m"); return q;
+    "P lies on the perpendicular bisector, so P is the same distance from B as from A: PB is "+d+" m. \\[ \\begin{aligned} \\text{path} &= "+d+" + "+d+" \\\\ &= "+(2*d)+" \\end{aligned} \\] The path is <b>"+(2*d)+" m</b>.",{mode:mode,shape:(mode)}); q.figure=figEqui(null,d+" m"); return q;
 },["Points on a perpendicular bisector are equidistant from the segment endpoints; a bisector halves an angle.","Start by writing down what the bisector guarantees before you calculate."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Two named transformations applied in sequence to one point, with one coordinate reported: the taught coordinate rules of 10.12 and 10.20 chained. Indicator-wording ceiling.
@@ -5292,7 +5292,7 @@ E("u8-transform-cr",8,["10.20","10.12"],2,"gen",function(){
     "Point P "+u8pair(x,y)+" is translated "+u8moveText(dx,dy)+", and the image is then reflected across the "+axis+".";
   var q=numq(promptText+" What is the "+(askX?"x":"y")+"-coordinate of the final image?",
     ans,0,
-    "Apply the transformations in order. \\[ \\begin{aligned} \\text{start} &= "+u8pair(x,y)+" \\\\ \\text{after step 1} &= "+u8pair(step1[0],step1[1])+" \\\\ \\text{final image} &= "+u8pair(step2[0],step2[1])+" \\end{aligned} \\] The "+(askX?"x":"y")+"-coordinate is <b>"+ans+"</b>.",{mode:order}); q.figure=figWideGrid([{x:x,y:y,label:"P"}],null,null); return q;
+    "Apply the transformations in order. \\[ \\begin{aligned} \\text{start} &= "+u8pair(x,y)+" \\\\ \\text{after step 1} &= "+u8pair(step1[0],step1[1])+" \\\\ \\text{final image} &= "+u8pair(step2[0],step2[1])+" \\end{aligned} \\] The "+(askX?"x":"y")+"-coordinate is <b>"+ans+"</b>.",{mode:order,shape:(order)}); q.figure=figWideGrid([{x:x,y:y,label:"P"}],null,null); return q;
 },["Do the transformations one at a time, in the order given, updating the point after each step.","Start by applying the first transformation to the original point."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 1. Level 1 boundary. The stem names the single transformation, and one application of its coordinate rule to one vertex read from the figure finishes the question: the one-application disposition of Mathematics 9's u4-area-monomial.
@@ -5315,7 +5315,7 @@ E("u8-transform-image",8,["10.11","10.12"],1,"gen",function(){
   var off=2;while(ds.length<3){var t=u8pair(im[0]+off,im[1]);if(!seen[t]){seen[t]=1;ds.push({t:t,fb:"Apply the stated transformation to vertex "+labels[askIdx]+" itself."});}off++;}
   var q=mcq("Triangle ABC is "+transDesc+". What are the coordinates of the image of vertex "+labels[askIdx]+"?",
     {t:correct,fb:"Yes: applying the transformation to "+labels[askIdx]+" "+u8pair(target[0],target[1])+" gives "+correct+"."},ds,
-    "Vertex "+labels[askIdx]+" is "+u8pair(target[0],target[1])+". Applying the transformation gives <b>"+correct+"</b>.",{mode:type});
+    "Vertex "+labels[askIdx]+" is "+u8pair(target[0],target[1])+". Applying the transformation gives <b>"+correct+"</b>.",{mode:type,shape:(type)});
   q.figure=u8gridSVG(base.map(function(p,i){return {x:p[0],y:p[1],label:labels[i]};}),[base],null);
   return q;
 },["Apply the transformation to the named vertex exactly as stated.","Start by writing the coordinates of the named vertex from the diagram."]);
@@ -5573,7 +5573,7 @@ E("u8-move-net",8,["10.10"],2,"gen",function(){
     ds.forEach(function(d){if(!seen[d.t]){seen[d.t]=1;dsd.push(d);}});
     var q=mcq("Point A is "+u8pair(ax,ay)+" and point B is "+u8pair(bx,by)+" on a Cartesian plane. How do you move to get from point B back to point A?",
       {t:correct,fb:"Yes: from B to A, x changes by "+(-dx)+" and y changes by "+(-dy)+"."},dsd,
-      "From B to A, the x-coordinate goes from "+bx+" to "+ax+", a change of "+(-dx)+", so move "+Math.abs(dx)+" "+(dx>0?"left":"right")+". The y-coordinate goes from "+by+" to "+ay+", a change of "+(-dy)+", so move "+Math.abs(dy)+" "+(dy>0?"down":"up")+". The move is <b>"+correct+"</b>.",{mode:"reverse",ax:ax,ay:ay,bx:bx,by:by});
+      "From B to A, the x-coordinate goes from "+bx+" to "+ax+", a change of "+(-dx)+", so move "+Math.abs(dx)+" "+(dx>0?"left":"right")+". The y-coordinate goes from "+by+" to "+ay+", a change of "+(-dy)+", so move "+Math.abs(dy)+" "+(dy>0?"down":"up")+". The move is <b>"+correct+"</b>.",{mode:"reverse",shape:"reverse",ax:ax,ay:ay,bx:bx,by:by});
     q.figure=figWideGrid([{x:ax,y:ay,label:"A"},{x:bx,y:by,label:"B"}],null,null);
     return q;
   }
@@ -5595,7 +5595,7 @@ E("u8-move-net",8,["10.10"],2,"gen",function(){
   while(ds2.length<3&&ei<extra.length){if(!seen2[extra[ei]]){seen2[extra[ei]]=1;ds2.push({t:extra[ei],fb:"Combine the two horizontal moves, then the two vertical moves."});}ei++;}
   var q=mcq("A point starts at A "+u8pair(ax2,ay2)+". It moves "+u8moveText(dx1,dy1)+", then it moves "+u8moveText(dx2,dy2)+", ending at point B. Which single move takes the point directly from A to B?",
     {t:correct2,fb:"Yes: the horizontal moves total "+ndx+" and the vertical moves total "+ndy+"."},ds2,
-    "Combine the moves by direction. Horizontal: "+dx1+" + ("+dx2+") = "+ndx+", so move "+Math.abs(ndx)+" "+(ndx>0?"right":"left")+". Vertical: "+dy1+" + ("+dy2+") = "+ndy+", so move "+Math.abs(ndy)+" "+(ndy>0?"up":"down")+". The direct move is <b>"+correct2+"</b>.",{mode:"net",ax:ax2,ay:ay2,dx1:dx1,dy1:dy1,dx2:dx2,dy2:dy2});
+    "Combine the moves by direction. Horizontal: "+dx1+" + ("+dx2+") = "+ndx+", so move "+Math.abs(ndx)+" "+(ndx>0?"right":"left")+". Vertical: "+dy1+" + ("+dy2+") = "+ndy+", so move "+Math.abs(ndy)+" "+(ndy>0?"up":"down")+". The direct move is <b>"+correct2+"</b>.",{mode:"net",shape:"net",ax:ax2,ay:ay2,dx1:dx1,dy1:dy1,dx2:dx2,dy2:dy2});
   q.figure=figWideGrid([{x:ax2,y:ay2,label:"A"},{x:bx2,y:by2,label:"B"}],null,null);
   return q;
 },["To reverse a move, flip both directions and keep the amounts; to compose moves, add each direction separately.","Start by writing the change in x and the change in y."]);
@@ -5619,7 +5619,7 @@ E("u8-distance-two",8,["10.19"],2,"gen",function(){
     });
     var q=mcq("Points A "+u8pair(ax,ay)+", B "+u8pair(bx,ay)+" and C "+u8pair(bx,cy)+" are joined by grid lines, with AB horizontal and BC vertical. Travelling along the grid lines from A through B to C, what is the total distance, in units?",
       {t:String(total),fb:"Yes: the legs are "+legH+" and "+legV+", and "+legH+" + "+legV+" = "+total+"."},ds,
-      "The horizontal leg AB runs from x = "+ax+" to x = "+bx+": \\("+legH+"\\) units. The vertical leg BC runs from y = "+ay+" to y = "+cy+": \\("+legV+"\\) units. \\[ \\begin{aligned} \\text{total} &= "+legH+" + "+legV+" \\\\ &= "+total+" \\end{aligned} \\] The total distance is <b>"+total+" units</b>.",{mode:"leg",ax:ax,ay:ay,bx:bx,cy:cy});
+      "The horizontal leg AB runs from x = "+ax+" to x = "+bx+": \\("+legH+"\\) units. The vertical leg BC runs from y = "+ay+" to y = "+cy+": \\("+legV+"\\) units. \\[ \\begin{aligned} \\text{total} &= "+legH+" + "+legV+" \\\\ &= "+total+" \\end{aligned} \\] The total distance is <b>"+total+" units</b>.",{mode:"leg",shape:"leg",ax:ax,ay:ay,bx:bx,cy:cy});
     q.figure=figWideGrid([{x:ax,y:ay,label:"A"},{x:bx,y:ay,label:"B"},{x:bx,y:cy,label:"C"}],[[[ax,ay],[bx,ay]],[[bx,ay],[bx,cy]]],null);
     return q;
   }
@@ -5638,7 +5638,7 @@ E("u8-distance-two",8,["10.19"],2,"gen",function(){
   var solParts=pairs.map(function(p,i){return labels[i][0]+labels[i][1]+" = "+lens[i];}).join(", ");
   var q=mcq("Four pairs of points lie on horizontal or vertical lines of a Cartesian plane: "+listText+". Which pair of points is farthest apart?",
     {t:labels[maxI][0]+" and "+labels[maxI][1],fb:"Yes: that pair's distance is "+lens[maxI]+" units, the largest of the four."},ds2,
-    "Measure each pair along its line: "+solParts+". The largest distance is "+lens[maxI]+" units. The farthest pair is <b>"+labels[maxI][0]+" and "+labels[maxI][1]+"</b>.",{mode:"widest",pairs:pairs});
+    "Measure each pair along its line: "+solParts+". The largest distance is "+lens[maxI]+" units. The farthest pair is <b>"+labels[maxI][0]+" and "+labels[maxI][1]+"</b>.",{mode:"widest",shape:"widest",pairs:pairs});
   q.figure=figWideGrid(pairs.reduce(function(acc,p,i){acc.push({x:p[0][0],y:p[0][1],label:labels[i][0]});acc.push({x:p[1][0],y:p[1][1],label:labels[i][1]});return acc;},[]),null,null);
   return q;
 },["Distances along grid lines come from the coordinate that changes; a two-leg trip adds its legs.","Start by finding the distance for one leg or one pair at a time."]);
@@ -5675,7 +5675,7 @@ E("u8-image-vertices",8,["10.11"],2,"gen",function(){
   var trace=base.map(function(p,i){var s1=step1(p),s2=step2(s1);return labels[i]+" "+u8pair(p[0],p[1])+" becomes "+u8pair(s1[0],s1[1])+", then "+u8pair(s2[0],s2[1])+".";}).join(" ");
   var q=mcq("Triangle ABC has vertices A "+u8pair(base[0][0],base[0][1])+", B "+u8pair(base[1][0],base[1][1])+" and C "+u8pair(base[2][0],base[2][1])+". The triangle is "+step1Text+", and its image is then "+step2Text+". Which list gives the coordinates of the vertices of the final image?",
     {t:key,fb:"Yes: both transformations were applied, in order, to all three vertices."},dsd,
-    "Apply the transformations one at a time to every vertex. "+trace+" The final image vertices are <b>"+key+"</b>.",{mode:"seq",base:base,seq:seq,axis:axis,dx:dx,dy:dy});
+    "Apply the transformations one at a time to every vertex. "+trace+" The final image vertices are <b>"+key+"</b>.",{mode:"seq",shape:seq+"-"+axis,base:base,seq:seq,axis:axis,dx:dx,dy:dy});
   q.figure=u8gridSVG(base.map(function(p,i){return {x:p[0],y:p[1],label:labels[i]};}),[base],null);
   return q;
 },["Apply the transformations in the order given, to every vertex, updating all coordinates after each step.","Start by applying the first transformation to vertex A, then check the pattern on B and C."]);
@@ -6564,7 +6564,7 @@ E("u2-pk-addsub-large", 2, ["6.24"], 2, "gen", function () {
     { t: String(ans), fb: "Correct: work place by place across all five places, regrouping as needed." },
     ds.map(function (d) { return { t: String(d), fb: "Line the numbers up by place value and work from the ones place, regrouping whenever a place needs it." }; }),
     "Working place by place from the ones, \\(" + a + (sub ? " - " : " + ") + b + " = " + ans + "\\). The answer is <b>" + ans + "</b>.",
-    { a: a, b: b, sub: sub });
+    { a: a, b: b, sub: sub,shape:sub?"subtraction":"addition"});
 }, ["Line the numbers up by place value.", "Work from the ones place to the ten thousands place."]);
 
 /* ================= Number line ordering (ordering-numbers) =================
@@ -8016,7 +8016,7 @@ E("u1-pk-sort-venn-read", 1, ["5.1"], 1, "gen", function () {
     { t: String(m.key), fb: "Correct: read the region (or regions) the question names in the diagram." },
     m.ds.map(function (d) { return { t: String(d[0]), fb: "That is the count for students with " + d[1] + ". The question asks for a different group." }; }),
     "Read the region (or regions) the question names in the Venn diagram: the count there is <b>" + m.key + "</b>.",
-    { aO: aO, both: both, bO: bO, nei: nei, key: m.key });
+    { aO: aO, both: both, bO: bO, nei: nei, key: m.key, shape: ["dog only", "both", "dog or cat", "dog including both"][modes.indexOf(m)] });
   q.figure = pk7venn("Dog", "Cat", [aO, both, bO, nei]);
   return q;
 }, ["Look at the regions of the Venn diagram, not just the circle totals.", "Decide which region (or regions) the question is asking about, then read its count."]);
@@ -8311,7 +8311,7 @@ function pk7tgTableGen() {
       { t: String(vals[t]), fb: "Correct: find " + students[t] + "'s row and read its number." },
       vals.map(function (v, i) { return i; }).filter(function (i) { return i !== t; }).map(function (i) { return { t: String(vals[i]), fb: "That is " + students[i] + "'s number. Read the row for " + students[t] + "." }; }),
       "In the table, the row for " + students[t] + " gives <b>" + vals[t] + "</b> books.",
-      { students: students, vals: vals, key: vals[t] });
+      { students: students, vals: vals, key: vals[t], shape: "read one row" });
   } else {
     var a = 0, b = 1, c = 2, d = 3, key = vals[a] + vals[b], guard2 = 0;
     while ((key === vals[c] + vals[d] || key === vals[a] + vals[c] || key === vals[b] + vals[d] || vals[a] + vals[c] === vals[b] + vals[d]) && guard2++ < 200) {
@@ -8327,7 +8327,7 @@ function pk7tgTableGen() {
        { t: String(vals[a] + vals[c]), fb: "That adds " + students[a] + " and " + students[c] + ". The second student named is " + students[b] + "." },
        { t: String(vals[b] + vals[d]), fb: "That adds " + students[b] + " and " + students[d] + ". The first student named is " + students[a] + "." }],
       "Read the two rows and add: \\(" + vals[a] + " + " + vals[b] + " = " + key + "\\). The answer is <b>" + key + "</b>.",
-      { students: students, vals: vals, key: key });
+      { students: students, vals: vals, key: key, shape: "total of two rows" });
   }
   q.figure = u7tableSVG("Student", ["Books"], rows);
   return q;
@@ -8380,7 +8380,7 @@ function pk7tgLineGen() {
       { t: key + " cm", fb: "Correct: the point above " + weeks[t] + " sits at " + key + " on the height scale." },
       dsL,
       "Find the point above " + weeks[t] + " and read across to the scale: <b>" + key + " cm</b>.",
-      { weeks: weeks, vals: vals, key: key });
+      { weeks: weeks, vals: vals, key: key, shape: "read one point" });
   } else {
     var a = ri(0, 2), b = a + ri(1, 2), guard2 = 0;
     while (vals[b] <= vals[a] && guard2++ < 60) { vals[b] = vals[a] + ri(1, 3) * 2; }
@@ -8399,7 +8399,7 @@ function pk7tgLineGen() {
       { t: key2 + " cm", fb: "Correct: " + vals[b] + " - " + vals[a] + " = " + key2 + "." },
       dsG,
       "Read both heights and subtract: \\(" + vals[b] + " - " + vals[a] + " = " + key2 + "\\). The plant grew <b>" + key2 + " cm</b>.",
-      { weeks: weeks, vals: vals, key: key2 });
+      { weeks: weeks, vals: vals, key: key2, shape: "growth between points" });
   }
   q.figure = pk7lineRead(weeks, vals, 2, "Height (cm)");
   return q;
@@ -8491,7 +8491,7 @@ E("u6-pk-balance-value", 6, ["8.1"], 1, "gen", function () {
     { t: String(x), fb: "Correct: substituting " + x + " makes both sides equal to " + val + "." },
     ds.map(function (d) { return { t: String(d), fb: d === val ? "That is the value of the whole side, not of n. Work backwards from " + val + "." : "Substitute it and check: the two sides do not balance. Work backwards from " + val + "." }; }),
     "Work backwards: " + (mode === "xminus" ? "n is " + a + " more than " + val + ", so n = " + val + " + " + a + " = " + x : "n is " + a + " less than " + val + ", so n = " + val + " - " + a + " = " + x) + ". The answer is <b>" + x + "</b>.",
-    { a: a, x: x, mode: mode });
+    { a: a, x: x, mode: mode ,shape:({"ax":"x plus","xa":"x plus","xminus":"x minus"})[(mode)]});
 }, ["Think of the equation as a balance: the two sides must stay equal.", "Work backwards from the side you know completely."]);
 
 E("u6-pk-balance-change", 6, ["8.1"], 2, "gen", function () {

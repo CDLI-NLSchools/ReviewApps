@@ -371,7 +371,7 @@ E("u5-three-fractions", 5, ["6.23","6.17","6.22"], 2, "gen", function(){
     prompt="A full jug holds 1 litre of water. A class pours out "+u5M(ns[0],ds[0])+" of a litre for an experiment and "+u5M(ns[1],ds[1])+" of a litre for cleaning brushes. How many litres are left in the jug? Give your answer as a fraction or mixed number in lowest terms.";
     sol="The jug starts at 1 whole, which is \\(" +FR(L,L)+ "\\). Rewrite the amounts poured out over the common denominator "+L+" and subtract.\\[ \\begin{aligned} 1 - "+FR(ns[0],ds[0])+" - "+FR(ns[1],ds[1])+" &= "+FR(L,L)+" - "+FR(ns[0]*(L/ds[0]),L)+" - "+FR(ns[1]*(L/ds[1]),L)+" \\\\ &= "+FR(ansN,L)+" \\\\ &= "+u5disp(ansN,L)+" \\end{aligned} \\] The answer is <b>"+u5M(ansN,L)+"</b>.";
   }
-  return textq(prompt,u5accept(ansN,L),sol,{mode:"three-"+mode,ns:ns,ds:ds});
+  return textq(prompt,u5accept(ansN,L),sol,{mode:"three-"+mode,shape:("three-"+mode),ns:ns,ds:ds});
 }, ["Work with one common denominator for every fraction in the problem.", "Start by rewriting each fraction over the least common multiple of all the denominators."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Error framing without error identification: the flawed claim is shown, but the student is asked only for the correct sum or difference, so as delivered the item is the taught unlike-denominator procedure (rewrite over a common denominator, then operate). Error-framing principle (November 26, 2026).
@@ -448,7 +448,7 @@ E("u5-mixed-multistep", 5, ["6.23","6.21"], 2, "gen", function(){
     prompt="Two boards measuring "+"\\("+A+"\\)"+" metres and "+"\\("+B+"\\)"+" metres are joined end to end. Then a piece "+"\\("+C+"\\)"+" metres long is cut off the joined board. How many metres are left? Give your answer as a fraction or mixed number in lowest terms.";
     sol="Joining the boards is an addition, and cutting a piece off is a subtraction.\\[ \\begin{aligned} "+A+" + "+B+" &= "+u5disp(tot,d)+" \\\\ "+u5disp(tot,d)+" - "+C+" &= "+u5disp(N,d)+" \\end{aligned} \\] The answer is <b>"+u5M(N,d)+"</b>.";
   }
-  return textq(prompt,u5accept(N,d),sol,{mode:"mixed-multistep-"+mode,d:d});
+  return textq(prompt,u5accept(N,d),sol,{mode:"mixed-multistep-"+mode,shape:("mixed-multistep-"+mode),d:d});
 }, ["This problem has two steps: combine amounts first, or add the amounts used before subtracting.", "Start by deciding which operation the first step of the story calls for."]);
 
 /* Bimodal build additions (Nov 19, 2026): two selected-response generators for Unit 5, on the thinnest indicators 6.13, 6.14, 6.18 and 6.19. SME-flagged for the specialist pass. */

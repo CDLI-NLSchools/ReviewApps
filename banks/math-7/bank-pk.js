@@ -623,7 +623,7 @@ E("u2-pk-addsub-large", 2, ["6.24"], 2, "gen", function () {
     { t: String(ans), fb: "Correct: work place by place across all five places, regrouping as needed." },
     ds.map(function (d) { return { t: String(d), fb: "Line the numbers up by place value and work from the ones place, regrouping whenever a place needs it." }; }),
     "Working place by place from the ones, \\(" + a + (sub ? " - " : " + ") + b + " = " + ans + "\\). The answer is <b>" + ans + "</b>.",
-    { a: a, b: b, sub: sub });
+    { a: a, b: b, sub: sub,shape:sub?"subtraction":"addition"});
 }, ["Line the numbers up by place value.", "Work from the ones place to the ten thousands place."]);
 
 /* ================= Number line ordering (ordering-numbers) =================
@@ -2075,7 +2075,7 @@ E("u1-pk-sort-venn-read", 1, ["5.1"], 1, "gen", function () {
     { t: String(m.key), fb: "Correct: read the region (or regions) the question names in the diagram." },
     m.ds.map(function (d) { return { t: String(d[0]), fb: "That is the count for students with " + d[1] + ". The question asks for a different group." }; }),
     "Read the region (or regions) the question names in the Venn diagram: the count there is <b>" + m.key + "</b>.",
-    { aO: aO, both: both, bO: bO, nei: nei, key: m.key });
+    { aO: aO, both: both, bO: bO, nei: nei, key: m.key, shape: ["dog only", "both", "dog or cat", "dog including both"][modes.indexOf(m)] });
   q.figure = pk7venn("Dog", "Cat", [aO, both, bO, nei]);
   return q;
 }, ["Look at the regions of the Venn diagram, not just the circle totals.", "Decide which region (or regions) the question is asking about, then read its count."]);
@@ -2370,7 +2370,7 @@ function pk7tgTableGen() {
       { t: String(vals[t]), fb: "Correct: find " + students[t] + "'s row and read its number." },
       vals.map(function (v, i) { return i; }).filter(function (i) { return i !== t; }).map(function (i) { return { t: String(vals[i]), fb: "That is " + students[i] + "'s number. Read the row for " + students[t] + "." }; }),
       "In the table, the row for " + students[t] + " gives <b>" + vals[t] + "</b> books.",
-      { students: students, vals: vals, key: vals[t] });
+      { students: students, vals: vals, key: vals[t], shape: "read one row" });
   } else {
     var a = 0, b = 1, c = 2, d = 3, key = vals[a] + vals[b], guard2 = 0;
     while ((key === vals[c] + vals[d] || key === vals[a] + vals[c] || key === vals[b] + vals[d] || vals[a] + vals[c] === vals[b] + vals[d]) && guard2++ < 200) {
@@ -2386,7 +2386,7 @@ function pk7tgTableGen() {
        { t: String(vals[a] + vals[c]), fb: "That adds " + students[a] + " and " + students[c] + ". The second student named is " + students[b] + "." },
        { t: String(vals[b] + vals[d]), fb: "That adds " + students[b] + " and " + students[d] + ". The first student named is " + students[a] + "." }],
       "Read the two rows and add: \\(" + vals[a] + " + " + vals[b] + " = " + key + "\\). The answer is <b>" + key + "</b>.",
-      { students: students, vals: vals, key: key });
+      { students: students, vals: vals, key: key, shape: "total of two rows" });
   }
   q.figure = u7tableSVG("Student", ["Books"], rows);
   return q;
@@ -2439,7 +2439,7 @@ function pk7tgLineGen() {
       { t: key + " cm", fb: "Correct: the point above " + weeks[t] + " sits at " + key + " on the height scale." },
       dsL,
       "Find the point above " + weeks[t] + " and read across to the scale: <b>" + key + " cm</b>.",
-      { weeks: weeks, vals: vals, key: key });
+      { weeks: weeks, vals: vals, key: key, shape: "read one point" });
   } else {
     var a = ri(0, 2), b = a + ri(1, 2), guard2 = 0;
     while (vals[b] <= vals[a] && guard2++ < 60) { vals[b] = vals[a] + ri(1, 3) * 2; }
@@ -2458,7 +2458,7 @@ function pk7tgLineGen() {
       { t: key2 + " cm", fb: "Correct: " + vals[b] + " - " + vals[a] + " = " + key2 + "." },
       dsG,
       "Read both heights and subtract: \\(" + vals[b] + " - " + vals[a] + " = " + key2 + "\\). The plant grew <b>" + key2 + " cm</b>.",
-      { weeks: weeks, vals: vals, key: key2 });
+      { weeks: weeks, vals: vals, key: key2, shape: "growth between points" });
   }
   q.figure = pk7lineRead(weeks, vals, 2, "Height (cm)");
   return q;
@@ -2550,7 +2550,7 @@ E("u6-pk-balance-value", 6, ["8.1"], 1, "gen", function () {
     { t: String(x), fb: "Correct: substituting " + x + " makes both sides equal to " + val + "." },
     ds.map(function (d) { return { t: String(d), fb: d === val ? "That is the value of the whole side, not of n. Work backwards from " + val + "." : "Substitute it and check: the two sides do not balance. Work backwards from " + val + "." }; }),
     "Work backwards: " + (mode === "xminus" ? "n is " + a + " more than " + val + ", so n = " + val + " + " + a + " = " + x : "n is " + a + " less than " + val + ", so n = " + val + " - " + a + " = " + x) + ". The answer is <b>" + x + "</b>.",
-    { a: a, x: x, mode: mode });
+    { a: a, x: x, mode: mode ,shape:({"ax":"x plus","xa":"x plus","xminus":"x minus"})[(mode)]});
 }, ["Think of the equation as a balance: the two sides must stay equal.", "Work backwards from the side you know completely."]);
 
 E("u6-pk-balance-change", 6, ["8.1"], 2, "gen", function () {

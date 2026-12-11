@@ -88,7 +88,7 @@ E("u6-solve-one-step", 6, ["8.4"], 1, "gen", function () {
     var sol = "Use the inverse operation on both sides: \\[ " + steps + " \\] So the solution is <b>\\(x = " + fmt(solX) + "\\)</b>.";
     return mcq("Solve the equation \\(" + eq + "\\). What is the value of \\(x\\)?",
       { t: corr, fb: "Correct. The inverse operation isolates x." }, ds, sol,
-      { mode: "solve-one-step", form: form, a: a, b: b });
+      { mode: "solve-one-step", form: form,shape:(form), a: a, b: b });
   }
   return mcq("Solve the equation \\(3x = 12\\). What is the value of \\(x\\)?",
     { t: "4", fb: "Correct. Divide both sides by 3." },
@@ -246,7 +246,7 @@ E("u6-visual-step", 6, ["8.2"], 1, "gen", function () {
       var sol = "Removing " + fmt(b) + " unit tiles from both sides keeps the balance level: \\[ \\begin{aligned} " + fmt(a) + "x + " + fmt(b) + " &= " + fmt(c) + " \\\\ " + fmt(a) + "x &= " + fmt(c) + " - " + fmt(b) + " \\\\ " + fmt(a) + "x &= " + fmt(c - b) + " \\end{aligned} \\] So the picture after this step shows <b>" + corr + "</b>.";
       return mcq("A balance model shows " + fmt(a) + " closed bags (each holding x counters) and " + fmt(b) + " loose counters on the left pan, balanced by " + fmt(c) + " counters on the right pan. The next picture removes " + fmt(b) + " loose counters from each pan. Which equation does the next picture show?",
         { t: corr, fb: "Correct. The same removal on both sides gives " + fmt(a) + "x = " + fmt(c - b) + "." }, ds, sol,
-        { mode: "visual-remove", a: a, b: b });
+        { mode: "visual-remove",shape:"visual-remove", a: a, b: b });
     }
     var tot = a * x, per = x;
     var corrS = "\\(x = " + fmt(x) + "\\)";
@@ -259,12 +259,12 @@ E("u6-visual-step", 6, ["8.2"], 1, "gen", function () {
     var solS = "The model splits " + fmt(tot) + " counters into " + fmt(a) + " equal groups, one group for each bag: \\[ \\begin{aligned} x &= " + fmt(tot) + " \\div " + fmt(a) + " \\\\ x &= " + fmt(x) + " \\end{aligned} \\] So the final picture shows <b>" + corrS + "</b>.";
     return mcq("A balance model shows " + fmt(a) + " closed bags (each holding x counters) balanced by " + fmt(tot) + " counters. The final picture splits the counters into " + fmt(a) + " equal groups and matches one group with one bag. Which equation does the final picture show?",
       { t: corrS, fb: "Correct. Each bag matches one equal group of " + fmt(per) + " counters." }, dsS, solS,
-      { mode: "visual-split", a: a, c: tot });
+      { mode: "visual-split",shape:"visual-split", a: a, c: tot });
   }
   return mcq("A balance model shows 3 closed bags (each holding x counters) and 4 loose counters on the left pan, balanced by 19 counters on the right pan. The next picture removes 4 loose counters from each pan. Which equation does the next picture show?",
     { t: "\\(3x = 15\\)", fb: "Correct. The same removal on both sides gives 3x = 15." },
     [{ t: "\\(3x + 4 = 15\\)", fb: "That removes counters from one side only." }, { t: "\\(3x = 23\\)", fb: "That adds counters instead of removing them." }, { t: "\\(x = 15\\)", fb: "The bags are still closed, so the left side is still 3x." }],
-    "Removing 4 from both sides: \\[ \\begin{aligned} 3x + 4 &= 19 \\\\ 3x &= 15 \\end{aligned} \\] So the picture shows <b>\\(3x = 15\\)</b>.", { mode: "visual-remove-fallback" });
+    "Removing 4 from both sides: \\[ \\begin{aligned} 3x + 4 &= 19 \\\\ 3x &= 15 \\end{aligned} \\] So the picture shows <b>\\(3x = 15\\)</b>.", { mode: "visual-remove-fallback" ,shape:"visual-remove"});
 }, ["A balance picture changes the equation only when the same change is made on both sides.", "Match each part of the picture to a term: bags are x terms, loose counters are numbers."]);
 
 // 9. L2, 8.5, CR 3: solve a(x + b) = c using the distributive property.

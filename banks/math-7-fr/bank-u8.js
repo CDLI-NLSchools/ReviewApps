@@ -269,20 +269,20 @@ E("u8-bisector-reason",8,["10.15","10.16"],1,"gen",function(){
     var ds=u8numOpts(half,[A,half+4,Math.max(half-4,2)]).map(function(v){return {t:String(v),fb:"Une bissectrice partage l'angle en deux parties égales, donc divise l'angle par 2."};});
     var q=mcq("Un angle de "+A+" degrés est partagé par sa bissectrice. Quelle est la mesure de chaque angle obtenu ?",
       {t:String(half),fb:"Oui : "+A+" divisé par 2 donne "+half+"."},ds,
-      "La bissectrice donne deux angles égaux. \\[ \\begin{aligned} \\text{chaque angle} &= "+A+" \\div 2 \\\\ &= "+half+"^\\circ \\end{aligned} \\] Chaque angle mesure <b>"+half+" degrés</b>.",{mode:mode}); q.figure=figAngleBisectTotal(A+"°"); return q;
+      "La bissectrice donne deux angles égaux. \\[ \\begin{aligned} \\text{chaque angle} &= "+A+" \\div 2 \\\\ &= "+half+"^\\circ \\end{aligned} \\] Chaque angle mesure <b>"+half+" degrés</b>.",{mode:mode,shape:({"anglehalf":"angle half","equidist":"equidistant","midpoint":"midpoint","midpoint2":"midpoint"})[(mode)]}); q.figure=figAngleBisectTotal(A+"°"); return q;
   }
   if(mode==="equidist"){var d=ri(3,15);
     var cand=u8numOpts(d,[d+2,2*d,Math.max(d-1,1)]);
     var ds2=cand.map(function(v){return {t:String(v),fb:"Les points d'une médiatrice sont à la même distance des deux extrémités du segment."};});
     var q=mcq("Le point P se trouve sur la médiatrice du segment AB. La distance de P à A est de "+d+" cm. Quelle est la distance de P à B ?",
       {t:String(d),fb:"Oui : chaque point de la médiatrice est à égale distance de A et de B."},ds2,
-      "Un point de la médiatrice est à la même distance des deux extrémités, donc la distance de P à B égale la distance de P à A. La distance est <b>"+d+" cm</b>.",{mode:mode}); q.figure=figEqui(null,d+" cm"); return q;
+      "Un point de la médiatrice est à la même distance des deux extrémités, donc la distance de P à B égale la distance de P à A. La distance est <b>"+d+" cm</b>.",{mode:mode,shape:({"anglehalf":"angle half","equidist":"equidistant","midpoint":"midpoint","midpoint2":"midpoint"})[(mode)]}); q.figure=figEqui(null,d+" cm"); return q;
   }
   var L=ri(4,15)*2;var halfL=L/2;var obj=mode==="midpoint"?pick(["Un ruban","Une planche","Un tuyau d'arrosage","Une planche d'étagère"]):pick(["Une corde","Un ruban","Un bord de rampe de planche à roulettes"]);
   var ds3=u8numOpts(halfL,[L,halfL+2,Math.max(halfL-2,1)]).map(function(v){return {t:String(v),fb:"La médiatrice croise au milieu, à mi-chemin le long du segment."};});
   var q=mcq(""+obj+" mesure "+L+" cm de long. Sa médiatrice passe par le point M, au milieu. À quelle distance M se trouve-t-il de chaque extrémité ?",
     {t:String(halfL),fb:"Oui : le milieu est à mi-chemin, "+L+" divisé par 2."},ds3,
-    "La médiatrice croise au milieu. \\[ \\begin{aligned} \\text{distance} &= "+L+" \\div 2 \\\\ &= "+halfL+" \\text{ cm} \\end{aligned} \\] M se trouve à <b>"+halfL+" cm</b> de chaque extrémité.",{mode:mode}); q.figure=figSegMid(L+" cm"); return q;
+    "La médiatrice croise au milieu. \\[ \\begin{aligned} \\text{distance} &= "+L+" \\div 2 \\\\ &= "+halfL+" \\text{ cm} \\end{aligned} \\] M se trouve à <b>"+halfL+" cm</b> de chaque extrémité.",{mode:mode,shape:({"anglehalf":"angle half","equidist":"equidistant","midpoint":"midpoint","midpoint2":"midpoint"})[(mode)]}); q.figure=figSegMid(L+" cm"); return q;
 },["Une bissectrice ou une médiatrice coupe en deux parties égales : un segment en son milieu, un angle en deux angles égaux.","Commence par diviser la longueur ou l'angle donné par 2."]);
 
 E("u8-draw-reason",8,["10.13","10.14"],1,"var",varset([
@@ -333,14 +333,14 @@ E("u8-move-describe",8,["10.10","10.19"],1,"gen",function(){
     var ds=u8numOpts(dist,[dist+1,Math.max(dist-1,1),Math.abs(x1)+Math.abs(x2)===dist?dist+2:Math.abs(x1)+Math.abs(x2)]).map(function(v){return {t:String(v),fb:"Les points ont la même coordonnée y, donc soustrais les coordonnées x pour obtenir la distance."};});
     var q=mcq("Les points A "+u8pair(x1,y0)+" et B "+u8pair(x2,y0)+" se trouvent sur la même droite horizontale. Quelle est la distance entre eux ?",
       {t:String(dist),fb:"Oui : les coordonnées x diffèrent de "+dist+", et les coordonnées y sont égales."},ds,
-      "Même coordonnée y, donc la distance est la différence en x. \\[ \\begin{aligned} \\text{distance} &= |"+x2+" - ("+x1+")| \\\\ &= "+dist+" \\end{aligned} \\] La distance est <b>"+dist+" unités</b>.",{mode:mode}); q.figure=figWideGrid([{x:x1,y:y0,label:"A"},{x:x2,y:y0,label:"B"}],null,null); return q;
+      "Même coordonnée y, donc la distance est la différence en x. \\[ \\begin{aligned} \\text{distance} &= |"+x2+" - ("+x1+")| \\\\ &= "+dist+" \\end{aligned} \\] La distance est <b>"+dist+" unités</b>.",{mode:mode,shape:({"describe":"describe move","hdist":"grid distance","vdist":"grid distance"})[(mode)]}); q.figure=figWideGrid([{x:x1,y:y0,label:"A"},{x:x2,y:y0,label:"B"}],null,null); return q;
   }
   if(mode==="vdist"){var x0=ri(-5,5);var y1=ri(-5,2);var d2=ri(2,7);var y2=y1+d2;if(y2>5){y2=y1-d2;}
     var dist2=Math.abs(y2-y1);
     var ds2=u8numOpts(dist2,[dist2+1,Math.max(dist2-1,1),dist2+3]).map(function(v){return {t:String(v),fb:"Les points ont la même coordonnée x, donc soustrais les coordonnées y pour obtenir la distance."};});
     var q=mcq("Les points A "+u8pair(x0,y1)+" et B "+u8pair(x0,y2)+" se trouvent sur la même droite verticale. Quelle est la distance entre eux ?",
       {t:String(dist2),fb:"Oui : les coordonnées y diffèrent de "+dist2+", et les coordonnées x sont égales."},ds2,
-      "Même coordonnée x, donc la distance est la différence en y. \\[ \\begin{aligned} \\text{distance} &= |"+y2+" - ("+y1+")| \\\\ &= "+dist2+" \\end{aligned} \\] La distance est <b>"+dist2+" unités</b>.",{mode:mode}); q.figure=figWideGrid([{x:x0,y:y1,label:"A"},{x:x0,y:y2,label:"B"}],null,null); return q;
+      "Même coordonnée x, donc la distance est la différence en y. \\[ \\begin{aligned} \\text{distance} &= |"+y2+" - ("+y1+")| \\\\ &= "+dist2+" \\end{aligned} \\] La distance est <b>"+dist2+" unités</b>.",{mode:mode,shape:({"describe":"describe move","hdist":"grid distance","vdist":"grid distance"})[(mode)]}); q.figure=figWideGrid([{x:x0,y:y1,label:"A"},{x:x0,y:y2,label:"B"}],null,null); return q;
   }
   var ax=ri(-4,2),ay=ri(-4,2);var dx=pick([-3,-2,-1,1,2,3]);var dy=pick([-3,-2,-1,1,2,3]);
   var bx=ax+dx,by=ay+dy;if(bx>5||bx<-5){dx=-dx;bx=ax+dx;}if(by>5||by<-5){dy=-dy;by=ay+dy;}
@@ -352,7 +352,7 @@ E("u8-move-describe",8,["10.10","10.19"],1,"gen",function(){
   while(ds3.length<3&&ei<extra.length){if(!seen[extra[ei]]){seen[extra[ei]]=1;ds3.push({t:extra[ei],fb:"Compare les coordonnées : le changement en x est horizontal, le changement en y est vertical, et les signes donnent les directions."});}ei++;}
   var q=mcq("Comment te déplaces-tu du point A "+u8pair(ax,ay)+" au point B "+u8pair(bx,by)+" dans un plan cartésien ?",
     {t:correct,fb:"Oui : x change de "+dx+" et y change de "+dy+"."},ds3,
-    "Changement en x : \\("+bx+" - ("+ax+") = "+dx+"\\), donc déplace-toi de "+Math.abs(dx)+" "+(dx>0?"vers la droite":"vers la gauche")+". Changement en y : \\("+by+" - ("+ay+") = "+dy+"\\), donc déplace-toi de "+Math.abs(dy)+" "+(dy>0?"vers le haut":"vers le bas")+". Le déplacement est <b>"+correct+"</b>.",{mode:mode}); q.figure=figWideGrid([{x:ax,y:ay,label:"A"},{x:bx,y:by,label:"B"}],null,null); return q;
+    "Changement en x : \\("+bx+" - ("+ax+") = "+dx+"\\), donc déplace-toi de "+Math.abs(dx)+" "+(dx>0?"vers la droite":"vers la gauche")+". Changement en y : \\("+by+" - ("+ay+") = "+dy+"\\), donc déplace-toi de "+Math.abs(dy)+" "+(dy>0?"vers le haut":"vers le bas")+". Le déplacement est <b>"+correct+"</b>.",{mode:mode,shape:({"describe":"describe move","hdist":"grid distance","vdist":"grid distance"})[(mode)]}); q.figure=figWideGrid([{x:ax,y:ay,label:"A"},{x:bx,y:by,label:"B"}],null,null); return q;
 },["Compare les coordonnées : le changement en x est le déplacement horizontal, le changement en y est le déplacement vertical.","Commence par soustraire les coordonnées x, puis les coordonnées y."]);
 
 E("u8-distance-cr",8,["10.19"],1,"gen",function(){
@@ -386,7 +386,7 @@ E("u8-reflect-point",8,["10.20","10.12"],1,"gen",function(){
   var ds=raw.map(function(t,i){return {t:t,fb:i===0?"C'est le point de départ; une réflexion le déplace de l'autre côté de l'axe.":(i===1?"C'est une réflexion par rapport à l'autre axe; vérifie quel axe la question nomme.":"Cela inverse les deux coordonnées, ce qui est un demi-tour, pas une réflexion par rapport à un seul axe.")};});
   var q=mcq("Le point P "+u8pair(x,y)+" est réfléchi par rapport à l'"+axis+". Quelles sont les coordonnées de l'image ?",
     {t:correct,fb:"Oui : la réflexion par rapport à l'"+axis+" inverse le signe de la coordonnée "+(overX?"y":"x")+" seulement."},ds,
-    "La réflexion par rapport à l'"+axis+" change le signe de la coordonnée "+(overX?"y":"x")+" et laisse l'autre inchangée : "+u8pair(x,y)+" devient <b>"+correct+"</b>.",{mode:overX?"rx":"ry"});
+    "La réflexion par rapport à l'"+axis+" change le signe de la coordonnée "+(overX?"y":"x")+" et laisse l'autre inchangée : "+u8pair(x,y)+" devient <b>"+correct+"</b>.",{mode:overX?"rx":"ry",shape:(overX?"rx":"ry")});
   q.figure=u8gridSVG([{x:x,y:y,label:"P"}],null,null);
   return q;
 },["La réflexion par rapport à l'axe des x inverse le signe de y; celle par rapport à l'axe des y inverse le signe de x.","Commence par décider quelle coordonnée change de signe pour l'axe nommé."]);
@@ -466,7 +466,7 @@ E("u8-quadrant-locate",8,["10.7","10.18"],1,"gen",function(){
     var ds=quads.filter(function(q){return q!==correct;}).map(function(q){return {t:q,fb:"Vérifie les signes : x est "+(sx>0?"positif":"négatif")+" et y est "+(sy>0?"positif":"négatif")+" pour ce point."};});
     var q=mcq("Dans quel quadrant le point "+u8pair(x,y)+" se trouve-t-il ?",
       {t:correct,fb:"Oui : "+(sx>0?"positif":"négatif")+" pour x et "+(sy>0?"positif":"négatif")+" pour y placent le point dans le "+correct+"."},ds,
-      "x est "+(sx>0?"positif":"négatif")+" et y est "+(sy>0?"positif":"négatif")+". Ce patron de signes appartient au <b>"+correct+"</b>.",{mode:mode}); q.figure=figWideGrid([{x:x,y:y}],null,null); return q;
+      "x est "+(sx>0?"positif":"négatif")+" et y est "+(sy>0?"positif":"négatif")+". Ce patron de signes appartient au <b>"+correct+"</b>.",{mode:mode,shape:({"design":"point in quadrant","which-point":"point in quadrant","which-quad":"quadrant of point"})[(mode)]}); q.figure=figWideGrid([{x:x,y:y}],null,null); return q;
   }
   var targetQuad=ri(0,3);var signs=[[1,1],[-1,1],[-1,-1],[1,-1]];
   var pts=[];for(var i=0;i<4;i++){pts.push([signs[i][0]*ri(1,6),signs[i][1]*ri(1,6)]);}
@@ -475,11 +475,11 @@ E("u8-quadrant-locate",8,["10.7","10.18"],1,"gen",function(){
   if(mode==="design"){
     var q=mcq("Un point du motif doit se trouver dans le "+quads[targetQuad]+". Quel point convient au motif ?",
       {t:correctP,fb:"Oui : ses signes correspondent au "+quads[targetQuad]+"."},ds2,
-      quads[targetQuad]+" contient des points avec x "+(signs[targetQuad][0]>0?"positif":"négatif")+" et y "+(signs[targetQuad][1]>0?"positif":"négatif")+". Seul "+correctP+" convient. La réponse est <b>"+correctP+"</b>.",{mode:mode}); q.figure=figWideGrid(pts.map(function(p){return {x:p[0],y:p[1]};}),null,null); return q;
+      quads[targetQuad]+" contient des points avec x "+(signs[targetQuad][0]>0?"positif":"négatif")+" et y "+(signs[targetQuad][1]>0?"positif":"négatif")+". Seul "+correctP+" convient. La réponse est <b>"+correctP+"</b>.",{mode:mode,shape:({"design":"point in quadrant","which-point":"point in quadrant","which-quad":"quadrant of point"})[(mode)]}); q.figure=figWideGrid(pts.map(function(p){return {x:p[0],y:p[1]};}),null,null); return q;
   }
   var q=mcq("Quel point se trouve dans le "+quads[targetQuad]+"?",
     {t:correctP,fb:"Oui : ses signes correspondent au "+quads[targetQuad]+"."},ds2,
-    quads[targetQuad]+" contient des points avec x "+(signs[targetQuad][0]>0?"positif":"négatif")+" et y "+(signs[targetQuad][1]>0?"positif":"négatif")+". Le point est <b>"+correctP+"</b>.",{mode:mode}); q.figure=figWideGrid(pts.map(function(p){return {x:p[0],y:p[1]};}),null,null); return q;
+    quads[targetQuad]+" contient des points avec x "+(signs[targetQuad][0]>0?"positif":"négatif")+" et y "+(signs[targetQuad][1]>0?"positif":"négatif")+". Le point est <b>"+correctP+"</b>.",{mode:mode,shape:({"design":"point in quadrant","which-point":"point in quadrant","which-quad":"quadrant of point"})[(mode)]}); q.figure=figWideGrid(pts.map(function(p){return {x:p[0],y:p[1]};}),null,null); return q;
 },["Les quadrants sont déterminés par les signes : I (+, +), II (-, +), III (-, -), IV (+, -).","Commence par vérifier le signe de chaque coordonnée."]);
 
 E("u8-grid-scale",8,["10.6","10.9"],1,"gen",function(){
@@ -513,17 +513,17 @@ E("u8-bisector-cr",8,["10.15","10.16"],2,"gen",function(){
   if(mode==="supp"){var T=ri(15,80)*2;var half=T/2;var ans=180-half;
     var q=numq("Un angle de "+T+" degrés est partagé par sa bissectrice. Un des deux angles égaux se trouve sur une droite avec un angle marqué x. Trouve x, en degrés.",
       ans,0,
-      "La bissectrice coupe l'angle en deux : \\("+T+" \\div 2 = "+half+"^\\circ\\). Les angles sur une droite totalisent 180 degrés. \\[ \\begin{aligned} x &= 180 - "+half+" \\\\ &= "+ans+" \\end{aligned} \\] L'angle x est <b>"+ans+" degrés</b>.",{mode:mode}); q.figure=figBisectSupp(half+"°"); return q;
+      "La bissectrice coupe l'angle en deux : \\("+T+" \\div 2 = "+half+"^\\circ\\). Les angles sur une droite totalisent 180 degrés. \\[ \\begin{aligned} x &= 180 - "+half+" \\\\ &= "+ans+" \\end{aligned} \\] L'angle x est <b>"+ans+" degrés</b>.",{mode:mode,shape:(mode)}); q.figure=figBisectSupp(half+"°"); return q;
   }
   var L=ri(4,12)*2;var d=ri(3,14);
   if(mode==="perimeter"){
     var q=numq("Le segment AB mesure "+L+" cm de long. Le point P se trouve sur la médiatrice de AB, et la distance de P à A est de "+d+" cm. Quel est le périmètre du triangle PAB, en centimètres ?",
       2*d+L,0,
-      "Chaque point de la médiatrice est à la même distance de A et de B, donc PB vaut aussi "+d+" cm. \\[ \\begin{aligned} \\text{périmètre} &= "+d+" + "+d+" + "+L+" \\\\ &= "+(2*d+L)+" \\end{aligned} \\] Le périmètre est <b>"+(2*d+L)+" cm</b>.",{mode:mode}); q.figure=figEqui(L+" cm",d+" cm"); return q;
+      "Chaque point de la médiatrice est à la même distance de A et de B, donc PB vaut aussi "+d+" cm. \\[ \\begin{aligned} \\text{périmètre} &= "+d+" + "+d+" + "+L+" \\\\ &= "+(2*d+L)+" \\end{aligned} \\] Le périmètre est <b>"+(2*d+L)+" cm</b>.",{mode:mode,shape:(mode)}); q.figure=figEqui(L+" cm",d+" cm"); return q;
   }
   var q=numq("Un sentier de jardin va de A à un point P sur la médiatrice du bord avant AB, puis à B. La distance de P à A est de "+d+" m. Quelle est la longueur du sentier complet de A à P à B, en mètres ?",
     2*d,0,
-    "P se trouve sur la médiatrice, donc P est à la même distance de B que de A : PB vaut "+d+" m. \\[ \\begin{aligned} \\text{sentier} &= "+d+" + "+d+" \\\\ &= "+(2*d)+" \\end{aligned} \\] Le sentier est <b>"+(2*d)+" m</b>.",{mode:mode}); q.figure=figEqui(null,d+" m"); return q;
+    "P se trouve sur la médiatrice, donc P est à la même distance de B que de A : PB vaut "+d+" m. \\[ \\begin{aligned} \\text{sentier} &= "+d+" + "+d+" \\\\ &= "+(2*d)+" \\end{aligned} \\] Le sentier est <b>"+(2*d)+" m</b>.",{mode:mode,shape:(mode)}); q.figure=figEqui(null,d+" m"); return q;
 },["Les points d'une médiatrice sont à égale distance des extrémités du segment; une bissectrice coupe un angle en deux.","Commence par écrire ce que la bissectrice ou la médiatrice garantit avant de calculer."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Two named transformations applied in sequence: the taught coordinate rules chained. Indicator-wording ceiling.
@@ -541,7 +541,7 @@ E("u8-transform-cr",8,["10.20","10.12"],2,"gen",function(){
     "Le point P "+u8pair(x,y)+" subit une translation de "+u8moveText(dx,dy)+", puis l'image est réfléchie par rapport à l'"+axis+".";
   var q=numq(promptText+" Quelle est la coordonnée "+(askX?"x":"y")+" de l'image finale ?",
     ans,0,
-    "Applique les transformations dans l'ordre. \\[ \\begin{aligned} \\text{départ} &= "+u8pair(x,y)+" \\\\ \\text{après l'étape 1} &= "+u8pair(step1[0],step1[1])+" \\\\ \\text{image finale} &= "+u8pair(step2[0],step2[1])+" \\end{aligned} \\] La coordonnée "+(askX?"x":"y")+" du point image est <b>"+ans+"</b>.",{mode:order}); q.figure=figWideGrid([{x:x,y:y,label:"P"}],null,null); return q;
+    "Applique les transformations dans l'ordre. \\[ \\begin{aligned} \\text{départ} &= "+u8pair(x,y)+" \\\\ \\text{après l'étape 1} &= "+u8pair(step1[0],step1[1])+" \\\\ \\text{image finale} &= "+u8pair(step2[0],step2[1])+" \\end{aligned} \\] La coordonnée "+(askX?"x":"y")+" du point image est <b>"+ans+"</b>.",{mode:order,shape:(order)}); q.figure=figWideGrid([{x:x,y:y,label:"P"}],null,null); return q;
 },["Fais les transformations une à la fois, dans l'ordre donné, en mettant à jour le point après chaque étape.","Commence par appliquer la première transformation au point de départ."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 1. The stem names the single transformation, and one application of its coordinate rule to one vertex read from the figure finishes the question: the one-application disposition of Mathematics 9's u4-area-monomial. Level 1 boundary.
@@ -564,7 +564,7 @@ E("u8-transform-image",8,["10.11","10.12"],1,"gen",function(){
   var off=2;while(ds.length<3){var t=u8pair(im[0]+off,im[1]);if(!seen[t]){seen[t]=1;ds.push({t:t,fb:"Applique la transformation donnée au sommet "+labels[askIdx]+" lui-même."});}off++;}
   var q=mcq("Le triangle ABC "+transDesc+". Quelles sont les coordonnées de l'image du sommet "+labels[askIdx]+"?",
     {t:correct,fb:"Oui : appliquer la transformation à "+labels[askIdx]+" "+u8pair(target[0],target[1])+" donne "+correct+"."},ds,
-    "Le sommet "+labels[askIdx]+" est "+u8pair(target[0],target[1])+". Appliquer la transformation donne <b>"+correct+"</b>.",{mode:type});
+    "Le sommet "+labels[askIdx]+" est "+u8pair(target[0],target[1])+". Appliquer la transformation donne <b>"+correct+"</b>.",{mode:type,shape:(type)});
   q.figure=u8gridSVG(base.map(function(p,i){return {x:p[0],y:p[1],label:labels[i]};}),[base],null);
   return q;
 },["Applique la transformation au sommet nommé exactement comme elle est donnée.","Commence par écrire les coordonnées du sommet nommé à partir du diagramme."]);
@@ -825,7 +825,7 @@ E("u8-move-net",8,["10.10"],2,"gen",function(){
     ds.forEach(function(d){if(!seen[d.t]){seen[d.t]=1;dsd.push(d);}});
     var q=mcq("Le point A se trouve en "+u8pair(ax,ay)+" et le point B en "+u8pair(bx,by)+" dans un plan cartésien. Quel déplacement mène du point B au point A ?",
       {t:correct,fb:"Oui : de B à A, x change de "+(-dx)+" et y change de "+(-dy)+"."},dsd,
-      "De B à A, la coordonnée x passe de "+bx+" à "+ax+", un changement de "+(-dx)+", donc un déplacement de "+Math.abs(dx)+" "+(dx>0?"vers la gauche":"vers la droite")+". La coordonnée y passe de "+by+" à "+ay+", un changement de "+(-dy)+", donc un déplacement de "+Math.abs(dy)+" "+(dy>0?"vers le bas":"vers le haut")+". Le déplacement est <b>"+correct+"</b>.",{mode:"reverse",ax:ax,ay:ay,bx:bx,by:by});
+      "De B à A, la coordonnée x passe de "+bx+" à "+ax+", un changement de "+(-dx)+", donc un déplacement de "+Math.abs(dx)+" "+(dx>0?"vers la gauche":"vers la droite")+". La coordonnée y passe de "+by+" à "+ay+", un changement de "+(-dy)+", donc un déplacement de "+Math.abs(dy)+" "+(dy>0?"vers le bas":"vers le haut")+". Le déplacement est <b>"+correct+"</b>.",{mode:"reverse",shape:"reverse",ax:ax,ay:ay,bx:bx,by:by});
     q.figure=figWideGrid([{x:ax,y:ay,label:"A"},{x:bx,y:by,label:"B"}],null,null);
     return q;
   }
@@ -847,7 +847,7 @@ E("u8-move-net",8,["10.10"],2,"gen",function(){
   while(ds2.length<3&&ei<extra.length){if(!seen2[extra[ei]]){seen2[extra[ei]]=1;ds2.push({t:extra[ei],fb:"Combine les deux déplacements horizontaux, puis les deux déplacements verticaux."});}ei++;}
   var q=mcq("Un point commence en A "+u8pair(ax2,ay2)+". Il se déplace de "+u8moveText(dx1,dy1)+", puis il se déplace de "+u8moveText(dx2,dy2)+", et termine au point B. Quel déplacement unique mène le point directement de A à B ?",
     {t:correct2,fb:"Oui : les déplacements horizontaux totalisent "+ndx+" et les déplacements verticaux totalisent "+ndy+"."},ds2,
-    "Combine les déplacements par direction. Horizontal : "+dx1+" + ("+dx2+") = "+ndx+", donc un déplacement de "+Math.abs(ndx)+" "+(ndx>0?"vers la droite":"vers la gauche")+". Vertical : "+dy1+" + ("+dy2+") = "+ndy+", donc un déplacement de "+Math.abs(ndy)+" "+(ndy>0?"vers le haut":"vers le bas")+". Le déplacement direct est <b>"+correct2+"</b>.",{mode:"net",ax:ax2,ay:ay2,dx1:dx1,dy1:dy1,dx2:dx2,dy2:dy2});
+    "Combine les déplacements par direction. Horizontal : "+dx1+" + ("+dx2+") = "+ndx+", donc un déplacement de "+Math.abs(ndx)+" "+(ndx>0?"vers la droite":"vers la gauche")+". Vertical : "+dy1+" + ("+dy2+") = "+ndy+", donc un déplacement de "+Math.abs(ndy)+" "+(ndy>0?"vers le haut":"vers le bas")+". Le déplacement direct est <b>"+correct2+"</b>.",{mode:"net",shape:"net",ax:ax2,ay:ay2,dx1:dx1,dy1:dy1,dx2:dx2,dy2:dy2});
   q.figure=figWideGrid([{x:ax2,y:ay2,label:"A"},{x:bx2,y:by2,label:"B"}],null,null);
   return q;
 },["Pour inverser un déplacement, inverse les deux directions et garde les quantités; pour composer des déplacements, additionne chaque direction séparément.","Commence par écrire le changement en x et le changement en y."]);
@@ -871,7 +871,7 @@ E("u8-distance-two",8,["10.19"],2,"gen",function(){
     });
     var q=mcq("Les points A "+u8pair(ax,ay)+", B "+u8pair(bx,ay)+" et C "+u8pair(bx,cy)+" sont joints par des lignes de grille, avec AB horizontal et BC vertical. En voyageant le long des lignes de grille de A à C en passant par B, quelle est la distance totale, en unités ?",
       {t:String(total),fb:"Oui : les côtés sont "+legH+" et "+legV+", et "+legH+" + "+legV+" = "+total+"."},ds,
-      "Le côté horizontal AB va de x = "+ax+" à x = "+bx+" : \\("+legH+"\\) unités. Le côté vertical BC va de y = "+ay+" à y = "+cy+" : \\("+legV+"\\) unités. \\[ \\begin{aligned} \\text{distance totale} &= "+legH+" + "+legV+" \\\\ &= "+total+" \\end{aligned} \\] La distance totale est <b>"+total+" unités</b>.",{mode:"leg",ax:ax,ay:ay,bx:bx,cy:cy});
+      "Le côté horizontal AB va de x = "+ax+" à x = "+bx+" : \\("+legH+"\\) unités. Le côté vertical BC va de y = "+ay+" à y = "+cy+" : \\("+legV+"\\) unités. \\[ \\begin{aligned} \\text{distance totale} &= "+legH+" + "+legV+" \\\\ &= "+total+" \\end{aligned} \\] La distance totale est <b>"+total+" unités</b>.",{mode:"leg",shape:"leg",ax:ax,ay:ay,bx:bx,cy:cy});
     q.figure=figWideGrid([{x:ax,y:ay,label:"A"},{x:bx,y:ay,label:"B"},{x:bx,y:cy,label:"C"}],[[[ax,ay],[bx,ay]],[[bx,ay],[bx,cy]]],null);
     return q;
   }
@@ -890,7 +890,7 @@ E("u8-distance-two",8,["10.19"],2,"gen",function(){
   var solParts=pairs.map(function(p,i){return labels[i][0]+labels[i][1]+" = "+lens[i];}).join(", ");
   var q=mcq("Quatre paires de points se trouvent sur des droites horizontales ou verticales d'un plan cartésien : "+listText+". Quelle paire de points est la plus éloignée ?",
     {t:labels[maxI][0]+" et "+labels[maxI][1],fb:"Oui : la distance de cette paire est de "+lens[maxI]+" unités, la plus grande des quatre."},ds2,
-    "Mesure chaque paire le long de sa droite : "+solParts+". La plus grande distance est de "+lens[maxI]+" unités. La paire la plus éloignée est <b>"+labels[maxI][0]+" et "+labels[maxI][1]+"</b>.",{mode:"widest",pairs:pairs});
+    "Mesure chaque paire le long de sa droite : "+solParts+". La plus grande distance est de "+lens[maxI]+" unités. La paire la plus éloignée est <b>"+labels[maxI][0]+" et "+labels[maxI][1]+"</b>.",{mode:"widest",shape:"widest",pairs:pairs});
   q.figure=figWideGrid(pairs.reduce(function(acc,p,i){acc.push({x:p[0][0],y:p[0][1],label:labels[i][0]});acc.push({x:p[1][0],y:p[1][1],label:labels[i][1]});return acc;},[]),null,null);
   return q;
 },["Les distances le long des lignes de grille viennent de la coordonnée qui change; un trajet à deux côtés additionne ses côtés.","Commence par trouver la distance d'un côté ou d'une paire à la fois."]);
@@ -927,7 +927,7 @@ E("u8-image-vertices",8,["10.11"],2,"gen",function(){
   var trace=base.map(function(p,i){var s1=step1(p),s2=step2(s1);return labels[i]+" "+u8pair(p[0],p[1])+" devient "+u8pair(s1[0],s1[1])+", puis "+u8pair(s2[0],s2[1])+".";}).join(" ");
   var q=mcq("Le triangle ABC a pour sommets A "+u8pair(base[0][0],base[0][1])+", B "+u8pair(base[1][0],base[1][1])+" et C "+u8pair(base[2][0],base[2][1])+". Le triangle subit "+step1Text+", et son image subit ensuite "+step2Text+". Quelle liste donne les coordonnées des sommets de l'image finale ?",
     {t:key,fb:"Oui : les deux transformations ont été appliquées, dans l'ordre, aux trois sommets."},dsd,
-    "Applique les transformations une à la fois à chaque sommet. "+trace+" Les sommets de l'image finale sont <b>"+key+"</b>.",{mode:"seq",base:base,seq:seq,axis:axis,dx:dx,dy:dy});
+    "Applique les transformations une à la fois à chaque sommet. "+trace+" Les sommets de l'image finale sont <b>"+key+"</b>.",{mode:"seq",shape:seq+"-"+axis,base:base,seq:seq,axis:axis,dx:dx,dy:dy});
   q.figure=u8gridSVG(base.map(function(p,i){return {x:p[0],y:p[1],label:labels[i]};}),[base],null);
   return q;
 },["Applique les transformations dans l'ordre donné, à chaque sommet, en mettant à jour toutes les coordonnées après chaque étape.","Commence par appliquer la première transformation au sommet A, puis vérifie le motif sur B et C."]);

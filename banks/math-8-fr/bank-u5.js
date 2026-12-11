@@ -208,7 +208,7 @@ E("u5-percent-convert", 5, ["3.5"], 1, "gen", function () {
     ];
     var ds = u5pick3(fmtD(dec, 4), cands);
     var sol = "Un pourcentage veut dire sur 100, donc divise par 100 : \\[ \\begin{aligned} " + it.s + " \\% &= " + it.s + " \\div 100 \\\\ &= " + fmtD(dec, 4) + " \\end{aligned} \\] Donc \\(" + it.s + " \\%\\) sous forme décimale est <b>" + fmtD(dec, 4) + "</b>.";
-    return mcq("Exprime \\(" + it.s + " \\%\\) sous forme décimale.", { t: fmtD(dec, 4), fb: "Exact : diviser le pourcentage par 100 donne le nombre décimal." }, ds, sol, { mode: "pct-dec", p: it.s });
+    return mcq("Exprime \\(" + it.s + " \\%\\) sous forme décimale.", { t: fmtD(dec, 4), fb: "Exact : diviser le pourcentage par 100 donne le nombre décimal." }, ds, sol, { mode: "pct-dec",shape:"pct-dec", p: it.s });
   }
   var fn = it.pn, fd = it.pd * 100, g = u5gcd(fn, fd); fn /= g; fd /= g;
   var fracTex = fd === 1 ? fmtD(fn, 0) : FR(fn, fd);
@@ -222,7 +222,7 @@ E("u5-percent-convert", 5, ["3.5"], 1, "gen", function () {
   // reduce candidate fractions for display where they are unreduced by design; keep as written except flip candidate
   var ds2 = u5pick3(corr, cands2);
   var sol2 = "Écris le pourcentage comme une fraction sur 100, puis réduis : \\[ \\begin{aligned} " + it.s + " \\% &= " + FR(it.pn, it.pd * 100) + " \\\\ &= " + fracTex + " \\end{aligned} \\] Donc \\(" + it.s + " \\%\\) sous forme de fraction irréductible est <b>" + corr + "</b>.";
-  return mcq("Exprime \\(" + it.s + " \\%\\) sous forme de fraction irréductible.", { t: corr, fb: "Exact : le pourcentage devient une fraction sur 100, réduite à sa forme irréductible." }, ds2, sol2, { mode: "pct-frac", p: it.s });
+  return mcq("Exprime \\(" + it.s + " \\%\\) sous forme de fraction irréductible.", { t: corr, fb: "Exact : le pourcentage devient une fraction sur 100, réduite à sa forme irréductible." }, ds2, sol2, { mode: "pct-frac",shape:"pct-frac", p: it.s });
 }, ["Un pourcentage veut dire sur 100, donc chaque conversion part des centièmes.", "Écris d'abord le pourcentage sur 100, puis change-le en nombre décimal ou réduis la fraction."]);
 
 // 3. L1, 3.6: express a decimal in percent or fractional form.
@@ -238,7 +238,7 @@ E("u5-decimal-convert", 5, ["3.6"], 1, "gen", function () {
     ];
     var ds = u5pick3(fmtD(pct, 2) + " %", cands);
     var sol = "Multiplie par 100 pour changer un nombre décimal en pourcentage : \\[ \\begin{aligned} " + fmtD(v, 3) + " \\times 100 &= " + fmtD(pct, 2) + " \\end{aligned} \\] Donc \\(" + fmtD(v, 3) + "\\) en pourcentage est <b>" + fmtD(pct, 2) + " %</b>.";
-    return mcq("Exprime \\(" + fmtD(v, 3) + "\\) en pourcentage.", { t: fmtD(pct, 2) + " %", fb: "Exact : multiplier le nombre décimal par 100 donne le pourcentage." }, ds, sol, { mode: "dec-pct", v: v });
+    return mcq("Exprime \\(" + fmtD(v, 3) + "\\) en pourcentage.", { t: fmtD(pct, 2) + " %", fb: "Exact : multiplier le nombre décimal par 100 donne le pourcentage." }, ds, sol, { mode: "dec-pct",shape:"dec-pct", v: v });
   }
   var den0 = pick([10, 100, 1000]), num0 = ri(1, den0 * 2), attD = 0;
   while (num0 === den0 && attD < 60) { num0 = ri(1, den0 * 2); attD++; }
@@ -254,7 +254,7 @@ E("u5-decimal-convert", 5, ["3.6"], 1, "gen", function () {
   ];
   var ds2b = u5pick3(corr2, cands2);
   var sol2 = "Écris le nombre décimal sur sa valeur de position, puis réduis : \\[ \\begin{aligned} " + fmtD(vv, decPlaces) + " &= " + FR(num0, den0) + " \\\\ &= " + fracTex2 + " \\end{aligned} \\] Donc \\(" + fmtD(vv, decPlaces) + "\\) sous forme de fraction irréductible est <b>" + corr2 + "</b>.";
-  return mcq("Exprime \\(" + fmtD(vv, decPlaces) + "\\) sous forme de fraction irréductible.", { t: corr2, fb: "Exact : le nombre décimal est écrit sur sa valeur de position, puis réduit." }, ds2b, sol2, { mode: "dec-frac", v: vv });
+  return mcq("Exprime \\(" + fmtD(vv, decPlaces) + "\\) sous forme de fraction irréductible.", { t: corr2, fb: "Exact : le nombre décimal est écrit sur sa valeur de position, puis réduit." }, ds2b, sol2, { mode: "dec-frac",shape:"dec-frac", v: vv });
 }, ["Un nombre décimal et un pourcentage diffèrent par un facteur de 100, et une fraction décimale utilise sa valeur de position comme dénominateur.", "Nomme d'abord la valeur de position du dernier chiffre décimal ; elle donne le dénominateur."]);
 
 // 4. L1, 3.7: express a fraction in decimal or percent form.
@@ -279,7 +279,7 @@ E("u5-fraction-convert", 5, ["3.7"], 1, "gen", function () {
     ];
     var ds = u5pick3(fmtD(val, 3), cands);
     var sol = "Une fraction veut dire le numérateur divisé par le dénominateur : \\[ \\begin{aligned} " + FR(n, d) + " &= " + n + " \\div " + d + " \\\\ &= " + fmtD(val, 3) + " \\end{aligned} \\] Donc la forme décimale est <b>" + fmtD(val, 3) + "</b>.";
-    return mcq("Exprime \\(" + FR(n, d) + "\\) sous forme décimale.", { t: fmtD(val, 3), fb: "Exact : diviser le numérateur par le dénominateur donne le nombre décimal." }, ds, sol, { mode: "frac-dec", n: n, d: d });
+    return mcq("Exprime \\(" + FR(n, d) + "\\) sous forme décimale.", { t: fmtD(val, 3), fb: "Exact : diviser le numérateur par le dénominateur donne le nombre décimal." }, ds, sol, { mode: "frac-dec",shape:"frac-dec", n: n, d: d });
   }
   var dpV2 = (fmtD(val, 3).split(",")[1] || "").length;
   var dpP2 = (fmtD(pct, 2).split(",")[1] || "").length;
@@ -292,7 +292,7 @@ E("u5-fraction-convert", 5, ["3.7"], 1, "gen", function () {
   ];
   var ds2 = u5pick3(fmtD(pct, 2) + " %", cands2);
   var sol2 = "Divise d'abord, puis multiplie par 100 pour un pourcentage : \\[ \\begin{aligned} " + FR(n, d) + " &= " + fmtD(val, 3) + " \\\\ " + fmtD(val, 3) + " \\times 100 &= " + fmtD(pct, 2) + " \\end{aligned} \\] Donc la forme en pourcentage est <b>" + fmtD(pct, 2) + " %</b>.";
-  return mcq("Exprime \\(" + FR(n, d) + "\\) en pourcentage.", { t: fmtD(pct, 2) + " %", fb: "Exact : la fraction est divisée, puis multipliée par 100." }, ds2, sol2, { mode: "frac-pct", n: n, d: d });
+  return mcq("Exprime \\(" + FR(n, d) + "\\) en pourcentage.", { t: fmtD(pct, 2) + " %", fb: "Exact : la fraction est divisée, puis multipliée par 100." }, ds2, sol2, { mode: "frac-pct",shape:"frac-pct", n: n, d: d });
 }, ["Une barre de fraction veut dire une division : numérateur divisé par dénominateur.", "Divise d'abord le numérateur par le dénominateur, puis décide si un pourcentage est aussi demandé."]);
 
 // 5. L1, 3.8: express a two-term ratio from a context.
@@ -699,7 +699,7 @@ E("u5-ratio-problem-solve", 5, ["6.28"], 2, "gen", function () {
     ];
     var prompt = pick(ctxs);
     var sol = "Chaque partie du rapport représente la même quantité d'échelle : \\[ \\begin{aligned} \\text{facteur} &= " + given + " \\div " + a + " = " + s + " \\\\ \\text{deuxième quantité} &= " + b + " \\times " + s + " = " + ans + " \\end{aligned} \\] Donc la deuxième quantité est <b>" + ans + "</b>.";
-    return numq(prompt, ans, 0.01, sol, { mode: "ratio-scale", a: a, b: b });
+    return numq(prompt, ans, 0.01, sol, { mode: "ratio-scale",shape:"ratio-scale", a: a, b: b });
   }
   var pairs2 = [[3, 2], [5, 3], [4, 3], [7, 5], [3, 5], [5, 2]];
   var pr2 = pick(pairs2), a2 = pr2[0], b2 = pr2[1], s2 = ri(2, 8), tot = (a2 + b2) * s2, ans2 = a2 * s2;
@@ -710,7 +710,7 @@ E("u5-ratio-problem-solve", 5, ["6.28"], 2, "gen", function () {
   ];
   var prompt2 = pick(ctxs2);
   var sol2 = "Additionne les parties du rapport pour trouver la valeur d'une partie, puis prends la première part : \\[ \\begin{aligned} \\text{une partie} &= " + tot + " \\div " + (a2 + b2) + " = " + s2 + " \\\\ \\text{première part} &= " + a2 + " \\times " + s2 + " = " + ans2 + " \\end{aligned} \\] Donc la première part est <b>" + ans2 + "</b>.";
-  return numq(prompt2, ans2, 0.01, sol2, { mode: "ratio-share", a: a2, b: b2 });
+  return numq(prompt2, ans2, 0.01, sol2, { mode: "ratio-share",shape:"ratio-share", a: a2, b: b2 });
 }, ["Trouve d'abord la valeur d'une partie du rapport. Chaque partie du rapport a cette même valeur.", "Trouve d'abord le facteur ou la valeur d'une partie à partir de la quantité donnée."]);
 
 // 21. L2, 3.17: identify and describe a rate from a real-life example.
@@ -828,17 +828,17 @@ E("u5-rate-problem-solve", 5, ["6.29"], 2, "gen", function () {
     var u = ri(12, 28), h1 = ri(3, 9), h2 = ri(10, 20); if (h2 === h1) h2 += 3;
     var earned = u * h1, ans = u * h2;
     var sol = "Trouve d'abord le taux unitaire, puis utilise-le pour le nouveau temps : \\[ \\begin{aligned} \\text{taux unitaire} &= " + earned + " \\div " + h1 + " = " + u + " \\text{ dollars par heure} \\\\ \\text{nouveau gain} &= " + u + " \\times " + h2 + " = " + ans + " \\end{aligned} \\] Donc le gain est <b>" + ans + " $</b>.";
-    return numq("Sam a gagné " + earned + " $ pour " + h1 + " h de travail à un taux constant. Au même taux, combien Sam gagnera-t-il pour " + h2 + " h de travail, en dollars ?", ans, 0.01, sol, { mode: "rate-earn", u: u });
+    return numq("Sam a gagné " + earned + " $ pour " + h1 + " h de travail à un taux constant. Au même taux, combien Sam gagnera-t-il pour " + h2 + " h de travail, en dollars ?", ans, 0.01, sol, { mode: "rate-earn",shape:"amount from rate", u: u });
   }
   if (mode === 1) {
     var sp = pick([40, 50, 60, 70, 80, 90, 100]), t1 = ri(2, 5), D = sp * ri(3, 7), ansT = D / sp;
     var dist1 = sp * t1;
     var sol2 = "La vitesse est le taux unitaire, et le temps est la distance divisée par ce taux : \\[ \\begin{aligned} \\text{temps} &= " + D + " \\div " + sp + " = " + ansT + " \\text{ h} \\end{aligned} \\] Donc le trajet prend <b>" + ansT + " h</b>.";
-    return numq("Un autobus roule à une vitesse constante. Il parcourt " + dist1 + " km en " + t1 + " h. À la même vitesse, combien d'heures faudra-t-il pour parcourir " + D + " km ?", ansT, 0.01, sol2, { mode: "rate-speed", sp: sp });
+    return numq("Un autobus roule à une vitesse constante. Il parcourt " + dist1 + " km en " + t1 + " h. À la même vitesse, combien d'heures faudra-t-il pour parcourir " + D + " km ?", ansT, 0.01, sol2, { mode: "rate-speed",shape:"time from rate", sp: sp });
   }
   var u3 = ri(3, 12), m1 = ri(2, 8), m2 = ri(9, 20), vol = u3 * m1, ans3 = u3 * m2;
   var sol3 = "Trouve d'abord le débit par minute, puis multiplie par le nouveau temps : \\[ \\begin{aligned} \\text{taux unitaire} &= " + vol + " \\div " + m1 + " = " + u3 + " \\text{ L par min} \\\\ \\text{nouveau volume} &= " + u3 + " \\times " + m2 + " = " + ans3 + " \\end{aligned} \\] Donc le volume est <b>" + ans3 + " L</b>.";
-  return numq("Un tuyau fournit " + vol + " L d'eau en " + m1 + " min à un taux constant. Au même taux, combien de litres fournira-t-il en " + m2 + " min ?", ans3, 0.01, sol3, { mode: "rate-flow", u: u3 });
+  return numq("Un tuyau fournit " + vol + " L d'eau en " + m1 + " min à un taux constant. Au même taux, combien de litres fournira-t-il en " + m2 + " min ?", ans3, 0.01, sol3, { mode: "rate-flow",shape:"amount from rate", u: u3 });
 }, ["Chaque problème de taux commence par le taux unitaire : la quantité pour une unité de la deuxième quantité.", "Divise d'abord pour obtenir la quantité par heure, par kilomètre ou par minute dans le problème."]);
 
 // 25. L3, 6.1, CR 3: percent increase or decrease.
@@ -878,7 +878,7 @@ E("u5-successive-percents", 5, ["6.2"], 2, "gen", function () {
     var ds = u5pick3(fmtDF(fin, 2), cands);
     var mid = u5r2(P * (1 - d1 / 100));
     var sol = "Chaque réduction agit sur le prix laissé par l'étape précédente : \\[ \\begin{aligned} \\text{après la première réduction} &= " + fmtDF(P, 2) + " \\times " + fmtD(1 - d1 / 100, 2) + " = " + fmtDF(mid, 2) + " \\\\ \\text{prix final} &= " + fmtDF(mid, 2) + " \\times " + fmtD(1 - d2 / 100, 2) + " = " + fmtDF(fin, 2) + " \\end{aligned} \\] Donc le prix final est <b>" + fmtDF(fin, 2) + " $</b>.";
-    return mcq("Un vélo coûte " + fmtDF(P, 2) + " $. Il est d'abord réduit de " + d1 + " %, puis le prix de solde est réduit d'un autre " + d2 + " % à la caisse. Quel est le prix final, en dollars ?", { t: fmtDF(fin, 2), fb: "Exact : la deuxième réduction est retirée du prix réduit, étape par étape." }, ds, sol, { mode: "two-discounts", p: P, d1: d1, d2: d2 });
+    return mcq("Un vélo coûte " + fmtDF(P, 2) + " $. Il est d'abord réduit de " + d1 + " %, puis le prix de solde est réduit d'un autre " + d2 + " % à la caisse. Quel est le prix final, en dollars ?", { t: fmtDF(fin, 2), fb: "Exact : la deuxième réduction est retirée du prix réduit, étape par étape." }, ds, sol, { mode: "two-discounts",shape:"two-discounts", p: P, d1: d1, d2: d2 });
   }
   var P2 = pick([100, 150, 200, 250, 300, 400]), r = pick([10, 15, 20, 25, 30]);
   var fin2 = u5r2(P2 * (1 - r / 100) * (1 + r / 100));
@@ -890,7 +890,7 @@ E("u5-successive-percents", 5, ["6.2"], 2, "gen", function () {
   var ds2 = u5pick3(fmtDF(fin2, 2), cands2);
   var mid2 = u5r2(P2 * (1 - r / 100));
   var sol2 = "Le pourcentage de taxe agit sur le prix de solde, qui est plus petit que le prix complet : \\[ \\begin{aligned} \\text{prix de solde} &= " + fmtDF(P2, 2) + " \\times " + fmtD(1 - r / 100, 2) + " = " + fmtDF(mid2, 2) + " \\\\ \\text{prix final} &= " + fmtDF(mid2, 2) + " \\times " + fmtD(1 + r / 100, 2) + " = " + fmtDF(fin2, 2) + " \\end{aligned} \\] Donc le prix final est <b>" + fmtDF(fin2, 2) + " $</b>, pas le prix complet.";
-  return mcq("Un manteau coûte " + fmtDF(P2, 2) + " $. Il est réduit de " + r + " %, puis une taxe de " + r + " % est ajoutée au prix de solde. Quel est le prix final, en dollars ?", { t: fmtDF(fin2, 2), fb: "Exact : la taxe est ajoutée au prix réduit, donc elle ajoute moins que ce que la réduction a retiré." }, ds2, sol2, { mode: "discount-tax-equal", p: P2, r: r });
+  return mcq("Un manteau coûte " + fmtDF(P2, 2) + " $. Il est réduit de " + r + " %, puis une taxe de " + r + " % est ajoutée au prix de solde. Quel est le prix final, en dollars ?", { t: fmtDF(fin2, 2), fb: "Exact : la taxe est ajoutée au prix réduit, donc elle ajoute moins que ce que la réduction a retiré." }, ds2, sol2, { mode: "discount-tax-equal",shape:"discount-tax-equal", p: P2, r: r });
 }, ["Les pourcentages successifs n'agissent jamais sur le même montant de départ. Chacun agit sur le montant laissé par l'étape précédente.", "Calcule d'abord le montant après le premier changement de pourcentage, et utilise-le comme nouveau montant de départ."]);
 
 // 27. L3, 6.3, CR 2: percent of a percent applied to a quantity.
@@ -921,18 +921,18 @@ E("u5-ratio-problem-advanced", 5, ["6.28"], 2, "gen", function () {
     var trip = pick([[2, 3, 4], [3, 2, 5], [4, 3, 2], [5, 3, 2], [2, 5, 3], [3, 4, 5]]);
     var a = trip[0], b = trip[1], c = trip[2], s = ri(3, 12), tot = (a + b + c) * s, ans = b * s;
     var sol = "Additionne les trois parties pour obtenir la valeur d'une partie, puis prends la part du milieu : \\[ \\begin{aligned} \\text{une partie} &= " + tot + " \\div " + (a + b + c) + " = " + s + " \\\\ \\text{part du milieu} &= " + b + " \\times " + s + " = " + ans + " \\end{aligned} \\] Donc la part du milieu est <b>" + ans + "</b>.";
-    return numq("Des jetons de prix sont partagés entre trois joueurs selon le rapport " + a + ":" + b + ":" + c + ". Il y a " + tot + " jetons en tout. Combien de jetons le deuxième joueur reçoit-il ?", ans, 0.01, sol, { mode: "ratio-three-total", a: a, b: b, c: c });
+    return numq("Des jetons de prix sont partagés entre trois joueurs selon le rapport " + a + ":" + b + ":" + c + ". Il y a " + tot + " jetons en tout. Combien de jetons le deuxième joueur reçoit-il ?", ans, 0.01, sol, { mode: "ratio-three-total",shape:"ratio-three-total", a: a, b: b, c: c });
   }
   if (mode === 1) {
     var pr = pick([[5, 3], [7, 4], [9, 5], [8, 3], [7, 2], [5, 2]]);
     var a2 = pr[0], b2 = pr[1], s2 = ri(2, 9), diff = (a2 - b2) * s2, ans2 = (a2 + b2) * s2;
     var sol2 = "La différence des parties donne la valeur d'une partie : \\[ \\begin{aligned} \\text{une partie} &= " + diff + " \\div " + (a2 - b2) + " = " + s2 + " \\\\ \\text{total} &= " + (a2 + b2) + " \\times " + s2 + " = " + ans2 + " \\end{aligned} \\] Donc la longueur totale est <b>" + ans2 + " cm</b>.";
-    return numq("Une planche est coupée en deux morceaux selon le rapport " + a2 + ":" + b2 + ". Le morceau le plus long mesure " + diff + " cm de plus que le morceau le plus court. Quelle est la longueur totale de la planche, en centimètres ?", ans2, 0.01, sol2, { mode: "ratio-difference", a: a2, b: b2 });
+    return numq("Une planche est coupée en deux morceaux selon le rapport " + a2 + ":" + b2 + ". Le morceau le plus long mesure " + diff + " cm de plus que le morceau le plus court. Quelle est la longueur totale de la planche, en centimètres ?", ans2, 0.01, sol2, { mode: "ratio-difference",shape:"ratio-difference", a: a2, b: b2 });
   }
   var pr3 = pick([[2, 3], [3, 5], [4, 7], [5, 4], [3, 7], [2, 5]]);
   var a3 = pr3[0], b3 = pr3[1], s3 = ri(3, 11), given = a3 * s3, ans3 = b3 * s3;
   var sol3 = "Les rapports équivalents gardent le même facteur sur les deux termes : \\[ \\begin{aligned} \\text{facteur} &= " + given + " \\div " + a3 + " = " + s3 + " \\\\ \\text{terme manquant} &= " + b3 + " \\times " + s3 + " = " + ans3 + " \\end{aligned} \\] Donc le terme manquant est <b>" + ans3 + "</b>.";
-  return numq("Deux mélanges suivent le même rapport " + a3 + ":" + b3 + " de sable à ciment. Le deuxième mélange utilise " + given + " pelletées de sable. Combien de pelletées de ciment le deuxième mélange utilise-t-il ?", ans3, 0.01, sol3, { mode: "ratio-equivalent", a: a3, b: b3 });
+  return numq("Deux mélanges suivent le même rapport " + a3 + ":" + b3 + " de sable à ciment. Le deuxième mélange utilise " + given + " pelletées de sable. Combien de pelletées de ciment le deuxième mélange utilise-t-il ?", ans3, 0.01, sol3, { mode: "ratio-equivalent",shape:"ratio-equivalent", a: a3, b: b3 });
 }, ["Transforme l'information supplémentaire, un total, une différence ou un terme connu, en valeur d'une partie du rapport.", "Décide d'abord quelle combinaison des parties du rapport correspond à la quantité donnée dans le problème."]);
 
 // 29. L3, 6.29: compare unit rates, better buy.

@@ -64,7 +64,7 @@ E("u1-write-operation",1,["1.1"],1,"gen",function(){
   else if(op===2)sol="Subtract the second function, changing the sign of each of its terms: \\[ \\begin{aligned} (f - g)(x) &= ("+f+") - ("+g+") \\\\ &= "+res+" \\end{aligned} \\] So \\((f - g)(x) = \\) <b>"+correct+"</b>.";
   else if(op===3)sol="Multiply term by term, each term of the first function times each term of the second: \\[ \\begin{aligned} (fg)(x) &= ("+f+")("+g+") \\\\ &= "+res+" \\end{aligned} \\] So \\((fg)(x) = \\) <b>"+correct+"</b>.";
   else sol="By definition, the quotient function divides the first function by the second: \\((f/g)(x) = \\) <b>"+correct+"</b>, wherever \\(g(x) \\ne 0\\).";
-  return mcq("Let \\(f(x) = "+f+"\\) and \\(g(x) = "+g+"\\). Write \\("+opName+"\\) as a single simplified expression.",correct,ds,sol,{a1:a1,b1:b1,a2:a2,b2:b2,op:op});
+  return mcq("Let \\(f(x) = "+f+"\\) and \\(g(x) = "+g+"\\). Write \\("+opName+"\\) as a single simplified expression.",correct,ds,sol,{a1:a1,b1:b1,a2:a2,b2:b2,op:op, shape:"op-"+(op)});
 });
 E("u1-evaluate-operation",1,["1.1"],1,"gen",function(){
   var shape=ri(1,3),p=ri(-4,4);
@@ -368,7 +368,7 @@ E("u1-compound-inequality",1,["1.3"],2,"gen",function(){
           u1u2(u1ivl(t1,true,r1,true),u1ivl(r2,true,t2,true))];
       sol="Solve the two conditions separately, then keep only the values that satisfy both. The quadratic factors as "+fq+". It is positive outside its roots \\("+r1+"\\) and \\("+r2+"\\), which handles the left condition \\(0 < "+q+"\\): \\(x < "+r1+"\\) or \\(x > "+r2+"\\). For the right condition, \\("+q+" - "+M+" = \\left("+u1lin(1,-t1)+"\\right)\\left("+u1lin(1,-t2)+"\\right)\\), which is negative between its roots: \\("+t1+" < x < "+t2+"\\). A chain is an AND, so the answer is the overlap of the two sets: <b>"+key+"</b>. Every endpoint is excluded, because both inequalities are strict.";
       prompt="Solve the inequality \\(0 < "+q+" < "+M+"\\). Give the solution set in interval notation.";
-      sig={mode:mode,r1:r1,r2:r2,t1:t1,t2:t2,M:M,L:0,w1:null,w2:null,sub:"",strict:true};
+      sig={mode:mode, shape:"ineq-"+((mode)==="single"?"single":"chain"),r1:r1,r2:r2,t1:t1,t2:t2,M:M,L:0,w1:null,w2:null,sub:"",strict:true};
     }else if(mode==="chainL"){
       var w1=t1+ri(1,d1-1),w2=(r1+r2)-w1,L=(w1-r1)*(w1-r2);
       key=u1u2(u1ivl(t1,false,w1,false),u1ivl(w2,false,t2,false));
@@ -377,7 +377,7 @@ E("u1-compound-inequality",1,["1.3"],2,"gen",function(){
           u1u2(u1ivl(t1,true,w1,true),u1ivl(w2,true,t2,true))];
       sol="Solve the two conditions separately, then keep only the values that satisfy both. For the left condition, \\("+q+" - "+L+" = \\left("+u1lin(1,-w1)+"\\right)\\left("+u1lin(1,-w2)+"\\right)\\), which is positive outside its roots: \\(x < "+w1+"\\) or \\(x > "+w2+"\\). For the right condition, \\("+q+" - "+M+" = \\left("+u1lin(1,-t1)+"\\right)\\left("+u1lin(1,-t2)+"\\right)\\), which is negative between its roots: \\("+t1+" < x < "+t2+"\\). A chain is an AND, so the answer is the overlap: <b>"+key+"</b>. Every endpoint is excluded, because both inequalities are strict.";
       prompt="Solve the inequality \\("+L+" < "+q+" < "+M+"\\). Give the solution set in interval notation.";
-      sig={mode:mode,r1:r1,r2:r2,t1:t1,t2:t2,M:M,L:L,w1:w1,w2:w2,sub:"",strict:true};
+      sig={mode:mode, shape:"ineq-"+((mode)==="single"?"single":"chain"),r1:r1,r2:r2,t1:t1,t2:t2,M:M,L:L,w1:w1,w2:w2,sub:"",strict:true};
     }else{
       var sub=pick(["gtM","ltM","gt0","lt0"]),strict=ri(0,1)===0,sym;
       if(sub==="gtM"||sub==="ltM"){
@@ -391,7 +391,7 @@ E("u1-compound-inequality",1,["1.3"],2,"gen",function(){
         sym=strict?(sub==="gtM"?">":"<"):(sub==="gtM"?"\\geq":"\\leq");
         sol="The expression \\("+q+" - "+M+"\\) factors as \\(\\left("+u1lin(1,-t1)+"\\right)\\left("+u1lin(1,-t2)+"\\right)\\), an upward parabola in disguise: it is negative between its roots \\("+t1+"\\) and \\("+t2+"\\) and positive outside them. So \\("+q+"\\) is "+(sub==="gtM"?"above":"below")+" \\("+M+"\\) "+(sub==="gtM"?"outside that pair of points":"between them")+". The endpoints are "+(strict?"excluded, because the inequality is strict":"included, because the inequality allows equality")+". The solution set is <b>"+key+"</b>.";
         prompt="Solve the inequality \\("+q+" "+sym+" "+M+"\\). Give the solution set in interval notation.";
-        sig={mode:mode,r1:r1,r2:r2,t1:t1,t2:t2,M:M,L:0,w1:null,w2:null,sub:sub,strict:strict};
+        sig={mode:mode, shape:"ineq-"+((mode)==="single"?"single":"chain"),r1:r1,r2:r2,t1:t1,t2:t2,M:M,L:0,w1:null,w2:null,sub:sub,strict:strict};
       }else{
         var rays0=u1u2(u1ivl("-inf",false,r1,!strict),u1ivl(r2,!strict,"inf",false));
         var intv0="\\("+u1ivl(r1,!strict,r2,!strict)+"\\)";
@@ -403,7 +403,7 @@ E("u1-compound-inequality",1,["1.3"],2,"gen",function(){
         sym=strict?(sub==="gt0"?">":"<"):(sub==="gt0"?"\\geq":"\\leq");
         sol="The quadratic factors as "+fq+", an upward parabola with roots \\("+r1+"\\) and \\("+r2+"\\). It is positive outside its roots and negative between them. So \\("+q+" "+sym+" 0\\) holds "+(sub==="gt0"?"outside the roots":"between the roots")+". The endpoints are "+(strict?"excluded, because the inequality is strict":"included, because the inequality allows equality")+". The solution set is <b>"+key+"</b>.";
         prompt="Solve the inequality \\("+q+" "+sym+" 0\\). Give the solution set in interval notation.";
-        sig={mode:mode,r1:r1,r2:r2,t1:t1,t2:t2,M:M,L:0,w1:null,w2:null,sub:sub,strict:strict};
+        sig={mode:mode, shape:"ineq-"+((mode)==="single"?"single":"chain"),r1:r1,r2:r2,t1:t1,t2:t2,M:M,L:0,w1:null,w2:null,sub:sub,strict:strict};
       }
     }
     if(new Set([key].concat(ds)).size===4)cand=mcq(prompt,key,ds,sol,sig);
@@ -413,7 +413,7 @@ E("u1-compound-inequality",1,["1.3"],2,"gen",function(){
     cand=mcq("Solve the inequality \\(0 < x^2 - 1 < 8\\). Give the solution set in interval notation.",
       k2,["\\("+u1ivl(-3,false,3,false)+"\\)",u1u2(u1ivl("-inf",false,-1,false),u1ivl(1,false,"inf",false)),u1u2(u1ivl(-3,true,-1,true),u1ivl(1,true,3,true))],
       "The quadratic \\(x^2 - 1\\) is positive outside its roots \\(-1\\) and \\(1\\), and \\(x^2 - 1 < 8\\) means \\(x^2 < 9\\), that is \\(-3 < x < 3\\). Both conditions at once give <b>"+k2+"</b>.",
-      {mode:"chain0",r1:-1,r2:1,t1:-3,t2:3,M:8,L:0,w1:null,w2:null,sub:"",strict:true});
+      {mode:"chain0", shape:"ineq-"+(("chain0")==="single"?"single":"chain"),r1:-1,r2:1,t1:-3,t2:3,M:8,L:0,w1:null,w2:null,sub:"",strict:true});
   }
   return cand;
 });

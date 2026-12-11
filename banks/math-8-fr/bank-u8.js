@@ -520,7 +520,7 @@ E("u8-around-point-num", 8, ["10.4"], 1, "gen", function () {
     n = pair[0] === "hexagone" ? 6 : 4;
   }
   var fig = figSVG(120,120,u8RegPoly(60, 60, R, n || 6, rot),"Une tuile en polygone régulier",{fixed:true});
-  var q = numq(prompt, ans, 0, sol, { mode: "around-point-" + mode, n: n, k: k || 0 });
+  var q = numq(prompt, ans, 0, sol, { mode: "around-point-" + mode,shape:("around-point-" + mode), n: n, k: k || 0 });
   q.figure = fig;
   return q;
 }, ["Les angles autour d'un point totalisent exactement 360 degrés.", "Multiplie l'angle intérieur par le nombre de tuiles placées, puis compare avec 360."]);

@@ -514,7 +514,7 @@ E("u1-environment-pattern", 1, ["7.4"], 2, "gen", function(){
        {t:cand[1], fb:"Cela échange la croissance et la partie de départ; vérifie à n = 1."},
        {t:cand[2], fb:"Cela soustrait la partie fixe; la partie fixe est ajoutée dans cette régularité."}],
       "Les nombres augmentent de \\("+T.a+"\\) à chaque pas, et le premier nombre est \\("+(T.a+T.b)+" = "+T.a+" + "+T.b+"\\). Donc le nombre pour \\(n\\) "+T.thing+" est \\("+corr+"\\). La réponse est <b>"+corr+"</b>.",
-      {mode:"expr",a:T.a,b:T.b});
+      {mode:"expr",shape:"expr",a:T.a,b:T.b});
   }
   var k=ri(6,14), val=T.a*k+T.b;
   var cand2=[T.a*(k-1)+T.b, T.a*k, T.b*k+T.a, val+T.a];
@@ -523,7 +523,7 @@ E("u1-environment-pattern", 1, ["7.4"], 2, "gen", function(){
     {t:String(val), fb:"Exact : la régularité est "+u1Expr(T.a,T.b)+", qui à n = "+k+" donne "+val+"."},
     ds.map(function(z){return {t:String(z), fb:"Cela ne correspond pas à la régularité "+u1Expr(T.a,T.b)+" à n = "+k+"."};}),
     "Les nombres suivent \\("+u1Expr(T.a,T.b)+"\\). \\[ \\begin{aligned} \\text{nombre} &= "+T.a+" \\times "+k+" + "+T.b+" \\\\ &= "+val+" \\end{aligned} \\] La réponse est <b>"+val+"</b>.",
-    {mode:"value",a:T.a,b:T.b,k:k});
+    {mode:"value",shape:"value",a:T.a,b:T.b,k:k});
 }, ["Transforme les trois premiers cas en relation avant de répondre.", "Commence par trouver de combien le nombre augmente d'un cas au suivant."]);
 
 E("u1-match-graph-panel", 1, ["7.6"], 1, "gen", function(){
@@ -582,12 +582,12 @@ E("u1-evaluate-cr", 1, ["7.8"], 1, "gen", function(){
     var a=ri(3,9), b=ri(5,20), x=ri(4,12), val=a*x+b;
     return numq("Évalue \\("+u1Expr(a,b,v)+"\\) quand \\("+v+" = "+x+"\\). Montre ta substitution.", val, 0,
       "\\[ \\begin{aligned} "+u1Expr(a,b,v)+" &= "+a+" \\times "+x+" + "+b+" \\\\ &= "+(a*x)+" + "+b+" \\\\ &= "+val+" \\end{aligned} \\] La réponse est <b>"+val+"</b>.",
-      {mode:"lin",a:a,b:b,x:x});
+      {mode:"lin",shape:"lin",a:a,b:b,x:x});
   }
   var s=ri(3,9), c2=ri(2,15), val2=s*s+c2;
   return numq("Évalue \\("+v+"^2 + "+c2+"\\) quand \\("+v+" = "+s+"\\). Montre ta substitution.", val2, 0,
     "\\[ \\begin{aligned} "+v+"^2 + "+c2+" &= "+s+"^2 + "+c2+" \\\\ &= "+(s*s)+" + "+c2+" \\\\ &= "+val2+" \\end{aligned} \\] La réponse est <b>"+val2+"</b>.",
-    {mode:"sq",s:s,c:c2});
+    {mode:"sq",shape:"sq",s:s,c:c2});
 }, ["Substitue la valeur d'abord, puis suis la priorité des opérations.", "Commence par réécrire l'expression avec le nombre à la place de la variable."]);
 
 E("u1-table-value-cr", 1, ["7.9","7.7"], 1, "gen", function(){

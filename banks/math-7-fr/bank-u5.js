@@ -416,7 +416,7 @@ E("u5-three-fractions", 5, ["6.23","6.17","6.22"], 2, "gen", function(){
     prompt="Une cruche pleine contient 1 litre d'eau. Une classe verse "+u5M(ns[0],ds[0])+" d'un litre pour une expérience et "+u5M(ns[1],ds[1])+" d'un litre pour nettoyer des pinceaux. Combien de litres reste-t-il dans la cruche ? Donne ta réponse comme une fraction ou un nombre fractionnaire sous sa forme la plus simple.";
     sol="La cruche commence à 1 tout, c'est-à-dire \\(" +FR(L,L)+ "\\). Réécris les quantités versées avec le dénominateur commun "+L+" et soustrais.\\[ \\begin{aligned} 1 - "+FR(ns[0],ds[0])+" - "+FR(ns[1],ds[1])+" &= "+FR(L,L)+" - "+FR(fmtD(ns[0]*(L/ds[0])),L)+" - "+FR(fmtD(ns[1]*(L/ds[1])),L)+" \\\\ &= "+FR(fmtD(ansN),L)+" \\\\ &= "+u5disp(ansN,L)+" \\end{aligned} \\] La réponse est <b>"+u5M(ansN,L)+"</b>.";
   }
-  return textq(prompt,u5accept(ansN,L),sol,{mode:"three-"+mode,ns:ns,ds:ds});
+  return textq(prompt,u5accept(ansN,L),sol,{mode:"three-"+mode,shape:("three-"+mode),ns:ns,ds:ds});
 }, ["Utilise un seul dénominateur commun pour chaque fraction du problème.", "Commence par réécrire chaque fraction avec le plus petit commun multiple de tous les dénominateurs."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. The flawed claim is shown but never has to be identified or judged; as delivered the item is the taught unlike-denominator procedure or the taught benchmark comparison (the best-explanation variant, 16 of 60 French deals, is settled by recognizing that comparison). Error-framing principle (November 26, 2026).
@@ -493,7 +493,7 @@ E("u5-mixed-multistep", 5, ["6.23","6.21"], 2, "gen", function(){
     prompt="Deux planches mesurant "+"\\("+A+"\\)"+" mètres et "+"\\("+B+"\\)"+" mètres sont jointes bout à bout. Ensuite, un morceau de "+"\\("+C+"\\)"+" mètres de long est coupé de la planche jointe. Combien de mètres reste-t-il ? Donne ta réponse comme une fraction ou un nombre fractionnaire sous sa forme la plus simple.";
     sol="Joindre les planches est une addition, et couper un morceau est une soustraction.\\[ \\begin{aligned} "+A+" + "+B+" &= "+u5disp(tot,d)+" \\\\ "+u5disp(tot,d)+" - "+C+" &= "+u5disp(N,d)+" \\end{aligned} \\] La réponse est <b>"+u5M(N,d)+"</b>.";
   }
-  return textq(prompt,u5accept(N,d),sol,{mode:"mixed-multistep-"+mode,d:d});
+  return textq(prompt,u5accept(N,d),sol,{mode:"mixed-multistep-"+mode,shape:("mixed-multistep-"+mode),d:d});
 }, ["Ce problème a deux étapes : combine d'abord les quantités, ou additionne les quantités utilisées avant de soustraire.", "Commence par décider quelle opération la première étape de l'histoire demande."]);
 
 // Level 2 depth build, December 4, 2026 (post-midterm queue). Miroir de

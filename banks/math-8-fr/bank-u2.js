@@ -93,7 +93,7 @@ E("u2-mult-model-chips", 2, ["6.17"], 1, "gen", function () {
         { v: g - m, fb: "Cela soustrait la taille du groupe du nombre de groupes au lieu de multiplier." },
         { v: -(g + m), fb: "Cela additionne les deux nombres au lieu de les multiplier." }
       ]),
-      solution, { mode: "chips-groups", g: g, m: m });
+      solution, { mode: "chips-groups",shape:"chips-groups", g: g, m: m });
   }
   var val2 = g * m;
   var prompt2 = "À partir de paires nulles, un élève retire " + g + " groupes de " + m + " jetons rouges, où chaque jeton rouge représente \\(-1\\). Retirer des jetons rouges est noté comme une multiplication par \\(-" + g + "\\). Quelle est la valeur du modèle ?";
@@ -105,7 +105,7 @@ E("u2-mult-model-chips", 2, ["6.17"], 1, "gen", function () {
       { v: m - g, fb: "Cela soustrait le nombre de groupes au lieu de multiplier." },
       { v: g + m, fb: "Cela additionne les deux nombres au lieu de les multiplier." }
     ]),
-    solution2, { mode: "chips-removal", g: g, m: m });
+    solution2, { mode: "chips-removal",shape:"chips-removal", g: g, m: m });
 }, ["Compte d'abord les groupes, puis la valeur dans chaque groupe.", "Les jetons rouges représentent des négatifs, et retirer des groupes est aussi une action négative."]);
 
 // 2. L1, 6.18: apply the sign rule through a direct product.
@@ -163,7 +163,7 @@ E("u2-div-model-groups", 2, ["6.21"], 1, "gen", function () {
         { v: total + g, fb: "Cela additionne au lieu de diviser le total en groupes égaux." },
         { v: -g, fb: "Cela donne le nombre de groupes, pas la valeur dans chaque groupe." }
       ]),
-      solution, { mode: "div-sharing", g: g, per: per });
+      solution, { mode: "div-sharing",shape:"div-sharing", g: g, per: per });
   }
   var prompt2 = "Sur une droite numérique, un élève fait des sauts égaux de \\(-" + per + "\\) à partir de 0 et arrive exactement sur \\(" + total + "\\). Combien de sauts a-t-il faits ?";
   var solution2 = "Compter les sauts de \\(-" + per + "\\) qui arrivent à \\(" + total + "\\) est une division : \\[ \\begin{aligned} " + total + " \\div (-" + per + ") &= " + g + " \\end{aligned} \\] Donc l'élève a fait <b>" + g + "</b> sauts.";
@@ -174,7 +174,7 @@ E("u2-div-model-groups", 2, ["6.21"], 1, "gen", function () {
       { v: per, fb: "C'est la taille de chaque saut, pas le nombre de sauts faits." },
       { v: Math.abs(total), fb: "C'est la taille du point d'arrivée, pas le nombre de sauts." }
     ]),
-    solution2, { mode: "div-grouping", g: g, per: per });
+    solution2, { mode: "div-grouping",shape:"div-grouping", g: g, per: per });
 }, ["Partager également et compter des groupes égaux sont deux formes de division.", "Écris la division que le modèle montre, puis utilise la règle des signes."]);
 
 // 5. L2, 6.19: which context matches a given product.
