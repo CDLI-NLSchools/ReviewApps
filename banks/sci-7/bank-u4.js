@@ -1713,24 +1713,43 @@ E("s7-u4-mountain-scenario", 4, ["SC7.10.6"], 2, "var", varset([
   };
 })), ["Is the rock being broken by a force or dissolved by a reaction?", "Ice, roots and rubbing are physical; acids are chemical."]);
 
+/* Correctness fix Dec 11, 2026 (shape-sweep Group E flag 1). The list
+   put the Atlantic opening (about 200 million years ago, as Pangaea
+   broke up) after the dinosaur extinction (66 million years ago),
+   and the three-event mode drew its middle event with ri(i, j), so
+   about 68 percent of those deals repeated an end event. Order now,
+   oldest first: first fish (about 530 million years ago), first land
+   plants (about 470), first forests (about 385), first dinosaurs
+   (about 240), Atlantic begins to open (about 200), first flowering
+   plants (about 130), dinosaurs extinct (66), first humans. The
+   guide (SC7.10.7) gives eras and main events only, no fixed event
+   list; its Mesozoic wording is the appearance and extinction of
+   dinosaurs, so "the first dinosaurs appear" replaces "dinosaurs
+   dominate the land", which is Jurassic like the Atlantic opening
+   and cannot be ordered against it. Three distinct events are now
+   drawn, and the pair mode no longer always names the earlier event
+   first in the prompt. */
 E("s7-u4-event-order", 4, ["SC7.10.7"], 2, "gen", function () {
   var events = [
     ["The first fish appear in the oceans", 1], ["The first plants grow on land", 2], ["The first forests of tall trees spread", 3],
-    ["Dinosaurs dominate the land", 4], ["The first flowering plants appear", 5], ["Dinosaurs become extinct", 6],
-    ["The Atlantic Ocean begins to open", 7], ["The first humans appear", 8]
+    ["The first dinosaurs appear", 4], ["The Atlantic Ocean begins to open", 5], ["The first flowering plants appear", 6],
+    ["Dinosaurs become extinct", 7], ["The first humans appear", 8]
   ];
-  var i = ri(0, events.length - 2), j = ri(i + 1, events.length - 1);
-  var mode = ri(0, 1), A = events[i], B = events[j];
+  var mode = ri(0, 1);
   if (mode === 0) {
-    return mcq("On the geological time scale, which of these events happened FIRST: \"" + A[0] + "\" or \"" + B[0] + "\"?",
+    var i = ri(0, events.length - 2), j = ri(i + 1, events.length - 1);
+    var A = events[i], B = events[j];
+    var shown = ri(0, 1) ? [A, B] : [B, A];
+    return mcq("On the geological time scale, which of these events happened FIRST: \"" + shown[0][0] + "\" or \"" + shown[1][0] + "\"?",
       A[0],
       [B[0], "They happened at exactly the same time", "Neither: both happened before the Earth formed"],
       "The geological time scale orders the major events of Earth's history. Of the two, the earlier event is <b>" + A[0].toLowerCase() + "</b>, which came before \"" + B[0].toLowerCase() + "\".", { a: A[0], b: B[0], shape: "which came first" });
   }
-  var mid = events[ri(i, j)];
+  var idx = shuffle(events.map(function (ev, k) { return k; })).slice(0, 3).sort(function (x, y) { return x - y; });
+  var A = events[idx[0]], mid = events[idx[1]], B = events[idx[2]];
   return mcq("Three events from Earth's history are listed. Which list puts them in the correct chronological order, earliest first?",
     A[0] + " \u2192 " + mid[0] + " \u2192 " + B[0],
-    [B[0] + " \u2192 " + mid[0] + " \u2192 " + A[0], A[0] + " \u2192 " + B[0] + " \u2192 " + mid[0], mid[0] + " \u2192 " + A[0] + " \u2192 " + B[0]].filter(function (w) { return w !== A[0] + " \u2192 " + mid[0] + " \u2192 " + B[0]; }).concat(["All three happened in the same year"]).slice(0, 3),
+    [B[0] + " \u2192 " + mid[0] + " \u2192 " + A[0], A[0] + " \u2192 " + B[0] + " \u2192 " + mid[0], mid[0] + " \u2192 " + A[0] + " \u2192 " + B[0]],
     "Chronological order follows the geological time scale: the earliest of the three is \"" + A[0].toLowerCase() + "\", then \"" + mid[0].toLowerCase() + "\", then \"" + B[0].toLowerCase() + "\". The correct order is <b>" + A[0] + " \u2192 " + mid[0] + " \u2192 " + B[0] + "</b>.", { a: A[0], b: B[0], shape: "order three events" });
 }, ["Find the event that must come first: nothing else can happen before it.", "Then chain the rest: each step makes the next one possible."]);
 

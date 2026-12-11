@@ -1599,7 +1599,23 @@ E("s7-u2-instrument-workings", 2, ["SC7.4.1"], 1, "var", varset([
   }
 ]), ["Each instrument is named by its working part: joined wires, resistance, radiation, two metals, or liquid.", "Match the effect in the description to the instrument built on that effect."]);
 
+/* Correctness fix Dec 11, 2026 (shape-sweep Group E flag 4, English
+   counterpart). The scene was picked after the numbers, so a weather
+   station in Newfoundland and Labrador or a greenhouse could read
+   85 °C (67 and 56 percent of those scenes were out of range over
+   40,000 deals). The scene is now drawn first and every option, not
+   just the key, must sit inside its plausible range, so no option can
+   be eliminated on the scene alone. Same bases, intervals and mark
+   counts; the beaker of water keeps the wide laboratory range. */
 E("s7-u2-scale-reading", 2, ["SC7.4.1"], 2, "gen", function () {
+  var place = pick(["St. John's", "Gander", "Corner Brook", "Happy Valley-Goose Bay"]);
+  var scenes = [
+    { lo: 10, hi: 98, frame: function (c, mw) { return "A thermometer scale is marked every " + c.i + " °C. The top of the alcohol column stops " + c.n + " " + mw + " above the " + c.b + " °C mark. What temperature does the thermometer show?"; } },
+    { lo: 10, hi: 35, frame: function (c, mw) { return "At a weather station near " + place + ", a thermometer is marked every " + c.i + " °C. The column stops " + c.n + " " + mw + " above the " + c.b + " °C mark. What is the reading?"; } },
+    { lo: 10, hi: 95, frame: function (c, mw) { return "In a science class, a thermometer marked every " + c.i + " °C stands in a beaker of water. The liquid stops " + c.n + " " + mw + " above the " + c.b + " °C mark. What temperature should be recorded?"; } },
+    { lo: 10, hi: 42, frame: function (c, mw) { return "A greenhouse thermometer is marked every " + c.i + " °C. Its column stops " + c.n + " " + mw + " above the " + c.b + " °C mark. What temperature does it show?"; } }
+  ];
+  var scene = pick(scenes);
   var combos = [];
   var bases = [10, 20, 30, 40, 50, 60];
   var intervals = [1, 2, 5];
@@ -1607,23 +1623,18 @@ E("s7-u2-scale-reading", 2, ["SC7.4.1"], 2, "gen", function () {
     for (var ii = 0; ii < intervals.length; ii++) {
       for (var n = 1; n <= 8; n++) {
         var r = bases[bi] + n * intervals[ii];
-        if (r - intervals[ii] >= 10 && r + 2 * intervals[ii] <= 98) {
+        if (r - intervals[ii] >= scene.lo && r + 2 * intervals[ii] <= scene.hi) {
           combos.push({ b: bases[bi], i: intervals[ii], n: n, r: r });
         }
       }
     }
   }
-  var c = pick(combos);
+  var avail = intervals.filter(function (iv) { return combos.some(function (x) { return x.i === iv; }); });
+  var iv = pick(avail);
+  var c = pick(combos.filter(function (x) { return x.i === iv; }));
   var mw = c.n === 1 ? "mark" : "marks";
-  var place = pick(["St. John's", "Gander", "Corner Brook", "Happy Valley-Goose Bay"]);
-  var frames = [
-    "A thermometer scale is marked every " + c.i + " °C. The top of the alcohol column stops " + c.n + " " + mw + " above the " + c.b + " °C mark. What temperature does the thermometer show?",
-    "At a weather station near " + place + ", a thermometer is marked every " + c.i + " °C. The column stops " + c.n + " " + mw + " above the " + c.b + " °C mark. What is the reading?",
-    "In a science class, a thermometer marked every " + c.i + " °C stands in a beaker of water. The liquid stops " + c.n + " " + mw + " above the " + c.b + " °C mark. What temperature should be recorded?",
-    "A greenhouse thermometer is marked every " + c.i + " °C. Its column stops " + c.n + " " + mw + " above the " + c.b + " °C mark. What temperature does it show?"
-  ];
   var fmt = function (v) { return v + " °C"; };
-  return mcq(pick(frames),
+  return mcq(scene.frame(c, mw),
     fmt(c.r),
     [fmt(c.r - c.i), fmt(c.r + c.i), fmt(c.r + 2 * c.i)],
     "Start at the " + c.b + " °C mark. Each small mark is worth " + c.i + " °C, so " + c.n + " " + mw + " add " + c.n + " × " + c.i + " = " + (c.n * c.i) + " °C. The reading is " + c.b + " + " + (c.n * c.i) + " = " + c.r + " °C. The other options come from counting one mark too few, one mark too many, or two marks too many.", {});

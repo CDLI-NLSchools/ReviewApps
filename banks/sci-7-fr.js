@@ -2692,12 +2692,35 @@ E("s7f-u2-instrument-usages", 2, ["SC7.4.1"], 1, "var", varset([
     return mcq("Quel usage convient le mieux à un thermomètre à résistance?", "Fournir des lectures précises et répétables, envoyées par fils à un affichage électronique", ["Donner une lecture rapide d’une surface chaude sans établir le moindre contact avec elle", "Actionner mécaniquement l’interrupteur d’un chauffage sans aucun circuit électronique lié", "Mesurer les liquides d’une expérience scolaire avec un simple tube de verre peu coûteux"], "La sonde à résistance donne un signal électrique précis et stable, qu’un affichage électronique convertit en température : on l’emploie quand la précision et l’enregistrement comptent.", {});
   }
 ]), ["Associe chaque instrument à la tâche que son principe rend possible.", "Contact ou non, chaleur extrême ou ordinaire, lecture ou commande : trois questions qui décident."]);
+/* Correction du 11 decembre 2026 (balayage des formes, groupe E,
+   point 4). Les lectures n'etaient pas bornees par la scene : serre a
+   390 degres, becher d'eau a 390, classe hors plage dans 84 pour cent
+   des cas sur 40 000 tirages. La scene est maintenant tiree d'abord,
+   et chaque choix, pas seulement la reponse, doit rester dans sa
+   plage plausible; un pas de 10 degres ne survit donc que la ou la
+   scene le permet (becher, serre). Memes pas, departs et nombres de
+   divisions. */
 E("s7f-u2-lecture-echelle", 2, ["SC7.4.1"], 2, "gen", function () {
-  var pas = pick([1, 2, 5, 10]);
-  var depart = pick([-20, -10, 0, 10, 20]);
-  var contexte = pick(["plongé dans un bécher d’eau", "placé dans l’air d’une serre", "plongé dans un bain d’eau tiède", "placé dans l’air d’une classe"]);
-  var etapes = ri(3, 37);
-  var lecture = depart + etapes * pas;
+  var scenes = [
+    { t: "plongé dans un bécher d’eau", lo: 5, hi: 95 },
+    { t: "placé dans l’air d’une serre", lo: 8, hi: 42 },
+    { t: "plongé dans un bain d’eau tiède", lo: 20, hi: 45 },
+    { t: "placé dans l’air d’une classe", lo: 15, hi: 30 }
+  ];
+  var scene = pick(scenes), contexte = scene.t;
+  var combos = [];
+  [1, 2, 5, 10].forEach(function (pa) {
+    [-20, -10, 0, 10, 20].forEach(function (de) {
+      for (var et = 3; et <= 37; et++) {
+        var le = de + et * pa;
+        if (le - 2 * pa >= scene.lo && le + pa <= scene.hi) combos.push({ pas: pa, depart: de, etapes: et, lecture: le });
+      }
+    });
+  });
+  var avail = [1, 2, 5, 10].filter(function (pa) { return combos.some(function (x) { return x.pas === pa; }); });
+  var pasChoisi = pick(avail);
+  var c = pick(combos.filter(function (x) { return x.pas === pasChoisi; }));
+  var pas = c.pas, depart = c.depart, etapes = c.etapes, lecture = c.lecture;
   var opts = [lecture - 2 * pas, lecture - pas, lecture, lecture + pas, lecture + 2 * pas];
   var choix = [opts[0], opts[1], opts[3], opts[4]];
   return mcq("Un thermomètre à liquide est " + contexte + ". Son échelle commence à " + depart + " °C et chaque petite division vaut " + pas + " °C. La colonne de liquide s’arrête après " + etapes + " petites divisions au-dessus du départ de l’échelle. Quelle est la lecture?",
@@ -4419,7 +4442,10 @@ E("s7f-u4-ordre-evenements", 4, ["SC7.10.7"], 2, "var", varset([
 ]), ["Trouve l'événement qui doit arriver en premier : rien d'autre n'est possible avant.", "Enchaîne ensuite : chaque étape rend la suivante possible."]);
 
 function s7fOrderQ(ctx, steps) {
-  var rot = ri(0, 3);
+  /* ri(1, 3), not ri(0, 3): the prompt says the events are presented
+     out of order, and a rotation of 0 listed them in their real
+     order in a quarter of deals (Dec 11, 2026). */
+  var rot = ri(1, 3);
   var listed = steps.slice(rot).concat(steps.slice(0, rot));
   var correctStr = "C'est « " + steps[1] + " » qui arrive en deuxième dans l'histoire complète";
   var wrongs = [steps[0], steps[2], steps[3]].map(function (x) {

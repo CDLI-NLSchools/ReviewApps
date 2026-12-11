@@ -745,7 +745,10 @@ E("s7f-u4-ordre-evenements", 4, ["SC7.10.7"], 2, "var", varset([
 ]), ["Trouve l'événement qui doit arriver en premier : rien d'autre n'est possible avant.", "Enchaîne ensuite : chaque étape rend la suivante possible."]);
 
 function s7fOrderQ(ctx, steps) {
-  var rot = ri(0, 3);
+  /* ri(1, 3), not ri(0, 3): the prompt says the events are presented
+     out of order, and a rotation of 0 listed them in their real
+     order in a quarter of deals (Dec 11, 2026). */
+  var rot = ri(1, 3);
   var listed = steps.slice(rot).concat(steps.slice(0, rot));
   var correctStr = "C'est « " + steps[1] + " » qui arrive en deuxième dans l'histoire complète";
   var wrongs = [steps[0], steps[2], steps[3]].map(function (x) {
