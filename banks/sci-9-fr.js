@@ -2691,6 +2691,15 @@ E("s9f-u4-reproduction-type", 4, ["SC9.10.4"], 2, "var", varset([
   function () { return mcq("Un ver plat est coupé en deux morceaux lors d'une expérience; chaque morceau régénère la partie manquante et devient un ver complet, et les deux vers obtenus ont exactement la même information génétique. Comment classe-t-on cette reproduction?", "Reproduction asexuée par fragmentation : chaque morceau d'un seul parent régénère un individu complet, sans gamètes, et les descendants sont des copies du parent", ["Reproduction sexuée par fragmentation : chaque morceau de deux parents régénère un individu complet, sans gamètes, et les descendants sont des copies des parents", "Reproduction asexuée par bourgeonnement : chaque morceau d'un seul parent régénère un individu complet, avec gamètes, et les descendants sont des copies du parent", "Reproduction sexuée par régénération : chaque morceau d'un seul parent régénère un individu complet, sans gamètes, et les descendants sont différents du parent"], "Un seul parent, aucun gamète, aucune fécondation : la reproduction est asexuée. Ici, le corps divisé en fragments régénère les parties manquantes, c'est la fragmentation. Les deux vers portent la même information génétique que le ver d'origine, car ils proviennent de ses propres cellules par mitose.", {}); }
 ]), ["Cherche le critère décisif : un seul parent et aucune fécondation, ou deux parents et des gamètes unis?", "Des descendants identiques signalent des copies; des descendants variés signalent une combinaison nouvelle."]);
 
+/* noExample (Jason, Dec 11, 2026): starved mixes in generator dress,
+   named by the shape-tag sweep the same day. One drawn graph or one
+   written case per ask, so no instance is known to be close to the
+   question on screen and the similar-example button is suppressed
+   rather than crossing asks. Parameterizing the graphs or authoring
+   a second instance per ask is what earns the button back; remove
+   the id here when that happens. */
+BANK.forEach(function(e){if(({"s9f-u2-property-cases":1,"s9f-u2-counts-gen":1,"s9f-u3-gen-cells-voltage":1})[e.id])e.noExample=true;});
+
 /* ============ Constructed-response marks (generated) ============ */
 /* Built by assemble-bank.py from the CRMARKS manifests at the top of
    each unit file. Exam Section B draws only from these entries. */

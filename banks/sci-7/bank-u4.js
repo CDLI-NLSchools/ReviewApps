@@ -1836,3 +1836,12 @@ E("s7-u4-cr-soil-formation", 4, ["SC7.10.8", "SC7.10.9"], 2, "var", varset([
       "<b>Model answer:</b> (a) Weathering breaks down the rock and old soil material across the whole farm. On the rise, rain running down the gentle slope erodes the surface, and it carries the finer particles with it, so the upland soil is left thin and sandy, with mostly coarse particles that hold little water. At the bottom of the rise the running water slows, and deposition drops the carried fine material there. Over many years that deposited material, mixed with the soil forming in place and with decaying plant matter, builds the deep, loamy lowland soil. (b) The lowland soil better suits a crop that needs steady moisture. It is deeper and contains more fine particles, so it holds water in the root zone through dry weeks, while the sandy upland soil lets water drain away quickly and dries out.<br><br><b>Marking points:</b> 1 mark for weathering and erosion on the rise: fine material is washed away, leaving thin, sandy soil. 1 mark for deposition at the bottom of the rise building deep soil with more fine particles. 1 mark for the lowland soil chosen for the moisture loving crop, with a reason tied to particle size or water holding.", {});
   }
 ]), ["Keep the three processes apart: weathering breaks down in place, erosion carries away, deposition drops and builds up.", "The farming choice must be defended by particle size or water behaviour, not by depth alone without a reason."]);
+
+/* noExample (Jason, Dec 11, 2026): starved mixes in generator dress,
+   named by the shape-tag sweep the same day. One drawn graph or one
+   written case per ask, so no instance is known to be close to the
+   question on screen and the similar-example button is suppressed
+   rather than crossing asks. Parameterizing the graphs or authoring
+   a second instance per ask is what earns the button back; remove
+   the id here when that happens. */
+BANK.forEach(function(e){if(({"s7-u1-energy-source":1})[e.id])e.noExample=true;});

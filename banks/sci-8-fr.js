@@ -6326,6 +6326,15 @@ E("s8f-u4-systemes-efficacite", 4, ["SC8.10.6"], 2, "var", varset([
   }
 ]), ["Suis ce que le système affaibli livre ou retire : qui d'autre en dépend?", "Un système moins efficace ne reste presque jamais un problème local : le sang relie toutes les cellules."]);
 
+/* noExample (Jason, Dec 11, 2026): starved mixes in generator dress,
+   named by the shape-tag sweep the same day. One drawn graph or one
+   written case per ask, so no instance is known to be close to the
+   question on screen and the similar-example button is suppressed
+   rather than crossing asks. Parameterizing the graphs or authoring
+   a second instance per ask is what earns the button back; remove
+   the id here when that happens. */
+BANK.forEach(function(e){if(({"s8f-u3-em-order":1,"s8f-u3-lenses":1,"s8f-u2-flow-ranking":1,"s8f-u1-tides":1,"s8f-u3-bend-rule":1})[e.id])e.noExample=true;});
+
 /* ============ Constructed-response marks (generated) ============ */
 /* Built by assemble-bank.py from the CRMARKS manifests at the top of
    each unit file. Exam Section B draws only from these entries. */

@@ -2164,3 +2164,12 @@ BANK.forEach(function (e) { var t = PKT8D7[e.id]; if (t) { e.pkFlag = true; e.pk
    (deriving an equation from two points; the guide never teaches it). */
 var ENRICH8 = ["u2-square-minus-product-gap", "u6-decimal-coefficient-gap", "u6-two-points-evaluate-gap"];
 BANK.forEach(function(e){if(ENRICH8.indexOf(e.id)>=0)e.enrich=true;});
+
+/* noExample (Jason, Dec 11, 2026): starved mixes in generator dress,
+   named by the shape-tag sweep the same day. One drawn graph or one
+   written case per ask, so no instance is known to be close to the
+   question on screen and the similar-example button is suppressed
+   rather than crossing asks. Parameterizing the graphs or authoring
+   a second instance per ask is what earns the button back; remove
+   the id here when that happens. */
+BANK.forEach(function(e){if(({"u8-mixed-point-num":1})[e.id])e.noExample=true;});

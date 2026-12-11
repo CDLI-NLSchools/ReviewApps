@@ -801,3 +801,12 @@ BANK.forEach(function(e){if(["u1-gap-mean-target-cr","u9-gap-complement-pct-cr"]
    no French counterpart: this bank carries no such entry. */
 var ENRICH9FR = ["u3-gap-laws-mc", "u3-gap-simplify-sub-cr", "u3-gap-sci-product-cr", "u3-gap-solve-exponent-cr", "u8-gap-cyclic-diag-cr", "u8-inscribed-reflex", "u8-gap-reflex-arc-cr", "u8-gap-two-theorems-mc"];
 BANK.forEach(function(e){if(ENRICH9FR.indexOf(e.id)>=0)e.enrich=true;});
+
+/* noExample (Jason, Dec 11, 2026): starved mixes in generator dress,
+   named by the shape-tag sweep the same day. One drawn graph or one
+   written case per ask, so no instance is known to be close to the
+   question on screen and the similar-example button is suppressed
+   rather than crossing asks. Parameterizing the graphs or authoring
+   a second instance per ask is what earns the button back; remove
+   the id here when that happens. */
+BANK.forEach(function(e){if(({"u7-complete-new-rules":1})[e.id])e.noExample=true;});

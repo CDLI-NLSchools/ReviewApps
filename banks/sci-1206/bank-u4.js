@@ -827,3 +827,12 @@ E("sci-u4-cr-fragmentation", 4, ["SC10.10.6"], 2, "var", varset([
       "Marking points (3): 1 mark for each of two distinct effects, to a maximum of 2: clearing removes mature trees and the lichens caribou depend on in winter, so feeding habitat is lost; the runs and road fragment the forest, blocking or discouraging the seasonal movement caribou use to reach food and calving areas; cleared corridors and packed trails give predators such as wolves easier access to caribou; smaller, isolated groups find fewer mates and become more vulnerable to a single bad year or disease. (b) 1 mark for a mitigation tied to a named effect with its mechanism, for example leaving a wide corridor of uncut mature forest linking the two sides, which keeps a lichen-bearing route open so caribou can still move and feed across the whole area; or closing the access road outside the ski season to limit predator and human access. Model answer: The clearing removes lichen-rich feeding grounds and cuts the forest into pieces that block caribou movement and let predators in along the corridors. An uncut mature forest corridor addresses the fragmentation, because <b>caribou keep a connected route with winter food, so the herd can still use the full habitat</b>.", {});
   }
 ]), ["Name the effect on the species, not just the change to the land: smaller patches, more edge, blocked movement.", "A mitigation earns its mark only when it is tied to one named effect and its working is explained."]);
+
+/* noExample (Jason, Dec 11, 2026): starved mixes in generator dress,
+   named by the shape-tag sweep the same day. One drawn graph or one
+   written case per ask, so no instance is known to be close to the
+   question on screen and the similar-example button is suppressed
+   rather than crossing asks. Parameterizing the graphs or authoring
+   a second instance per ask is what earns the button back; remove
+   the id here when that happens. */
+BANK.forEach(function(e){if(({"sci-u3-dt-read":1,"sci-u3-dt-match":1,"sci-u3-vt-read":1,"sci-u3-vt-accel":1,"sci-u4-foodweb":1,"sci-u2-catalyst-curve":1,"sci-u1-windbelts-calm":1,"sci-u2-rates-curve":1,"sci-u4-growth-curves":1,"sci-u1-map-conditions":1})[e.id])e.noExample=true;});

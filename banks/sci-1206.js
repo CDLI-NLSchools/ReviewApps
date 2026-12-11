@@ -6206,6 +6206,15 @@ E("sci-u4-cr-fragmentation", 4, ["SC10.10.6"], 2, "var", varset([
   }
 ]), ["Name the effect on the species, not just the change to the land: smaller patches, more edge, blocked movement.", "A mitigation earns its mark only when it is tied to one named effect and its working is explained."]);
 
+/* noExample (Jason, Dec 11, 2026): starved mixes in generator dress,
+   named by the shape-tag sweep the same day. One drawn graph or one
+   written case per ask, so no instance is known to be close to the
+   question on screen and the similar-example button is suppressed
+   rather than crossing asks. Parameterizing the graphs or authoring
+   a second instance per ask is what earns the button back; remove
+   the id here when that happens. */
+BANK.forEach(function(e){if(({"sci-u3-dt-read":1,"sci-u3-dt-match":1,"sci-u3-vt-read":1,"sci-u3-vt-accel":1,"sci-u4-foodweb":1,"sci-u2-catalyst-curve":1,"sci-u1-windbelts-calm":1,"sci-u2-rates-curve":1,"sci-u4-growth-curves":1,"sci-u1-map-conditions":1})[e.id])e.noExample=true;});
+
 /* ============ Constructed-response marks (generated) ============ */
 /* Built by assemble-bank.py from the CRMARKS manifests at the top of
    each unit file. Exam Section B draws only from these entries. */

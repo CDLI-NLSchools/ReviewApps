@@ -6440,6 +6440,15 @@ E("s8-u4-system-factors-apply", 4, ["SC8.10.6"], 2, "var", varset([
   }
 ]), ["Follow the chain past the named system: what do the other systems and cells then receive, or fail to receive?", "A reduced system under-supplies the whole body, not just itself."]);
 
+/* noExample (Jason, Dec 11, 2026): starved mixes in generator dress,
+   named by the shape-tag sweep the same day. One drawn graph or one
+   written case per ask, so no instance is known to be close to the
+   question on screen and the similar-example button is suppressed
+   rather than crossing asks. Parameterizing the graphs or authoring
+   a second instance per ask is what earns the button back; remove
+   the id here when that happens. */
+BANK.forEach(function(e){if(({"s8-u3-em-order":1,"s8-u3-lenses":1,"s8-u2-flow-ranking":1,"s8-u1-tides":1,"s8-u3-bend-rule":1})[e.id])e.noExample=true;});
+
 /* ============ Constructed-response marks (generated) ============ */
 /* Built by assemble-bank.py from the CRMARKS manifests at the top of
    each unit file. Exam Section B draws only from these entries. */

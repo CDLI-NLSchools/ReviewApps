@@ -831,3 +831,12 @@ E("s9-u4-reproduction-balance", 4, ["SC9.10.6"], 2, "var", varset([
       {});
   }
 ]), ["Weigh both sides: what does each mode gain, and what does it give up?", "Variety pays when conditions change; copying pays when they do not."]);
+
+/* noExample (Jason, Dec 11, 2026): starved mixes in generator dress,
+   named by the shape-tag sweep the same day. One drawn graph or one
+   written case per ask, so no instance is known to be close to the
+   question on screen and the similar-example button is suppressed
+   rather than crossing asks. Parameterizing the graphs or authoring
+   a second instance per ask is what earns the button back; remove
+   the id here when that happens. */
+BANK.forEach(function(e){if(({"s9-u2-property-cases":1})[e.id])e.noExample=true;});

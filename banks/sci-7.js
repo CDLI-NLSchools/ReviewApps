@@ -7494,6 +7494,15 @@ E("s7-u4-cr-soil-formation", 4, ["SC7.10.8", "SC7.10.9"], 2, "var", varset([
   }
 ]), ["Keep the three processes apart: weathering breaks down in place, erosion carries away, deposition drops and builds up.", "The farming choice must be defended by particle size or water behaviour, not by depth alone without a reason."]);
 
+/* noExample (Jason, Dec 11, 2026): starved mixes in generator dress,
+   named by the shape-tag sweep the same day. One drawn graph or one
+   written case per ask, so no instance is known to be close to the
+   question on screen and the similar-example button is suppressed
+   rather than crossing asks. Parameterizing the graphs or authoring
+   a second instance per ask is what earns the button back; remove
+   the id here when that happens. */
+BANK.forEach(function(e){if(({"s7-u1-energy-source":1})[e.id])e.noExample=true;});
+
 /* ============ Constructed-response marks (generated) ============ */
 /* Built by assemble-bank.py from the CRMARKS manifests at the top of
    each unit file. Exam Section B draws only from these entries. */
