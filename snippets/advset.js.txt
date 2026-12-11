@@ -122,7 +122,12 @@ function advSetCapture(){
       P.s=examState.s;P.short=!!ex.short;P.elapsed=Date.now()-(examState.t0||Date.now());
       P.lregTitle=examState.__lregTitle||undefined;P.countsBuilt=examState.countsBuilt||undefined;P.countsNote=examState.countsNote||undefined;
     }
-    if((view==="exam"||view==="sheet")&&T&&T.textEdited){
+    /* Typed changes, finished or still in progress (Dec 11, 2026):
+       the flag alone no longer answers, because entering the
+       editor no longer sets it. tTypedPresent compares the copy
+       against its clean render, so a switch mid-typing carries
+       the typing exactly as the old on-entry flag did. */
+    if((view==="exam"||view==="sheet")&&T&&(typeof tTypedPresent==="function"?tTypedPresent():T.textEdited)){
       var _prev=document.getElementById("sheetPrev");
       if(_prev)P.previewHtml=_prev.innerHTML;
     }

@@ -271,6 +271,100 @@ function tSeedCodeTaken(code,query){
   if(_sheetCodesCache&&_sheetCodesCache[code])return _sheetCodesCache[code]!==query;
   return false;
 }
+/* ---- the opened code survives the teacher link (Dec 11, 2026) ----
+   Jason's report, proven against the registry the same day: one
+   set opened by code, then taken through "Teacher: print or edit
+   this set", was minted a fresh code on every visit (three codes,
+   byte-identical registry queries), because the teacher page is a
+   fresh page and this print path, older than the opened-code reuse
+   the share and copy flows gained on Dec 1, never asked whether
+   the set already had a code. The teacher link now carries the
+   code the set was opened under as ocode, and no expected set
+   value has to ride beside it: for a set-valued address the set
+   parameter already in the address IS the expected value, exact
+   and stable, so the comparison is the current set value string
+   against that string, no new fingerprint. The salt must match
+   too, which is what tells an edited arrival set (same salt, new
+   tokens) from a fresh set made later on the same page (new salt:
+   the opened code is simply not this set's business, and no note
+   claims the set changed). A seed-alias address carries no set
+   value to compare, so its baseline is the set value of the first
+   render on the teacher page, which is the set the seed address
+   deterministically redraws, rendered before the teacher can
+   touch a control; the salt rule then works the same way.
+   Trust, plainly: ocode is only ever written by the teacher bar
+   on a code-arrived student page, so it names a student front-door
+   code, never a teacher code (a page opened under a teacher code
+   gets no ocode, and its paper mints a student code exactly as
+   before). It is displayed only when its shape is a code's, the
+   view and salt agree, the set value still matches, and no
+   registry copy already in hand (the pack registry, or a landed
+   snapshot or sheet fetch) says the code names a different set.
+   A hand-crafted ocode paired with a set it does not name can at
+   worst mislabel the typed code on the crafter's own print: the
+   QR code and the code's link still carry the actual set, codes
+   are public aliases with no privilege behind them, and the mint
+   form is public in any case. When the set really has changed,
+   the first changed render mints exactly one new code (the
+   _printCode cache holds it across re-renders) and
+   tCodeChangeNoteHtml says so in one line on screen, in the
+   teacher chrome beside the panel, never on the student paper:
+   the paper's job is to carry the one code that opens it, and a
+   second, older code printed on it would only send students to
+   the wrong set. A set arrived at by a full QR address knows no
+   code to carry (the address is the set, not its alias), so that
+   path prints as it always has. */
+var _openedPrint=null;
+function tOpenedPrintHere(view,salt){
+  if(_openedPrint)return (_openedPrint.view===view&&_openedPrint.salt===salt)?_openedPrint:null;
+  var p;
+  try{p=new URLSearchParams(location.search);}catch(e){return null;}
+  var code=String(p.get("ocode")||"").toUpperCase();
+  if(!/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(code))return null;
+  var set=p.get("set"),sv=null;
+  if(set){
+    var parts=set.split(":");
+    if(parts.length<3)return null;
+    var want=parts[0].charAt(0)==="s"?"sheet":(parts[0].charAt(0)==="e"?"exam":"");
+    if(want!==view||parts[1]!==salt)return null;
+    sv=set;
+    /* A registry copy already in hand outranks the address: if it
+       says this code names a different set value, the code is not
+       trusted at all. Absence says nothing (the fetches may not
+       have landed, and a fresh code may not be in them yet). */
+    var known=[];
+    try{
+      if(window.PACK_CODES&&window.PACK_CODES[code])known.push(window.PACK_CODES[code].q||window.PACK_CODES[code].set||"");
+      if(_snapshotCodesCache&&_snapshotCodesCache[code])known.push(_snapshotCodesCache[code]);
+      if(_sheetCodesCache&&_sheetCodesCache[code])known.push(_sheetCodesCache[code]);
+    }catch(e){}
+    for(var i=0;i<known.length;i++){
+      if(!known[i])continue;
+      var ks=null;try{ks=new URLSearchParams(known[i]).get("set");}catch(e){}
+      if(ks&&ks!==set)return null;
+    }
+  }else if(p.get("seed")&&p.get("mode")===view){
+    sv=null;   /* seeded: the first render's set value is the baseline */
+  }else return null;
+  _openedPrint={code:code,view:view,salt:salt,sv:sv};
+  return _openedPrint;
+}
+function tCodeChangeNoteHtml(){
+  /* The one on-screen line when an opened set's code legitimately
+     changes (Dec 11, 2026). Chrome, so T9, and rendered by the
+     sheet and exam sessions beside the teacher panel, never
+     inside the paper string: print, PDF, Word and the Google Docs
+     copy all take the paper, so none of them can carry the old
+     code. Silent unless the code on the current paper was minted
+     because the set stopped being the opened set. */
+  if(!_printCode||!_printCode.changedFrom||_printCode.changedFrom===_printCode.code)return "";
+  if(!tMintedCode())return "";
+  var old=_printCode.changedFrom.slice(0,3)+" "+_printCode.changedFrom.slice(3);
+  var now=_printCode.code.slice(0,3)+" "+_printCode.code.slice(3);
+  return '<p class="thinNote" id="tCodeChangeNote" role="status">'+T9(
+    "This set has a new set code, "+now+", because this copy is no longer exactly the set that "+old+" opened. The old code still opens the original set.",
+    "Cet ensemble a un nouveau code, "+now+", car cette copie n'est plus exactement l'ensemble que "+old+" a ouvert. L'ancien code ouvre encore l'ensemble d'origine.")+'</p>';
+}
 function tPrintCodeBlock(view){
   if(view!=="sheet"&&view!=="exam"){
     if(T&&(T.view==="sheet"||T.view==="exam"))view=T.view;else return "";
@@ -313,21 +407,36 @@ function tPrintCodeBlock(view){
   }
   var key=view+"|"+salt+"|"+sv;
   if(_printCode&&_printCode.key===key)return _printCode.html;
-  fetchSheetCodes();
-  fetchSnapshotCodes();
   var q=url.split("?")[1]||"";
   if(!q)return "";
-  var code,guard=0,taken;
-  if(seedDerive){
-    code=tCodeForSeed(seedDerive);
-    taken=function(){return tSeedCodeTaken(code,q);};
-    while(taken()&&guard<12){guard++;code=tCodeForSeed(seedDerive+"#"+guard);}
+  /* The opened code, when this is still exactly the opened set
+     (Dec 11, 2026; see tOpenedPrintHere): the paper, the QR code
+     and the file name keep the code the teacher arrived under,
+     with no mint, no registry post and no lookup. A changed set
+     falls through to the one mint below and remembers where it
+     came from, for the on-screen note. Only the teacher context
+     can carry an opened code: the link that writes ocode turns
+     the teacher controls on. */
+  var opened=(T&&T.view===view&&!seedDerive)?tOpenedPrintHere(view,salt):null;
+  if(opened&&opened.sv==null)opened.sv=sv;
+  var reuse=!!(opened&&opened.sv===sv);
+  var code,guard=0,taken=function(){return false;};
+  if(reuse){
+    code=opened.code;
   }else{
-    code=tCodeRandom();
-    taken=function(){return tCodeTaken(code);};
-    while(taken()&&guard<12){code=tCodeRandom();guard++;}
+    fetchSheetCodes();
+    fetchSnapshotCodes();
+    if(seedDerive){
+      code=tCodeForSeed(seedDerive);
+      taken=function(){return tSeedCodeTaken(code,q);};
+      while(taken()&&guard<12){guard++;code=tCodeForSeed(seedDerive+"#"+guard);}
+    }else{
+      code=tCodeRandom();
+      taken=function(){return tCodeTaken(code)||!!(opened&&code===opened.code);};
+      while(taken()&&guard<12){code=tCodeRandom();guard++;}
+    }
+    if(taken())return "";
   }
-  if(taken())return "";
   /* The QR code carries the same set address with a via=qr flag
      and no mode (Nov 18, 2026): scanning it lands on the online
      practice view of the set, because the printed sheet is the
@@ -360,9 +469,11 @@ function tPrintCodeBlock(view){
     +'<div class="code"><a href="'+href+'">'+code.slice(0,3)+' '+code.slice(3)+'</a></div>'
     +(qr?('<a href="'+qrHref+'"><span class="qr">'+qr+'</span></a>'):"")
     +'<div class="codehint">'+L9("Type the code on the Review Apps home page, or scan the QR code.","Tapez le code sur la page d'accueil des Review Apps, ou balayez le code QR.")+'</div></div>';
-  _printCode={key:key,code:code,url:url,html:html,view:view,salt:salt};
-  tMintPost(code,q);
-  countEvent("set_code_mint",[analyticsCourse()]);
+  _printCode={key:key,code:code,url:url,html:html,view:view,salt:salt,changedFrom:(!reuse&&opened)?opened.code:""};
+  if(!reuse){
+    tMintPost(code,q);
+    countEvent("set_code_mint",[analyticsCourse()]);
+  }
   return html;
 }
 /* ---- code entry routing: the practice view is the front door
@@ -414,8 +525,28 @@ function tCodeTeacherURL(){
   var tmode=p.get("tmode")||"";
   var set=p.get("set");
   if(set){var vt=set.split(":")[0].charAt(0);tmode=(vt==="s")?"sheet":((vt==="e")?"exam":"");}
-  p.delete("via");p.delete("tmode");p.set("teacher","1");
+  p.delete("via");p.delete("tmode");p.delete("ocode");p.set("teacher","1");
   if(tmode)p.set("mode",tmode);else p.delete("mode");
+  /* Carry the code this set was opened under (Dec 11, 2026), so
+     an unchanged set prints under its own code instead of minting
+     a new one per visit; tOpenedPrintHere on the landing page
+     decides whether it may be shown. The code is the one the boot
+     recorded for the set on screen, or, for a seeded arrival the
+     boot records no fingerprint for, the code the arrival itself
+     names. This bar only stands on a code-arrived student page,
+     so the code carried is always a student front-door code. A
+     practice-valued set has no paper to keep a code on, and a
+     full QR address knows no code at all: both links go exactly
+     as they always have. */
+  if(tmode==="sheet"||tmode==="exam"){
+    var code="";
+    try{
+      if(typeof _openedSet!=="undefined"&&_openedSet&&_openedSet.code){if(tSetFingerprint()===_openedSet.fp)code=_openedSet.code;}
+      else if(typeof tOpenedCodeHere==="function")code=tOpenedCodeHere();
+    }catch(e){}
+    code=String(code||"").toUpperCase();
+    if(/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(code))p.set("ocode",code);
+  }
   return location.pathname+"?"+p.toString();
 }
 function tCodeTeacherBar(){
@@ -435,11 +566,19 @@ function tCodeTeacherBar(){
        payload, and follows the short code address instead, so
        the print and edit view opens exactly as it does for an
        ordinary set. If minting fails the direct address is
-       followed, as before. */
+       followed, as before. When the address carries the opened
+       code (Dec 11, 2026), no mint is needed at all: the opened
+       code itself keys the session payload, the landing boot
+       reads the teacher address out of the payload before any
+       registry fetch, and if the payload is ever lost the short
+       address simply resolves the original student code, which
+       is the safe door to land on. */
     a.href="#";
     a.addEventListener("click",function(ev){
       ev.preventDefault();
-      var code=tLinkCodeFor(url);
+      var code="";
+      try{code=String(new URLSearchParams(url.split("?")[1]||"").get("ocode")||"").toUpperCase();}catch(e){}
+      if(!/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(code))code=tLinkCodeFor(url);
       if(!code){location.href=url;return;}
       var q=url.split("?")[1]||"";
       try{sessionStorage.setItem("raCodePayload",JSON.stringify({code:code,q:q}));}catch(e){}

@@ -13,7 +13,7 @@
      (updateFace, lines 6048 to 6055): "Mid-course review:
      Units 1 to 3" and "Final review: Units 4 to 7", both what
      the shell derives from the preset labels.
-   - The face card promises "a worked example and a full worked
+   - The face card promises "a full worked
      solution" with no hint (this bank carries no hints), and
      the Unit 1 reference panel is the only per-unit panel
      (REF_HTML, line 6043).
@@ -81,7 +81,7 @@ const ev = (dom, code) => dom.window.eval(code);
   ev(r.dom, "refreshFace()");
   ok(d.getElementById("faceScope").textContent === "Mid-course review: Units 1 to 3",
      "course: face scope for the mid selection matches the standalone, saw: " + d.getElementById("faceScope").textContent);
-  ok(d.getElementById("faceDesc").textContent.includes("a worked example and a full worked solution."),
+  ok(d.getElementById("faceDesc").textContent.includes("a full worked solution, and a similar example where a truly similar one exists."),
      "course: face card promises the worked example and solution, saw: " + d.getElementById("faceDesc").textContent);
   ok(!d.getElementById("faceDesc").textContent.includes("a hint,"),
      "course: face card promises no hint (this bank carries none)");

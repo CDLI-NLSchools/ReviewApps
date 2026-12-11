@@ -7182,6 +7182,934 @@ if html.count(_map_anchor) != 1:
     raise SystemExit("FIGKIT: curriculum map anchor not found exactly once in the built shell")
 html = html.replace(_map_anchor, _figkit + "\n\n" + _map_anchor, 1)
 
+# ---------- editor pass: the opened code, and the free text lock
+# (Jason, Dec 11, 2026, Parts 1 and 2) ----------
+# Part 1 lives in snippets/printcode.js.txt (tOpenedPrintHere, the
+# ocode the teacher link carries, and tCodeChangeNoteHtml); here
+# the sheet and exam sessions render its one on-screen line beside
+# the teacher panel, outside the paper string, so print, PDF,
+# Word and the Google Docs copy never carry the old code.
+rep('    +tExamPanelHtml()\n', '    +tExamPanelHtml()+tCodeChangeNoteHtml()\n', count=1)  # code change note, exam, on screen only
+rep('    +tSheetPanelHtml()\n', '    +tSheetPanelHtml()+tCodeChangeNoteHtml()\n', count=1)  # code change note, sheet, on screen only
+# Part 2: the free text lock gets the right trigger and an exit.
+# Until now, entering the editor set textEdited and paused the
+# whole panel before any keystroke, and nothing in the session
+# unlocked it: a teacher who opened the editor to look, or typed
+# one word and thought better of it, lost the question controls,
+# the links and the Brightspace download until a re-deal or a
+# reload threw the curation away too. Now the panel pauses while
+# typing is in progress (so a question control can never
+# overwrite in-progress typing), Done editing compares the copy
+# against the clean render it started from, and only a copy that
+# really carries typed changes stays locked. The paused note
+# carries the exit: discard what was typed, re-render from the
+# set state, curation intact. Links and Brightspace stay paused
+# with the controls rather than going live with a warning: they
+# would not destroy the typed edits, but they would silently
+# produce a set or a quiz that is not the copy on screen, and a
+# predictable pause with a named exit beats a live button whose
+# output quietly differs from what the teacher is looking at.
+# The wording is Jason's Dec 11 ruling at the point of action:
+# type edits only after every other change, and typed edits
+# change only the documents made from this copy, named accurately
+# per surface (Copy for Google Docs exists hosted only; the
+# hosted sheet has no Brightspace download to name; local saving
+# keeps the questions as the bank dealt them). Chrome, so T9.
+def _editor_line(marker, also, new, label):
+    global html
+    lines = html.split('\n')
+    hits = [i for i, l in enumerate(lines) if marker in l and also in l]
+    if len(hits) != 1:
+        raise SystemExit(f"EDITOR PASS: {label} line found {len(hits)} times, not once")
+    lines[hits[0]] = new
+    html = '\n'.join(lines)
+_editor_line('Changes update the assessment', 'answer key and the totals',
+             '   +tPanelIntroHtml("exam")', 'exam panel intro')
+_editor_line('Changes update the sheet and its answer key', 'free text editor (Edit the sheet)',
+             '   +tPanelIntroHtml("sheet")', 'sheet panel intro')
+_editor_line('id="tPanelNote"', 'Free text editing is on for this paper',
+             '   +\'<p class="hint" id="tPanelNote" hidden></p>\'', 'exam paused note seat')
+_editor_line('id="tPanelNote"', 'Free text editing is on for this sheet',
+             '   +\'<p class="hint" id="tPanelNote" hidden></p>\'', 'sheet paused note seat')
+_editor_line('id="editHint"', 'Section B answer box',
+             '    +tEditHintHtml("exam")', 'exam edit hint')
+_editor_line('id="editHint"', 'typeset expressions are rendered',
+             '    +tEditHintHtml("sheet")', 'sheet edit hint')
+_editor_machinery = r'''/* ---- the free text lock: right trigger, and an exit (Dec 11, 2026) ----
+   Three states, one panel. Typing in progress: the panel is
+   paused so no question control can re-render the paper out from
+   under the teacher's typing, and the note says exactly that.
+   Done editing with nothing changed: the panel comes straight
+   back, each control to the disabled state it was rendered with
+   (a spent New numbers button stays spent), because the pause
+   records what it found. Done editing with typed changes: the
+   panel stays paused, links and Brightspace with it, because
+   they work from the questions themselves and would leave the
+   typed changes out without saying so, and the note carries the
+   exit. Detection is the clean render: the first time the editor
+   opens on a preview that carries no typed changes, the preview
+   as rendered is kept on the element itself, so a re-render
+   after a question change starts a fresh baseline on its fresh
+   element, typing a change and typing it back out again reads
+   as unchanged, and a dragged answer box (an explicit style
+   height) reads as a change. A preview restored with typed
+   changes already on it (the Advanced tools carry) has no clean
+   baseline to compare against, so it stays locked until the
+   discard, which is the honest answer there. textEdited follows
+   the typing live as well as at Done, and tTypedPresent answers
+   for the carries (the Advanced tools switch, the builder
+   language toggle) even mid-typing, so moving pages can never
+   quietly eat typed work the old on-entry flag used to protect. */
+function tPanelControls(p){
+  var out=Array.prototype.slice.call(p.querySelectorAll("button"));
+  if(window.__LOCAL_COURSE)out=out.concat(Array.prototype.slice.call(p.querySelectorAll("select,input")));
+  return out.filter(function(b){return b.id!=="tDiscardTypedBtn";});
+}
+function tPanelPausedWhat(panelId){
+  /* What is paused, named for the panel actually on screen: the
+     hosted sheet has no Brightspace download, and local panels
+     have no set links. */
+  if(window.__LOCAL_COURSE)return {en:"the question controls and the Brightspace download",fr:"les contrôles des questions et le téléchargement Brightspace"};
+  if(panelId==="tSheetPanel")return {en:"the question controls and the set links",fr:"les contrôles des questions et les liens d'ensemble"};
+  return {en:"the question controls, the set links and the Brightspace download",fr:"les contrôles des questions, les liens d'ensemble et le téléchargement Brightspace"};
+}
+function tTypedDocs(){
+  return window.__LOCAL_COURSE
+    ?{en:"Print or PDF and the Word file",fr:"L'impression ou le PDF et le fichier Word"}
+    :{en:"Print or PDF, the Word file, and Copy for Google Docs",fr:"L'impression ou le PDF, le fichier Word et Copier pour Google Docs"};
+}
+function tPanelPause(panelId,state){
+  var p=$(panelId);if(!p)return;
+  tPanelControls(p).forEach(function(b){
+    if(b._tPauseWas===undefined)b._tPauseWas=!!b.disabled;
+    b.disabled=true;
+  });
+  var n=$("tPanelNote");if(!n)return;
+  n.hidden=false;n.innerHTML="";
+  if(state==="typing"){
+    n.textContent=T9("The question controls are paused while you type, so nothing here can overwrite your typing. If you change nothing, Done editing brings them straight back.",
+      "Les contrôles des questions sont en pause pendant que vous tapez, alors rien ici ne peut écraser ce que vous tapez. Si vous ne changez rien, Terminer la modification les ramène tout de suite.");
+    return;
+  }
+  var what=tPanelPausedWhat(panelId),docs=tTypedDocs();
+  n.textContent=T9("You typed changes directly on this copy, so "+what.en+" are paused: they work from the questions themselves, so they would leave your typed changes out. "+docs.en+" use this copy exactly as shown. ",
+    "Vous avez tapé des changements directement sur cette copie, alors "+what.fr+" sont en pause : ils travaillent à partir des questions elles-mêmes, alors ils laisseraient vos changements tapés de côté. "+docs.fr+" utilisent cette copie exactement comme elle est montrée. ");
+  var b=document.createElement("button");
+  b.type="button";b.className="alt";b.id="tDiscardTypedBtn";
+  b.textContent=T9("Discard what I typed and unlock the question controls","Abandonner ce que j'ai tapé et déverrouiller les contrôles des questions");
+  b.addEventListener("click",function(){tDiscardTyped();});
+  n.appendChild(b);
+}
+function tPanelUnpause(panelId){
+  var p=$(panelId);if(!p)return;
+  tPanelControls(p).forEach(function(b){
+    if(b._tPauseWas!==undefined){b.disabled=b._tPauseWas;delete b._tPauseWas;}
+  });
+  var n=$("tPanelNote");if(n){n.hidden=true;n.innerHTML="";}
+}
+function tDiscardTyped(){
+  if(!T||(T.view!=="exam"&&T.view!=="sheet"))return;
+  if(typeof window.confirm==="function"&&!window.confirm(T9(
+    "Discard everything you typed directly on this copy? The questions, their order, and every change you made with the question controls stay exactly as they are.",
+    "Abandonner tout ce que vous avez tapé directement sur cette copie ? Les questions, leur ordre et tous les changements que vous avez faits avec les contrôles des questions restent exactement comme ils sont.")))return;
+  T.textEdited=false;
+  if(T.view==="exam")renderExam();else renderSheet();
+}
+function tTypedPresent(){
+  var prev=document.getElementById("sheetPrev");
+  if(prev&&prev._cleanHtml!=null)return prev.innerHTML!==prev._cleanHtml;
+  if(prev&&prev._editBefore!=null&&prev.innerHTML!==prev._editBefore)return true;
+  return !!(typeof T!=="undefined"&&T&&T.textEdited);
+}
+function tEditBegin(prev,view){
+  if(!T||T.view!==view||!prev)return;
+  if(prev._cleanHtml==null&&!T.textEdited)prev._cleanHtml=prev.innerHTML;
+  if(!prev._tEditWired){
+    prev._tEditWired=true;
+    prev.addEventListener("input",function(){
+      if(T&&prev._cleanHtml!=null)T.textEdited=prev.innerHTML!==prev._cleanHtml;
+    });
+  }
+  tPanelPause(view==="exam"?"tExamPanel":"tSheetPanel","typing");
+}
+function tEditDone(prev){
+  if(!prev)return;
+  var changed=prev._editBefore!=null&&prev.innerHTML!==prev._editBefore;
+  prev._editBefore=null;
+  if(T&&(T.view==="exam"||T.view==="sheet")){
+    if(prev._cleanHtml!=null)T.textEdited=prev.innerHTML!==prev._cleanHtml;
+    else if(changed)T.textEdited=true;
+    var pid=T.view==="exam"?"tExamPanel":"tSheetPanel";
+    if(T.textEdited)tPanelPause(pid,"typed");
+    else{
+      tPanelUnpause(pid);
+      var w=document.getElementById("editDoneWarn");if(w)w.remove();
+    }
+  }
+  if(changed&&(!T||T.textEdited))tEditDoneWarn(prev,true);
+}
+function tPanelIntroHtml(view){
+  var t;
+  if(view==="exam"&&window.__LOCAL_COURSE)t=T9(
+    "Changes update the assessment, the answer key and the totals at once. Make every change here first, and type edits last: opening Edit the assessment pauses nothing, but as soon as typed changes exist, these question controls and the Brightspace download pause, because they work from the questions themselves and would leave your typed changes out. The paused note can discard what you typed and unlock them again. Print or PDF and Word below always use the assessment exactly as shown.",
+    "Les changements mettent à jour l'évaluation, le corrigé et les totaux en même temps. Faites d'abord tous les changements ici, et tapez vos modifications en dernier : ouvrir Modifier l'évaluation ne met rien en pause, mais dès qu'il existe des changements tapés, ces contrôles des questions et le téléchargement Brightspace se mettent en pause, car ils travaillent à partir des questions elles-mêmes et laisseraient vos changements tapés de côté. La note de pause peut abandonner ce que vous avez tapé et les déverrouiller. L'impression ou le PDF et le fichier Word ci-dessous utilisent toujours l'évaluation exactement comme elle est montrée.");
+  else if(view==="exam")t=T9(
+    "Changes update the paper, the answer key and the totals at once. Make every change here first, and type edits last: opening Edit the exam pauses nothing, but as soon as typed changes exist, these question controls, the set links and the Brightspace download pause, because they work from the questions themselves and would leave your typed changes out. The paused note can discard what you typed and unlock them again. Print or PDF, Word and Copy for Google Docs below always use the paper exactly as shown.",
+    "Les changements mettent à jour la copie, le corrigé et les totaux en même temps. Faites d'abord tous les changements ici, et tapez vos modifications en dernier : ouvrir Modifier l'examen ne met rien en pause, mais dès qu'il existe des changements tapés, ces contrôles des questions, les liens d'ensemble et le téléchargement Brightspace se mettent en pause, car ils travaillent à partir des questions elles-mêmes et laisseraient vos changements tapés de côté. La note de pause peut abandonner ce que vous avez tapé et les déverrouiller. L'impression ou le PDF, le fichier Word et Copier pour Google Docs ci-dessous utilisent toujours la copie exactement comme elle est montrée.");
+  else if(window.__LOCAL_COURSE)t=T9(
+    "Changes update the sheet and its answer key at once. Make every change here first, and type edits last: opening Edit the sheet pauses nothing, but as soon as typed changes exist, these question controls and the Brightspace download pause, because they work from the questions themselves and would leave your typed changes out. The paused note can discard what you typed and unlock them again. Print or PDF and Word below always use the sheet exactly as shown.",
+    "Les changements mettent à jour la feuille et son corrigé en même temps. Faites d'abord tous les changements ici, et tapez vos modifications en dernier : ouvrir Modifier la feuille ne met rien en pause, mais dès qu'il existe des changements tapés, ces contrôles des questions et le téléchargement Brightspace se mettent en pause, car ils travaillent à partir des questions elles-mêmes et laisseraient vos changements tapés de côté. La note de pause peut abandonner ce que vous avez tapé et les déverrouiller. L'impression ou le PDF et le fichier Word ci-dessous utilisent toujours la feuille exactement comme elle est montrée.");
+  else t=T9(
+    "Changes update the sheet and its answer key at once. Make every change here first, and type edits last: opening Edit the sheet pauses nothing, but as soon as typed changes exist, these question controls and the set links pause, because they work from the questions themselves and would leave your typed changes out. The paused note can discard what you typed and unlock them again. Print or PDF, Word and Copy for Google Docs below always use the sheet exactly as shown.",
+    "Les changements mettent à jour la feuille et son corrigé en même temps. Faites d'abord tous les changements ici, et tapez vos modifications en dernier : ouvrir Modifier la feuille ne met rien en pause, mais dès qu'il existe des changements tapés, ces contrôles des questions et les liens d'ensemble se mettent en pause, car ils travaillent à partir des questions elles-mêmes et laisseraient vos changements tapés de côté. La note de pause peut abandonner ce que vous avez tapé et les déverrouiller. L'impression ou le PDF, le fichier Word et Copier pour Google Docs ci-dessous utilisent toujours la feuille exactement comme elle est montrée.");
+  return '<p class="hint">'+t+'</p>';
+}
+function tEditHintHtml(view){
+  var t;
+  if(view==="exam"&&window.__LOCAL_COURSE)t=T9(
+    "Editing is on. Type your edits only after you have made every other change. Typed edits change only the documents you make from this copy: print or PDF, and the Word file. They never go into the Brightspace download or a saved, reopened or resumed assessment, and they do not change the bank files, because saving keeps the questions as the bank dealt them. While you type, the question controls are paused so nothing can overwrite your typing. If you change nothing, Done editing brings them straight back. Click any text below and type, delete a question you do not want, or drag the bar at the bottom of a Section B answer box to make that box taller or shorter. Print or download this copy before saving or leaving this page.",
+    "La modification est activée. Tapez vos modifications seulement après avoir fait tous les autres changements. Les modifications tapées changent seulement les documents que vous faites à partir de cette copie : l'impression ou le PDF, et le fichier Word. Elles ne vont jamais dans le téléchargement Brightspace ni dans une évaluation enregistrée, rouverte ou reprise, et elles ne changent pas les fichiers de banque, car l'enregistrement garde les questions telles que la banque les a distribuées. Pendant que vous tapez, les contrôles des questions sont en pause, alors rien ne peut écraser ce que vous tapez. Si vous ne changez rien, Terminer la modification les ramène tout de suite. Cliquez sur n'importe quel texte ci-dessous et tapez, supprimez une question que vous ne voulez pas, ou glissez la barre au bas d'une case de réponse de la section B pour rendre cette case plus haute ou plus courte. Imprimez ou téléchargez cette copie avant d'enregistrer ou de quitter cette page.");
+  else if(view==="exam")t=T9(
+    "Editing is on. Type your edits only after you have made every other change. Typed edits change only the documents you make from this copy: print or PDF, the Word file, and Copy for Google Docs. They never go into set codes, links, the Brightspace download, or a reopened or resumed set, and they do not change the question bank. While you type, the question controls are paused so nothing can overwrite your typing. If you change nothing, Done editing brings them straight back. Click any text below and type, delete a question you do not want, or drag the bar at the bottom of a Section B answer box to make that box taller or shorter. Print, copy or download this copy before leaving this page.",
+    "La modification est activée. Tapez vos modifications seulement après avoir fait tous les autres changements. Les modifications tapées changent seulement les documents que vous faites à partir de cette copie : l'impression ou le PDF, le fichier Word et Copier pour Google Docs. Elles ne vont jamais dans les codes d'ensemble, les liens, le téléchargement Brightspace, ni dans un ensemble rouvert ou repris, et elles ne changent pas la banque de questions. Pendant que vous tapez, les contrôles des questions sont en pause, alors rien ne peut écraser ce que vous tapez. Si vous ne changez rien, Terminer la modification les ramène tout de suite. Cliquez sur n'importe quel texte ci-dessous et tapez, supprimez une question que vous ne voulez pas, ou glissez la barre au bas d'une case de réponse de la section B pour rendre cette case plus haute ou plus courte. Imprimez, copiez ou téléchargez cette copie avant de quitter cette page.");
+  else if(window.__LOCAL_COURSE)t=T9(
+    "Editing is on. Type your edits only after you have made every other change. Typed edits change only the documents you make from this copy: print or PDF, and the Word file. They never go into the Brightspace download or a saved or reopened sheet, and they do not change the bank files, because saving keeps the questions as the bank dealt them. While you type, the question controls are paused so nothing can overwrite your typing. If you change nothing, Done editing brings them straight back. Click any text below and type, delete a question you do not want, or drag the bar at the bottom of an answer box to make that box taller or shorter. Print or download this copy before saving or leaving this page. Most math is regular text and can be changed directly; typeset expressions are rendered, so if you need different numbers in one of those, use the question controls instead, before typing.",
+    "La modification est activée. Tapez vos modifications seulement après avoir fait tous les autres changements. Les modifications tapées changent seulement les documents que vous faites à partir de cette copie : l'impression ou le PDF, et le fichier Word. Elles ne vont jamais dans le téléchargement Brightspace ni dans une feuille enregistrée ou rouverte, et elles ne changent pas les fichiers de banque, car l'enregistrement garde les questions telles que la banque les a distribuées. Pendant que vous tapez, les contrôles des questions sont en pause, alors rien ne peut écraser ce que vous tapez. Si vous ne changez rien, Terminer la modification les ramène tout de suite. Cliquez sur n'importe quel texte ci-dessous et tapez, supprimez une question que vous ne voulez pas, ou glissez la barre au bas d'une case de réponse pour rendre cette case plus haute ou plus courte. Imprimez ou téléchargez cette copie avant d'enregistrer ou de quitter cette page. La plupart des mathématiques sont du texte ordinaire et peuvent être changées directement; les expressions composées sont rendues, alors si vous avez besoin d'autres nombres dans l'une d'elles, utilisez les contrôles des questions à la place, avant de taper.");
+  else t=T9(
+    "Editing is on. Type your edits only after you have made every other change. Typed edits change only the documents you make from this copy: print or PDF, the Word file, and Copy for Google Docs. They never go into set codes, links, or a reopened sheet, and they do not change the question bank. While you type, the question controls are paused so nothing can overwrite your typing. If you change nothing, Done editing brings them straight back. Click any text below and type, delete a question you do not want, or drag the bar at the bottom of an answer box to make that box taller or shorter. Print, copy or download this copy before leaving this page. Most math is regular text and can be changed directly; typeset expressions are rendered, so if you need different numbers in one of those, use the question controls instead, before typing.",
+    "La modification est activée. Tapez vos modifications seulement après avoir fait tous les autres changements. Les modifications tapées changent seulement les documents que vous faites à partir de cette copie : l'impression ou le PDF, le fichier Word et Copier pour Google Docs. Elles ne vont jamais dans les codes d'ensemble, les liens, ni dans une feuille rouverte, et elles ne changent pas la banque de questions. Pendant que vous tapez, les contrôles des questions sont en pause, alors rien ne peut écraser ce que vous tapez. Si vous ne changez rien, Terminer la modification les ramène tout de suite. Cliquez sur n'importe quel texte ci-dessous et tapez, supprimez une question que vous ne voulez pas, ou glissez la barre au bas d'une case de réponse pour rendre cette case plus haute ou plus courte. Imprimez, copiez ou téléchargez cette copie avant de quitter cette page. La plupart des mathématiques sont du texte ordinaire et peuvent être changées directement; les expressions composées sont rendues, alors si vous avez besoin d'autres nombres dans l'une d'elles, utilisez les contrôles des questions à la place, avant de taper.");
+  return '<p class="hint" id="editHint" hidden>'+t+'</p>';
+}
+'''
+rep('function tPanelPause(panelId){\n  var p=$(panelId);if(!p)return;\n  Array.prototype.forEach.call(p.querySelectorAll("button"),function(b){b.disabled=true;});\n  if(window.__LOCAL_COURSE)Array.prototype.forEach.call(p.querySelectorAll("select,input"),function(b){b.disabled=true;});\n  var n=$("tPanelNote");if(n)n.hidden=false;\n}\n',
+    _editor_machinery, count=1)  # the lock machinery where the old pause sat
+# The editors: entry pauses for the typing only, Done decides.
+rep('if(T&&T.view==="exam"){T.textEdited=true;tPanelPause("tExamPanel");}',
+    'tEditBegin(prev,"exam");', count=1)  # exam editor entry
+rep('if(T&&T.view==="sheet"){T.textEdited=true;tPanelPause("tSheetPanel");}',
+    'tEditBegin(prev,"sheet");', count=1)  # sheet editor entry
+rep('tEditDoneWarn(prev);}', 'tEditDone(prev);}', count=2)  # both editors close through the comparison
+# The Dec 10 reminder keeps its words and its one-note manners; the
+# comparison that feeds it now lives in tEditDone, which also knows
+# whether the copy still carries typed changes at all.
+rep('function tEditDoneWarn(prev){\n  if(!prev||prev._editBefore==null)return;\n  var changed=prev.innerHTML!==prev._editBefore;\n  prev._editBefore=null;\n  if(!changed)return;\n',
+    'function tEditDoneWarn(prev,changed){\n  if(!prev||!changed)return;\n', count=1)  # reminder fed by tEditDone
+# The builder language toggle asks the copy, not the flag, so typed
+# work still in progress is protected exactly as it was when the
+# flag was set on entry.
+rep('    if(typeof T!=="undefined"&&T&&T.textEdited){\n',
+    '    if(typeof T!=="undefined"&&T&&(typeof tTypedPresent==="function"?tTypedPresent():T.textEdited)){\n', count=1)  # language toggle: typed present, not merely flagged
+
+# ---------- editor pass Part 3: the Word page-break standard, and
+# the set code block's wrapping (Jason, Dec 11, 2026) ----------
+# Print (PDF) has carried the standard all along, in five CSS rules:
+# .pq and .solp break-inside avoid, .mcAnswerBlock the same, h1/h2
+# break-after avoid, and .keybreak page-break-before always. The
+# Word walker carried none of it (measured on a baseline export,
+# Dec 11: zero keepNext, keepLines, cantSplit, widowControl or
+# pageBreakBefore in document.xml), so Word split a question from
+# its answer box at whatever page end it reached, and the codebox,
+# a float on paper, stacked full width at the top left with the QR
+# code orphaned above the logo and title. The walker now knows the
+# preview's roles and says the same things in Word's own properties.
+# Same standard, not same pages: Word reflows in its own fonts and
+# margins, and a block taller than a page still splits, at a seam
+# chosen here rather than wherever Word gives up. No new
+# user-visible strings: every word in the code block is read back
+# out of the preview, so both languages and any typed edits ride.
+_word_machinery = r'''/* ---- Word page breaks: the print standard in Word's properties
+   (Dec 11, 2026) ----
+   The print CSS is the standard and this mirrors it role by role:
+   a question (.pq) and a worked solution (.solp) are kept together
+   (keepLines on their paragraphs, keepNext from each block to the
+   next, widow control), the Section A answer block the same, a
+   heading is never left at a page foot and its intro lines are
+   chained to the first question, table, or answer block under it,
+   every table row is cantSplit with a real header row repeated,
+   a small table (the answer record, the specifications) is kept
+   whole, and the answer key starts on its own page by
+   pageBreakBefore on its first paragraph rather than an empty
+   break paragraph, which could strand a blank page when the paper
+   ended at a page foot. Widow control is also the document
+   default, for every paragraph no role claims.
+   Heights are estimated from the emitted XML, never measured on
+   screen, so the export decides the same way in every browser:
+   a working box and an image know their own height exactly, text
+   is lines of about ninety characters at the paragraph's size,
+   and DOCX_PAGE_IN leaves headroom under the 9.5 inches a page
+   holds between these margins, because an estimate that is a
+   little wrong should choose a seam, not promise a fit. A region
+   that cannot fit a page is not chained whole anyway, which is
+   what makes Word leave half-page gaps and then break where it
+   pleases: a question keeps its stem, figure and choices together
+   and seams before a working box too tall to join them, a long
+   worked solution keeps its answer line with the working under it
+   and a figure with the line that introduces it, and anything
+   else seams into page-sized chunks. A single paragraph taller
+   than about six inches drops keepLines for widow control alone,
+   and a working box taller than a page is drawn as equal bordered
+   segments, since one exact-height paragraph that tall cannot
+   split in Word at all. */
+var DOCX_PAGE_IN=9.0;
+function docxParaKeep(xml,p){
+  /* Set or clear the keep properties on one paragraph, merged with
+     whatever it already carries and emitted in schema order
+     (keepNext, keepLines, pageBreakBefore, widowControl, then the
+     rest of the paragraph properties as they stood). A field left
+     out of p keeps its current answer, so marking is idempotent
+     and a later, wider role can re-decide an earlier one. */
+  if(xml.indexOf("<w:p/>")===0)xml="<w:p></w:p>"+xml.slice(6);
+  if(xml.indexOf("<w:p>")!==0)return xml;
+  var m=/^<w:p><w:pPr>([\s\S]*?)<\/w:pPr>/.exec(xml);
+  var old=m?m[1]:"";
+  var have={next:old.indexOf("<w:keepNext/>")>=0,lines:old.indexOf("<w:keepLines/>")>=0,
+            brk:old.indexOf("<w:pageBreakBefore/>")>=0,widow:old.indexOf("<w:widowControl/>")>=0};
+  ["next","lines","brk","widow"].forEach(function(k){if(p[k]!=null)have[k]=!!p[k];});
+  var ppr=(have.next?"<w:keepNext/>":"")+(have.lines?"<w:keepLines/>":"")
+         +(have.brk?"<w:pageBreakBefore/>":"")+(have.widow?"<w:widowControl/>":"")
+         +old.replace(/<w:(?:keepNext|keepLines|pageBreakBefore|widowControl)\/>/g,"");
+  return "<w:p>"+(ppr?"<w:pPr>"+ppr+"</w:pPr>":"")+xml.slice(m?m[0].length:5);
+}
+function docxXmlText(xml){
+  var s="",re=/<w:t[^>]*>([^<]*)<\/w:t>|<m:t[^>]*>([^<]*)<\/m:t>/g,m;
+  while((m=re.exec(xml)))s+=(m[1]!=null?m[1]:m[2]);
+  return s;
+}
+function docxIsWsBox(xml){return xml.indexOf("<w:pBdr>")>=0&&xml.indexOf('w:lineRule="exact"')>=0;}
+function docxEstIn(xml,cpl){
+  /* Estimated height in inches of one emitted block. An estimate
+     with a job, not a layout engine: it only has to tell "fits a
+     page together" from "needs a seam", with headroom. */
+  cpl=cpl||90;
+  if(xml.indexOf("<w:tbl>")===0){
+    var rows=xml.match(/<w:tr>[\s\S]*?<\/w:tr>/g)||[],total=0;
+    rows.forEach(function(row){
+      var cells=row.match(/<w:tc>[\s\S]*?<\/w:tc>/g)||[row];
+      var cellCpl=Math.max(14,Math.round(90/cells.length)-4),rh=0.30;
+      cells.forEach(function(cell){
+        var ch=0;
+        (cell.match(/<w:p\/>|<w:p>[\s\S]*?<\/w:p>/g)||[]).forEach(function(p){ch+=docxEstIn(p,cellCpl);});
+        if(ch>rh)rh=ch;
+      });
+      total+=rh;
+    });
+    return total+0.10;
+  }
+  var exact=/w:line="(\d+)" w:lineRule="exact"/.exec(xml);
+  if(exact)return (+exact[1])/1440+0.08;
+  var h=0,re=/<wp:extent cx="\d+" cy="(\d+)"/g,m,imgs=0;
+  while((m=re.exec(xml))){h+=(+m[1])/914400;imgs++;}
+  if(imgs)return h+0.14*imgs;
+  var sz=22;
+  (xml.match(/<w:sz w:val="(\d+)"/g)||[]).forEach(function(s){
+    var v=+(/"(\d+)"/.exec(s)[1]);if(v>sz)sz=v;
+  });
+  var pt=sz/2,text=docxXmlText(xml);
+  var lines=Math.max(1,Math.ceil(text.length/Math.max(12,cpl*11/pt)))
+           +((xml.match(/<w:br\/>/g)||[]).length);
+  var before=/<w:spacing[^>]*w:before="(\d+)"/.exec(xml);
+  var after=/<w:spacing[^>]*w:after="(\d+)"/.exec(xml);
+  h=lines*pt*1.22/72+((before?+before[1]:0)+(after?+after[1]:120))/1440;
+  if(xml.indexOf("<m:oMathPara>")>=0)h=Math.max(h,0.42);
+  return h;
+}
+function docxTableKeep(xml,mode){
+  /* Word has no keep-this-table property: a table is kept by
+     keepNext on the paragraphs in its cells, every row to hold it
+     to what follows, every row but the last to hold it whole.
+     Rows themselves are cantSplit where the table is built. */
+  var rows=xml.match(/<w:tr>[\s\S]*?<\/w:tr>/g)||[],seen=0;
+  return xml.replace(/<w:tr>[\s\S]*?<\/w:tr>/g,function(row){
+    var ix=seen++;
+    var next=mode==="next"||(mode==="together"&&ix<rows.length-1);
+    return row.replace(/<w:p\/>|<w:p>[\s\S]*?<\/w:p>/g,function(p){
+      return docxParaKeep(p,{next:next,lines:true,widow:true});
+    });
+  });
+}
+function docxTableWidths(tbl){
+  /* Real column widths for every table (Dec 11, 2026). The ruled
+     tables went out all-auto with no grid, which Word distributes
+     and other readers collapse to the first column: the answer
+     record showed one column of three and the specifications
+     table its unit names alone, measured in a rendered sample.
+     The widths are the preview's own, cell by cell, scaled only
+     when the table is wider than the page; a table that was never
+     laid out (no rectangles to read) shares the page evenly. The
+     letter-blank answer grid keeps its own five fixed columns. */
+  var rows=[];
+  (function scan(n){
+    nKids(n).forEach(function(c){
+      var t=dTag(c);
+      if(t==="TR")rows.push(nKids(c).filter(function(td){return dTag(td)==="TD"||dTag(td)==="TH";}));
+      else if(t==="TBODY"||t==="THEAD"||t==="TFOOT")scan(c);
+    });
+  })(tbl);
+  var cols=0;rows.forEach(function(r){if(r.length>cols)cols=r.length;});
+  if(!cols)return [];
+  var full=rows.filter(function(r){return r.length===cols;})[0]||[];
+  var ws=full.map(function(td){
+    try{var r=td.getBoundingClientRect?td.getBoundingClientRect():null;return r&&r.width>0?r.width*15:0;}
+    catch(e){return 0;}
+  });
+  var total=ws.reduce(function(a,b){return a+b;},0);
+  if(ws.length!==cols||ws.some(function(w){return !(w>0);}))
+    return Array.apply(null,Array(cols)).map(function(){return Math.floor(10080/cols);});
+  if(total>10080)ws=ws.map(function(w){return w*10080/total;});
+  return ws.map(function(w){return Math.max(480,Math.round(w));});
+}
+function docxBlockKeep(xml,linkNext,keepTable){
+  if(xml.indexOf("<w:tbl>")===0)
+    return docxTableKeep(xml,linkNext?"next":(keepTable?"together":"none"));
+  var lines=docxIsWsBox(xml)||xml.indexOf("<w:drawing>")>=0||docxEstIn(xml)<=6;
+  return docxParaKeep(xml,{next:!!linkNext,lines:lines,widow:true});
+}
+function docxSeamChunks(hs,links){
+  /* Seam wherever a chained chunk would outgrow a page, honouring
+     seams already chosen (a working box's, above all). */
+  var chunk=hs[0]||0,i;
+  for(i=1;i<hs.length;i++){
+    if(!links[i-1]){chunk=hs[i];continue;}
+    if(chunk+hs[i]>DOCX_PAGE_IN){links[i-1]=false;chunk=hs[i];}
+    else chunk+=hs[i];
+  }
+}
+function docxKeepRegion(out,s,e,kind){
+  if(e-s<1)return;
+  var hs=[],total=0,i;
+  for(i=s;i<e;i++){hs.push(docxEstIn(out[i]));total+=hs[hs.length-1];}
+  var links=hs.slice(1).map(function(){return true;});
+  if(total>DOCX_PAGE_IN){
+    var wsAt=[];
+    for(i=s;i<e;i++)if(docxIsWsBox(out[i]))wsAt.push(i-s);
+    if(wsAt.length){
+      /* The clean seam on a tall question is above the answer box:
+         stem, figure and choices stay one piece, the box takes the
+         next page whole, and no chain promises more than a page. */
+      wsAt.forEach(function(ix){if(ix>0)links[ix-1]=false;});
+      docxSeamChunks(hs,links);
+    }else if(kind==="solp"){
+      /* A worked solution longer than a page fills pages the way
+         print lets it, with two promises kept: the answer line is
+         never stranded from the working under it, and a figure is
+         never stranded from the line that introduces it. */
+      links=links.map(function(_,ix){
+        return ix===0||out[s+ix+1].indexOf("<w:drawing>")>=0;
+      });
+    }else docxSeamChunks(hs,links);
+  }
+  for(i=s;i<e;i++)
+    out[i]=docxBlockKeep(out[i],i<e-1&&links[i-s],total<=DOCX_PAGE_IN||hs[i-s]<=4.5);
+}
+function docxKeepChain(out,s,blockS,blockE,lastHead){
+  /* A heading and the lines under it, chained to the first block
+     they introduce: the whole title block when it fits with that
+     block's first unseamed chunk, otherwise from the last heading
+     (the title and instructions go free, the section heading
+     still travels with its first question), and when even that
+     cannot fit, no chain beyond the headings' own keepNext, so
+     Word is never handed a promise taller than a page. */
+  if(s<0||s>=blockS||blockS>=blockE)return;
+  var chunk=0,i;
+  for(i=blockS;i<blockE;i++){
+    chunk+=docxEstIn(out[i]);
+    if(out[i].indexOf("<w:keepNext/>")<0)break;
+  }
+  var from=-1;
+  [s,lastHead].forEach(function(cand){
+    if(from>=0||cand<s||cand>=blockS)return;
+    var h=0;for(i=cand;i<blockS;i++)h+=docxEstIn(out[i]);
+    if(h+chunk<=DOCX_PAGE_IN)from=cand;
+  });
+  if(from<0)return;
+  for(i=from;i<blockS;i++)out[i]=docxBlockKeep(out[i],true,true);
+}
+/* ---- the set code block in Word: beside the title, as on paper
+   (Dec 11, 2026) ----
+   On paper the block floats at the top right, 54 mm wide with a
+   46 mm QR code, and the logo, name line, title and scope wrap
+   beside it. A floated text box is Word's literal equivalent and
+   a poor one: awkward for a teacher to edit around, and readers
+   disagree about its wrapping. A borderless two-column table is
+   the robust version of the same layout: one cantSplit row, so
+   the code can never be orphaned from the title it belongs to,
+   the title block in the wide cell exactly as the walker emits it
+   (typed edits included), the label, code, QR code and hint
+   centred in the narrow one, and the instructions full width
+   under the table, where the float would have let them run in any
+   case. The QR code is drawn at 1.75 inches (44 mm, a shade under
+   paper's 46) whatever size the screen happened to render it, with
+   white cell around it for the quiet zone a scanner needs. Every
+   word is read out of the preview's own block, so the French
+   label and hint, and anything a teacher typed over them, ride
+   unchanged; a block a teacher has added lines to keeps them,
+   under the hint. A code block found anywhere but the head of the
+   paper (a teacher moved it, or the title is gone) still exports
+   as the same tidy block, right aligned on its own. */
+var DOCX_CODE_TW=3020,DOCX_PAGE_TW=10080;
+function docxNilBorders(){
+  return "<w:tblBorders>"+["top","left","bottom","right","insideH","insideV"].map(function(e){
+    return '<w:'+e+' w:val="nil" w:sz="0" w:space="0" w:color="auto"/>';
+  }).join("")+"</w:tblBorders>";
+}
+function docxCenterPara(runs,spacing){
+  return '<w:p><w:pPr><w:spacing '+spacing+'/><w:jc w:val="center"/></w:pPr>'+runs+"</w:p>";
+}
+function docxCodeCell(n,st){
+  var label="",code="",hint="",qr=null,extras=[];
+  nKids(n).forEach(function(c){
+    if(c.nodeType!==1){if((c.nodeValue||"").trim())extras.push(c);return;}
+    if(dHas(c,"codelabel"))label=dText(c).replace(/\s+/g," ").trim();
+    else if(dHas(c,"code"))code=dText(c).replace(/\s+/g," ").trim();
+    else if(dHas(c,"codehint"))hint=dText(c).replace(/\s+/g," ").trim();
+    else{
+      var img=dFind(c,function(e){return dTag(e)==="SVG"||dTag(e)==="IMG";});
+      if(img&&!qr)qr=img;else extras.push(c);
+    }
+  });
+  if(!qr)qr=dFind(n,function(e){return dTag(e)==="SVG"||dTag(e)==="IMG";});
+  var paras=[];
+  if(label)paras.push(docxCenterPara(wRun(label.toUpperCase(),{sz:18}),'w:before="0" w:after="40"'));
+  if(code)paras.push(docxCenterPara(wRun(code,{b:true,sz:32}),'w:before="0" w:after="80"'));
+  var m=qr&&st&&st.mediaByNode?st.mediaByNode.get(qr):null;
+  if(m){
+    m.cx=m.cy=1600200;   /* 1.75 inches square, whatever the screen rendered */
+    paras.push(docxImagePara(m,st).replace("</w:pPr>",'<w:jc w:val="center"/></w:pPr>'));
+  }else if(qr)fb(st,"qr-noimg");
+  if(hint)paras.push(docxCenterPara(wRun(hint,{sz:17}),'w:before="80" w:after="0"'));
+  if(extras.length){
+    var sub=makeWalker(st);
+    extras.forEach(function(c){sub.walk(c,{});});
+    paras=paras.concat(sub.finish());
+  }
+  if(!paras.length)paras.push("<w:p/>");
+  return paras.map(function(p,ix){
+    return p.indexOf("<w:tbl>")===0?p:docxParaKeep(p,{next:ix<paras.length-1,lines:true,widow:true});
+  }).join("");
+}
+function docxCodeTable(codeNode,headNodes,st){
+  var right='<w:tc><w:tcPr><w:tcW w:w="'+DOCX_CODE_TW+'" w:type="dxa"/>'
+    +'<w:tcMar><w:left w:w="40" w:type="dxa"/><w:right w:w="40" w:type="dxa"/></w:tcMar>'
+    +'<w:vAlign w:val="top"/></w:tcPr>'+docxCodeCell(codeNode,st)+"</w:tc>";
+  var cellMar='<w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="0" w:type="dxa"/>'
+    +'<w:bottom w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar>';
+  if(!headNodes||!headNodes.length)
+    return '<w:tbl><w:tblPr><w:tblW w:w="'+DOCX_CODE_TW+'" w:type="dxa"/><w:jc w:val="right"/>'
+      +docxNilBorders()+'<w:tblLayout w:type="fixed"/>'+cellMar+"</w:tblPr>"
+      +'<w:tblGrid><w:gridCol w:w="'+DOCX_CODE_TW+'"/></w:tblGrid>'
+      +'<w:tr><w:trPr><w:cantSplit/></w:trPr>'+right+"</w:tr></w:tbl>";
+  var sub=makeWalker(st);
+  headNodes.forEach(function(n){sub.walk(n,{});});
+  var left=sub.finish().join("")||"<w:p/>";
+  var textTw=DOCX_PAGE_TW-DOCX_CODE_TW;
+  return '<w:tbl><w:tblPr><w:tblW w:w="'+DOCX_PAGE_TW+'" w:type="dxa"/>'
+    +docxNilBorders()+'<w:tblLayout w:type="fixed"/>'+cellMar+"</w:tblPr>"
+    +'<w:tblGrid><w:gridCol w:w="'+textTw+'"/><w:gridCol w:w="'+DOCX_CODE_TW+'"/></w:tblGrid>'
+    +'<w:tr><w:trPr><w:cantSplit/></w:trPr>'
+    +'<w:tc><w:tcPr><w:tcW w:w="'+textTw+'" w:type="dxa"/>'
+    +'<w:tcMar><w:right w:w="320" w:type="dxa"/></w:tcMar><w:vAlign w:val="top"/></w:tcPr>'
+    +left+"</w:tc>"+right+"</w:tr></w:tbl>";
+}
+'''
+rep('function makeWalker(st){\n', _word_machinery + 'function makeWalker(st){\n', count=1)  # the Word page-break and code-block machinery, ahead of the walker
+# The walker's own seats: a pending heading chain, regions that
+# mark themselves when they close, and rows that never split.
+rep('  var qOpts=[],inKey=false,optIdx=0,pendLetter=null;\n',
+    '  var qOpts=[],inKey=false,optIdx=0,pendLetter=null;\n'
+    '  var headAt=-1,headLast=-1;   /* a heading chain waiting for the block it introduces */\n',
+    count=1)  # heading chain state
+rep('  function pushBlock(xml){flush();out.push(xml);}\n',
+    '  function pushBlock(xml){flush();out.push(xml);}\n'
+    '  function chainStart(){flush();if(headAt<0)headAt=out.length;}\n'
+    '  function closeChain(bs,be){\n'
+    '    if(headAt>=0)docxKeepChain(out,headAt,bs,be,headLast);\n'
+    '    headAt=-1;headLast=-1;\n'
+    '  }\n'
+    '  function region(n,fmt,kind,before){\n'
+    '    /* One kept role (.pq, .solp, the answer block): walk it as\n'
+    '       always, then mark what it emitted, then chain whatever\n'
+    '       heading was waiting to it. Headings inside the region\n'
+    '       (the answer block carries its own) are the region\'s\n'
+    '       business, never the next question\'s. */\n'
+    '    flush();\n'
+    '    var s=out.length,hs=headAt,hl=headLast;headAt=-1;headLast=-1;\n'
+    '    if(before)before();\n'
+    '    nKids(n).forEach(function(c){walk(c,fmt);});\n'
+    '    flush();\n'
+    '    docxKeepRegion(out,s,out.length,kind);\n'
+    '    headAt=-1;headLast=-1;\n'
+    '    if(hs>=0)docxKeepChain(out,hs,s,out.length,hl);\n'
+    '  }\n',
+    count=1)  # chain and region helpers
+# Display mathematics: schema order in the paragraph properties,
+# so the keep properties land ahead of a well-formed rest.
+rep("return '<w:p><w:pPr><w:jc w:val=\"center\"/><w:spacing w:before=\"80\" w:after=\"80\"/></w:pPr>",
+    "return '<w:p><w:pPr><w:spacing w:before=\"80\" w:after=\"80\"/><w:jc w:val=\"center\"/></w:pPr>",
+    count=1)  # math paragraph property order
+# Table rows: cantSplit everywhere, and a header row (the
+# specifications table's thead, any row of th cells) repeated on
+# every page the table reaches.
+rep('    function doRow(tr){\n', '    function doRow(tr,head){\n', count=1)  # row header flag
+rep('      if(cells)rowsXml+="<w:tr>"+cells+"</w:tr>";\n',
+    '      if(cells)rowsXml+="<w:tr><w:trPr><w:cantSplit/>"+(head?"<w:tblHeader/>":"")+"</w:trPr>"+cells+"</w:tr>";\n',
+    count=1)  # cantSplit and repeated header rows
+rep('''    (function scan(n){
+      nKids(n).forEach(function(c){
+        var t=dTag(c);
+        if(t==="TR")doRow(c);
+        else if(t==="TBODY"||t==="THEAD"||t==="TFOOT")scan(c);
+      });
+    })(tbl);
+''',
+    '''    (function scan(n,head){
+      nKids(n).forEach(function(c){
+        var t=dTag(c);
+        if(t==="TR")doRow(c,head||nKids(c).some(function(td){return dTag(td)==="TH";}));
+        else if(t==="THEAD")scan(c,true);
+        else if(t==="TBODY"||t==="TFOOT")scan(c,false);
+      });
+    })(tbl,false);
+''', count=1)  # thead rows are header rows
+# And real column widths, the preview's own: an all-auto table
+# with no grid collapses to its first column in some readers,
+# which the answer record and the specifications table both did
+# in the Dec 11 sample render.
+rep('  function tableXml(tbl){\n    var rowsXml="";\n',
+    '  function tableXml(tbl){\n    var rowsXml="",_tws=docxTableWidths(tbl);\n',
+    count=1)  # measured table widths
+rep('''      var cells="";
+      nKids(tr).forEach(function(td){
+        var t=dTag(td);
+        if(t!=="TD"&&t!=="TH")return;
+        var inner=cellXml(td);
+        if(!inner)inner="<w:p/>";
+        cells+='<w:tc><w:tcPr>'+(dHas(tbl,"mcAnsGrid")?'<w:tcW w:w="1800" w:type="dxa"/>':'<w:tcW w:w="0" w:type="auto"/>')+'</w:tcPr>'+inner+"</w:tc>";
+      });
+''',
+    '''      var cells="",_ci=0;
+      nKids(tr).forEach(function(td){
+        var t=dTag(td);
+        if(t!=="TD"&&t!=="TH")return;
+        var inner=cellXml(td);
+        if(!inner)inner="<w:p/>";
+        var _w=dHas(tbl,"mcAnsGrid")?1800:(_tws[_ci]||1200);_ci++;
+        cells+='<w:tc><w:tcPr><w:tcW w:w="'+_w+'" w:type="dxa"/></w:tcPr>'+inner+"</w:tc>";
+      });
+''', count=1)  # cell widths from the preview
+rep('''    return '<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/>'+_bdr+'</w:tblPr>'+rowsXml+"</w:tbl>";
+''',
+    '''    var _tw=_tws.reduce(function(a,b){return a+b;},0)||10080;
+    return '<w:tbl><w:tblPr><w:tblW w:w="'+_tw+'" w:type="dxa"/>'+_bdr+'<w:tblLayout w:type="autofit"/></w:tblPr><w:tblGrid>'+_tws.map(function(w){return '<w:gridCol w:w="'+w+'"/>';}).join("")+'</w:tblGrid>'+rowsXml+"</w:tbl>";
+''', count=1)  # a grid every reader can honour
+# A working box taller than a page becomes equal bordered
+# segments: one exact-height paragraph that tall cannot split in
+# Word, and a sliver segment would be sillier than equal ones.
+rep('''        var tw=Math.max(240,Math.round(px*15));
+        pushBlock('<w:p><w:pPr><w:pBdr><w:top w:val="single" w:sz="6" w:space="0" w:color="999999"/><w:left w:val="single" w:sz="6" w:space="0" w:color="999999"/><w:bottom w:val="single" w:sz="6" w:space="0" w:color="999999"/><w:right w:val="single" w:sz="6" w:space="0" w:color="999999"/></w:pBdr><w:spacing w:line="'+tw+'" w:lineRule="exact"/></w:pPr></w:p>');
+''',
+    '''        var tw=Math.max(240,Math.round(px*15));
+        var segs=Math.max(1,Math.ceil(tw/12672)),seg=Math.ceil(tw/segs);
+        for(var si=0;si<segs;si++)
+          pushBlock('<w:p><w:pPr><w:pBdr><w:top w:val="single" w:sz="6" w:space="0" w:color="999999"/><w:left w:val="single" w:sz="6" w:space="0" w:color="999999"/><w:bottom w:val="single" w:sz="6" w:space="0" w:color="999999"/><w:right w:val="single" w:sz="6" w:space="0" w:color="999999"/></w:pBdr><w:spacing w:line="'+seg+'" w:lineRule="exact"/></w:pPr></w:p>');
+''', count=1)  # working boxes taller than a page, in segments
+# The answer key starts its own page the print way, by
+# pageBreakBefore on its first paragraph.
+rep('''    if(dHas(n,"keybreak")){
+      inKey=true;
+      pushBlock('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');
+      nKids(n).forEach(function(c){walk(c,fmt);});
+      flush();
+      return;
+    }
+''',
+    '''    if(dHas(n,"keybreak")){
+      flush();
+      inKey=true;headAt=-1;headLast=-1;
+      var ks=out.length;
+      nKids(n).forEach(function(c){walk(c,fmt);});
+      flush();
+      if(ks<out.length&&out[ks].indexOf("<w:p")===0)out[ks]=docxParaKeep(out[ks],{brk:true});
+      else if(ks<out.length)out.splice(ks,0,'<w:p><w:r><w:br w:type="page"/></w:r></w:p>');
+      headAt=-1;headLast=-1;
+      return;
+    }
+''', count=1)  # answer key page break
+# A code block the head-of-paper route did not claim, a table kept
+# whole when it is small enough to promise, headings that start a
+# chain, and the brand line that opens the title block.
+rep('    if(tag==="TABLE"){pushBlock(tableXml(n));return;}\n',
+    '    if(dHas(n,"codebox")){pushBlock(docxCodeTable(n,null,st));return;}\n'
+    '    if(tag==="TABLE"){\n'
+    '      flush();\n'
+    '      var ts=out.length;out.push(tableXml(n));\n'
+    '      out[ts]=docxBlockKeep(out[ts],false,docxEstIn(out[ts])<=4.5);\n'
+    '      closeChain(ts,ts+1);\n'
+    '      return;\n'
+    '    }\n'
+    '    if(dHas(n,"sheetbrand")){\n'
+    '      chainStart();\n'
+    '      nKids(n).forEach(function(c){walk(c,fmt);});\n'
+    '      flush();\n'
+    '      return;\n'
+    '    }\n',
+    count=1)  # stray code block, kept tables, the title block opens
+rep('''    if(tag==="H1"||tag==="H2"){
+      flush();
+      cur={runs:[],ppr:'<w:spacing w:before="'+(tag==="H1"?"0":"240")+'" w:after="160"/>'};
+''',
+    '''    if(tag==="H1"||tag==="H2"){
+      chainStart();headLast=out.length;
+      cur={runs:[],ppr:'<w:keepNext/><w:keepLines/><w:widowControl/><w:spacing w:before="'+(tag==="H1"?"0":"240")+'" w:after="160"/>'};
+''', count=1)  # headings keep with what follows, and chain
+# The kept roles themselves. The question keeps its option
+# recording exactly where it was, inside the region.
+rep('''    if(dHas(n,"pq")){
+      optIdx=0;
+      if(!inKey)qOpts.push(qOptions(n));
+    }
+''',
+    '''    if(dHas(n,"pq")){
+      region(n,fmt,"pq",function(){
+        optIdx=0;
+        if(!inKey)qOpts.push(qOptions(n));
+      });
+      return;
+    }
+    if(dHas(n,"solp")){region(n,fmt,"solp",null);return;}
+    if(dHas(n,"mcAnswerBlock")){region(n,fmt,"block",null);return;}
+''', count=1)  # questions, solutions and the answer block, kept
+# Widow control for every paragraph no role claims.
+rep('<w:pPrDefault><w:pPr><w:spacing w:after="120"',
+    '<w:pPrDefault><w:pPr><w:widowControl/><w:spacing w:after="120"',
+    count=1)  # document widow control
+# The head of the paper: the code block beside the title block.
+# The title block is what the renders put there, the brand, the
+# name line, the h1 and the scope line under it, claimed only
+# when that shape is really present; anything else walks as it
+# always has, with the code block tidy on its own.
+rep('''function docxBodyXml(rootEl,st){
+  st=st||{fb:{}};
+  var w=makeWalker(st);
+  nKids(rootEl).forEach(function(c){w.walk(c,{});});
+  return w.finish().join("");
+}
+''',
+    '''function docxBodyXml(rootEl,st){
+  st=st||{fb:{}};
+  var w=makeWalker(st),kids=nKids(rootEl),i=0;
+  while(i<kids.length&&kids[i].nodeType!==1&&!(kids[i].nodeValue||"").trim())i++;
+  if(i<kids.length&&kids[i].nodeType===1&&dHas(kids[i],"codebox")){
+    var head=[],j=i+1,seenH1=false;
+    for(;j<kids.length&&j<i+10;j++){
+      var n=kids[j];
+      if(n.nodeType!==1){if((n.nodeValue||"").trim())head.push(n);continue;}
+      if(dHas(n,"pq")||dHas(n,"keybreak")||dTag(n)==="H2")break;
+      head.push(n);
+      if(dTag(n)==="H1")seenH1=true;
+      else if(seenH1&&dTag(n)==="P"){j++;break;}
+    }
+    if(seenH1){w.pushBlock(docxCodeTable(kids[i],head,st));i=j;}
+  }
+  for(;i<kids.length;i++)w.walk(kids[i],{});
+  return w.finish().join("");
+}
+''', count=1)  # code block beside the title at the head of the paper
+
+
+
+# ---------- similar example suppression (Jason, Dec 11, 2026) ----------
+# Jason, verbatim: "I think if we can't feed it something we know
+# is close to the actual, we just suppress it." The shape-tag sweep
+# the same day found roughly 1,300 conceptual fixed varsets where
+# every variant is a unique fact, so the old entry-level rule
+# (generators always, varsets with more than one variant) offered
+# a different fact with its answer and called it similar. It also
+# fell back across shapes when no same-shape example turned up,
+# and cycled back to the question itself when nothing differed.
+#
+# The rule is now question-level and evidence-first: the button
+# renders only when a qualifying example has actually been found
+# and cached for that exact question. Qualifying means a
+# different question (canonical form and prompt-plus-figure both
+# differ, so a dual-form question stripped of its choices cannot
+# be handed itself back with the choices restored), the same
+# shape whenever the question carries one, and, for a varset,
+# the same variant: a variant that generates fresh instances is
+# the same question with fresh numbers or context, while a fixed
+# variant has no close example in its set, however many other
+# facts the set holds. The one widening is a shaped varset whose
+# own variant is fixed: another variant carrying the same shape
+# tag is known-close by the tag, so it may serve. Generators keep
+# the sweep's judgement (untagged means one method or a decision
+# whose variety is the point), but a generator that can only deal
+# the question on screen, or a shaped arm with one instance, now
+# suppresses instead of crossing. Entries the sweep proved are
+# starved mixes in generator dress (one drawn graph, a different
+# ask per case, no shape machinery can tell from inside) carry
+# e.noExample in their bank source; local banks may use the same
+# flag. Teacher view gets the same suppression: the button is a
+# claim about closeness, not a student scaffold setting, and the
+# worked solution is always there. The face card and the generic
+# hint stop promising an example on every question.
+#
+# varset therefore records which variant dealt the question and
+# keeps the variant list. _variant rides serialization (resume,
+# Advanced tools) because it is an ordinary question field; a
+# question restored from before this pass has none, so the finder
+# locates its variant by exact canonical match or suppresses.
+# Probing is bounded and cached per question object in a WeakMap,
+# so rendering, revealing after grading, and the click itself all
+# spend the search once, and the example shown is the example
+# that justified the button. "Show another example" renders only
+# when another qualifying example is already in hand.
+_VARSET_OLD = 'function varset(list){var g=function(){var f=pick(list);return f();};g.variantCount=list.length;return g;}'
+_VARSET_NEW = ('function varset(list){var g=function(){var i=Math.floor(Math.random()*list.length);'
+               'var q=list[i]();if(q&&typeof q==="object")q._variant=i;return q;};'
+               'g.variantCount=list.length;g.variants=list;return g;}'
+               ' /* variant index and list kept for similar-example suppression, Dec 11, 2026; see build-shell.py */')
+def _patch_varset(text, where):
+    if text.count(_VARSET_NEW) == 1:
+        return text
+    if text.count(_VARSET_OLD) != 1:
+        raise SystemExit(f"EXAMPLE SUPPRESSION: varset line not found exactly once in {where}")
+    return text.replace(_VARSET_OLD, _VARSET_NEW, 1)
+html = _patch_varset(html, "the built shell")
+
+rep('''function exampleCapable(e){
+  // A worked example only helps when the entry can deal a question that
+  // differs from the one on screen. Generator entries always can; a var
+  // entry can only when its variant set holds more than one variant;
+  // anything else (single-variant sets, CR prompts) would hand the
+  // student their own question back as its own "example", answer and
+  // all, so no example is offered for those.
+  if(!e)return false;
+  if(e.kind==="gen")return true;
+  if(e.kind==="var")return ((e.gen&&e.gen.variantCount)||1)>1;
+  return false;
+}
+function dealExample(i,n,prev){
+  var q=current[i];if(!q||!q._entry)return null;
+  var e=q._entry;
+  var sd=sessionSeed?(sessionSeed+"|example|"+e.id+"|"+n):"";
+  return withSeed(sd,function(){var c=canonQ(q),pc=prev?canonQ(prev):null,t=null,first=null,fallback=null;
+    var key=(q._p&&q._p.shape)||null,cap=key?40:12;
+    for(var k=0;k<cap;k++){var cand=e.gen();cand._entry=e;if(!first)first=cand;var cc=canonQ(cand);if(cc===c||cc===pc)continue;if(!fallback)fallback=cand;if(!key||(cand._p&&cand._p.shape===key)){t=cand;break;}}
+    if(t)return t;
+    if(fallback)return fallback; // no same-shape example turned up: any different instance
+    return first;}); // nothing different turned up: cycle back to the first instance
+}
+''',
+'''var _exCache=(typeof WeakMap==="function")?new WeakMap():null;
+function _exIdentity(q){
+  // Prompt plus figure, beside canonQ: canonQ excludes the figure and
+  // changes spelling when a dual-form question is stripped of its
+  // choices, so identity is what stops the same stem and diagram
+  // coming back as their own example, while a fixed stem over a fresh
+  // diagram still counts as a different question.
+  return String(q&&q.prompt||"").replace(/\\s+/g," ").trim()+" || "+String(q&&q.figure||"");
+}
+function _exFind(q,n,prev){
+  // The one search behind the button, the click, and "another": a
+  // qualifying example or null, never a fallback across shapes,
+  // variants, or back to the question itself (Jason, Dec 11, 2026).
+  var e=q&&q._entry;if(!e||e.noExample||typeof e.gen!=="function")return null;
+  var pc=null;try{pc=prev?canonQ(prev):null;}catch(err){return null;}
+  var cacheKey=n+"|"+(pc||""),bag=null;
+  if(_exCache){bag=_exCache.get(q);if(!bag){bag={};_exCache.set(q,bag);}if(cacheKey in bag)return bag[cacheKey];}
+  var sd=sessionSeed?(sessionSeed+"|example|"+e.id+"|"+n):"";
+  var found=withSeed(sd,function(){
+    var c,ident,pident=prev?_exIdentity(prev):null;
+    try{c=canonQ(q);ident=_exIdentity(q);}catch(err){return null;}
+    var shape=(q._p&&q._p.shape)||null;
+    function ok(cand){
+      if(!cand||typeof cand!=="object"||!cand.prompt)return false;
+      if(shape&&!(cand._p&&cand._p.shape===shape))return false;
+      var cc;try{cc=canonQ(cand);}catch(err){return false;}
+      if(cc===c||cc===pc)return false;
+      var id=_exIdentity(cand);if(id===ident||id===pident)return false;
+      cand._entry=e;return true;
+    }
+    function draw(fn,cap){
+      for(var k=0;k<cap;k++){var cand=null;try{cand=fn();}catch(err){continue;}if(ok(cand))return cand;}
+      return null;
+    }
+    if(e.kind==="var"){
+      var vs=(e.gen&&e.gen.variants)||null;if(!vs||!vs.length)return null;
+      var idx=(typeof q._variant==="number"&&vs[q._variant])?q._variant:null;
+      if(idx===null&&!shape){
+        // Restored from before variants were stamped: locate the
+        // variant by exact canonical match or by prompt skeleton
+        // (numbers collapsed, since a dynamic variant rarely redeals
+        // the exact instance), keeping the first qualifying instance
+        // seen on the way, or suppress.
+        var skel=function(x){return String(x.prompt||"").replace(/<[^>]*>/g," ").replace(/-?\\d[\\d,.]*/g,"#").replace(/\s+/g," ").trim().toLowerCase();};
+        var qskel=skel(q);
+        for(var j=0;j<vs.length;j++){
+          var spare=null,hit=false;
+          for(var k2=0;k2<32;k2++){var c2=null;try{c2=vs[j]();}catch(err){continue;}
+            if(!c2||!c2.prompt)continue;
+            var cc2;try{cc2=canonQ(c2);}catch(err){continue;}
+            if((cc2===c&&_exIdentity(c2)===ident)||skel(c2)===qskel){hit=true;if(cc2!==c&&!spare&&ok(c2))spare=c2;if(spare)break;}
+            else if(!spare&&ok(c2))spare=c2;
+            if(hit&&spare)break;}
+          if(hit){if(spare)spare._variant=j;return spare;}
+        }
+        return null;
+      }
+      if(idx!==null){
+        var t=draw(vs[idx],64);if(t){t._variant=idx;return t;}
+        if(!shape)return null; // a fixed variant has no close example
+      }
+      // Shaped, and the own variant could not serve: the same shape
+      // tag on another variant is known-close by the tag itself.
+      for(var m=0;m<vs.length;m++){if(m===idx)continue;var t2=draw(vs[m],24);if(t2){t2._variant=m;return t2;}}
+      return null;
+    }
+    if(e.kind==="gen")return draw(e.gen,shape?160:64);
+    return null;
+  });
+  if(bag)bag[cacheKey]=found;
+  return found;
+}
+function exampleCapable(e,q){
+  // Question-level, not entry-level: true only when a qualifying
+  // similar example has actually been found for this question.
+  // Callers that hold only the entry get the question on screen for
+  // that entry, which is the question the button would sit under.
+  if(!e||e.noExample)return false;
+  if(!q&&typeof current!=="undefined"&&current)q=current.filter(function(x){return x&&x._entry===e;})[0]||null;
+  if(!q)return false;
+  return !!_exFind(q,0,null);
+}
+function dealExample(i,n,prev){
+  var q=current[i];if(!q||!q._entry)return null;
+  return _exFind(q,n,prev);
+}
+''', count=1)  # similar example: qualifying example in hand, or no button
+rep('function exAllowedQ(q){return exampleCapable(q&&q._entry)&&!exSuppressed()&&!exDeferred();}',
+    'function exAllowedQ(q){return exampleCapable(q&&q._entry,q)&&!exSuppressed()&&!exDeferred();}', count=1)
+rep('    if(!exampleCapable(q._entry))return;',
+    '    if(!exampleCapable(q._entry,q))return;', count=1)
+# "Show another example" only when another is already in hand, and a
+# restored example from before suppression does not render under a
+# question that no longer qualifies.
+rep('''function renderExample(i,exq){
+  var box=$("ex"+i);if(!box)return;''',
+'''function renderExample(i,exq){
+  var box=$("ex"+i);if(!box)return;
+  var q0=current[i];if(!q0||!exampleCapable(q0._entry,q0))return;''', count=1)
+rep('''  h+='<p><button type="button" class="alt" data-exanother="'+i+'">'+L9("Show another example","Voir un autre exemple")+'</button></p>';''',
+'''  if(dealExample(i,(+(box.dataset.exn||0))+1,exq))h+='<p><button type="button" class="alt" data-exanother="'+i+'">'+L9("Show another example","Voir un autre exemple")+'</button></p>';''', count=1)
+# The generic hint must not point at a button that is not there:
+# suppressed by closeness, by a teacher link, or deferred to grading.
+rep('(exSuppressed()?L9("Work out the first step',
+    '(!exAllowedQ(q)?L9("Work out the first step', count=1)
+# The face card promises what is true: a full solution always, a
+# similar example where a close one exists.
+rep('d=FR9?(n+" questions de pratique, "+chk+", avec un indice, un exemple travaillé et une solution détaillée complète pour chaque question."):(n+" practice questions, "+chk+". Every question has "+(window.__COURSE&&window.__COURSE.hints?"a hint, ":"")+"a worked example and a full worked solution.");',
+    'd=FR9?(n+" questions de pratique, "+chk+". Chaque question a un indice et une solution détaillée complète, et un exemple similaire quand il en existe un de vraiment semblable."):(n+" practice questions, "+chk+". Every question has "+(window.__COURSE&&window.__COURSE.hints?"a hint and ":"")+"a full worked solution, and a similar example where a truly similar one exists.");', count=1)
+
+
 # ---------- em dash sweep (Jason's global rule: no em dashes anywhere) ----------
 # The chassis carries six UI strings with a \u2014 escape; convert them in the
 # built shell so the unified app ships clean. Label separators become colons,
@@ -7278,5 +8206,6 @@ else:
 _ph = _patch_tri_rot(_ph, "play.html")
 _ph = _drop_two_tri(_ph, "play.html")
 _ph = _drop_transversal(_ph, "play.html")
+_ph = _patch_varset(_ph, "play.html")  # variant stamp rides play too, Dec 11, 2026
 _play.write_text(_ph, encoding="utf-8")
 print(f"synced figkit into {_play} ({len(_figkit)} chars)")

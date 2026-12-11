@@ -4,9 +4,9 @@
    - ?course=math-2202: Math 2202 title and header, eight unit
      checkboxes with the standalone's names, the single "All
      units" preset (Mid and Final hidden: this course has no
-     such presets), the All pool at 255, the face card listing
+     such presets), the All pool at 192 (Nov 20, 2026, bimodal landing; 257 bank entries, the pool line excluding prior-knowledge entries under the default view), the face card listing
      all eight units in the standalone's wording and promising
-     "a hint, a worked example and a full worked solution", and
+     "a hint and a full worked solution, plus a similar example where one truly exists", and
      reference panels for Units 2, 3, 6 and 7 only.
    - A practice set renders a Hint button on every question and
      the staged reveal works (first click the strategy hint,
@@ -51,8 +51,9 @@ const FACE_SCOPE = "Unit 1: Drawing and Design; Unit 2: Surface Area; Unit 3: Vo
   ok(d.title === "Math 2202 Review: Practice Question Bank", "course: page title, saw " + d.title);
   ok(d.querySelector("#app h1").textContent === "Math 2202 Review", "course: header, saw " + d.querySelector("#app h1").textContent);
   ok(ev(r.dom, "window.__NOCOURSE === true") === false, "course: picker flag off (an unlisted course still boots by direct link)");
-  ok(ev(r.dom, "BANK.length") === 255, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
-  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 64, "course: CR_MARKS wired from the bank module");
+  ok(ev(r.dom, "BANK.length") === 257, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
+/* Pin update, November 20, 2026 (reverse bimodal registration, Level 2): census pins updated to the bank after the registration of the 159 strippable entries (114 class a, 45 class b, 340 marks) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathematics 2202: CR manifest 223 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 223, "course: CR_MARKS wired from the bank module");
   ok(ev(r.dom, "BANK.every(function(e){return !!e.hint1 && !!e.hint2;})") === true, "course: every bank entry carries both hint stages in the shell");
   const labels = Array.prototype.slice.call(d.querySelectorAll("#unitGrid label")).map(l => l.textContent);
   ok(labels.length === 8, "course: eight unit checkboxes, saw " + labels.length);
@@ -62,13 +63,14 @@ const FACE_SCOPE = "Unit 1: Drawing and Design; Unit 2: Surface Area; Unit 3: Vo
   ok(d.getElementById("presetAll").textContent === "All units", "course: All preset label, saw " + d.getElementById("presetAll").textContent);
   ok(d.getElementById("presetMid").style.display === "none", "course: Mid preset button hidden (Math 2202 has no mid preset)");
   ok(d.getElementById("presetFinal").style.display === "none", "course: Final preset button hidden (Math 2202 has no final preset)");
-  ok(ev(r.dom, "settings().mix.join()") === "20,60,20", "course: default level mix is 20/60/20, saw " + ev(r.dom, "settings().mix.join()"));
+  /* Pin update, December 2, 2026: the practice package split the sheet count box into numeric (ncNumIn) and written (ncWrIn) boxes, and moved the practice default level mix from 20/60/20 to 20/70/10. Preset mixes are unchanged and their pins below stand. */
+  ok(ev(r.dom, "settings().mix.join()") === "20,70,10", "course: default level mix is 20/70/10, saw " + ev(r.dom, "settings().mix.join()"));
   ev(r.dom, "document.getElementById('presetAll').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("255 question templates"), "course: pool after All preset is the whole bank, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("192 question templates"), "course: pool after All preset is the whole bank, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ev(r.dom, "refreshFace()");
   ok(d.getElementById("faceScope").textContent === FACE_SCOPE,
      "course: face scope lists all eight units in the standalone's wording, saw: " + d.getElementById("faceScope").textContent);
-  ok(d.getElementById("faceDesc").textContent.includes("a hint, a worked example and a full worked solution."),
+  ok(d.getElementById("faceDesc").textContent.includes("a hint and a full worked solution, and a similar example where a truly similar one exists."),
      "course: face card promises the hint, saw: " + d.getElementById("faceDesc").textContent);
   ok(ev(r.dom, "Object.keys(REF_HTML).length") === 4, "course: per-unit reference panels for Units 2, 3, 6 and 7 only, saw " + ev(r.dom, "Object.keys(REF_HTML).length"));
   ok(ev(r.dom, "refPanelsHtml([2])").includes("Formulas and facts for Unit 2: Surface Area") && ev(r.dom, "refPanelsHtml([2])").includes("Surface area, from the course formula sheet"),
@@ -76,7 +78,7 @@ const FACE_SCOPE = "Unit 1: Drawing and Design; Unit 2: Surface Area; Unit 3: Vo
   ok(ev(r.dom, "refPanelsHtml([1])") === "", "course: a Unit 1 selection shows no reference panel (no unit panel, no always-on panel)");
   ok(d.getElementById("advToolsBtn") && !d.getElementById("advToolsBtn").hidden, "course (student): Advanced tools button visible beside Copy link at the builder's foot");
   ok(!d.getElementById("advBox") && !d.getElementById("lv1") && !d.getElementById("timerChk"), "course (student): no Advanced options section or level/timer inputs in the builder");
-  ok(d.getElementById("mcCountIn") === null, "course (student): teacher-gated controls removed by tGateStudentUI");
+  ok(d.getElementById("mcCountIn") !== null && d.getElementById("ncNumIn") !== null && d.getElementById("ncWrIn") !== null && d.getElementById("lv1") === null, "course (student): sheet count boxes stay for everyone (Nov 25, 2026; split boxes Dec 2, 2026) while the level mix stays teacher-gated by tGateStudentUI");
 
   // multi-unit practice test: the standalone's refusal message
   ev(r.dom, "startExam()");
@@ -90,7 +92,7 @@ const FACE_SCOPE = "Unit 1: Drawing and Design; Unit 2: Surface Area; Unit 3: Vo
   d = r.dom.window.document;
   ev(r.dom, "startExam()");
   const examText = d.getElementById("session").textContent || "";
-  ok(examText.includes("Math 2202: Practice Unit Test"), "exam: single-unit paper renders with its title, saw: " + examText.slice(0, 90));
+  ok(examText.includes("Math 2202: Practice Test"), "exam: single-unit paper renders with its title, saw: " + examText.slice(0, 90));
   ok(examText.includes("Total marks: 18"), "exam: the paper totals 18 marks, saw: " + examText.slice(0, 200));
   ok(examText.includes("Section B"), "exam: the paper carries a constructed-response section");
   ok(r.errors.length === 0, "exam: no page errors" + (r.errors.length ? " | " + r.errors.slice(0, 3).join(" ;; ") : ""));
@@ -145,7 +147,8 @@ const FACE_SCOPE = "Unit 1: Drawing and Design; Unit 2: Surface Area; Unit 3: Vo
   const logo = d.querySelector("#coursePicker img.pklogo");
   ok(!!logo && logo.getAttribute("src") === "cdli-logo.svg" && logo.getAttribute("alt") === "CDLI", "picker: the CDLI logo sits at the head of the page");
   const faqHeads = Array.prototype.slice.call(d.querySelectorAll(".pkfaq summary")).map(x => x.textContent);
-  ok(faqHeads.join() === ["What are the Review Apps?", "Who are they for?", "When should I use them?", "Where can I use them?", "Why does practice work?", "How should I practise?"].join(), "picker: the About card carries the five Ws plus How, saw " + faqHeads.join(" | "));
+  /* Pin update, November 25, 2026 (level basis labels): the About card gained a seventh entry, "How are questions levelled?", carrying the three level definitions and the four boundary tests from the adopted criteria card; the expected list below follows. */
+  ok(faqHeads.join() === ["What are the Review Apps?", "Who are they for?", "When should I use them?", "Where can I use them?", "Why does practice work?", "How should I practise?", "How are questions levelled?"].join(), "picker: the About card carries the five Ws plus How and the levelling entry, saw " + faqHeads.join(" | "));
   ok((d.querySelector("#coursePicker .card h2") || { textContent: "" }).textContent === "Choose your course", "picker: the courses card heads Choose your course");
   ok(r.errors.length === 0, "picker: no page errors" + (r.errors.length ? " | " + r.errors.slice(0, 3).join(" ;; ") : ""));
   r.dom.window.close();

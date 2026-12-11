@@ -20,7 +20,7 @@
      added entries), face scopes "Mid-course review:
      Units 1 to 4" and "End-of-course review: Units 5 to 8"
      (refreshFace, lines 5698 to 5699), the face card promising
-     "a hint, a worked example and a full worked solution", and
+     "a hint and a full worked solution, plus a similar example where one truly exists", and
      reference panels for all eight units (REF_HTML, line 5680).
    - Mid and final practice exams render at 35 marks through
      the app's own exam path, with no short-paper heads-up (the
@@ -137,7 +137,7 @@ function checkFeedback(dom, d, tag) {
   ev(r.dom, "refreshFace()");
   ok(d.getElementById("faceScope").textContent === "Mid-course review: Units 1 to 4",
      "course: face scope for the mid selection matches the standalone, saw: " + d.getElementById("faceScope").textContent);
-  ok(d.getElementById("faceDesc").textContent.includes("a hint, a worked example and a full worked solution."),
+  ok(d.getElementById("faceDesc").textContent.includes("a hint and a full worked solution, and a similar example where a truly similar one exists."),
      "course: face card promises the hint, saw: " + d.getElementById("faceDesc").textContent);
   ev(r.dom, "document.getElementById('presetFinal').click()");
   /* Pin update, November 26, 2026 (D4, Jason's ruling): u8-irregular-angle-num

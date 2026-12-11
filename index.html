@@ -3064,7 +3064,7 @@ function mcq(prompt,correct,distractors,solution,params){
 }
 function numq(prompt,answer,tol,solution,params){return {prompt:prompt,type:"num",answer:answer,tol:tol,solution:solution,_p:params||{}};}
 function textq(prompt,answers,solution,params){return {prompt:prompt,type:"text",answers:answers.map(function(a){return a.toLowerCase();}),solution:solution,_p:params||{}};}
-function varset(list){var g=function(){var f=pick(list);return f();};g.variantCount=list.length;return g;}
+function varset(list){var g=function(){var i=Math.floor(Math.random()*list.length);var q=list[i]();if(q&&typeof q==="object")q._variant=i;return q;};g.variantCount=list.length;g.variants=list;return g;} /* variant index and list kept for similar-example suppression, Dec 11, 2026; see build-shell.py */
 /* ============ diagram figures (parameterized inline SVG, generated with the question) ============
    A question object may carry q.figure: an SVG string drawn from the SAME values as the
    question text, so the diagram always matches the numbers. Renderers insert it under the
@@ -7071,7 +7071,7 @@ function refreshFace(){
   var d;
   var n=parseInt($("countIn").value,10)||10;
   var chk=$("chkIn").value==="each"?L9("checked as you go","vérifiées au fur et à mesure"):L9("checked all at the end","vérifiées toutes à la fin");
-  d=FR9?(n+" questions de pratique, "+chk+", avec un indice, un exemple travaillé et une solution détaillée complète pour chaque question."):(n+" practice questions, "+chk+". Every question has "+(window.__COURSE&&window.__COURSE.hints?"a hint, ":"")+"a worked example and a full worked solution.");
+  d=FR9?(n+" questions de pratique, "+chk+". Chaque question a un indice et une solution détaillée complète, et un exemple similaire quand il en existe un de vraiment semblable."):(n+" practice questions, "+chk+". Every question has "+(window.__COURSE&&window.__COURSE.hints?"a hint and ":"")+"a full worked solution, and a similar example where a truly similar one exists.");
   if($("seedIn")&&$("seedIn").value.trim())d+=L9(" Your teacher picked these problems, so everyone gets the same set."," Ton enseignant a choisi ces problèmes, alors tout le monde a la même série.");
   $("faceDesc").textContent=d;
 }
@@ -7080,37 +7080,101 @@ function showHint(i){
   var box=$("hint"+i);if(!box)return;
   var stage=+(box.dataset.stage||0);
   var h1=q._entry.hint1||"",h2=q._entry.hint2||"";
-  var first=h1?stepHTML(h1):(exSuppressed()?L9("Work out the first step this kind of question calls for, and try just that step here.","Trouve le premier pas que ce type de question demande, et essaie seulement ce pas ici."):L9("Look at the similar example for this kind of question, then try the same first move here.","Regarde l'exemple similaire pour ce type de question, puis essaie le même premier pas ici."));
+  var first=h1?stepHTML(h1):(!exAllowedQ(q)?L9("Work out the first step this kind of question calls for, and try just that step here.","Trouve le premier pas que ce type de question demande, et essaie seulement ce pas ici."):L9("Look at the similar example for this kind of question, then try the same first move here.","Regarde l'exemple similaire pour ce type de question, puis essaie le même premier pas ici."));
   var last=h2?2:1;
   if(stage>=last){box.hidden=true;box.innerHTML="";box.dataset.stage="0";}
   else if(stage===0){box.innerHTML="<b>"+L9("Hint:","Indice :")+"</b> "+first;box.hidden=false;box.dataset.stage="1";noteHelp(i,"hint");}
   else if(stage===1){box.innerHTML="<b>"+L9("Hint:","Indice :")+"</b> "+first+(h2?("<br><b>"+L9("First step:","Premier pas :")+"</b> "+stepHTML(h2)):"");box.hidden=false;box.dataset.stage="2";noteHelp(i,"hint");}
 }
-function exampleCapable(e){
-  // A worked example only helps when the entry can deal a question that
-  // differs from the one on screen. Generator entries always can; a var
-  // entry can only when its variant set holds more than one variant;
-  // anything else (single-variant sets, CR prompts) would hand the
-  // student their own question back as its own "example", answer and
-  // all, so no example is offered for those.
-  if(!e)return false;
-  if(e.kind==="gen")return true;
-  if(e.kind==="var")return ((e.gen&&e.gen.variantCount)||1)>1;
-  return false;
+var _exCache=(typeof WeakMap==="function")?new WeakMap():null;
+function _exIdentity(q){
+  // Prompt plus figure, beside canonQ: canonQ excludes the figure and
+  // changes spelling when a dual-form question is stripped of its
+  // choices, so identity is what stops the same stem and diagram
+  // coming back as their own example, while a fixed stem over a fresh
+  // diagram still counts as a different question.
+  return String(q&&q.prompt||"").replace(/\s+/g," ").trim()+" || "+String(q&&q.figure||"");
+}
+function _exFind(q,n,prev){
+  // The one search behind the button, the click, and "another": a
+  // qualifying example or null, never a fallback across shapes,
+  // variants, or back to the question itself (Jason, Dec 11, 2026).
+  var e=q&&q._entry;if(!e||e.noExample||typeof e.gen!=="function")return null;
+  var pc=null;try{pc=prev?canonQ(prev):null;}catch(err){return null;}
+  var cacheKey=n+"|"+(pc||""),bag=null;
+  if(_exCache){bag=_exCache.get(q);if(!bag){bag={};_exCache.set(q,bag);}if(cacheKey in bag)return bag[cacheKey];}
+  var sd=sessionSeed?(sessionSeed+"|example|"+e.id+"|"+n):"";
+  var found=withSeed(sd,function(){
+    var c,ident,pident=prev?_exIdentity(prev):null;
+    try{c=canonQ(q);ident=_exIdentity(q);}catch(err){return null;}
+    var shape=(q._p&&q._p.shape)||null;
+    function ok(cand){
+      if(!cand||typeof cand!=="object"||!cand.prompt)return false;
+      if(shape&&!(cand._p&&cand._p.shape===shape))return false;
+      var cc;try{cc=canonQ(cand);}catch(err){return false;}
+      if(cc===c||cc===pc)return false;
+      var id=_exIdentity(cand);if(id===ident||id===pident)return false;
+      cand._entry=e;return true;
+    }
+    function draw(fn,cap){
+      for(var k=0;k<cap;k++){var cand=null;try{cand=fn();}catch(err){continue;}if(ok(cand))return cand;}
+      return null;
+    }
+    if(e.kind==="var"){
+      var vs=(e.gen&&e.gen.variants)||null;if(!vs||!vs.length)return null;
+      var idx=(typeof q._variant==="number"&&vs[q._variant])?q._variant:null;
+      if(idx===null&&!shape){
+        // Restored from before variants were stamped: locate the
+        // variant by exact canonical match or by prompt skeleton
+        // (numbers collapsed, since a dynamic variant rarely redeals
+        // the exact instance), keeping the first qualifying instance
+        // seen on the way, or suppress.
+        var skel=function(x){return String(x.prompt||"").replace(/<[^>]*>/g," ").replace(/-?\d[\d,.]*/g,"#").replace(/\s+/g," ").trim().toLowerCase();};
+        var qskel=skel(q);
+        for(var j=0;j<vs.length;j++){
+          var spare=null,hit=false;
+          for(var k2=0;k2<32;k2++){var c2=null;try{c2=vs[j]();}catch(err){continue;}
+            if(!c2||!c2.prompt)continue;
+            var cc2;try{cc2=canonQ(c2);}catch(err){continue;}
+            if((cc2===c&&_exIdentity(c2)===ident)||skel(c2)===qskel){hit=true;if(cc2!==c&&!spare&&ok(c2))spare=c2;if(spare)break;}
+            else if(!spare&&ok(c2))spare=c2;
+            if(hit&&spare)break;}
+          if(hit){if(spare)spare._variant=j;return spare;}
+        }
+        return null;
+      }
+      if(idx!==null){
+        var t=draw(vs[idx],64);if(t){t._variant=idx;return t;}
+        if(!shape)return null; // a fixed variant has no close example
+      }
+      // Shaped, and the own variant could not serve: the same shape
+      // tag on another variant is known-close by the tag itself.
+      for(var m=0;m<vs.length;m++){if(m===idx)continue;var t2=draw(vs[m],24);if(t2){t2._variant=m;return t2;}}
+      return null;
+    }
+    if(e.kind==="gen")return draw(e.gen,shape?160:64);
+    return null;
+  });
+  if(bag)bag[cacheKey]=found;
+  return found;
+}
+function exampleCapable(e,q){
+  // Question-level, not entry-level: true only when a qualifying
+  // similar example has actually been found for this question.
+  // Callers that hold only the entry get the question on screen for
+  // that entry, which is the question the button would sit under.
+  if(!e||e.noExample)return false;
+  if(!q&&typeof current!=="undefined"&&current)q=current.filter(function(x){return x&&x._entry===e;})[0]||null;
+  if(!q)return false;
+  return !!_exFind(q,0,null);
 }
 function dealExample(i,n,prev){
   var q=current[i];if(!q||!q._entry)return null;
-  var e=q._entry;
-  var sd=sessionSeed?(sessionSeed+"|example|"+e.id+"|"+n):"";
-  return withSeed(sd,function(){var c=canonQ(q),pc=prev?canonQ(prev):null,t=null,first=null,fallback=null;
-    var key=(q._p&&q._p.shape)||null,cap=key?40:12;
-    for(var k=0;k<cap;k++){var cand=e.gen();cand._entry=e;if(!first)first=cand;var cc=canonQ(cand);if(cc===c||cc===pc)continue;if(!fallback)fallback=cand;if(!key||(cand._p&&cand._p.shape===key)){t=cand;break;}}
-    if(t)return t;
-    if(fallback)return fallback; // no same-shape example turned up: any different instance
-    return first;}); // nothing different turned up: cycle back to the first instance
+  return _exFind(q,n,prev);
 }
 function renderExample(i,exq){
   var box=$("ex"+i);if(!box)return;
+  var q0=current[i];if(!q0||!exampleCapable(q0._entry,q0))return;
   box._exq=exq;
   var h='<b>'+L9("Similar example","Exemple similaire")+'</b> '+L9("(same skill, different numbers; not scored)","(même habileté, nombres différents; non noté)")+'<div class="prompt">'+stepHTML(exq.prompt)+"</div>";
   if(exq.figure)h+='<div class="fig">'+exq.figure+"</div>";
@@ -7118,7 +7182,7 @@ function renderExample(i,exq){
   else if(exq.type==="num"){h+="<p>"+L9("Answer: ","Réponse : ")+"<b>"+fmtAns(exq.answer)+"</b></p>";}
   else{h+="<p>"+L9("Answer: ","Réponse : ")+"<b>"+esc(exq.answers[0])+"</b></p>";}
   h+='<div class="sol show"><b>'+L9("Worked Example Solution:","Solution de l'exemple travaillé :")+'</b> '+stepHTML(exq.solution)+"</div>";
-  h+='<p><button type="button" class="alt" data-exanother="'+i+'">'+L9("Show another example","Voir un autre exemple")+'</button></p>';
+  if(dealExample(i,(+(box.dataset.exn||0))+1,exq))h+='<p><button type="button" class="alt" data-exanother="'+i+'">'+L9("Show another example","Voir un autre exemple")+'</button></p>';
   box.innerHTML=h;box.hidden=false;typesetMath(box);
   Array.prototype.forEach.call(box.querySelectorAll("[data-exanother]"),function(b){b.addEventListener("click",function(){anotherExample(i);});});
 }
@@ -7968,6 +8032,100 @@ function tSeedCodeTaken(code,query){
   if(_sheetCodesCache&&_sheetCodesCache[code])return _sheetCodesCache[code]!==query;
   return false;
 }
+/* ---- the opened code survives the teacher link (Dec 11, 2026) ----
+   Jason's report, proven against the registry the same day: one
+   set opened by code, then taken through "Teacher: print or edit
+   this set", was minted a fresh code on every visit (three codes,
+   byte-identical registry queries), because the teacher page is a
+   fresh page and this print path, older than the opened-code reuse
+   the share and copy flows gained on Dec 1, never asked whether
+   the set already had a code. The teacher link now carries the
+   code the set was opened under as ocode, and no expected set
+   value has to ride beside it: for a set-valued address the set
+   parameter already in the address IS the expected value, exact
+   and stable, so the comparison is the current set value string
+   against that string, no new fingerprint. The salt must match
+   too, which is what tells an edited arrival set (same salt, new
+   tokens) from a fresh set made later on the same page (new salt:
+   the opened code is simply not this set's business, and no note
+   claims the set changed). A seed-alias address carries no set
+   value to compare, so its baseline is the set value of the first
+   render on the teacher page, which is the set the seed address
+   deterministically redraws, rendered before the teacher can
+   touch a control; the salt rule then works the same way.
+   Trust, plainly: ocode is only ever written by the teacher bar
+   on a code-arrived student page, so it names a student front-door
+   code, never a teacher code (a page opened under a teacher code
+   gets no ocode, and its paper mints a student code exactly as
+   before). It is displayed only when its shape is a code's, the
+   view and salt agree, the set value still matches, and no
+   registry copy already in hand (the pack registry, or a landed
+   snapshot or sheet fetch) says the code names a different set.
+   A hand-crafted ocode paired with a set it does not name can at
+   worst mislabel the typed code on the crafter's own print: the
+   QR code and the code's link still carry the actual set, codes
+   are public aliases with no privilege behind them, and the mint
+   form is public in any case. When the set really has changed,
+   the first changed render mints exactly one new code (the
+   _printCode cache holds it across re-renders) and
+   tCodeChangeNoteHtml says so in one line on screen, in the
+   teacher chrome beside the panel, never on the student paper:
+   the paper's job is to carry the one code that opens it, and a
+   second, older code printed on it would only send students to
+   the wrong set. A set arrived at by a full QR address knows no
+   code to carry (the address is the set, not its alias), so that
+   path prints as it always has. */
+var _openedPrint=null;
+function tOpenedPrintHere(view,salt){
+  if(_openedPrint)return (_openedPrint.view===view&&_openedPrint.salt===salt)?_openedPrint:null;
+  var p;
+  try{p=new URLSearchParams(window.__QPAYLOAD||location.search);}catch(e){return null;}
+  var code=String(p.get("ocode")||"").toUpperCase();
+  if(!/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(code))return null;
+  var set=p.get("set"),sv=null;
+  if(set){
+    var parts=set.split(":");
+    if(parts.length<3)return null;
+    var want=parts[0].charAt(0)==="s"?"sheet":(parts[0].charAt(0)==="e"?"exam":"");
+    if(want!==view||parts[1]!==salt)return null;
+    sv=set;
+    /* A registry copy already in hand outranks the address: if it
+       says this code names a different set value, the code is not
+       trusted at all. Absence says nothing (the fetches may not
+       have landed, and a fresh code may not be in them yet). */
+    var known=[];
+    try{
+      if(window.PACK_CODES&&window.PACK_CODES[code])known.push(window.PACK_CODES[code].q||window.PACK_CODES[code].set||"");
+      if(_snapshotCodesCache&&_snapshotCodesCache[code])known.push(_snapshotCodesCache[code]);
+      if(_sheetCodesCache&&_sheetCodesCache[code])known.push(_sheetCodesCache[code]);
+    }catch(e){}
+    for(var i=0;i<known.length;i++){
+      if(!known[i])continue;
+      var ks=null;try{ks=new URLSearchParams(known[i]).get("set");}catch(e){}
+      if(ks&&ks!==set)return null;
+    }
+  }else if(p.get("seed")&&p.get("mode")===view){
+    sv=null;   /* seeded: the first render's set value is the baseline */
+  }else return null;
+  _openedPrint={code:code,view:view,salt:salt,sv:sv};
+  return _openedPrint;
+}
+function tCodeChangeNoteHtml(){
+  /* The one on-screen line when an opened set's code legitimately
+     changes (Dec 11, 2026). Chrome, so T9, and rendered by the
+     sheet and exam sessions beside the teacher panel, never
+     inside the paper string: print, PDF, Word and the Google Docs
+     copy all take the paper, so none of them can carry the old
+     code. Silent unless the code on the current paper was minted
+     because the set stopped being the opened set. */
+  if(!_printCode||!_printCode.changedFrom||_printCode.changedFrom===_printCode.code)return "";
+  if(!tMintedCode())return "";
+  var old=_printCode.changedFrom.slice(0,3)+" "+_printCode.changedFrom.slice(3);
+  var now=_printCode.code.slice(0,3)+" "+_printCode.code.slice(3);
+  return '<p class="thinNote" id="tCodeChangeNote" role="status">'+T9(
+    "This set has a new set code, "+now+", because this copy is no longer exactly the set that "+old+" opened. The old code still opens the original set.",
+    "Cet ensemble a un nouveau code, "+now+", car cette copie n'est plus exactement l'ensemble que "+old+" a ouvert. L'ancien code ouvre encore l'ensemble d'origine.")+'</p>';
+}
 function tPrintCodeBlock(view){
   if(view!=="sheet"&&view!=="exam"){
     if(T&&(T.view==="sheet"||T.view==="exam"))view=T.view;else return "";
@@ -8015,21 +8173,36 @@ function tPrintCodeBlock(view){
   }
   var key=view+"|"+salt+"|"+sv;
   if(_printCode&&_printCode.key===key)return _printCode.html;
-  fetchSheetCodes();
-  fetchSnapshotCodes();
   var q=url.split("?")[1]||"";
   if(!q)return "";
-  var code,guard=0,taken;
-  if(seedDerive){
-    code=tCodeForSeed(seedDerive);
-    taken=function(){return tSeedCodeTaken(code,q);};
-    while(taken()&&guard<12){guard++;code=tCodeForSeed(seedDerive+"#"+guard);}
+  /* The opened code, when this is still exactly the opened set
+     (Dec 11, 2026; see tOpenedPrintHere): the paper, the QR code
+     and the file name keep the code the teacher arrived under,
+     with no mint, no registry post and no lookup. A changed set
+     falls through to the one mint below and remembers where it
+     came from, for the on-screen note. Only the teacher context
+     can carry an opened code: the link that writes ocode turns
+     the teacher controls on. */
+  var opened=(T&&T.view===view&&!seedDerive)?tOpenedPrintHere(view,salt):null;
+  if(opened&&opened.sv==null)opened.sv=sv;
+  var reuse=!!(opened&&opened.sv===sv);
+  var code,guard=0,taken=function(){return false;};
+  if(reuse){
+    code=opened.code;
   }else{
-    code=tCodeRandom();
-    taken=function(){return tCodeTaken(code);};
-    while(taken()&&guard<12){code=tCodeRandom();guard++;}
+    fetchSheetCodes();
+    fetchSnapshotCodes();
+    if(seedDerive){
+      code=tCodeForSeed(seedDerive);
+      taken=function(){return tSeedCodeTaken(code,q);};
+      while(taken()&&guard<12){guard++;code=tCodeForSeed(seedDerive+"#"+guard);}
+    }else{
+      code=tCodeRandom();
+      taken=function(){return tCodeTaken(code)||!!(opened&&code===opened.code);};
+      while(taken()&&guard<12){code=tCodeRandom();guard++;}
+    }
+    if(taken())return "";
   }
-  if(taken())return "";
   /* The QR code carries the same set address with a via=qr flag
      and no mode (Nov 18, 2026): scanning it lands on the online
      practice view of the set, because the printed sheet is the
@@ -8062,9 +8235,11 @@ function tPrintCodeBlock(view){
     +'<div class="code"><a href="'+href+'">'+code.slice(0,3)+' '+code.slice(3)+'</a></div>'
     +(qr?('<a href="'+qrHref+'"><span class="qr">'+qr+'</span></a>'):"")
     +'<div class="codehint">'+L9("Type the code on the Review Apps home page, or scan the QR code.","Tapez le code sur la page d'accueil des Review Apps, ou balayez le code QR.")+'</div></div>';
-  _printCode={key:key,code:code,url:url,html:html,view:view,salt:salt};
-  tMintPost(code,q);
-  countEvent("set_code_mint",[analyticsCourse()]);
+  _printCode={key:key,code:code,url:url,html:html,view:view,salt:salt,changedFrom:(!reuse&&opened)?opened.code:""};
+  if(!reuse){
+    tMintPost(code,q);
+    countEvent("set_code_mint",[analyticsCourse()]);
+  }
   return html;
 }
 /* ---- code entry routing: the practice view is the front door
@@ -8116,8 +8291,28 @@ function tCodeTeacherURL(){
   var tmode=p.get("tmode")||"";
   var set=p.get("set");
   if(set){var vt=set.split(":")[0].charAt(0);tmode=(vt==="s")?"sheet":((vt==="e")?"exam":"");}
-  p.delete("via");p.delete("tmode");p.set("teacher","1");
+  p.delete("via");p.delete("tmode");p.delete("ocode");p.set("teacher","1");
   if(tmode)p.set("mode",tmode);else p.delete("mode");
+  /* Carry the code this set was opened under (Dec 11, 2026), so
+     an unchanged set prints under its own code instead of minting
+     a new one per visit; tOpenedPrintHere on the landing page
+     decides whether it may be shown. The code is the one the boot
+     recorded for the set on screen, or, for a seeded arrival the
+     boot records no fingerprint for, the code the arrival itself
+     names. This bar only stands on a code-arrived student page,
+     so the code carried is always a student front-door code. A
+     practice-valued set has no paper to keep a code on, and a
+     full QR address knows no code at all: both links go exactly
+     as they always have. */
+  if(tmode==="sheet"||tmode==="exam"){
+    var code="";
+    try{
+      if(typeof _openedSet!=="undefined"&&_openedSet&&_openedSet.code){if(tSetFingerprint()===_openedSet.fp)code=_openedSet.code;}
+      else if(typeof tOpenedCodeHere==="function")code=tOpenedCodeHere();
+    }catch(e){}
+    code=String(code||"").toUpperCase();
+    if(/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(code))p.set("ocode",code);
+  }
   return location.pathname+"?"+p.toString();
 }
 function tCodeTeacherBar(){
@@ -8137,11 +8332,19 @@ function tCodeTeacherBar(){
        payload, and follows the short code address instead, so
        the print and edit view opens exactly as it does for an
        ordinary set. If minting fails the direct address is
-       followed, as before. */
+       followed, as before. When the address carries the opened
+       code (Dec 11, 2026), no mint is needed at all: the opened
+       code itself keys the session payload, the landing boot
+       reads the teacher address out of the payload before any
+       registry fetch, and if the payload is ever lost the short
+       address simply resolves the original student code, which
+       is the safe door to land on. */
     a.href="#";
     a.addEventListener("click",function(ev){
       ev.preventDefault();
-      var code=tLinkCodeFor(url);
+      var code="";
+      try{code=String(new URLSearchParams(url.split("?")[1]||"").get("ocode")||"").toUpperCase();}catch(e){}
+      if(!/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(code))code=tLinkCodeFor(url);
       if(!code){location.href=url;return;}
       var q=url.split("?")[1]||"";
       try{sessionStorage.setItem("raCodePayload",JSON.stringify({code:code,q:q}));}catch(e){}
@@ -8285,11 +8488,11 @@ function retryModeNoteHtml(){
 function hintsAllowed(){return !!(window.__COURSE&&window.__COURSE.hints)&&!(!TEACHER&&NO_HINT);}
 function exSuppressed(){return !TEACHER&&NO_EX;}
 function exDeferred(){return !TEACHER&&checkMode==="end"&&!endGraded;}
-function exAllowedQ(q){return exampleCapable(q&&q._entry)&&!exSuppressed()&&!exDeferred();}
+function exAllowedQ(q){return exampleCapable(q&&q._entry,q)&&!exSuppressed()&&!exDeferred();}
 function revealExamples(){
   if(!current||exSuppressed())return;
   current.forEach(function(q,i){
-    if(!exampleCapable(q._entry))return;
+    if(!exampleCapable(q._entry,q))return;
     if(document.querySelector('[data-ex="'+i+'"]'))return;
     var solB=document.querySelector('[data-sol="'+i+'"]');if(!solB||!solB.parentNode)return;
     var b=document.createElement("button");
@@ -9094,7 +9297,12 @@ function advSetCapture(){
       P.s=examState.s;P.short=!!ex.short;P.elapsed=Date.now()-(examState.t0||Date.now());
       P.lregTitle=examState.__lregTitle||undefined;P.countsBuilt=examState.countsBuilt||undefined;P.countsNote=examState.countsNote||undefined;
     }
-    if((view==="exam"||view==="sheet")&&T&&T.textEdited){
+    /* Typed changes, finished or still in progress (Dec 11, 2026):
+       the flag alone no longer answers, because entering the
+       editor no longer sets it. tTypedPresent compares the copy
+       against its clean render, so a switch mid-typing carries
+       the typing exactly as the old on-entry flag did. */
+    if((view==="exam"||view==="sheet")&&T&&(typeof tTypedPresent==="function"?tTypedPresent():T.textEdited)){
       var _prev=document.getElementById("sheetPrev");
       if(_prev)P.previewHtml=_prev.innerHTML;
     }
@@ -9660,8 +9868,8 @@ function tExamPanelHtml(){
     return '<li><b>'+(section==="sr"?"A":"B")+(i+1)+".</b> "+T9("Unit ","Unité ")+e.unit+" \u00B7 "+e.indicators.join(", ")+" \u00B7 "+T9("Level ","Niveau ")+e.level+(section==="cr"?(" \u00B7 "+it.marks+T9(" marks"," points")):"")+' <span class="tid">'+e.id+'</span><div class="tbtns"><button type="button" class="alt" data-tnew="'+section+":"+i+'"'+(av.nn?"":" disabled")+'>'+ T9("New numbers","Nouveaux nombres")+'</button><button type="button" class="alt" data-tver="'+section+":"+i+'"'+(av.ver?"":" disabled")+'>'+ T9("Another version","Autre version")+'</button><button type="button" class="alt" data-tswap="'+section+":"+i+'">'+ T9("Replace (random)","Remplacer (au hasard)")+'</button><button type="button" class="alt" data-tpick="'+section+":"+i+'">'+ T9("Pick from bank","Choisir dans la banque")+'</button><button type="button" class="alt" data-trem="'+section+":"+i+'">'+ T9("Remove","Retirer")+'</button></div><div class="tbtns">'+tMoveHtml(section+":"+i,i,section==="sr"?ex.srItems.length:ex.crItems.length)+'</div>'+tQPromptHtml(q,tFlipHtml(section,it,i))+'<span class="hint tqstatus" data-tqstatus="'+section+":"+i+'" role="status"></span></li>';
   }
   return '<div class="tpanel" id="tExamPanel"><b>'+ T9("Teacher tools: edit this paper","Outils de l'enseignant : modifier cette copie")+'</b>'
-   +(window.__LOCAL_COURSE?'<p class="hint">'+ T9("Changes update the assessment, the answer key and the totals at once. These controls and the free text editor (Edit the assessment) are alternatives: once free text editing is on, the question controls and the Brightspace download pause for this assessment, because they work from the question set rather than edited text. Print and Word below always use the assessment exactly as shown.","Les changements mettent à jour l'évaluation, le corrigé et les totaux en même temps. Ces contrôles et l'éditeur de texte libre (Modifier l'évaluation) sont des choix qui s'excluent : une fois la modification en texte libre activée, les contrôles des questions et le téléchargement Brightspace sont en pause pour cette évaluation, car ils travaillent à partir de l'ensemble de questions plutôt que du texte modifié. L'impression et le fichier Word ci-dessous utilisent toujours l'évaluation exactement comme elle est montrée.")+'</p>':'<p class="hint">'+ T9("Changes update the paper, the answer key and the totals at once. These controls and the free text editor (Edit the exam) are alternatives: once free text editing is on, the question controls, set links and the Brightspace download pause for this paper, because they work from the question set rather than edited text. Print, Word and Copy below always use the paper exactly as shown.","Les changements mettent à jour la copie, le corrigé et les totaux en même temps. Ces contrôles et l'éditeur de texte libre (Modifier l'examen) sont des choix qui s'excluent : une fois la modification en texte libre activée, les contrôles des questions, les liens d'ensemble et le téléchargement Brightspace sont en pause pour cette copie, car ils travaillent à partir de l'ensemble de questions plutôt que du texte modifié. L'impression, le fichier Word et la copie ci-dessous utilisent toujours la copie exactement comme elle est montrée.")+'</p>')
-   +'<p class="hint" id="tPanelNote" hidden>'+ T9("Free text editing is on for this paper, so the question controls are paused. Make a new paper to use them again.","La modification en texte libre est activée pour cette copie, alors les contrôles des questions sont en pause. Composez une nouvelle copie pour les utiliser de nouveau.")+'</p>'
+   +tPanelIntroHtml("exam")
+   +'<p class="hint" id="tPanelNote" hidden></p>'
    +(window.__LOCAL_COURSE?'<p class="hint"><label><input type="checkbox" id="tSepAnsChk"'+(mcAnswerSheetOn(examState)?" checked":"")+'> '+T9("Multiple choice answers on an answer sheet at the end of Section A","Réponses aux questions à choix multiple sur une feuille de réponses à la fin de la section A")+'</label></p>':"")
    +'<div><b>'+ T9("Section A: selected response","Section A : réponses choisies")+'</b> <button type="button" class="alt" id="tAddSrBtn">'+ T9("Add question","Ajouter une question")+'</button><button type="button" class="alt" id="tAddSrBankBtn">'+ T9("Add from bank","Ajouter depuis la banque")+'</button></div>'
    +'<ol class="tlist">'+ex.srItems.map(function(it,i){return row("sr",it,i);}).join("")+"</ol>"
@@ -9670,11 +9878,150 @@ function tExamPanelHtml(){
    +'<div>'+(window.__LOCAL_COURSE?'':'<button type="button" class="alt" id="tCopyStudentBtn">'+ T9("Copy link for students","Copier le lien pour les élèves")+'</button><button type="button" class="alt" id="tCopyTeacherBtn">'+ T9("Copy teacher link (teacher only)","Copier le lien enseignant (enseignant seulement)")+'</button>')+'<button type="button" class="alt" id="tBsBtn">'+ T9("Download for Brightspace","Télécharger pour Brightspace")+'</button>'+tBsVarsHtml("tBsVarSel",examState)+tShufSelHtml()+tScafSelHtml()+' <span class="hint" id="tExamStatus" role="status"></span></div>'
    +'<div id="tPicker" hidden></div></div>';
 }
-function tPanelPause(panelId){
+/* ---- the free text lock: right trigger, and an exit (Dec 11, 2026) ----
+   Three states, one panel. Typing in progress: the panel is
+   paused so no question control can re-render the paper out from
+   under the teacher's typing, and the note says exactly that.
+   Done editing with nothing changed: the panel comes straight
+   back, each control to the disabled state it was rendered with
+   (a spent New numbers button stays spent), because the pause
+   records what it found. Done editing with typed changes: the
+   panel stays paused, links and Brightspace with it, because
+   they work from the questions themselves and would leave the
+   typed changes out without saying so, and the note carries the
+   exit. Detection is the clean render: the first time the editor
+   opens on a preview that carries no typed changes, the preview
+   as rendered is kept on the element itself, so a re-render
+   after a question change starts a fresh baseline on its fresh
+   element, typing a change and typing it back out again reads
+   as unchanged, and a dragged answer box (an explicit style
+   height) reads as a change. A preview restored with typed
+   changes already on it (the Advanced tools carry) has no clean
+   baseline to compare against, so it stays locked until the
+   discard, which is the honest answer there. textEdited follows
+   the typing live as well as at Done, and tTypedPresent answers
+   for the carries (the Advanced tools switch, the builder
+   language toggle) even mid-typing, so moving pages can never
+   quietly eat typed work the old on-entry flag used to protect. */
+function tPanelControls(p){
+  var out=Array.prototype.slice.call(p.querySelectorAll("button"));
+  if(window.__LOCAL_COURSE)out=out.concat(Array.prototype.slice.call(p.querySelectorAll("select,input")));
+  return out.filter(function(b){return b.id!=="tDiscardTypedBtn";});
+}
+function tPanelPausedWhat(panelId){
+  /* What is paused, named for the panel actually on screen: the
+     hosted sheet has no Brightspace download, and local panels
+     have no set links. */
+  if(window.__LOCAL_COURSE)return {en:"the question controls and the Brightspace download",fr:"les contrôles des questions et le téléchargement Brightspace"};
+  if(panelId==="tSheetPanel")return {en:"the question controls and the set links",fr:"les contrôles des questions et les liens d'ensemble"};
+  return {en:"the question controls, the set links and the Brightspace download",fr:"les contrôles des questions, les liens d'ensemble et le téléchargement Brightspace"};
+}
+function tTypedDocs(){
+  return window.__LOCAL_COURSE
+    ?{en:"Print or PDF and the Word file",fr:"L'impression ou le PDF et le fichier Word"}
+    :{en:"Print or PDF, the Word file, and Copy for Google Docs",fr:"L'impression ou le PDF, le fichier Word et Copier pour Google Docs"};
+}
+function tPanelPause(panelId,state){
   var p=$(panelId);if(!p)return;
-  Array.prototype.forEach.call(p.querySelectorAll("button"),function(b){b.disabled=true;});
-  if(window.__LOCAL_COURSE)Array.prototype.forEach.call(p.querySelectorAll("select,input"),function(b){b.disabled=true;});
-  var n=$("tPanelNote");if(n)n.hidden=false;
+  tPanelControls(p).forEach(function(b){
+    if(b._tPauseWas===undefined)b._tPauseWas=!!b.disabled;
+    b.disabled=true;
+  });
+  var n=$("tPanelNote");if(!n)return;
+  n.hidden=false;n.innerHTML="";
+  if(state==="typing"){
+    n.textContent=T9("The question controls are paused while you type, so nothing here can overwrite your typing. If you change nothing, Done editing brings them straight back.",
+      "Les contrôles des questions sont en pause pendant que vous tapez, alors rien ici ne peut écraser ce que vous tapez. Si vous ne changez rien, Terminer la modification les ramène tout de suite.");
+    return;
+  }
+  var what=tPanelPausedWhat(panelId),docs=tTypedDocs();
+  n.textContent=T9("You typed changes directly on this copy, so "+what.en+" are paused: they work from the questions themselves, so they would leave your typed changes out. "+docs.en+" use this copy exactly as shown. ",
+    "Vous avez tapé des changements directement sur cette copie, alors "+what.fr+" sont en pause : ils travaillent à partir des questions elles-mêmes, alors ils laisseraient vos changements tapés de côté. "+docs.fr+" utilisent cette copie exactement comme elle est montrée. ");
+  var b=document.createElement("button");
+  b.type="button";b.className="alt";b.id="tDiscardTypedBtn";
+  b.textContent=T9("Discard what I typed and unlock the question controls","Abandonner ce que j'ai tapé et déverrouiller les contrôles des questions");
+  b.addEventListener("click",function(){tDiscardTyped();});
+  n.appendChild(b);
+}
+function tPanelUnpause(panelId){
+  var p=$(panelId);if(!p)return;
+  tPanelControls(p).forEach(function(b){
+    if(b._tPauseWas!==undefined){b.disabled=b._tPauseWas;delete b._tPauseWas;}
+  });
+  var n=$("tPanelNote");if(n){n.hidden=true;n.innerHTML="";}
+}
+function tDiscardTyped(){
+  if(!T||(T.view!=="exam"&&T.view!=="sheet"))return;
+  if(typeof window.confirm==="function"&&!window.confirm(T9(
+    "Discard everything you typed directly on this copy? The questions, their order, and every change you made with the question controls stay exactly as they are.",
+    "Abandonner tout ce que vous avez tapé directement sur cette copie ? Les questions, leur ordre et tous les changements que vous avez faits avec les contrôles des questions restent exactement comme ils sont.")))return;
+  T.textEdited=false;
+  if(T.view==="exam")renderExam();else renderSheet();
+}
+function tTypedPresent(){
+  var prev=document.getElementById("sheetPrev");
+  if(prev&&prev._cleanHtml!=null)return prev.innerHTML!==prev._cleanHtml;
+  if(prev&&prev._editBefore!=null&&prev.innerHTML!==prev._editBefore)return true;
+  return !!(typeof T!=="undefined"&&T&&T.textEdited);
+}
+function tEditBegin(prev,view){
+  if(!T||T.view!==view||!prev)return;
+  if(prev._cleanHtml==null&&!T.textEdited)prev._cleanHtml=prev.innerHTML;
+  if(!prev._tEditWired){
+    prev._tEditWired=true;
+    prev.addEventListener("input",function(){
+      if(T&&prev._cleanHtml!=null)T.textEdited=prev.innerHTML!==prev._cleanHtml;
+    });
+  }
+  tPanelPause(view==="exam"?"tExamPanel":"tSheetPanel","typing");
+}
+function tEditDone(prev){
+  if(!prev)return;
+  var changed=prev._editBefore!=null&&prev.innerHTML!==prev._editBefore;
+  prev._editBefore=null;
+  if(T&&(T.view==="exam"||T.view==="sheet")){
+    if(prev._cleanHtml!=null)T.textEdited=prev.innerHTML!==prev._cleanHtml;
+    else if(changed)T.textEdited=true;
+    var pid=T.view==="exam"?"tExamPanel":"tSheetPanel";
+    if(T.textEdited)tPanelPause(pid,"typed");
+    else{
+      tPanelUnpause(pid);
+      var w=document.getElementById("editDoneWarn");if(w)w.remove();
+    }
+  }
+  if(changed&&(!T||T.textEdited))tEditDoneWarn(prev,true);
+}
+function tPanelIntroHtml(view){
+  var t;
+  if(view==="exam"&&window.__LOCAL_COURSE)t=T9(
+    "Changes update the assessment, the answer key and the totals at once. Make every change here first, and type edits last: opening Edit the assessment pauses nothing, but as soon as typed changes exist, these question controls and the Brightspace download pause, because they work from the questions themselves and would leave your typed changes out. The paused note can discard what you typed and unlock them again. Print or PDF and Word below always use the assessment exactly as shown.",
+    "Les changements mettent à jour l'évaluation, le corrigé et les totaux en même temps. Faites d'abord tous les changements ici, et tapez vos modifications en dernier : ouvrir Modifier l'évaluation ne met rien en pause, mais dès qu'il existe des changements tapés, ces contrôles des questions et le téléchargement Brightspace se mettent en pause, car ils travaillent à partir des questions elles-mêmes et laisseraient vos changements tapés de côté. La note de pause peut abandonner ce que vous avez tapé et les déverrouiller. L'impression ou le PDF et le fichier Word ci-dessous utilisent toujours l'évaluation exactement comme elle est montrée.");
+  else if(view==="exam")t=T9(
+    "Changes update the paper, the answer key and the totals at once. Make every change here first, and type edits last: opening Edit the exam pauses nothing, but as soon as typed changes exist, these question controls, the set links and the Brightspace download pause, because they work from the questions themselves and would leave your typed changes out. The paused note can discard what you typed and unlock them again. Print or PDF, Word and Copy for Google Docs below always use the paper exactly as shown.",
+    "Les changements mettent à jour la copie, le corrigé et les totaux en même temps. Faites d'abord tous les changements ici, et tapez vos modifications en dernier : ouvrir Modifier l'examen ne met rien en pause, mais dès qu'il existe des changements tapés, ces contrôles des questions, les liens d'ensemble et le téléchargement Brightspace se mettent en pause, car ils travaillent à partir des questions elles-mêmes et laisseraient vos changements tapés de côté. La note de pause peut abandonner ce que vous avez tapé et les déverrouiller. L'impression ou le PDF, le fichier Word et Copier pour Google Docs ci-dessous utilisent toujours la copie exactement comme elle est montrée.");
+  else if(window.__LOCAL_COURSE)t=T9(
+    "Changes update the sheet and its answer key at once. Make every change here first, and type edits last: opening Edit the sheet pauses nothing, but as soon as typed changes exist, these question controls and the Brightspace download pause, because they work from the questions themselves and would leave your typed changes out. The paused note can discard what you typed and unlock them again. Print or PDF and Word below always use the sheet exactly as shown.",
+    "Les changements mettent à jour la feuille et son corrigé en même temps. Faites d'abord tous les changements ici, et tapez vos modifications en dernier : ouvrir Modifier la feuille ne met rien en pause, mais dès qu'il existe des changements tapés, ces contrôles des questions et le téléchargement Brightspace se mettent en pause, car ils travaillent à partir des questions elles-mêmes et laisseraient vos changements tapés de côté. La note de pause peut abandonner ce que vous avez tapé et les déverrouiller. L'impression ou le PDF et le fichier Word ci-dessous utilisent toujours la feuille exactement comme elle est montrée.");
+  else t=T9(
+    "Changes update the sheet and its answer key at once. Make every change here first, and type edits last: opening Edit the sheet pauses nothing, but as soon as typed changes exist, these question controls and the set links pause, because they work from the questions themselves and would leave your typed changes out. The paused note can discard what you typed and unlock them again. Print or PDF, Word and Copy for Google Docs below always use the sheet exactly as shown.",
+    "Les changements mettent à jour la feuille et son corrigé en même temps. Faites d'abord tous les changements ici, et tapez vos modifications en dernier : ouvrir Modifier la feuille ne met rien en pause, mais dès qu'il existe des changements tapés, ces contrôles des questions et les liens d'ensemble se mettent en pause, car ils travaillent à partir des questions elles-mêmes et laisseraient vos changements tapés de côté. La note de pause peut abandonner ce que vous avez tapé et les déverrouiller. L'impression ou le PDF, le fichier Word et Copier pour Google Docs ci-dessous utilisent toujours la feuille exactement comme elle est montrée.");
+  return '<p class="hint">'+t+'</p>';
+}
+function tEditHintHtml(view){
+  var t;
+  if(view==="exam"&&window.__LOCAL_COURSE)t=T9(
+    "Editing is on. Type your edits only after you have made every other change. Typed edits change only the documents you make from this copy: print or PDF, and the Word file. They never go into the Brightspace download or a saved, reopened or resumed assessment, and they do not change the bank files, because saving keeps the questions as the bank dealt them. While you type, the question controls are paused so nothing can overwrite your typing. If you change nothing, Done editing brings them straight back. Click any text below and type, delete a question you do not want, or drag the bar at the bottom of a Section B answer box to make that box taller or shorter. Print or download this copy before saving or leaving this page.",
+    "La modification est activée. Tapez vos modifications seulement après avoir fait tous les autres changements. Les modifications tapées changent seulement les documents que vous faites à partir de cette copie : l'impression ou le PDF, et le fichier Word. Elles ne vont jamais dans le téléchargement Brightspace ni dans une évaluation enregistrée, rouverte ou reprise, et elles ne changent pas les fichiers de banque, car l'enregistrement garde les questions telles que la banque les a distribuées. Pendant que vous tapez, les contrôles des questions sont en pause, alors rien ne peut écraser ce que vous tapez. Si vous ne changez rien, Terminer la modification les ramène tout de suite. Cliquez sur n'importe quel texte ci-dessous et tapez, supprimez une question que vous ne voulez pas, ou glissez la barre au bas d'une case de réponse de la section B pour rendre cette case plus haute ou plus courte. Imprimez ou téléchargez cette copie avant d'enregistrer ou de quitter cette page.");
+  else if(view==="exam")t=T9(
+    "Editing is on. Type your edits only after you have made every other change. Typed edits change only the documents you make from this copy: print or PDF, the Word file, and Copy for Google Docs. They never go into set codes, links, the Brightspace download, or a reopened or resumed set, and they do not change the question bank. While you type, the question controls are paused so nothing can overwrite your typing. If you change nothing, Done editing brings them straight back. Click any text below and type, delete a question you do not want, or drag the bar at the bottom of a Section B answer box to make that box taller or shorter. Print, copy or download this copy before leaving this page.",
+    "La modification est activée. Tapez vos modifications seulement après avoir fait tous les autres changements. Les modifications tapées changent seulement les documents que vous faites à partir de cette copie : l'impression ou le PDF, le fichier Word et Copier pour Google Docs. Elles ne vont jamais dans les codes d'ensemble, les liens, le téléchargement Brightspace, ni dans un ensemble rouvert ou repris, et elles ne changent pas la banque de questions. Pendant que vous tapez, les contrôles des questions sont en pause, alors rien ne peut écraser ce que vous tapez. Si vous ne changez rien, Terminer la modification les ramène tout de suite. Cliquez sur n'importe quel texte ci-dessous et tapez, supprimez une question que vous ne voulez pas, ou glissez la barre au bas d'une case de réponse de la section B pour rendre cette case plus haute ou plus courte. Imprimez, copiez ou téléchargez cette copie avant de quitter cette page.");
+  else if(window.__LOCAL_COURSE)t=T9(
+    "Editing is on. Type your edits only after you have made every other change. Typed edits change only the documents you make from this copy: print or PDF, and the Word file. They never go into the Brightspace download or a saved or reopened sheet, and they do not change the bank files, because saving keeps the questions as the bank dealt them. While you type, the question controls are paused so nothing can overwrite your typing. If you change nothing, Done editing brings them straight back. Click any text below and type, delete a question you do not want, or drag the bar at the bottom of an answer box to make that box taller or shorter. Print or download this copy before saving or leaving this page. Most math is regular text and can be changed directly; typeset expressions are rendered, so if you need different numbers in one of those, use the question controls instead, before typing.",
+    "La modification est activée. Tapez vos modifications seulement après avoir fait tous les autres changements. Les modifications tapées changent seulement les documents que vous faites à partir de cette copie : l'impression ou le PDF, et le fichier Word. Elles ne vont jamais dans le téléchargement Brightspace ni dans une feuille enregistrée ou rouverte, et elles ne changent pas les fichiers de banque, car l'enregistrement garde les questions telles que la banque les a distribuées. Pendant que vous tapez, les contrôles des questions sont en pause, alors rien ne peut écraser ce que vous tapez. Si vous ne changez rien, Terminer la modification les ramène tout de suite. Cliquez sur n'importe quel texte ci-dessous et tapez, supprimez une question que vous ne voulez pas, ou glissez la barre au bas d'une case de réponse pour rendre cette case plus haute ou plus courte. Imprimez ou téléchargez cette copie avant d'enregistrer ou de quitter cette page. La plupart des mathématiques sont du texte ordinaire et peuvent être changées directement; les expressions composées sont rendues, alors si vous avez besoin d'autres nombres dans l'une d'elles, utilisez les contrôles des questions à la place, avant de taper.");
+  else t=T9(
+    "Editing is on. Type your edits only after you have made every other change. Typed edits change only the documents you make from this copy: print or PDF, the Word file, and Copy for Google Docs. They never go into set codes, links, or a reopened sheet, and they do not change the question bank. While you type, the question controls are paused so nothing can overwrite your typing. If you change nothing, Done editing brings them straight back. Click any text below and type, delete a question you do not want, or drag the bar at the bottom of an answer box to make that box taller or shorter. Print, copy or download this copy before leaving this page. Most math is regular text and can be changed directly; typeset expressions are rendered, so if you need different numbers in one of those, use the question controls instead, before typing.",
+    "La modification est activée. Tapez vos modifications seulement après avoir fait tous les autres changements. Les modifications tapées changent seulement les documents que vous faites à partir de cette copie : l'impression ou le PDF, le fichier Word et Copier pour Google Docs. Elles ne vont jamais dans les codes d'ensemble, les liens, ni dans une feuille rouverte, et elles ne changent pas la banque de questions. Pendant que vous tapez, les contrôles des questions sont en pause, alors rien ne peut écraser ce que vous tapez. Si vous ne changez rien, Terminer la modification les ramène tout de suite. Cliquez sur n'importe quel texte ci-dessous et tapez, supprimez une question que vous ne voulez pas, ou glissez la barre au bas d'une case de réponse pour rendre cette case plus haute ou plus courte. Imprimez, copiez ou téléchargez cette copie avant de quitter cette page. La plupart des mathématiques sont du texte ordinaire et peuvent être changées directement; les expressions composées sont rendues, alors si vous avez besoin d'autres nombres dans l'une d'elles, utilisez les contrôles des questions à la place, avant de taper.");
+  return '<p class="hint" id="editHint" hidden>'+t+'</p>';
 }
 function tWireExam(){
   if(!TEACHER||!T||T.view!=="exam")return;
@@ -9781,8 +10128,8 @@ function tSheetPanelHtml(){
   function row(q,i){var e=q._entry;var av=tBtnAvail(e,q);
     return '<li><b>'+(i+1)+'.</b> '+(q.type==="mc"?T9("Multiple choice","Choix multiple"):T9("Constructed response","Réponse construite"))+" \u00B7 "+T9("Unit ","Unité ")+e.unit+" \u00B7 "+e.indicators.join(", ")+" \u00B7 "+T9("Level ","Niveau ")+e.level+' <span class="tid">'+e.id+'</span><div class="tbtns"><button type="button" class="alt" data-tnew="'+i+'"'+(av.nn?"":" disabled")+'>'+ T9("New numbers","Nouveaux nombres")+'</button><button type="button" class="alt" data-tver="'+i+'"'+(av.ver?"":" disabled")+'>'+ T9("Another version","Autre version")+'</button><button type="button" class="alt" data-tswap="'+i+'">'+ T9("Replace (random)","Remplacer (au hasard)")+'</button><button type="button" class="alt" data-tpick="'+i+'">'+ T9("Pick from bank","Choisir dans la banque")+'</button><button type="button" class="alt" data-trem="'+i+'">'+ T9("Remove","Retirer")+'</button></div><div class="tbtns">'+tMoveHtml(i,i,sheetState.items.length)+'</div>'+tQPromptHtml(q)+'<span class="hint tqstatus" data-tqstatus="'+i+'" role="status"></span></li>';}
   return '<div class="tpanel" id="tSheetPanel"><b>'+ T9("Teacher tools: edit this sheet","Outils de l'enseignant : modifier cette feuille")+'</b>'
-   +(window.__LOCAL_COURSE?'<p class="hint">'+ T9("Changes update the sheet and its answer key at once. These controls and the free text editor (Edit the sheet) are alternatives: once free text editing is on, the question controls pause for this sheet, because they work from the question set rather than edited text. Print and Word below always use the sheet exactly as shown.","Les changements mettent à jour la feuille et son corrigé en même temps. Ces contrôles et l'éditeur de texte libre (Modifier la feuille) sont des choix qui s'excluent : une fois la modification en texte libre activée, les contrôles des questions sont en pause pour cette feuille, car ils travaillent à partir de l'ensemble de questions plutôt que du texte modifié. L'impression et le fichier Word ci-dessous utilisent toujours la feuille exactement comme elle est montrée.")+'</p>':'<p class="hint">'+ T9("Changes update the sheet and its answer key at once. These controls and the free text editor (Edit the sheet) are alternatives: once free text editing is on, the question controls and set links pause for this sheet, because they work from the question set rather than edited text. Print, Word and Copy below always use the sheet exactly as shown.","Les changements mettent à jour la feuille et son corrigé en même temps. Ces contrôles et l'éditeur de texte libre (Modifier la feuille) sont des choix qui s'excluent : une fois la modification en texte libre activée, les contrôles des questions et les liens d'ensemble sont en pause pour cette feuille, car ils travaillent à partir de l'ensemble de questions plutôt que du texte modifié. L'impression, le fichier Word et la copie ci-dessous utilisent toujours la feuille exactement comme elle est montrée.")+'</p>')
-   +'<p class="hint" id="tPanelNote" hidden>'+ T9("Free text editing is on for this sheet, so the question controls are paused. Make a new sheet to use them again.","La modification en texte libre est activée pour cette feuille, alors les contrôles des questions sont en pause. Composez une nouvelle feuille pour les utiliser de nouveau.")+'</p>'
+   +tPanelIntroHtml("sheet")
+   +'<p class="hint" id="tPanelNote" hidden></p>'
    +(window.__LOCAL_COURSE?'<p class="hint"><label><input type="checkbox" id="tSheetSepAnsChk"'+(mcAnswerSheetOn(sheetState)?" checked":"")+'> '+T9("Multiple choice answers on an answer sheet at the end of Section A","Réponses aux questions à choix multiple sur une feuille de réponses à la fin de la section A")+'</label></p>':"")
    +'<ol class="tlist">'+sheetState.items.map(row).join("")+"</ol>"
    +'<div><button type="button" class="alt" id="tAddBtn">'+ T9("Add question","Ajouter une question")+'</button><button type="button" class="alt" id="tAddBankBtn">'+ T9("Add from bank","Ajouter depuis la banque")+'</button>'+(window.__LOCAL_COURSE?'':'<button type="button" class="alt" id="tCopyStudentBtn">'+ T9("Copy link for students","Copier le lien pour les élèves")+'</button><button type="button" class="alt" id="tCopyTeacherBtn">'+ T9("Copy teacher link (teacher only)","Copier le lien enseignant (enseignant seulement)")+'</button>')+''+tShufSelHtml()+tScafSelHtml()+(window.__LOCAL_COURSE?'<button type="button" class="alt" id="tSheetBsBtn">'+ T9("Download for Brightspace","Télécharger pour Brightspace")+'</button>'+tBsVarsHtml("tSheetBsVarSel",sheetState)+' ':'')+' <span class="hint" id="tSheetStatus" role="status"></span></div>'
@@ -11991,17 +12338,17 @@ function renderExam(){
   $("printArea").innerHTML=paper;
   $("session").innerHTML='<div class="card"><p>'+(window.__LOCAL_COURSE?tLocalExamReady(ex,lv):(FR9?("Ton "+(single?"test de pratique":"examen de pratique")+" est prêt : "+ex.srItems.length+" questions à réponses choisies et "+ex.crItems.length+" questions à réponses construites, "+lv.total+" points au total. La copie d'examen et le corrigé s'impriment séparément."):("Your "+(single?"practice test":"practice exam")+" is ready: "+ex.srItems.length+" selected-response questions and "+ex.crItems.length+" constructed-response questions, "+lv.total+" marks in total. The exam paper and the answer key print separately.")))+'</p>'
     +(window.__LOCAL_COURSE?tLocalExamNoticeHtml(lv):((T&&T.edited)?'<p class="thinNote">'+T9("You edited this paper: it now has "+lv.sr+" selected-response marks and "+lv.cr+" constructed-response marks, "+lv.total+" marks in total. The paper, the answer key and the totals all follow the edited set.","Vous avez modifié cette copie : elle compte maintenant "+lv.sr+" points de réponses choisies et "+lv.cr+" points de réponses construites, "+lv.total+" points au total. La copie, le corrigé et les totaux suivent tous l'ensemble modifié.")+'</p>':((examState.testScope?ex.short:(ex.short||examShortNow(ex)))?'<p class="thinNote">'+(examState.testScope?testShortLine(ex):T9("Heads up: the bank could not fill every exam slot for this selection yet, so this paper runs short of the full blueprint.","Attention : la banque n'a pas encore pu remplir toutes les places de l'examen pour cette sélection, alors cette copie est plus courte que le plan complet."))+'</p>':"")))
-    +tExamPanelHtml()
+    +tExamPanelHtml()+tCodeChangeNoteHtml()
     +'<div class="row">'+(TEACHER?'<button type="button" id="editExamBtn">'+(window.__LOCAL_COURSE?T9("Edit the assessment","Modifier l'évaluation"):T9("Edit the exam","Modifier l'examen"))+'</button>':"")+'<button type="button" id="printPaperBtn">'+(window.__LOCAL_COURSE?T9("Student assessment (PDF)","Évaluation de l'élève (PDF)"):T9("Print the exam paper","Imprimer la copie d'examen"))+'</button>'+(window.__LOCAL_COURSE?'<button type="button" id="printBothBtn" class="sec">'+T9("Student and answer key (PDF)","Élève et corrigé (PDF)")+'</button>':"")+'<button type="button" id="printKeyBtn" class="sec">'+(window.__LOCAL_COURSE?T9("Answer key (PDF)","Corrigé (PDF)"):T9("Print the answer key","Imprimer le corrigé"))+'</button><button type="button" id="wordBtn" class="sec">'+T9("Download Word file","Télécharger le fichier Word")+'</button>'+(window.__LOCAL_COURSE?"":'<button type="button" id="copyDocsBtn" class="sec">'+T9("Copy for Google Docs","Copier pour Google Docs")+'</button>')+'</div>'
-    +'<p class="hint" id="editHint" hidden>'+(window.__LOCAL_COURSE?T9("Editing is on: click any text in the assessment below and type to change it, or delete a question you do not want. Drag the bar at the bottom of a Section B answer box to make that box taller or shorter. What you see is what prints and what goes into the Word file. These typed changes belong to this copy only: they do not change the bank files, and they are not kept if you save the assessment to the folder, reopen it, or resume it later, because saving keeps the questions as the bank dealt them. Print or download this copy before saving or leaving this page.","La modification est activée : clique sur n'importe quel texte de l'évaluation ci-dessous et tape pour le changer, ou supprime une question que tu ne veux pas. Glisse la barre au bas d'une case de réponse de la section B pour rendre cette case plus haute ou plus courte. Ce que tu vois est ce qui s'imprime et ce qui va dans le fichier Word. Ces changements tapés appartiennent à cette copie seulement : ils ne changent pas les fichiers de banque, et ils ne sont pas gardés si tu enregistres l'évaluation dans le dossier, si tu la rouvres, ou si tu la reprends plus tard, car l'enregistrement garde les questions telles que la banque les a distribuées. Imprime ou télécharge cette copie avant d'enregistrer ou de quitter cette page."):T9("Editing is on: click any text in the exam below and type to change it, or delete a question you do not want. Drag the bar at the bottom of a Section B answer box to make that box taller or shorter. What you see is what prints, what copies, and what goes into the Word file. These typed changes belong to this copy only: they do not change the question bank, no set link or code carries them, and they are not kept if you reopen or resume this test later, because those bring back the questions as the bank dealt them. Print, copy or download this copy before leaving this page.","La modification est activée : clique sur n'importe quel texte de l'examen ci-dessous et tape pour le changer, ou supprime une question que tu ne veux pas. Glisse la barre au bas d'une case de réponse de la section B pour rendre cette case plus haute ou plus courte. Ce que tu vois est ce qui s'imprime, ce qui se copie, et ce qui va dans le fichier Word. Ces changements tapés appartiennent à cette copie seulement : ils ne changent pas la banque de questions, aucun lien ni code d'ensemble ne les porte, et ils ne sont pas gardés si tu rouvres ou reprends ce test plus tard, car ces voies ramènent les questions telles que la banque les a distribuées. Imprime, copie ou télécharge cette copie avant de quitter cette page."))+'</p>'
+    +tEditHintHtml("exam")
     +'<p class="hint" id="copyStatus" role="status"></p>'
     +'<div class="sheetPrev" id="sheetPrev" lang="'+(FR9?"fr":"en")+'">'+paper+'<div class="keybreak">'+key+'</div></div></div>';
   typesetMath($("sheetPrev"));typesetMath($("printArea"));if($("tExamPanel"))typesetMath($("tExamPanel"));
   if(s.timer){var tc=document.createElement("div");tc.className="timerbar";tc.id="examTimer";var _card=$("session").querySelector(".card");if(_card)_card.insertBefore(tc,_card.firstChild);var _t0=examState.t0;var _tick=function(){var sec=Math.floor((Date.now()-_t0)/1000);var mm=Math.floor(sec/60),ss=sec%60;tc.textContent=FR9?("Temps écoulé : "+mm+":"+(ss<10?"0":"")+ss+"  \u00B7  "+((window.__COURSE&&window.__COURSE.timerNote)?("L'examen réel accorde "+window.__COURSE.timerNote+". Ce minuteur est seulement un guide."):"Ce minuteur est seulement un guide.")):("Time so far: "+mm+":"+(ss<10?"0":"")+ss+" \u00B7 "+((window.__COURSE&&window.__COURSE.timerNote)?("The real exam allows "+window.__COURSE.timerNote+". This timer is just a guide."):"This timer is just a guide.")+"");};_tick();window._examTimerInt=setInterval(_tick,1000);}
   if($("editExamBtn"))$("editExamBtn").addEventListener("click",function(){
     var prev=$("sheetPrev"),on=prev.getAttribute("contenteditable")==="true";
-    if(on){prev.removeAttribute("contenteditable");prev.classList.remove("editing");$("editExamBtn").textContent=window.__LOCAL_COURSE?T9("Edit the assessment","Modifier l'évaluation"):T9("Edit the exam","Modifier l'examen");$("editHint").hidden=true;tEditDoneWarn(prev);}
-    else{prev.setAttribute("contenteditable","true");prev.classList.add("editing");$("editExamBtn").textContent=T9("Done editing","Terminer la modification");$("editHint").hidden=false;setHandles(prev);tEditSnapshot(prev);prev.focus();if(T&&T.view==="exam"){T.textEdited=true;tPanelPause("tExamPanel");}}
+    if(on){prev.removeAttribute("contenteditable");prev.classList.remove("editing");$("editExamBtn").textContent=window.__LOCAL_COURSE?T9("Edit the assessment","Modifier l'évaluation"):T9("Edit the exam","Modifier l'examen");$("editHint").hidden=true;tEditDone(prev);}
+    else{prev.setAttribute("contenteditable","true");prev.classList.add("editing");$("editExamBtn").textContent=T9("Done editing","Terminer la modification");$("editHint").hidden=false;setHandles(prev);tEditSnapshot(prev);prev.focus();tEditBegin(prev,"exam");}
   });
   $("wordBtn").addEventListener("click",function(){downloadWordFile($("copyStatus"));});
   var _cdb=$("copyDocsBtn");if(_cdb)_cdb.addEventListener("click",function(){copyFrom($("sheetPrev"),"docs",$("copyStatus"));});
@@ -12088,16 +12435,16 @@ function renderSheet(){
   $("printArea").innerHTML=html;
   $("session").innerHTML='<div class="card"><p>'+(window.__LOCAL_COURSE?T9("Your assessment sheet is ready ("+res.items.length+" questions"+(s.wantKey?", with the answer key on its own pages at the end":"")+"). It is shown below, exactly as it will print.","Ta feuille d'évaluation est prête ("+res.items.length+" questions"+(s.wantKey?", avec le corrigé sur ses propres pages à la fin":"")+"). Elle est montrée ci-dessous, exactement comme elle s'imprimera."):(FR9?("Ta feuille de pratique est prête ("+res.items.length+" questions"+(s.wantKey?", avec le corrigé sur ses propres pages à la fin":"")+"). Elle est montrée ci-dessous, exactement comme elle s'imprimera."):("Your practice sheet is ready ("+res.items.length+" questions"+(s.wantKey?", with the answer key on its own pages at the end":"")+"). It is shown below, exactly as it will print.")))+'</p>'
     +(res.thin?'<p class="thinNote">'+(window.__LOCAL_COURSE?L9("Heads up: the question bank is still thin for this selection, so this sheet repeats the same question shape (with new numbers) because there are not yet enough different questions to fill it.","Attention : la banque de questions est encore mince pour cette sélection, alors cette feuille répète la même forme de question (avec de nouveaux nombres), car il n'y a pas encore assez de questions différentes pour la remplir."):L9("Heads up: the question bank is still thin for this selection, so this sheet repeats practice on the same question shape (with new numbers) because there are not yet enough different questions to fill it.","Attention : la banque de questions est encore mince pour cette sélection, alors cette feuille répète la pratique sur la même forme de question (avec de nouveaux nombres), car il n'y a pas encore assez de questions différentes pour la remplir."))+'</p>':"")
-    +tSheetPanelHtml()
+    +tSheetPanelHtml()+tCodeChangeNoteHtml()
     +'<div class="row">'+(TEACHER?'<button type="button" id="editBtn">'+ T9("Edit the sheet","Modifier la feuille")+'</button>':"")+'<button type="button" id="wordBtn" class="sec">'+T9("Download Word file","Télécharger le fichier Word")+'</button>'+(window.__LOCAL_COURSE?"":'<button type="button" id="copyDocsBtn" class="sec">'+T9("Copy for Google Docs","Copier pour Google Docs")+'</button>')+'<button type="button" id="printBtn" class="sec">'+T9("Print / save the sheet","Imprimer / enregistrer la feuille")+'</button></div>'
-    +'<p class="hint" id="editHint" hidden>'+(window.__LOCAL_COURSE?T9("Editing is on: click any text in the sheet below and type to change it, or delete a question you do not want. Drag the bar at the bottom of an answer box to make that box taller or shorter. What you see is what prints and what goes into the Word file. These typed changes belong to this copy only: they do not change the bank files, and they are not kept if you save the sheet to the folder or reopen it later, because saving keeps the questions as the bank dealt them. Print or download this copy before saving or leaving this page. Most math is regular text and can be changed directly; typeset expressions are rendered, so if you need different numbers in one of those, regenerate the sheet instead.","La modification est activée : clique sur n'importe quel texte de la feuille ci-dessous et tape pour le changer, ou supprime une question que tu ne veux pas. Glisse la barre au bas d'une case de réponse pour rendre cette case plus haute ou plus courte. Ce que tu vois est ce qui s'imprime et ce qui va dans le fichier Word. Ces changements tapés appartiennent à cette copie seulement : ils ne changent pas les fichiers de banque, et ils ne sont pas gardés si tu enregistres la feuille dans le dossier ou si tu la rouvres plus tard, car l'enregistrement garde les questions telles que la banque les a distribuées. Imprime ou télécharge cette copie avant d'enregistrer ou de quitter cette page. La plupart des mathématiques sont du texte ordinaire et peuvent être changées directement; les expressions composées sont rendues, alors si tu as besoin d'autres nombres dans l'une d'elles, régénère la feuille à la place."):T9("Editing is on: click any text in the sheet below and type to change it, or delete a question you do not want. Drag the bar at the bottom of an answer box to make that box taller or shorter. What you see is what prints, what copies, and what goes into the Word file. These typed changes belong to this copy only: they do not change the question bank, no set link or code carries them, and they are not kept if you reopen this sheet later, because that brings back the questions as the bank dealt them. Print, copy or download this copy before leaving this page. Most math is regular text and can be changed directly; typeset expressions are rendered, so if you need different numbers in one of those, regenerate the sheet instead.","La modification est activée : clique sur n'importe quel texte de la feuille ci-dessous et tape pour le changer, ou supprime une question que tu ne veux pas. Glisse la barre au bas d'une case de réponse pour rendre cette case plus haute ou plus courte. Ce que tu vois est ce qui s'imprime, ce qui se copie, et ce qui va dans le fichier Word. Ces changements tapés appartiennent à cette copie seulement : ils ne changent pas la banque de questions, aucun lien ni code d'ensemble ne les porte, et ils ne sont pas gardés si tu rouvres cette feuille plus tard, car cette voie ramène les questions telles que la banque les a distribuées. Imprime, copie ou télécharge cette copie avant de quitter cette page. La plupart des mathématiques sont du texte ordinaire et peuvent être changées directement; les expressions composées sont rendues, alors si tu as besoin d'autres nombres dans l'une d'elles, régénère la feuille à la place."))+'</p>'
+    +tEditHintHtml("sheet")
     +'<p class="hint" id="copyStatus" role="status"></p>'
     +'<div class="sheetPrev" id="sheetPrev" lang="'+(FR9?"fr":"en")+'">'+html+'</div></div>';
   typesetMath($("sheetPrev"));typesetMath($("printArea"));if($("tSheetPanel"))typesetMath($("tSheetPanel"));
   if($("editBtn"))$("editBtn").addEventListener("click",function(){
     var prev=$("sheetPrev"),on=prev.getAttribute("contenteditable")==="true";
-    if(on){prev.removeAttribute("contenteditable");prev.classList.remove("editing");$("editBtn").textContent=T9("Edit the sheet","Modifier la feuille");$("editHint").hidden=true;tEditDoneWarn(prev);}
-    else{prev.setAttribute("contenteditable","true");prev.classList.add("editing");$("editBtn").textContent=T9("Done editing","Terminer la modification");$("editHint").hidden=false;setHandles(prev);tEditSnapshot(prev);prev.focus();if(T&&T.view==="sheet"){T.textEdited=true;tPanelPause("tSheetPanel");}}
+    if(on){prev.removeAttribute("contenteditable");prev.classList.remove("editing");$("editBtn").textContent=T9("Edit the sheet","Modifier la feuille");$("editHint").hidden=true;tEditDone(prev);}
+    else{prev.setAttribute("contenteditable","true");prev.classList.add("editing");$("editBtn").textContent=T9("Done editing","Terminer la modification");$("editHint").hidden=false;setHandles(prev);tEditSnapshot(prev);prev.focus();tEditBegin(prev,"sheet");}
   });
   $("wordBtn").addEventListener("click",function(){downloadWordFile($("copyStatus"));});
   var _cdb=$("copyDocsBtn");if(_cdb)_cdb.addEventListener("click",function(){copyFrom($("sheetPrev"),"docs",$("copyStatus"));});
@@ -12128,11 +12475,8 @@ function wsBox(h){
    nothing. Chrome, so T9: the paper stays in the bank's language,
    the reminder follows the teacher. */
 function tEditSnapshot(prev){if(prev)prev._editBefore=prev.innerHTML;}
-function tEditDoneWarn(prev){
-  if(!prev||prev._editBefore==null)return;
-  var changed=prev.innerHTML!==prev._editBefore;
-  prev._editBefore=null;
-  if(!changed)return;
+function tEditDoneWarn(prev,changed){
+  if(!prev||!changed)return;
   var old=document.getElementById("editDoneWarn");if(old)old.remove();
   var w=document.createElement("p");
   w.className="thinNote";w.id="editDoneWarn";w.setAttribute("role","status");
@@ -12409,6 +12753,299 @@ function wRun(text,fmt){
   });
   return out;
 }
+/* ---- Word page breaks: the print standard in Word's properties
+   (Dec 11, 2026) ----
+   The print CSS is the standard and this mirrors it role by role:
+   a question (.pq) and a worked solution (.solp) are kept together
+   (keepLines on their paragraphs, keepNext from each block to the
+   next, widow control), the Section A answer block the same, a
+   heading is never left at a page foot and its intro lines are
+   chained to the first question, table, or answer block under it,
+   every table row is cantSplit with a real header row repeated,
+   a small table (the answer record, the specifications) is kept
+   whole, and the answer key starts on its own page by
+   pageBreakBefore on its first paragraph rather than an empty
+   break paragraph, which could strand a blank page when the paper
+   ended at a page foot. Widow control is also the document
+   default, for every paragraph no role claims.
+   Heights are estimated from the emitted XML, never measured on
+   screen, so the export decides the same way in every browser:
+   a working box and an image know their own height exactly, text
+   is lines of about ninety characters at the paragraph's size,
+   and DOCX_PAGE_IN leaves headroom under the 9.5 inches a page
+   holds between these margins, because an estimate that is a
+   little wrong should choose a seam, not promise a fit. A region
+   that cannot fit a page is not chained whole anyway, which is
+   what makes Word leave half-page gaps and then break where it
+   pleases: a question keeps its stem, figure and choices together
+   and seams before a working box too tall to join them, a long
+   worked solution keeps its answer line with the working under it
+   and a figure with the line that introduces it, and anything
+   else seams into page-sized chunks. A single paragraph taller
+   than about six inches drops keepLines for widow control alone,
+   and a working box taller than a page is drawn as equal bordered
+   segments, since one exact-height paragraph that tall cannot
+   split in Word at all. */
+var DOCX_PAGE_IN=9.0;
+function docxParaKeep(xml,p){
+  /* Set or clear the keep properties on one paragraph, merged with
+     whatever it already carries and emitted in schema order
+     (keepNext, keepLines, pageBreakBefore, widowControl, then the
+     rest of the paragraph properties as they stood). A field left
+     out of p keeps its current answer, so marking is idempotent
+     and a later, wider role can re-decide an earlier one. */
+  if(xml.indexOf("<w:p/>")===0)xml="<w:p></w:p>"+xml.slice(6);
+  if(xml.indexOf("<w:p>")!==0)return xml;
+  var m=/^<w:p><w:pPr>([\s\S]*?)<\/w:pPr>/.exec(xml);
+  var old=m?m[1]:"";
+  var have={next:old.indexOf("<w:keepNext/>")>=0,lines:old.indexOf("<w:keepLines/>")>=0,
+            brk:old.indexOf("<w:pageBreakBefore/>")>=0,widow:old.indexOf("<w:widowControl/>")>=0};
+  ["next","lines","brk","widow"].forEach(function(k){if(p[k]!=null)have[k]=!!p[k];});
+  var ppr=(have.next?"<w:keepNext/>":"")+(have.lines?"<w:keepLines/>":"")
+         +(have.brk?"<w:pageBreakBefore/>":"")+(have.widow?"<w:widowControl/>":"")
+         +old.replace(/<w:(?:keepNext|keepLines|pageBreakBefore|widowControl)\/>/g,"");
+  return "<w:p>"+(ppr?"<w:pPr>"+ppr+"</w:pPr>":"")+xml.slice(m?m[0].length:5);
+}
+function docxXmlText(xml){
+  var s="",re=/<w:t[^>]*>([^<]*)<\/w:t>|<m:t[^>]*>([^<]*)<\/m:t>/g,m;
+  while((m=re.exec(xml)))s+=(m[1]!=null?m[1]:m[2]);
+  return s;
+}
+function docxIsWsBox(xml){return xml.indexOf("<w:pBdr>")>=0&&xml.indexOf('w:lineRule="exact"')>=0;}
+function docxEstIn(xml,cpl){
+  /* Estimated height in inches of one emitted block. An estimate
+     with a job, not a layout engine: it only has to tell "fits a
+     page together" from "needs a seam", with headroom. */
+  cpl=cpl||90;
+  if(xml.indexOf("<w:tbl>")===0){
+    var rows=xml.match(/<w:tr>[\s\S]*?<\/w:tr>/g)||[],total=0;
+    rows.forEach(function(row){
+      var cells=row.match(/<w:tc>[\s\S]*?<\/w:tc>/g)||[row];
+      var cellCpl=Math.max(14,Math.round(90/cells.length)-4),rh=0.30;
+      cells.forEach(function(cell){
+        var ch=0;
+        (cell.match(/<w:p\/>|<w:p>[\s\S]*?<\/w:p>/g)||[]).forEach(function(p){ch+=docxEstIn(p,cellCpl);});
+        if(ch>rh)rh=ch;
+      });
+      total+=rh;
+    });
+    return total+0.10;
+  }
+  var exact=/w:line="(\d+)" w:lineRule="exact"/.exec(xml);
+  if(exact)return (+exact[1])/1440+0.08;
+  var h=0,re=/<wp:extent cx="\d+" cy="(\d+)"/g,m,imgs=0;
+  while((m=re.exec(xml))){h+=(+m[1])/914400;imgs++;}
+  if(imgs)return h+0.14*imgs;
+  var sz=22;
+  (xml.match(/<w:sz w:val="(\d+)"/g)||[]).forEach(function(s){
+    var v=+(/"(\d+)"/.exec(s)[1]);if(v>sz)sz=v;
+  });
+  var pt=sz/2,text=docxXmlText(xml);
+  var lines=Math.max(1,Math.ceil(text.length/Math.max(12,cpl*11/pt)))
+           +((xml.match(/<w:br\/>/g)||[]).length);
+  var before=/<w:spacing[^>]*w:before="(\d+)"/.exec(xml);
+  var after=/<w:spacing[^>]*w:after="(\d+)"/.exec(xml);
+  h=lines*pt*1.22/72+((before?+before[1]:0)+(after?+after[1]:120))/1440;
+  if(xml.indexOf("<m:oMathPara>")>=0)h=Math.max(h,0.42);
+  return h;
+}
+function docxTableKeep(xml,mode){
+  /* Word has no keep-this-table property: a table is kept by
+     keepNext on the paragraphs in its cells, every row to hold it
+     to what follows, every row but the last to hold it whole.
+     Rows themselves are cantSplit where the table is built. */
+  var rows=xml.match(/<w:tr>[\s\S]*?<\/w:tr>/g)||[],seen=0;
+  return xml.replace(/<w:tr>[\s\S]*?<\/w:tr>/g,function(row){
+    var ix=seen++;
+    var next=mode==="next"||(mode==="together"&&ix<rows.length-1);
+    return row.replace(/<w:p\/>|<w:p>[\s\S]*?<\/w:p>/g,function(p){
+      return docxParaKeep(p,{next:next,lines:true,widow:true});
+    });
+  });
+}
+function docxTableWidths(tbl){
+  /* Real column widths for every table (Dec 11, 2026). The ruled
+     tables went out all-auto with no grid, which Word distributes
+     and other readers collapse to the first column: the answer
+     record showed one column of three and the specifications
+     table its unit names alone, measured in a rendered sample.
+     The widths are the preview's own, cell by cell, scaled only
+     when the table is wider than the page; a table that was never
+     laid out (no rectangles to read) shares the page evenly. The
+     letter-blank answer grid keeps its own five fixed columns. */
+  var rows=[];
+  (function scan(n){
+    nKids(n).forEach(function(c){
+      var t=dTag(c);
+      if(t==="TR")rows.push(nKids(c).filter(function(td){return dTag(td)==="TD"||dTag(td)==="TH";}));
+      else if(t==="TBODY"||t==="THEAD"||t==="TFOOT")scan(c);
+    });
+  })(tbl);
+  var cols=0;rows.forEach(function(r){if(r.length>cols)cols=r.length;});
+  if(!cols)return [];
+  var full=rows.filter(function(r){return r.length===cols;})[0]||[];
+  var ws=full.map(function(td){
+    try{var r=td.getBoundingClientRect?td.getBoundingClientRect():null;return r&&r.width>0?r.width*15:0;}
+    catch(e){return 0;}
+  });
+  var total=ws.reduce(function(a,b){return a+b;},0);
+  if(ws.length!==cols||ws.some(function(w){return !(w>0);}))
+    return Array.apply(null,Array(cols)).map(function(){return Math.floor(10080/cols);});
+  if(total>10080)ws=ws.map(function(w){return w*10080/total;});
+  return ws.map(function(w){return Math.max(480,Math.round(w));});
+}
+function docxBlockKeep(xml,linkNext,keepTable){
+  if(xml.indexOf("<w:tbl>")===0)
+    return docxTableKeep(xml,linkNext?"next":(keepTable?"together":"none"));
+  var lines=docxIsWsBox(xml)||xml.indexOf("<w:drawing>")>=0||docxEstIn(xml)<=6;
+  return docxParaKeep(xml,{next:!!linkNext,lines:lines,widow:true});
+}
+function docxSeamChunks(hs,links){
+  /* Seam wherever a chained chunk would outgrow a page, honouring
+     seams already chosen (a working box's, above all). */
+  var chunk=hs[0]||0,i;
+  for(i=1;i<hs.length;i++){
+    if(!links[i-1]){chunk=hs[i];continue;}
+    if(chunk+hs[i]>DOCX_PAGE_IN){links[i-1]=false;chunk=hs[i];}
+    else chunk+=hs[i];
+  }
+}
+function docxKeepRegion(out,s,e,kind){
+  if(e-s<1)return;
+  var hs=[],total=0,i;
+  for(i=s;i<e;i++){hs.push(docxEstIn(out[i]));total+=hs[hs.length-1];}
+  var links=hs.slice(1).map(function(){return true;});
+  if(total>DOCX_PAGE_IN){
+    var wsAt=[];
+    for(i=s;i<e;i++)if(docxIsWsBox(out[i]))wsAt.push(i-s);
+    if(wsAt.length){
+      /* The clean seam on a tall question is above the answer box:
+         stem, figure and choices stay one piece, the box takes the
+         next page whole, and no chain promises more than a page. */
+      wsAt.forEach(function(ix){if(ix>0)links[ix-1]=false;});
+      docxSeamChunks(hs,links);
+    }else if(kind==="solp"){
+      /* A worked solution longer than a page fills pages the way
+         print lets it, with two promises kept: the answer line is
+         never stranded from the working under it, and a figure is
+         never stranded from the line that introduces it. */
+      links=links.map(function(_,ix){
+        return ix===0||out[s+ix+1].indexOf("<w:drawing>")>=0;
+      });
+    }else docxSeamChunks(hs,links);
+  }
+  for(i=s;i<e;i++)
+    out[i]=docxBlockKeep(out[i],i<e-1&&links[i-s],total<=DOCX_PAGE_IN||hs[i-s]<=4.5);
+}
+function docxKeepChain(out,s,blockS,blockE,lastHead){
+  /* A heading and the lines under it, chained to the first block
+     they introduce: the whole title block when it fits with that
+     block's first unseamed chunk, otherwise from the last heading
+     (the title and instructions go free, the section heading
+     still travels with its first question), and when even that
+     cannot fit, no chain beyond the headings' own keepNext, so
+     Word is never handed a promise taller than a page. */
+  if(s<0||s>=blockS||blockS>=blockE)return;
+  var chunk=0,i;
+  for(i=blockS;i<blockE;i++){
+    chunk+=docxEstIn(out[i]);
+    if(out[i].indexOf("<w:keepNext/>")<0)break;
+  }
+  var from=-1;
+  [s,lastHead].forEach(function(cand){
+    if(from>=0||cand<s||cand>=blockS)return;
+    var h=0;for(i=cand;i<blockS;i++)h+=docxEstIn(out[i]);
+    if(h+chunk<=DOCX_PAGE_IN)from=cand;
+  });
+  if(from<0)return;
+  for(i=from;i<blockS;i++)out[i]=docxBlockKeep(out[i],true,true);
+}
+/* ---- the set code block in Word: beside the title, as on paper
+   (Dec 11, 2026) ----
+   On paper the block floats at the top right, 54 mm wide with a
+   46 mm QR code, and the logo, name line, title and scope wrap
+   beside it. A floated text box is Word's literal equivalent and
+   a poor one: awkward for a teacher to edit around, and readers
+   disagree about its wrapping. A borderless two-column table is
+   the robust version of the same layout: one cantSplit row, so
+   the code can never be orphaned from the title it belongs to,
+   the title block in the wide cell exactly as the walker emits it
+   (typed edits included), the label, code, QR code and hint
+   centred in the narrow one, and the instructions full width
+   under the table, where the float would have let them run in any
+   case. The QR code is drawn at 1.75 inches (44 mm, a shade under
+   paper's 46) whatever size the screen happened to render it, with
+   white cell around it for the quiet zone a scanner needs. Every
+   word is read out of the preview's own block, so the French
+   label and hint, and anything a teacher typed over them, ride
+   unchanged; a block a teacher has added lines to keeps them,
+   under the hint. A code block found anywhere but the head of the
+   paper (a teacher moved it, or the title is gone) still exports
+   as the same tidy block, right aligned on its own. */
+var DOCX_CODE_TW=3020,DOCX_PAGE_TW=10080;
+function docxNilBorders(){
+  return "<w:tblBorders>"+["top","left","bottom","right","insideH","insideV"].map(function(e){
+    return '<w:'+e+' w:val="nil" w:sz="0" w:space="0" w:color="auto"/>';
+  }).join("")+"</w:tblBorders>";
+}
+function docxCenterPara(runs,spacing){
+  return '<w:p><w:pPr><w:spacing '+spacing+'/><w:jc w:val="center"/></w:pPr>'+runs+"</w:p>";
+}
+function docxCodeCell(n,st){
+  var label="",code="",hint="",qr=null,extras=[];
+  nKids(n).forEach(function(c){
+    if(c.nodeType!==1){if((c.nodeValue||"").trim())extras.push(c);return;}
+    if(dHas(c,"codelabel"))label=dText(c).replace(/\s+/g," ").trim();
+    else if(dHas(c,"code"))code=dText(c).replace(/\s+/g," ").trim();
+    else if(dHas(c,"codehint"))hint=dText(c).replace(/\s+/g," ").trim();
+    else{
+      var img=dFind(c,function(e){return dTag(e)==="SVG"||dTag(e)==="IMG";});
+      if(img&&!qr)qr=img;else extras.push(c);
+    }
+  });
+  if(!qr)qr=dFind(n,function(e){return dTag(e)==="SVG"||dTag(e)==="IMG";});
+  var paras=[];
+  if(label)paras.push(docxCenterPara(wRun(label.toUpperCase(),{sz:18}),'w:before="0" w:after="40"'));
+  if(code)paras.push(docxCenterPara(wRun(code,{b:true,sz:32}),'w:before="0" w:after="80"'));
+  var m=qr&&st&&st.mediaByNode?st.mediaByNode.get(qr):null;
+  if(m){
+    m.cx=m.cy=1600200;   /* 1.75 inches square, whatever the screen rendered */
+    paras.push(docxImagePara(m,st).replace("</w:pPr>",'<w:jc w:val="center"/></w:pPr>'));
+  }else if(qr)fb(st,"qr-noimg");
+  if(hint)paras.push(docxCenterPara(wRun(hint,{sz:17}),'w:before="80" w:after="0"'));
+  if(extras.length){
+    var sub=makeWalker(st);
+    extras.forEach(function(c){sub.walk(c,{});});
+    paras=paras.concat(sub.finish());
+  }
+  if(!paras.length)paras.push("<w:p/>");
+  return paras.map(function(p,ix){
+    return p.indexOf("<w:tbl>")===0?p:docxParaKeep(p,{next:ix<paras.length-1,lines:true,widow:true});
+  }).join("");
+}
+function docxCodeTable(codeNode,headNodes,st){
+  var right='<w:tc><w:tcPr><w:tcW w:w="'+DOCX_CODE_TW+'" w:type="dxa"/>'
+    +'<w:tcMar><w:left w:w="40" w:type="dxa"/><w:right w:w="40" w:type="dxa"/></w:tcMar>'
+    +'<w:vAlign w:val="top"/></w:tcPr>'+docxCodeCell(codeNode,st)+"</w:tc>";
+  var cellMar='<w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="0" w:type="dxa"/>'
+    +'<w:bottom w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar>';
+  if(!headNodes||!headNodes.length)
+    return '<w:tbl><w:tblPr><w:tblW w:w="'+DOCX_CODE_TW+'" w:type="dxa"/><w:jc w:val="right"/>'
+      +docxNilBorders()+'<w:tblLayout w:type="fixed"/>'+cellMar+"</w:tblPr>"
+      +'<w:tblGrid><w:gridCol w:w="'+DOCX_CODE_TW+'"/></w:tblGrid>'
+      +'<w:tr><w:trPr><w:cantSplit/></w:trPr>'+right+"</w:tr></w:tbl>";
+  var sub=makeWalker(st);
+  headNodes.forEach(function(n){sub.walk(n,{});});
+  var left=sub.finish().join("")||"<w:p/>";
+  var textTw=DOCX_PAGE_TW-DOCX_CODE_TW;
+  return '<w:tbl><w:tblPr><w:tblW w:w="'+DOCX_PAGE_TW+'" w:type="dxa"/>'
+    +docxNilBorders()+'<w:tblLayout w:type="fixed"/>'+cellMar+"</w:tblPr>"
+    +'<w:tblGrid><w:gridCol w:w="'+textTw+'"/><w:gridCol w:w="'+DOCX_CODE_TW+'"/></w:tblGrid>'
+    +'<w:tr><w:trPr><w:cantSplit/></w:trPr>'
+    +'<w:tc><w:tcPr><w:tcW w:w="'+textTw+'" w:type="dxa"/>'
+    +'<w:tcMar><w:right w:w="320" w:type="dxa"/></w:tcMar><w:vAlign w:val="top"/></w:tcPr>'
+    +left+"</w:tc>"+right+"</w:tr></w:tbl>";
+}
 function makeWalker(st){
   var out=[],cur=null;
   /* Word-file option lettering: the on-screen sheet marks options with an
@@ -12418,6 +13055,7 @@ function makeWalker(st){
      text it already carries. State is per document: makeWalker is created
      fresh for every download. */
   var qOpts=[],inKey=false,optIdx=0,pendLetter=null;
+  var headAt=-1,headLast=-1;   /* a heading chain waiting for the block it introduces */
   function normT(s){return String(s).replace(/\s+/g," ").trim();}
   function optText(lab){
     return normT(dText(lab)).replace(/^○\s*/,"").replace(/^[A-D]\.\s+/,"");
@@ -12437,37 +13075,59 @@ function makeWalker(st){
     cur=null;
   }
   function pushBlock(xml){flush();out.push(xml);}
+  function chainStart(){flush();if(headAt<0)headAt=out.length;}
+  function closeChain(bs,be){
+    if(headAt>=0)docxKeepChain(out,headAt,bs,be,headLast);
+    headAt=-1;headLast=-1;
+  }
+  function region(n,fmt,kind,before){
+    /* One kept role (.pq, .solp, the answer block): walk it as
+       always, then mark what it emitted, then chain whatever
+       heading was waiting to it. Headings inside the region
+       (the answer block carries its own) are the region's
+       business, never the next question's. */
+    flush();
+    var s=out.length,hs=headAt,hl=headLast;headAt=-1;headLast=-1;
+    if(before)before();
+    nKids(n).forEach(function(c){walk(c,fmt);});
+    flush();
+    docxKeepRegion(out,s,out.length,kind);
+    headAt=-1;headLast=-1;
+    if(hs>=0)docxKeepChain(out,hs,s,out.length,hl);
+  }
   function addXml(xml){if(!xml)return;if(!cur)cur={runs:[],ppr:""};cur.runs.push(xml);}
   function addText(text,fmt){addXml(wRun(text,fmt));}
   function mathPara(mathEl){
-    return '<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="80" w:after="80"/></w:pPr><m:oMathPara><m:oMath>'+mathToOmml(mathEl,st)+"</m:oMath></m:oMathPara></w:p>";
+    return '<w:p><w:pPr><w:spacing w:before="80" w:after="80"/><w:jc w:val="center"/></w:pPr><m:oMathPara><m:oMath>'+mathToOmml(mathEl,st)+"</m:oMath></m:oMathPara></w:p>";
   }
   function tableXml(tbl){
-    var rowsXml="";
+    var rowsXml="",_tws=docxTableWidths(tbl);
     function cellXml(td){
       var sub=makeWalker(st),i;
       var kids=nKids(td);
       for(i=0;i<kids.length;i++)sub.walk(kids[i],{});
       return sub.finish().join("");
     }
-    function doRow(tr){
-      var cells="";
+    function doRow(tr,head){
+      var cells="",_ci=0;
       nKids(tr).forEach(function(td){
         var t=dTag(td);
         if(t!=="TD"&&t!=="TH")return;
         var inner=cellXml(td);
         if(!inner)inner="<w:p/>";
-        cells+='<w:tc><w:tcPr>'+(dHas(tbl,"mcAnsGrid")?'<w:tcW w:w="1800" w:type="dxa"/>':'<w:tcW w:w="0" w:type="auto"/>')+'</w:tcPr>'+inner+"</w:tc>";
+        var _w=dHas(tbl,"mcAnsGrid")?1800:(_tws[_ci]||1200);_ci++;
+        cells+='<w:tc><w:tcPr><w:tcW w:w="'+_w+'" w:type="dxa"/></w:tcPr>'+inner+"</w:tc>";
       });
-      if(cells)rowsXml+="<w:tr>"+cells+"</w:tr>";
+      if(cells)rowsXml+="<w:tr><w:trPr><w:cantSplit/>"+(head?"<w:tblHeader/>":"")+"</w:trPr>"+cells+"</w:tr>";
     }
-    (function scan(n){
+    (function scan(n,head){
       nKids(n).forEach(function(c){
         var t=dTag(c);
-        if(t==="TR")doRow(c);
-        else if(t==="TBODY"||t==="THEAD"||t==="TFOOT")scan(c);
+        if(t==="TR")doRow(c,head||nKids(c).some(function(td){return dTag(td)==="TH";}));
+        else if(t==="THEAD")scan(c,true);
+        else if(t==="TBODY"||t==="TFOOT")scan(c,false);
       });
-    })(tbl);
+    })(tbl,false);
     /* The letter-blank answer grid and its key grid print
        borderless, as they do on the paper; every other table
        keeps its ruled borders. mcAnsGrid exists only on the
@@ -12478,7 +13138,8 @@ function makeWalker(st){
        the ruled tables have always risked and a student answer
        sheet must not. Five fixed columns, as printed. */
     if(dHas(tbl,"mcAnsGrid"))return '<w:tbl><w:tblPr><w:tblW w:w="9000" w:type="dxa"/>'+_bdr+'<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>'+[0,1,2,3,4].map(function(){return '<w:gridCol w:w="1800"/>';}).join("")+'</w:tblGrid>'+rowsXml+"</w:tbl>";
-    return '<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/>'+_bdr+'</w:tblPr>'+rowsXml+"</w:tbl>";
+    var _tw=_tws.reduce(function(a,b){return a+b;},0)||10080;
+    return '<w:tbl><w:tblPr><w:tblW w:w="'+_tw+'" w:type="dxa"/>'+_bdr+'<w:tblLayout w:type="autofit"/></w:tblPr><w:tblGrid>'+_tws.map(function(w){return '<w:gridCol w:w="'+w+'"/>';}).join("")+'</w:tblGrid>'+rowsXml+"</w:tbl>";
   }
   var BLOCKS={P:1,DIV:1,LABEL:1,LI:1,BLOCKQUOTE:1,SECTION:1,ARTICLE:1,HEADER:1,FOOTER:1,UL:1,OL:1,H3:1,H4:1,H5:1,H6:1,FIGURE:1,FIGCAPTION:1};
   function walk(n,fmt){
@@ -12517,15 +13178,21 @@ function makeWalker(st){
       var hv=dStyleVal(n,"height"),px=hv?parseInt(hv,10):0;
       if(px>0){
         var tw=Math.max(240,Math.round(px*15));
-        pushBlock('<w:p><w:pPr><w:pBdr><w:top w:val="single" w:sz="6" w:space="0" w:color="999999"/><w:left w:val="single" w:sz="6" w:space="0" w:color="999999"/><w:bottom w:val="single" w:sz="6" w:space="0" w:color="999999"/><w:right w:val="single" w:sz="6" w:space="0" w:color="999999"/></w:pBdr><w:spacing w:line="'+tw+'" w:lineRule="exact"/></w:pPr></w:p>');
+        var segs=Math.max(1,Math.ceil(tw/12672)),seg=Math.ceil(tw/segs);
+        for(var si=0;si<segs;si++)
+          pushBlock('<w:p><w:pPr><w:pBdr><w:top w:val="single" w:sz="6" w:space="0" w:color="999999"/><w:left w:val="single" w:sz="6" w:space="0" w:color="999999"/><w:bottom w:val="single" w:sz="6" w:space="0" w:color="999999"/><w:right w:val="single" w:sz="6" w:space="0" w:color="999999"/></w:pBdr><w:spacing w:line="'+seg+'" w:lineRule="exact"/></w:pPr></w:p>');
       }
       return;
     }
     if(dHas(n,"keybreak")){
-      inKey=true;
-      pushBlock('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');
+      flush();
+      inKey=true;headAt=-1;headLast=-1;
+      var ks=out.length;
       nKids(n).forEach(function(c){walk(c,fmt);});
       flush();
+      if(ks<out.length&&out[ks].indexOf("<w:p")===0)out[ks]=docxParaKeep(out[ks],{brk:true});
+      else if(ks<out.length)out.splice(ks,0,'<w:p><w:r><w:br w:type="page"/></w:r></w:p>');
+      headAt=-1;headLast=-1;
       return;
     }
     if(dHas(n,"nameline")){
@@ -12551,19 +13218,37 @@ function makeWalker(st){
       });
       return;
     }
-    if(tag==="TABLE"){pushBlock(tableXml(n));return;}
-    if(tag==="H1"||tag==="H2"){
+    if(dHas(n,"codebox")){pushBlock(docxCodeTable(n,null,st));return;}
+    if(tag==="TABLE"){
       flush();
-      cur={runs:[],ppr:'<w:spacing w:before="'+(tag==="H1"?"0":"240")+'" w:after="160"/>'};
+      var ts=out.length;out.push(tableXml(n));
+      out[ts]=docxBlockKeep(out[ts],false,docxEstIn(out[ts])<=4.5);
+      closeChain(ts,ts+1);
+      return;
+    }
+    if(dHas(n,"sheetbrand")){
+      chainStart();
+      nKids(n).forEach(function(c){walk(c,fmt);});
+      flush();
+      return;
+    }
+    if(tag==="H1"||tag==="H2"){
+      chainStart();headLast=out.length;
+      cur={runs:[],ppr:'<w:keepNext/><w:keepLines/><w:widowControl/><w:spacing w:before="'+(tag==="H1"?"0":"240")+'" w:after="160"/>'};
       nKids(n).forEach(function(c){walk(c,{b:true,sz:tag==="H1"?32:26});});
       flush();
       return;
     }
     if(tag==="BR"){addXml("<w:r><w:br/></w:r>");return;}
     if(dHas(n,"pq")){
-      optIdx=0;
-      if(!inKey)qOpts.push(qOptions(n));
+      region(n,fmt,"pq",function(){
+        optIdx=0;
+        if(!inKey)qOpts.push(qOptions(n));
+      });
+      return;
     }
+    if(dHas(n,"solp")){region(n,fmt,"solp",null);return;}
+    if(dHas(n,"mcAnswerBlock")){region(n,fmt,"block",null);return;}
     if(tag==="LABEL"&&normT(dText(n)).charAt(0)==="○"){
       pendLetter="ABCD".charAt(Math.min(optIdx,3))+". ";
       optIdx++;
@@ -12617,14 +13302,27 @@ function makeWalker(st){
 }
 function docxBodyXml(rootEl,st){
   st=st||{fb:{}};
-  var w=makeWalker(st);
-  nKids(rootEl).forEach(function(c){w.walk(c,{});});
+  var w=makeWalker(st),kids=nKids(rootEl),i=0;
+  while(i<kids.length&&kids[i].nodeType!==1&&!(kids[i].nodeValue||"").trim())i++;
+  if(i<kids.length&&kids[i].nodeType===1&&dHas(kids[i],"codebox")){
+    var head=[],j=i+1,seenH1=false;
+    for(;j<kids.length&&j<i+10;j++){
+      var n=kids[j];
+      if(n.nodeType!==1){if((n.nodeValue||"").trim())head.push(n);continue;}
+      if(dHas(n,"pq")||dHas(n,"keybreak")||dTag(n)==="H2")break;
+      head.push(n);
+      if(dTag(n)==="H1")seenH1=true;
+      else if(seenH1&&dTag(n)==="P"){j++;break;}
+    }
+    if(seenH1){w.pushBlock(docxCodeTable(kids[i],head,st));i=j;}
+  }
+  for(;i<kids.length;i++)w.walk(kids[i],{});
   return w.finish().join("");
 }
 /* ---- OOXML parts and the ZIP writer ---- */
 var DOCX_CT='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>';
 var DOCX_RELS='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
-var DOCX_STYLES='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-CA"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style></w:styles>';
+var DOCX_STYLES='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-CA"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:widowControl/><w:spacing w:after="120" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style></w:styles>';
 function docxDocumentXml(bodyXml){
   return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>'+bodyXml+'<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1080" w:right="1080" w:bottom="1080" w:left="1080" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr></w:body></w:document>';
 }
@@ -13815,7 +14513,7 @@ window.__tUiLangAddress=function(){
   b.textContent=window.__UIFR?"English":"Français";
   b.addEventListener("click",function(){
     __saveSpot();
-    if(typeof T!=="undefined"&&T&&T.textEdited){
+    if(typeof T!=="undefined"&&T&&(typeof tTypedPresent==="function"?tTypedPresent():T.textEdited)){
       var carried=null;
       try{carried=JSON.parse(sessionStorage.getItem("advSet")||"null");}catch(e){}
       if(!carried||!carried.previewHtml){

@@ -269,7 +269,7 @@ function mcq(prompt,correct,distractors,solution,params){
 }
 function numq(prompt,answer,tol,solution,params){return {prompt:prompt,type:"num",answer:answer,tol:tol,solution:solution,_p:params||{}};}
 function textq(prompt,answers,solution,params){return {prompt:prompt,type:"text",answers:answers.map(function(a){return a.toLowerCase();}),solution:solution,_p:params||{}};}
-function varset(list){var g=function(){var f=pick(list);return f();};g.variantCount=list.length;return g;}
+function varset(list){var g=function(){var i=Math.floor(Math.random()*list.length);var q=list[i]();if(q&&typeof q==="object")q._variant=i;return q;};g.variantCount=list.length;g.variants=list;return g;} /* variant index and list kept for similar-example suppression, Dec 11, 2026; see build-shell.py */
 /* ============ diagram figures (parameterized inline SVG, generated with the question) ============
    A question object may carry q.figure: an SVG string drawn from the SAME values as the
    question text, so the diagram always matches the numbers. Renderers insert it under the

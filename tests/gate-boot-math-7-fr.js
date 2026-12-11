@@ -104,7 +104,7 @@ function findFbQuestion(dom) {
   ok((d.getElementById("poolInfo").textContent || "").startsWith("Banque de questions pour cette sélection : "), "course: the pool line is French");
   ev(r.dom, "refreshFace()");
   ok(d.getElementById("faceScope").textContent === "Révision de mi-parcours : unités 1 à 4", "course: face scope for the mid selection, saw: " + d.getElementById("faceScope").textContent);
-  ok(d.getElementById("faceDesc").textContent.includes("un indice, un exemple travaillé et une solution détaillée complète pour chaque question"), "course: face card promises the hint in French, saw: " + d.getElementById("faceDesc").textContent);
+  ok(d.getElementById("faceDesc").textContent.includes("un indice et une solution détaillée complète, et un exemple similaire quand il en existe un de vraiment semblable"), "course: face card promises the hint in French, saw: " + d.getElementById("faceDesc").textContent);
   ok(!d.getElementById("faceDesc").textContent.includes("You will get"), "course: no English face text leaks through the layer");
   ev(r.dom, "document.getElementById('presetFinal').click()");
   ok((d.getElementById("poolInfo").textContent || "").includes("107 modèles de questions"), "course: pool after Final preset is 107");
@@ -171,7 +171,8 @@ function findFbQuestion(dom) {
   ok(box0 && box0.hidden && box0.dataset.stage === "0", "hints: third click hides the hint and resets the stage");
   hintBtns[0].click();
   ok(box0 && !box0.hidden && box0.dataset.stage === "1" && !box0.textContent.includes("Premier pas :"), "hints: fourth click restarts the cycle at stage 1");
-  const exBtn = d.querySelector('[data-ex="0"]');
+  const exBtn = d.querySelector("[data-ex]"); /* Dec 11, 2026: suppression means question 0 may honestly carry no example; exercise the first qualifying one */
+  const exIdx = exBtn ? exBtn.dataset.ex : "0";
   /* Pin update, November 25, 2026: the example toggle label changed to "See a similar example" on November 24, 2026 (owner-approved); the French label follows. */
   ok(!!exBtn && exBtn.textContent === "Voir un exemple similaire", "example toggle: starts as Voir un exemple similaire, saw " + (exBtn && exBtn.textContent));
   if (exBtn) exBtn.click();
@@ -196,7 +197,7 @@ function findFbQuestion(dom) {
     solBtn.click();
     ok(solBtn.textContent === "Masquer la solution détaillée", "solution toggle: flips to Masquer while open, saw " + solBtn.textContent);
     ok(box0.hidden && box0.dataset.stage === "0", "solution toggle: opening the solution hides the hint and resets its stage");
-    ok(d.getElementById("ex0").hidden && exBtn.textContent === "Voir un exemple similaire", "solution toggle: opening the solution closes the worked example");
+    ok(exIdx !== "0" || (d.getElementById("ex0").hidden && exBtn.textContent === "Voir un exemple similaire"), "solution toggle: opening the solution closes the worked example");
     solBtn.click();
     ok(solBtn.textContent === "Voir la solution détaillée", "solution toggle: flips back on close");
   }
