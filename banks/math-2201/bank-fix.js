@@ -798,16 +798,16 @@ E("u8-polygon-inverse",8,["5.5"],1,"gen",function(){
   if(mode===0){
     var n=ri(5,40),S=(n-2)*180;
     return numq("The interior angles of a convex polygon add up to \\("+S+"^\\circ\\). How many sides does the polygon have?",
-      n,0.011,"The sum is \\((n - 2) \\times 180^\\circ\\). So \\(n - 2 = "+S+" \\div 180 = "+(n-2)+"\\), which gives \\(n = \\)<b>\\("+n+"\\)</b>.",{mode:0,n:n});
+      n,0.011,"The sum is \\((n - 2) \\times 180^\\circ\\). So \\(n - 2 = "+S+" \\div 180 = "+(n-2)+"\\), which gives \\(n = \\)<b>\\("+n+"\\)</b>.",{mode:0,shape:"from angle sum",n:n});
   }
   if(mode===1){
     var pair=pick([[5,108],[6,120],[8,135],[9,140],[10,144],[12,150],[15,156],[18,160],[20,162],[24,165]]),n1=pair[0];
     return numq("Each interior angle of a regular polygon measures \\("+pair[1]+"^\\circ\\). How many sides does the polygon have?",
-      n1,0.011,"For a regular polygon each interior angle is \\((n - 2) \\times 180^\\circ \\div n\\). Trying \\(n = "+n1+"\\): \\(("+n1+" - 2) \\times 180 \\div "+n1+" = "+pair[1]+"^\\circ\\). So \\(n = \\)<b>\\("+n1+"\\)</b>. (Equivalently, each exterior angle is \\(180^\\circ - "+pair[1]+"^\\circ = "+(180-pair[1])+"^\\circ\\), and \\(360 \\div "+(180-pair[1])+" = "+n1+"\\).)",{mode:1,n:n1});
+      n1,0.011,"For a regular polygon each interior angle is \\((n - 2) \\times 180^\\circ \\div n\\). Trying \\(n = "+n1+"\\): \\(("+n1+" - 2) \\times 180 \\div "+n1+" = "+pair[1]+"^\\circ\\). So \\(n = \\)<b>\\("+n1+"\\)</b>. (Equivalently, each exterior angle is \\(180^\\circ - "+pair[1]+"^\\circ = "+(180-pair[1])+"^\\circ\\), and \\(360 \\div "+(180-pair[1])+" = "+n1+"\\).)",{mode:1,shape:"from interior angle",n:n1});
   }
   var pr=pick([[4,90],[5,72],[6,60],[8,45],[9,40],[10,36],[12,30],[15,24],[18,20],[20,18],[24,15],[30,12],[36,10],[40,9],[45,8],[60,6],[72,5],[90,4],[120,3],[180,2]]),n2=pr[0];
   return numq("Each exterior angle of a regular polygon measures \\("+pr[1]+"^\\circ\\). How many sides does the polygon have?",
-    n2,0.011,"The exterior angles of any convex polygon add to \\(360^\\circ\\). For a regular polygon they are all equal, so \\(n = 360 \\div "+pr[1]+" = \\)<b>\\("+n2+"\\)</b>.",{mode:2,n:n2});
+    n2,0.011,"The exterior angles of any convex polygon add to \\(360^\\circ\\). For a regular polygon they are all equal, so \\(n = 360 \\div "+pr[1]+" = \\)<b>\\("+n2+"\\)</b>.",{mode:2,shape:"from exterior angle",n:n2});
 });
 E("u8-proof-reason",8,["5.4"],1,"var",varset([
   function(){return mcq("Lines \\(PQ\\) and \\(RS\\) are parallel, cut by a transversal. \\(\\angle a\\) is at the top right of the first intersection, and \\(\\angle b\\) is at the top right of the second intersection. A student writes: “\\(\\angle a = \\angle b\\) because they are alternate interior angles.” What is wrong with the reason?",
@@ -1257,7 +1257,7 @@ E("u8-diagonals",8,["5.5"],1,"gen",function(){
     mode===0
       ?"From one vertex, a diagonal cannot go to the vertex itself or to either of its two neighbours, so it can reach the other \\("+n+" - 3\\) vertices: <b>\\("+ans+"\\)</b> diagonals."
       :"Each of the \\("+n+"\\) vertices connects to \\("+n+" - 3\\) others by a diagonal (not itself, not its two neighbours), and each diagonal is counted twice, once from each end: \\("+n+" \\times "+(n-3)+" \\div 2 = \\)<b>\\("+ans+"\\)</b>.",
-    {n:n,mode:mode,ans:ans});
+    {n:n,mode:mode,shape:["from one vertex","total diagonals"][mode],ans:ans});
 });
 E("u8-isosceles-angles",8,["5.3"],1,"gen",function(){
   var mode=ri(0,1),base,vertex,ans;
@@ -1746,7 +1746,7 @@ E("u2-vertex-shift",2,["4.15"],1,"var",varset([
     key,
     [vt(-h,k)+"; opens "+open,vt(h,-k)+"; opens "+open,vt(-h,-k)+"; opens "+open],
     "In \\(y = a(x - h)^2 + k\\) the vertex is \\((h, k)\\). Here the squared part is \\((x "+(h>0?"- "+h:"+ "+(-h))+")\\), so \\(h = "+h+"\\) (the sign flips from how it appears), and \\(k = "+k+"\\). Since \\(a = "+a+"\\) is "+(a>0?"positive":"negative")+", the graph opens "+open+". The vertex is <b>"+key+"</b>.",
-    {a:a,h:h,k:k});
+    {a:a,h:h,k:k,shape:"equation"});
 },
   function(){
   var a=0,h=0,k=0,tries=0;
@@ -1758,7 +1758,7 @@ E("u2-vertex-shift",2,["4.15"],1,"var",varset([
     key,
     [vt(-h,k)+"; opens "+open,vt(h,-k)+"; opens "+open,vt(-h,-k)+"; opens "+open],
     "The marked point is the vertex, \\(("+h+", "+k+")\\). The arms of the parabola point "+open+", so the graph opens "+open+". The vertex is <b>"+key+"</b>.",
-    {a:a,h:h,k:k});
+    {a:a,h:h,k:k,shape:"graph"});
   qfig.figure=parabolaSVG(a,-2*a*h,a*h*h+k,{labels:"values",marks:[{x:h,y:k}]});
   return qfig;
 }
@@ -1875,7 +1875,7 @@ E("u6-map-distance",6,["6.9"],2,"gen",function(){
     mode===0
       ?"Each map centimetre represents \\("+N+"\\text{ cm} = "+fmt(N/100000,2)+"\\text{ km}\\) on the ground. Actual distance: \\("+dcm+" \\times "+fmt(N/100000,2)+" = \\)<b>\\("+fmt(km,2)+"\\text{ km}\\)</b>."
       :"Each map centimetre represents \\("+fmt(N/100000,2)+"\\text{ km}\\), so the map distance is \\("+km+" \\div "+fmt(N/100000,2)+" = \\)<b>\\("+dcm+"\\text{ cm}\\)</b>.",
-    {N:N,dcm:dcm,km:km,mode:mode,ans:ans});
+    {N:N,dcm:dcm,km:km,mode:mode,shape:["actual distance","map distance"][mode],ans:ans});
 });
 
 /* --- Unit 7: Reasoning --- */

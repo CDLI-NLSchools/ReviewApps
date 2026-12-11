@@ -392,7 +392,7 @@ E("u5-trans-relationships", 5, ["3.39","3.41"], 2, "gen", function(){
     dis=u5DegOpts(numAns,[180-numAns, a===numAns? a+18:a, 90, numAns+22]);
     if(mode==="same") dis=u5DegOpts(numAns,[a, 90, numAns+20]);
   }
-  var q=mcq(prompt, {t:ans, fb:corrFb}, dis, sol, {mode:mode,a:a});
+  var q=mcq(prompt, {t:ans, fb:corrFb}, dis, sol, {mode:mode, shape:"mode-"+(mode),a:a});
   if(mode==="alt") q.figure=transversalSVG("TR", a+"\u00B0", "BL", "?", {angle:a, parallel:true});
   else if(mode==="vert") q.figure=u5VertSVG(a);
   else if(mode==="same") q.figure=transversalSVG("TR", a+"\u00B0", "BR", "?", {angle:a, parallel:true});
@@ -604,17 +604,17 @@ E("u5-context-angles", 5, ["3.49"], 2, "gen", function(){
   if(mode==="pizza"){
     var n=pick([4,5,6,8,9,10,12]); var ans=360/n;
     var _bo0=balOpts({t:ans+"°", fb:"Yes: the full turn of 360° is shared equally, and 360 divided by "+n+" is "+ans+"."}, u5DegOpts(ans,[180/n, 360/(n+1), 90])); var q=mcq("A round pizza "+ctx+" is cut into "+n+" equal slices from the centre. What is the angle at the centre of each slice?", _bo0[0], _bo0[1],
-      "\\[ \\begin{aligned} \\text{slice angle} &= \\frac{360^\\circ}{"+n+"} \\\\ &= "+ans+"^\\circ \\end{aligned} \\] The answer is <b>"+ans+"°</b>.", {mode:mode,n:n}); q.figure=u5PizzaSVG(n); return q;
+      "\\[ \\begin{aligned} \\text{slice angle} &= \\frac{360^\\circ}{"+n+"} \\\\ &= "+ans+"^\\circ \\end{aligned} \\] The answer is <b>"+ans+"°</b>.", {mode:mode, shape:"ca-"+((mode)==="around"?"around":"equal-parts"),n:n}); q.figure=u5PizzaSVG(n); return q;
   }
   if(mode==="clock"){
     var k=pick([2,3,4,5]); var ans=30*k;
     var _bo1=balOpts({t:ans+"°", fb:"Yes: each hour gap is 30°, and "+k+" gaps give "+k+" times 30, which is "+ans+"."}, u5DegOpts(ans,[30*(k+1), 30*(k-1), 360/k])); var q=mcq("On a clock, neighbouring hour marks are equally spaced around the centre. What is the angle at the centre between the mark for 12 and the mark for "+k+"?", _bo1[0], _bo1[1],
-      "One hour gap is \\(360^\\circ \\div 12 = 30^\\circ\\). \\[ "+k+" \\times 30^\\circ = "+ans+"^\\circ \\] The answer is <b>"+ans+"°</b>.", {mode:mode,k:k}); q.figure=u5ClockSVG(k); return q;
+      "One hour gap is \\(360^\\circ \\div 12 = 30^\\circ\\). \\[ "+k+" \\times 30^\\circ = "+ans+"^\\circ \\] The answer is <b>"+ans+"°</b>.", {mode:mode, shape:"ca-"+((mode)==="around"?"around":"equal-parts"),k:k}); q.figure=u5ClockSVG(k); return q;
   }
   var a=pick([70,85,95,110,125]), b=pick([60,75,90,105]);
   var ans=360-a-b;
   var _bo2=balOpts({t:ans+"°", fb:"Yes: angles around a point add to 360°, and 360 - "+a+" - "+b+" = "+ans+"."}, u5DegOpts(ans,[180-a, 360-a, a+b])); var q=mcq("A rotating garden sprinkler "+ctx+" sweeps a full turn. Two marked stops split the turn into angles of \\("+a+"^\\circ\\) and \\("+b+"^\\circ\\) plus one unmarked sweep. What is the angle of the unmarked sweep?", _bo2[0], _bo2[1],
-    "Angles around a point add to \\(360^\\circ\\). \\[ \\begin{aligned} \\text{unmarked} &= 360^\\circ - "+a+"^\\circ - "+b+"^\\circ \\\\ &= "+ans+"^\\circ \\end{aligned} \\] The answer is <b>"+ans+"°</b>.", {mode:mode,a:a,b:b}); q.figure=u5AroundSVG([a,b,ans],[a+"\u00B0",b+"\u00B0","?"]); return q;
+    "Angles around a point add to \\(360^\\circ\\). \\[ \\begin{aligned} \\text{unmarked} &= 360^\\circ - "+a+"^\\circ - "+b+"^\\circ \\\\ &= "+ans+"^\\circ \\end{aligned} \\] The answer is <b>"+ans+"°</b>.", {mode:mode, shape:"ca-"+((mode)==="around"?"around":"equal-parts"),a:a,b:b}); q.figure=u5AroundSVG([a,b,ans],[a+"\u00B0",b+"\u00B0","?"]); return q;
 }, ["Decide which total the angles share: a full turn, or a count of equal gaps.", "Use the total and share or subtract as the situation describes."]);
 
 E("u5-adjacent-describe", 5, ["3.37","3.36"], 2, "gen", function(){
@@ -647,7 +647,7 @@ E("u5-trans-algebra", 5, ["3.40","3.38"], 2, "gen", function(){
   var q=mcq("Two parallel lines are cut by a transversal. The marked angles are "+pairName+". One angle measures \\("+givenExpr+"\\) and the other measures \\("+askedExpr+"\\). What is the measure of the angle marked \\("+askedExpr+"\\)?",
     {t:B+"°", fb:"Yes: solving gives x = "+x0+", and substituting back gives "+B+"°."},
     u5DegOpts(B,pool),
-    (supp?("Same side interior angles add to \\(180^\\circ\\): \\[ \\begin{aligned} "+aC+"x + "+bC+"x + "+c+" &= 180 \\\\ "+(aC+bC)+"x &= "+(180-c)+" \\\\ x &= "+x0+" \\end{aligned} \\]"):("Alternate interior angles are equal: \\[ \\begin{aligned} "+aC+"x &= "+bC+"x + "+c+" \\\\ "+(aC-bC)+"x &= "+c+" \\\\ x &= "+x0+" \\end{aligned} \\]"))+" Substituting back, the asked angle is \\("+bC+"("+x0+") + "+c+" = "+B+"^\\circ\\). The answer is <b>"+B+"°</b>.", {x0:x0,B:B,supp:supp});
+    (supp?("Same side interior angles add to \\(180^\\circ\\): \\[ \\begin{aligned} "+aC+"x + "+bC+"x + "+c+" &= 180 \\\\ "+(aC+bC)+"x &= "+(180-c)+" \\\\ x &= "+x0+" \\end{aligned} \\]"):("Alternate interior angles are equal: \\[ \\begin{aligned} "+aC+"x &= "+bC+"x + "+c+" \\\\ "+(aC-bC)+"x &= "+c+" \\\\ x &= "+x0+" \\end{aligned} \\]"))+" Substituting back, the asked angle is \\("+bC+"("+x0+") + "+c+" = "+B+"^\\circ\\). The answer is <b>"+B+"°</b>.", {x0:x0,B:B,supp:supp, shape:"ta-"+((supp)?"supplementary":"equal")});
   q.figure=transversalSVG(gPos,givenExpr,kPos,askedExpr,{angle:A, parallel:true}); return q;
 }, ["Name the pair from the diagram: the name tells you whether to set the expressions equal or add them to 180.", "Solve for x first, then substitute back into the asked expression."]);
 

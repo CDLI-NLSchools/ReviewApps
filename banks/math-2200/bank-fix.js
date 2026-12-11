@@ -86,13 +86,13 @@ E("u1-terminal-point-cr",1,["7.13"],2,"gen",function(){
     return numq("The point P("+x+", "+y+") lies on the terminal arm of an angle \\(\\theta\\) in standard position. What is the value of \\(\\cos\\theta\\), to two decimal places?",
       cosv,0.02,
       "The distance from the origin is \\(r = \\sqrt{"+x+"^2 + "+y+"^2} = \\sqrt{"+(t[0]*t[0]+t[1]*t[1])+"} = "+r+"\\). Then \\[ \\cos\\theta = \\frac{x}{r} = \\frac{"+x+"}{"+r+"} \\approx "+cosv+" \\] So \\(\\cos\\theta\\) is <b>"+cosv+"</b>.",
-      {mode:mode,x:x,y:y,ans:cosv});
+      {mode:mode,shape:["cosine value","reference angle"][mode-1],x:x,y:y,ans:cosv});
   }
   var ref=Math.round(Math.atan2(Math.abs(y),Math.abs(x))*180/Math.PI);
   return numq("The point P("+x+", "+y+") lies on the terminal arm of an angle \\(\\theta\\) in standard position. What is the reference angle of \\(\\theta\\), to the nearest degree?",
     ref,0.02,
     "The reference angle is the acute angle between the terminal arm and the x-axis. From the point, \\[ \\tan(\\theta_R) = \\frac{|y|}{|x|} = \\frac{"+Math.abs(y)+"}{"+Math.abs(x)+"} \\] so \\(\\theta_R = \\tan^{-1}\\left(\\frac{"+Math.abs(y)+"}{"+Math.abs(x)+"}\\right) \\approx "+ref+"^\\circ\\). The reference angle is <b>"+ref+" degrees</b>.",
-    {mode:mode,x:x,y:y,ans:ref});
+    {mode:mode,shape:["cosine value","reference angle"][mode-1],x:x,y:y,ans:ref});
 });
 
 /* U7. Solve a system in context and select the root the context allows (4.53, 4.54, L3, CR 2) */

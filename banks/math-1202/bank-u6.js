@@ -348,7 +348,7 @@ E("u6-corner-square", 6, ["3.58","3.57"], 2, "gen", function(){
     var q=mcq(ctx+" by marking "+m1+" "+unit+" along one side and "+m2+" "+unit+" along the other side from the corner. For the corner to be square, what should the distance between the two marks be, in "+(unit==="cm"?"centimetres":"inches")+"?",
       pair[0], pair[1],
       "The marks follow 3:4:5 with each part equal to "+u+" "+unit+". \\[ \\begin{aligned} \\text{diagonal} &= 5 \\times "+u+" = "+diag+" \\end{aligned} \\] Checking with the theorem: \\("+m1+"^2 + "+m2+"^2 = "+(m1*m1+m2*m2)+" = "+diag+"^2\\). The answer is <b>"+diag+" "+unit+"</b>.",
-      {m1:m1,m2:m2,mode:"expect"});
+      {m1:m1,m2:m2,mode:"expect", shape:"mode-"+("expect")});
     q.figure=u6CornerSVG(m1,m2,"?",fmt(m1)+" "+unit,fmt(m2)+" "+unit);
     return q;
   }
@@ -364,7 +364,7 @@ E("u6-corner-square", 6, ["3.58","3.57"], 2, "gen", function(){
   var q2=mcq(ctx+". Marks are made "+m1+" "+unit+" along one side and "+m2+" "+unit+" along the other side from the corner, and the distance between the marks measures "+measured+" "+unit+". What does the 3:4:5 check conclude?",
     correct, distractors,
     "Each part is "+u+" "+unit+", so a square corner needs \\(5 \\times "+u+" = "+diag+"\\) "+unit+" between the marks. The measured distance is "+measured+" "+unit+", which differs. The answer is <b>the corner is not square</b>.",
-    {m1:m1,m2:m2,measured:measured,mode:"judge"});
+    {m1:m1,m2:m2,measured:measured,mode:"judge", shape:"mode-"+("judge")});
   q2.figure=u6CornerSVG(m1,m2,fmt(measured)+" "+unit,fmt(m1)+" "+unit,fmt(m2)+" "+unit);
   return q2;
 }, ["The corner check is the 3:4:5 pattern scaled to the job: marks of 3 parts and 4 parts need 5 parts between them.", "Start by finding the size of one part from either mark, then multiply by 5 for the diagonal."]);
@@ -612,7 +612,7 @@ E("u6-equivalent-forms", 6, ["2.6","2.4"], 2, "gen", function(){
     return mcq("A right triangle has legs \\(a\\) and \\(b\\) and hypotenuse \\(c\\). Which statement correctly gives forms that are equivalent to \\(a^2 + b^2 = c^2\\)?",
       correct, distractors,
       "Moving \\(a^2\\) across the equals sign gives \\(b^2 = c^2 - a^2\\), and moving \\(b^2\\) gives \\(a^2 = c^2 - b^2\\). Each move keeps the equation balanced, so the forms say the same thing. The answer is <b>the two subtraction forms</b>.",
-      {mode:"symbolic"});
+      {mode:"symbolic", shape:"mode-"+("symbolic")});
   }
   var target=b*b;
   var correct2={t:"\\("+target+"\\), from \\(c^2 - a^2 = "+c+"^2 - "+a+"^2\\)",
@@ -624,7 +624,7 @@ E("u6-equivalent-forms", 6, ["2.6","2.4"], 2, "gen", function(){
   return mcq("A right triangle has legs of "+a+" "+unit+" and "+b+" "+unit+" and a hypotenuse of "+c+" "+unit+". A student verifies the form \\(b^2 = c^2 - a^2\\). What value should the student get for \\(b^2\\)?",
     correct2, distractors2,
     "\\[ \\begin{aligned} b^2 &= c^2 - a^2 \\\\ &= "+c+"^2 - "+a+"^2 = "+(c*c)+" - "+(a*a)+" = "+target+" \\end{aligned} \\] This matches \\("+b+"^2 = "+target+"\\) from the standard form, which verifies the two forms agree. The answer is <b>"+target+"</b>.",
-    {a:a,b:b,c:c,mode:"numeric"});
+    {a:a,b:b,c:c,mode:"numeric", shape:"mode-"+("numeric")});
 }, ["Equivalent forms come from moving a squared term across the equals sign and changing its sign.", "Start from the standard form and move one leg squared to the hypotenuse side."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Diagonal by the theorem, then the edge sum less the diagonal; two taught steps.

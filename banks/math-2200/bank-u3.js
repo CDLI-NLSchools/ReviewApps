@@ -336,7 +336,7 @@ E("u3-factor-trinomial",3,["3.15"],1,"gen",function(){
       "Look for two numbers with product \\("+c+"\\) and sum \\("+b+"\\): the numbers are \\("+(-r1)+"\\) and \\("+(-r2)+"\\), since \\(("+(-r1)+") \\times ("+(-r2)+") = "+c+"\\) and \\(("+(-r1)+") + ("+(-r2)+") = "+b+"\\)."+
       "\\[ "+u3QuadS(1,b,c)+" = "+key+" \\]"+
       "So the factorization is <b>\\("+key+"\\)</b>.",
-      {fam:fam});
+      {fam:fam,shape:"monic trinomial"});
   }
   /* Difference of squares, coprime square roots only: a pair
      whose coefficients share a greatest common factor is dealt
@@ -348,7 +348,7 @@ E("u3-factor-trinomial",3,["3.15"],1,"gen",function(){
      the pairs inside the second family are restricted. */
   var A, B, attD=0;
   while(attD<300){ attD++; A=ri(2,9); B=ri(2,9); if(u3Gcd(A,B)===1) break; }
-  return u3DiffSqQ(A,B,Math.random()<0.5);
+  var qds=u3DiffSqQ(A,B,Math.random()<0.5);qds._p.shape="difference of squares";return qds;
 });
 
 /* ---------- 3.15: factor a difference of squares with a greatest common factor (L2; split from u3-factor-trinomial, December 10, 2026) ---------- */
@@ -627,7 +627,7 @@ E("u3-discriminant-nature",3,["4.14"],2,"var",varset([
     return mcq(f[0]+". What is the sign of the discriminant \\(b^2 - 4ac\\) of the corresponding equation?",
       keyS, cands,
       "The discriminant determines the number of real roots: positive means two distinct real roots and two x-intercepts, zero means one repeated root and one touching point, and negative means no real roots and no x-intercepts. Here the discriminant is <b>"+(ck==="two"?"positive":ck==="rep"?"zero":"negative")+"</b>, so <b>"+keyS.replace("\\(","").replace("\\)","")+"</b>.",
-      {mode:"fact"});
+      {mode:"fact",shape:"discriminant sign"});
   }
   var which=pick(["two-square","two-nonsquare","repeated","none"]);
   var a,b,c,D;
@@ -655,7 +655,7 @@ E("u3-discriminant-nature",3,["4.14"],2,"var",varset([
     (ck2==="two" ? "The discriminant is positive, so there are <b>two distinct real roots</b>, and the graph crosses the x-axis at two points."
       : ck2==="rep" ? "The discriminant is zero, so there is <b>one repeated real root</b>, and the graph touches the x-axis at exactly one point."
       : "The discriminant is negative, so there are <b>no real roots</b>, and the graph does not cross the x-axis."),
-    {mode:"equation", D:D});
+    {mode:"equation",shape:"equation", D:D});
 },
   function(){
     var kind=pick(["two","rep","none"]);var a=pick([1,2]),b,c,D;
@@ -673,7 +673,7 @@ E("u3-discriminant-nature",3,["4.14"],2,"var",varset([
     var qfig=mcq("The graph of a quadratic function is shown. Which statement about the corresponding equation is correct?",
       key,[stmt(others[0]),stmt(others[1]),"It cannot be determined from the graph"],
       solD,
-      {kind:kind,a:a,b:b,c:c,D:D});
+      {kind:kind,shape:"graph",a:a,b:b,c:c,D:D});
     var mk=[];if(D>0){var sq=Math.sqrt(D);mk=[{x:(-b-sq)/(2*a),y:0},{x:(-b+sq)/(2*a),y:0}];}else if(D===0){mk=[{x:-b/(2*a),y:0}];}
     qfig.figure=parabolaSVG(a,b,c,{labels:"values",marks:mk});
     return qfig;
@@ -742,7 +742,7 @@ E("u3-problem-model",3,["4.15"],2,"gen",function(){
       "Let the width be \\(w\\) metres, so the length is \\(w + "+d+"\\) metres. Area gives:"+
       "\\[ \\begin{aligned} w(w + "+d+") &= "+A+" \\\\ w^2 + "+d+"w - "+A+" &= 0 \\\\ (w - "+w+")(w + "+(w+d)+") &= 0 \\end{aligned} \\]"+
       "So \\(w = "+w+"\\) or \\(w = "+(-(w+d))+"\\). A width cannot be negative, so the width is <b>"+w+" m</b>.",
-      {ctx:"rect", w:w, d:d});
+      {ctx:"rect",shape:"rectangle", w:w, d:d});
     qp.figure=rectDiagSVG("w m","w + "+d+" m","Area = "+A+" m²");
     return qp;
   }
@@ -756,7 +756,7 @@ E("u3-problem-model",3,["4.15"],2,"gen",function(){
       "The ball reaches the ground when \\(h(t) = 0\\). Apply the quadratic formula:"+
       "\\[ \\begin{aligned} -5t^2 + "+v+"t + "+h0+" &= 0 \\\\ t &= \\frac{-"+v+" \\pm \\sqrt{"+v+"^2 - 4(-5)("+h0+")}}{2(-5)} \\\\ &= \\frac{-"+v+" \\pm "+sD+"}{-10} \\end{aligned} \\]"+
       "The two values are \\(t = "+T+"\\) and \\(t = "+fmt((v-5*T)/5,2)+"\\). Time cannot be negative, so the ball reaches the ground after <b>"+T+" s</b>.",
-      {ctx:"projectile", T:T, v:v, h0:h0, surface:surface});
+      {ctx:"projectile",shape:"projectile", T:T, v:v, h0:h0, surface:surface});
     qp.figure=trajSVG(-5,v,h0);
     return qp;
   }
@@ -774,7 +774,7 @@ E("u3-problem-model",3,["4.15"],2,"gen",function(){
       "Let the smaller number be \\(n\\); the next one is \\("+stepW+"\\). Their product gives:"+
       "\\[ \\begin{aligned} n("+stepW+") &= "+P+" \\\\ n^2 + "+step+"n - "+P+" &= 0 \\\\ (n - "+n+")(n + "+(n+step)+") &= 0 \\end{aligned} \\]"+
       "So \\(n = "+n+"\\) or \\(n = "+(-(n+step))+"\\). The numbers are positive, so the smaller number is <b>"+n+"</b>.",
-      {ctx:"consecutive", kind:kind, n:n, step:step});
+      {ctx:"consecutive",shape:"consecutive integers", kind:kind, n:n, step:step});
   }
   /* frame */
   var dims=pick([[24,18],[30,20],[25,20],[40,30],[36,24],[20,16]]);
@@ -785,7 +785,7 @@ E("u3-problem-model",3,["4.15"],2,"gen",function(){
     "Let the border width be \\(x\\) cm. The outer dimensions are \\(("+W+" + 2x)\\) cm by \\(("+H+" + 2x)\\) cm, so:"+
     "\\[ \\begin{aligned} ("+W+" + 2x)("+H+" + 2x) &= "+TOT+" \\\\ 4x^2 + "+(2*S)+"x "+((W*H-TOT)<0?"- "+(TOT-W*H):"+ "+(W*H-TOT))+" &= 0 \\\\ x &= \\frac{-"+(2*S)+" \\pm \\sqrt{"+(2*S)+"^2 - 16("+(W*H-TOT)+")}}{8} \\\\ &= \\frac{-"+(2*S)+" \\pm "+sD2+"}{8} \\end{aligned} \\]"+
     "The two values are \\(x = "+x+"\\) and \\(x = "+fmt((-(2*S)-sD2)/8,2)+"\\). A border width cannot be negative, so the width is <b>"+x+" cm</b>.",
-    {ctx:"frame", W:W, H:H, x:x});
+    {ctx:"frame",shape:"frame border", W:W, H:H, x:x});
 });
 
 /* ---------- 4.11: derive the quadratic formula (L2, var) ---------- */
@@ -1304,7 +1304,7 @@ E("u3-pk-graph-form",3,["4.9"],2,"gen",function(){
     return mcq("A linear relation is given in slope-intercept form as \\("+u5ybRaw(mN,mD,b)+"\\) (given in the form \\(y = mx + b\\)). Using the strategy for this form, the line is plotted from its intercept and slope. What is the x-intercept of its graph?",
       key,ds,
       "The x-intercept is where \\(y = 0\\). Set \\(y\\) to \\(0\\) and solve: \\[ \\begin{aligned} 0 &= "+u5coef(mN,mD,"x")+(b>0?" + "+b:b<0?" - "+(-b):"")+" \\\\ x &= "+xi+" \\end{aligned} \\] The x-intercept is <b>\\("+xi+"\\)</b>.",
-      {mode:mode,mN:mN,mD:mD,b:b,ansVal:xi});
+      {mode:mode,shape:["slope-intercept form","general form","slope-point form"][mode-1],mN:mN,mD:mD,b:b,ansVal:xi});
   }
   if(mode===2){
     var s2=u5pickSlope(),mN2=s2[0],mD2=s2[1],b2=ri(-9,9);
@@ -1320,7 +1320,7 @@ E("u3-pk-graph-form",3,["4.9"],2,"gen",function(){
         "The y-intercept is where \\(x = 0\\). Setting \\(x = 0\\) leaves \\("+B+"y "+(C>0?"+ "+C:C<0?"- "+(-C):"")+" = 0\\), which gives \\(y = "+ansVal+"\\).":
         "The x-intercept is where \\(y = 0\\). Setting \\(y = 0\\) leaves \\("+A+"x "+(C>0?"+ "+C:C<0?"- "+(-C):"")+" = 0\\), which gives \\(x = "+ansVal+"\\).")+
       " The "+(targetY?"y-intercept":"x-intercept")+" is <b>\\("+ansVal+"\\)</b>.",
-      {mode:mode,A:A,B:B,C:C,targetY:targetY,ansVal:ansVal});
+      {mode:mode,shape:["slope-intercept form","general form","slope-point form"][mode-1],A:A,B:B,C:C,targetY:targetY,ansVal:ansVal});
   }
   var s3=u5pickSlope(),mN3=s3[0],mD3=s3[1];
   var x1=mD3*ri(-2,3),y1=ri(-8,10),b3=y1-(mN3*x1)/mD3;
@@ -1331,7 +1331,7 @@ E("u3-pk-graph-form",3,["4.9"],2,"gen",function(){
   return mcq("A linear relation is given in slope-point form as \\("+lhs+" = "+rhs+"\\) (given in the form \\(y - y_1 = m(x - x_1)\\)). The line is plotted from the stated point and slope. What is the y-intercept of its graph?",
     key3,ds3,
     "The stated point is \\("+u5pt(x1,y1)+"\\) and the slope is \\("+u5fs(mN3,mD3)+"\\). Work back to where \\(x = 0\\): \\[ \\begin{aligned} b &= y_1 - m x_1 \\\\ &= "+y1+" - ("+u5fs(mN3,mD3)+")("+x1+") \\\\ &= "+b3+" \\end{aligned} \\] The y-intercept is <b>\\("+b3+"\\)</b>.",
-    {mode:mode,mN:mN3,mD:mD3,x1:x1,y1:y1,ansVal:b3});
+    {mode:mode,shape:["slope-intercept form","general form","slope-point form"][mode-1],mN:mN3,mD:mD3,x1:x1,y1:y1,ansVal:b3});
 });
 
 /* u3-pk-solve-input: borrowed verbatim from math-1201 entry u4-solve-input (math-1201:4.48). */

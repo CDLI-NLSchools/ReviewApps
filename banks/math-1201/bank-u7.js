@@ -454,7 +454,7 @@ E("u7-pythagoras",7,["7.5","7.7"],1,"gen",function(){
   var pad=1;while(ds.length<3){var cc=ans+pad+2;pad++;if(!seenD[cc]){seenD[cc]=1;ds.push(""+cc);}}
   var q=mcq(prompt,""+ans,balDp(""+ans,ds),
     "The situation forms a right triangle, so the Pythagorean theorem applies. Let \\(x\\) be the length asked for: \\[ "+solSteps+" \\] The length is <b>\\("+ans+"\\) m</b>.",
-    {kind:kind,x:known1,y:known2,ans:ans});
+    {kind:kind,shape:({hyp:"hypotenuse",leg:"leg"})[kind],x:known1,y:known2,ans:ans});
   if(ctx===2||ctx===4||ctx===7||ctx===9||ctx===10){
     q.figure=u7rectDiagSVG(legA,legB);
   }else if(ctx===5){
@@ -596,7 +596,7 @@ E("u7-two-triangles",7,["7.7"],2,"gen",function(){
     var q=numq("Two observers stand on level ground on opposite sides of a water tower, \\("+D+"\\) m apart, with the tower between them. Their eyes are each \\("+eye+"\\) m above the ground. From one side, the angle of elevation to the top of the tower is \\("+a1+"^\\circ\\); from the other side, it is \\("+a2+"^\\circ\\). Find the height of the tower, in metres, to the nearest tenth.",
       ans,0.06,
       "Let \\(h\\) be the height of the tower above eye level. The two ground distances are \\("+FR("h","\\tan "+a1+"^\\circ")+"\\) and \\("+FR("h","\\tan "+a2+"^\\circ")+"\\), and together they make \\("+D+"\\) m: \\[ \\begin{aligned} h &= \\frac{"+D+"}{\\frac{1}{\\tan "+a1+"^\\circ} + \\frac{1}{\\tan "+a2+"^\\circ}} \\\\ &\\approx "+u7f1(hSight)+" \\\\ \\text{height} &= "+u7f1(hSight)+" + "+eye+" \\\\ &\\approx "+u7f1(ans)+" \\end{aligned} \\] The height of the tower is <b>\\("+u7f1(ans)+"\\) m</b>.",
-      {mode:mode,D:D,a1:a1,a2:a2,eye:eye,ans:ans});
+      {mode:mode,shape:["opposite sides","same side","rooftop"][mode-1],D:D,a1:a1,a2:a2,eye:eye,ans:ans});
     var hAbv=ans-eye;
     q.figure=u7elevSVG({objX:hAbv/u7tanD(a1),objH:ans,objLabel:"?",obs:[{x:0,eye:eye,eyeLabel:eye+" m",sights:[{y:ans,ang:a1+"°"}]},{x:D,eye:eye,sights:[{y:ans,ang:a2+"°"}]}],ground:[{x1:0,x2:D,label:D+" m"}]});
     return q;
@@ -609,7 +609,7 @@ E("u7-two-triangles",7,["7.7"],2,"gen",function(){
     var q=numq("A surveyor measures the height of a cliff from two points on level ground on the same side of the cliff. The points are \\("+d+"\\) m apart, in line with the base of the cliff, and the surveyor's eyes are \\("+eye2+"\\) m above the ground at each point. From the farther point, the angle of elevation to the top of the cliff is \\("+far+"^\\circ\\); from the nearer point, it is \\("+near+"^\\circ\\). Find the height of the cliff, in metres, to the nearest tenth.",
       ans2,0.06,
       "Let \\(h\\) be the height of the cliff above eye level and \\(x\\) the distance from the nearer point to the base. Then \\(h = x \\tan "+near+"^\\circ\\) and \\(h = (x + "+d+") \\tan "+far+"^\\circ\\) in the two triangles. Solving the pair for \\(h\\): \\[ \\begin{aligned} h &= \\frac{"+d+" \\times \\tan "+far+"^\\circ \\times \\tan "+near+"^\\circ}{\\tan "+near+"^\\circ - \\tan "+far+"^\\circ} \\\\ &\\approx "+u7f1(hS)+" \\\\ \\text{height} &= "+u7f1(hS)+" + "+eye2+" \\\\ &\\approx "+u7f1(ans2)+" \\end{aligned} \\] The height of the cliff is <b>\\("+u7f1(ans2)+"\\) m</b>.",
-      {mode:mode,d:d,far:far,near:near,eye:eye2,ans:ans2});
+      {mode:mode,shape:["opposite sides","same side","rooftop"][mode-1],d:d,far:far,near:near,eye:eye2,ans:ans2});
     var hAbv2=ans2-eye2;
     q.figure=u7elevSVG({objX:d+hAbv2/u7tanD(near),objH:ans2,objLabel:"?",obs:[{x:0,eye:eye2,eyeLabel:eye2+" m",sights:[{y:ans2,ang:far+"°"}]},{x:d,eye:eye2,sights:[{y:ans2,ang:near+"°"}]}],ground:[{x1:0,x2:d,label:d+" m"}]});
     return q;
@@ -619,7 +619,7 @@ E("u7-two-triangles",7,["7.7"],2,"gen",function(){
   var q=numq("From the flat roof of a shorter building \\("+hs+"\\) m tall, a student measures the taller building across the street. The angle of depression to the base of the taller building is \\("+dep+"^\\circ\\), and the angle of elevation to its top is \\("+elev+"^\\circ\\). Find the height of the taller building, in metres, to the nearest tenth.",
     ans3,0.06,
     "The depression triangle gives the horizontal distance between the buildings first; the elevation triangle then gives the part of the taller building above the roof: \\[ \\begin{aligned} \\text{distance} &= "+FR(hs,"\\tan "+dep+"^\\circ")+" \\\\ &\\approx "+u7f1(distB)+" \\\\ \\text{part above roof} &= "+u7f1(distB)+" \\times \\tan "+elev+"^\\circ \\\\ &\\approx "+u7f1(topPart)+" \\\\ \\text{height} &= "+hs+" + "+u7f1(topPart)+" \\\\ &\\approx "+u7f1(ans3)+" \\end{aligned} \\] The height of the taller building is <b>\\("+u7f1(ans3)+"\\) m</b>.",
-    {mode:mode,hs:hs,dep:dep,elev:elev,ans:ans3});
+    {mode:mode,shape:["opposite sides","same side","rooftop"][mode-1],hs:hs,dep:dep,elev:elev,ans:ans3});
   q.figure=u7elevSVG({objX:distB,objH:ans3,objLabel:"?",base:{x:0,h:hs,label:hs+" m"},obs:[{x:0,eye:hs,sights:[{y:ans3,ang:elev+"°"},{y:0,ang:dep+"°"}]}],ground:[]});
   return q;
 });
@@ -929,7 +929,7 @@ E("u7-pk-ladder-context", 7, ["7.5"], 1, "gen", function(){
     var place=pick(["in St. John's","in Gander","in Corner Brook","in Clarenville"]);
     var q=numq("A ladder "+lad+" m long leans against a wall "+place+". Its foot stands "+foot+" m from the wall, and the wall meets the ground at a right angle. How high up the wall does the ladder reach, in metres?", height, 0.01,
       "The ladder is the hypotenuse: \\[ \\begin{aligned} h^{2} &= "+lad+"^{2} - "+foot+"^{2} \\\\ &= "+(lad*lad)+" - "+(foot*foot)+" \\\\ &= "+(height*height)+" \\\\ h &= "+height+" \\end{aligned} \\] The ladder reaches <b>"+height+" m</b> up the wall.",
-      {mode:"reach", foot:foot, height:height, lad:lad});
+      {mode:"reach",shape:"leg", foot:foot, height:height, lad:lad});
     q.figure=triSVG(lad,height,foot,{L:["A","B","C"],side:[lad+" m","?",foot+" m"]});
     return q;
   }
@@ -938,7 +938,7 @@ E("u7-pk-ladder-context", 7, ["7.5"], 1, "gen", function(){
     var k3=ri(1,4); var ft=base3[0]*k3, ht=base3[1]*k3, ld=base3[2]*k3;
     var q3=numq("A support cable "+ld+" m long runs from the top of a pole to a point on level ground. The cable touches the ground level at the top of the pole, which is "+ht+" m tall, and the pole meets the ground at a right angle. How far from the base of the pole is the cable anchored, in metres?", ft, 0.01,
       "The cable is the hypotenuse: \\[ \\begin{aligned} f^{2} &= "+ld+"^{2} - "+ht+"^{2} \\\\ &= "+(ld*ld)+" - "+(ht*ht)+" \\\\ &= "+(ft*ft)+" \\\\ f &= "+ft+" \\end{aligned} \\] The anchor is <b>"+ft+" m</b> from the base.",
-      {mode:"foot", ft:ft, ht:ht, ld:ld});
+      {mode:"foot",shape:"leg", ft:ft, ht:ht, ld:ld});
     q3.figure=triSVG(ld,ht,ft,{L:["A","B","C"],side:[ld+" m",ht+" m","?"]});
     return q3;
   }
@@ -946,7 +946,7 @@ E("u7-pk-ladder-context", 7, ["7.5"], 1, "gen", function(){
   var sc=ri(1,4); var east=tr2[0]*sc, north=tr2[1]*sc, hyp=tr2[2]*sc;
   var q2=numq("A ferry dock lies "+east+" km east and "+north+" km north of a harbour, in a straight line across open water at a right angle to both legs of the trip. What is the straight-line distance from the harbour to the dock, in kilometres?", hyp, 0.01,
     "The straight line is the hypotenuse: \\[ \\begin{aligned} d^{2} &= "+east+"^{2} + "+north+"^{2} \\\\ &= "+(east*east)+" + "+(north*north)+" \\\\ &= "+(hyp*hyp)+" \\\\ d &= "+hyp+" \\end{aligned} \\] The straight-line distance is <b>"+hyp+" km</b>.",
-    {mode:"distance", east:east, north:north, hyp:hyp});
+    {mode:"distance",shape:"hypotenuse", east:east, north:north, hyp:hyp});
   q2.figure=triSVG(hyp,north,east,{L:["A","B","C"],side:["?",north+" km",east+" km"]});
   return q2;
 }, ["Draw the situation as a right triangle and mark the hypotenuse.", "Decide whether the unknown is a leg (subtract the squares) or the hypotenuse (add the squares)."]);

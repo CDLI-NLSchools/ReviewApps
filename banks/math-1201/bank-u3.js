@@ -987,7 +987,7 @@ E("u3-factorable-k", 3, ["3.12"], 2, "gen", function () {
       dExtra = key.concat([c + 2, -(c + 2)]);
       prompt = "Find all integer values of \\(k\\) for which the trinomial \\(x^2 + kx + " + c + "\\) is factorable over the integers.";
       sol = "The trinomial factors over the integers exactly when it splits as \\((x + p)(x + q)\\) with \\(pq = " + c + "\\) and \\(p + q = k\\). The factor pairs of \\(" + c + "\\) are " + pairList(P) + ". Their sums are " + sums.join(", ") + ", and taking both members of a pair negative gives the further sums " + sums.map(function (s) { return -s; }).join(", ") + ". No other pair of integers has product \\(" + c + "\\), so these are all the possible values of \\(k\\). The values of \\(k\\) are <b>" + u3M(u3SetRaw(key)) + "</b>.";
-      sig = { t: "kfac", arm: "mid", c: c };
+      sig = { t: "kfac", arm: "mid",shape:"middle coefficient", c: c };
     } else if (arm === "midneg") {
       var m = ri(6, 48), P2 = u3PairsOf(m);
       if (P2.length < 2 || P2.length > 3) return null;
@@ -1004,7 +1004,7 @@ E("u3-factorable-k", 3, ["3.12"], 2, "gen", function () {
       sol = "The trinomial factors over the integers exactly when it splits as \\((x + p)(x - q)\\) with \\(pq = " + m + "\\), and then \\(k = p - q\\). The factor pairs of \\(" + m + "\\) are " + pairList(P2) + ", and their differences \\(q - p\\) are " + diffs.join(", ") + ". Interchanging the two members of a pair changes the sign of the difference, which gives the negative values of \\(k\\) as well." +
         (hasZero ? " The pair with equal members has difference \\(0\\), so \\(k = 0\\) is included." : "") +
         " The values of \\(k\\) are <b>" + u3M(u3SetRaw(key)) + "</b>.";
-      sig = { t: "kfac", arm: "midneg", c: -m };
+      sig = { t: "kfac", arm: "midneg",shape:"middle coefficient", c: -m };
     } else if (arm === "const") {
       var b = ri(4, 10), prods = [], prs = [];
       for (var p = 1; p < b; p++) { prods.push(p * (b - p)); if (p <= b - p) prs.push([p, b - p]); }
@@ -1015,7 +1015,7 @@ E("u3-factorable-k", 3, ["3.12"], 2, "gen", function () {
       dExtra = key.concat([-(b + 1)]);
       prompt = "Find all positive integer values of \\(k\\) for which the trinomial \\(x^2 + " + b + "x + k\\) is factorable over the integers.";
       sol = "The trinomial factors over the integers exactly when it splits as \\((x + p)(x + q)\\) with \\(p + q = " + b + "\\) and \\(pq = k\\). Because \\(k\\) must be positive, \\(p\\) and \\(q\\) have the same sign, and because their sum is the positive number \\(" + b + "\\), both are positive. The pairs of positive integers with sum \\(" + b + "\\) are " + pairList(prs) + ", and their products are " + key.join(", ") + ". The positive integer values of \\(k\\) are <b>" + u3M(u3SetRaw(key)) + "</b>.";
-      sig = { t: "kfac", arm: "const", b: b };
+      sig = { t: "kfac", arm: "const",shape:"constant term", b: b };
     } else {
       var sgn = pick([1, -1]), m2 = ri(6, 36), c2 = sgn * m2, P3 = u3PairsOf(m2);
       if (P3.length < 2 || P3.length > 3) return null;
@@ -1038,7 +1038,7 @@ E("u3-factorable-k", 3, ["3.12"], 2, "gen", function () {
         ? "The trinomial factors over the integers exactly when \\(k\\) is the sum of a factor pair of \\(" + m2 + "\\) or the negative of such a sum, since the two numbers in a pair are either both positive or both negative. The factor pairs of \\(" + m2 + "\\) are " + pairList(P3) + ", with sums " + P3.map(function (f) { return f[0] + f[1]; }).join(", ") + ". Only the positive sums answer the question."
         : "The trinomial factors over the integers exactly when it splits as \\((x + p)(x - q)\\) with \\(pq = " + m2 + "\\) and \\(k = p - q\\), or with the factors interchanged, which negates \\(k\\). The factor pairs of \\(" + m2 + "\\) are " + pairList(P3) + ", with differences " + P3.map(function (f) { return f[1] - f[0]; }).join(", ") + ". Only the positive differences answer the question.") +
         " The positive integer values of \\(k\\) are <b>" + u3M(u3SetRaw(key)) + "</b>.";
-      sig = { t: "kfac", arm: "posonly", c: c2 };
+      sig = { t: "kfac", arm: "posonly",shape:"middle coefficient", c: c2 };
     }
     var raws = [u3SetRaw(key), u3SetRaw(dMiss), u3SetRaw(dSign), u3SetRaw(dExtra)];
     if (new Set(raws).size !== 4) return null;

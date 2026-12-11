@@ -667,12 +667,12 @@ E("u1-53-diagram-read",1,["5.3"],1,"gen",function(){
   var ea=P-R,earev=P-Pr,dh=Pr-R;
   var q;
   var desc="On a potential energy diagram, the reactants sit at "+R+" kJ, the top of the energy barrier is at "+P+" kJ, and the products sit at "+Pr+" kJ. ";
-  if(ask==="ea")q=mcq(desc+"What is the activation energy of the forward reaction?",ea+" kJ",[earev+" kJ",Math.abs(dh)+" kJ",(P)+" kJ"],"The activation energy is the rise from the reactants to the top of the barrier: "+P+" kJ - "+R+" kJ = <b>"+ea+" kJ</b>.",{ask:ask});
-  if(ask==="earev")q=mcq(desc+"What is the activation energy of the reverse reaction?",earev+" kJ",[ea+" kJ",Math.abs(dh)+" kJ",(P)+" kJ"],"The reverse activation energy is the rise from the products back to the top of the barrier: "+P+" kJ - "+Pr+" kJ = <b>"+earev+" kJ</b>.",{ask:ask});
-  if(ask==="dh")q=mcq(desc+"What is the value of \u0394H for the forward reaction?",(dh>0?"+":"")+dh+" kJ",[(dh>0?"-":"+")+Math.abs(dh)+" kJ",ea+" kJ",earev+" kJ"],"\u0394H is the energy of the products minus the energy of the reactants: "+Pr+" kJ - "+R+" kJ = <b>"+(dh>0?"+":"")+dh+" kJ</b>. The sign is part of the answer.",{ask:ask});
+  if(ask==="ea")q=mcq(desc+"What is the activation energy of the forward reaction?",ea+" kJ",[earev+" kJ",Math.abs(dh)+" kJ",(P)+" kJ"],"The activation energy is the rise from the reactants to the top of the barrier: "+P+" kJ - "+R+" kJ = <b>"+ea+" kJ</b>.",{ask:ask,shape:ask});
+  if(ask==="earev")q=mcq(desc+"What is the activation energy of the reverse reaction?",earev+" kJ",[ea+" kJ",Math.abs(dh)+" kJ",(P)+" kJ"],"The reverse activation energy is the rise from the products back to the top of the barrier: "+P+" kJ - "+Pr+" kJ = <b>"+earev+" kJ</b>.",{ask:ask,shape:ask});
+  if(ask==="dh")q=mcq(desc+"What is the value of \u0394H for the forward reaction?",(dh>0?"+":"")+dh+" kJ",[(dh>0?"-":"+")+Math.abs(dh)+" kJ",ea+" kJ",earev+" kJ"],"\u0394H is the energy of the products minus the energy of the reactants: "+Pr+" kJ - "+R+" kJ = <b>"+(dh>0?"+":"")+dh+" kJ</b>. The sign is part of the answer.",{ask:ask,shape:ask});
   var correct=exo?"Exothermic, because the products are lower in energy than the reactants":"Endothermic, because the products are higher in energy than the reactants";
   var wrong=exo?"Endothermic, because the products are higher in energy than the reactants":"Exothermic, because the products are lower in energy than the reactants";
-  if(ask==="type")q=mcq(desc+"How should the forward reaction be classified?",correct,[wrong,"Exothermic, because the barrier is high","Endothermic, because the barrier is low"],"Classification follows the relative energies of reactants and products, not the height of the barrier. <b>"+correct+"</b>.",{ask:ask});
+  if(ask==="type")q=mcq(desc+"How should the forward reaction be classified?",correct,[wrong,"Exothermic, because the barrier is high","Endothermic, because the barrier is low"],"Classification follows the relative energies of reactants and products, not the height of the barrier. <b>"+correct+"</b>.",{ask:ask,shape:ask});
   q.figure=potentialEnergySVG(R,P,Pr,{r:"Reactants: "+R+" kJ",k:"Barrier top: "+P+" kJ",p:"Products: "+Pr+" kJ"});
   return q;
 });
@@ -1506,11 +1506,11 @@ E("u2-61-conjugate-pair",2,["6.1"],1,"gen",function(){
   if(s.ask==="acid"){
     return mcq("The species "+s.sp+" is present in a "+gF(cc3)+" mol/L solution (a "+vv3+" mL sample). What is the conjugate acid of "+s.sp+"?",
       s.ca,[s.cb,s.sp+" itself","H\u2083O\u207A"],
-      "A conjugate acid is formed when the species accepts a proton, so it has one more H and one more unit of positive charge than the original: "+s.sp+" + H\u207A \u2192 "+s.ca+". The conjugate acid is <b>"+s.ca+"</b>.",{sp:s.sp});
+      "A conjugate acid is formed when the species accepts a proton, so it has one more H and one more unit of positive charge than the original: "+s.sp+" + H\u207A \u2192 "+s.ca+". The conjugate acid is <b>"+s.ca+"</b>.",{sp:s.sp,shape:"conjugate-acid"});
   }
   return mcq("The species "+s.sp+" is present in a "+gF(cc3)+" mol/L solution (a "+vv3+" mL sample). What is the conjugate base of "+s.sp+"?",
     s.cb,[s.ca,s.sp+" itself","H\u207A"],
-    "A conjugate base is what remains when the species donates a proton, so it has one fewer H and one more unit of negative charge: "+s.sp+" \u2192 "+s.cb+" + H\u207A. The conjugate base is <b>"+s.cb+"</b>.",{sp:s.sp});
+    "A conjugate base is what remains when the species donates a proton, so it has one fewer H and one more unit of negative charge: "+s.sp+" \u2192 "+s.cb+" + H\u207A. The conjugate base is <b>"+s.cb+"</b>.",{sp:s.sp,shape:"conjugate-base"});
 });
 
 E("u2-61-identify-roles",2,["6.1"],2,"var",varset([
@@ -3355,13 +3355,13 @@ E("u2-64-mc-ph-two-ways",2,["6.4"],2,"gen",function(){
     [ph+1,ph-1,14-ph,ph+2,ph-2,ph+0.5].forEach(function(v){var s=v.toFixed(2);if(s!==cStr&&!seen[s]){seen[s]=1;wr.push(s);}});
     return mcq("What is the pH of a solution with [H\u207A] = "+sci(mant,exp)+" mol/L?",
       cStr,wr.slice(0,3),
-      "pH = \u2212log[H\u207A] = \u2212log("+sci(mant,exp)+") = <b>"+cStr+"</b>.",{exp:exp,mant:mant});
+      "pH = \u2212log[H\u207A] = \u2212log("+sci(mant,exp)+") = <b>"+cStr+"</b>.",{exp:exp,mant:mant,shape:"h-to-ph"});
   }
   var cStr2=sci(mant,exp),seen2={},wr2=[];
   [sci(mant,exp-1),sci(mant,exp+1),sci(10-mant,exp),sci(mant*2>9?mant/2:mant*2,exp),sci(1.00,exp)].forEach(function(s){if(s!==cStr2&&!seen2[s]){seen2[s]=1;wr2.push(s);}});
   return mcq("A solution has a pH of "+ph.toFixed(2)+". What is its [H\u207A] in mol/L?",
     cStr2,wr2.slice(0,3),
-    "[H\u207A] = 10\u207B\u1D56\u1D34 = 10\u207B"+ph.toFixed(2)+" = <b>"+cStr2+" mol/L</b>.",{ph:ph.toFixed(2)});
+    "[H\u207A] = 10\u207B\u1D56\u1D34 = 10\u207B"+ph.toFixed(2)+" = <b>"+cStr2+" mol/L</b>.",{ph:ph.toFixed(2),shape:"ph-to-h"});
 });
 
 E("u2-68-mc-titration-find-conc",2,["6.8"],2,"gen",function(){
@@ -4544,7 +4544,7 @@ E("u3-76-diagram-language",3,["7.6"],2,"gen",function(){
       [exo?"The products store more chemical potential energy than the reactants":"The products store less chemical potential energy than the reactants; the difference was absorbed from the surroundings",
        "Both store the same energy, because energy cannot be stored in bonds",
        "The diagram shows kinetic energy, not potential energy"],
-      "The vertical gap between reactants and products is the energy stored difference. "+(exo?"Products lower means less energy stored in the products, and the difference left the system.":"Products higher means more energy stored in the products, taken in from the surroundings."),{aspect:aspect});
+      "The vertical gap between reactants and products is the energy stored difference. "+(exo?"Products lower means less energy stored in the products, and the difference left the system.":"Products higher means more energy stored in the products, taken in from the surroundings."),{aspect:aspect,shape:aspect});
     q.figure=potentialEnergySVG(0,Math.max(0,shift)+55,shift,{r:"Reactants",p:"Products"});
     return q;
   }
@@ -4555,7 +4555,7 @@ E("u3-76-diagram-language",3,["7.6"],2,"gen",function(){
       ["The enthalpy change of the reaction",
        "The heat released to the surroundings",
        "The energy stored in the products"],
-      "The barrier is measured from the reactant level to the peak: "+peak+" kJ - "+R+" kJ. It represents the activation energy. The enthalpy change is the separate gap between reactants and products.",{aspect:aspect});
+      "The barrier is measured from the reactant level to the peak: "+peak+" kJ - "+R+" kJ. It represents the activation energy. The enthalpy change is the separate gap between reactants and products.",{aspect:aspect,shape:aspect});
     q.figure=potentialEnergySVG(R,peak,P,{r:"Reactants: "+R+" kJ",k:"Barrier top: "+peak+" kJ",p:"Products: "+P+" kJ"});
     return q;
   }
@@ -4564,7 +4564,7 @@ E("u3-76-diagram-language",3,["7.6"],2,"gen",function(){
     [exo?"Endothermic, with \u0394H = +"+Math.abs(shift)+" kJ":"Exothermic, with \u0394H = -"+Math.abs(shift)+" kJ",
      exo?"Exothermic, with \u0394H = +"+Math.abs(shift)+" kJ":"Endothermic, with \u0394H = -"+Math.abs(shift)+" kJ",
      "Thermoneutral, with \u0394H = 0"],
-    "\u0394H = H(products) - H(reactants) = "+P+" kJ - "+R+" kJ = "+(shift>0?"+":"")+shift+" kJ. The sign decides the classification: <b>"+(exo?"Exothermic":"Endothermic")+"</b>.",{aspect:aspect});
+    "\u0394H = H(products) - H(reactants) = "+P+" kJ - "+R+" kJ = "+(shift>0?"+":"")+shift+" kJ. The sign decides the classification: <b>"+(exo?"Exothermic":"Endothermic")+"</b>.",{aspect:aspect,shape:aspect});
   q.figure=potentialEnergySVG(R,Math.max(R,P)+55,P,{r:"Reactants: "+R+" kJ",p:"Products: "+P+" kJ"});
   return q;
 });
@@ -5046,7 +5046,7 @@ E("u3-78-compare-release",3,["7.8"],2,"gen",function(){
     }
     sol="Compute ΔH = H(products) − H(reactants) for each:<br>Reaction A: ΔH = "+pA+" kJ − "+rA+" kJ = "+sFmt(dhA)+"<br>Reaction B: ΔH = "+pB+" kJ − "+rB+" kJ = "+sFmt(dhB)+"<br>The more negative ΔH corresponds to the greater heat release. Therefore, <b>"+key+"</b>.";
   }
-  return mcq(prompt,key,ds,sol,{mixed:mixed,rA:rA,pA:pA,rB:rB,pB:pB,dhA:dhA,dhB:dhB});
+  return mcq(prompt,key,ds,sol,{mixed:mixed,rA:rA,pA:pA,rB:rB,pB:pB,dhA:dhA,dhB:dhB,shape:mixed?"which-endothermic":"which-releases-more"});
 });
 
 // LEVEL: 3 - Determining limiting reactant from unequal acid/base volumes and concentrations before calculating molar enthalpy of neutralization.
@@ -5939,12 +5939,12 @@ E("u3-710-mc-per-mole-or-gram",3,["7.10"],2,"gen",function(){
     var win=A[2]>B[2]?A[0]:B[0];
     return mcq(stem+"Burning one mole of each fuel, which fuel releases more energy?",
       win,[A[0]===win?B[0]:A[0],"They release the same amount","It cannot be decided from these data"],
-      "Per mole, the releases are the molar enthalpies themselves: "+A[0]+" releases "+A[2]+" kJ/mol and "+B[0]+" releases "+B[2]+" kJ/mol. The larger molar enthalpy of combustion releases more per mole, so <b>"+win+"</b> releases more.",{a:A[0],b:B[0]});
+      "Per mole, the releases are the molar enthalpies themselves: "+A[0]+" releases "+A[2]+" kJ/mol and "+B[0]+" releases "+B[2]+" kJ/mol. The larger molar enthalpy of combustion releases more per mole, so <b>"+win+"</b> releases more.",{a:A[0],b:B[0],shape:"per-mole"});
   }
   var win2=perGramA>perGramB?A[0]:B[0];
   return mcq(stem+"Burning one gram of each fuel, which fuel releases more energy?",
     win2,[A[0]===win2?B[0]:A[0],"They release the same amount","It cannot be decided from these data"],
-    "Per gram, divide each molar enthalpy by the molar mass: "+A[0]+" releases "+A[2]+" / "+A[1].toFixed(2)+" = "+t3sf(perGramA)+" kJ/g, and "+B[0]+" releases "+B[2]+" / "+B[1].toFixed(2)+" = "+t3sf(perGramB)+" kJ/g. The larger value per gram releases more, so <b>"+win2+"</b> releases more.",{a:A[0],b:B[0]});
+    "Per gram, divide each molar enthalpy by the molar mass: "+A[0]+" releases "+A[2]+" / "+A[1].toFixed(2)+" = "+t3sf(perGramA)+" kJ/g, and "+B[0]+" releases "+B[2]+" / "+B[1].toFixed(2)+" = "+t3sf(perGramB)+" kJ/g. The larger value per gram releases more, so <b>"+win2+"</b> releases more.",{a:A[0],b:B[0],shape:"per-gram"});
 });
 
 E("u3-710-mc-energy-from-mass",3,["7.10"],2,"gen",function(){
@@ -5979,7 +5979,7 @@ E("u3-712-mc-formation-calc",3,["7.12"],2,"gen",function(){
   var scaleNote=scale===2?", with every coefficient in the equation doubled":"";
   return mcq("Standard enthalpies of formation: "+table+" Using these values, what is the enthalpy change for "+dirNote+" ("+s.rxn+")"+scaleNote+"?",
     o.c,o.w,
-    "\u0394H\u00B0 = \u03A3\u0394H\u0192\u00B0(products) \u2212 \u03A3\u0394H\u0192\u00B0(reactants), with each value multiplied by its coefficient in the balanced equation. Products total "+t3sf(sumP)+" kJ and reactants total "+t3sf(sumR)+" kJ, so \u0394H\u00B0 = "+t3sf(sumP)+" \u2212 ("+t3sf(sumR)+") = "+t3sf(sumP-sumR)+" kJ for the equation as written"+(scale===2?"; doubling every coefficient doubles the enthalpy change":"")+(rev?"; reversing the reaction reverses the sign":"")+". The enthalpy change is <b>"+o.c+"</b> for "+s.ask+".",{rxn:s.rxn});
+    "\u0394H\u00B0 = \u03A3\u0394H\u0192\u00B0(products) \u2212 \u03A3\u0394H\u0192\u00B0(reactants), with each value multiplied by its coefficient in the balanced equation. Products total "+t3sf(sumP)+" kJ and reactants total "+t3sf(sumR)+" kJ, so \u0394H\u00B0 = "+t3sf(sumP)+" \u2212 ("+t3sf(sumR)+") = "+t3sf(sumP-sumR)+" kJ for the equation as written"+(scale===2?"; doubling every coefficient doubles the enthalpy change":"")+(rev?"; reversing the reaction reverses the sign":"")+". The enthalpy change is <b>"+o.c+"</b> for "+s.ask+".",{rxn:s.rxn,shape:(rev?"reversed":"as-written")+(scale===2?"-doubled":"")});
 });
 
 E("u3-78-mc-molar-enthalpy",3,["7.8"],2,"gen",function(){
@@ -6359,11 +6359,11 @@ E("u4-83-net-reaction",4,["8.3"],2,"gen",function(){
     return mcq("A cell is built from "+c.desc+" "+ctx+". Which overall equation and standard cell potential are correct?",
       c.eq+", E\u00B0cell = +"+c.E+" V",
       c.w.map(function(x){return x+", E\u00B0cell = +"+c.E+" V";}).concat([]).slice(0,2).concat([c.eq+", E\u00B0cell = -"+c.E+" V"]),
-      "Balance the half-reactions so the electrons cancel (scaling a half-reaction does not change its E\u00B0), and take E\u00B0cell = E\u00B0(cathode) - E\u00B0(anode), which is positive for a spontaneous cell. <b>"+c.eq+", E\u00B0cell = +"+c.E+" V</b>.",{});
+      "Balance the half-reactions so the electrons cancel (scaling a half-reaction does not change its E\u00B0), and take E\u00B0cell = E\u00B0(cathode) - E\u00B0(anode), which is positive for a spontaneous cell. <b>"+c.eq+", E\u00B0cell = +"+c.E+" V</b>.",{shape:"equation-and-potential"});
   }
   return mcq("A cell is built from "+c.desc+" "+ctx+". Which overall equation is correct?",
     c.eq,c.w,
-    "Write the two half-reactions, scale them so the electrons lost equal the electrons gained, and add. The electrons cancel and the result is <b>"+c.eq+"</b>. Watch for distractors that keep electrons in the overall equation or leave the electron counts unbalanced.",{});
+    "Write the two half-reactions, scale them so the electrons lost equal the electrons gained, and add. The electrons cancel and the result is <b>"+c.eq+"</b>. Watch for distractors that keep electrons in the overall equation or leave the electron counts unbalanced.",{shape:"equation-only"});
 });
 
 var IDHCASES=[
@@ -6517,7 +6517,7 @@ E("u4-84-build-cell",4,["8.4"],2,"gen",function(){
       ["Anode: "+cathode.metal+" (oxidation); cathode: "+anode.metal+" (reduction); electrons flow from "+cathode.metal+" to "+anode.metal+" through the wire; the "+cathode.metal+" electrode loses mass",
        "Anode: "+anode.metal+" (reduction); cathode: "+cathode.metal+" (oxidation); electrons flow through the salt bridge",
        "Anode: "+anode.metal+" (oxidation); cathode: "+cathode.metal+" (reduction); the "+cathode.metal+" electrode loses mass as it dissolves"],
-      "The couple with the lower E\u00B0 supplies the anode: "+anode.metal+" ("+eF(anode.e)+" V) is oxidized and dissolves, while "+cathode.ion+" is reduced at the "+cathode.metal+" cathode ("+eF(cathode.e)+" V), which gains mass. Electrons flow anode to cathode through the wire. <b>Anode: "+anode.metal+"; cathode: "+cathode.metal+"</b>.",{mode:mode});
+      "The couple with the lower E\u00B0 supplies the anode: "+anode.metal+" ("+eF(anode.e)+" V) is oxidized and dissolves, while "+cathode.ion+" is reduced at the "+cathode.metal+" cathode ("+eF(cathode.e)+" V), which gains mass. Electrons flow anode to cathode through the wire. <b>Anode: "+anode.metal+"; cathode: "+cathode.metal+"</b>.",{mode:mode,shape:mode});
       q.figure=galvanicCellSVG(A.metal+" electrode",A.ion+"(aq) solution",B.metal+" electrode",B.ion+"(aq) solution","Salt bridge");
       return q;
   }
@@ -6526,7 +6526,7 @@ E("u4-84-build-cell",4,["8.4"],2,"gen",function(){
     [cathode.metal+"(s) | "+cathode.ion+"(aq) || "+anode.ion+"(aq) | "+anode.metal+"(s)",
      anode.metal+"(s) | "+cathode.ion+"(aq) || "+anode.ion+"(aq) | "+cathode.metal+"(s)",
      anode.ion+"(aq) | "+anode.metal+"(s) || "+cathode.metal+"(s) | "+cathode.ion+"(aq)"],
-    "Cell notation lists the anode (oxidation) on the left and the cathode (reduction) on the right, with a single line for a phase boundary and a double line for the salt bridge. The anode is "+anode.metal+" (lower E\u00B0). <b>"+notation+"</b>.",{mode:mode});
+    "Cell notation lists the anode (oxidation) on the left and the cathode (reduction) on the right, with a single line for a phase boundary and a double line for the salt bridge. The anode is "+anode.metal+" (lower E\u00B0). <b>"+notation+"</b>.",{mode:mode,shape:mode});
     q.figure=galvanicCellSVG(A.metal+" electrode",A.ion+"(aq) solution",B.metal+" electrode",B.ion+"(aq) solution","Salt bridge");
     return q;
 });
@@ -6664,7 +6664,7 @@ E("u4-86-table-reading",4,["8.6"],1,"gen",function(){
     var ds=s.filter(function(x){return x!==best;});
     return mcq("At "+t+" \u00B0C, four oxidizing agents are compared using the reduction potential table: "+s.join(", ")+". Which is the strongest oxidizing agent?",
       best,ds,
-      "The strongest oxidizing agent is the species most eager to be reduced, which sits with the highest (most positive) E\u00B0 in the table. That is <b>"+best+"</b> ("+eF(vals[best])+" V).",{});
+      "The strongest oxidizing agent is the species most eager to be reduced, which sits with the highest (most positive) E\u00B0 in the table. That is <b>"+best+"</b> ("+eF(vals[best])+" V).",{shape:"strongest-oxidizing"});
   }
   var redMap={"F\u2082":"F\u207B","Cl\u2082":"Cl\u207B","Br\u2082":"Br\u207B","I\u2082":"I\u207B","O\u2082":"H\u2082O","Ag\u207A":"Ag","Cu\u00B2\u207A":"Cu","Fe\u00B3\u207A":"Fe\u00B2\u207A","H\u207A":"H\u2082","Zn\u00B2\u207A":"Zn"};
   var worst=s.slice().sort(function(a,b){return vals[a]-vals[b];})[0];
@@ -6672,7 +6672,7 @@ E("u4-86-table-reading",4,["8.6"],1,"gen",function(){
   var ds2=s.filter(function(x){return x!==worst;}).map(function(x){return redMap[x];});
   return mcq("At "+t+" \u00B0C, the reduced forms of four couples are compared using the reduction potential table: the couples are those of "+s.join(", ")+". Which reduced form is the strongest reducing agent?",
     bestRed,ds2,
-    "The strongest reducing agent is the reduced form of the couple with the lowest (most negative) E\u00B0: it gives up electrons most readily. That couple is "+worst+" ("+eF(vals[worst])+" V), whose reduced form is <b>"+bestRed+"</b>.",{});
+    "The strongest reducing agent is the reduced form of the couple with the lowest (most negative) E\u00B0: it gives up electrons most readily. That couple is "+worst+" ("+eF(vals[worst])+" V), whose reduced form is <b>"+bestRed+"</b>.",{shape:"strongest-reducing"});
 });
 
 E("u4-86-strongest-ranking",4,["8.6"],2,"var",varset([
@@ -7095,11 +7095,11 @@ E("u4-87-mc-cell-from-table",4,["8.7"],2,"gen",function(){
     while(o.w.length<3)o.w.push(eF(ecell+0.50)+" V");
     return mcq(table+" What is the standard potential of a voltaic cell built from these two half-cells?",
       o.c,o.w.slice(0,3),
-      "The half-cell with the higher reduction potential is the cathode ("+cath.metal+"), and the other is oxidized at the anode ("+an.metal+"). E\u00B0cell = E\u00B0cathode \u2212 E\u00B0anode = "+eF(cath.e)+" \u2212 ("+eF(an.e)+") = <b>"+o.c+"</b>.",{a:A.metal,b:B.metal});
+      "The half-cell with the higher reduction potential is the cathode ("+cath.metal+"), and the other is oxidized at the anode ("+an.metal+"). E\u00B0cell = E\u00B0cathode \u2212 E\u00B0anode = "+eF(cath.e)+" \u2212 ("+eF(an.e)+") = <b>"+o.c+"</b>.",{a:A.metal,b:B.metal,shape:"cell-potential"});
   }
   return mcq(table+" In the voltaic cell built from these two half-cells, which metal is oxidized at the anode?",
     an.metal,[cath.metal,"Both metals are oxidized","Neither metal is oxidized"],
-    "Oxidation happens at the anode, and the anode is the half-cell with the lower reduction potential: "+an.ion+" has E\u00B0 = "+eF(an.e)+" V, below "+cath.ion+" at "+eF(cath.e)+" V. So <b>"+an.metal+"</b> is oxidized.",{a:A.metal,b:B.metal});
+    "Oxidation happens at the anode, and the anode is the half-cell with the lower reduction potential: "+an.ion+" has E\u00B0 = "+eF(an.e)+" V, below "+cath.ion+" at "+eF(cath.e)+" V. So <b>"+an.metal+"</b> is oxidized.",{a:A.metal,b:B.metal,shape:"which-anode"});
 });
 
 /* ----- bank-br.js ----- */

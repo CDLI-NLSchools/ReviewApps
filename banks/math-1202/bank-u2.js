@@ -468,7 +468,7 @@ E("u2-error-formula", 2, ["2.5","3.23"], 2, "gen", function(){
       {t:"The student found area: perimeter adds the sides, giving "+right+" m", fb:"Correct: multiplication of length by width is area, and "+wrong+" sq m would also be far too large for this rectangle boundary."},
       [{t:"No error: multiplying length by width is how perimeter is found", fb:"Multiplying length by width gives area, not the distance around."},{t:"The error is only rounding: the correct perimeter is "+(wrong+2)+" m", fb:"The method itself is wrong, not the rounding: perimeter adds sides."},{t:"The student should have divided: the correct perimeter is "+fmt(Math.round(wrong/W*10)/10)+" m", fb:"Division does not give a boundary length here either."}],
       "Perimeter adds the sides, it does not multiply them, and a quick size check also rules out "+wrong+" m around this small rectangle. \\[ P = 2("+L+") + 2("+W+") = "+right+"\\ \\text{m} \\] The answer is <b>area was found instead of perimeter; correct perimeter "+right+" m</b>.",
-      {mode:mode, L:L, W:W});
+      {mode:mode, shape:"mode-"+(mode), L:L, W:W});
   }
   if(mode==="circ"){
     var r=pick([4,5,6,8,10]); var wrong=Math.round(Math.PI*r*10)/10, right=Math.round(2*Math.PI*r*10)/10;
@@ -476,14 +476,14 @@ E("u2-error-formula", 2, ["2.5","3.23"], 2, "gen", function(){
       {t:"The student used pi times radius: circumference is 2 pi r, giving about "+fmt(right,1)+" cm", fb:"Correct: the factor 2 is missing, and the result was also about half a sensible circumference."},
       [{t:"No error at all: pi times the radius is exactly how circumference is found", fb:"That formula gives only half the circumference: the full formula is 2 pi r."},{t:"The error is using pi at all: the correct circumference is the diameter, "+(2*r)+" cm", fb:"That is the diameter, not the distance around the circle."},{t:"The student should have squared the radius: the correct value is about "+fmt(Math.round(Math.PI*r*r*10)/10,1)+" cm", fb:"Squaring the radius belongs to the area formula, not circumference."}],
       "The circumference formula needs the factor 2. \\[ C = 2\\pi("+r+") \\approx "+fmt(right,1)+"\\ \\text{cm} \\] The answer is <b>missing factor 2; correct circumference about "+fmt(right,1)+" cm</b>.",
-      {mode:mode, r:r});
+      {mode:mode, shape:"mode-"+(mode), r:r});
   }
   var L=ri(20,50), W=ri(15,40), H=ri(10,30); var wrongP=L*W*H, rightS=L+W+H;
   return mcq("A student finds the shipping size of a parcel "+L+" cm by "+W+" cm by "+H+" cm by multiplying all three measures, getting "+wrongP+" cm. What is the error, and what is the correct shipping size?",
     {t:"The student found volume: shipping size adds the measures, giving "+rightS+" cm", fb:"Correct: L + W + H is a sum, and "+wrongP+" cm is wildly unreasonable as a parcel size sum."},
     [{t:"No error: shipping size is found by multiplying the three measures", fb:"Multiplying gives volume in cubic units, not the shipping size sum."},{t:"The error is in the units only: the correct shipping size is "+wrongP+" m", fb:"Changing units does not fix the operation: the rule adds the three measures."},{t:"The student should have averaged the measures: the correct size is "+fmt(Math.round(rightS/3*10)/10)+" cm", fb:"Averaging divides the sum by 3, which the shipping rule does not do."}],
     "Shipping size is the sum L + W + H. \\[ "+L+" + "+W+" + "+H+" = "+rightS+"\\ \\text{cm} \\] The answer is <b>volume was found instead of the size sum; correct size "+rightS+" cm</b>.",
-    {mode:mode, L:L, W:W, H:H});
+    {mode:mode, shape:"mode-"+(mode), L:L, W:W, H:H});
 }, ["Compare the student method with the correct formula for that measure.", "Name the wrong operation first, then redo the calculation with the right formula."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Perimeter with the gate opening removed: 2L + 2W less the gate; the taught two-step, despite the create name.

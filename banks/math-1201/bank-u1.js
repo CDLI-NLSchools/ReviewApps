@@ -654,41 +654,41 @@ E("u1-sphere",1,["5.7","5.8"],2,"gen",function(){
   if(mode===1){
     var ans=u1r1(4*Math.PI*r*r);
     var q=numq("A "+prof.name+" has radius "+r+" cm. Determine its surface area. Give your answer to the nearest tenth, in square centimetres.",ans,0.11,
-      "The surface area of a sphere is four pi times radius squared: \\[ \\begin{aligned} SA &= 4\\pi r^2 \\\\ &= 4\\pi("+r+")^2 \\\\ &\\approx "+fmt(ans)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans)+" square centimetres</b>.",{mode:mode,r:r,prof:prof.name});
+      "The surface area of a sphere is four pi times radius squared: \\[ \\begin{aligned} SA &= 4\\pi r^2 \\\\ &= 4\\pi("+r+")^2 \\\\ &\\approx "+fmt(ans)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans)+" square centimetres</b>.",{mode:mode,shape:["surface area","volume","surface area","volume","radius from surface area","radius from surface area"][mode-1],r:r,prof:prof.name});
     q.figure=sphereSVG(fmt(r)+" cm",null);
     return q;
   }
   if(mode===2){
     var ans2=u1r1(4*Math.PI*r*r*r/3);
     var q=numq("A "+prof.name+" has radius "+r+" cm. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans2,0.11,
-      "The volume of a sphere is four thirds pi times radius cubed: \\[ \\begin{aligned} V &= \\frac{4}{3}\\pi r^3 \\\\ &= \\frac{4}{3}\\pi("+r+")^3 \\\\ &\\approx "+fmt(ans2)+" \\end{aligned} \\] So the volume is <b>"+fmt(ans2)+" cubic centimetres</b>.",{mode:mode,r:r,prof:prof.name});
+      "The volume of a sphere is four thirds pi times radius cubed: \\[ \\begin{aligned} V &= \\frac{4}{3}\\pi r^3 \\\\ &= \\frac{4}{3}\\pi("+r+")^3 \\\\ &\\approx "+fmt(ans2)+" \\end{aligned} \\] So the volume is <b>"+fmt(ans2)+" cubic centimetres</b>.",{mode:mode,shape:["surface area","volume","surface area","volume","radius from surface area","radius from surface area"][mode-1],r:r,prof:prof.name});
     q.figure=sphereSVG(fmt(r)+" cm",null);
     return q;
   }
   if(mode===3){
     var d=r*2,ans3=u1r1(4*Math.PI*r*r);
     var q=numq("A "+prof.name+" has diameter "+d+" cm. Determine its surface area. Give your answer to the nearest tenth, in square centimetres.",ans3,0.11,
-      "Halve the diameter to get the radius, then use the sphere formula: \\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r+" \\\\ SA &= 4\\pi("+r+")^2 \\\\ &\\approx "+fmt(ans3)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans3)+" square centimetres</b>.",{mode:mode,r:r,prof:prof.name});
+      "Halve the diameter to get the radius, then use the sphere formula: \\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r+" \\\\ SA &= 4\\pi("+r+")^2 \\\\ &\\approx "+fmt(ans3)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans3)+" square centimetres</b>.",{mode:mode,shape:["surface area","volume","surface area","volume","radius from surface area","radius from surface area"][mode-1],r:r,prof:prof.name});
     q.figure=sphereSVG(null,fmt(d)+" cm");
     return q;
   }
   if(mode===4){
     var d4=r*2,ans4=u1r1(4*Math.PI*r*r*r/3);
     var q=numq("A "+prof.name+" has diameter "+d4+" cm. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans4,0.11,
-      "Halve the diameter to get the radius, then use the sphere formula: \\[ \\begin{aligned} r &= "+d4+" \\div 2 = "+r+" \\\\ V &= \\frac{4}{3}\\pi("+r+")^3 \\\\ &\\approx "+fmt(ans4)+" \\end{aligned} \\] So the volume is <b>"+fmt(ans4)+" cubic centimetres</b>.",{mode:mode,r:r,prof:prof.name});
+      "Halve the diameter to get the radius, then use the sphere formula: \\[ \\begin{aligned} r &= "+d4+" \\div 2 = "+r+" \\\\ V &= \\frac{4}{3}\\pi("+r+")^3 \\\\ &\\approx "+fmt(ans4)+" \\end{aligned} \\] So the volume is <b>"+fmt(ans4)+" cubic centimetres</b>.",{mode:mode,shape:["surface area","volume","surface area","volume","radius from surface area","radius from surface area"][mode-1],r:r,prof:prof.name});
     q.figure=sphereSVG(null,fmt(d4)+" cm");
     return q;
   }
   if(mode===5){
     var SA5=u1r1(4*Math.PI*r*r);
     var q=numq("A sphere has surface area "+fmt(SA5)+" square centimetres. Determine its radius. Give your answer to the nearest tenth, in centimetres.",r,0.11,
-      "Substitute the known value into the surface area formula \\(SA = 4\\pi r^2\\) and solve for the radius: \\[ \\begin{aligned} "+fmt(SA5)+" &= 4\\pi r^2 \\\\ r^2 &\\approx \\frac{"+fmt(SA5)+"}{4\\pi} \\\\ r &\\approx "+r+" \\end{aligned} \\] So the radius is <b>"+r+" centimetres</b>.",{mode:mode,r:r,prof:prof.name});
+      "Substitute the known value into the surface area formula \\(SA = 4\\pi r^2\\) and solve for the radius: \\[ \\begin{aligned} "+fmt(SA5)+" &= 4\\pi r^2 \\\\ r^2 &\\approx \\frac{"+fmt(SA5)+"}{4\\pi} \\\\ r &\\approx "+r+" \\end{aligned} \\] So the radius is <b>"+r+" centimetres</b>.",{mode:mode,shape:["surface area","volume","surface area","volume","radius from surface area","radius from surface area"][mode-1],r:r,prof:prof.name});
     q.figure=sphereSVG("?",null);
     return q;
   }
   var SA6=u1r1(4*Math.PI*r*r);
   var q=numq("A sphere has surface area "+fmt(SA6)+" square centimetres. Determine its diameter. Give your answer to the nearest tenth, in centimetres.",r*2,0.11,
-    "Substitute the known value into the surface area formula \\(SA = 4\\pi r^2\\) and solve for the radius, then double it: \\[ \\begin{aligned} "+fmt(SA6)+" &= 4\\pi r^2 \\\\ r^2 &\\approx \\frac{"+fmt(SA6)+"}{4\\pi} \\\\ r &\\approx "+r+" \\\\ d &= 2 \\times "+r+" = "+(r*2)+" \\end{aligned} \\] So the diameter is <b>"+(r*2)+" centimetres</b>.",{mode:mode,r:r,prof:prof.name});
+    "Substitute the known value into the surface area formula \\(SA = 4\\pi r^2\\) and solve for the radius, then double it: \\[ \\begin{aligned} "+fmt(SA6)+" &= 4\\pi r^2 \\\\ r^2 &\\approx \\frac{"+fmt(SA6)+"}{4\\pi} \\\\ r &\\approx "+r+" \\\\ d &= 2 \\times "+r+" = "+(r*2)+" \\end{aligned} \\] So the diameter is <b>"+(r*2)+" centimetres</b>.",{mode:mode,shape:["surface area","volume","surface area","volume","radius from surface area","radius from surface area"][mode-1],r:r,prof:prof.name});
   q.figure=sphereSVG(null,"?");
   return q;
 });
@@ -894,20 +894,20 @@ E("u1-sphere-pair",1,["5.7","5.8"],2,"gen",function(){
   if(mode===1){
     var ans=u1r1(4*Math.PI*r*r);
     var q=numq("The circumference of the great circle of a "+prof.name+" is \\("+(2*r)+"\\pi\\) cm. Determine the surface area of the sphere. Give your answer to the nearest tenth, in square centimetres.",ans,0.11,
-      "The great circle has the same radius as the sphere, so first recover the radius from its circumference: \\[ \\begin{aligned} 2\\pi r &= "+(2*r)+"\\pi \\\\ r &= "+r+" \\\\ SA &= 4\\pi("+r+")^2 \\\\ &\\approx "+fmt(ans)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans)+" square centimetres</b>.",{mode:mode,r:r,prof:prof.name});
+      "The great circle has the same radius as the sphere, so first recover the radius from its circumference: \\[ \\begin{aligned} 2\\pi r &= "+(2*r)+"\\pi \\\\ r &= "+r+" \\\\ SA &= 4\\pi("+r+")^2 \\\\ &\\approx "+fmt(ans)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans)+" square centimetres</b>.",{mode:mode,shape:["surface area from circumference","volume from surface area","surface area from volume"][mode-1],r:r,prof:prof.name});
     q.figure=sphereSVG("?",null);
     return q;
   }
   if(mode===2){
     var ans2=u1r1(4*Math.PI*r*r*r/3);
     var q=numq("A "+prof.name+" has surface area \\("+(4*r*r)+"\\pi\\) square centimetres. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans2,0.11,
-      "Substitute the known value into the surface area formula \\(SA = 4\\pi r^2\\) and solve for the radius first: \\[ \\begin{aligned} 4\\pi r^2 &= "+(4*r*r)+"\\pi \\\\ r^2 &= "+(r*r)+" \\\\ r &= "+r+" \\\\ V &= \\frac{4}{3}\\pi("+r+")^3 \\\\ &\\approx "+fmt(ans2)+" \\end{aligned} \\] So the volume is <b>"+fmt(ans2)+" cubic centimetres</b>.",{mode:mode,r:r,prof:prof.name});
+      "Substitute the known value into the surface area formula \\(SA = 4\\pi r^2\\) and solve for the radius first: \\[ \\begin{aligned} 4\\pi r^2 &= "+(4*r*r)+"\\pi \\\\ r^2 &= "+(r*r)+" \\\\ r &= "+r+" \\\\ V &= \\frac{4}{3}\\pi("+r+")^3 \\\\ &\\approx "+fmt(ans2)+" \\end{aligned} \\] So the volume is <b>"+fmt(ans2)+" cubic centimetres</b>.",{mode:mode,shape:["surface area from circumference","volume from surface area","surface area from volume"][mode-1],r:r,prof:prof.name});
     q.figure=sphereSVG("?",null);
     return q;
   }
   var r3=3*ri(Math.ceil(prof.lo/3),Math.floor(prof.hi/3)),Vc=4*r3*r3*r3/3,ans3=u1r1(4*Math.PI*r3*r3);
   var q=numq("A "+prof.name+" has volume \\("+Vc+"\\pi\\) cubic centimetres. Determine its surface area. Give your answer to the nearest tenth, in square centimetres.",ans3,0.11,
-    "Substitute the known value into the volume formula \\(V = \\frac{4}{3}\\pi r^3\\) and solve for the radius first: \\[ \\begin{aligned} \\frac{4}{3}\\pi r^3 &= "+Vc+"\\pi \\\\ r^3 &= "+(r3*r3*r3)+" \\\\ r &= "+r3+" \\\\ SA &= 4\\pi("+r3+")^2 \\\\ &\\approx "+fmt(ans3)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans3)+" square centimetres</b>.",{mode:mode,r:r3,prof:prof.name});
+    "Substitute the known value into the volume formula \\(V = \\frac{4}{3}\\pi r^3\\) and solve for the radius first: \\[ \\begin{aligned} \\frac{4}{3}\\pi r^3 &= "+Vc+"\\pi \\\\ r^3 &= "+(r3*r3*r3)+" \\\\ r &= "+r3+" \\\\ SA &= 4\\pi("+r3+")^2 \\\\ &\\approx "+fmt(ans3)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans3)+" square centimetres</b>.",{mode:mode,shape:["surface area from circumference","volume from surface area","surface area from volume"][mode-1],r:r3,prof:prof.name});
   q.figure=sphereSVG("?",null);
   return q;
 });
@@ -1038,16 +1038,16 @@ E("u1-instrument-problem",1,["5.14"],2,"gen",function(){
   if(mode===2){
     var T=ri(2,6),P=pick([25,40,55,70,85,120,150]),ans2=T*100-P;
     return numq("A measuring tape shows that a board is "+T+" metres long. A piece "+P+" centimetres long is cut off one end. Determine the length of the board that remains, in centimetres.",ans2,0.011,
-      "Change the tape reading to centimetres first, then subtract the piece cut off: \\[ \\begin{aligned} "+T+" \\times 100 &= "+(T*100)+" \\\\ "+(T*100)+" - "+P+" &= "+ans2+" \\end{aligned} \\] So the length remaining is <b>"+ans2+" centimetres</b>.",{mode:mode,T:T,P:P});
+      "Change the tape reading to centimetres first, then subtract the piece cut off: \\[ \\begin{aligned} "+T+" \\times 100 &= "+(T*100)+" \\\\ "+(T*100)+" - "+P+" &= "+ans2+" \\end{aligned} \\] So the length remaining is <b>"+ans2+" centimetres</b>.",{mode:mode,shape:["rectangle","board remaining","square post","ruler marks"][mode-1],T:T,P:P});
   }
   if(mode===3){
     var s=ri(6,15),P3=4*s;
     return numq("A tape measure wrapped around a square fence post reads "+P3+" centimetres. The reading is the perimeter of the square cross-section of the post. Determine the width of one face of the post, in centimetres.",s,0.011,
-      "The tape reading covers the four equal faces of the square cross-section, so divide by four: \\[ \\begin{aligned} "+P3+" \\div 4 &= "+s+" \\end{aligned} \\] So one face is <b>"+s+" centimetres</b> wide.",{mode:mode,s:s});
+      "The tape reading covers the four equal faces of the square cross-section, so divide by four: \\[ \\begin{aligned} "+P3+" \\div 4 &= "+s+" \\end{aligned} \\] So one face is <b>"+s+" centimetres</b> wide.",{mode:mode,shape:["rectangle","board remaining","square post","ruler marks"][mode-1],s:s});
   }
   var start=pick([1.5,2.5,3.2,4.6]),len=ri(5,9)+pick([0,0.5]),end=u1r1(start+len);
   var q=numq("On a centimetre ruler, a strip of card starts at the "+fmt(start)+" centimetre mark and ends at the "+fmt(end)+" centimetre mark. Determine the length of the strip, in centimetres.",len,0.011,
-    "Subtract the starting mark from the ending mark, since the strip does not start at zero: \\[ "+fmt(end)+" - "+fmt(start)+" = "+fmt(len)+" \\] The length is <b>"+fmt(len)+" centimetres</b>.",{mode:mode,start:start});
+    "Subtract the starting mark from the ending mark, since the strip does not start at zero: \\[ "+fmt(end)+" - "+fmt(start)+" = "+fmt(len)+" \\] The length is <b>"+fmt(len)+" centimetres</b>.",{mode:mode,shape:["rectangle","board remaining","square post","ruler marks"][mode-1],start:start});
   q.figure=u1figRuler({min:0,max:Math.ceil(end)+1,major:1,minorPer:10,from:start,to:end,unit:"cm"});
   return q;
 });
@@ -1204,7 +1204,7 @@ E("u1-pk-sa-problem", 1, ["5.2"], 2, "gen", function(){
     var cans=Math.ceil(sa/cover-0.0000001);
     var q = numq("A storage tank shaped like a right rectangular prism measures "+fmt(l)+" m long, "+fmt(w)+" m wide and "+fmt(h)+" m high. It will be painted on the outside, on all faces. One can of paint covers "+cover+" square metres. How many cans of paint are needed?", cans, 0.01,
       "Work face by face: the three different faces have areas "+fmt(l*w)+", "+fmt(l*h)+" and "+fmt(w*h)+", and each face has an identical partner opposite it, so the surface area is twice the sum of the three face areas: \\[ \\begin{aligned} SA &= 2("+fmt(l*w)+"+"+fmt(l*h)+"+"+fmt(w*h)+") \\\\ &= "+fmt(sa)+" \\end{aligned} \\] Then \\("+fmt(sa)+" \\div "+cover+" \\approx "+fmt(u2r2(sa/cover))+"\\), so a part can is not enough. The number of cans needed is <b>"+cans+"</b>.",
-      {mode:"paint-cans", l:l, w:w, h:h, cover:cover});
+      {mode:"paint-cans",shape:"paint-cans", l:l, w:w, h:h, cover:cover});
     q.figure = solRectPrism(l, w, h, fmt(l) + " m", fmt(w) + " m", fmt(h) + " m", "Rectangular prism tank with labelled dimensions");
     return q;
   }
@@ -1214,7 +1214,7 @@ E("u1-pk-sa-problem", 1, ["5.2"], 2, "gen", function(){
   var cost=u2r2(sa2*price);
   var q = numq("A gift box shaped like a right rectangular prism measures "+fmt(l2)+" m long, "+fmt(w2)+" m wide and "+fmt(h2)+" m high. It is covered on all faces with fabric that costs $"+price+" per square metre. What is the total cost of the fabric, in dollars, to the nearest cent?", cost, 0.05,
     "Work face by face: the three different faces have areas "+fmt(u2r2(l2*w2))+", "+fmt(u2r2(l2*h2))+" and "+fmt(u2r2(w2*h2))+", and each face has an identical partner opposite it, so the surface area is twice the sum of the three face areas: \\[ \\begin{aligned} SA &= 2("+fmt(u2r2(l2*w2))+"+"+fmt(u2r2(l2*h2))+"+"+fmt(u2r2(w2*h2))+") \\\\ &= "+fmt(u2r2(sa2))+" \\end{aligned} \\] Then \\("+fmt(u2r2(sa2))+" \\times "+price+" = "+fmt(cost)+"\\). The total cost is <b>$"+fmt(cost)+"</b>.",
-    {mode:"fabric-cost", l:l2, w:w2, h:h2, price:price});
+    {mode:"fabric-cost",shape:"fabric-cost", l:l2, w:w2, h:h2, price:price});
     q.figure = solRectPrism(l2, w2, h2, fmt(l2) + " m", fmt(w2) + " m", fmt(h2) + " m", "Rectangular prism box with labelled dimensions");
     return q;
 }, ["Work out the total surface area before you use the coverage or the price.", "Divide the surface area by the coverage per can, or multiply it by the price per square metre."]);
@@ -1331,7 +1331,7 @@ E("u1-pk-area-circle", 1, ["5.2"], 2, "gen", function(){
       {t:fmtF(As,2)+" cm²", fb:"Yes: half of 3.14 x "+rs+"² is "+fmtF(As,2)+" cm²."},
       dsS,
       "\\[ \\begin{aligned} A &= "+FR("3.14 \\times "+rs+"^2","2")+" \\\\ &= "+fmtF(As,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(As,2)+" cm²</b>.",
-      {mode:"semi", r:rs});
+      {mode:"semi",shape:"semicircle", r:rs});
     qS.figure=circleSVG("r = "+rs+" cm","r");
     return qS;
   }
@@ -1348,7 +1348,7 @@ E("u1-pk-area-circle", 1, ["5.2"], 2, "gen", function(){
       {t:fmtF(A,2)+" cm²", fb:"Yes: A = 3.14 x "+r+"² = "+fmtF(A,2)+" cm²."},
       ds,
       "\\[ \\begin{aligned} A &= \\pi r^2 \\\\ &= 3.14 \\times "+r+"^2 \\\\ &= "+fmtF(A,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(A,2)+" cm²</b>.",
-      {mode:"r", r:r});
+      {mode:"r",shape:"circle", r:r});
     q.figure=circleSVG("r = "+r+" cm","r");
     return q;
   }
@@ -1364,7 +1364,7 @@ E("u1-pk-area-circle", 1, ["5.2"], 2, "gen", function(){
     {t:fmtF(A2,2)+" cm²", fb:"Yes: radius is "+r2+" cm, and A = 3.14 x "+r2+"² = "+fmtF(A2,2)+" cm²."},
     ds2,
     "\\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r2+" \\\\ A &= \\pi r^2 = 3.14 \\times "+r2+"^2 \\\\ &= "+fmtF(A2,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(A2,2)+" cm²</b>.",
-    {mode:"d", d:d});
+    {mode:"d",shape:"circle", d:d});
   q2.figure=circleSVG("d = "+d+" cm","d");
   return q2;
 }, ["Area of a circle is pi times the radius squared.", "Start by making sure you have the radius; halve the diameter if that is what is given."]);
@@ -1468,7 +1468,7 @@ E("u1-pk-ratio-problem", 1, ["6.1"], 2, "gen", function () {
     ];
     var prompt = pick(ctxs);
     var sol = "Each ratio part stands for the same scale amount: \\[ \\begin{aligned} \\text{scale} &= " + given + " \\div " + a + " = " + s + " \\\\ \\text{second amount} &= " + b + " \\times " + s + " = " + ans + " \\end{aligned} \\] So the second amount is <b>" + ans + "</b>.";
-    return numq(prompt, ans, 0.01, sol, { mode: "ratio-scale", a: a, b: b });
+    return numq(prompt, ans, 0.01, sol, { mode: "ratio-scale",shape:"scale a ratio", a: a, b: b });
   }
   var pairs2 = [[3, 2], [5, 3], [4, 3], [7, 5], [3, 5], [5, 2]];
   var pr2 = pick(pairs2), a2 = pr2[0], b2 = pr2[1], s2 = ri(2, 8), tot = (a2 + b2) * s2, ans2 = a2 * s2;
@@ -1479,7 +1479,7 @@ E("u1-pk-ratio-problem", 1, ["6.1"], 2, "gen", function () {
   ];
   var prompt2 = pick(ctxs2);
   var sol2 = "Add the ratio parts to find the value of one part, then take the first share: \\[ \\begin{aligned} \\text{one part} &= " + tot + " \\div " + (a2 + b2) + " = " + s2 + " \\\\ \\text{first share} &= " + a2 + " \\times " + s2 + " = " + ans2 + " \\end{aligned} \\] So the first share is <b>" + ans2 + "</b>.";
-  return numq(prompt2, ans2, 0.01, sol2, { mode: "ratio-share", a: a2, b: b2 });
+  return numq(prompt2, ans2, 0.01, sol2, { mode: "ratio-share",shape:"share in a ratio", a: a2, b: b2 });
 }, ["Work out the value of one ratio part first; every part in the ratio has that same value.", "First find the scale or the value of one part from the amount you are given."]);
 E("u1-pk-unit-rate-cost", 1, ["6.1"], 2, "gen", function(){
   var goods=[["muffins","muffin"],["juice boxes","juice box"],["granola bars","granola bar"],["yogurt cups","yogurt cup"],["bagels","bagel"]];

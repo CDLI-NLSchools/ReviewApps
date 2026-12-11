@@ -221,7 +221,7 @@ E("u2-perfect",2,["1.8","1.9","1.10"],1,"gen",function(){
     return mcq("How is the number \\("+n+"\\) best classified?",
       ansText,
       ["Perfect square only","Perfect cube only","Both a perfect square and a perfect cube","Neither a perfect square nor a perfect cube"].filter(function(s){return s!==ansText;}),
-      sol,{mode:mode,n:n,ansText:ansText});
+      sol,{mode:mode,shape:["classify","square root","cube root"][mode-1],n:n,ansText:ansText});
   }
   if(mode===2){
     var r3=ri(4,40),n3=r3*r3;
@@ -231,7 +231,7 @@ E("u2-perfect",2,["1.8","1.9","1.10"],1,"gen",function(){
       "Find the whole number that multiplies by itself to give \\("+n3+"\\): \\["+
       "\\begin{aligned} "+r3+" \\times "+r3+" &= "+n3+" \\\\ \\sqrt{"+n3+"} &= "+r3+" \\end{aligned} \\]"+
       " The square root is <b>\\("+r3+"\\)</b>.",
-      {mode:mode,n:n3,ansVal:r3});
+      {mode:mode,shape:["classify","square root","cube root"][mode-1],n:n3,ansVal:r3});
   }
   var r4=ri(3,15),n4=r4*r4*r4;
   var ds4=u2pickD3(r4,[r4-1,r4+1,r4+2,r4-2,2*r4]).map(function(v){return "\\("+v+"\\)";});
@@ -240,7 +240,7 @@ E("u2-perfect",2,["1.8","1.9","1.10"],1,"gen",function(){
     "Find the whole number that multiplies by itself three times to give \\("+n4+"\\): \\["+
     "\\begin{aligned} "+r4+" \\times "+r4+" \\times "+r4+" &= "+n4+" \\\\ \\sqrt[3]{"+n4+"} &= "+r4+" \\end{aligned} \\]"+
     " The cube root is <b>\\("+r4+"\\)</b>.",
-    {mode:mode,n:n4,ansVal:r4});
+    {mode:mode,shape:["classify","square root","cube root"][mode-1],n:n4,ansVal:r4});
 });
 
 /* ================= 4. index and radicand (1.1, L1) ================= */
@@ -301,7 +301,7 @@ E("u2-gcf-lcm",2,["1.14"],1,"gen",function(){
     ""+ans,ds,
     "Write each number as a product of primes: \\[ \\begin{aligned} "+facLines+" \\end{aligned} \\] "+reason+
     " The "+kindWord+" is <b>\\("+ans+"\\)</b>.",
-    {mode:mode,a:a,b:b,c:c,ans:ans,isGcf:isGcf});
+    {mode:mode,shape:(isGcf?"greatest common factor":"least common multiple"),a:a,b:b,c:c,ans:ans,isGcf:isGcf});
 });
 
 /* ================= 6. GCF / LCM problems (1.15, L2, num) ================= */
@@ -405,7 +405,7 @@ E("u2-rational-exp",2,["1.3"],1,"gen",function(){
       "In a rational exponent, the denominator is the index of the root and the numerator is the power: \\["+
       "\\begin{aligned} "+b+"^{"+FR(m,n)+"} &= \\left("+u2radS(n,b)+"\\right)^"+m+" \\\\ &= "+radPow(b,m,n)+" \\end{aligned} \\]"+
       " As a radical, the expression is <b>\\("+radPow(b,m,n)+"\\)</b>.",
-      {mode:mode,b:b,m:m,n:n,keyStr:key});
+      {mode:mode,shape:["power to radical","radical to power"][mode-1],b:b,m:m,n:n,keyStr:key});
   }
   var key2="\\("+b+"^{"+FR(m,n)+"}\\)";
   var cands2=["\\("+b+"^{"+FR(n,m)+"}\\)","\\("+b+"^{"+FR(m+1,n)+"}\\)","\\("+b+"^{"+FR(m,n+1)+"}\\)","\\("+b+"^{"+(m*n)+"}\\)","\\("+b+"^{"+FR(m+2,n)+"}\\)"];
@@ -416,7 +416,7 @@ E("u2-rational-exp",2,["1.3"],1,"gen",function(){
     "The index of the root becomes the denominator of the exponent and the power on the radicand becomes the numerator: \\["+
     "\\begin{aligned} "+radPow(b,m,n)+" &= \\left("+b+"^"+m+"\\right)^{"+FR(1,n)+"} \\\\ &= "+b+"^{"+FR(m,n)+"} \\end{aligned} \\]"+
     " As a power, the expression is <b>\\("+b+"^{"+FR(m,n)+"}\\)</b>.",
-    {mode:mode,b:b,m:m,n:n,keyStr:key2});
+    {mode:mode,shape:["power to radical","radical to power"][mode-1],b:b,m:m,n:n,keyStr:key2});
 });
 
 /* ================= 10. negative exponents (1.5, L2, num) ================= */
@@ -725,7 +725,7 @@ E("u2-problem",2,["1.4"],2,"gen",function(){
       "Each "+prof.per+" multiplies the total by \\("+prof.mult+"\\), so after \\("+t+"\\) "+prof.per+"s the total is the starting amount times \\("+prof.mult+"\\) raised to the power \\("+t+"\\): \\["+
       "\\begin{aligned} \\text{total} &= "+prof.start+" \\times "+prof.mult+"^{"+t+"} \\\\ &= "+prof.start+" \\times "+Math.pow(prof.mult,t)+" \\\\ &= "+ans+" \\end{aligned} \\]"+
       " The total is <b>\\("+ans+"\\)</b> "+prof.unit+".",
-      {mode:mode,start:prof.start,mult:prof.mult,t:t,ans:ans});
+      {mode:mode,shape:["growth","square root","cube root","folding","growth"][mode-1],start:prof.start,mult:prof.mult,t:t,ans:ans});
   }
   if(mode===2){
     var r=ri(4,60),A=r*r;
@@ -734,7 +734,7 @@ E("u2-problem",2,["1.4"],2,"gen",function(){
       "For a square, the area is the side length multiplied by itself. Substitute the known area into the area formula and solve: \\["+
       "\\begin{aligned} s^2 &= "+A+" \\\\ s &= \\sqrt{"+A+"} = "+r+" \\end{aligned} \\]"+
       " The side length is <b>\\("+r+"\\) m</b>.",
-      {mode:mode,r:r,A:A,ans:r});
+      {mode:mode,shape:["growth","square root","cube root","folding","growth"][mode-1],r:r,A:A,ans:r});
   }
   if(mode===3){
     var r3=ri(3,30),V=r3*r3*r3;
@@ -743,7 +743,7 @@ E("u2-problem",2,["1.4"],2,"gen",function(){
       "For a cube, the volume is the edge length used as a factor three times. Substitute the known volume into the volume formula and solve: \\["+
       "\\begin{aligned} s^3 &= "+V+" \\\\ s &= \\sqrt[3]{"+V+"} = "+r3+" \\end{aligned} \\]"+
       " The edge length is <b>\\("+r3+"\\) cm</b>.",
-      {mode:mode,r:r3,V:V,ans:r3});
+      {mode:mode,shape:["growth","square root","cube root","folding","growth"][mode-1],r:r3,V:V,ans:r3});
   }
   var folds=ri(4,9),th=pick([0.08,0.1,0.12]),ans4=Math.round(th*Math.pow(2,folds)*100)/100;
   return numq("A sheet of paper is \\("+th+"\\) mm thick. It is folded in half, then folded in half again, and so on, for a total of \\("+folds+"\\) folds. How thick, in millimetres, is the folded stack?",
@@ -751,7 +751,7 @@ E("u2-problem",2,["1.4"],2,"gen",function(){
     "Each fold doubles the thickness, so after \\("+folds+"\\) folds the thickness is the original thickness times \\(2\\) raised to the power \\("+folds+"\\): \\["+
     "\\begin{aligned} \\text{thickness} &= "+th+" \\times 2^{"+folds+"} \\\\ &= "+th+" \\times "+Math.pow(2,folds)+" \\\\ &= "+ans4+" \\end{aligned} \\]"+
     " The folded stack is <b>\\("+ans4+"\\) mm</b> thick.",
-    {mode:mode,folds:folds,th:th,ans:ans4});
+    {mode:mode,shape:["growth","square root","cube root","folding","growth"][mode-1],folds:folds,th:th,ans:ans4});
 });
 
 /* ================= 17. sorting rational and irrational numbers (1.18, L2) ================= */
@@ -1340,7 +1340,7 @@ E("u2-problem-powers",2,["1.4"],2,"gen",function(){
       "For a square, the area is the side length multiplied by itself. Substitute the given area into the area formula and solve: \\["+
       "\\begin{aligned} s^2 &= "+a+"^{"+e+"} = "+area+" \\\\ s &= \\sqrt{"+area+"} = "+ans+" \\end{aligned} \\]"+
       " The side length is <b>\\("+ans+"\\) cm</b>.",
-      {mode:mode,a:a,k:k,ans:ans});
+      {mode:mode,shape:["side from area","edge from volume","area from side"][mode-1],a:a,k:k,ans:ans});
   }
   if(mode===2){
     var a2=ri(2,6),k2=pick([2,3]),e2=3*k2,ans2=Math.pow(a2,k2),vol=Math.pow(a2,e2);
@@ -1349,7 +1349,7 @@ E("u2-problem-powers",2,["1.4"],2,"gen",function(){
       "For a cube, the volume is the edge length used as a factor three times. Substitute the given volume into the volume formula and solve: \\["+
       "\\begin{aligned} s^3 &= "+a2+"^{"+e2+"} = "+vol+" \\\\ s &= \\sqrt[3]{"+vol+"} = "+ans2+" \\end{aligned} \\]"+
       " The edge length is <b>\\("+ans2+"\\) cm</b>.",
-      {mode:mode,a:a2,k:k2,ans:ans2});
+      {mode:mode,shape:["side from area","edge from volume","area from side"][mode-1],a:a2,k:k2,ans:ans2});
   }
   var a3=ri(2,6),k3=pick([2,3]),ans3=Math.pow(a3,2*k3);
   return numq("A square garden plot has sides of length \\("+a3+"^{"+k3+"}\\) metres. What is the area of the plot, in square metres?",
@@ -1357,7 +1357,7 @@ E("u2-problem-powers",2,["1.4"],2,"gen",function(){
     "For a square, the area is the side length multiplied by itself. Substitute the side length into the area formula: \\["+
     "\\begin{aligned} A &= \\left("+a3+"^{"+k3+"}\\right)^2 \\\\ &= "+a3+"^{"+(2*k3)+"} \\\\ &= "+ans3+" \\end{aligned} \\]"+
     " The area is <b>\\("+ans3+"\\) square metres</b>.",
-    {mode:mode,a:a3,k:k3,ans:ans3});
+    {mode:mode,shape:["side from area","edge from volume","area from side"][mode-1],a:a3,k:k3,ans:ans3});
 });
 
 /* ================= 24. negative exponents from the pattern (1.5, L2, num) ================= */

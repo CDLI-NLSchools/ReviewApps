@@ -144,12 +144,12 @@ E("u2-vertex-value",2,["4.11"],2,"var",varset([
   function(){
   var a=pick([1,2,-1]),h=ri(-4,5),k=ri(-8,12);var b=-2*a*h,c=a*h*h+k;
   return numq("Find the "+(a>0?"minimum":"maximum")+" value of \\(y = "+quadB(a,b,c)+"\\)"+".",
-    k,0.011,"The vertex is at \\(x = \\frac{-b}{2a} = "+h+"\\). Substituting: \\(y = "+a+"("+h+")^2 + ("+b+")("+h+") + ("+c+") = \\)<b>\\("+k+"\\)</b>. Since \\(a "+(a>0?">":"<")+" 0\\), the parabola opens "+(a>0?"up and this is a minimum.":"down and this is a maximum."),{a:a,h:h,k:k});
+    k,0.011,"The vertex is at \\(x = \\frac{-b}{2a} = "+h+"\\). Substituting: \\(y = "+a+"("+h+")^2 + ("+b+")("+h+") + ("+c+") = \\)<b>\\("+k+"\\)</b>. Since \\(a "+(a>0?">":"<")+" 0\\), the parabola opens "+(a>0?"up and this is a minimum.":"down and this is a maximum."),{a:a,h:h,k:k,shape:"equation"});
 },
   function(){
   var a=pick([1,2,-1]),h=ri(-4,5),k=ri(-8,12);var b=-2*a*h,c=a*h*h+k;
   var qfig=numq("The graph shows a parabola with its vertex marked. Find the "+(a>0?"minimum":"maximum")+" value of the function.",
-    k,0.011,"The marked point is the vertex, \\(("+h+", "+k+")\\). Since the parabola opens "+(a>0?"up, the vertex is its lowest point, so the minimum value is the y-coordinate of the vertex":"down, the vertex is its highest point, so the maximum value is the y-coordinate of the vertex")+": <b>\\("+k+"\\)</b>.",{a:a,h:h,k:k});
+    k,0.011,"The marked point is the vertex, \\(("+h+", "+k+")\\). Since the parabola opens "+(a>0?"up, the vertex is its lowest point, so the minimum value is the y-coordinate of the vertex":"down, the vertex is its highest point, so the maximum value is the y-coordinate of the vertex")+": <b>\\("+k+"\\)</b>.",{a:a,h:h,k:k,shape:"graph"});
   qfig.figure=parabolaSVG(a,b,c,{labels:"values",marks:[{x:h,y:k}]});
   return qfig;
 }
@@ -169,12 +169,12 @@ E("u2-xintercepts",2,["4.4"],2,"var",varset([
   var factored=false;
   var prompt=factored? "A parabola has equation "+factT(1,p,q)+". What is the larger x-intercept?"
                      : "Find the larger x-intercept of \\(y = "+quadB(1,b,c)+"\\)"+".";
-  return numq(prompt,q,0.011,"Factor: "+factT(1,p,q)+". The intercepts are \\(x = "+p+"\\) and \\(x = "+q+"\\); the larger is <b>\\("+q+"\\)</b>.",{p:p,q:q});
+  return numq(prompt,q,0.011,"Factor: "+factT(1,p,q)+". The intercepts are \\(x = "+p+"\\) and \\(x = "+q+"\\); the larger is <b>\\("+q+"\\)</b>.",{p:p,q:q,shape:"equation"});
 },
   function(){
   var p=ri(-9,-1),q=ri(1,10);var b=-(p+q),c=p*q;
   var qfig=numq("The graph shows a parabola with its x-intercepts marked. What is the larger x-intercept?",
-    q,0.011,"The marked intercepts are \\(x = "+p+"\\) and \\(x = "+q+"\\); the larger is <b>\\("+q+"\\)</b>.",{p:p,q:q});
+    q,0.011,"The marked intercepts are \\(x = "+p+"\\) and \\(x = "+q+"\\); the larger is <b>\\("+q+"\\)</b>.",{p:p,q:q,shape:"graph"});
   qfig.figure=parabolaSVG(1,b,c,{labels:"values",marks:[{x:p,y:0},{x:q,y:0}]});
   return qfig;
 }
@@ -185,12 +185,12 @@ E("u2-xintercepts-factored",2,["4.4"],1,"var",varset([
   var factored=true;
   var prompt=factored? "A parabola has equation "+factT(1,p,q)+". What is the larger x-intercept?"
                      : "Find the larger x-intercept of \\(y = "+quadB(1,b,c)+"\\)"+".";
-  return numq(prompt,q,0.011,"Factor: "+factT(1,p,q)+". The intercepts are \\(x = "+p+"\\) and \\(x = "+q+"\\); the larger is <b>\\("+q+"\\)</b>.",{p:p,q:q});
+  return numq(prompt,q,0.011,"Factor: "+factT(1,p,q)+". The intercepts are \\(x = "+p+"\\) and \\(x = "+q+"\\); the larger is <b>\\("+q+"\\)</b>.",{p:p,q:q,shape:"equation"});
 },
   function(){
   var p=ri(-9,-1),q=ri(1,10);var b=-(p+q),c=p*q;
   var qfig=numq("The parabola shown in the graph crosses the x-axis at the marked points. What is the larger x-intercept?",
-    q,0.011,"The marked intercepts are \\(x = "+p+"\\) and \\(x = "+q+"\\); the larger is <b>\\("+q+"\\)</b>.",{p:p,q:q});
+    q,0.011,"The marked intercepts are \\(x = "+p+"\\) and \\(x = "+q+"\\); the larger is <b>\\("+q+"\\)</b>.",{p:p,q:q,shape:"graph"});
   qfig.figure=parabolaSVG(1,b,c,{labels:"values",marks:[{x:p,y:0},{x:q,y:0}]});
   return qfig;
 }
@@ -377,7 +377,7 @@ E("u2-profit-max",2,["4.2"],2,"gen",function(){
   return numq(ctx+". Its profit is \\(P(x) = -"+(a===1?"":a)+"x^2 + "+b+"x - "+c0+"\\) dollars. "+(mode===0?"What is the greatest profit, in dollars?":"How many are sold when the profit is greatest?"),
     mode===0?pmax:xv,0.011,
     "The profit parabola opens downward, so its greatest value is at the vertex: \\(x = \\frac{-b}{2a} = \\frac{-"+b+"}{"+(-2*a)+"} = "+xv+"\\)"+". Substituting: \\(P("+xv+") = -"+(a===1?"":a)+"("+xv+")^2 + "+b+" \\times "+xv+" - "+c0+" = \\)<b>\\($"+pmax+"\\)</b>"+(mode===1?", reached when <b>\\("+xv+"\\)</b> are sold":"")+".",
-    {a:a,xv:xv,b:b,c0:c0,pmax:pmax,mode:mode});
+    {a:a,xv:xv,b:b,c0:c0,pmax:pmax,mode:mode,shape:["greatest profit","number sold"][mode]});
 });
 // Level 3 audit Nov 29, 2026: retagged 3 to 2. Build the revenue product and read the vertex; the unit's drilled optimization template.
 // LEVELBASIS: u2-revenue-max-price=revenue as price times quantity, maximized at the vertex
@@ -397,7 +397,7 @@ E("u2-min-cost",2,["4.2"],2,"gen",function(){
   return numq(ctx[0]+" models its daily cost as \\(C(x) = "+(a===1?"":a)+"x^2 - "+b+"x + "+c+"\\) dollars, where \\(x\\) is the number of "+ctx[1]+". "+(mode===0?"What is the least possible daily cost, in dollars?":"How many "+ctx[1].split(" per day")[0]+" give the least daily cost?"),
     mode===0?cmin:xv,0.011,
     "The cost parabola opens upward, so its least value is at the vertex: \\(x = \\frac{-b}{2a} = \\frac{"+b+"}{"+(2*a)+"} = "+xv+"\\)"+". Substituting: \\(C("+xv+") = "+(a===1?"":a)+"("+xv+")^2 - "+b+" \\times "+xv+" + "+c+" = \\)<b>\\($"+cmin+"\\)</b>"+(mode===1?", reached at <b>\\("+xv+"\\)</b> "+ctx[1]:"")+".",
-    {a:a,xv:xv,b:b,c:c,cmin:cmin,mode:mode});
+    {a:a,xv:xv,b:b,c:c,cmin:cmin,mode:mode,shape:["least cost","number giving least cost"][mode]});
 });
 /* --- 4.4: intercepts --- */
 E("u2-intercepts-read-graph",2,["4.4"],1,"gen",function(){
@@ -1192,7 +1192,7 @@ E("u2-pk-graph-form", 2, ["4.14"], 2, "gen",function(){
     return mcq("A linear relation is given in slope-intercept form as \\("+u5ybRaw(mN,mD,b)+"\\) (given in the form \\(y = mx + b\\)). Using the strategy for this form, the line is plotted from its intercept and slope. What is the x-intercept of its graph?",
       key,ds,
       "The x-intercept is where \\(y = 0\\). Set \\(y\\) to \\(0\\) and solve: \\[ \\begin{aligned} 0 &= "+u5coef(mN,mD,"x")+(b>0?" + "+b:b<0?" - "+(-b):"")+" \\\\ x &= "+xi+" \\end{aligned} \\] The x-intercept is <b>\\("+xi+"\\)</b>.",
-      {mode:mode,mN:mN,mD:mD,b:b,ansVal:xi});
+      {mode:mode,shape:["slope-intercept form","general form","slope-point form"][mode-1],mN:mN,mD:mD,b:b,ansVal:xi});
   }
   if(mode===2){
     var s2=u5pickSlope(),mN2=s2[0],mD2=s2[1],b2=ri(-9,9);
@@ -1208,7 +1208,7 @@ E("u2-pk-graph-form", 2, ["4.14"], 2, "gen",function(){
         "The y-intercept is where \\(x = 0\\). Setting \\(x = 0\\) leaves \\("+B+"y "+(C>0?"+ "+C:C<0?"- "+(-C):"")+" = 0\\), which gives \\(y = "+ansVal+"\\).":
         "The x-intercept is where \\(y = 0\\). Setting \\(y = 0\\) leaves \\("+A+"x "+(C>0?"+ "+C:C<0?"- "+(-C):"")+" = 0\\), which gives \\(x = "+ansVal+"\\).")+
       " The "+(targetY?"y-intercept":"x-intercept")+" is <b>\\("+ansVal+"\\)</b>.",
-      {mode:mode,A:A,B:B,C:C,targetY:targetY,ansVal:ansVal});
+      {mode:mode,shape:["slope-intercept form","general form","slope-point form"][mode-1],A:A,B:B,C:C,targetY:targetY,ansVal:ansVal});
   }
   var s3=u5pickSlope(),mN3=s3[0],mD3=s3[1];
   var x1=mD3*ri(-2,3),y1=ri(-8,10),b3=y1-(mN3*x1)/mD3;
@@ -1219,7 +1219,7 @@ E("u2-pk-graph-form", 2, ["4.14"], 2, "gen",function(){
   return mcq("A linear relation is given in slope-point form as \\("+lhs+" = "+rhs+"\\) (given in the form \\(y - y_1 = m(x - x_1)\\)). The line is plotted from the stated point and slope. What is the y-intercept of its graph?",
     key3,ds3,
     "The stated point is \\("+u5pt(x1,y1)+"\\) and the slope is \\("+u5fs(mN3,mD3)+"\\). Work back to where \\(x = 0\\): \\[ \\begin{aligned} b &= y_1 - m x_1 \\\\ &= "+y1+" - ("+u5fs(mN3,mD3)+")("+x1+") \\\\ &= "+b3+" \\end{aligned} \\] The y-intercept is <b>\\("+b3+"\\)</b>.",
-    {mode:mode,mN:mN3,mD:mD3,x1:x1,y1:y1,ansVal:b3});
+    {mode:mode,shape:["slope-intercept form","general form","slope-point form"][mode-1],mN:mN3,mD:mD3,x1:x1,y1:y1,ansVal:b3});
 });
 /* PK tranche pass for Unit 2. pkFor is Cluster 2's dependent
    indicator list from the prior knowledge map. */

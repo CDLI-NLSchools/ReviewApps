@@ -213,14 +213,14 @@ E("u9-arith-nth-count", 9, ["4.55", "4.56", "4.59"], 2, "gen", function () {
     var promptA = "An arithmetic sequence has first term \\(" + t1 + "\\) and common difference \\(" + d + "\\). Find the value of the " + u9ord(n) + " term.";
     var solA = "Use \\(t_n = t_1 + (n - 1)d\\) with \\(n = " + n + "\\):"
       + "\\[ \\begin{aligned} t_{" + n + "} &= " + t1 + " + (" + n + " - 1)(" + d + ") \\\\ &= " + t1 + " + " + ((n - 1) * d) + " \\\\ &= " + ans + " \\end{aligned} \\]";
-    return numq(promptA, ans, 0.01, solA, { mode: "term", t1: t1, d: d, n: n });
+    return numq(promptA, ans, 0.01, solA, { mode: "term",shape:"term value", t1: t1, d: d, n: n });
   }
   var k = ri(8, 40), v = t1 + (k - 1) * d;
   var promptB = "An arithmetic sequence has first term \\(" + t1 + "\\) and common difference \\(" + d + "\\). One of the terms of the sequence is \\(" + v + "\\). Find its term number.";
   var solB = "Set the general term equal to \\(" + v + "\\) and solve for \\(n\\):"
     + "\\[ \\begin{aligned} t_1 + (n - 1)d &= " + v + " \\\\ " + t1 + " + (n - 1)(" + d + ") &= " + v + " \\\\ (n - 1)(" + d + ") &= " + (v - t1) + " \\\\ n - 1 &= " + (k - 1) + " \\\\ n &= " + k + " \\end{aligned} \\]"
     + "So \\(" + v + "\\) is the " + u9ord(k) + " term.";
-  return numq(promptB, k, 0.01, solB, { mode: "count", t1: t1, d: d, n: k });
+  return numq(promptB, k, 0.01, solB, { mode: "count",shape:"term number", t1: t1, d: d, n: k });
 });
 
 /* ---- 4.61: sum of the first n terms of an arithmetic sequence ---- */
@@ -336,7 +336,7 @@ E("u9-geo-sum-finite", 9, ["4.64", "4.67", "4.69"], 2, "gen", function () {
     var promptA = "Find the sum of the geometric series \\(" + first4.join(" + ") + " + \\ldots\\) where the series has \\(" + n + "\\) terms in total.";
     var solA = "The first term is \\(" + t1 + "\\) and the common ratio is \\(r = " + u9fr(cb.rn, cb.rd) + "\\). Use \\(S_n = \\dfrac{t_1(r^n - 1)}{r - 1}\\):"
       + "\\[ \\begin{aligned} S_{" + n + "} &= \\frac{" + t1 + "\\left(\\left(" + u9fr(cb.rn, cb.rd) + "\\right)^{" + n + "} - 1\\right)}{" + u9fr(cb.rn, cb.rd) + " - 1} \\\\ &= " + S + " \\end{aligned} \\]";
-    return numq(promptA, S, 0.01, solA, { mode: "series", t1: t1, rn: cb.rn, rd: cb.rd, n: n });
+    return numq(promptA, S, 0.01, solA, { mode: "series",shape:"series sum", t1: t1, rn: cb.rn, rd: cb.rd, n: n });
   }
   var BALL = [
     { H: 24, fn: 1, fd: 2, N: [4, 5, 6, 7] }, { H: 20, fn: 1, fd: 2, N: [4, 5, 6] },
@@ -352,7 +352,7 @@ E("u9-geo-sum-finite", 9, ["4.64", "4.67", "4.69"], 2, "gen", function () {
   var solB = "The heights the ball reaches after each bounce form a geometric sequence: \\(" + heightsStr + "\\) m, and so on. The drop counts once, but every bounce height is travelled twice, once up and once down:"
     + "\\[ \\begin{aligned} D &= " + H + " + 2\\left(" + heights.map(function (h) { return fmt(h); }).join(" + ") + "\\right) \\\\ &= " + fmt(dist) + " \\text{ m} \\end{aligned} \\]"
     + "The total distance travelled is \\(" + fmt(dist) + "\\) m.";
-  return numq(promptB, dist, 0.01, solB, { mode: "ball", H: H, fn: bb.fn, fd: bb.fd, N: N });
+  return numq(promptB, dist, 0.01, solB, { mode: "ball",shape:"bouncing ball", H: H, fn: bb.fn, fd: bb.fd, N: N });
 });
 
 /* ---- 4.66, 4.68: which term, or what ratio, in a geometric sequence ---- */
@@ -371,7 +371,7 @@ E("u9-geo-find-index", 9, ["4.66", "4.68"], 2, "gen", function () {
     var v = t1 * Math.pow(c.rn, k) / Math.pow(c.rd, k);
     var promptA = "A geometric sequence has first term \\(" + t1 + "\\) and common ratio \\(" + u9fr(c.rn, c.rd) + "\\). One term of the sequence is \\(" + u9fr(Math.round(v * Math.pow(c.rd, k)), Math.pow(c.rd, k)) + "\\). Find its term number.";
     var solA = "A term \\(t_n\\) satisfies \\(t_1 r^{n-1} = " + u9fr(Math.round(v * Math.pow(c.rd, k)), Math.pow(c.rd, k)) + "\\). Dividing by \\(t_1\\) gives \\(r^{n-1} = \\left(" + u9fr(c.rn, c.rd) + "\\right)^{" + k + "}\\), so \\(n - 1 = " + k + "\\) and \\(n = " + (k + 1) + "\\). The value is the " + u9ord(k + 1) + " term.";
-    return numq(promptA, k + 1, 0.01, solA, { mode: "findN", t1: t1, rn: c.rn, rd: c.rd, k: k });
+    return numq(promptA, k + 1, 0.01, solA, { mode: "findN",shape:"term number", t1: t1, rn: c.rn, rd: c.rd, k: k });
   }
   var n = pick([4, 6]);
   var r = pick([2, 3, -2, -3, 4]);
@@ -381,7 +381,7 @@ E("u9-geo-find-index", 9, ["4.66", "4.68"], 2, "gen", function () {
   var solB = "Use \\(t_n = t_1 r^{n-1}\\):"
     + "\\[ \\begin{aligned} " + v + " &= " + t1 + " \\cdot r^{" + (n - 1) + "} \\\\ r^{" + (n - 1) + "} &= " + Math.pow(r, n - 1) + " \\\\ r &= " + r + " \\end{aligned} \\]"
     + "Since the exponent \\(" + (n - 1) + "\\) is odd, there is only one real value of \\(r\\) with this power.";
-  return numq(promptB, r, 0.01, solB, { mode: "findR", t1: t1, r: r, n: n, v: v });
+  return numq(promptB, r, 0.01, solB, { mode: "findR",shape:"common ratio", t1: t1, r: r, n: n, v: v });
 });
 
 /* ---- 4.70: sum of an infinite geometric series ---- */
@@ -409,7 +409,7 @@ E("u9-infinite-sum", 9, ["4.70"], 2, "gen", function () {
     var promptA = "Find the sum of the infinite geometric series \\(" + first3.join(" + ") + " + \\ldots\\)";
     var solA = "The first term is \\(" + t1 + "\\) and the common ratio is \\(r = " + rBody + "\\). Since \\(|r| < 1\\), the series converges, and"
       + "\\[ S_\\infty = \\frac{t_1}{1 - r} = \\frac{" + t1 + "}{1 - \\left(" + rBody + "\\right)} = " + u9fr(Sn, Sd) + " \\]";
-    return mcq(promptA, key, dis, solA, { mode: "findS", t1: t1, rn: c.rn, rd: c.rd, Sn: Sn, Sd: Sd });
+    return mcq(promptA, key, dis, solA, { mode: "findS",shape:"sum", t1: t1, rn: c.rn, rd: c.rd, Sn: Sn, Sd: Sd });
   }
   var S = ri(6, 40);
   var t1n = S * (c.rd - c.rn), t1d = c.rd;
@@ -424,7 +424,7 @@ E("u9-infinite-sum", 9, ["4.70"], 2, "gen", function () {
   var promptB = "An infinite geometric series with common ratio \\(" + rBody + "\\) has a sum of \\(" + S + "\\). Find its first term.";
   var solB = "Use \\(S_\\infty = \\dfrac{t_1}{1 - r}\\) and solve for \\(t_1\\):"
     + "\\[ \\begin{aligned} " + S + " &= \\frac{t_1}{1 - \\left(" + rBody + "\\right)} \\\\ t_1 &= " + S + " \\cdot \\left(1 - \\left(" + rBody + "\\right)\\right) \\\\ &= " + u9fr(t1n, t1d) + " \\end{aligned} \\]";
-  return mcq(promptB, keyB, disB, solB, { mode: "findT1", t1n: t1n, t1d: t1d, rn: c.rn, rd: c.rd, S: S });
+  return mcq(promptB, keyB, disB, solB, { mode: "findT1",shape:"first term", t1n: t1n, t1d: t1d, rn: c.rn, rd: c.rd, S: S });
 });
 
 /* ---- 4.60: arithmetic sequence plotted as a line ---- */

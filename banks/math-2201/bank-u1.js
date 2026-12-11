@@ -302,7 +302,7 @@ E("u1-pk-pythagoras", 1, ["7.2"], 1, "gen",function(){
   var pad=1;while(ds.length<3){var cc=ans+pad+2;pad++;if(!seenD[cc]){seenD[cc]=1;ds.push(""+cc);}}
   var q=mcq(prompt,""+ans,balDp(""+ans,ds),
     "The situation forms a right triangle, so the Pythagorean theorem applies. Let \\(x\\) be the length asked for: \\[ "+solSteps+" \\] The length is <b>\\("+ans+"\\) m</b>.",
-    {kind:kind,x:known1,y:known2,ans:ans});
+    {kind:kind,shape:({hyp:"hypotenuse",leg:"leg"})[kind],x:known1,y:known2,ans:ans});
   if(ctx===2||ctx===4||ctx===7||ctx===9||ctx===10){
     q.figure=u7rectDiagSVG(legA,legB);
   }else if(ctx===5){
@@ -730,14 +730,14 @@ E("u1-diagram-two-unknowns",1,["7.1","7.2"],2,"gen",function(){
     q=mcq("In the diagram of \\(\\triangle ABC\\), \\(\\angle A = "+A+"^\\circ\\), \\(\\angle B = "+B+"^\\circ\\) and side \\(c = "+c+"\\text{ m}\\). Side \\(a\\) and \\(\\angle C\\) are both marked ?. Which plan finds both marked unknowns, in a workable order?",
       key,[dR,dW,dU],
       "Side c sits opposite angle C, which is still unknown, so the sine law has no complete pair until the angle sum supplies \\(\\angle C = 180^\\circ - "+A+"^\\circ - "+B+"^\\circ = "+C+"^\\circ\\). The cosine law cannot work from a single side. The workable order is <b>angle sum first, then the sine law</b>.",
-      {mode:mode,A:A,B:B,C:C,c:c});
+      {mode:mode,shape:mode,A:A,B:B,C:C,c:c});
     q.figure=triSVG(a2,b2,c,{L:["A","B","C"],ang:[A+"°",B+"°","?"],side:["?",null,c+" m"],rot:pick([9,12,15,-10,-14])});
   }else{
     var a3=Math.sqrt(b*b+c*c-2*b*c*Math.cos(A*Math.PI/180));
     q=mcq("In the diagram of \\(\\triangle ABC\\), sides \\(b = "+b+"\\text{ m}\\) and \\(c = "+c+"\\text{ m}\\) meet at \\(\\angle A = "+A+"^\\circ\\). Side \\(a\\) and \\(\\angle B\\) are both marked ?. Which plan finds both marked unknowns, in a workable order?",
       key,[dR,dW,dU],
       "The side opposite the known angle A is itself unknown, so the sine law has no complete pair at the start, and the angle sum cannot run with only one known angle. The cosine law first gives side a from the two known sides and their included angle, and then a complete pair exists for the sine law. The workable order is <b>cosine law for the marked side first, then the sine law for the marked angle</b>.",
-      {mode:mode,b:b,c:c,A:A});
+      {mode:mode,shape:mode,b:b,c:c,A:A});
     q.figure=triSVG(a3,b,c,{L:["A","B","C"],ang:[A+"°","?",null],side:["?",""+b+" m",""+c+" m"],rot:pick([9,12,15,-10,-14])});
   }
   return q;
@@ -829,7 +829,7 @@ E("u1-diagram-read-value",1,["7.1","7.2"],1,"gen",function(){
       obj=fr.o;frame=fr.f;
       sol="The third angle is \\(\\angle C = 180^\\circ - "+A+"^\\circ - "+B+"^\\circ = "+C+"^\\circ\\). The known "+s+" m side sits opposite \\(\\angle C\\), so the sine law pairs it with the unknown side opposite \\(\\angle A\\): \\(\\frac{x}{\\sin "+A+"^\\circ} = \\frac{"+s+"}{\\sin "+C+"^\\circ}\\), giving \\(x = \\frac{"+s+" \\sin "+A+"^\\circ}{\\sin "+C+"^\\circ} \\approx \\)<b>\\("+key+"\\text{ m}\\)</b>.";
       fig=triSVG(aSide,bSide,s,{L:["A","B","C"],ang:[A+"°",B+"°",null],side:["?",null,s+" m"],rot:pick([9,12,15,-10,-14])});
-      meta={mode:mode,A:A,B:B,C:C,s:s};
+      meta={mode:mode,shape:mode,A:A,B:B,C:C,s:s};
       ok=true;
     }else{
       p=ri(9,26);q=ri(9,26);G=pick([52,58,64,70,76,84,96,104]);
@@ -848,7 +848,7 @@ E("u1-diagram-read-value",1,["7.1","7.2"],1,"gen",function(){
       obj="point";
       sol="The unknown side sits opposite the "+G+"° angle, between the two known sides of "+p+" m and "+q+" m, so the cosine law applies: \\(x^2 = "+p+"^2 + "+q+"^2 - 2("+p+")("+q+")\\cos "+G+"^\\circ = "+fmt(p*p+q*q-2*p*q*Math.cos(G*Math.PI/180),1)+"\\), giving \\(x \\approx \\)<b>\\("+key+"\\text{ m}\\)</b>.";
       fig=triSVG(aVal,q,p,{L:["A","B","C"],ang:[G+"°",null,null],side:["?",q+" m",p+" m"],rot:pick([9,12,15,-10,-14])});
-      meta={mode:mode,p:p,q:q,G:G};
+      meta={mode:mode,shape:mode,p:p,q:q,G:G};
       ok=true;
     }
   }
@@ -899,7 +899,7 @@ E("u1-sketch-values",1,["7.1","7.2"],2,"gen",function(){
   }
   var q=mcq(frame+" A student sketches the triangle and has to place the three given numbers on it. Which statement assigns the three given numbers to the right positions in the sketch?",
     key,[t1,t2,t3],sol,
-    mode==="SAS"?{mode:mode,p:p,q:qq,G:G}:{mode:mode,G1:G1,G2:G2,s:s});
+    mode==="SAS"?{mode:mode,shape:mode,p:p,q:qq,G:G}:{mode:mode,shape:mode,G1:G1,G2:G2,s:s});
   q.figure=fig;
   return q;
 });
@@ -1025,7 +1025,7 @@ E("u1-diagram-complete-plan",1,["7.1","7.2"],2,"gen",function(){
     ok=os.filter(function(v,i){return os.indexOf(v)===i;}).length===4;
   }
   return mcq(prompt,key,[d1,d2,d3],sol,
-    mode==="ASA"?{mode:mode,A:A,B:B,C:C,c:c}:{mode:mode,b:b,c:c,A:A});
+    mode==="ASA"?{mode:mode,shape:mode,A:A,B:B,C:C,c:c}:{mode:mode,shape:mode,b:b,c:c,A:A});
 });
 // Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the SSA variant turns on the ambiguous-case caveat, but the SSS, SAS and ASA variants are one-fact law selection.
 // LEVELBASIS: u1-diagram-both-laws=which law can start, judged from the givens
@@ -2400,7 +2400,7 @@ E("u1-pk-solve-isosceles", 1, ["7.2"], 2, "gen", function(){
     sol="The two legs are equal, so the Pythagorean theorem gives \\[ \\begin{aligned} x^2 &= "+leg+"^2 + "+leg+"^2 \\\\ x^2 &= "+(2*leg*leg)+" \\\\ x &= "+leg+"\\sqrt{2} \\\\ &\\approx "+u7f1(ans)+" \\end{aligned} \\] The length of the hypotenuse is <b>\\("+u7f1(ans)+"\\) cm</b>.";
   }
   var sLab=(mode===1)?["?",null,hyp+" cm"]:[leg+" cm",null,"?"];
-  var q=numq(prompt,ans,0.06,sol,{mode:mode,leg:leg,hyp:hyp,ans:ans});
+  var q=numq(prompt,ans,0.06,sol,{mode:mode,shape:["leg from hypotenuse","hypotenuse from legs"][mode-1],leg:leg,hyp:hyp,ans:ans});
   q.figure=triSVG(leg,leg,hyp,{L:["A","B","C"],ang:["45°","45°",null],side:sLab,rot:pick([9,12,15,-10,-14])});
   return q;
 });

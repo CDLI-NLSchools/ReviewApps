@@ -279,7 +279,7 @@ E("u4-represent",4,["4.4"],1,"gen",function(){
     return mcq("A relation is given in a table: the \\(x\\) values are \\("+xs.join(", ")+"\\) and the matching \\(y\\) values, in the same order, are \\("+ys.join(", ")+"\\). Which set of ordered pairs represents this relation?",
       key,ds,
       "Pair each \\(x\\) value with the \\(y\\) value in the same position: \\[ \\begin{aligned} "+pairs.map(function(p){return "("+p[0]+", "+p[1]+")";}).join(" \\\\ ")+" \\end{aligned} \\] As a set, the relation is <b>\\("+u4pairsS(pairs)+"\\)</b>.",
-      {mode:mode,pairs:pairs,keyStr:key});
+      {mode:mode,shape:["table to pairs","pairs to words","equation to pair"][mode-1],pairs:pairs,keyStr:key});
   }
   if(mode===2){
     var xs2=shuffle([1,2,3,4,5,6,7,8,9]).slice(0,3).sort(function(a,b){return a-b;});
@@ -293,7 +293,7 @@ E("u4-represent",4,["4.4"],1,"gen",function(){
     return mcq("A relation is given as the set of ordered pairs \\("+u4pairsS(pairs2)+"\\). Which description states the same relation in words?",
       key2,ds2,
       "Read each ordered pair in order, first coordinate first: "+desc(pairs2)+". The description that states the same relation is: <b>"+key2+"</b>.",
-      {mode:mode,pairs:pairs2,keyStr:key2});
+      {mode:mode,shape:["table to pairs","pairs to words","equation to pair"][mode-1],pairs:pairs2,keyStr:key2});
   }
   var m=pick([-3,-2,-1,1,2,3]),b=ri(-6,8),x0=ri(1,6);
   var y0=m*x0+b,t=0;while((y0< -20||y0>25)&&t<50){b=ri(-6,8);y0=m*x0+b;t++;}
@@ -302,7 +302,7 @@ E("u4-represent",4,["4.4"],1,"gen",function(){
   return mcq("A relation is given by the equation \\(y = "+u4lin(m,b)+"\\). Which ordered pair belongs in a table of values for this relation?",
     key3,ds3,
     "Substitute the first coordinate into the equation and check the result: \\[ \\begin{aligned} y &= "+u4lin(m,b)+" \\\\ y &= "+u4num(m)+"("+x0+") + ("+b+") \\\\ &= "+y0+" \\end{aligned} \\] The ordered pair that belongs is <b>\\("+u4pairS(x0,y0)+"\\)</b>.",
-    {mode:mode,m:m,b:b,x0:x0,y0:y0,keyStr:key3});
+    {mode:mode,shape:["table to pairs","pairs to words","equation to pair"][mode-1],m:m,b:b,x0:x0,y0:y0,keyStr:key3});
 });
 
 /* ================= 5. is a set of pairs a function (4.5, L1, gen) ================= */
@@ -840,7 +840,7 @@ E("u4-match-representations",4,["4.37"],2,"gen",function(){
     return mcq("A linear relation is given by the equation \\(y = "+u4lin(m,b)+"\\). Which set of ordered pairs is a table of values for the same relation?",
       key,ds,
       "Evaluate the equation at each input: \\[ \\begin{aligned} "+xs.map(function(x){return "x = "+x+" &\\Rightarrow y = "+(m*x+b);}).join(" \\\\ ")+" \\end{aligned} \\] The matching table is <b>"+key+"</b>.",
-      {mode:mode,m:m,b:b,xs:xs,keyStr:key});
+      {mode:mode,shape:["equation to table","equation to graph description"][mode-1],m:m,b:b,xs:xs,keyStr:key});
   }
   function graphDesc(mm,bb){return "A line that "+(mm>0?"rises":"falls")+" as it moves right, crossing the vertical axis at \\("+bb+"\\)";}
   var key2=graphDesc(m,b);
@@ -848,7 +848,7 @@ E("u4-match-representations",4,["4.37"],2,"gen",function(){
   return mcq("A linear relation is given by the equation \\(y = "+u4lin(m,b)+"\\). Which description matches the graph of the same relation?",
     key2,ds2,
     "The coefficient \\("+m+"\\) is "+(m>0?"positive, so the line rises":"negative, so the line falls")+", and the constant \\("+b+"\\) is the vertical intercept. The matching description is: <b>"+key2+"</b>.",
-    {mode:mode,m:m,b:b,keyStr:key2});
+    {mode:mode,shape:["equation to table","equation to graph description"][mode-1],m:m,b:b,keyStr:key2});
 });
 
 /* ================= 24. write function notation (4.45, L1, gen) ================= */
@@ -1496,7 +1496,7 @@ E("u4-eval-rep",4,["4.47"],2,"gen",function(){
     return numq("A function \\(f\\) is given by a table of values: the inputs are \\("+xs.join(", ")+"\\) and the matching outputs, in the same order, are \\("+ys.join(", ")+"\\). What is the value of \\(f("+x0+")\\)?",
       ans,0.011,
       "The value \\(f("+x0+")\\) is the output paired with the input \\("+x0+"\\) in the table. Reading across the table, the input \\("+x0+"\\) is paired with the output \\("+ans+"\\). The value is <b>\\("+ans+"\\)</b>.",
-      {mode:mode,xs:xs,ys:ys,x0:x0,ans:ans});
+      {mode:mode,shape:({table:"table",points:"two points",frac:"equation"})[mode],xs:xs,ys:ys,x0:x0,ans:ans});
   }
   if(mode==="points"){
     var m2=pick([-3,-2,-1,1,2,3]), b2=ri(-6,9);
@@ -1505,14 +1505,14 @@ E("u4-eval-rep",4,["4.47"],2,"gen",function(){
     return numq("The graph of a linear function \\(f\\) passes through the points \\("+u4pairS(x1,y1)+"\\) and \\("+u4pairS(x2,y2)+"\\). What is the value of \\(f("+x0+")\\)?",
       ans2,0.011,
       "First find the rate of change from the two points, then work out the rule of the function: \\[ \\begin{aligned} \\text{rate} &= "+FR(u4num(y2-y1),u4num(x2-x1))+" = "+u4num(m2)+" \\\\ f(x) &= "+u4lin(m2,b2)+" \\\\ f("+x0+") &= "+u4num(m2)+"("+x0+") + ("+b2+") = "+ans2+" \\end{aligned} \\] The value is <b>\\("+ans2+"\\)</b>.",
-      {mode:mode,x1:x1,y1:y1,x2:x2,y2:y2,x0:x0,ans:ans2});
+      {mode:mode,shape:({table:"table",points:"two points",frac:"equation"})[mode],x1:x1,y1:y1,x2:x2,y2:y2,x0:x0,ans:ans2});
   }
   var q=pick([2,3,4]), p=pick([1,2,3,4,5]), k=ri(-3,5); if(k===0)k=2;
   var bb=ri(-8,10), x0f=q*k, ansF=p*k+bb;
   return numq("A linear function is given by \\(f(x) = "+FR(p,q)+"x"+(bb>0?" + "+bb:bb<0?" - "+Math.abs(bb):"")+"\\). What is the value of \\(f("+x0f+")\\)?",
     ansF,0.011,
     "Substitute the given domain value into the function and simplify: \\[ \\begin{aligned} f("+x0f+") &= "+FR(p,q)+"("+x0f+") + ("+bb+") \\\\ &= "+(p*k)+" + ("+bb+") \\\\ &= "+ansF+" \\end{aligned} \\] The value is <b>\\("+ansF+"\\)</b>.",
-    {mode:mode,p:p,q:q,k:k,b:bb,x0:x0f,ans:ansF});
+    {mode:mode,shape:({table:"table",points:"two points",frac:"equation"})[mode],p:p,q:q,k:k,b:bb,x0:x0f,ans:ansF});
 });
 
 /* ================= 48. find the input for a given output, representations (4.48, L2, gen, num, CR 2) ================= */
@@ -1526,20 +1526,20 @@ E("u4-solve-output",4,["4.48"],2,"gen",function(){
     return numq("A function \\(f\\) is given by a table of values: the inputs are \\("+xs.join(", ")+"\\) and the matching outputs, in the same order, are \\("+ys.join(", ")+"\\). For what input value is \\(f(x) = "+target+"\\)?",
       ans,0.011,
       "Look for the given output in the table and read back the input paired with it. The output \\("+target+"\\) appears in the table paired with the input \\("+ans+"\\). The input value is <b>\\("+ans+"\\)</b>.",
-      {mode:mode,xs:xs,ys:ys,target:target,ans:ans});
+      {mode:mode,shape:({table:"table",eqneg:"equation",context:"context equation"})[mode],xs:xs,ys:ys,target:target,ans:ans});
   }
   if(mode==="eqneg"){
     var m2=pick([-4,-3,-2,-1]), b2=ri(-6,12), xA=ri(-5,8), tgt=m2*xA+b2;
     return numq("A linear function is given by \\(g(x) = "+u4lin(m2,b2)+"\\). For what domain value is \\(g(x) = "+tgt+"\\)?",
       xA,0.011,
       "Set the function equal to the given range value and solve for the input: \\[ \\begin{aligned} "+u4lin(m2,b2)+" &= "+tgt+" \\\\ "+u4num(m2)+"x &= "+(tgt-b2)+" \\\\ x &= "+xA+" \\end{aligned} \\] The domain value is <b>\\("+xA+"\\)</b>.",
-      {mode:mode,m:m2,b:b2,target:tgt,ans:xA});
+      {mode:mode,shape:({table:"table",eqneg:"equation",context:"context equation"})[mode],m:m2,b:b2,target:tgt,ans:xA});
   }
   var a=ri(15,40), bw=pick([3,4,5,6,7,8]), w0=ri(2,10), H=a+bw*w0;
   return numq("The height of a tomato plant is modelled by \\(h(w) = "+a+" + "+bw+"w\\) centimetres, where \\(w\\) is the number of weeks since the plant was measured first. After how many weeks does the model give the plant a height of "+H+" centimetres?",
     w0,0.011,
     "Set the model equal to the given height and solve for the number of weeks: \\[ \\begin{aligned} "+a+" + "+bw+"w &= "+H+" \\\\ "+bw+"w &= "+(H-a)+" \\\\ w &= "+w0+" \\end{aligned} \\] The number of weeks is <b>\\("+w0+"\\)</b>.",
-    {mode:mode,a:a,b:bw,target:H,ans:w0});
+    {mode:mode,shape:({table:"table",eqneg:"equation",context:"context equation"})[mode],a:a,b:bw,target:H,ans:w0});
 });
 
 /* ================= 49. describe the graph of a function, both intercepts (4.49, L2, gen) ================= */

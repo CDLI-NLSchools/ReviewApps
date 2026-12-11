@@ -242,7 +242,7 @@ E("u1-sine-law", 1, ["7.4"], 1, "gen", function () {
     var q1 = numq("In triangle ABC, angle A is " + A + "°, angle B is " + B + "°, and side a is " + a + " cm. Determine the length of side b, to the nearest tenth of a centimetre.",
       b, 0.06,
       "Side a is opposite angle A and side b is opposite angle B, so the sine law gives: \\[ \\begin{aligned} \\frac{b}{\\sin B} &= \\frac{a}{\\sin A} \\\\ b &= \\frac{a \\sin B}{\\sin A} \\\\ &= \\frac{" + a + " \\sin " + B + "^\\circ}{\\sin " + A + "^\\circ} \\\\ &\\approx " + fmt(b, 1) + " \\end{aligned} \\] The length of side b is <b>" + fmt(b, 1) + " cm</b>.",
-      { mode: "side", A: A, B: B, a: a });
+      { mode: "side",shape:"side", A: A, B: B, a: a });
     q1.figure = triAngSVG(A, B, C, { L: ["A", "B", "C"], ang: [A + "°", B + "°", ""], side: ["" + a, "?", ""], nora: true });
     return q1;
   }
@@ -253,7 +253,7 @@ E("u1-sine-law", 1, ["7.4"], 1, "gen", function () {
   var q2 = numq("In triangle ABC, angle A is " + A2 + "°, side a is " + fmt(a2, 1) + " cm, and side b is " + b2 + " cm. Angle B is acute. Determine the measure of angle B, to the nearest degree.",
     Bans, 0.6,
     "Side a is opposite angle A and side b is opposite angle B, so the sine law gives: \\[ \\begin{aligned} \\frac{\\sin B}{b} &= \\frac{\\sin A}{a} \\\\ \\sin B &= \\frac{b \\sin A}{a} \\\\ &= \\frac{" + b2 + " \\sin " + A2 + "^\\circ}{" + fmt(a2, 1) + "} \\\\ &\\approx " + fmt(Math.sin(Bans * Math.PI / 180)) + " \\\\ B &\\approx " + Math.round(Bans) + "^\\circ \\end{aligned} \\] The measure of angle B is <b>" + Math.round(Bans) + "°</b>.",
-    { mode: "angle", A: A2, a: a2, b: b2 });
+    { mode: "angle",shape:"angle", A: A2, a: a2, b: b2 });
   q2.figure = triAngSVG(A2, Bt, 180 - A2 - Bt, { L: ["A", "B", "C"], ang: [A2 + "°", "?", ""], side: ["" + fmt(a2, 1), "" + b2, ""], nora: true });
   return q2;
 });
@@ -268,7 +268,7 @@ E("u1-cosine-law", 1, ["7.6"], 1, "gen", function () {
     var q1 = numq("In triangle ABC, side b is " + b + " cm, side c is " + c + " cm, and the included angle A is " + A + "°. Determine the length of side a, to the nearest tenth of a centimetre.",
       a, 0.06,
       "Side a is opposite the included angle A, so the cosine law gives: \\[ \\begin{aligned} a^2 &= b^2 + c^2 - 2bc \\cos A \\\\ &= " + b + "^2 + " + c + "^2 - 2(" + b + ")(" + c + ") \\cos " + A + "^\\circ \\\\ &\\approx " + fmt(a * a, 1) + " \\\\ a &\\approx " + fmt(a, 1) + " \\end{aligned} \\] The length of side a is <b>" + fmt(a, 1) + " cm</b>.",
-      { mode: "side", A: A, b: b, c: c });
+      { mode: "side",shape:"side", A: A, b: b, c: c });
     q1.figure = triAngSVG(A, B, C, { L: ["A", "B", "C"], ang: [A + "°", "", ""], side: ["?", "" + b, "" + c] });
     return q1;
   }
@@ -279,7 +279,7 @@ E("u1-cosine-law", 1, ["7.6"], 1, "gen", function () {
   var q2 = numq("In triangle ABC, side a is " + a2 + " cm, side b is " + b2 + " cm, and side c is " + c2 + " cm. Determine the measure of angle A, to the nearest degree.",
     Aans, 0.6,
     "The cosine law, rearranged for angle A, gives: \\[ \\begin{aligned} \\cos A &= \\frac{b^2 + c^2 - a^2}{2bc} \\\\ &= \\frac{" + b2 + "^2 + " + c2 + "^2 - " + a2 + "^2}{2(" + b2 + ")(" + c2 + ")} \\\\ &\\approx " + fmt(cosA) + " \\\\ A &\\approx " + Math.round(Aans) + "^\\circ \\end{aligned} \\] The measure of angle A is <b>" + Math.round(Aans) + "°</b>.",
-    { mode: "angle", a: a2, b: b2, c: c2 });
+    { mode: "angle",shape:"angle", a: a2, b: b2, c: c2 });
   q2.figure = triSVG(a2, b2, c2, { L: ["A", "B", "C"], side: ["" + a2, "" + b2, "" + c2], nora: true });
   return q2;
 });
@@ -298,7 +298,7 @@ E("u1-context-distance", 1, ["7.2", "7.22"], 2, "gen", function () {
     return numq(ctx.text(ang, d1, d2),
       dist, 0.06,
       "The two distances from the starting point and the distance between the endpoints form a triangle, with the given angle included between the known sides. The cosine law gives: \\[ \\begin{aligned} d^2 &= " + d1 + "^2 + " + d2 + "^2 - 2(" + d1 + ")(" + d2 + ") \\cos " + ang + "^\\circ \\\\ &\\approx " + fmt(dist * dist, 1) + " \\\\ d &\\approx " + fmt(dist, 1) + " \\end{aligned} \\] The distance is <b>" + fmt(dist, 1) + " km</b>.",
-      { ctx: ctx.name, ang: ang, d1: d1, d2: d2, law: "cosine" });
+      { ctx: ctx.name, ang: ang, d1: d1, d2: d2, law: "cosine",shape:"cosine law" });
   }
   var ctxs2 = [
     { name: "lighthouse", bmin: 60, bmax: 300, text: function (base, A, B) { return "A lighthouse stands offshore. From point A on a straight shoreline, the angle between the shoreline and the line of sight to the lighthouse is " + A + "°. Point B is " + base + " m from A along the shoreline, and from B the angle between the shoreline and the line of sight to the lighthouse is " + B + "°. Determine the distance from A to the lighthouse, to the nearest metre."; } },
@@ -310,7 +310,7 @@ E("u1-context-distance", 1, ["7.2", "7.22"], 2, "gen", function () {
   return numq(ctx2.text(base, A, B),
     dist2, 0.6,
     "The two sight lines and the shoreline form a triangle. The angle at the lighthouse is \\(180^\\circ - " + A + "^\\circ - " + B + "^\\circ = " + L + "^\\circ\\). The distance from A is opposite the " + B + "° angle, so the sine law gives: \\[ \\begin{aligned} \\frac{d}{\\sin " + B + "^\\circ} &= \\frac{" + base + "}{\\sin " + L + "^\\circ} \\\\ d &= \\frac{" + base + " \\sin " + B + "^\\circ}{\\sin " + L + "^\\circ} \\\\ &\\approx " + Math.round(dist2) + " \\end{aligned} \\] The distance is <b>" + Math.round(dist2) + " m</b>.",
-    { ctx: ctx2.name, base: base, A: A, B: B, law: "sine" });
+    { ctx: ctx2.name, base: base, A: A, B: B, law: "sine",shape:"sine law" });
 });
 
 /* ---- 7.10, 7.11: angles sharing a reference angle; reflections ---- */
@@ -329,7 +329,7 @@ E("u1-same-reference", 1, ["7.10", "7.11"], 1, "gen", function () {
     return mcq("Which list gives all the angles between 0° and 360° that have a reference angle of " + r + "°?",
       corr, u1dist3(corr, cands),
       "An angle with reference angle " + r + "° can terminate in any quadrant. In Quadrant I the angle is " + r + "°; reflecting the terminal arm into Quadrant II gives \\(180^\\circ - " + r + "^\\circ = " + (180 - r) + "^\\circ\\); into Quadrant III gives \\(180^\\circ + " + r + "^\\circ = " + (180 + r) + "^\\circ\\); into Quadrant IV gives \\(360^\\circ - " + r + "^\\circ = " + (360 - r) + "^\\circ\\). The list is <b>" + corr + "</b>.",
-      { mode: "sets", r: r });
+      { mode: "sets",shape:"all angles", r: r });
   }
   var q = pick([2, 3, 4]);
   var deg = q === 2 ? ri(100, 170) : q === 3 ? ri(190, 260) : ri(280, 350);
@@ -341,7 +341,7 @@ E("u1-same-reference", 1, ["7.10", "7.11"], 1, "gen", function () {
   return mcq("An angle of " + deg + "° has a reference angle of " + ref + "°. The terminal arm of the " + deg + "° angle is the reflection of the terminal arm of its reference angle in",
     corr, dis,
     "The angle " + deg + "° terminates in Quadrant " + ["I", "II", "III", "IV"][q - 1] + ". " + how + " The reflection is in <b>" + corr + "</b>.",
-    { mode: "reflect", deg: deg });
+    { mode: "reflect",shape:"reflection", deg: deg });
 });
 
 /* ---- 7.14: distance from the origin to a point on the terminal arm ---- */
@@ -727,7 +727,7 @@ E("u1-reflection-points", 1, ["7.13", "7.21"], 1, "gen", function () {
     return mcq("The point P(" + x + ", " + y + ") lies on the terminal arm of an angle in standard position. Which point lies on the terminal arm of the angle in Quadrant " + ["I", "II", "III", "IV"][target - 1] + " that has the same reference angle?",
       corr, dis,
       "Angles with the same reference angle have terminal arms that are reflections of one another, so their points have the same coordinate magnitudes with signs set by the quadrant. " + how + ". The point is <b>" + corr + "</b>.",
-      { mode: "points", x: x, y: y, target: target });
+      { mode: "points",shape:"reflected point", x: x, y: y, target: target });
   }
   var pats = [
     { prompt: "Which statement about the sine ratio on the interval from 0° to 360° is true?",
@@ -762,7 +762,7 @@ E("u1-reflection-points", 1, ["7.13", "7.21"], 1, "gen", function () {
       sol: "At 180° the terminal arm points along the negative x-axis, so \\(\\cos\\theta = -1\\). Turning toward 270° brings the x-coordinate back up to 0, so cosine increases from -1 to 0." }
   ];
   var p = pick(pats);
-  return mcq(p.prompt, p.correct, p.dis, p.sol + " The true statement is <b>" + p.correct + "</b>.", { mode: "pattern" });
+  return mcq(p.prompt, p.correct, p.dis, p.sol + " The true statement is <b>" + p.correct + "</b>.", { mode: "pattern",shape:"ratio pattern" });
 });
 
 /* ---- 7.1: label a diagram where one given angle must be derived first (Level 2 depth build, December 3, 2026) ---- */
@@ -1519,7 +1519,7 @@ E("u1-pk-pythagoras",1,["7.14"],1,"gen",function(){
   var pad=1;while(ds.length<3){var cc=ans+pad+2;pad++;if(!seenD[cc]){seenD[cc]=1;ds.push(""+cc);}}
   var q=mcq(prompt,""+ans,balDp(""+ans,ds),
     "The situation forms a right triangle, so the Pythagorean theorem applies. Let \\(x\\) be the length asked for: \\[ "+solSteps+" \\] The length is <b>\\("+ans+"\\) m</b>.",
-    {kind:kind,x:known1,y:known2,ans:ans});
+    {kind:kind,shape:({hyp:"hypotenuse",leg:"leg"})[kind],x:known1,y:known2,ans:ans});
   if(ctx===2||ctx===4||ctx===7||ctx===9||ctx===10){
     q.figure=u7rectDiagSVG(legA,legB);
   }else if(ctx===5){

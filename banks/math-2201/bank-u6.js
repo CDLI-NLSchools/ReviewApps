@@ -351,14 +351,14 @@ E("u6-pk-sa-basic", 6, ["6.10"], 2, "gen",function(){
       "A closed cylindrical paint can has radius "+r+" cm and height "+h+" cm. Determine its total surface area. Give your answer to the nearest tenth, in square centimetres.":
       "The net of a closed cylinder is a rectangle joined to two congruent circles. The circles have radius "+r+" cm, and the rectangle has height "+h+" cm and length equal to the circumference of a circle. Sketch the net in words and determine the total surface area of the cylinder. Give your answer to the nearest tenth, in square centimetres.";
     var q=numq(prompt,ans,0.11,
-      "Build the surface from the net: two circles plus the curved rectangle. The two circles together have area \\(2\\pi("+r+")^2 \\approx "+fmt(u1r1(2*Math.PI*r*r))+"\\), and the rectangle is the circumference by the height, \\(2\\pi("+r+")("+h+") \\approx "+fmt(u1r1(2*Math.PI*r*h))+"\\). Add the parts: \\[ \\begin{aligned} SA &\\approx "+fmt(u1r1(2*Math.PI*r*r))+" + "+fmt(u1r1(2*Math.PI*r*h))+" \\\\ &\\approx "+fmt(ans)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans)+" square centimetres</b>.",{mode:mode,r:r,h:h});
+      "Build the surface from the net: two circles plus the curved rectangle. The two circles together have area \\(2\\pi("+r+")^2 \\approx "+fmt(u1r1(2*Math.PI*r*r))+"\\), and the rectangle is the circumference by the height, \\(2\\pi("+r+")("+h+") \\approx "+fmt(u1r1(2*Math.PI*r*h))+"\\). Add the parts: \\[ \\begin{aligned} SA &\\approx "+fmt(u1r1(2*Math.PI*r*r))+" + "+fmt(u1r1(2*Math.PI*r*h))+" \\\\ &\\approx "+fmt(ans)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans)+" square centimetres</b>.",{mode:mode,shape:["cylinder","cylinder","cone","prism","prism","pyramid"][mode-1],r:r,h:h});
     q.figure=cylinderSVG(r,h,fmt(r)+" cm",fmt(h)+" cm");
     return q;
   }
   if(mode===3){
     var r3=ri(3,9),l3=r3+ri(2,7),ans3=u1r1(Math.PI*r3*(r3+l3));
     var q=numq("A solid cone ornament has radius "+r3+" cm and slant height "+l3+" cm. Determine its total surface area. Give your answer to the nearest tenth, in square centimetres.",ans3,0.11,
-      "Build the surface from the net: the circular base plus the sloped side opened flat. The base has area \\(\\pi("+r3+")^2 \\approx "+fmt(u1r1(Math.PI*r3*r3))+"\\), and the sloped side has area \\(\\pi("+r3+")("+l3+") \\approx "+fmt(u1r1(Math.PI*r3*l3))+"\\). Add the parts: \\[ \\begin{aligned} SA &\\approx "+fmt(u1r1(Math.PI*r3*r3))+" + "+fmt(u1r1(Math.PI*r3*l3))+" \\\\ &\\approx "+fmt(ans3)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans3)+" square centimetres</b>.",{mode:mode,r:r3,l:l3});
+      "Build the surface from the net: the circular base plus the sloped side opened flat. The base has area \\(\\pi("+r3+")^2 \\approx "+fmt(u1r1(Math.PI*r3*r3))+"\\), and the sloped side has area \\(\\pi("+r3+")("+l3+") \\approx "+fmt(u1r1(Math.PI*r3*l3))+"\\). Add the parts: \\[ \\begin{aligned} SA &\\approx "+fmt(u1r1(Math.PI*r3*r3))+" + "+fmt(u1r1(Math.PI*r3*l3))+" \\\\ &\\approx "+fmt(ans3)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans3)+" square centimetres</b>.",{mode:mode,shape:["cylinder","cylinder","cone","prism","prism","pyramid"][mode-1],r:r3,l:l3});
     q.figure=coneSVG(r3,Math.sqrt(Math.max(l3*l3-r3*r3,0.25)),{rLab:fmt(r3)+" cm",lLab:fmt(l3)+" cm"});
     return q;
   }
@@ -368,13 +368,13 @@ E("u6-pk-sa-basic", 6, ["6.10"], 2, "gen",function(){
       "A closed rectangular storage box has length "+a+" cm, width "+b+" cm and height "+c+" cm. Determine its total surface area. Give your answer to the nearest tenth, in square centimetres.":
       "The net of a closed rectangular prism is six rectangles in three congruent pairs, with dimensions "+a+" cm by "+b+" cm, "+a+" cm by "+c+" cm, and "+b+" cm by "+c+" cm. Sketch the net in words and determine the total surface area of the prism. Give your answer to the nearest tenth, in square centimetres.";
     var q=numq(prompt4,ans4,0.11,
-      "Add the areas of the three pairs of congruent faces. One pair measures "+a+" cm by "+b+" cm, area "+(a*b)+" each; one pair measures "+a+" cm by "+c+" cm, area "+(a*c)+" each; and one pair measures "+b+" cm by "+c+" cm, area "+(b*c)+" each: \\[ \\begin{aligned} SA &= 2("+(a*b)+") + 2("+(a*c)+") + 2("+(b*c)+") \\\\ &= "+ans4+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans4)+" square centimetres</b>.",{mode:mode,a:a,b:b,c:c});
+      "Add the areas of the three pairs of congruent faces. One pair measures "+a+" cm by "+b+" cm, area "+(a*b)+" each; one pair measures "+a+" cm by "+c+" cm, area "+(a*c)+" each; and one pair measures "+b+" cm by "+c+" cm, area "+(b*c)+" each: \\[ \\begin{aligned} SA &= 2("+(a*b)+") + 2("+(a*c)+") + 2("+(b*c)+") \\\\ &= "+ans4+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans4)+" square centimetres</b>.",{mode:mode,shape:["cylinder","cylinder","cone","prism","prism","pyramid"][mode-1],a:a,b:b,c:c});
     q.figure=rectangularPrismSVG(a,b,c,fmt(a)+" cm",fmt(b)+" cm",fmt(c)+" cm");
     return q;
   }
   var s=ri(4,12),l6=s+ri(2,8),ans6=s*s+2*s*l6;
   var q=numq("A square based pyramid paperweight has base side "+s+" cm and slant height "+l6+" cm. Determine its total surface area. Give your answer to the nearest tenth, in square centimetres.",ans6,0.11,
-    "Build the surface from its faces: the square base plus four congruent triangular faces. The base has area \\("+s+" \\times "+s+" = "+(s*s)+"\\). One triangular face has area \\(\\tfrac{1}{2} \\times "+s+" \\times "+l6+" = "+fmt(s*l6/2)+"\\), so the four faces together have area \\(4 \\times "+fmt(s*l6/2)+" = "+(2*s*l6)+"\\). Add the parts: \\[ \\begin{aligned} SA &= "+(s*s)+" + "+(2*s*l6)+" \\\\ &= "+ans6+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans6)+" square centimetres</b>.",{mode:mode,s:s,l:l6});
+    "Build the surface from its faces: the square base plus four congruent triangular faces. The base has area \\("+s+" \\times "+s+" = "+(s*s)+"\\). One triangular face has area \\(\\tfrac{1}{2} \\times "+s+" \\times "+l6+" = "+fmt(s*l6/2)+"\\), so the four faces together have area \\(4 \\times "+fmt(s*l6/2)+" = "+(2*s*l6)+"\\). Add the parts: \\[ \\begin{aligned} SA &= "+(s*s)+" + "+(2*s*l6)+" \\\\ &= "+ans6+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans6)+" square centimetres</b>.",{mode:mode,shape:["cylinder","cylinder","cone","prism","prism","pyramid"][mode-1],s:s,l:l6});
   q.figure=squarePyramidSVG(s,Math.sqrt(Math.max(l6*l6-(s/2)*(s/2),0.25)),{sLab:fmt(s)+" cm",lLab:fmt(l6)+" cm"});
   return q;
 });
@@ -383,34 +383,34 @@ E("u6-pk-vol-basic", 6, ["6.10"], 2, "gen",function(){
   if(mode===1){
     var r=ri(3,10),h=ri(5,16),ans=u1r1(Math.PI*r*r*h);
     var q=numq("A cylindrical water tank has radius "+r+" cm and height "+h+" cm. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans,0.11,
-      "The volume of a cylinder is the area of its base times its height, \\(V = A_b \\times h\\). First find the base area: \\[ \\begin{aligned} A_b &= \\pi r^2 = \\pi("+r+")^2 \\\\ V &= A_b \\times h = \\pi("+r+")^2("+h+") \\\\ &\\approx "+fmt(ans)+" \\end{aligned} \\] So the volume is <b>"+fmt(ans)+" cubic centimetres</b>.",{mode:mode,r:r,h:h});
+      "The volume of a cylinder is the area of its base times its height, \\(V = A_b \\times h\\). First find the base area: \\[ \\begin{aligned} A_b &= \\pi r^2 = \\pi("+r+")^2 \\\\ V &= A_b \\times h = \\pi("+r+")^2("+h+") \\\\ &\\approx "+fmt(ans)+" \\end{aligned} \\] So the volume is <b>"+fmt(ans)+" cubic centimetres</b>.",{mode:mode,shape:["cylinder","cone","prism","triangular prism","pyramid"][mode-1],r:r,h:h});
     q.figure=cylinderSVG(r,h,fmt(r)+" cm",fmt(h)+" cm");
     return q;
   }
   if(mode===2){
     var r2=ri(3,9),h2=pick([6,9,12,15]),ans2=u1r1(Math.PI*r2*r2*h2/3);
     var q=numq("A cone shaped pile of sand has radius "+r2+" cm and height "+h2+" cm. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans2,0.11,
-      "The volume of a cone is one third of the area of its base times its height. First find the base area: \\[ \\begin{aligned} A_b &= \\pi r^2 = \\pi("+r2+")^2 \\\\ V &= \\frac{1}{3} A_b \\times h = \\frac{1}{3}\\pi("+r2+")^2("+h2+") \\\\ &\\approx "+fmt(ans2)+" \\end{aligned} \\] So the volume is <b>"+fmt(ans2)+" cubic centimetres</b>.",{mode:mode,r:r2,h:h2});
+      "The volume of a cone is one third of the area of its base times its height. First find the base area: \\[ \\begin{aligned} A_b &= \\pi r^2 = \\pi("+r2+")^2 \\\\ V &= \\frac{1}{3} A_b \\times h = \\frac{1}{3}\\pi("+r2+")^2("+h2+") \\\\ &\\approx "+fmt(ans2)+" \\end{aligned} \\] So the volume is <b>"+fmt(ans2)+" cubic centimetres</b>.",{mode:mode,shape:["cylinder","cone","prism","triangular prism","pyramid"][mode-1],r:r2,h:h2});
     q.figure=coneSVG(r2,h2,{rLab:fmt(r2)+" cm",hLab:fmt(h2)+" cm"});
     return q;
   }
   if(mode===3){
     var a=ri(3,14),b=ri(3,12),c=ri(3,12),ans3=a*b*c;
     var q=numq("A rectangular storage crate has length "+a+" cm, width "+b+" cm and height "+c+" cm. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans3,0.11,
-      "The volume of a prism is the area of its base times its height, \\(V = A_b \\times h\\). First find the base area: \\[ \\begin{aligned} A_b &= l \\times w = "+a+" \\times "+b+" = "+(a*b)+" \\\\ V &= A_b \\times h = "+(a*b)+" \\times "+c+" \\\\ &= "+ans3+" \\end{aligned} \\] So the volume is <b>"+ans3+" cubic centimetres</b>.",{mode:mode,a:a,b:b,c:c});
+      "The volume of a prism is the area of its base times its height, \\(V = A_b \\times h\\). First find the base area: \\[ \\begin{aligned} A_b &= l \\times w = "+a+" \\times "+b+" = "+(a*b)+" \\\\ V &= A_b \\times h = "+(a*b)+" \\times "+c+" \\\\ &= "+ans3+" \\end{aligned} \\] So the volume is <b>"+ans3+" cubic centimetres</b>.",{mode:mode,shape:["cylinder","cone","prism","triangular prism","pyramid"][mode-1],a:a,b:b,c:c});
     q.figure=rectangularPrismSVG(a,b,c,fmt(a)+" cm",fmt(b)+" cm",fmt(c)+" cm");
     return q;
   }
   if(mode===4){
     var tb=pick([4,6,8,10,12]),th=pick([3,4,5,6]),L=ri(5,14),ans4=(tb*th/2)*L;
     var q=numq("A tent is a triangular prism. Its triangular end has base "+tb+" cm and height "+th+" cm, and the prism is "+L+" cm long. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans4,0.11,
-      "The volume of a prism is the area of its base times its length. The base is the triangular end: \\[ \\begin{aligned} A_b &= \\frac{1}{2}bh = \\frac{1}{2}("+tb+")("+th+") = "+(tb*th/2)+" \\\\ V &= A_b \\times L = "+(tb*th/2)+" \\times "+L+" \\\\ &= "+ans4+" \\end{aligned} \\] So the volume is <b>"+fmt(ans4)+" cubic centimetres</b>.",{mode:mode,tb:tb,th:th,L:L});
+      "The volume of a prism is the area of its base times its length. The base is the triangular end: \\[ \\begin{aligned} A_b &= \\frac{1}{2}bh = \\frac{1}{2}("+tb+")("+th+") = "+(tb*th/2)+" \\\\ V &= A_b \\times L = "+(tb*th/2)+" \\times "+L+" \\\\ &= "+ans4+" \\end{aligned} \\] So the volume is <b>"+fmt(ans4)+" cubic centimetres</b>.",{mode:mode,shape:["cylinder","cone","prism","triangular prism","pyramid"][mode-1],tb:tb,th:th,L:L});
     q.figure=triangularPrismSVG(tb,th,L,fmt(tb)+" cm",fmt(th)+" cm",fmt(L)+" cm");
     return q;
   }
   var s=ri(4,12),h5=pick([3,6,9,12]),ans5=s*s*h5/3;
   var q=numq("A square based pyramid ornament has base side "+s+" cm and height "+h5+" cm. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans5,0.11,
-    "The volume of a pyramid is one third of the area of its base times its height. First find the base area: \\[ \\begin{aligned} A_b &= s^2 = "+s+"^2 = "+(s*s)+" \\\\ V &= \\frac{1}{3} A_b \\times h = \\frac{1}{3}("+s+")^2("+h5+") \\\\ &= "+ans5+" \\end{aligned} \\] So the volume is <b>"+fmt(ans5)+" cubic centimetres</b>.",{mode:mode,s:s,h:h5});
+    "The volume of a pyramid is one third of the area of its base times its height. First find the base area: \\[ \\begin{aligned} A_b &= s^2 = "+s+"^2 = "+(s*s)+" \\\\ V &= \\frac{1}{3} A_b \\times h = \\frac{1}{3}("+s+")^2("+h5+") \\\\ &= "+ans5+" \\end{aligned} \\] So the volume is <b>"+fmt(ans5)+" cubic centimetres</b>.",{mode:mode,shape:["cylinder","cone","prism","triangular prism","pyramid"][mode-1],s:s,h:h5});
   q.figure=squarePyramidSVG(s,h5,{sLab:fmt(s)+" cm",hLab:fmt(h5)+" cm"});
   return q;
 });
@@ -704,7 +704,7 @@ E("u6-area2d-tri",6,["6.6"],2,"gen",function(){
     return numq("A scale diagram of a rectangular rink surface states that \\("+a+"\\text{ cm}\\) represents \\("+m+"\\text{ m}\\). On the diagram the surface is \\("+w+"\\text{ cm}\\) long and \\("+h+"\\text{ cm}\\) wide. Find the actual area of the surface, in square metres.",
       A,0.011,
       "Each diagram centimetre represents \\("+fmt(m/a,2)+"\\text{ m}\\). Find the actual side lengths, then the area: \\[ \\begin{aligned} \\text{actual length} &= "+w+" \\times "+fmt(m/a,2)+" = "+fmt(L,1)+"\\text{ m} \\\\ \\text{actual width} &= "+h+" \\times "+fmt(m/a,2)+" = "+fmt(W,1)+"\\text{ m} \\\\ \\text{area} &= "+fmt(L,1)+" \\times "+fmt(W,1)+" \\\\ &= "+fmt(A,2)+"\\text{ m}^2 \\end{aligned} \\] This is reasonable: the diagram itself is only \\("+(w*h)+"\\text{ cm}^2\\), so an actual area of this size fits a full-size surface. The actual area is <b>"+fmt(A,2)+" square metres</b>.",
-      {mode:mode,a:a,m:m,w:w,h:h,A:A});
+      {mode:mode,shape:["rectangle","triangle"][mode],a:a,m:m,w:w,h:h,A:A});
   }
   var pr2=pick([[2,20],[5,20],[2,50],[4,40],[5,30],[10,15]]);
   var a2=pr2[0],m2=pr2[1];
@@ -714,7 +714,7 @@ E("u6-area2d-tri",6,["6.6"],2,"gen",function(){
   return numq("A scale diagram of a triangular pennant states that \\("+a2+"\\text{ cm}\\) represents \\("+m2+"\\text{ cm}\\) on the real pennant. On the diagram the base is \\("+b2+"\\text{ cm}\\) and the height is \\("+h2+"\\text{ cm}\\). Find the actual area of the pennant, in square centimetres.",
     A2,0.011,
     "Each diagram centimetre represents \\("+fmt(m2/a2,1)+"\\text{ cm}\\). Find the actual base and height, then the area: \\[ \\begin{aligned} \\text{actual base} &= "+b2+" \\times "+fmt(m2/a2,1)+" = "+fmt(B2,1)+"\\text{ cm} \\\\ \\text{actual height} &= "+h2+" \\times "+fmt(m2/a2,1)+" = "+fmt(H2,1)+"\\text{ cm} \\\\ \\text{area} &= \\frac{"+fmt(B2,1)+" \\times "+fmt(H2,1)+"}{2} \\\\ &= "+fmt(A2,1)+"\\text{ cm}^2 \\end{aligned} \\] This is reasonable: the actual dimensions are each several times the diagram dimensions, so the actual area is larger than the diagram area by the square of that factor. The actual area is <b>"+fmt(A2,1)+" square centimetres</b>.",
-    {mode:mode,a:a2,m:m2,b:b2,h:h2,A:A2});
+    {mode:mode,shape:["rectangle","triangle"][mode],a:a2,m:m2,b:b2,h:h2,A:A2});
 });
 
 /* --- 6.8: scale factor from one dimension of a 3-D object and its
@@ -776,7 +776,7 @@ E("u6-model-vol",6,["6.11"],2,"gen",function(){
     return numq("A scale model of "+ctx+" (a rectangular prism) is built to a scale of \\(1 : "+k+"\\). The model is \\("+ml+"\\text{ cm}\\) long, \\("+mw+"\\text{ cm}\\) wide and \\("+mh+"\\text{ cm}\\) high. (a) Find the surface area of the actual object, in square metres. (b) Find its volume, in cubic metres. (Type the volume.)",
       V,0.011,
       "Scale each dimension first: \\[ \\begin{aligned} \\text{actual dimensions} &= "+fmt(L,1)+"\\text{ m} \\times "+fmt(W,1)+"\\text{ m} \\times "+fmt(H,1)+"\\text{ m} \\\\ \\text{(a) surface area} &= 2("+fmt(L,1)+" \\times "+fmt(W,1)+" + "+fmt(L,1)+" \\times "+fmt(H,1)+" + "+fmt(W,1)+" \\times "+fmt(H,1)+") \\\\ &= "+fmt(SA,1)+"\\text{ m}^2 \\\\ \\text{(b) volume} &= "+fmt(L,1)+" \\times "+fmt(W,1)+" \\times "+fmt(H,1)+" \\\\ &= "+fmt(V,1)+"\\text{ m}^3 \\end{aligned} \\] This is reasonable: volumes grow by the cube of the scale factor, \\("+k+"^3\\), so the actual volume is far larger than the model's volume of \\("+(ml*mw*mh)+"\\text{ cm}^3\\). The volume of the actual object is <b>"+fmt(V,1)+" cubic metres</b> (and its surface area is "+fmt(SA,1)+" square metres).",
-      {mode:mode,k:k,SA:SA,V:V});
+      {mode:mode,shape:["prism","cylinder"][mode],k:k,SA:SA,V:V});
   }
   var combos2=[[4,10,25],[5,12,20],[4,8,50],[6,10,25],[5,10,40],[8,12,25]];
   var c2=pick(combos2);var mr=c2[0],mh2=c2[1],k2=c2[2];
@@ -785,7 +785,7 @@ E("u6-model-vol",6,["6.11"],2,"gen",function(){
   return numq("A scale model of a cylindrical grain silo is built to a scale of \\(1 : "+k2+"\\). The model has radius \\("+mr+"\\text{ cm}\\) and height \\("+mh2+"\\text{ cm}\\). Use \\(3.14\\) for \\(\\pi\\). (a) Find the surface area of the actual silo, in square metres. (b) Find its volume, in cubic metres. (Type the volume.)",
     Math.round(V2*100)/100,0.011,
     "Scale each dimension first: \\[ \\begin{aligned} \\text{actual radius} &= "+mr+" \\times "+k2+" = "+(mr*k2)+"\\text{ cm} = "+fmt(R,1)+"\\text{ m} \\\\ \\text{actual height} &= "+mh2+" \\times "+k2+" = "+(mh2*k2)+"\\text{ cm} = "+fmt(H2,1)+"\\text{ m} \\\\ \\text{(a) surface area} &= 2 \\times 3.14 \\times "+fmt(R,1)+" \\times ("+fmt(R,1)+" + "+fmt(H2,1)+") \\\\ &= "+fmt(SA2,2)+"\\text{ m}^2 \\\\ \\text{(b) volume} &= 3.14 \\times "+fmt(R,1)+"^2 \\times "+fmt(H2,1)+" \\\\ &= "+fmt(V2,2)+"\\text{ m}^3 \\end{aligned} \\] This is reasonable: volumes grow by the cube of the scale factor, \\("+k2+"^3\\), so the actual volume is far larger than the model's volume. The volume of the actual silo is <b>"+fmt(V2,2)+" cubic metres</b> (and its surface area is "+fmt(SA2,2)+" square metres).",
-    {mode:mode,k:k2,SA:SA2,V:V2});
+    {mode:mode,shape:["prism","cylinder"][mode],k:k2,SA:SA2,V:V2});
 });
 E("u6-model-sa-mc",6,["6.11"],2,"gen",function(){
   var combos=[[10,10,10,20],[8,8,8,25],[10,8,6,25],[12,10,8,20],[10,10,10,10],[15,10,5,20],[20,10,10,10],[9,9,9,40],[14,9,7,20],[11,11,11,20],[16,8,8,25],[18,12,6,20],[13,13,13,10],[15,15,15,20],[12,12,12,10],[9,7,5,40]];
@@ -812,7 +812,7 @@ E("u6-model-sa",6,["6.11"],2,"gen",function(){
     return numq("A scale model of a cylindrical water tank is built to a scale of \\(1 : "+k+"\\). The model has radius \\("+mr+"\\text{ cm}\\) and height \\("+mh+"\\text{ cm}\\). Use \\(3.14\\) for \\(\\pi\\). (a) Find the volume of the actual tank, in cubic metres. (b) Find its surface area, in square metres. (Type the surface area.)",
       Math.round(SA*100)/100,0.011,
       "Scale each dimension first: \\[ \\begin{aligned} \\text{actual radius} &= "+mr+" \\times "+k+" = "+(mr*k)+"\\text{ cm} = "+fmt(R,1)+"\\text{ m} \\\\ \\text{actual height} &= "+mh+" \\times "+k+" = "+(mh*k)+"\\text{ cm} = "+fmt(H,1)+"\\text{ m} \\\\ \\text{(a) volume} &= 3.14 \\times "+fmt(R,1)+"^2 \\times "+fmt(H,1)+" \\\\ &= "+fmt(V,2)+"\\text{ m}^3 \\\\ \\text{(b) surface area} &= 2 \\times 3.14 \\times "+fmt(R,1)+" \\times ("+fmt(R,1)+" + "+fmt(H,1)+") \\\\ &= "+fmt(SA,2)+"\\text{ m}^2 \\end{aligned} \\] This is reasonable: surface areas grow by the square of the scale factor, \\("+k+"^2\\), so the actual surface area is far larger than the model's surface area of \\("+fmt(2*3.14*mr*(mr+mh),2)+"\\text{ cm}^2\\). The surface area of the actual tank is <b>"+fmt(SA,2)+" square metres</b> (and its volume is "+fmt(V,2)+" cubic metres).",
-      {mode:mode,k:k,SA:SA,V:V});
+      {mode:mode,shape:["cylinder","prism"][mode],k:k,SA:SA,V:V});
   }
   var combos2=[[12,10,8,25],[10,8,6,50],[20,12,10,20],[15,10,8,20],[10,10,6,40],[16,10,5,25],[18,12,9,20],[22,14,10,20],[13,8,7,50],[17,12,6,25],[19,10,9,20],[21,15,10,20]];
   var c2=pick(combos2);var ml=c2[0],mw=c2[1],mh2=c2[2],k2=c2[3];
@@ -822,7 +822,7 @@ E("u6-model-sa",6,["6.11"],2,"gen",function(){
   return numq("A scale model of "+ctx+" (a rectangular prism) is built to a scale of \\(1 : "+k2+"\\). The model is \\("+ml+"\\text{ cm}\\) long, \\("+mw+"\\text{ cm}\\) wide and \\("+mh2+"\\text{ cm}\\) high. (a) Find the volume of the actual building, in cubic metres. (b) Find its surface area, in square metres. (Type the surface area.)",
     Math.round(SA2*100)/100,0.011,
     "Scale each dimension first: \\[ \\begin{aligned} \\text{actual dimensions} &= "+fmt(L,1)+"\\text{ m} \\times "+fmt(W,1)+"\\text{ m} \\times "+fmt(H2,1)+"\\text{ m} \\\\ \\text{(a) volume} &= "+fmt(L,1)+" \\times "+fmt(W,1)+" \\times "+fmt(H2,1)+" \\\\ &= "+fmt(V2,1)+"\\text{ m}^3 \\\\ \\text{(b) surface area} &= 2("+fmt(L,1)+" \\times "+fmt(W,1)+" + "+fmt(L,1)+" \\times "+fmt(H2,1)+" + "+fmt(W,1)+" \\times "+fmt(H2,1)+") \\\\ &= "+fmt(SA2,1)+"\\text{ m}^2 \\end{aligned} \\] This is reasonable: surface areas grow by the square of the scale factor, \\("+k2+"^2\\), so the actual surface area is far larger than the model's surface area of \\("+(2*(ml*mw+ml*mh2+mw*mh2))+"\\text{ cm}^2\\). The surface area of the actual building is <b>"+fmt(SA2,1)+" square metres</b> (and its volume is "+fmt(V2,1)+" cubic metres).",
-    {mode:mode,k:k2,SA:SA2,V:V2});
+    {mode:mode,shape:["cylinder","prism"][mode],k:k2,SA:SA2,V:V2});
 });
 
 /* --- 6.12: contextual problems that involve a scale diagram. --- */
@@ -882,7 +882,7 @@ E("u6-diagram-cost",6,["6.12"],2,"gen",function(){
     return numq("A scale diagram of a rectangular garden uses a scale of \\(1 : "+k+"\\). On the diagram the garden is \\("+w+"\\text{ cm}\\) long and \\("+h+"\\text{ cm}\\) wide. Edging for the garden costs $"+r+" per metre. What is the total cost of edging all four sides of the actual garden?",
       cost,0.011,
       "Find the actual side lengths, then the perimeter, then the cost: \\[ \\begin{aligned} \\text{actual length} &= "+w+" \\times "+k+" = "+(w*k)+"\\text{ cm} = "+fmt(w*k/100,1)+"\\text{ m} \\\\ \\text{actual width} &= "+h+" \\times "+k+" = "+(h*k)+"\\text{ cm} = "+fmt(h*k/100,1)+"\\text{ m} \\\\ \\text{perimeter} &= 2("+fmt(w*k/100,1)+" + "+fmt(h*k/100,1)+") = "+per+"\\text{ m} \\\\ \\text{cost} &= "+per+" \\times "+r+" \\\\ &= "+cost+" \\end{aligned} \\] The total cost is <b>$"+cost+"</b>.",
-      {mode:mode,k:k,w:w,h:h,per:per,r:r,cost:cost});
+      {mode:mode,shape:["edging perimeter","area coverage","area coverage"][mode],k:k,w:w,h:h,per:per,r:r,cost:cost});
   }
   var combos=[[6,4,50],[8,5,50],[10,6,50],[6,6,40],[8,4,25],[12,5,40],[9,6,50],[7,5,40],[8,8,25],[10,10,20],[12,8,25],[9,4,100]];
   var c=pick(combos);var w2=c[0],h2=c[1],k2=c[2];
@@ -893,14 +893,14 @@ E("u6-diagram-cost",6,["6.12"],2,"gen",function(){
     return numq("A scale diagram of a rectangular garden bed uses a scale of \\(1 : "+k2+"\\). On the diagram the bed is \\("+w2+"\\text{ cm}\\) long and \\("+h2+"\\text{ cm}\\) wide. One bag of mulch covers \\("+cov+"\\text{ m}^2\\). How many bags of mulch must be bought to cover the actual bed?",
       bags,0.011,
       "Find the actual area, then divide by the coverage of one bag: \\[ \\begin{aligned} \\text{actual length} &= "+w2+" \\times "+k2+" = "+(w2*k2)+"\\text{ cm} = "+fmt(w2*k2/100,1)+"\\text{ m} \\\\ \\text{actual width} &= "+h2+" \\times "+k2+" = "+(h2*k2)+"\\text{ cm} = "+fmt(h2*k2/100,1)+"\\text{ m} \\\\ \\text{area} &= "+fmt(w2*k2/100,1)+" \\times "+fmt(h2*k2/100,1)+" = "+fmt(A,2)+"\\text{ m}^2 \\\\ \\text{bags} &= "+fmt(A,2)+" \\div "+cov+" \\\\ &= "+fmt(A/cov,2)+" \\end{aligned} \\] Bags are sold whole, so the result must be rounded up. The number of bags to buy is <b>"+bags+"</b>.",
-      {mode:mode,k:k2,w:w2,h:h2,A:A,cov:cov,bags:bags});
+      {mode:mode,shape:["edging perimeter","area coverage","area coverage"][mode],k:k2,w:w2,h:h2,A:A,cov:cov,bags:bags});
   }
   var cov2=pick([8,10,11,12]);
   var cans=Math.ceil(A/cov2-0.0001);
   return numq("A scale diagram of a rectangular warehouse wall uses a scale of \\(1 : "+k2+"\\). On the diagram the wall is \\("+w2+"\\text{ cm}\\) long and \\("+h2+"\\text{ cm}\\) high. One can of paint covers \\("+cov2+"\\text{ m}^2\\). How many cans of paint must be bought to paint the actual wall?",
     cans,0.011,
     "Find the actual area, then divide by the coverage of one can: \\[ \\begin{aligned} \\text{actual length} &= "+w2+" \\times "+k2+" = "+(w2*k2)+"\\text{ cm} = "+fmt(w2*k2/100,1)+"\\text{ m} \\\\ \\text{actual height} &= "+h2+" \\times "+k2+" = "+(h2*k2)+"\\text{ cm} = "+fmt(h2*k2/100,1)+"\\text{ m} \\\\ \\text{area} &= "+fmt(w2*k2/100,1)+" \\times "+fmt(h2*k2/100,1)+" = "+fmt(A,2)+"\\text{ m}^2 \\\\ \\text{cans} &= "+fmt(A,2)+" \\div "+cov2+" \\\\ &= "+fmt(A/cov2,2)+" \\end{aligned} \\] Cans are sold whole, so the result must be rounded up. The number of cans to buy is <b>"+cans+"</b>.",
-    {mode:mode,k:k2,w:w2,h:h2,A:A,cov:cov2,cans:cans});
+    {mode:mode,shape:["edging perimeter","area coverage","area coverage"][mode],k:k2,w:w2,h:h2,A:A,cov:cov2,cans:cans});
 });
 
 /* --- 6.13: spatial problems that require manipulating formulas. --- */
@@ -913,7 +913,7 @@ E("u6-formula-vol",6,["6.13"],2,"gen",function(){
     return numq("The volume of a rectangular prism is given by \\(V = lwh\\). A "+ctx+" shaped as a rectangular prism has volume \\("+V+"\\text{ cm}^3\\), length \\("+l+"\\text{ cm}\\) and width \\("+w+"\\text{ cm}\\). Find its height, in centimetres.",
       h,0.011,
       "Rearrange the formula to isolate the height, then substitute: \\[ \\begin{aligned} V &= lwh \\\\ h &= \\frac{V}{lw} \\\\ &= \\frac{"+V+"}{"+l+" \\times "+w+"} \\\\ &= \\frac{"+V+"}{"+(l*w)+"} \\\\ &= "+h+"\\text{ cm} \\end{aligned} \\] The height is <b>"+h+" centimetres</b>.",
-      {mode:mode,l:l,w:w,h:h,V:V});
+      {mode:mode,shape:["prism","cylinder"][mode],l:l,w:w,h:h,V:V});
   }
   var r=pick([2,3,4,5,6,10]);
   var h2=ri(3,15);
@@ -921,7 +921,7 @@ E("u6-formula-vol",6,["6.13"],2,"gen",function(){
   return numq("The volume of a cylinder is given by \\(V = \\pi r^2 h\\). A cylindrical can has volume \\("+fmt(V2,2)+"\\text{ cm}^3\\) and radius \\("+r+"\\text{ cm}\\). Use \\(3.14\\) for \\(\\pi\\). Find its height, in centimetres.",
     h2,0.011,
     "Rearrange the formula to isolate the height, then substitute: \\[ \\begin{aligned} V &= \\pi r^2 h \\\\ h &= \\frac{V}{\\pi r^2} \\\\ &= \\frac{"+fmt(V2,2)+"}{3.14 \\times "+r+"^2} \\\\ &= \\frac{"+fmt(V2,2)+"}{"+fmt(3.14*r*r,2)+"} \\\\ &= "+h2+"\\text{ cm} \\end{aligned} \\] The height is <b>"+h2+" centimetres</b>.",
-    {mode:mode,r:r,h:h2,V:V2});
+    {mode:mode,shape:["prism","cylinder"][mode],r:r,h:h2,V:V2});
 });
 // Level 3 audit Nov 29, 2026: retagged 3 to 2. The stem supplies the formula; substituting and solving for one unknown is the taught routine.
 // LEVELBASIS: u6-formula-sa=solve a given surface area formula for the missing dimension
@@ -933,14 +933,14 @@ E("u6-formula-sa",6,["6.13"],2,"gen",function(){
     return numq("The surface area of a closed rectangular prism is given by \\(SA = 2(lw + lh + wh)\\). A storage box has surface area \\("+SA+"\\text{ cm}^2\\), length \\("+l+"\\text{ cm}\\) and width \\("+w+"\\text{ cm}\\). Find its height, in centimetres.",
       h,0.011,
       "Substitute the known values, then rearrange to isolate the height: \\[ \\begin{aligned} SA &= 2(lw + lh + wh) \\\\ "+SA+" &= 2("+l+" \\times "+w+" + "+l+"h + "+w+"h) \\\\ "+(SA/2)+" &= "+(l*w)+" + "+(l+w)+"h \\\\ "+(l+w)+"h &= "+(SA/2)+" - "+(l*w)+" \\\\ &= "+((SA/2)-(l*w))+" \\\\ h &= \\frac{"+((SA/2)-(l*w))+"}{"+(l+w)+"} \\\\ &= "+h+"\\text{ cm} \\end{aligned} \\] The height is <b>"+h+" centimetres</b>.",
-      {mode:mode,l:l,w:w,h:h,SA:SA});
+      {mode:mode,shape:["prism","cube"][mode],l:l,w:w,h:h,SA:SA});
   }
   var s=ri(3,15);
   var SA2=6*s*s;
   return numq("The surface area of a cube is given by \\(SA = 6s^2\\), where \\(s\\) is the side length. A cube has surface area \\("+SA2+"\\text{ cm}^2\\). Find its side length, in centimetres.",
     s,0.011,
     "Rearrange the formula to isolate the side length, then substitute: \\[ \\begin{aligned} SA &= 6s^2 \\\\ s^2 &= \\frac{SA}{6} \\\\ &= \\frac{"+SA2+"}{6} \\\\ &= "+(s*s)+" \\\\ s &= \\sqrt{"+(s*s)+"} \\\\ &= "+s+"\\text{ cm} \\end{aligned} \\] The side length is <b>"+s+" centimetres</b>.",
-    {mode:mode,s:s,SA:SA2});
+    {mode:mode,shape:["prism","cube"][mode],s:s,SA:SA2});
 });
 E("u6-formula-mc",6,["6.13"],2,"gen",function(){
   var mode=ri(0,1);
@@ -954,7 +954,7 @@ E("u6-formula-mc",6,["6.13"],2,"gen",function(){
     return mcq("The area of a trapezoid is given by \\(A = \\frac{(a + b)}{2} \\times h\\), where \\(a\\) and \\(b\\) are the parallel sides. A trapezoid has area \\("+A+"\\text{ cm}^2\\), height \\("+h+"\\text{ cm}\\) and one parallel side \\("+b+"\\text{ cm}\\). Find the other parallel side, in centimetres.",
       a+" centimetres",
       [(a+b)+" centimetres",(2*a)+" centimetres",((a+b)/2)+" centimetres"],
-      sol,{mode:mode,a:a,b:b,h:h,A:A});
+      sol,{mode:mode,shape:["trapezoid","cylinder"][mode],a:a,b:b,h:h,A:A});
   }
   var r=pick([3,4,5]);
   var h2=ri(3,12),tries2=0;
@@ -965,7 +965,7 @@ E("u6-formula-mc",6,["6.13"],2,"gen",function(){
   return mcq("The volume of a cylinder is given by \\(V = \\pi r^2 h\\). A cylinder has volume \\("+fmt(V,2)+"\\text{ cm}^3\\) and radius \\("+r+"\\text{ cm}\\). Use \\(3.14\\) for \\(\\pi\\). Find its height, in centimetres.",
     h2+" centimetres",
     [(r*h2)+" centimetres",(h2+2*r)+" centimetres",(2*h2)+" centimetres"],
-    sol2,{mode:mode,r:r,h:h2,V:V});
+    sol2,{mode:mode,shape:["trapezoid","cylinder"][mode],r:r,h:h2,V:V});
 });
 
 /* --- 6.15: interpret rates in a context. --- */
@@ -1093,7 +1093,7 @@ E("u6-rate-travel",6,["6.22"],2,"gen",function(){
     return numq("A delivery truck drives from a depot to a first stop, a distance of "+fmt(d1,1)+" km at an average speed of "+v1+" km/h, then continues "+fmt(d2,1)+" km to a second stop at an average speed of "+v2+" km/h. What is the total driving time, in hours?",
       T,0.011,
       "Find the time for each leg, then add: \\[ \\begin{aligned} \\text{first leg} &= \\frac{"+fmt(d1,1)+"}{"+v1+"} = "+fmt(t1,1)+"\\text{ h} \\\\ \\text{second leg} &= \\frac{"+fmt(d2,1)+"}{"+v2+"} = "+fmt(t2,1)+"\\text{ h} \\\\ \\text{total time} &= "+fmt(t1,1)+" + "+fmt(t2,1)+" \\\\ &= "+fmt(T,1)+"\\text{ h} \\end{aligned} \\] The total driving time is <b>"+fmt(T,1)+" hours</b>.",
-      {mode:mode,v1:v1,t1:t1,v2:v2,t2:t2,T:T});
+      {mode:mode,shape:["total time","average speed","fuel cost"][mode],v1:v1,t1:t1,v2:v2,t2:t2,T:T});
   }
   if(mode===1){
     var s1=pick([50,60,70,80,90,100]),u1=pick([0.5,1,1.5,2,2.5,3]);
@@ -1105,7 +1105,7 @@ E("u6-rate-travel",6,["6.22"],2,"gen",function(){
     return numq("A car travels "+fmt(D1,1)+" km in "+fmt(u1,1)+" hours, then a further "+fmt(D2,1)+" km in "+fmt(u2,1)+" hours. What is the average speed for the whole trip, in kilometres per hour?",
       Math.round(avg*10)/10,0.011,
       "Average speed is total distance divided by total time, not the average of the two speeds: \\[ \\begin{aligned} \\text{total distance} &= "+fmt(D1,1)+" + "+fmt(D2,1)+" = "+fmt(D1+D2,1)+"\\text{ km} \\\\ \\text{total time} &= "+fmt(u1,1)+" + "+fmt(u2,1)+" = "+fmt(u1+u2,1)+"\\text{ h} \\\\ \\text{average speed} &= \\frac{"+fmt(D1+D2,1)+"}{"+fmt(u1+u2,1)+"} \\\\ &= "+fmt(avg,1)+"\\text{ km/h} \\end{aligned} \\] The average speed is <b>"+fmt(avg,1)+" kilometres per hour</b>.",
-      {mode:mode,s1:s1,u1:u1,s2:s2,u2:u2,avg:avg});
+      {mode:mode,shape:["total time","average speed","fuel cost"][mode],s1:s1,u1:u1,s2:s2,u2:u2,avg:avg});
   }
   var c=pick([7,8,9,10,11,12]);
   var D=pick([150,200,250,300,350,400,450,500]);
@@ -1115,7 +1115,7 @@ E("u6-rate-travel",6,["6.22"],2,"gen",function(){
   return numq("A truck uses fuel at a rate of "+c+" litres per 100 km. It makes a trip of "+D+" km. Fuel costs $"+fmtF(p,2)+" per litre. What is the fuel cost for the trip, to the nearest cent, in dollars?",
     cost,0.011,
     "Find the fuel used, then its cost: \\[ \\begin{aligned} \\text{fuel used} &= \\frac{"+D+"}{100} \\times "+c+" \\\\ &= "+fmt(litres,1)+"\\text{ L} \\\\ \\text{cost} &= "+fmt(litres,1)+" \\times "+fmtF(p,2)+" \\\\ &= "+fmtF(cost,2)+" \\end{aligned} \\] The fuel cost is <b>$"+fmtF(cost,2)+"</b>.",
-    {mode:mode,c:c,D:D,p:p,litres:litres,cost:cost});
+    {mode:mode,shape:["total time","average speed","fuel cost"][mode],c:c,D:D,p:p,litres:litres,cost:cost});
 });
 /* ============ Class B build (November 22, 2026) ============
    New entries for indicators 6.1, 6.4, 6.7, 6.18, 6.20 and

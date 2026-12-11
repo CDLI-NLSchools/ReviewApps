@@ -1167,7 +1167,7 @@ E("u3-76-diagram-language",3,["7.6"],2,"gen",function(){
       [exo?"The products store more chemical potential energy than the reactants":"The products store less chemical potential energy than the reactants; the difference was absorbed from the surroundings",
        "Both store the same energy, because energy cannot be stored in bonds",
        "The diagram shows kinetic energy, not potential energy"],
-      "The vertical gap between reactants and products is the energy stored difference. "+(exo?"Products lower means less energy stored in the products, and the difference left the system.":"Products higher means more energy stored in the products, taken in from the surroundings."),{aspect:aspect});
+      "The vertical gap between reactants and products is the energy stored difference. "+(exo?"Products lower means less energy stored in the products, and the difference left the system.":"Products higher means more energy stored in the products, taken in from the surroundings."),{aspect:aspect,shape:aspect});
     q.figure=potentialEnergySVG(0,Math.max(0,shift)+55,shift,{r:"Reactants",p:"Products"});
     return q;
   }
@@ -1178,7 +1178,7 @@ E("u3-76-diagram-language",3,["7.6"],2,"gen",function(){
       ["The enthalpy change of the reaction",
        "The heat released to the surroundings",
        "The energy stored in the products"],
-      "The barrier is measured from the reactant level to the peak: "+peak+" kJ - "+R+" kJ. It represents the activation energy. The enthalpy change is the separate gap between reactants and products.",{aspect:aspect});
+      "The barrier is measured from the reactant level to the peak: "+peak+" kJ - "+R+" kJ. It represents the activation energy. The enthalpy change is the separate gap between reactants and products.",{aspect:aspect,shape:aspect});
     q.figure=potentialEnergySVG(R,peak,P,{r:"Reactants: "+R+" kJ",k:"Barrier top: "+peak+" kJ",p:"Products: "+P+" kJ"});
     return q;
   }
@@ -1187,7 +1187,7 @@ E("u3-76-diagram-language",3,["7.6"],2,"gen",function(){
     [exo?"Endothermic, with \u0394H = +"+Math.abs(shift)+" kJ":"Exothermic, with \u0394H = -"+Math.abs(shift)+" kJ",
      exo?"Exothermic, with \u0394H = +"+Math.abs(shift)+" kJ":"Endothermic, with \u0394H = -"+Math.abs(shift)+" kJ",
      "Thermoneutral, with \u0394H = 0"],
-    "\u0394H = H(products) - H(reactants) = "+P+" kJ - "+R+" kJ = "+(shift>0?"+":"")+shift+" kJ. The sign decides the classification: <b>"+(exo?"Exothermic":"Endothermic")+"</b>.",{aspect:aspect});
+    "\u0394H = H(products) - H(reactants) = "+P+" kJ - "+R+" kJ = "+(shift>0?"+":"")+shift+" kJ. The sign decides the classification: <b>"+(exo?"Exothermic":"Endothermic")+"</b>.",{aspect:aspect,shape:aspect});
   q.figure=potentialEnergySVG(R,Math.max(R,P)+55,P,{r:"Reactants: "+R+" kJ",p:"Products: "+P+" kJ"});
   return q;
 });
@@ -1669,7 +1669,7 @@ E("u3-78-compare-release",3,["7.8"],2,"gen",function(){
     }
     sol="Compute ΔH = H(products) − H(reactants) for each:<br>Reaction A: ΔH = "+pA+" kJ − "+rA+" kJ = "+sFmt(dhA)+"<br>Reaction B: ΔH = "+pB+" kJ − "+rB+" kJ = "+sFmt(dhB)+"<br>The more negative ΔH corresponds to the greater heat release. Therefore, <b>"+key+"</b>.";
   }
-  return mcq(prompt,key,ds,sol,{mixed:mixed,rA:rA,pA:pA,rB:rB,pB:pB,dhA:dhA,dhB:dhB});
+  return mcq(prompt,key,ds,sol,{mixed:mixed,rA:rA,pA:pA,rB:rB,pB:pB,dhA:dhA,dhB:dhB,shape:mixed?"which-endothermic":"which-releases-more"});
 });
 
 // LEVEL: 3 - Determining limiting reactant from unequal acid/base volumes and concentrations before calculating molar enthalpy of neutralization.
@@ -2562,12 +2562,12 @@ E("u3-710-mc-per-mole-or-gram",3,["7.10"],2,"gen",function(){
     var win=A[2]>B[2]?A[0]:B[0];
     return mcq(stem+"Burning one mole of each fuel, which fuel releases more energy?",
       win,[A[0]===win?B[0]:A[0],"They release the same amount","It cannot be decided from these data"],
-      "Per mole, the releases are the molar enthalpies themselves: "+A[0]+" releases "+A[2]+" kJ/mol and "+B[0]+" releases "+B[2]+" kJ/mol. The larger molar enthalpy of combustion releases more per mole, so <b>"+win+"</b> releases more.",{a:A[0],b:B[0]});
+      "Per mole, the releases are the molar enthalpies themselves: "+A[0]+" releases "+A[2]+" kJ/mol and "+B[0]+" releases "+B[2]+" kJ/mol. The larger molar enthalpy of combustion releases more per mole, so <b>"+win+"</b> releases more.",{a:A[0],b:B[0],shape:"per-mole"});
   }
   var win2=perGramA>perGramB?A[0]:B[0];
   return mcq(stem+"Burning one gram of each fuel, which fuel releases more energy?",
     win2,[A[0]===win2?B[0]:A[0],"They release the same amount","It cannot be decided from these data"],
-    "Per gram, divide each molar enthalpy by the molar mass: "+A[0]+" releases "+A[2]+" / "+A[1].toFixed(2)+" = "+t3sf(perGramA)+" kJ/g, and "+B[0]+" releases "+B[2]+" / "+B[1].toFixed(2)+" = "+t3sf(perGramB)+" kJ/g. The larger value per gram releases more, so <b>"+win2+"</b> releases more.",{a:A[0],b:B[0]});
+    "Per gram, divide each molar enthalpy by the molar mass: "+A[0]+" releases "+A[2]+" / "+A[1].toFixed(2)+" = "+t3sf(perGramA)+" kJ/g, and "+B[0]+" releases "+B[2]+" / "+B[1].toFixed(2)+" = "+t3sf(perGramB)+" kJ/g. The larger value per gram releases more, so <b>"+win2+"</b> releases more.",{a:A[0],b:B[0],shape:"per-gram"});
 });
 
 E("u3-710-mc-energy-from-mass",3,["7.10"],2,"gen",function(){
@@ -2602,7 +2602,7 @@ E("u3-712-mc-formation-calc",3,["7.12"],2,"gen",function(){
   var scaleNote=scale===2?", with every coefficient in the equation doubled":"";
   return mcq("Standard enthalpies of formation: "+table+" Using these values, what is the enthalpy change for "+dirNote+" ("+s.rxn+")"+scaleNote+"?",
     o.c,o.w,
-    "\u0394H\u00B0 = \u03A3\u0394H\u0192\u00B0(products) \u2212 \u03A3\u0394H\u0192\u00B0(reactants), with each value multiplied by its coefficient in the balanced equation. Products total "+t3sf(sumP)+" kJ and reactants total "+t3sf(sumR)+" kJ, so \u0394H\u00B0 = "+t3sf(sumP)+" \u2212 ("+t3sf(sumR)+") = "+t3sf(sumP-sumR)+" kJ for the equation as written"+(scale===2?"; doubling every coefficient doubles the enthalpy change":"")+(rev?"; reversing the reaction reverses the sign":"")+". The enthalpy change is <b>"+o.c+"</b> for "+s.ask+".",{rxn:s.rxn});
+    "\u0394H\u00B0 = \u03A3\u0394H\u0192\u00B0(products) \u2212 \u03A3\u0394H\u0192\u00B0(reactants), with each value multiplied by its coefficient in the balanced equation. Products total "+t3sf(sumP)+" kJ and reactants total "+t3sf(sumR)+" kJ, so \u0394H\u00B0 = "+t3sf(sumP)+" \u2212 ("+t3sf(sumR)+") = "+t3sf(sumP-sumR)+" kJ for the equation as written"+(scale===2?"; doubling every coefficient doubles the enthalpy change":"")+(rev?"; reversing the reaction reverses the sign":"")+". The enthalpy change is <b>"+o.c+"</b> for "+s.ask+".",{rxn:s.rxn,shape:(rev?"reversed":"as-written")+(scale===2?"-doubled":"")});
 });
 
 E("u3-78-mc-molar-enthalpy",3,["7.8"],2,"gen",function(){

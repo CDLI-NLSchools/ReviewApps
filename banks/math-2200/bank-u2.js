@@ -165,7 +165,7 @@ E("u2-translations",2,["4.30","4.31"],1,"var",varset([
       "It shifts "+p+" units "+keyDir+".",
       ["It shifts "+p+" units "+altDir+".", "It shifts "+p+" units up.", "It shifts "+p+" units down."],
       "Replacing \\(x\\) by \\("+(sgn>0?"(x - "+p+")":"(x + "+p+")")+"\\) shifts every point of the graph "+p+" units "+keyDir+": the value in the brackets must reach the same size as before, so each point moves "+keyDir+" by "+p+". The sign inside the brackets points opposite to the direction of the shift.",
-      {fam:fam, p:p, sgn:sgn});
+      {fam:fam,shape:"equation", p:p, sgn:sgn});
   }
   if(fam==="q"){
     var q=ri(2,9), up=ri(0,1)===0;
@@ -174,7 +174,7 @@ E("u2-translations",2,["4.30","4.31"],1,"var",varset([
       "It shifts "+q+" units "+(up?"up":"down")+".",
       ["It shifts "+q+" units "+(up?"down":"up")+".", "It shifts "+q+" units to the right.", "It shifts "+q+" units to the left."],
       "Adding a constant to the whole function moves every point straight up or down by that amount. Here "+(up?"\\(+"+q+"\\) is added, so each y-value grows by "+q+" and the graph shifts "+q+" units up.":"\\("+q+"\\) is subtracted, so each y-value drops by "+q+" and the graph shifts "+q+" units down."),
-      {fam:fam, q:q, up:up});
+      {fam:fam,shape:"equation", q:q, up:up});
   }
   var p2=ri(2,8), q2=ri(2,8), sp=pick([1,-1]), sq=pick([1,-1]);
   var H=sp>0?"to the right":"to the left", H2=sp>0?"to the left":"to the right";
@@ -183,7 +183,7 @@ E("u2-translations",2,["4.30","4.31"],1,"var",varset([
   return mcq("The graph of \\(y = x^2\\) is transformed to the graph of \\(y = "+u2VS(1,sp*p2,sq*q2)+"\\). How does the graph change?",
     st(H,V), [st(H2,V), st(H,V2), st(H2,V2)],
     "The two changes act independently. Inside the brackets, \\((x "+(sp>0?"- ":"+ ")+p2+")\\) shifts the graph "+p2+" units "+H+" (the sign inside points opposite to the shift). The constant "+(sq>0?"+ "+q2:"- "+q2)+" added to the whole function shifts it "+q2+" units "+V+".",
-    {fam:fam, p:p2, q:q2, sp:sp, sq:sq});
+    {fam:fam,shape:"equation", p:p2, q:q2, sp:sp, sq:sq});
 },
   function(){
     var fam=pick(["p","q","both"]);
@@ -202,7 +202,7 @@ E("u2-translations",2,["4.30","4.31"],1,"var",varset([
     var qfig=mcq("The graph shows the parabola obtained by transforming the graph of \\(y = x^2\\). How has the graph changed?",
       key, dis,
       "The graph of \\(y = x^2\\) has its vertex at \\((0, 0)\\). The marked vertex of the shown graph is \\(("+P+", "+Q+")\\), so the graph has shifted "+move+".",
-      {fam:fam, P:P, Q:Q});
+      {fam:fam,shape:"graph", P:P, Q:Q});
     qfig.figure=parabolaSVG(1,-2*P,P*P+Q,{labels:"values",marks:[{x:P,y:Q}]});
     return qfig;
   }
@@ -242,7 +242,7 @@ E("u2-intercepts-count",2,["4.27"],1,"var",varset([
     sol="The vertex of the graph is \\((p, q)\\), so \\(q = "+q+"\\) is the "+extrem+" value of the function. Since \\(a = "+a+"\\), the graph opens "+(a>0?"upward from a minimum":"downward from a maximum")+" that is already on the same side of the x-axis as the rest of the graph, so the graph never reaches the x-axis: no x-intercepts. The value of \\(p\\) only slides the graph sideways, so it cannot change the count.";
   }
   return mcq("A quadratic function is written as \\(y = a(x - p)^2 + q\\), with \\(a = "+a+"\\) and \\(q = "+q+"\\). How many <b>x-intercepts</b> does its graph have?",
-    key, dis, sol, {a:a, q:q, mode:mode});
+    key, dis, sol, {a:a, q:q, mode:mode,shape:"equation"});
 },
   function(){
     var a=pick([1,2,-1,-2,3,-3]), h=ri(-6,6), k=ri(-9,9);
@@ -253,7 +253,7 @@ E("u2-intercepts-count",2,["4.27"],1,"var",varset([
     var qfig=numq("How many x-intercepts does the parabola shown in the graph have?",
       cnt,0.011,
       "The vertex is \\(("+h+", "+k+")\\) and the parabola opens "+(a>0?"upward":"downward")+". "+(k===0?"The vertex sits right on the x-axis, so the graph touches it at exactly one point: <b>1</b> x-intercept.":(cnt===2?"The vertex is on the opposite side of the x-axis from the direction the parabola opens away from, so the graph must cross the axis twice: <b>2</b> x-intercepts.":"The vertex is on the same side of the x-axis as the opening, so the graph never reaches the axis: <b>0</b> x-intercepts.")),
-      {a:a,h:h,k:k});
+      {a:a,h:h,k:k,shape:"graph"});
     qfig.figure=parabolaSVG(a,-2*a*h,a*h*h+k,{labels:"values",marks:mk});
     return qfig;
   }
@@ -303,7 +303,7 @@ E("u2-vertex-standard",2,["4.32"],2,"var",varset([
     "To sketch the graph, first find its turning point. The vertex sits on the axis of symmetry, \\(x = \\frac{-b}{2a}\\):"+
     "\\[ \\begin{aligned} x &= \\frac{-b}{2a} = \\frac{"+(-b)+"}{"+(2*a)+"} = "+p+" \\\\ y &= "+sub+" \\\\ &= "+u2JoinSigned([a*p*p, b*p, c])+" \\\\ &= "+q+" \\end{aligned} \\]"+
     "So the vertex, the point where the graph turns, is "+u2Pair(p,q)+".",
-    {a:a, p:p, q:q, b:b, c:c});
+    {a:a, p:p, q:q, b:b, c:c,shape:"equation"});
 },
   function(){
     var a=pick([1,2,3,-1,-2]);
@@ -321,7 +321,7 @@ E("u2-vertex-standard",2,["4.32"],2,"var",varset([
     var qfig=mcq("The graph shows a parabola with its vertex marked. What is the <b>vertex</b> of the graph?",
       u2Pair(p,q), [u2Pair(-p,q), u2Pair(p,c), u2Pair(p,fneg2)],
       "The marked point is the turning point of the graph, its vertex: "+u2Pair(p,q)+".",
-      {a:a, p:p, q:q, b:b, c:c});
+      {a:a, p:p, q:q, b:b, c:c,shape:"graph"});
     qfig.figure=parabolaSVG(a,b,c,{labels:"values",marks:[{x:p,y:q}]});
     return qfig;
   }
@@ -531,7 +531,7 @@ E("u2-model-situation",2,["4.46"],2,"var",varset([
        "\\(R(x) = ("+price+" + "+cut+"x)("+base+" + "+gain+"x)\\)",
        "\\(R(x) = ("+price+" - x)("+base+" + x)\\)"],
       "Revenue is price per member times the number of members. Each discount lowers the price by $"+cut+", so the price is \\("+price+" - "+cut+"x\\), and each discount adds "+gain+" members, so membership is \\("+base+" + "+gain+"x\\). Multiplying gives the model. It assumes the joining pattern stays linear, with the same "+gain+" new members for each further discount.",
-      {ctx:"gym membership", price:price, cut:cut, base:base, gain:gain});
+      {ctx:"gym membership",shape:"gym membership", price:price, cut:cut, base:base, gain:gain});
   },
   function(){
     var W=pick([40,48,60,80]);
@@ -541,7 +541,7 @@ E("u2-model-situation",2,["4.46"],2,"var",varset([
        "\\(A(x) = 2x("+W+" - 2x)\\)",
        "\\(A(x) = x("+(W/2)+" - x)\\)"],
       "The fencing covers two sides of length \\(x\\) and the side opposite the wall, so that side has length \\("+W+" - 2x\\) metres. Area is length times width: \\(A(x) = x("+W+" - 2x)\\). The model assumes the barn wall is at least as long as the side opposite it and that the pen is rectangular.",
-      {ctx:"fenced pen", W:W});
+      {ctx:"fenced pen",shape:"fenced pen", W:W});
     qf.figure=fenceSVG(W,"barn wall");
     return qf;
   },
@@ -553,7 +553,7 @@ E("u2-model-situation",2,["4.46"],2,"var",varset([
        "\\(P(x) = "+S+" - x^2\\)",
        "\\(P(x) = x + ("+S+" - x)\\)"],
       "If one number is \\(x\\) and the two add to "+S+", the other number is \\("+S+" - x\\). The product is one number times the other: \\(P(x) = x("+S+" - x)\\). No further assumption is needed; the only condition is that the two numbers add to "+S+".",
-      {ctx:"two numbers", S:S});
+      {ctx:"two numbers",shape:"two numbers", S:S});
   }
 ]));
 

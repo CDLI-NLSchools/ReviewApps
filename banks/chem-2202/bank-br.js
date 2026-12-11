@@ -297,5 +297,5 @@ E("br-b3-molecular-poly", 4, ["B.3"], 2, "gen", function () {
   var sol = it.fam === "molecular"
     ? "Molecular compounds use prefixes to state how many atoms of each element are present, and the second element ends in ide. Mono is dropped from the first element, so " + it.f + " is <b>" + it.correct + "</b>."
     : "In an ionic compound, a polyatomic ion keeps its own name and no prefixes are used. So " + it.f + " is <b>" + it.correct + "</b>.";
-  return mcq(pick(stems), it.correct, it.d, sol, { f: it.f, fam: it.fam });
+  return mcq(pick(stems), it.correct, it.d, sol, { f: it.f, fam: it.fam, shape: it.fam });
 });

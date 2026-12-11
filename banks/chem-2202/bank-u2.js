@@ -324,13 +324,13 @@ E("u2-08", 2, ["6.2"], 2, "gen", function () {
     var ans = askGeo ? geoOf(r) : shapeOf(r, m.lp);
     var prompt = askGeo ? "What is the electron pair geometry of " + m.f + "? Give the name only."
       : "What is the molecular shape of " + m.f + "? Give the name only.";
-    return textq(prompt, names[ans], "The central atom of " + m.f + " has " + m.br + " bonding regions and " + m.lp + " lone pair or pairs, giving " + r + " electron regions in total. The electron pair geometry for " + r + " regions is " + geoOf(r) + ". Ignoring the lone pairs and looking only at the atoms gives the shape " + shapeOf(r, m.lp) + ". The name asked for is " + ans + ".", { mol: m.f, geo: askGeo });
+    return textq(prompt, names[ans], "The central atom of " + m.f + " has " + m.br + " bonding regions and " + m.lp + " lone pair or pairs, giving " + r + " electron regions in total. The electron pair geometry for " + r + " regions is " + geoOf(r) + ". Ignoring the lone pairs and looking only at the atoms gives the shape " + shapeOf(r, m.lp) + ". The name asked for is " + ans + ".", { mol: m.f, geo: askGeo, shape: "molecule-" + (askGeo ? "geometry" : "shape") });
   }
   var combos = [[2, 0], [3, 0], [3, 1], [4, 0]];
   var c = pick(combos), br = c[0], lp = c[1], rr = br + lp;
   var ans2 = askGeo ? geoOf(rr) : shapeOf(rr, lp);
   var prompt2 = "A central atom has " + br + " bonding regions and " + lp + " lone pair or pairs. " + (askGeo ? "What is its electron pair geometry? Give the name only." : "What is the molecular shape around it? Give the name only.");
-  return textq(prompt2, names[ans2], "The total number of electron regions is " + br + " + " + lp + " = " + rr + ", so the electron pair geometry is " + geoOf(rr) + ". The shape is found from the positions of the atoms only, with lone pairs left out of the name, which gives " + shapeOf(rr, lp) + ". The name asked for is " + ans2 + ".", { br: br, lp: lp, geo: askGeo });
+  return textq(prompt2, names[ans2], "The total number of electron regions is " + br + " + " + lp + " = " + rr + ", so the electron pair geometry is " + geoOf(rr) + ". The shape is found from the positions of the atoms only, with lone pairs left out of the name, which gives " + shapeOf(rr, lp) + ". The name asked for is " + ans2 + ".", { br: br, lp: lp, geo: askGeo, shape: "regions-" + (askGeo ? "geometry" : "shape") });
 });
 
 E("u2-09", 2, ["6.2"], 1, "gen", function () {
@@ -378,12 +378,12 @@ E("u2-10", 2, ["6.2"], 2, "gen", function () {
       "The electron pair geometry and the molecular shape are both found by ignoring all lone pairs"
     ];
     var ds = shuffle(cand.filter(function (x) { return x !== correct; })).slice(0, 3);
-    return mcq("Which statement correctly distinguishes the two descriptions for " + m.f + "?", correct, ds, "Electron pair geometry counts every electron region around the central atom, including lone pairs. Molecular shape describes only where the atoms sit, so lone pairs change the shape name without being part of it. For " + m.f + " the geometry is " + m.g + " and the shape is " + m.s + ".", { mol: m.f });
+    return mcq("Which statement correctly distinguishes the two descriptions for " + m.f + "?", correct, ds, "Electron pair geometry counts every electron region around the central atom, including lone pairs. Molecular shape describes only where the atoms sit, so lone pairs change the shape name without being part of it. For " + m.f + " the geometry is " + m.g + " and the shape is " + m.s + ".", { mol: m.f, shape: "distinguish" });
   }
   var ans = q === 0 ? m.g : m.s;
   var ds2 = shuffle(allNames.filter(function (x) { return x !== ans; })).slice(0, 3);
   var prompt = q === 0 ? "What is the electron pair geometry of " + m.f + "?" : "What is the molecular shape of " + m.f + "?";
-  return mcq(prompt, ans, ds2, "Count all electron regions on the central atom of " + m.f + ", including lone pairs, to get the electron pair geometry, which is " + m.g + ". Then describe only the positions of the atoms to get the molecular shape, which is " + m.s + ". The description asked for is " + ans + ".", { mol: m.f, ask: q });
+  return mcq(prompt, ans, ds2, "Count all electron regions on the central atom of " + m.f + ", including lone pairs, to get the electron pair geometry, which is " + m.g + ". Then describe only the positions of the atoms to get the molecular shape, which is " + m.s + ". The description asked for is " + ans + ".", { mol: m.f, ask: q, shape: q === 0 ? "geometry" : "shape" });
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. 6.2 names the structural model in terms of the various electron pairs; counting bonding regions and lone pairs and reading the shape is that routine, and the unfamiliar molecule is the same central-atom pattern re-skinned.
@@ -405,12 +405,12 @@ E("u2-11", 2, ["6.2"], 2, "gen", function () {
   if (q === 2) {
     var ans = m.br + m.lp, ds = [], offs = [1, -1, 2, 3], oi = 0;
     while (ds.length < 3 && oi < offs.length) { var v = ans + offs[oi++]; if (v >= 0 && v !== ans && ds.indexOf(String(v)) < 0) ds.push(String(v)); }
-    return mcq("Predict the steric number of the central atom in " + m.f + ", a molecule you may not have studied directly. Count a multiple bond as one region.", String(ans), ds, "The central atom of " + m.f + " is in the same family pattern as the familiar examples: it has " + m.br + " bonding regions and " + m.lp + " lone pair or pairs. The steric number is " + m.br + " + " + m.lp + " = " + ans + ", which then predicts its geometry and shape.", { mol: m.f });
+    return mcq("Predict the steric number of the central atom in " + m.f + ", a molecule you may not have studied directly. Count a multiple bond as one region.", String(ans), ds, "The central atom of " + m.f + " is in the same family pattern as the familiar examples: it has " + m.br + " bonding regions and " + m.lp + " lone pair or pairs. The steric number is " + m.br + " + " + m.lp + " = " + ans + ", which then predicts its geometry and shape.", { mol: m.f, shape: "steric-number" });
   }
   var ans2 = q === 0 ? m.s : m.g;
   var ds2 = shuffle(allNames.filter(function (x) { return x !== ans2; })).slice(0, 3);
   var prompt = q === 0 ? "Predict the molecular shape of " + m.f + ", a molecule you may not have studied directly." : "Predict the electron pair geometry of " + m.f + ", a molecule you may not have studied directly.";
-  return mcq(prompt, ans2, ds2, "Transfer the model from familiar molecules with the same central atom pattern. The central atom of " + m.f + " has " + m.br + " bonding regions and " + m.lp + " lone pair or pairs. Its electron pair geometry is " + m.g + " and, looking only at the atoms, its shape is " + m.s + ". The description asked for is " + ans2 + ".", { mol: m.f, ask: q });
+  return mcq(prompt, ans2, ds2, "Transfer the model from familiar molecules with the same central atom pattern. The central atom of " + m.f + " has " + m.br + " bonding regions and " + m.lp + " lone pair or pairs. Its electron pair geometry is " + m.g + " and, looking only at the atoms, its shape is " + m.s + ". The description asked for is " + ans2 + ".", { mol: m.f, ask: q, shape: q === 0 ? "shape" : "geometry" });
 });
 
 // 6.3 Hydrogen bonds and van der Waals forces

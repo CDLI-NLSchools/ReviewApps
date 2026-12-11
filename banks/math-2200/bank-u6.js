@@ -509,7 +509,7 @@ E("u6-recip-features",6,["4.33","4.34"],2,"gen",function(){
       "A reciprocal function is undefined exactly where its denominator is zero, and that x-value is the vertical asymptote:"+
       "\\[ \\begin{aligned} "+u6Lin(a,b)+" &= 0 \\\\ "+(a===1?"x":a+"x")+" &= "+(-b)+" \\\\ x &= "+k+" \\end{aligned} \\]"+
       "So the graph approaches the line \\(x = "+k+"\\) without ever reaching it. The horizontal asymptote is \\(y = 0\\), which describes the end behaviour, not a vertical line.",
-      {fam:fam, a:a, b:b, va:k});
+      {fam:fam,shape:fam, a:a, b:b, va:k});
   }
   if(fam==="va-quad"){
     var r1=ri(-5,2), r2=r1+pick([2,3,4]);
@@ -518,7 +518,7 @@ E("u6-recip-features",6,["4.33","4.34"],2,"gen",function(){
       "\\(x = "+r1+"\\) and \\(x = "+r2+"\\)",
       ["\\(x = "+(-r1)+"\\) and \\(x = "+(-r2)+"\\)", "\\(x = "+r1+"\\) only", "There are no vertical asymptotes"],
       "Factor the denominator first: \\("+u6Quad(1,-S,P)+" = (x - ("+r1+"))(x - ("+r2+"))\\). The function is undefined where either factor is zero, at \\(x = "+r1+"\\) and \\(x = "+r2+"\\). Each zero of the denominator gives a vertical asymptote, so there are two of them.",
-      {fam:fam, r1:r1, r2:r2});
+      {fam:fam,shape:fam, r1:r1, r2:r2});
   }
   if(fam==="domain-range"){
     var a2=pick([1,2,3,-2]), k2=0;
@@ -528,7 +528,7 @@ E("u6-recip-features",6,["4.33","4.34"],2,"gen",function(){
     return mcq("What are the <b>domain and range</b> of \\(y = \\frac{1}{"+u6Lin(a2,b2)+"}\\)?",
       dr(k2, 0), [dr(-k2, 0), dr(k2, 1), "Domain: all real numbers; range: all real numbers"],
       "The denominator is zero when \\("+u6Lin(a2,b2)+" = 0\\), at \\(x = "+k2+"\\), and the function is undefined there, so \\("+k2+"\\) is excluded from the domain. Every other x-value is allowed. The reciprocal of a real number is never 0, so \\(y = 0\\) is excluded from the range, and every other y-value does occur.",
-      {fam:fam, a:a2, b:b2, va:k2});
+      {fam:fam,shape:fam, a:a2, b:b2, va:k2});
   }
   var x0=ri(-5,5), y0=pick([2,4,5,10,-2,-4,-5,-10]), rev=ri(0,1)===0;
   function ptStr(x,y){ return "\\("+u6Pt(x,y)+"\\)"; }
@@ -540,13 +540,13 @@ E("u6-recip-features",6,["4.33","4.34"],2,"gen",function(){
       ptStr(x0,y0),
       ["\\("+ptRaw(x0,recipDisp)+"\\)", "\\("+ptRaw(recipDisp,x0)+"\\)", ptStr(x0,-y0)],
       "A point \\((a, b)\\) on \\(y = \\frac{1}{f(x)}\\) has \\(b = \\frac{1}{f(a)}\\), so \\(f(a) = \\frac{1}{b}\\). Here \\(b = "+recipDisp+"\\), so \\(f("+x0+") = "+y0+"\\), and the corresponding point on the original function is "+ptStr(x0,y0)+". The x-coordinate does not change between the two graphs.",
-      {fam:fam, x:x0, y:y0, rev:rev});
+      {fam:fam,shape:fam, x:x0, y:y0, rev:rev});
   }
   return mcq("The point "+ptStr(x0,y0)+" lies on the graph of \\(y = f(x)\\). Which point lies on the graph of the reciprocal function \\(y = \\frac{1}{f(x)}\\)?",
     "\\("+ptRaw(x0,recipDisp)+"\\)",
     [ptStr(x0,y0), "\\("+ptRaw(recipDisp,x0)+"\\)", ptStr(x0,-y0)],
     "A point \\((a, b)\\) on \\(y = f(x)\\) gives the value \\(f(a) = "+y0+"\\). On the reciprocal function the same x-value appears with the reciprocal of the y-value: \\(\\frac{1}{"+y0+"} = "+recipDisp+"\\). So the corresponding point is \\("+ptRaw(x0,recipDisp)+"\\)",
-    {fam:fam, x:x0, y:y0, rev:rev});
+    {fam:fam,shape:fam, x:x0, y:y0, rev:rev});
 });
 
 /* ---------- 4.35: invariant points of a function and its reciprocal (L2) ---------- */
@@ -683,7 +683,7 @@ E("u6-original-from-reciprocal",6,["4.36","4.34"], 2,"gen",function(){
       keyI,
       disI,
       "Work backwards from the reciprocal graph. The dashed vertical lines are the vertical asymptotes of the reciprocal graph, at \\(x = "+r1+"\\) and \\(x = "+r2+"\\). An asymptote of the reciprocal sits exactly where the original function is zero, so those x-values are the x-intercepts of \\(f\\). The lowest point of the reciprocal graph, \\("+u6Pt(midQ,midVal)+"\\), lies between them, which matches a quadratic that dips below the axis between its intercepts.",
-      {fam:fam, r1:r1, r2:r2});
+      {fam:fam,shape:fam, r1:r1, r2:r2});
     qI.figure=u6Plot(fnI, r1-3, r2+3, {y0:-3, y1:3, poles:[r1,r2], points:[[midQ,midVal]],
       labels:[{p:[midQ,midVal], t:u6Pt(midQ,midVal), dx:8, dy:14}]});
     return qI;
@@ -703,7 +703,7 @@ E("u6-original-from-reciprocal",6,["4.36","4.34"], 2,"gen",function(){
     var qL=mcq("The graph shows \\(y = \\frac{1}{f(x)}\\), where \\(f\\) is a linear function, with one point marked. Which function is \\(f\\)?",
       keyL, disL,
       "The single dashed vertical asymptote of the reciprocal graph is at \\(x = "+rL+"\\), so \\(f\\) is zero there: \\(f(x) = a(x - ("+rL+"))\\) for some leading coefficient \\(a\\). The marked point on the reciprocal graph is \\("+u6Pt(px,pv)+"\\), so \\(f("+px+") = \\frac{1}{"+pvDisp+"} = "+aL+"\\). One unit across from the intercept, the original function has value \\(a\\), so \\(a = "+aL+"\\) and \\(f(x) = "+u6Lin(aL,-aL*rL)+"\\)",
-      {fam:fam, a:aL, r:rL});
+      {fam:fam,shape:fam, a:aL, r:rL});
     qL.figure=u6Plot(fnL, rL-4, rL+4, {y0:-4, y1:4, poles:[rL], points:[[px,pv]],
       labels:[{p:[px,pv], t:u6Pt(px,pv), dx:8, dy:-8}]});
     return qL;
@@ -726,7 +726,7 @@ E("u6-original-from-reciprocal",6,["4.36","4.34"], 2,"gen",function(){
   var qQ=mcq("The graph shows \\(y = \\frac{1}{f(x)}\\), where \\(f\\) is a quadratic function, with one point marked. Which function is \\(f\\)?",
     keyQ, disQ,
     "The vertical asymptotes of the reciprocal graph are the dashed lines at \\(x = "+r1q+"\\) and \\(x = "+r2q+"\\), so \\(f\\) has x-intercepts there and looks like \\(f(x) = a(x - ("+r1q+"))(x - ("+r2q+"))\\). The marked point on the reciprocal graph is \\("+u6Pt(mid2,recMid)+"\\), so at \\(x = "+mid2+"\\) the original function has value \\(\\frac{1}{"+recMidDisp+"} = "+fMid+"\\). Trying \\(a = "+aQ+"\\) gives \\("+aQ+"("+mid2+" - ("+r1q+"))("+mid2+" - ("+r2q+")) = "+fMid+"\\), which matches, so \\(f(x) = "+u6Quad(aQ,-aQ*SQ,aQ*PQ)+"\\)",
-    {fam:fam, a:aQ, r1:r1q, r2:r2q});
+    {fam:fam,shape:fam, a:aQ, r1:r1q, r2:r2q});
   qQ.figure=u6Plot(fnQ, r1q-3, r2q+3, {y0:-3, y1:3, poles:[r1q,r2q], points:[[mid2,recMid]],
     labels:[{p:[mid2,recMid], t:u6Pt(mid2,recMid), dx:8, dy:14}]});
   return qQ;

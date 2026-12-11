@@ -347,7 +347,7 @@ E("u1-promo-compare", 1, ["1.2"], 2, "gen", function(){
        {t:"Both signs give the same price per kilogram", fb:"Per kilogram, the prices are "+u1Dol(u1R2(perKgA))+" and "+u1Dol(perKgB)+", which differ."},
        {t:"The per 100 g sign always gives the lower price", fb:"A smaller pricing unit only looks smaller: convert it before deciding. Here per kilogram it is "+u1Dol(u1R2(perKgA))+"."}],
       "\\[ \\begin{aligned} \\text{Sign 1 per kilogram} &= "+u1DolM(a100)+" \\times 10 \\\\ &= "+u1DolM(u1R2(perKgA))+" \\end{aligned} \\] Compare "+u1Dol(u1R2(perKgA))+" per kilogram with "+u1Dol(perKgB)+" per kilogram. The answer is <b>"+(aCheaper?"Sign 1":"Sign 2")+"</b>.",
-      {mode:1,a100:a100,perKgB:perKgB});
+      {mode:1, shape:"mode-"+(1),a100:a100,perKgB:perKgB});
   }
   if(mode===2){
     var items=["bottles of shampoo","cans of soup","pairs of work socks","boxes of tea","jars of jam","tubes of toothpaste"];
@@ -366,7 +366,7 @@ E("u1-promo-compare", 1, ["1.2"], 2, "gen", function(){
        {t:"Both offers cost the same in total", fb:"The totals differ: "+u1Dol(costA)+" at Store A and "+u1Dol(costB)+" at Store B."},
        {t:"The offer with a free item always costs less", fb:"A free item deal can still lose to a large percent off: compare the two totals, "+u1Dol(costA)+" and "+u1Dol(costB)+"."}],
       "\\[ \\begin{aligned} \\text{Store A} &= "+(need-freeN)+" \\times "+u1DolM(p)+" = "+u1DolM(costA)+" \\\\ \\text{Store B} &= "+need+" \\times "+u1DolM(p)+" \\times "+fmt(1-offB/100)+" = "+u1DolM(costB)+" \\end{aligned} \\] The answer is <b>"+(aWins2?"Store A":"Store B")+"</b>.",
-      {mode:2,dealA:dealA,offB:offB,p:p});
+      {mode:2, shape:"mode-"+(2),dealA:dealA,offB:offB,p:p});
   }
   var item3=pick(["winter jacket","pair of boots","backpack","electric kettle","tool set","hockey bag"]);
   var P=pick([60,80,90,100,120,150,180,200]); var dOff=pick([10,15,20,25,30]); var pOff=pick([10,15,20,25,30,35,40]);
@@ -380,7 +380,7 @@ E("u1-promo-compare", 1, ["1.2"], 2, "gen", function(){
      {t:"Both offers give the same final price", fb:"The final prices differ: "+u1Dol(finalD)+" versus "+u1Dol(finalP)+"."},
      {t:"The percent off offer always gives the lower price", fb:"Percent off depends on the starting price: here the two final prices are "+u1Dol(finalD)+" and "+u1Dol(finalP)+"."}],
     "\\[ \\begin{aligned} \\text{Dollars off} &= "+u1DolM(P)+" - "+u1DolM(dOff)+" = "+u1DolM(finalD)+" \\\\ \\text{Percent off} &= "+u1DolM(P)+" \\times "+fmt(1-pOff/100)+" = "+u1DolM(finalP)+" \\end{aligned} \\] The answer is <b>"+(dWins?"the dollars off offer":"the percent off offer")+"</b>.",
-    {mode:3,P:P,dOff:dOff,pOff:pOff});
+    {mode:3, shape:"mode-"+(3),P:P,dOff:dOff,pOff:pOff});
 }, ["Promotions only look simple: turn each offer into an actual cost for the same amount.", "Start by working out the full cost under the first offer."]);
 
 E("u1-percent-change", 1, ["1.4"], 2, "gen", function(){
@@ -407,7 +407,7 @@ E("u1-percent-change", 1, ["1.4"], 2, "gen", function(){
     var opts=ds.map(function(d){ return {t:fmt(d.v)+"%", fb:d.fb}; });
     var _bo0=balOpts({t:fmt(p)+"%", fb:"Yes: the change of "+cx.fmtC(diff)+" divided by the original "+cx.fmtC(O)+" gives "+fmt(p)+"%."}, opts); return mcq(cx.name+" changed from "+cx.fmtC(O)+" to "+cx.fmtC(N)+". What is the percent "+(inc?"increase":"decrease")+"?", _bo0[0], _bo0[1],
       "\\[ \\begin{aligned} \\text{Change} &= |"+fmtF(N,2)+" - "+fmtF(O,2)+"| = "+fmtF(diff,2)+" \\\\ \\text{Percent change} &= \\frac{"+fmtF(diff,2)+"}{"+fmtF(O,2)+"} \\times 100 = "+fmt(p)+"\\% \\end{aligned} \\] The answer is <b>"+fmt(p)+"% "+(inc?"increase":"decrease")+"</b>.",
-      {mode:1,O:O,N:N});
+      {mode:1, shape:"mode-"+(1),O:O,N:N});
   }
   var ans=N;
   var ds2=u1Pick3(ans,[
@@ -419,7 +419,7 @@ E("u1-percent-change", 1, ["1.4"], 2, "gen", function(){
   var opts2=ds2.map(function(d){ return {t:u1Dol(d.v), fb:d.fb}; });
   var _bo1=balOpts({t:u1Dol(ans), fb:"Yes: "+fmt(p)+"% of "+cx.fmtC(O)+" is "+cx.fmtC(diff)+", and the new amount follows from it."}, opts2); return mcq(cx.name+" was "+cx.fmtC(O)+". It then had a percent "+(inc?"increase":"decrease")+" of "+fmt(p)+"%. What is the new amount?", _bo1[0], _bo1[1],
     "\\[ \\begin{aligned} \\text{Change} &= "+fmt(p)+"\\% \\text{ of } "+fmtF(O,2)+" = "+fmtF(diff,2)+" \\\\ \\text{New amount} &= "+fmtF(O,2)+" "+(inc?"+":"-")+" "+fmtF(diff,2)+" = "+fmtF(ans,2)+" \\end{aligned} \\] The answer is <b>"+u1Dol(ans)+"</b>.",
-    {mode:2,O:O,p:p,inc:inc?1:0});
+    {mode:2, shape:"mode-"+(2),O:O,p:p,inc:inc?1:0});
 }, ["Percent change is always measured against the original amount.", "Start by finding the size of the change, then compare it with the original amount."]);
 
 E("u1-convert-rate", 1, ["1.6","1.5"], 2, "gen", function(){
@@ -444,7 +444,7 @@ E("u1-convert-rate", 1, ["1.6","1.5"], 2, "gen", function(){
     return mcq("A bank posts: selling rate 1 "+cu.code+" = "+fmtF(sell,2)+" CAD, purchasing rate 1 "+cu.code+" = "+fmtF(purch,2)+" CAD. Before a trip, a traveller exchanges "+u1Dol(amtCAD)+" for "+cu.name+". How much foreign currency does the traveller receive?",
       {t:fmtF(ansF,2)+" "+cu.code, fb:"Yes: buying foreign currency uses the selling rate, and Canadian dollars are divided by that rate."}, optsA,
       "\\[ \\begin{aligned} \\text{Foreign currency} &= \\frac{\\text{Canadian dollars}}{\\text{selling rate}} = \\frac{"+fmtF(amtCAD,2)+"}{"+fmtF(sell,2)+"} \\\\ &= "+fmtF(ansF,2)+" \\text{ "+cu.code+"} \\end{aligned} \\] The answer is <b>"+fmtF(ansF,2)+" "+cu.code+"</b>.",
-      {mode:1,cu:cu.code,sell:sell});
+      {mode:1, shape:"mode-"+(1),cu:cu.code,sell:sell});
   }
   var amtFor=pick([80,100,120,150,200,250,300,400,500,600]);
   var ansC=u1R2(amtFor*purch);
@@ -457,7 +457,7 @@ E("u1-convert-rate", 1, ["1.6","1.5"], 2, "gen", function(){
   return mcq("A bank posts: selling rate 1 "+cu.code+" = "+fmtF(sell,2)+" CAD, purchasing rate 1 "+cu.code+" = "+fmtF(purch,2)+" CAD. After a trip, a traveller exchanges "+fmt(amtFor)+" "+cu.code+" back into Canadian dollars. How much does the traveller receive?",
     {t:u1Dol(ansC), fb:"Yes: selling foreign currency back uses the purchasing rate, and the foreign amount is multiplied by that rate."}, optsB,
     "\\[ \\begin{aligned} \\text{Canadian dollars} &= \\text{foreign amount} \\times \\text{purchasing rate} \\\\ &= "+fmt(amtFor)+" \\times "+fmtF(purch,2)+" = "+fmtF(ansC,2)+" \\end{aligned} \\] The answer is <b>"+u1Dol(ansC)+"</b>.",
-    {mode:2,cu:cu.code,purch:purch});
+    {mode:2, shape:"mode-"+(2),cu:cu.code,purch:purch});
 }, ["Decide which rate applies first, then decide whether to multiply or divide.", "Start by asking whether the bank is selling foreign currency or purchasing it in this exchange."]);
 
 E("u1-systems-origins", 1, ["3.1","3.8","3.9"], 2, "var", varset([
@@ -551,7 +551,7 @@ E("u1-temp-convert", 1, ["3.6","3.13"], 2, "gen", function(){
         {v:2*C+30, fb:"That is a rough doubling estimate, not the conversion formula result."}
       ])); var q=mcq("The temperature outside is "+C+" degrees Celsius. Convert this temperature to degrees Fahrenheit.", _bo0[0], _bo0[1],
       "\\[ \\begin{aligned} F &= \\frac{9}{5}C + 32 \\\\ &= \\frac{9}{5}("+C+") + 32 \\\\ &= "+fmt(F)+" \\end{aligned} \\] The answer is <b>"+fmt(F)+" degrees Fahrenheit</b>.",
-      {dir:"CtoF",C:C});
+      {dir:"CtoF", shape:"dir-"+("CtoF"),C:C});
     q.figure=u1Thermo(C,true);
     return q;
   }
@@ -563,7 +563,7 @@ E("u1-temp-convert", 1, ["3.6","3.13"], 2, "gen", function(){
       {v:r1((F2-30)/2), fb:"That is a rough halving estimate, not the conversion formula result."}
     ])); var q2=mcq("A weather report from the United States gives a temperature of "+F2+" degrees Fahrenheit. Convert this temperature to degrees Celsius, to one decimal place.", _bo1[0], _bo1[1],
     "\\[ \\begin{aligned} C &= \\frac{5}{9}(F - 32) \\\\ &= \\frac{5}{9}("+F2+" - 32) \\\\ &= "+fmt(C2)+" \\end{aligned} \\] The answer is <b>"+fmt(C2)+" degrees Celsius</b>.",
-    {dir:"FtoC",F:F2});
+    {dir:"FtoC", shape:"dir-"+("FtoC"),F:F2});
   q2.figure=u1Thermo(F2,false);
   return q2;
 }, ["Use the temperature formula for the direction asked, in the right order of steps.", "Start by writing the formula, then substitute the given temperature."]);
@@ -718,14 +718,14 @@ E("u1-cr-currency-convert", 1, ["1.6","1.7"], 2, "gen", function(){
     return numq("The exchange rate is 1 "+cu.code+" = "+fmtF(rate,2)+" CAD. A traveller exchanges "+u1Dol(amtCAD)+" for "+cu.name+". How many "+cu.code+" does the traveller receive? Give the answer to the nearest cent of the foreign currency. Show your work using proportional reasoning.",
       ans, 0.02,
       "\\[ \\begin{aligned} \\frac{\\text{foreign}}{\\text{Canadian}} &= \\frac{1}{"+fmtF(rate,2)+"} \\\\ \\text{Foreign amount} &= \\frac{"+fmtF(amtCAD,2)+"}{"+fmtF(rate,2)+"} = "+fmtF(ans,2)+" \\end{aligned} \\] The answer is <b>"+fmtF(ans,2)+" "+cu.code+"</b>.",
-      {mode:1,cu:cu.code,rate:rate});
+      {mode:1, shape:"mode-"+(1),cu:cu.code,rate:rate});
   }
   var amtFor=pick([90,110,140,175,210,260,320,380,450,520,700]);
   var ans2=u1R2(amtFor*rate);
   return numq("The exchange rate is 1 "+cu.code+" = "+fmtF(rate,2)+" CAD. A traveller has "+fmt(amtFor)+" "+cu.code+" left after a trip and exchanges it back. How many Canadian dollars does the traveller receive? Show your work using proportional reasoning.",
     ans2, 0.02,
     "\\[ \\begin{aligned} \\frac{\\text{Canadian}}{\\text{foreign}} &= \\frac{"+fmtF(rate,2)+"}{1} \\\\ \\text{Canadian amount} &= "+fmt(amtFor)+" \\times "+fmtF(rate,2)+" = "+fmtF(ans2,2)+" \\end{aligned} \\] The answer is <b>"+u1Dol(ans2)+"</b>.",
-    {mode:2,cu:cu.code,rate:rate});
+    {mode:2, shape:"mode-"+(2),cu:cu.code,rate:rate});
 }, ["Set up a proportion with the exchange rate, keeping the units matched.", "Start by writing the rate as a fraction with the currency you want on top."]);
 
 E("u1-cr-estimate-total", 1, ["1.8"], 2, "gen", function(){
@@ -944,7 +944,7 @@ E("u1-cr-travel-proportion", 1, ["1.7"], 2, "gen", function(){
     return numq("At an exchange desk, "+u1Dol(baseCAD)+" buys "+fmtF(baseFor,2)+" "+cu.code+". Using proportional reasoning, how many Canadian dollars are needed to buy "+fmt(targetFor)+" "+cu.code+"? Show your work.",
       ans, 0.3,
       "\\[ \\begin{aligned} \\text{Rate} &= \\frac{"+fmtF(baseCAD,2)+"}{"+fmtF(baseFor,2)+"} = "+fmtF(rate,2)+" \\text{ CAD per "+cu.code+"} \\\\ \\text{Canadian dollars} &= "+fmt(targetFor)+" \\times "+fmtF(rate,2)+" = "+fmtF(ans,2)+" \\end{aligned} \\] The answer is <b>"+u1Dol(ans)+"</b>.",
-      {mode:1,cu:cu.code,rate:rate});
+      {mode:1, shape:"mode-"+(1),cu:cu.code,rate:rate});
   }
   var cu2=pick([{code:"USD", name:"US dollars"},{code:"EUR", name:"euros"}]);
   var rate2=pick([1.34,1.38,1.46,1.50,1.54]); var fee=pick([5,8,10,12,15]);
@@ -952,7 +952,7 @@ E("u1-cr-travel-proportion", 1, ["1.7"], 2, "gen", function(){
   return numq("The exchange rate is 1 "+cu2.code+" = "+fmtF(rate2,2)+" CAD. A traveller exchanges "+u1Dol(amtCAD2)+", and the exchange desk first takes a flat service fee of "+u1Dol(fee)+" from the Canadian amount, then converts the rest. How many "+cu2.code+" does the traveller receive? Give the answer to two decimal places. Show your work.",
     ans2, 0.05,
     "\\[ \\begin{aligned} \\text{Amount converted} &= "+fmtF(amtCAD2,2)+" - "+fmtF(fee,2)+" = "+fmtF(net,2)+" \\\\ \\text{Foreign amount} &= \\frac{"+fmtF(net,2)+"}{"+fmtF(rate2,2)+"} = "+fmtF(ans2,2)+" \\end{aligned} \\] The answer is <b>"+fmtF(ans2,2)+" "+cu2.code+"</b>.",
-    {mode:2,cu:cu2.code,rate:rate2,fee:fee});
+    {mode:2, shape:"mode-"+(2),cu:cu2.code,rate:rate2,fee:fee});
 }, ["Break the problem into steps: handle any fee or given pair first, then use the proportion.", "Start by finding the rate or the amount that actually gets converted."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Total each way of reaching the needed amount (packs rounded up, times the price) and compare; the taught best-buy chain.

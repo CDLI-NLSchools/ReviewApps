@@ -254,7 +254,7 @@ E("u3-72-saturation",3,["7.3"],2,"gen",function(){
   var ds=[sat?"An unsaturated hydrocarbon":"A saturated hydrocarbon","A hydrocarbon derivative","An inorganic compound"];
   var q=mcq("How is the compound "+shown+" best described?",correct,ds,
     (sat?"Saturated hydrocarbons hold the maximum possible number of hydrogens, with single bonds only (rings included). ":"Unsaturated hydrocarbons contain a double or triple bond, so they hold fewer hydrogens than the saturated compound with the same number of carbons. ")+"The compound shown is "+it[0]+", so it is "+(sat?"saturated.":"unsaturated."),
-    {compound:it[0],sat:sat,rep:rep});
+    {compound:it[0],sat:sat,rep:rep,shape:["name","structure","formula"][rep]});
   if(rep===1){var f=condensedStructureSVG(it[1]); if(f)q.figure=f;}
   return q;
 });
@@ -300,14 +300,14 @@ E("u3-73-name-alkane",3,["7.3"],2,"gen",function(){
     var ds=shuffle(names.filter(function(x){return x!==it[1];}).filter(function(x,i,a){return a.indexOf(x)===i;})).slice(0,3);
     var q=mcq("What is the IUPAC name of "+it[0]+"?"+ctx,it[1],ds,
       "Find the longest chain first, then number it to give the branches the lowest positions. The structure "+it[0]+" is named "+it[1]+".",
-      {mode:mode,compound:it[1]});
+      {mode:mode,compound:it[1],shape:mode===0?"structure-to-name":"name-to-structure"});
     var f=condensedStructureSVG(it[0]); if(f)q.figure=f;
     return q;
   }
   var ds2=shuffle(structs.filter(function(x){return x!==it[0];})).slice(0,3);
   return mcq("Which condensed structure matches the name "+it[1]+"?"+ctx,it[0],ds2,
     "Build the parent chain named in "+it[1]+", then attach each branch at its numbered carbon. The matching structure is "+it[0]+".",
-    {mode:mode,compound:it[1]});
+    {mode:mode,compound:it[1],shape:mode===0?"structure-to-name":"name-to-structure"});
 });
 E("u3-73-name-unsaturated",3,["7.3"],2,"gen",function(){
   var T=[
@@ -322,20 +322,20 @@ E("u3-73-name-unsaturated",3,["7.3"],2,"gen",function(){
   var sol="Number the longest chain so the multiple bond gets the lowest possible position, then name any branches. The compound "+it[0]+" is "+it[1]+".";
   if(mode===0){
     var ds=shuffle(names.filter(function(x){return x!==it[1];})).slice(0,3);
-    var q0=mcq("What is the IUPAC name of "+it[0]+"?",it[1],ds,sol,{mode:mode,compound:it[1]});
+    var q0=mcq("What is the IUPAC name of "+it[0]+"?",it[1],ds,sol,{mode:mode,compound:it[1],shape:mode===1?"name-to-structure":"structure-to-name"});
     var f0=condensedStructureSVG(it[0]); if(f0)q0.figure=f0;
     return q0;
   }
   if(mode===1){
     var ds2=shuffle(structs.filter(function(x){return x!==it[0];})).slice(0,3);
-    return mcq("Which condensed structure matches the name "+it[1]+"?",it[0],ds2,sol,{mode:mode,compound:it[1]});
+    return mcq("Which condensed structure matches the name "+it[1]+"?",it[0],ds2,sol,{mode:mode,compound:it[1],shape:mode===1?"name-to-structure":"structure-to-name"});
   }
   var alkaneName=it[1].replace(/-\d-ene/,"ane").replace(/-\d-yne/,"ane").replace("ene","ane").replace("yne","ane");
   var otherBond=it[1].indexOf("ene")>=0?it[1].replace("ene","yne"):it[1].replace("yne","ene");
   var branched=(it[1].indexOf("methyl")>=0)?it[1].replace("methyl","ethyl"):("2-methyl"+it[1]);
   var cand=[alkaneName,otherBond,branched].filter(function(x){return x!==it[1];});
   var ds3=shuffle(cand.concat(names.filter(function(x){return x!==it[1]&&cand.indexOf(x)<0;}))).slice(0,3);
-  var q2=mcq("A compound has the condensed structure "+it[0]+". What is its correct IUPAC name?",it[1],ds3,sol,{mode:mode,compound:it[1]});
+  var q2=mcq("A compound has the condensed structure "+it[0]+". What is its correct IUPAC name?",it[1],ds3,sol,{mode:mode,compound:it[1],shape:mode===1?"name-to-structure":"structure-to-name"});
   var f2=condensedStructureSVG(it[0]); if(f2)q2.figure=f2;
   return q2;
 });
@@ -374,12 +374,12 @@ E("u3-73-chain-length",3,["7.3"],2,"gen",function(){
   if(askTotal){
     q=numq("How many carbon atoms in total, including branches, are in "+it[0]+"?",it[2],0,
       "Count every carbon: the groups in the main chain plus each branch carbon, including the carbons inside brackets. The total is "+it[2]+" carbons.",
-      {ask:"total",struct:it[0]});
+      {ask:"total",struct:it[0],shape:"total-carbons"});
   }
   else{
     q=numq("How many carbon atoms are in the longest continuous chain of "+it[0]+"?",it[1],0,
       "Trace the longest unbroken run of carbon atoms through the structure, turning at a branch if that gives a longer run. Branch carbons hanging off the chain do not count. The longest chain has "+it[1]+" carbons.",
-      {ask:"parent",struct:it[0]});
+      {ask:"parent",struct:it[0],shape:"longest-chain"});
   }
   var f=condensedStructureSVG(it[0]); if(f)q.figure=f;
   return q;
@@ -584,10 +584,10 @@ E("u3-75-name-derivative",3,["7.5"],2,"gen",function(){
   var it=pick(T); var mode=ri(0,3); var ph=pick([""," A sample in the lab is identified from its structure."," The compound is a simple derivative of benzene."]);
   var names=T.map(function(x){return x[0];}); var structs=T.map(function(x){return x[1];}); var forms=T.map(function(x){return x[2];});
   var sol="Simple benzene derivatives are named for the group that replaces a ring hydrogen. "+it[0]+" has the structure "+it[1]+" and formula "+it[2]+".";
-  if(mode===0){var q0=mcq("What is the name of the compound with structure "+it[1]+"?"+ph,it[0],shuffle(names.filter(function(x){return x!==it[0];})).slice(0,3),sol,{mode:mode,compound:it[0]}); var f0=condensedStructureSVG(it[1]); if(f0)q0.figure=f0; return q0;}
-  if(mode===1){return mcq("Which structure matches the name "+it[0]+"?"+ph,it[1],shuffle(structs.filter(function(x){return x!==it[1];})).slice(0,3),sol,{mode:mode,compound:it[0]});}
-  if(mode===2){return mcq("Which molecular formula matches "+it[0]+"?"+ph,it[2],shuffle(forms.filter(function(x){return x!==it[2];})).slice(0,3),sol,{mode:mode,compound:it[0]});}
-  return mcq("A compound has the molecular formula "+it[2]+". Which structure could it have?"+ph,it[1],shuffle(structs.filter(function(x){return x!==it[1];})).slice(0,3),sol,{mode:mode,compound:it[0]});
+  if(mode===0){var q0=mcq("What is the name of the compound with structure "+it[1]+"?"+ph,it[0],shuffle(names.filter(function(x){return x!==it[0];})).slice(0,3),sol,{mode:mode,compound:it[0],shape:["structure-to-name","name-to-structure","name-to-formula","formula-to-structure"][mode]}); var f0=condensedStructureSVG(it[1]); if(f0)q0.figure=f0; return q0;}
+  if(mode===1){return mcq("Which structure matches the name "+it[0]+"?"+ph,it[1],shuffle(structs.filter(function(x){return x!==it[1];})).slice(0,3),sol,{mode:mode,compound:it[0],shape:["structure-to-name","name-to-structure","name-to-formula","formula-to-structure"][mode]});}
+  if(mode===2){return mcq("Which molecular formula matches "+it[0]+"?"+ph,it[2],shuffle(forms.filter(function(x){return x!==it[2];})).slice(0,3),sol,{mode:mode,compound:it[0],shape:["structure-to-name","name-to-structure","name-to-formula","formula-to-structure"][mode]});}
+  return mcq("A compound has the molecular formula "+it[2]+". Which structure could it have?"+ph,it[1],shuffle(structs.filter(function(x){return x!==it[1];})).slice(0,3),sol,{mode:mode,compound:it[0],shape:["structure-to-name","name-to-structure","name-to-formula","formula-to-structure"][mode]});
 });
 E("u3-75-aromatic-formula",3,["7.5"],2,"gen",function(){
   var T=[["benzene","C6H6","C\u2086H\u2086",null],["methylbenzene","C7H8","C\u2087H\u2088","C\u2086H\u2085CH\u2083"],["ethylbenzene","C8H10","C\u2088H\u2081\u2080","C\u2086H\u2085CH\u2082CH\u2083"],["propylbenzene","C9H12","C\u2089H\u2081\u2082","C\u2086H\u2085CH\u2082CH\u2082CH\u2083"],["chlorobenzene","C6H5Cl","C\u2086H\u2085Cl","C\u2086H\u2085Cl"],["bromobenzene","C6H5Br","C\u2086H\u2085Br","C\u2086H\u2085Br"],["fluorobenzene","C6H5F","C\u2086H\u2085F","C\u2086H\u2085F"],["iodobenzene","C6H5I","C\u2086H\u2085I","C\u2086H\u2085I"],["1,2-dimethylbenzene","C8H10","C\u2088H\u2081\u2080","C\u2086H\u2084(CH\u2083)\u2082"],["1,3-dimethylbenzene","C8H10","C\u2088H\u2081\u2080","C\u2086H\u2084(CH\u2083)\u2082"],["1,4-dimethylbenzene","C8H10","C\u2088H\u2081\u2080","C\u2086H\u2084(CH\u2083)\u2082"],["chloromethylbenzene","C7H7Cl","C\u2087H\u2087Cl","C\u2086H\u2085CH\u2082Cl"],["1,2-dichlorobenzene","C6H4Cl2","C\u2086H\u2084Cl\u2082","C\u2086H\u2084Cl\u2082"],["1,3-dichlorobenzene","C6H4Cl2","C\u2086H\u2084Cl\u2082","C\u2086H\u2084Cl\u2082"],["1,4-dichlorobenzene","C6H4Cl2","C\u2086H\u2084Cl\u2082","C\u2086H\u2084Cl\u2082"]];
@@ -600,7 +600,7 @@ E("u3-75-aromatic-formula",3,["7.5"],2,"gen",function(){
   prompt=pre+prompt;
   var q=textq(prompt,[it[1]],
     "Start from the benzene ring, C\u2086H\u2086. Each group that replaces a ring hydrogen removes one H and adds its own atoms. Counting all atoms in "+it[0]+" gives "+it[2]+". Write the formula without subscripts, keeping the order C, then H, then other elements, for example C7H8.",
-    {name:it[0],form:form});
+    {name:it[0],form:form,shape:(it[3]&&form===2)?"structure-to-formula":"name-to-formula"});
   if(it[3]&&form===2){var f=condensedStructureSVG(it[3]); if(f)q.figure=f;}
   return q;
 });
@@ -613,7 +613,7 @@ E("u3-75-aromatic-or-aliphatic",3,["7.5"],2,"gen",function(){
   var ds=[arom?"An aliphatic hydrocarbon":"An aromatic compound","An aliphatic derivative","An inorganic compound"];
   var q=mcq("How is the compound "+shown+" classified?",correct,ds,
     (arom?"Aromatic compounds contain a benzene ring. ":"Aliphatic compounds are chains or non benzene rings, with no benzene ring present. ")+"The compound shown is "+it[0]+", so it is "+(arom?"aromatic.":"aliphatic."),
-    {compound:it[0],arom:arom,rep:rep});
+    {compound:it[0],arom:arom,rep:rep,shape:["name","structure","formula"][rep]});
   if(rep===1){var f=condensedStructureSVG(it[1]); if(f)q.figure=f;}
   return q;
 });
@@ -679,13 +679,13 @@ E("u3-76-name-derivative",3,["7.6"],2,"gen",function(){
   if(mode===0){
     var q=mcq("What is the name of the compound "+it[1]+"?",it[0],shuffle(names.filter(function(x){return x!==it[0];})).slice(0,3),
       "Name the parent chain, then add the ending for the functional group present. The structure "+it[1]+" is "+it[0]+".",
-      {mode:mode,compound:it[0]});
+      {mode:mode,compound:it[0],shape:mode===0?"structure-to-name":"name-to-structure"});
     var f=condensedStructureSVG(it[1]); if(f)q.figure=f;
     return q;
   }
   return mcq("Which condensed structure matches the name "+it[0]+"?",it[1],shuffle(structs.filter(function(x){return x!==it[1];})).slice(0,3),
     "Build the chain named in "+it[0]+" and place its functional group as the name requires. The matching structure is "+it[1]+".",
-    {mode:mode,compound:it[0]});
+    {mode:mode,compound:it[0],shape:mode===0?"structure-to-name":"name-to-structure"});
 });
 E("u3-76-deriv-formula",3,["7.6"],2,"gen",function(){
   var DV=[["methanol","CH4O","CH\u2084O"],["ethanol","C2H6O","C\u2082H\u2086O"],["propan-1-ol","C3H8O","C\u2083H\u2088O"],["propan-2-ol","C3H8O","C\u2083H\u2088O"],["butan-1-ol","C4H10O","C\u2084H\u2081\u2080O"],["methanoic acid","CH2O2","CH\u2082O\u2082"],["ethanoic acid","C2H4O2","C\u2082H\u2084O\u2082"],["propanoic acid","C3H6O2","C\u2083H\u2086O\u2082"],["butanoic acid","C4H8O2","C\u2084H\u2088O\u2082"],["methyl methanoate","C2H4O2","C\u2082H\u2084O\u2082"],["methyl ethanoate","C3H6O2","C\u2083H\u2086O\u2082"],["ethyl ethanoate","C4H8O2","C\u2084H\u2088O\u2082"],["ethyl methanoate","C3H6O2","C\u2083H\u2086O\u2082"],["methyl propanoate","C4H8O2","C\u2084H\u2088O\u2082"],["methanal","CH2O","CH\u2082O"],["ethanal","C2H4O","C\u2082H\u2084O"],["propanal","C3H6O","C\u2083H\u2086O"],["butanal","C4H8O","C\u2084H\u2088O"],["propanone","C3H6O","C\u2083H\u2086O"],["butan-2-one","C4H8O","C\u2084H\u2088O"],["pentan-3-one","C5H10O","C\u2085H\u2081\u2080O"],["pentan-2-one","C5H10O","C\u2085H\u2081\u2080O"],["methoxymethane","C2H6O","C\u2082H\u2086O"],["methoxyethane","C3H8O","C\u2083H\u2088O"],["ethoxyethane","C4H10O","C\u2084H\u2081\u2080O"],["methylamine","CH5N","CH\u2085N"],["ethylamine","C2H7N","C\u2082H\u2087N"],["propylamine","C3H9N","C\u2083H\u2089N"],["ethanamide","C2H5NO","C\u2082H\u2085NO"],["propanamide","C3H7NO","C\u2083H\u2087NO"],["chloromethane","CH3Cl","CH\u2083Cl"],["chloroethane","C2H5Cl","C\u2082H\u2085Cl"],["bromoethane","C2H5Br","C\u2082H\u2085Br"],["2-chloropropane","C3H7Cl","C\u2083H\u2087Cl"]];
@@ -703,10 +703,10 @@ E("u3-76-ester-naming",3,["7.6"],2,"gen",function(){
   var allNames=[]; var allStructs=[];
   ACIDS.forEach(function(x){ALKYL.forEach(function(y){allNames.push(y[0]+" "+x[0]); allStructs.push(x[1]+"COO"+y[1]);});});
   var sol="Esters are named in two parts: the alkyl group from the alcohol first, then the acid part ending in oate. "+name+" comes from "+al[2]+" and "+a[2]+", and its structure is "+struct+".";
-  if(mode===0){var q0=mcq("What is the name of the ester "+struct+"?",name,shuffle(allNames.filter(function(x){return x!==name;})).slice(0,3),sol,{mode:mode,ester:name}); var f0=condensedStructureSVG(struct); if(f0)q0.figure=f0; return q0;}
-  if(mode===1){return mcq("Which structure matches the ester "+name+"?",struct,shuffle(allStructs.filter(function(x){return x!==struct;})).slice(0,3),sol,{mode:mode,ester:name});}
-  if(mode===2){var q2=mcq("The ester "+struct+" ("+name+") was made by esterification. Which alcohol was one of the reactants?",al[2],shuffle(ALKYL.map(function(x){return x[2];}).filter(function(x){return x!==al[2];})).slice(0,3),sol,{mode:mode,ester:name}); var f2=condensedStructureSVG(struct); if(f2)q2.figure=f2; return q2;}
-  var q3=mcq("The ester "+struct+" ("+name+") was made by esterification. Which carboxylic acid was one of the reactants?",a[2],shuffle(ACIDS.map(function(x){return x[2];}).filter(function(x){return x!==a[2];})).slice(0,3),sol,{mode:mode,ester:name}); var f3=condensedStructureSVG(struct); if(f3)q3.figure=f3; return q3;
+  if(mode===0){var q0=mcq("What is the name of the ester "+struct+"?",name,shuffle(allNames.filter(function(x){return x!==name;})).slice(0,3),sol,{mode:mode,ester:name,shape:["structure-to-name","name-to-structure","which-alcohol","which-acid"][mode]}); var f0=condensedStructureSVG(struct); if(f0)q0.figure=f0; return q0;}
+  if(mode===1){return mcq("Which structure matches the ester "+name+"?",struct,shuffle(allStructs.filter(function(x){return x!==struct;})).slice(0,3),sol,{mode:mode,ester:name,shape:["structure-to-name","name-to-structure","which-alcohol","which-acid"][mode]});}
+  if(mode===2){var q2=mcq("The ester "+struct+" ("+name+") was made by esterification. Which alcohol was one of the reactants?",al[2],shuffle(ALKYL.map(function(x){return x[2];}).filter(function(x){return x!==al[2];})).slice(0,3),sol,{mode:mode,ester:name,shape:["structure-to-name","name-to-structure","which-alcohol","which-acid"][mode]}); var f2=condensedStructureSVG(struct); if(f2)q2.figure=f2; return q2;}
+  var q3=mcq("The ester "+struct+" ("+name+") was made by esterification. Which carboxylic acid was one of the reactants?",a[2],shuffle(ACIDS.map(function(x){return x[2];}).filter(function(x){return x!==a[2];})).slice(0,3),sol,{mode:mode,ester:name,shape:["structure-to-name","name-to-structure","which-alcohol","which-acid"][mode]}); var f3=condensedStructureSVG(struct); if(f3)q3.figure=f3; return q3;
 });
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. One taught check decides every deal: what else the carbonyl carbon is bonded to (a hydrogen, a hydroxyl group, an alkoxy group, or two carbons).
 // LEVELBASIS: u3-76-carbonyl-choice=identify the carbonyl family from the carbonyl carbon's other bonds
@@ -781,13 +781,13 @@ E("u3-77-combustion-equation",3,["7.7"],2,"gen",function(){
     var ds=[eq(it[2],it[3]+1,it[4],it[5]),eq(it[2],it[3],it[4],it[5]+1),eq(it[2],it[3]-1,it[4],it[5])];
     return mcq("Which equation is correctly balanced for the complete combustion of "+it[0]+" "+frame+"?",correct,ds,
       "Count the atoms on each side. Only one equation has equal numbers of carbon, hydrogen and oxygen atoms on both sides: "+correct+".",
-      {fuel:it[0],form:form});
+      {fuel:it[0],form:form,shape:form===0?"balanced-equation":"products"});
   }
   return mcq("What are the products when "+it[0]+" burns completely in excess oxygen "+frame+"?",
     "Carbon dioxide and water",
     ["Carbon monoxide and water","Carbon dioxide and hydrogen","Carbon and water"],
     "Complete combustion of any hydrocarbon in excess oxygen gives carbon dioxide and water only. The fuel "+it[0]+" is a hydrocarbon, so its complete combustion products are carbon dioxide and water.",
-    {fuel:it[0],form:form});
+    {fuel:it[0],form:form,shape:form===0?"balanced-equation":"products"});
 });
 // Cut, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 2, finding F-17): the six
 // hydration deals (alkene + H2O to an alcohol, including the Markovnikov propan-2-ol case) are
@@ -814,14 +814,14 @@ E("u3-77-addition-product",3,["7.7"],2,"gen",function(){
     q=mcq(c[0]+" ("+c[1]+") undergoes "+c[3]+" with "+reagentShown+". What is the condensed structure of the product?",
       c[5],dsS,
       "In "+c[3]+", the reagent adds across the double bond, so the double bond becomes a single bond and each carbon of the former double bond gains one new group. The product is "+c[4]+", "+c[5]+".",
-      {alkene:c[0],reaction:c[3],ask:"struct"});
+      {alkene:c[0],reaction:c[3],ask:"struct",shape:"product-structure"});
   }
   else{
     var dsN=dpool(4,c[4]).slice(0,2).concat([c[0]]);
     q=mcq(c[0]+" ("+c[1]+") undergoes "+c[3]+" with "+reagentShown+". What is the name of the organic product?",
       c[4],dsN,
       "In "+c[3]+", the reagent adds across the double bond of "+c[0]+". Following where each added atom goes gives the product "+c[4]+".",
-      {alkene:c[0],reaction:c[3],ask:"name"});
+      {alkene:c[0],reaction:c[3],ask:"name",shape:"product-name"});
   }
   var f=condensedStructureSVG(c[1]); if(f)q.figure=f;
   return q;
@@ -834,15 +834,15 @@ E("u3-77-esterification",3,["7.7"],2,"gen",function(){
   var allEsters=[]; ACIDS.forEach(function(x){ALCS.forEach(function(y){allEsters.push(y[1]+" "+x[1]);});});
   var sol="In esterification, a carboxylic acid reacts with an alcohol. The -OH from the acid and an H from the alcohol form water, and the rest join as the ester "+ester+".";
   if(mode===0){
-    return mcq(a[0]+" reacts with "+al[0]+"."+frame+" What is the ester produced?",ester,shuffle(allEsters.filter(function(x){return x!==ester;})).slice(0,3),sol,{mode:mode,ester:ester});
+    return mcq(a[0]+" reacts with "+al[0]+"."+frame+" What is the ester produced?",ester,shuffle(allEsters.filter(function(x){return x!==ester;})).slice(0,3),sol,{mode:mode,ester:ester,shape:["ester-produced","other-product","which-reactants"][mode]});
   }
   if(mode===1){
     return mcq(a[0]+" reacts with "+al[0]+" in an esterification reaction."+frame+" Besides the ester, what else is produced?",
-      "Water",["Carbon dioxide","Hydrogen","Oxygen"],sol,{mode:mode,ester:ester});
+      "Water",["Carbon dioxide","Hydrogen","Oxygen"],sol,{mode:mode,ester:ester,shape:["ester-produced","other-product","which-reactants"][mode]});
   }
   var pair=a[0]+" and "+al[0];
   var others=[]; ACIDS.forEach(function(x){ALCS.forEach(function(y){var pp=x[0]+" and "+y[0]; if(pp!==pair){others.push(pp);}});});
-  return mcq("The ester "+ester+" is made by esterification. Which pair of reactants was used?",pair,shuffle(others).slice(0,3),sol,{mode:mode,ester:ester});
+  return mcq("The ester "+ester+" is made by esterification. Which pair of reactants was used?",pair,shuffle(others).slice(0,3),sol,{mode:mode,ester:ester,shape:["ester-produced","other-product","which-reactants"][mode]});
 });
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. 7.7 names predicting the reactions of selected organic compounds; the check run on each option is the taught cracking routine, an alkane plus an alkene whose atom totals match the parent.
 // LEVELBASIS: u3-77-cracking=atom-balance check on the cracking products, the 7.7 routine
@@ -1094,14 +1094,14 @@ E("u3-73-mc-name-unsaturated-branch",3,["7.3"],2,"gen",function(){
     var wrongs=shuffle(cand.slice(0,6)).slice(0,3);
     return mcq("What is the IUPAC name of "+it[0]+"?"+ctx,
       it[1],wrongs,
-      "Find the longest carbon chain holding the multiple bond, number it so the multiple bond gets the lowest locant, then name any branches with their positions."+(it[2]?(" "+it[2]):"")+" That gives <b>"+it[1]+"</b>.",{struct:it[0]});
+      "Find the longest carbon chain holding the multiple bond, number it so the multiple bond gets the lowest locant, then name any branches with their positions."+(it[2]?(" "+it[2]):"")+" That gives <b>"+it[1]+"</b>.",{struct:it[0],shape:"structure-to-name"});
   }
   var cand2=structs.filter(function(s){return s!==it[0];});
   cand2.sort(function(x,y){return y.length-x.length;});
   var wrongs2=shuffle(cand2.slice(0,6)).slice(0,3);
   return mcq("Which structure matches the name "+it[1]+"?"+ctx,
     it[0],wrongs2,
-    "The name "+it[1]+" fixes the parent chain, the position of the multiple bond and the position of each branch; only one structure matches all three."+(it[2]?(" "+it[2]):"")+" The matching structure is <b>"+it[0]+"</b>.",{name:it[1]});
+    "The name "+it[1]+" fixes the parent chain, the position of the multiple bond and the position of each branch; only one structure matches all three."+(it[2]?(" "+it[2]):"")+" The matching structure is <b>"+it[0]+"</b>.",{name:it[1],shape:"name-to-structure"});
 });
 
 /* CR denomination tranche additions (Nov 20, 2026): written

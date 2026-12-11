@@ -452,7 +452,7 @@ E("u6-word-problem",6,["4.54"],2,"gen",function(){
       "Let \\(x\\) be the number of loonies and \\(y\\) be the number of toonies. The coin count and the value give the system \\["+
       "\\begin{aligned} x + y &= "+N+" \\\\ x + 2y &= "+V+" \\end{aligned} \\]"+
       " Subtract the first equation from the second to get \\(y = "+(V-N)+"\\), the number of toonies, and then \\(x = "+N+" - "+(V-N)+" = "+nL+"\\), the number of loonies. The number of "+(askL?"loonies":"toonies")+" is <b>"+ans+"</b>.",
-      {mode:mode,N:N,V:V,ans:ans,askL:askL});
+      {mode:mode,shape:["coins","rectangle perimeter","tickets","coins"][mode-1],N:N,V:V,ans:ans,askL:askL});
   }
   if(mode===2){
     var rtype=ri(1,2),W=ri(4,20),L,relText;
@@ -465,7 +465,7 @@ E("u6-word-problem",6,["4.54"],2,"gen",function(){
       "Let \\(l\\) be the length and \\(w\\) be the width, in centimetres. The perimeter and the stated relation give the system \\["+
       "\\begin{aligned} 2l + 2w &= "+P+" \\\\ l &= "+(rtype===1?("w + "+dd):(kk+"w"))+" \\end{aligned} \\]"+
       " Halving the perimeter equation gives \\(l + w = "+(P/2)+"\\). Substituting the relation and solving gives \\(w = "+W+"\\) and \\(l = "+L+"\\). The "+(askL2?"length":"width")+" is <b>"+ans2+" cm</b>.",
-      {mode:mode,rtype:rtype,P:P,dd:(rtype===1?dd:0),kk:(rtype===2?kk:0),ans:ans2,askL:askL2});
+      {mode:mode,shape:["coins","rectangle perimeter","tickets","coins"][mode-1],rtype:rtype,P:P,dd:(rtype===1?dd:0),kk:(rtype===2?kk:0),ans:ans2,askL:askL2});
   }
   if(mode===3){
     var pa=pick([8,10,12,15]),pc=pick([4,5,6,7]),A=ri(5,25),C=ri(4,20);
@@ -476,7 +476,7 @@ E("u6-word-problem",6,["4.54"],2,"gen",function(){
       "Let \\(x\\) be the number of adult tickets and \\(y\\) be the number of child tickets. The ticket count and the money collected give the system \\["+
       "\\begin{aligned} x + y &= "+N3+" \\\\ "+pa+"x + "+pc+"y &= "+T3+" \\end{aligned} \\]"+
       " Multiply the first equation by \\("+pc+"\\) and subtract it from the second: \\("+(pa-pc)+"x = "+(T3-pc*N3)+"\\), so \\(x = "+A+"\\) adult tickets, and then \\(y = "+N3+" - "+A+" = "+C+"\\) child tickets. The number of "+(askA?"adult":"child")+" tickets is <b>"+ans3+"</b>.",
-      {mode:mode,N:N3,T:T3,pa:pa,pc:pc,ans:ans3,askA:askA});
+      {mode:mode,shape:["coins","rectangle perimeter","tickets","coins"][mode-1],N:N3,T:T3,pa:pa,pc:pc,ans:ans3,askA:askA});
   }
   var nD=ri(5,20),nQ=ri(4,16),N4=nD+nQ,V4=10*nD+25*nQ;
   var askD=Math.random()<0.5,ans4=askD?nD:nQ,other4=askD?nQ:nD;
@@ -486,7 +486,7 @@ E("u6-word-problem",6,["4.54"],2,"gen",function(){
     "Let \\(x\\) be the number of dimes and \\(y\\) be the number of quarters. The coin count and the value, in cents, give the system \\["+
     "\\begin{aligned} x + y &= "+N4+" \\\\ 10x + 25y &= "+V4+" \\end{aligned} \\]"+
     " Multiply the first equation by \\(10\\) and subtract it from the second: \\(15y = "+(V4-10*N4)+"\\), so \\(y = "+nQ+"\\) quarters, and then \\(x = "+N4+" - "+nQ+" = "+nD+"\\) dimes. The number of "+(askD?"dimes":"quarters")+" is <b>"+ans4+"</b>.",
-    {mode:mode,N:N4,V:V4,ans:ans4,askD:askD});
+    {mode:mode,shape:["coins","rectangle perimeter","tickets","coins"][mode-1],N:N4,V:V4,ans:ans4,askD:askD});
 });
 
 /* ================= 13. mixture problems (4.54, L2, gen num, CR 2) =================
@@ -515,7 +515,7 @@ E("u6-mixture",6,["4.54"],2,"gen",function(){
     " (the second equation is the percent equation multiplied by \\(100\\): the mixture must contain \\("+c+"\\)% of \\("+V+"\\) litres of dissolved substance). Multiply the first equation by \\("+a+"\\) and subtract: \\("+(b-a)+"y = "+(c*V-a*V)+"\\), so \\(y = "+y+"\\), and then \\(x = "+V+" - "+y+" = "+x+"\\). The amount of the \\("+(askA?a:b)+"\\)% solution needed is <b>"+ans+" litres</b>.";
     return numq(prof.who+" "+prof.verb+" a \\("+a+"\\)% "+prof.sub+" with a \\("+b+"\\)% "+prof.sub+" to prepare \\("+V+"\\) litres of a \\("+c+"\\)% "+prof.sub+". How many litres of the \\("+(askA?a:b)+"\\)% solution are needed?",
       ans,0.001,sol,
-      {mode:mode,a:a,b:b,x:x,y:y,V:V,c:c,askA:askA,ans:ans});
+      {mode:mode,shape:["mix solutions","dilute","blend by cost"][mode-1],a:a,b:b,x:x,y:y,V:V,c:c,askA:askA,ans:ans});
   }
   if(mode===2){
     var profs2=[
@@ -533,7 +533,7 @@ E("u6-mixture",6,["4.54"],2,"gen",function(){
     " The amount of water to add is <b>"+w+" litres</b>.";
     return numq(prof2.who+" has \\("+V0+"\\) litres of a \\("+a2+"\\)% "+prof2.sub+". Water is added to dilute it to a \\("+c2+"\\)% "+prof2.sub+". How many litres of water must be added?",
       w,0.001,sol2,
-      {mode:mode,V0:V0,a:a2,w:w,c:c2,ans:w});
+      {mode:mode,shape:["mix solutions","dilute","blend by cost"][mode-1],V0:V0,a:a2,w:w,c:c2,ans:w});
   }
   var profs3=[
     {who:"A bulk food shop",i1:"cashews",i2:"dried cranberries",blend:"trail mix"},
@@ -552,7 +552,7 @@ E("u6-mixture",6,["4.54"],2,"gen",function(){
   " Multiply the first equation by \\("+p1+"\\) and subtract it from the second: \\("+(p2-p1)+"y = "+(m*W-p1*W)+"\\), so \\(y = "+y3+"\\), and then \\(x = "+W+" - "+y3+" = "+x3+"\\). The amount of "+(ask1?prof3.i1:prof3.i2)+" needed is <b>"+ans3+" kilograms</b>.";
   return numq(prof3.who+" blends "+prof3.i1+" costing "+p1+" dollars per kilogram with "+prof3.i2+" costing "+p2+" dollars per kilogram to make "+W+" kilograms of "+prof3.blend+" worth "+m+" dollars per kilogram. How many kilograms of "+(ask1?prof3.i1:prof3.i2)+" are needed?",
     ans3,0.001,sol3,
-    {mode:mode,p1:p1,p2:p2,x:x3,y:y3,W:W,m:m,ask1:ask1,ans:ans3});
+    {mode:mode,shape:["mix solutions","dilute","blend by cost"][mode-1],p1:p1,p2:p2,x:x3,y:y3,W:W,m:m,ask1:ask1,ans:ans3});
 });
 
 /* ================= 14. rate and distance problems (4.54, L2, gen num, CR 2) =================
@@ -581,7 +581,7 @@ E("u6-travel",6,["4.54"],2,"gen",function(){
     " (each right side is the distance \\("+D+"\\) km divided by its travel time). Adding the equations gives \\(2s = "+(u+v)+"\\), so \\(s = "+s+"\\); subtracting gives \\(2c = "+(u-v)+"\\), so \\(c = "+cur+"\\). The "+(askS?("speed of the "+sk.veh+" in "+sk.still):("speed of the "+sk.flow))+" is <b>"+ans+" km/h</b>.";
     return numq("A "+sk.veh+" "+sk.moving+" "+D+" "+sk.unit+" "+sk.down+" and then returns over the same route. The trip "+sk.down+" takes "+t1+" hour"+(t1===1?"":"s")+" and the return trip takes "+t2+" hours. The speed of the "+sk.veh+" in "+sk.still+" and the speed of the "+sk.flow+" stay constant. What is the "+(askS?("speed of the "+sk.veh+" in "+sk.still):("speed of the "+sk.flow))+", in kilometres per hour?",
       ans,0.001,sol,
-      {mode:mode,skin:(sk.veh==="boat"?0:1),u:u,v:v,D:D,t1:t1,t2:t2,s:s,cur:cur,askS:askS,ans:ans});
+      {mode:mode,shape:["wind or current","towards each other","catch up"][mode-1],skin:(sk.veh==="boat"?0:1),u:u,v:v,D:D,t1:t1,t2:t2,s:s,cur:cur,askS:askS,ans:ans});
   }
   if(mode===2){
     var skins2=[
@@ -598,7 +598,7 @@ E("u6-travel",6,["4.54"],2,"gen",function(){
     " In that time the first "+sk2.who1+" covers \\("+v1+" \\times "+tm+" = "+(v1*tm)+"\\) km. The "+(askT?"time until they meet":"distance covered by the first "+sk2.who1)+" is <b>"+ans2+(askT?" hours":" km")+"</b>.";
     return numq("Two "+sk2.whoP+" leave "+sk2.from1+" and "+sk2.from2+" at the same time and "+sk2.verb+" along the same route, which is "+D2+" km long. The first travels at "+v1+" km/h and the second at "+v2+" km/h. "+(askT?"How many hours pass until they meet?":"How many kilometres does the first "+sk2.who1+" cover before they meet?"),
       ans2,0.001,sol2,
-      {mode:mode,v1:v1,v2:v2,t:tm,D:D2,askT:askT,ans:ans2});
+      {mode:mode,shape:["wind or current","towards each other","catch up"][mode-1],v1:v1,v2:v2,t:tm,D:D2,askT:askT,ans:ans2});
   }
   var skins3=[
     {veh:"delivery truck",cargo:"highway",speeds:[40,50,60,70,80,90],diffs:[5,10,15,20,25,30]},
@@ -619,7 +619,7 @@ E("u6-travel",6,["4.54"],2,"gen",function(){
   " The meeting point is \\("+vB+" \\times "+tc+" = "+dist+"\\) km from the start. The "+(askT3?"time for the second "+sk3.veh+" to catch up":"distance from the start where it catches up")+" is <b>"+ans3b+(askT3?" hours":" km")+"</b>.";
   return numq("A "+sk3.veh+" leaves a depot and travels along a "+sk3.cargo+" at "+vA+" km/h. "+h+" hour"+(h===1?"":"s")+" later, a second "+sk3.veh+" leaves the same depot and follows at "+vB+" km/h. "+(askT3?"How many hours after it leaves does the second "+sk3.veh+" catch up to the first?":"How far from the depot, in kilometres, does the second "+sk3.veh+" catch up to the first?"),
     ans3b,0.001,sol3,
-    {mode:mode,vA:vA,vB:vB,h:h,t:tc,dist:dist,askT:askT3,ans:ans3b});
+    {mode:mode,shape:["wind or current","towards each other","catch up"][mode-1],vA:vA,vB:vB,h:h,t:tc,dist:dist,askT:askT3,ans:ans3b});
 });
 
 /* ---- Prior knowledge tranche entries (Nov 15, 2026) ----

@@ -361,11 +361,11 @@ E("u4-83-net-reaction",4,["8.3"],2,"gen",function(){
     return mcq("A cell is built from "+c.desc+" "+ctx+". Which overall equation and standard cell potential are correct?",
       c.eq+", E\u00B0cell = +"+c.E+" V",
       c.w.map(function(x){return x+", E\u00B0cell = +"+c.E+" V";}).concat([]).slice(0,2).concat([c.eq+", E\u00B0cell = -"+c.E+" V"]),
-      "Balance the half-reactions so the electrons cancel (scaling a half-reaction does not change its E\u00B0), and take E\u00B0cell = E\u00B0(cathode) - E\u00B0(anode), which is positive for a spontaneous cell. <b>"+c.eq+", E\u00B0cell = +"+c.E+" V</b>.",{});
+      "Balance the half-reactions so the electrons cancel (scaling a half-reaction does not change its E\u00B0), and take E\u00B0cell = E\u00B0(cathode) - E\u00B0(anode), which is positive for a spontaneous cell. <b>"+c.eq+", E\u00B0cell = +"+c.E+" V</b>.",{shape:"equation-and-potential"});
   }
   return mcq("A cell is built from "+c.desc+" "+ctx+". Which overall equation is correct?",
     c.eq,c.w,
-    "Write the two half-reactions, scale them so the electrons lost equal the electrons gained, and add. The electrons cancel and the result is <b>"+c.eq+"</b>. Watch for distractors that keep electrons in the overall equation or leave the electron counts unbalanced.",{});
+    "Write the two half-reactions, scale them so the electrons lost equal the electrons gained, and add. The electrons cancel and the result is <b>"+c.eq+"</b>. Watch for distractors that keep electrons in the overall equation or leave the electron counts unbalanced.",{shape:"equation-only"});
 });
 
 var IDHCASES=[
@@ -519,7 +519,7 @@ E("u4-84-build-cell",4,["8.4"],2,"gen",function(){
       ["Anode: "+cathode.metal+" (oxidation); cathode: "+anode.metal+" (reduction); electrons flow from "+cathode.metal+" to "+anode.metal+" through the wire; the "+cathode.metal+" electrode loses mass",
        "Anode: "+anode.metal+" (reduction); cathode: "+cathode.metal+" (oxidation); electrons flow through the salt bridge",
        "Anode: "+anode.metal+" (oxidation); cathode: "+cathode.metal+" (reduction); the "+cathode.metal+" electrode loses mass as it dissolves"],
-      "The couple with the lower E\u00B0 supplies the anode: "+anode.metal+" ("+eF(anode.e)+" V) is oxidized and dissolves, while "+cathode.ion+" is reduced at the "+cathode.metal+" cathode ("+eF(cathode.e)+" V), which gains mass. Electrons flow anode to cathode through the wire. <b>Anode: "+anode.metal+"; cathode: "+cathode.metal+"</b>.",{mode:mode});
+      "The couple with the lower E\u00B0 supplies the anode: "+anode.metal+" ("+eF(anode.e)+" V) is oxidized and dissolves, while "+cathode.ion+" is reduced at the "+cathode.metal+" cathode ("+eF(cathode.e)+" V), which gains mass. Electrons flow anode to cathode through the wire. <b>Anode: "+anode.metal+"; cathode: "+cathode.metal+"</b>.",{mode:mode,shape:mode});
       q.figure=galvanicCellSVG(A.metal+" electrode",A.ion+"(aq) solution",B.metal+" electrode",B.ion+"(aq) solution","Salt bridge");
       return q;
   }
@@ -528,7 +528,7 @@ E("u4-84-build-cell",4,["8.4"],2,"gen",function(){
     [cathode.metal+"(s) | "+cathode.ion+"(aq) || "+anode.ion+"(aq) | "+anode.metal+"(s)",
      anode.metal+"(s) | "+cathode.ion+"(aq) || "+anode.ion+"(aq) | "+cathode.metal+"(s)",
      anode.ion+"(aq) | "+anode.metal+"(s) || "+cathode.metal+"(s) | "+cathode.ion+"(aq)"],
-    "Cell notation lists the anode (oxidation) on the left and the cathode (reduction) on the right, with a single line for a phase boundary and a double line for the salt bridge. The anode is "+anode.metal+" (lower E\u00B0). <b>"+notation+"</b>.",{mode:mode});
+    "Cell notation lists the anode (oxidation) on the left and the cathode (reduction) on the right, with a single line for a phase boundary and a double line for the salt bridge. The anode is "+anode.metal+" (lower E\u00B0). <b>"+notation+"</b>.",{mode:mode,shape:mode});
     q.figure=galvanicCellSVG(A.metal+" electrode",A.ion+"(aq) solution",B.metal+" electrode",B.ion+"(aq) solution","Salt bridge");
     return q;
 });
@@ -666,7 +666,7 @@ E("u4-86-table-reading",4,["8.6"],1,"gen",function(){
     var ds=s.filter(function(x){return x!==best;});
     return mcq("At "+t+" \u00B0C, four oxidizing agents are compared using the reduction potential table: "+s.join(", ")+". Which is the strongest oxidizing agent?",
       best,ds,
-      "The strongest oxidizing agent is the species most eager to be reduced, which sits with the highest (most positive) E\u00B0 in the table. That is <b>"+best+"</b> ("+eF(vals[best])+" V).",{});
+      "The strongest oxidizing agent is the species most eager to be reduced, which sits with the highest (most positive) E\u00B0 in the table. That is <b>"+best+"</b> ("+eF(vals[best])+" V).",{shape:"strongest-oxidizing"});
   }
   var redMap={"F\u2082":"F\u207B","Cl\u2082":"Cl\u207B","Br\u2082":"Br\u207B","I\u2082":"I\u207B","O\u2082":"H\u2082O","Ag\u207A":"Ag","Cu\u00B2\u207A":"Cu","Fe\u00B3\u207A":"Fe\u00B2\u207A","H\u207A":"H\u2082","Zn\u00B2\u207A":"Zn"};
   var worst=s.slice().sort(function(a,b){return vals[a]-vals[b];})[0];
@@ -674,7 +674,7 @@ E("u4-86-table-reading",4,["8.6"],1,"gen",function(){
   var ds2=s.filter(function(x){return x!==worst;}).map(function(x){return redMap[x];});
   return mcq("At "+t+" \u00B0C, the reduced forms of four couples are compared using the reduction potential table: the couples are those of "+s.join(", ")+". Which reduced form is the strongest reducing agent?",
     bestRed,ds2,
-    "The strongest reducing agent is the reduced form of the couple with the lowest (most negative) E\u00B0: it gives up electrons most readily. That couple is "+worst+" ("+eF(vals[worst])+" V), whose reduced form is <b>"+bestRed+"</b>.",{});
+    "The strongest reducing agent is the reduced form of the couple with the lowest (most negative) E\u00B0: it gives up electrons most readily. That couple is "+worst+" ("+eF(vals[worst])+" V), whose reduced form is <b>"+bestRed+"</b>.",{shape:"strongest-reducing"});
 });
 
 E("u4-86-strongest-ranking",4,["8.6"],2,"var",varset([
@@ -1097,9 +1097,9 @@ E("u4-87-mc-cell-from-table",4,["8.7"],2,"gen",function(){
     while(o.w.length<3)o.w.push(eF(ecell+0.50)+" V");
     return mcq(table+" What is the standard potential of a voltaic cell built from these two half-cells?",
       o.c,o.w.slice(0,3),
-      "The half-cell with the higher reduction potential is the cathode ("+cath.metal+"), and the other is oxidized at the anode ("+an.metal+"). E\u00B0cell = E\u00B0cathode \u2212 E\u00B0anode = "+eF(cath.e)+" \u2212 ("+eF(an.e)+") = <b>"+o.c+"</b>.",{a:A.metal,b:B.metal});
+      "The half-cell with the higher reduction potential is the cathode ("+cath.metal+"), and the other is oxidized at the anode ("+an.metal+"). E\u00B0cell = E\u00B0cathode \u2212 E\u00B0anode = "+eF(cath.e)+" \u2212 ("+eF(an.e)+") = <b>"+o.c+"</b>.",{a:A.metal,b:B.metal,shape:"cell-potential"});
   }
   return mcq(table+" In the voltaic cell built from these two half-cells, which metal is oxidized at the anode?",
     an.metal,[cath.metal,"Both metals are oxidized","Neither metal is oxidized"],
-    "Oxidation happens at the anode, and the anode is the half-cell with the lower reduction potential: "+an.ion+" has E\u00B0 = "+eF(an.e)+" V, below "+cath.ion+" at "+eF(cath.e)+" V. So <b>"+an.metal+"</b> is oxidized.",{a:A.metal,b:B.metal});
+    "Oxidation happens at the anode, and the anode is the half-cell with the lower reduction potential: "+an.ion+" has E\u00B0 = "+eF(an.e)+" V, below "+cath.ion+" at "+eF(cath.e)+" V. So <b>"+an.metal+"</b> is oxidized.",{a:A.metal,b:B.metal,shape:"which-anode"});
 });

@@ -694,7 +694,7 @@ E("u5-word-problem",5,["3.21"], 2,"gen",function(){
     return numq(job.text+A+job.text2+B+". Working together, how long will they take, in"+job.unit+"?",
       ans,0.03,
       "Let \\(t\\) be the time working together. In one hour the pair completes \\(\\frac{1}{"+A+"} + \\frac{1}{"+B+"}\\) of the job, so: \\[ \\begin{aligned} \\frac{1}{"+A+"} + \\frac{1}{"+B+"} &= \\frac{1}{t} \\\\ \\frac{"+(A+B)+"}{"+(A*B)+"} &= \\frac{1}{t} \\\\ t &= \\frac{"+(A*B)+"}{"+(A+B)+"} \\\\ &\\approx "+fmt(ans,2)+" \\end{aligned} \\] Working together they take about <b>"+fmt(ans,2)+" hours</b>.",
-      {ctx:"work: "+job.key,A:A,B:B});
+      {ctx:"work: "+job.key,A:A,B:B,shape:"work together"});
   }
   if(ctx==="boat"){
     var boats=[
@@ -706,7 +706,7 @@ E("u5-word-problem",5,["3.21"], 2,"gen",function(){
     return numq(bt.text+D+bt.text2+t1+bt.text3+t2+bt.unit+". What is the speed of the current, in kilometres per hour?",
       ans2,0.01,
       "The downstream speed is \\("+D+" \\div "+t1+" = "+u+"\\) km/h and the upstream speed is \\("+D+" \\div "+t2+" = "+v+"\\) km/h. If \\(b\\) is the boat's speed in still water and \\(c\\) is the current: \\[ \\begin{aligned} b + c &= "+u+" \\\\ b - c &= "+v+" \\\\ 2c &= "+(u-v)+" \\\\ c &= "+ans2+" \\end{aligned} \\] The speed of the current is <b>"+ans2+" km/h</b>.",
-      {ctx:"boat: "+bt.key,D:D,t1:t1,t2:t2});
+      {ctx:"boat: "+bt.key,D:D,t1:t1,t2:t2,shape:"current speed"});
   }
   if(ctx==="cost"){
     var gv=pick([4,5,6,7,8,9,10]),kk=pick([1,2,3,4]),wv=pick([5,10,15,20,25,30]),tg=0;
@@ -715,13 +715,13 @@ E("u5-word-problem",5,["3.21"], 2,"gen",function(){
     return numq("A group of friends rents a cottage for a total of $"+T+". If "+kk+" more friend"+(kk===1?"":"s")+" join"+(kk===1?"s":"")+" the group, the cost per person drops by $"+wv+". How many friends were in the original group?",
       gv,0.01,
       "Let \\(x\\) be the original number of friends. The original share is \\(\\frac{"+T+"}{x}\\) and the new share is \\(\\frac{"+T+"}{x + "+kk+"}\\), and the drop is $"+wv+": \\[ \\begin{aligned} \\frac{"+T+"}{x} - \\frac{"+T+"}{x + "+kk+"} &= "+wv+" \\\\ "+T+"(x + "+kk+") - "+T+"x &= "+wv+"x(x + "+kk+") \\\\ x^2 + "+kk+"x - "+(gv*(gv+kk))+" &= 0 \\\\ (x - "+gv+")(x + "+(gv+kk)+") &= 0 \\\\ x &= "+gv+" \\text{ or } x = "+(-(gv+kk))+" \\end{aligned} \\] A group size cannot be negative, so the inadmissible root is rejected. The original group had <b>"+gv+" friends</b>.",
-      {ctx:"cost: cottage",g:gv,k:kk,T:T,w:wv});
+      {ctx:"cost: cottage",g:gv,k:kk,T:T,w:wv,shape:"shared cost"});
   }
   var nv=pick([2,3,4,5,6]);
   return numq("The sum of a number and its reciprocal is \\("+u5fr(nv*nv+1,nv)+"\\). The number is greater than \\(1\\). Find the number.",
     nv,0.01,
     "Let the number be \\(x\\). Translating the statement into an equation: \\[ \\begin{aligned} x + \\frac{1}{x} &= "+u5fr(nv*nv+1,nv)+" \\\\ "+nv+"x^2 - "+(nv*nv+1)+"x + "+nv+" &= 0 \\\\ (x - "+nv+")("+nv+"x - 1) &= 0 \\\\ x &= "+nv+" \\text{ or } x = "+u5fr(1,nv)+" \\end{aligned} \\] Only \\(x = "+nv+"\\) is greater than \\(1\\) (the other value is its reciprocal). The number is <b>"+nv+"</b>.",
-    {ctx:"reciprocal",n:nv});
+    {ctx:"reciprocal",n:nv,shape:"reciprocal"});
 });
 
 /* ---------- 3.21: two travellers toward each other, or apart from one point (L2, numeric) ---------- */

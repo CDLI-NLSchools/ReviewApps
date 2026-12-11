@@ -165,7 +165,7 @@ E("u7-converse-contrapositive",7,["2.3"],2,"gen",function(){
   var sol=ask==="converse"
     ? "The converse swaps the hypothesis and the conclusion, leaving both statements positive: ‘"+conv+"’ The inverse negates both parts without swapping them, and the contrapositive negates both parts and swaps them, so neither of those is the converse."
     : "The contrapositive negates both parts and swaps them: ‘"+contra+"’ The converse swaps the parts without negating them, and the inverse negates both parts without swapping them, so neither of those is the contrapositive.";
-  return mcq("Consider the statement ‘"+orig+"’ Which statement is the "+ask+" of this statement?",key,distract,sol,{h:t.h,c:t.c,nh:t.nh,nc:t.nc,ask:ask});
+  return mcq("Consider the statement ‘"+orig+"’ Which statement is the "+ask+" of this statement?",key,distract,sol,{h:t.h,c:t.c,nh:t.nh,nc:t.nc,ask:ask,shape:ask});
 });
 var U7_FALSE_CONVERSE=[
   {h:"a quadrilateral is a square",c:"it is a rectangle",nh:"a quadrilateral is not a square",nc:"it is not a rectangle",counter:"a rectangle measuring 3 units by 5 units is a rectangle, but it is not a square"},
@@ -496,7 +496,7 @@ E("u7-tables-guests",7,["2.9"],2,"gen",function(){
     return numq("A rectangular banquet table seats 6 people: two along each long side and one at each end. Tables are pushed together end to end in a single row, so each added table seats 4 more people. How many tables are needed to seat "+P+" people?",
       t,0.011,
       "Look at the pattern: 1 table seats \\(6\\), 2 tables seat \\(10\\), 3 tables seat \\(14\\). Each added table adds \\(4\\) seats, so \\(t\\) tables seat \\(4t + 2\\) people. Set this equal to the number of people and solve: \\[ \\begin{aligned} 4t + 2 &= "+P+" \\\\ 4t &= "+(P-2)+" \\\\ t &= "+t+" \\end{aligned} \\] The number of tables needed is <b>"+t+"</b>.",
-      {mode:mode,P:P,t:t});
+      {mode:mode,shape:["tables and guests","savings total","fence posts"][mode],P:P,t:t});
   }
   if(mode===1){
     var a=ri(3,10),d=ri(1,4),n=ri(8,20);
@@ -506,14 +506,14 @@ E("u7-tables-guests",7,["2.9"],2,"gen",function(){
     return numq("Alex is saving for a trip. In week 1, Alex puts $"+a+" in a jar. Each week after that, Alex puts in $"+d+" more than the week before. How much money is in the jar after "+n+" weeks, in dollars?",
       S,0.011,
       "The weekly amounts form a pattern: \\("+a+", "+(a+d)+", "+(a+2*d)+", \\ldots\\) In week \\("+n+"\\), the amount is \\("+a+" + "+(n-1)+" \\times "+d+" = "+last+"\\) dollars. Pair the first and last weeks, the second and second-last, and so on: each pair sums to \\("+a+" + "+last+" = "+(a+last)+"\\), and there are \\("+n+" \\div 2 = "+(n/2)+"\\) pairs. \\[ \\begin{aligned} \\text{total} &= "+(n/2)+" \\times "+(a+last)+" \\\\ &= "+S+" \\end{aligned} \\] The amount in the jar is <b>$"+S+"</b>.",
-      {mode:mode,a:a,d:d,n:n,S:S});
+      {mode:mode,shape:["tables and guests","savings total","fence posts"][mode],a:a,d:d,n:n,S:S});
   }
   var L=pick([20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80]);
   var posts=L/2+1;
   return numq("A straight fence is built from sections that are each 2 m long. Each section needs one post at its end, and one extra post is placed at the very start of the fence. How many posts are needed for a fence "+L+" m long?",
     posts,0.011,
     "Count the sections first: \\("+L+" \\div 2 = "+(L/2)+"\\) sections. The pattern is one post per section, plus the extra post at the start: \\[ \\begin{aligned} \\text{posts} &= "+(L/2)+" + 1 \\\\ &= "+posts+" \\end{aligned} \\] The number of posts needed is <b>"+posts+"</b>.",
-    {mode:mode,L:L,posts:posts});
+    {mode:mode,shape:["tables and guests","savings total","fence posts"][mode],L:L,posts:posts});
 });
 E("u7-logic-var",7,["2.9"],2,"var",varset([
   function(){return mcq("Four runners, Priya, Marco, June and Theo, finish a race with no ties. Marco finished ahead of June. Theo finished last. Priya finished immediately ahead of Marco. Who finished second?",

@@ -931,7 +931,7 @@ E("u1-sine-law", 1, ["7.4"], 1, "gen", function () {
     var q1 = numq("In triangle ABC, angle A is " + A + "°, angle B is " + B + "°, and side a is " + a + " cm. Determine the length of side b, to the nearest tenth of a centimetre.",
       b, 0.06,
       "Side a is opposite angle A and side b is opposite angle B, so the sine law gives: \\[ \\begin{aligned} \\frac{b}{\\sin B} &= \\frac{a}{\\sin A} \\\\ b &= \\frac{a \\sin B}{\\sin A} \\\\ &= \\frac{" + a + " \\sin " + B + "^\\circ}{\\sin " + A + "^\\circ} \\\\ &\\approx " + fmt(b, 1) + " \\end{aligned} \\] The length of side b is <b>" + fmt(b, 1) + " cm</b>.",
-      { mode: "side", A: A, B: B, a: a });
+      { mode: "side",shape:"side", A: A, B: B, a: a });
     q1.figure = triAngSVG(A, B, C, { L: ["A", "B", "C"], ang: [A + "°", B + "°", ""], side: ["" + a, "?", ""], nora: true });
     return q1;
   }
@@ -942,7 +942,7 @@ E("u1-sine-law", 1, ["7.4"], 1, "gen", function () {
   var q2 = numq("In triangle ABC, angle A is " + A2 + "°, side a is " + fmt(a2, 1) + " cm, and side b is " + b2 + " cm. Angle B is acute. Determine the measure of angle B, to the nearest degree.",
     Bans, 0.6,
     "Side a is opposite angle A and side b is opposite angle B, so the sine law gives: \\[ \\begin{aligned} \\frac{\\sin B}{b} &= \\frac{\\sin A}{a} \\\\ \\sin B &= \\frac{b \\sin A}{a} \\\\ &= \\frac{" + b2 + " \\sin " + A2 + "^\\circ}{" + fmt(a2, 1) + "} \\\\ &\\approx " + fmt(Math.sin(Bans * Math.PI / 180)) + " \\\\ B &\\approx " + Math.round(Bans) + "^\\circ \\end{aligned} \\] The measure of angle B is <b>" + Math.round(Bans) + "°</b>.",
-    { mode: "angle", A: A2, a: a2, b: b2 });
+    { mode: "angle",shape:"angle", A: A2, a: a2, b: b2 });
   q2.figure = triAngSVG(A2, Bt, 180 - A2 - Bt, { L: ["A", "B", "C"], ang: [A2 + "°", "?", ""], side: ["" + fmt(a2, 1), "" + b2, ""], nora: true });
   return q2;
 });
@@ -957,7 +957,7 @@ E("u1-cosine-law", 1, ["7.6"], 1, "gen", function () {
     var q1 = numq("In triangle ABC, side b is " + b + " cm, side c is " + c + " cm, and the included angle A is " + A + "°. Determine the length of side a, to the nearest tenth of a centimetre.",
       a, 0.06,
       "Side a is opposite the included angle A, so the cosine law gives: \\[ \\begin{aligned} a^2 &= b^2 + c^2 - 2bc \\cos A \\\\ &= " + b + "^2 + " + c + "^2 - 2(" + b + ")(" + c + ") \\cos " + A + "^\\circ \\\\ &\\approx " + fmt(a * a, 1) + " \\\\ a &\\approx " + fmt(a, 1) + " \\end{aligned} \\] The length of side a is <b>" + fmt(a, 1) + " cm</b>.",
-      { mode: "side", A: A, b: b, c: c });
+      { mode: "side",shape:"side", A: A, b: b, c: c });
     q1.figure = triAngSVG(A, B, C, { L: ["A", "B", "C"], ang: [A + "°", "", ""], side: ["?", "" + b, "" + c] });
     return q1;
   }
@@ -968,7 +968,7 @@ E("u1-cosine-law", 1, ["7.6"], 1, "gen", function () {
   var q2 = numq("In triangle ABC, side a is " + a2 + " cm, side b is " + b2 + " cm, and side c is " + c2 + " cm. Determine the measure of angle A, to the nearest degree.",
     Aans, 0.6,
     "The cosine law, rearranged for angle A, gives: \\[ \\begin{aligned} \\cos A &= \\frac{b^2 + c^2 - a^2}{2bc} \\\\ &= \\frac{" + b2 + "^2 + " + c2 + "^2 - " + a2 + "^2}{2(" + b2 + ")(" + c2 + ")} \\\\ &\\approx " + fmt(cosA) + " \\\\ A &\\approx " + Math.round(Aans) + "^\\circ \\end{aligned} \\] The measure of angle A is <b>" + Math.round(Aans) + "°</b>.",
-    { mode: "angle", a: a2, b: b2, c: c2 });
+    { mode: "angle",shape:"angle", a: a2, b: b2, c: c2 });
   q2.figure = triSVG(a2, b2, c2, { L: ["A", "B", "C"], side: ["" + a2, "" + b2, "" + c2], nora: true });
   return q2;
 });
@@ -987,7 +987,7 @@ E("u1-context-distance", 1, ["7.2", "7.22"], 2, "gen", function () {
     return numq(ctx.text(ang, d1, d2),
       dist, 0.06,
       "The two distances from the starting point and the distance between the endpoints form a triangle, with the given angle included between the known sides. The cosine law gives: \\[ \\begin{aligned} d^2 &= " + d1 + "^2 + " + d2 + "^2 - 2(" + d1 + ")(" + d2 + ") \\cos " + ang + "^\\circ \\\\ &\\approx " + fmt(dist * dist, 1) + " \\\\ d &\\approx " + fmt(dist, 1) + " \\end{aligned} \\] The distance is <b>" + fmt(dist, 1) + " km</b>.",
-      { ctx: ctx.name, ang: ang, d1: d1, d2: d2, law: "cosine" });
+      { ctx: ctx.name, ang: ang, d1: d1, d2: d2, law: "cosine",shape:"cosine law" });
   }
   var ctxs2 = [
     { name: "lighthouse", bmin: 60, bmax: 300, text: function (base, A, B) { return "A lighthouse stands offshore. From point A on a straight shoreline, the angle between the shoreline and the line of sight to the lighthouse is " + A + "°. Point B is " + base + " m from A along the shoreline, and from B the angle between the shoreline and the line of sight to the lighthouse is " + B + "°. Determine the distance from A to the lighthouse, to the nearest metre."; } },
@@ -999,7 +999,7 @@ E("u1-context-distance", 1, ["7.2", "7.22"], 2, "gen", function () {
   return numq(ctx2.text(base, A, B),
     dist2, 0.6,
     "The two sight lines and the shoreline form a triangle. The angle at the lighthouse is \\(180^\\circ - " + A + "^\\circ - " + B + "^\\circ = " + L + "^\\circ\\). The distance from A is opposite the " + B + "° angle, so the sine law gives: \\[ \\begin{aligned} \\frac{d}{\\sin " + B + "^\\circ} &= \\frac{" + base + "}{\\sin " + L + "^\\circ} \\\\ d &= \\frac{" + base + " \\sin " + B + "^\\circ}{\\sin " + L + "^\\circ} \\\\ &\\approx " + Math.round(dist2) + " \\end{aligned} \\] The distance is <b>" + Math.round(dist2) + " m</b>.",
-    { ctx: ctx2.name, base: base, A: A, B: B, law: "sine" });
+    { ctx: ctx2.name, base: base, A: A, B: B, law: "sine",shape:"sine law" });
 });
 
 /* ---- 7.10, 7.11: angles sharing a reference angle; reflections ---- */
@@ -1018,7 +1018,7 @@ E("u1-same-reference", 1, ["7.10", "7.11"], 1, "gen", function () {
     return mcq("Which list gives all the angles between 0° and 360° that have a reference angle of " + r + "°?",
       corr, u1dist3(corr, cands),
       "An angle with reference angle " + r + "° can terminate in any quadrant. In Quadrant I the angle is " + r + "°; reflecting the terminal arm into Quadrant II gives \\(180^\\circ - " + r + "^\\circ = " + (180 - r) + "^\\circ\\); into Quadrant III gives \\(180^\\circ + " + r + "^\\circ = " + (180 + r) + "^\\circ\\); into Quadrant IV gives \\(360^\\circ - " + r + "^\\circ = " + (360 - r) + "^\\circ\\). The list is <b>" + corr + "</b>.",
-      { mode: "sets", r: r });
+      { mode: "sets",shape:"all angles", r: r });
   }
   var q = pick([2, 3, 4]);
   var deg = q === 2 ? ri(100, 170) : q === 3 ? ri(190, 260) : ri(280, 350);
@@ -1030,7 +1030,7 @@ E("u1-same-reference", 1, ["7.10", "7.11"], 1, "gen", function () {
   return mcq("An angle of " + deg + "° has a reference angle of " + ref + "°. The terminal arm of the " + deg + "° angle is the reflection of the terminal arm of its reference angle in",
     corr, dis,
     "The angle " + deg + "° terminates in Quadrant " + ["I", "II", "III", "IV"][q - 1] + ". " + how + " The reflection is in <b>" + corr + "</b>.",
-    { mode: "reflect", deg: deg });
+    { mode: "reflect",shape:"reflection", deg: deg });
 });
 
 /* ---- 7.14: distance from the origin to a point on the terminal arm ---- */
@@ -1416,7 +1416,7 @@ E("u1-reflection-points", 1, ["7.13", "7.21"], 1, "gen", function () {
     return mcq("The point P(" + x + ", " + y + ") lies on the terminal arm of an angle in standard position. Which point lies on the terminal arm of the angle in Quadrant " + ["I", "II", "III", "IV"][target - 1] + " that has the same reference angle?",
       corr, dis,
       "Angles with the same reference angle have terminal arms that are reflections of one another, so their points have the same coordinate magnitudes with signs set by the quadrant. " + how + ". The point is <b>" + corr + "</b>.",
-      { mode: "points", x: x, y: y, target: target });
+      { mode: "points",shape:"reflected point", x: x, y: y, target: target });
   }
   var pats = [
     { prompt: "Which statement about the sine ratio on the interval from 0° to 360° is true?",
@@ -1451,7 +1451,7 @@ E("u1-reflection-points", 1, ["7.13", "7.21"], 1, "gen", function () {
       sol: "At 180° the terminal arm points along the negative x-axis, so \\(\\cos\\theta = -1\\). Turning toward 270° brings the x-coordinate back up to 0, so cosine increases from -1 to 0." }
   ];
   var p = pick(pats);
-  return mcq(p.prompt, p.correct, p.dis, p.sol + " The true statement is <b>" + p.correct + "</b>.", { mode: "pattern" });
+  return mcq(p.prompt, p.correct, p.dis, p.sol + " The true statement is <b>" + p.correct + "</b>.", { mode: "pattern",shape:"ratio pattern" });
 });
 
 /* ---- 7.1: label a diagram where one given angle must be derived first (Level 2 depth build, December 3, 2026) ---- */
@@ -2208,7 +2208,7 @@ E("u1-pk-pythagoras",1,["7.14"],1,"gen",function(){
   var pad=1;while(ds.length<3){var cc=ans+pad+2;pad++;if(!seenD[cc]){seenD[cc]=1;ds.push(""+cc);}}
   var q=mcq(prompt,""+ans,balDp(""+ans,ds),
     "The situation forms a right triangle, so the Pythagorean theorem applies. Let \\(x\\) be the length asked for: \\[ "+solSteps+" \\] The length is <b>\\("+ans+"\\) m</b>.",
-    {kind:kind,x:known1,y:known2,ans:ans});
+    {kind:kind,shape:({hyp:"hypotenuse",leg:"leg"})[kind],x:known1,y:known2,ans:ans});
   if(ctx===2||ctx===4||ctx===7||ctx===9||ctx===10){
     q.figure=u7rectDiagSVG(legA,legB);
   }else if(ctx===5){
@@ -2527,7 +2527,7 @@ E("u2-translations",2,["4.30","4.31"],1,"var",varset([
       "It shifts "+p+" units "+keyDir+".",
       ["It shifts "+p+" units "+altDir+".", "It shifts "+p+" units up.", "It shifts "+p+" units down."],
       "Replacing \\(x\\) by \\("+(sgn>0?"(x - "+p+")":"(x + "+p+")")+"\\) shifts every point of the graph "+p+" units "+keyDir+": the value in the brackets must reach the same size as before, so each point moves "+keyDir+" by "+p+". The sign inside the brackets points opposite to the direction of the shift.",
-      {fam:fam, p:p, sgn:sgn});
+      {fam:fam,shape:"equation", p:p, sgn:sgn});
   }
   if(fam==="q"){
     var q=ri(2,9), up=ri(0,1)===0;
@@ -2536,7 +2536,7 @@ E("u2-translations",2,["4.30","4.31"],1,"var",varset([
       "It shifts "+q+" units "+(up?"up":"down")+".",
       ["It shifts "+q+" units "+(up?"down":"up")+".", "It shifts "+q+" units to the right.", "It shifts "+q+" units to the left."],
       "Adding a constant to the whole function moves every point straight up or down by that amount. Here "+(up?"\\(+"+q+"\\) is added, so each y-value grows by "+q+" and the graph shifts "+q+" units up.":"\\("+q+"\\) is subtracted, so each y-value drops by "+q+" and the graph shifts "+q+" units down."),
-      {fam:fam, q:q, up:up});
+      {fam:fam,shape:"equation", q:q, up:up});
   }
   var p2=ri(2,8), q2=ri(2,8), sp=pick([1,-1]), sq=pick([1,-1]);
   var H=sp>0?"to the right":"to the left", H2=sp>0?"to the left":"to the right";
@@ -2545,7 +2545,7 @@ E("u2-translations",2,["4.30","4.31"],1,"var",varset([
   return mcq("The graph of \\(y = x^2\\) is transformed to the graph of \\(y = "+u2VS(1,sp*p2,sq*q2)+"\\). How does the graph change?",
     st(H,V), [st(H2,V), st(H,V2), st(H2,V2)],
     "The two changes act independently. Inside the brackets, \\((x "+(sp>0?"- ":"+ ")+p2+")\\) shifts the graph "+p2+" units "+H+" (the sign inside points opposite to the shift). The constant "+(sq>0?"+ "+q2:"- "+q2)+" added to the whole function shifts it "+q2+" units "+V+".",
-    {fam:fam, p:p2, q:q2, sp:sp, sq:sq});
+    {fam:fam,shape:"equation", p:p2, q:q2, sp:sp, sq:sq});
 },
   function(){
     var fam=pick(["p","q","both"]);
@@ -2564,7 +2564,7 @@ E("u2-translations",2,["4.30","4.31"],1,"var",varset([
     var qfig=mcq("The graph shows the parabola obtained by transforming the graph of \\(y = x^2\\). How has the graph changed?",
       key, dis,
       "The graph of \\(y = x^2\\) has its vertex at \\((0, 0)\\). The marked vertex of the shown graph is \\(("+P+", "+Q+")\\), so the graph has shifted "+move+".",
-      {fam:fam, P:P, Q:Q});
+      {fam:fam,shape:"graph", P:P, Q:Q});
     qfig.figure=parabolaSVG(1,-2*P,P*P+Q,{labels:"values",marks:[{x:P,y:Q}]});
     return qfig;
   }
@@ -2604,7 +2604,7 @@ E("u2-intercepts-count",2,["4.27"],1,"var",varset([
     sol="The vertex of the graph is \\((p, q)\\), so \\(q = "+q+"\\) is the "+extrem+" value of the function. Since \\(a = "+a+"\\), the graph opens "+(a>0?"upward from a minimum":"downward from a maximum")+" that is already on the same side of the x-axis as the rest of the graph, so the graph never reaches the x-axis: no x-intercepts. The value of \\(p\\) only slides the graph sideways, so it cannot change the count.";
   }
   return mcq("A quadratic function is written as \\(y = a(x - p)^2 + q\\), with \\(a = "+a+"\\) and \\(q = "+q+"\\). How many <b>x-intercepts</b> does its graph have?",
-    key, dis, sol, {a:a, q:q, mode:mode});
+    key, dis, sol, {a:a, q:q, mode:mode,shape:"equation"});
 },
   function(){
     var a=pick([1,2,-1,-2,3,-3]), h=ri(-6,6), k=ri(-9,9);
@@ -2615,7 +2615,7 @@ E("u2-intercepts-count",2,["4.27"],1,"var",varset([
     var qfig=numq("How many x-intercepts does the parabola shown in the graph have?",
       cnt,0.011,
       "The vertex is \\(("+h+", "+k+")\\) and the parabola opens "+(a>0?"upward":"downward")+". "+(k===0?"The vertex sits right on the x-axis, so the graph touches it at exactly one point: <b>1</b> x-intercept.":(cnt===2?"The vertex is on the opposite side of the x-axis from the direction the parabola opens away from, so the graph must cross the axis twice: <b>2</b> x-intercepts.":"The vertex is on the same side of the x-axis as the opening, so the graph never reaches the axis: <b>0</b> x-intercepts.")),
-      {a:a,h:h,k:k});
+      {a:a,h:h,k:k,shape:"graph"});
     qfig.figure=parabolaSVG(a,-2*a*h,a*h*h+k,{labels:"values",marks:mk});
     return qfig;
   }
@@ -2665,7 +2665,7 @@ E("u2-vertex-standard",2,["4.32"],2,"var",varset([
     "To sketch the graph, first find its turning point. The vertex sits on the axis of symmetry, \\(x = \\frac{-b}{2a}\\):"+
     "\\[ \\begin{aligned} x &= \\frac{-b}{2a} = \\frac{"+(-b)+"}{"+(2*a)+"} = "+p+" \\\\ y &= "+sub+" \\\\ &= "+u2JoinSigned([a*p*p, b*p, c])+" \\\\ &= "+q+" \\end{aligned} \\]"+
     "So the vertex, the point where the graph turns, is "+u2Pair(p,q)+".",
-    {a:a, p:p, q:q, b:b, c:c});
+    {a:a, p:p, q:q, b:b, c:c,shape:"equation"});
 },
   function(){
     var a=pick([1,2,3,-1,-2]);
@@ -2683,7 +2683,7 @@ E("u2-vertex-standard",2,["4.32"],2,"var",varset([
     var qfig=mcq("The graph shows a parabola with its vertex marked. What is the <b>vertex</b> of the graph?",
       u2Pair(p,q), [u2Pair(-p,q), u2Pair(p,c), u2Pair(p,fneg2)],
       "The marked point is the turning point of the graph, its vertex: "+u2Pair(p,q)+".",
-      {a:a, p:p, q:q, b:b, c:c});
+      {a:a, p:p, q:q, b:b, c:c,shape:"graph"});
     qfig.figure=parabolaSVG(a,b,c,{labels:"values",marks:[{x:p,y:q}]});
     return qfig;
   }
@@ -2893,7 +2893,7 @@ E("u2-model-situation",2,["4.46"],2,"var",varset([
        "\\(R(x) = ("+price+" + "+cut+"x)("+base+" + "+gain+"x)\\)",
        "\\(R(x) = ("+price+" - x)("+base+" + x)\\)"],
       "Revenue is price per member times the number of members. Each discount lowers the price by $"+cut+", so the price is \\("+price+" - "+cut+"x\\), and each discount adds "+gain+" members, so membership is \\("+base+" + "+gain+"x\\). Multiplying gives the model. It assumes the joining pattern stays linear, with the same "+gain+" new members for each further discount.",
-      {ctx:"gym membership", price:price, cut:cut, base:base, gain:gain});
+      {ctx:"gym membership",shape:"gym membership", price:price, cut:cut, base:base, gain:gain});
   },
   function(){
     var W=pick([40,48,60,80]);
@@ -2903,7 +2903,7 @@ E("u2-model-situation",2,["4.46"],2,"var",varset([
        "\\(A(x) = 2x("+W+" - 2x)\\)",
        "\\(A(x) = x("+(W/2)+" - x)\\)"],
       "The fencing covers two sides of length \\(x\\) and the side opposite the wall, so that side has length \\("+W+" - 2x\\) metres. Area is length times width: \\(A(x) = x("+W+" - 2x)\\). The model assumes the barn wall is at least as long as the side opposite it and that the pen is rectangular.",
-      {ctx:"fenced pen", W:W});
+      {ctx:"fenced pen",shape:"fenced pen", W:W});
     qf.figure=fenceSVG(W,"barn wall");
     return qf;
   },
@@ -2915,7 +2915,7 @@ E("u2-model-situation",2,["4.46"],2,"var",varset([
        "\\(P(x) = "+S+" - x^2\\)",
        "\\(P(x) = x + ("+S+" - x)\\)"],
       "If one number is \\(x\\) and the two add to "+S+", the other number is \\("+S+" - x\\). The product is one number times the other: \\(P(x) = x("+S+" - x)\\). No further assumption is needed; the only condition is that the two numbers add to "+S+".",
-      {ctx:"two numbers", S:S});
+      {ctx:"two numbers",shape:"two numbers", S:S});
   }
 ]));
 
@@ -3908,7 +3908,7 @@ E("u3-factor-trinomial",3,["3.15"],1,"gen",function(){
       "Look for two numbers with product \\("+c+"\\) and sum \\("+b+"\\): the numbers are \\("+(-r1)+"\\) and \\("+(-r2)+"\\), since \\(("+(-r1)+") \\times ("+(-r2)+") = "+c+"\\) and \\(("+(-r1)+") + ("+(-r2)+") = "+b+"\\)."+
       "\\[ "+u3QuadS(1,b,c)+" = "+key+" \\]"+
       "So the factorization is <b>\\("+key+"\\)</b>.",
-      {fam:fam});
+      {fam:fam,shape:"monic trinomial"});
   }
   /* Difference of squares, coprime square roots only: a pair
      whose coefficients share a greatest common factor is dealt
@@ -3920,7 +3920,7 @@ E("u3-factor-trinomial",3,["3.15"],1,"gen",function(){
      the pairs inside the second family are restricted. */
   var A, B, attD=0;
   while(attD<300){ attD++; A=ri(2,9); B=ri(2,9); if(u3Gcd(A,B)===1) break; }
-  return u3DiffSqQ(A,B,Math.random()<0.5);
+  var qds=u3DiffSqQ(A,B,Math.random()<0.5);qds._p.shape="difference of squares";return qds;
 });
 
 /* ---------- 3.15: factor a difference of squares with a greatest common factor (L2; split from u3-factor-trinomial, December 10, 2026) ---------- */
@@ -4199,7 +4199,7 @@ E("u3-discriminant-nature",3,["4.14"],2,"var",varset([
     return mcq(f[0]+". What is the sign of the discriminant \\(b^2 - 4ac\\) of the corresponding equation?",
       keyS, cands,
       "The discriminant determines the number of real roots: positive means two distinct real roots and two x-intercepts, zero means one repeated root and one touching point, and negative means no real roots and no x-intercepts. Here the discriminant is <b>"+(ck==="two"?"positive":ck==="rep"?"zero":"negative")+"</b>, so <b>"+keyS.replace("\\(","").replace("\\)","")+"</b>.",
-      {mode:"fact"});
+      {mode:"fact",shape:"discriminant sign"});
   }
   var which=pick(["two-square","two-nonsquare","repeated","none"]);
   var a,b,c,D;
@@ -4227,7 +4227,7 @@ E("u3-discriminant-nature",3,["4.14"],2,"var",varset([
     (ck2==="two" ? "The discriminant is positive, so there are <b>two distinct real roots</b>, and the graph crosses the x-axis at two points."
       : ck2==="rep" ? "The discriminant is zero, so there is <b>one repeated real root</b>, and the graph touches the x-axis at exactly one point."
       : "The discriminant is negative, so there are <b>no real roots</b>, and the graph does not cross the x-axis."),
-    {mode:"equation", D:D});
+    {mode:"equation",shape:"equation", D:D});
 },
   function(){
     var kind=pick(["two","rep","none"]);var a=pick([1,2]),b,c,D;
@@ -4245,7 +4245,7 @@ E("u3-discriminant-nature",3,["4.14"],2,"var",varset([
     var qfig=mcq("The graph of a quadratic function is shown. Which statement about the corresponding equation is correct?",
       key,[stmt(others[0]),stmt(others[1]),"It cannot be determined from the graph"],
       solD,
-      {kind:kind,a:a,b:b,c:c,D:D});
+      {kind:kind,shape:"graph",a:a,b:b,c:c,D:D});
     var mk=[];if(D>0){var sq=Math.sqrt(D);mk=[{x:(-b-sq)/(2*a),y:0},{x:(-b+sq)/(2*a),y:0}];}else if(D===0){mk=[{x:-b/(2*a),y:0}];}
     qfig.figure=parabolaSVG(a,b,c,{labels:"values",marks:mk});
     return qfig;
@@ -4314,7 +4314,7 @@ E("u3-problem-model",3,["4.15"],2,"gen",function(){
       "Let the width be \\(w\\) metres, so the length is \\(w + "+d+"\\) metres. Area gives:"+
       "\\[ \\begin{aligned} w(w + "+d+") &= "+A+" \\\\ w^2 + "+d+"w - "+A+" &= 0 \\\\ (w - "+w+")(w + "+(w+d)+") &= 0 \\end{aligned} \\]"+
       "So \\(w = "+w+"\\) or \\(w = "+(-(w+d))+"\\). A width cannot be negative, so the width is <b>"+w+" m</b>.",
-      {ctx:"rect", w:w, d:d});
+      {ctx:"rect",shape:"rectangle", w:w, d:d});
     qp.figure=rectDiagSVG("w m","w + "+d+" m","Area = "+A+" m²");
     return qp;
   }
@@ -4328,7 +4328,7 @@ E("u3-problem-model",3,["4.15"],2,"gen",function(){
       "The ball reaches the ground when \\(h(t) = 0\\). Apply the quadratic formula:"+
       "\\[ \\begin{aligned} -5t^2 + "+v+"t + "+h0+" &= 0 \\\\ t &= \\frac{-"+v+" \\pm \\sqrt{"+v+"^2 - 4(-5)("+h0+")}}{2(-5)} \\\\ &= \\frac{-"+v+" \\pm "+sD+"}{-10} \\end{aligned} \\]"+
       "The two values are \\(t = "+T+"\\) and \\(t = "+fmt((v-5*T)/5,2)+"\\). Time cannot be negative, so the ball reaches the ground after <b>"+T+" s</b>.",
-      {ctx:"projectile", T:T, v:v, h0:h0, surface:surface});
+      {ctx:"projectile",shape:"projectile", T:T, v:v, h0:h0, surface:surface});
     qp.figure=trajSVG(-5,v,h0);
     return qp;
   }
@@ -4346,7 +4346,7 @@ E("u3-problem-model",3,["4.15"],2,"gen",function(){
       "Let the smaller number be \\(n\\); the next one is \\("+stepW+"\\). Their product gives:"+
       "\\[ \\begin{aligned} n("+stepW+") &= "+P+" \\\\ n^2 + "+step+"n - "+P+" &= 0 \\\\ (n - "+n+")(n + "+(n+step)+") &= 0 \\end{aligned} \\]"+
       "So \\(n = "+n+"\\) or \\(n = "+(-(n+step))+"\\). The numbers are positive, so the smaller number is <b>"+n+"</b>.",
-      {ctx:"consecutive", kind:kind, n:n, step:step});
+      {ctx:"consecutive",shape:"consecutive integers", kind:kind, n:n, step:step});
   }
   /* frame */
   var dims=pick([[24,18],[30,20],[25,20],[40,30],[36,24],[20,16]]);
@@ -4357,7 +4357,7 @@ E("u3-problem-model",3,["4.15"],2,"gen",function(){
     "Let the border width be \\(x\\) cm. The outer dimensions are \\(("+W+" + 2x)\\) cm by \\(("+H+" + 2x)\\) cm, so:"+
     "\\[ \\begin{aligned} ("+W+" + 2x)("+H+" + 2x) &= "+TOT+" \\\\ 4x^2 + "+(2*S)+"x "+((W*H-TOT)<0?"- "+(TOT-W*H):"+ "+(W*H-TOT))+" &= 0 \\\\ x &= \\frac{-"+(2*S)+" \\pm \\sqrt{"+(2*S)+"^2 - 16("+(W*H-TOT)+")}}{8} \\\\ &= \\frac{-"+(2*S)+" \\pm "+sD2+"}{8} \\end{aligned} \\]"+
     "The two values are \\(x = "+x+"\\) and \\(x = "+fmt((-(2*S)-sD2)/8,2)+"\\). A border width cannot be negative, so the width is <b>"+x+" cm</b>.",
-    {ctx:"frame", W:W, H:H, x:x});
+    {ctx:"frame",shape:"frame border", W:W, H:H, x:x});
 });
 
 /* ---------- 4.11: derive the quadratic formula (L2, var) ---------- */
@@ -4876,7 +4876,7 @@ E("u3-pk-graph-form",3,["4.9"],2,"gen",function(){
     return mcq("A linear relation is given in slope-intercept form as \\("+u5ybRaw(mN,mD,b)+"\\) (given in the form \\(y = mx + b\\)). Using the strategy for this form, the line is plotted from its intercept and slope. What is the x-intercept of its graph?",
       key,ds,
       "The x-intercept is where \\(y = 0\\). Set \\(y\\) to \\(0\\) and solve: \\[ \\begin{aligned} 0 &= "+u5coef(mN,mD,"x")+(b>0?" + "+b:b<0?" - "+(-b):"")+" \\\\ x &= "+xi+" \\end{aligned} \\] The x-intercept is <b>\\("+xi+"\\)</b>.",
-      {mode:mode,mN:mN,mD:mD,b:b,ansVal:xi});
+      {mode:mode,shape:["slope-intercept form","general form","slope-point form"][mode-1],mN:mN,mD:mD,b:b,ansVal:xi});
   }
   if(mode===2){
     var s2=u5pickSlope(),mN2=s2[0],mD2=s2[1],b2=ri(-9,9);
@@ -4892,7 +4892,7 @@ E("u3-pk-graph-form",3,["4.9"],2,"gen",function(){
         "The y-intercept is where \\(x = 0\\). Setting \\(x = 0\\) leaves \\("+B+"y "+(C>0?"+ "+C:C<0?"- "+(-C):"")+" = 0\\), which gives \\(y = "+ansVal+"\\).":
         "The x-intercept is where \\(y = 0\\). Setting \\(y = 0\\) leaves \\("+A+"x "+(C>0?"+ "+C:C<0?"- "+(-C):"")+" = 0\\), which gives \\(x = "+ansVal+"\\).")+
       " The "+(targetY?"y-intercept":"x-intercept")+" is <b>\\("+ansVal+"\\)</b>.",
-      {mode:mode,A:A,B:B,C:C,targetY:targetY,ansVal:ansVal});
+      {mode:mode,shape:["slope-intercept form","general form","slope-point form"][mode-1],A:A,B:B,C:C,targetY:targetY,ansVal:ansVal});
   }
   var s3=u5pickSlope(),mN3=s3[0],mD3=s3[1];
   var x1=mD3*ri(-2,3),y1=ri(-8,10),b3=y1-(mN3*x1)/mD3;
@@ -4903,7 +4903,7 @@ E("u3-pk-graph-form",3,["4.9"],2,"gen",function(){
   return mcq("A linear relation is given in slope-point form as \\("+lhs+" = "+rhs+"\\) (given in the form \\(y - y_1 = m(x - x_1)\\)). The line is plotted from the stated point and slope. What is the y-intercept of its graph?",
     key3,ds3,
     "The stated point is \\("+u5pt(x1,y1)+"\\) and the slope is \\("+u5fs(mN3,mD3)+"\\). Work back to where \\(x = 0\\): \\[ \\begin{aligned} b &= y_1 - m x_1 \\\\ &= "+y1+" - ("+u5fs(mN3,mD3)+")("+x1+") \\\\ &= "+b3+" \\end{aligned} \\] The y-intercept is <b>\\("+b3+"\\)</b>.",
-    {mode:mode,mN:mN3,mD:mD3,x1:x1,y1:y1,ansVal:b3});
+    {mode:mode,shape:["slope-intercept form","general form","slope-point form"][mode-1],mN:mN3,mD:mD3,x1:x1,y1:y1,ansVal:b3});
 });
 
 /* u3-pk-solve-input: borrowed verbatim from math-1201 entry u4-solve-input (math-1201:4.48). */
@@ -8367,7 +8367,7 @@ E("u5-word-problem",5,["3.21"], 2,"gen",function(){
     return numq(job.text+A+job.text2+B+". Working together, how long will they take, in"+job.unit+"?",
       ans,0.03,
       "Let \\(t\\) be the time working together. In one hour the pair completes \\(\\frac{1}{"+A+"} + \\frac{1}{"+B+"}\\) of the job, so: \\[ \\begin{aligned} \\frac{1}{"+A+"} + \\frac{1}{"+B+"} &= \\frac{1}{t} \\\\ \\frac{"+(A+B)+"}{"+(A*B)+"} &= \\frac{1}{t} \\\\ t &= \\frac{"+(A*B)+"}{"+(A+B)+"} \\\\ &\\approx "+fmt(ans,2)+" \\end{aligned} \\] Working together they take about <b>"+fmt(ans,2)+" hours</b>.",
-      {ctx:"work: "+job.key,A:A,B:B});
+      {ctx:"work: "+job.key,A:A,B:B,shape:"work together"});
   }
   if(ctx==="boat"){
     var boats=[
@@ -8379,7 +8379,7 @@ E("u5-word-problem",5,["3.21"], 2,"gen",function(){
     return numq(bt.text+D+bt.text2+t1+bt.text3+t2+bt.unit+". What is the speed of the current, in kilometres per hour?",
       ans2,0.01,
       "The downstream speed is \\("+D+" \\div "+t1+" = "+u+"\\) km/h and the upstream speed is \\("+D+" \\div "+t2+" = "+v+"\\) km/h. If \\(b\\) is the boat's speed in still water and \\(c\\) is the current: \\[ \\begin{aligned} b + c &= "+u+" \\\\ b - c &= "+v+" \\\\ 2c &= "+(u-v)+" \\\\ c &= "+ans2+" \\end{aligned} \\] The speed of the current is <b>"+ans2+" km/h</b>.",
-      {ctx:"boat: "+bt.key,D:D,t1:t1,t2:t2});
+      {ctx:"boat: "+bt.key,D:D,t1:t1,t2:t2,shape:"current speed"});
   }
   if(ctx==="cost"){
     var gv=pick([4,5,6,7,8,9,10]),kk=pick([1,2,3,4]),wv=pick([5,10,15,20,25,30]),tg=0;
@@ -8388,13 +8388,13 @@ E("u5-word-problem",5,["3.21"], 2,"gen",function(){
     return numq("A group of friends rents a cottage for a total of $"+T+". If "+kk+" more friend"+(kk===1?"":"s")+" join"+(kk===1?"s":"")+" the group, the cost per person drops by $"+wv+". How many friends were in the original group?",
       gv,0.01,
       "Let \\(x\\) be the original number of friends. The original share is \\(\\frac{"+T+"}{x}\\) and the new share is \\(\\frac{"+T+"}{x + "+kk+"}\\), and the drop is $"+wv+": \\[ \\begin{aligned} \\frac{"+T+"}{x} - \\frac{"+T+"}{x + "+kk+"} &= "+wv+" \\\\ "+T+"(x + "+kk+") - "+T+"x &= "+wv+"x(x + "+kk+") \\\\ x^2 + "+kk+"x - "+(gv*(gv+kk))+" &= 0 \\\\ (x - "+gv+")(x + "+(gv+kk)+") &= 0 \\\\ x &= "+gv+" \\text{ or } x = "+(-(gv+kk))+" \\end{aligned} \\] A group size cannot be negative, so the inadmissible root is rejected. The original group had <b>"+gv+" friends</b>.",
-      {ctx:"cost: cottage",g:gv,k:kk,T:T,w:wv});
+      {ctx:"cost: cottage",g:gv,k:kk,T:T,w:wv,shape:"shared cost"});
   }
   var nv=pick([2,3,4,5,6]);
   return numq("The sum of a number and its reciprocal is \\("+u5fr(nv*nv+1,nv)+"\\). The number is greater than \\(1\\). Find the number.",
     nv,0.01,
     "Let the number be \\(x\\). Translating the statement into an equation: \\[ \\begin{aligned} x + \\frac{1}{x} &= "+u5fr(nv*nv+1,nv)+" \\\\ "+nv+"x^2 - "+(nv*nv+1)+"x + "+nv+" &= 0 \\\\ (x - "+nv+")("+nv+"x - 1) &= 0 \\\\ x &= "+nv+" \\text{ or } x = "+u5fr(1,nv)+" \\end{aligned} \\] Only \\(x = "+nv+"\\) is greater than \\(1\\) (the other value is its reciprocal). The number is <b>"+nv+"</b>.",
-    {ctx:"reciprocal",n:nv});
+    {ctx:"reciprocal",n:nv,shape:"reciprocal"});
 });
 
 /* ---------- 3.21: two travellers toward each other, or apart from one point (L2, numeric) ---------- */
@@ -9228,7 +9228,7 @@ E("u6-recip-features",6,["4.33","4.34"],2,"gen",function(){
       "A reciprocal function is undefined exactly where its denominator is zero, and that x-value is the vertical asymptote:"+
       "\\[ \\begin{aligned} "+u6Lin(a,b)+" &= 0 \\\\ "+(a===1?"x":a+"x")+" &= "+(-b)+" \\\\ x &= "+k+" \\end{aligned} \\]"+
       "So the graph approaches the line \\(x = "+k+"\\) without ever reaching it. The horizontal asymptote is \\(y = 0\\), which describes the end behaviour, not a vertical line.",
-      {fam:fam, a:a, b:b, va:k});
+      {fam:fam,shape:fam, a:a, b:b, va:k});
   }
   if(fam==="va-quad"){
     var r1=ri(-5,2), r2=r1+pick([2,3,4]);
@@ -9237,7 +9237,7 @@ E("u6-recip-features",6,["4.33","4.34"],2,"gen",function(){
       "\\(x = "+r1+"\\) and \\(x = "+r2+"\\)",
       ["\\(x = "+(-r1)+"\\) and \\(x = "+(-r2)+"\\)", "\\(x = "+r1+"\\) only", "There are no vertical asymptotes"],
       "Factor the denominator first: \\("+u6Quad(1,-S,P)+" = (x - ("+r1+"))(x - ("+r2+"))\\). The function is undefined where either factor is zero, at \\(x = "+r1+"\\) and \\(x = "+r2+"\\). Each zero of the denominator gives a vertical asymptote, so there are two of them.",
-      {fam:fam, r1:r1, r2:r2});
+      {fam:fam,shape:fam, r1:r1, r2:r2});
   }
   if(fam==="domain-range"){
     var a2=pick([1,2,3,-2]), k2=0;
@@ -9247,7 +9247,7 @@ E("u6-recip-features",6,["4.33","4.34"],2,"gen",function(){
     return mcq("What are the <b>domain and range</b> of \\(y = \\frac{1}{"+u6Lin(a2,b2)+"}\\)?",
       dr(k2, 0), [dr(-k2, 0), dr(k2, 1), "Domain: all real numbers; range: all real numbers"],
       "The denominator is zero when \\("+u6Lin(a2,b2)+" = 0\\), at \\(x = "+k2+"\\), and the function is undefined there, so \\("+k2+"\\) is excluded from the domain. Every other x-value is allowed. The reciprocal of a real number is never 0, so \\(y = 0\\) is excluded from the range, and every other y-value does occur.",
-      {fam:fam, a:a2, b:b2, va:k2});
+      {fam:fam,shape:fam, a:a2, b:b2, va:k2});
   }
   var x0=ri(-5,5), y0=pick([2,4,5,10,-2,-4,-5,-10]), rev=ri(0,1)===0;
   function ptStr(x,y){ return "\\("+u6Pt(x,y)+"\\)"; }
@@ -9259,13 +9259,13 @@ E("u6-recip-features",6,["4.33","4.34"],2,"gen",function(){
       ptStr(x0,y0),
       ["\\("+ptRaw(x0,recipDisp)+"\\)", "\\("+ptRaw(recipDisp,x0)+"\\)", ptStr(x0,-y0)],
       "A point \\((a, b)\\) on \\(y = \\frac{1}{f(x)}\\) has \\(b = \\frac{1}{f(a)}\\), so \\(f(a) = \\frac{1}{b}\\). Here \\(b = "+recipDisp+"\\), so \\(f("+x0+") = "+y0+"\\), and the corresponding point on the original function is "+ptStr(x0,y0)+". The x-coordinate does not change between the two graphs.",
-      {fam:fam, x:x0, y:y0, rev:rev});
+      {fam:fam,shape:fam, x:x0, y:y0, rev:rev});
   }
   return mcq("The point "+ptStr(x0,y0)+" lies on the graph of \\(y = f(x)\\). Which point lies on the graph of the reciprocal function \\(y = \\frac{1}{f(x)}\\)?",
     "\\("+ptRaw(x0,recipDisp)+"\\)",
     [ptStr(x0,y0), "\\("+ptRaw(recipDisp,x0)+"\\)", ptStr(x0,-y0)],
     "A point \\((a, b)\\) on \\(y = f(x)\\) gives the value \\(f(a) = "+y0+"\\). On the reciprocal function the same x-value appears with the reciprocal of the y-value: \\(\\frac{1}{"+y0+"} = "+recipDisp+"\\). So the corresponding point is \\("+ptRaw(x0,recipDisp)+"\\)",
-    {fam:fam, x:x0, y:y0, rev:rev});
+    {fam:fam,shape:fam, x:x0, y:y0, rev:rev});
 });
 
 /* ---------- 4.35: invariant points of a function and its reciprocal (L2) ---------- */
@@ -9402,7 +9402,7 @@ E("u6-original-from-reciprocal",6,["4.36","4.34"], 2,"gen",function(){
       keyI,
       disI,
       "Work backwards from the reciprocal graph. The dashed vertical lines are the vertical asymptotes of the reciprocal graph, at \\(x = "+r1+"\\) and \\(x = "+r2+"\\). An asymptote of the reciprocal sits exactly where the original function is zero, so those x-values are the x-intercepts of \\(f\\). The lowest point of the reciprocal graph, \\("+u6Pt(midQ,midVal)+"\\), lies between them, which matches a quadratic that dips below the axis between its intercepts.",
-      {fam:fam, r1:r1, r2:r2});
+      {fam:fam,shape:fam, r1:r1, r2:r2});
     qI.figure=u6Plot(fnI, r1-3, r2+3, {y0:-3, y1:3, poles:[r1,r2], points:[[midQ,midVal]],
       labels:[{p:[midQ,midVal], t:u6Pt(midQ,midVal), dx:8, dy:14}]});
     return qI;
@@ -9422,7 +9422,7 @@ E("u6-original-from-reciprocal",6,["4.36","4.34"], 2,"gen",function(){
     var qL=mcq("The graph shows \\(y = \\frac{1}{f(x)}\\), where \\(f\\) is a linear function, with one point marked. Which function is \\(f\\)?",
       keyL, disL,
       "The single dashed vertical asymptote of the reciprocal graph is at \\(x = "+rL+"\\), so \\(f\\) is zero there: \\(f(x) = a(x - ("+rL+"))\\) for some leading coefficient \\(a\\). The marked point on the reciprocal graph is \\("+u6Pt(px,pv)+"\\), so \\(f("+px+") = \\frac{1}{"+pvDisp+"} = "+aL+"\\). One unit across from the intercept, the original function has value \\(a\\), so \\(a = "+aL+"\\) and \\(f(x) = "+u6Lin(aL,-aL*rL)+"\\)",
-      {fam:fam, a:aL, r:rL});
+      {fam:fam,shape:fam, a:aL, r:rL});
     qL.figure=u6Plot(fnL, rL-4, rL+4, {y0:-4, y1:4, poles:[rL], points:[[px,pv]],
       labels:[{p:[px,pv], t:u6Pt(px,pv), dx:8, dy:-8}]});
     return qL;
@@ -9445,7 +9445,7 @@ E("u6-original-from-reciprocal",6,["4.36","4.34"], 2,"gen",function(){
   var qQ=mcq("The graph shows \\(y = \\frac{1}{f(x)}\\), where \\(f\\) is a quadratic function, with one point marked. Which function is \\(f\\)?",
     keyQ, disQ,
     "The vertical asymptotes of the reciprocal graph are the dashed lines at \\(x = "+r1q+"\\) and \\(x = "+r2q+"\\), so \\(f\\) has x-intercepts there and looks like \\(f(x) = a(x - ("+r1q+"))(x - ("+r2q+"))\\). The marked point on the reciprocal graph is \\("+u6Pt(mid2,recMid)+"\\), so at \\(x = "+mid2+"\\) the original function has value \\(\\frac{1}{"+recMidDisp+"} = "+fMid+"\\). Trying \\(a = "+aQ+"\\) gives \\("+aQ+"("+mid2+" - ("+r1q+"))("+mid2+" - ("+r2q+")) = "+fMid+"\\), which matches, so \\(f(x) = "+u6Quad(aQ,-aQ*SQ,aQ*PQ)+"\\)",
-    {fam:fam, a:aQ, r1:r1q, r2:r2q});
+    {fam:fam,shape:fam, a:aQ, r1:r1q, r2:r2q});
   qQ.figure=u6Plot(fnQ, r1q-3, r2q+3, {y0:-3, y1:3, poles:[r1q,r2q], points:[[mid2,recMid]],
     labels:[{p:[mid2,recMid], t:u6Pt(mid2,recMid), dx:8, dy:14}]});
   return qQ;
@@ -11424,14 +11424,14 @@ E("u9-arith-nth-count", 9, ["4.55", "4.56", "4.59"], 2, "gen", function () {
     var promptA = "An arithmetic sequence has first term \\(" + t1 + "\\) and common difference \\(" + d + "\\). Find the value of the " + u9ord(n) + " term.";
     var solA = "Use \\(t_n = t_1 + (n - 1)d\\) with \\(n = " + n + "\\):"
       + "\\[ \\begin{aligned} t_{" + n + "} &= " + t1 + " + (" + n + " - 1)(" + d + ") \\\\ &= " + t1 + " + " + ((n - 1) * d) + " \\\\ &= " + ans + " \\end{aligned} \\]";
-    return numq(promptA, ans, 0.01, solA, { mode: "term", t1: t1, d: d, n: n });
+    return numq(promptA, ans, 0.01, solA, { mode: "term",shape:"term value", t1: t1, d: d, n: n });
   }
   var k = ri(8, 40), v = t1 + (k - 1) * d;
   var promptB = "An arithmetic sequence has first term \\(" + t1 + "\\) and common difference \\(" + d + "\\). One of the terms of the sequence is \\(" + v + "\\). Find its term number.";
   var solB = "Set the general term equal to \\(" + v + "\\) and solve for \\(n\\):"
     + "\\[ \\begin{aligned} t_1 + (n - 1)d &= " + v + " \\\\ " + t1 + " + (n - 1)(" + d + ") &= " + v + " \\\\ (n - 1)(" + d + ") &= " + (v - t1) + " \\\\ n - 1 &= " + (k - 1) + " \\\\ n &= " + k + " \\end{aligned} \\]"
     + "So \\(" + v + "\\) is the " + u9ord(k) + " term.";
-  return numq(promptB, k, 0.01, solB, { mode: "count", t1: t1, d: d, n: k });
+  return numq(promptB, k, 0.01, solB, { mode: "count",shape:"term number", t1: t1, d: d, n: k });
 });
 
 /* ---- 4.61: sum of the first n terms of an arithmetic sequence ---- */
@@ -11547,7 +11547,7 @@ E("u9-geo-sum-finite", 9, ["4.64", "4.67", "4.69"], 2, "gen", function () {
     var promptA = "Find the sum of the geometric series \\(" + first4.join(" + ") + " + \\ldots\\) where the series has \\(" + n + "\\) terms in total.";
     var solA = "The first term is \\(" + t1 + "\\) and the common ratio is \\(r = " + u9fr(cb.rn, cb.rd) + "\\). Use \\(S_n = \\dfrac{t_1(r^n - 1)}{r - 1}\\):"
       + "\\[ \\begin{aligned} S_{" + n + "} &= \\frac{" + t1 + "\\left(\\left(" + u9fr(cb.rn, cb.rd) + "\\right)^{" + n + "} - 1\\right)}{" + u9fr(cb.rn, cb.rd) + " - 1} \\\\ &= " + S + " \\end{aligned} \\]";
-    return numq(promptA, S, 0.01, solA, { mode: "series", t1: t1, rn: cb.rn, rd: cb.rd, n: n });
+    return numq(promptA, S, 0.01, solA, { mode: "series",shape:"series sum", t1: t1, rn: cb.rn, rd: cb.rd, n: n });
   }
   var BALL = [
     { H: 24, fn: 1, fd: 2, N: [4, 5, 6, 7] }, { H: 20, fn: 1, fd: 2, N: [4, 5, 6] },
@@ -11563,7 +11563,7 @@ E("u9-geo-sum-finite", 9, ["4.64", "4.67", "4.69"], 2, "gen", function () {
   var solB = "The heights the ball reaches after each bounce form a geometric sequence: \\(" + heightsStr + "\\) m, and so on. The drop counts once, but every bounce height is travelled twice, once up and once down:"
     + "\\[ \\begin{aligned} D &= " + H + " + 2\\left(" + heights.map(function (h) { return fmt(h); }).join(" + ") + "\\right) \\\\ &= " + fmt(dist) + " \\text{ m} \\end{aligned} \\]"
     + "The total distance travelled is \\(" + fmt(dist) + "\\) m.";
-  return numq(promptB, dist, 0.01, solB, { mode: "ball", H: H, fn: bb.fn, fd: bb.fd, N: N });
+  return numq(promptB, dist, 0.01, solB, { mode: "ball",shape:"bouncing ball", H: H, fn: bb.fn, fd: bb.fd, N: N });
 });
 
 /* ---- 4.66, 4.68: which term, or what ratio, in a geometric sequence ---- */
@@ -11582,7 +11582,7 @@ E("u9-geo-find-index", 9, ["4.66", "4.68"], 2, "gen", function () {
     var v = t1 * Math.pow(c.rn, k) / Math.pow(c.rd, k);
     var promptA = "A geometric sequence has first term \\(" + t1 + "\\) and common ratio \\(" + u9fr(c.rn, c.rd) + "\\). One term of the sequence is \\(" + u9fr(Math.round(v * Math.pow(c.rd, k)), Math.pow(c.rd, k)) + "\\). Find its term number.";
     var solA = "A term \\(t_n\\) satisfies \\(t_1 r^{n-1} = " + u9fr(Math.round(v * Math.pow(c.rd, k)), Math.pow(c.rd, k)) + "\\). Dividing by \\(t_1\\) gives \\(r^{n-1} = \\left(" + u9fr(c.rn, c.rd) + "\\right)^{" + k + "}\\), so \\(n - 1 = " + k + "\\) and \\(n = " + (k + 1) + "\\). The value is the " + u9ord(k + 1) + " term.";
-    return numq(promptA, k + 1, 0.01, solA, { mode: "findN", t1: t1, rn: c.rn, rd: c.rd, k: k });
+    return numq(promptA, k + 1, 0.01, solA, { mode: "findN",shape:"term number", t1: t1, rn: c.rn, rd: c.rd, k: k });
   }
   var n = pick([4, 6]);
   var r = pick([2, 3, -2, -3, 4]);
@@ -11592,7 +11592,7 @@ E("u9-geo-find-index", 9, ["4.66", "4.68"], 2, "gen", function () {
   var solB = "Use \\(t_n = t_1 r^{n-1}\\):"
     + "\\[ \\begin{aligned} " + v + " &= " + t1 + " \\cdot r^{" + (n - 1) + "} \\\\ r^{" + (n - 1) + "} &= " + Math.pow(r, n - 1) + " \\\\ r &= " + r + " \\end{aligned} \\]"
     + "Since the exponent \\(" + (n - 1) + "\\) is odd, there is only one real value of \\(r\\) with this power.";
-  return numq(promptB, r, 0.01, solB, { mode: "findR", t1: t1, r: r, n: n, v: v });
+  return numq(promptB, r, 0.01, solB, { mode: "findR",shape:"common ratio", t1: t1, r: r, n: n, v: v });
 });
 
 /* ---- 4.70: sum of an infinite geometric series ---- */
@@ -11620,7 +11620,7 @@ E("u9-infinite-sum", 9, ["4.70"], 2, "gen", function () {
     var promptA = "Find the sum of the infinite geometric series \\(" + first3.join(" + ") + " + \\ldots\\)";
     var solA = "The first term is \\(" + t1 + "\\) and the common ratio is \\(r = " + rBody + "\\). Since \\(|r| < 1\\), the series converges, and"
       + "\\[ S_\\infty = \\frac{t_1}{1 - r} = \\frac{" + t1 + "}{1 - \\left(" + rBody + "\\right)} = " + u9fr(Sn, Sd) + " \\]";
-    return mcq(promptA, key, dis, solA, { mode: "findS", t1: t1, rn: c.rn, rd: c.rd, Sn: Sn, Sd: Sd });
+    return mcq(promptA, key, dis, solA, { mode: "findS",shape:"sum", t1: t1, rn: c.rn, rd: c.rd, Sn: Sn, Sd: Sd });
   }
   var S = ri(6, 40);
   var t1n = S * (c.rd - c.rn), t1d = c.rd;
@@ -11635,7 +11635,7 @@ E("u9-infinite-sum", 9, ["4.70"], 2, "gen", function () {
   var promptB = "An infinite geometric series with common ratio \\(" + rBody + "\\) has a sum of \\(" + S + "\\). Find its first term.";
   var solB = "Use \\(S_\\infty = \\dfrac{t_1}{1 - r}\\) and solve for \\(t_1\\):"
     + "\\[ \\begin{aligned} " + S + " &= \\frac{t_1}{1 - \\left(" + rBody + "\\right)} \\\\ t_1 &= " + S + " \\cdot \\left(1 - \\left(" + rBody + "\\right)\\right) \\\\ &= " + u9fr(t1n, t1d) + " \\end{aligned} \\]";
-  return mcq(promptB, keyB, disB, solB, { mode: "findT1", t1n: t1n, t1d: t1d, rn: c.rn, rd: c.rd, S: S });
+  return mcq(promptB, keyB, disB, solB, { mode: "findT1",shape:"first term", t1n: t1n, t1d: t1d, rn: c.rn, rd: c.rd, S: S });
 });
 
 /* ---- 4.60: arithmetic sequence plotted as a line ---- */
@@ -12149,13 +12149,13 @@ E("u1-terminal-point-cr",1,["7.13"],2,"gen",function(){
     return numq("The point P("+x+", "+y+") lies on the terminal arm of an angle \\(\\theta\\) in standard position. What is the value of \\(\\cos\\theta\\), to two decimal places?",
       cosv,0.02,
       "The distance from the origin is \\(r = \\sqrt{"+x+"^2 + "+y+"^2} = \\sqrt{"+(t[0]*t[0]+t[1]*t[1])+"} = "+r+"\\). Then \\[ \\cos\\theta = \\frac{x}{r} = \\frac{"+x+"}{"+r+"} \\approx "+cosv+" \\] So \\(\\cos\\theta\\) is <b>"+cosv+"</b>.",
-      {mode:mode,x:x,y:y,ans:cosv});
+      {mode:mode,shape:["cosine value","reference angle"][mode-1],x:x,y:y,ans:cosv});
   }
   var ref=Math.round(Math.atan2(Math.abs(y),Math.abs(x))*180/Math.PI);
   return numq("The point P("+x+", "+y+") lies on the terminal arm of an angle \\(\\theta\\) in standard position. What is the reference angle of \\(\\theta\\), to the nearest degree?",
     ref,0.02,
     "The reference angle is the acute angle between the terminal arm and the x-axis. From the point, \\[ \\tan(\\theta_R) = \\frac{|y|}{|x|} = \\frac{"+Math.abs(y)+"}{"+Math.abs(x)+"} \\] so \\(\\theta_R = \\tan^{-1}\\left(\\frac{"+Math.abs(y)+"}{"+Math.abs(x)+"}\\right) \\approx "+ref+"^\\circ\\). The reference angle is <b>"+ref+" degrees</b>.",
-    {mode:mode,x:x,y:y,ans:ref});
+    {mode:mode,shape:["cosine value","reference angle"][mode-1],x:x,y:y,ans:ref});
 });
 
 /* U7. Solve a system in context and select the root the context allows (4.53, 4.54, L3, CR 2) */

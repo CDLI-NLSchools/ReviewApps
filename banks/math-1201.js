@@ -1243,41 +1243,41 @@ E("u1-sphere",1,["5.7","5.8"],2,"gen",function(){
   if(mode===1){
     var ans=u1r1(4*Math.PI*r*r);
     var q=numq("A "+prof.name+" has radius "+r+" cm. Determine its surface area. Give your answer to the nearest tenth, in square centimetres.",ans,0.11,
-      "The surface area of a sphere is four pi times radius squared: \\[ \\begin{aligned} SA &= 4\\pi r^2 \\\\ &= 4\\pi("+r+")^2 \\\\ &\\approx "+fmt(ans)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans)+" square centimetres</b>.",{mode:mode,r:r,prof:prof.name});
+      "The surface area of a sphere is four pi times radius squared: \\[ \\begin{aligned} SA &= 4\\pi r^2 \\\\ &= 4\\pi("+r+")^2 \\\\ &\\approx "+fmt(ans)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans)+" square centimetres</b>.",{mode:mode,shape:["surface area","volume","surface area","volume","radius from surface area","radius from surface area"][mode-1],r:r,prof:prof.name});
     q.figure=sphereSVG(fmt(r)+" cm",null);
     return q;
   }
   if(mode===2){
     var ans2=u1r1(4*Math.PI*r*r*r/3);
     var q=numq("A "+prof.name+" has radius "+r+" cm. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans2,0.11,
-      "The volume of a sphere is four thirds pi times radius cubed: \\[ \\begin{aligned} V &= \\frac{4}{3}\\pi r^3 \\\\ &= \\frac{4}{3}\\pi("+r+")^3 \\\\ &\\approx "+fmt(ans2)+" \\end{aligned} \\] So the volume is <b>"+fmt(ans2)+" cubic centimetres</b>.",{mode:mode,r:r,prof:prof.name});
+      "The volume of a sphere is four thirds pi times radius cubed: \\[ \\begin{aligned} V &= \\frac{4}{3}\\pi r^3 \\\\ &= \\frac{4}{3}\\pi("+r+")^3 \\\\ &\\approx "+fmt(ans2)+" \\end{aligned} \\] So the volume is <b>"+fmt(ans2)+" cubic centimetres</b>.",{mode:mode,shape:["surface area","volume","surface area","volume","radius from surface area","radius from surface area"][mode-1],r:r,prof:prof.name});
     q.figure=sphereSVG(fmt(r)+" cm",null);
     return q;
   }
   if(mode===3){
     var d=r*2,ans3=u1r1(4*Math.PI*r*r);
     var q=numq("A "+prof.name+" has diameter "+d+" cm. Determine its surface area. Give your answer to the nearest tenth, in square centimetres.",ans3,0.11,
-      "Halve the diameter to get the radius, then use the sphere formula: \\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r+" \\\\ SA &= 4\\pi("+r+")^2 \\\\ &\\approx "+fmt(ans3)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans3)+" square centimetres</b>.",{mode:mode,r:r,prof:prof.name});
+      "Halve the diameter to get the radius, then use the sphere formula: \\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r+" \\\\ SA &= 4\\pi("+r+")^2 \\\\ &\\approx "+fmt(ans3)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans3)+" square centimetres</b>.",{mode:mode,shape:["surface area","volume","surface area","volume","radius from surface area","radius from surface area"][mode-1],r:r,prof:prof.name});
     q.figure=sphereSVG(null,fmt(d)+" cm");
     return q;
   }
   if(mode===4){
     var d4=r*2,ans4=u1r1(4*Math.PI*r*r*r/3);
     var q=numq("A "+prof.name+" has diameter "+d4+" cm. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans4,0.11,
-      "Halve the diameter to get the radius, then use the sphere formula: \\[ \\begin{aligned} r &= "+d4+" \\div 2 = "+r+" \\\\ V &= \\frac{4}{3}\\pi("+r+")^3 \\\\ &\\approx "+fmt(ans4)+" \\end{aligned} \\] So the volume is <b>"+fmt(ans4)+" cubic centimetres</b>.",{mode:mode,r:r,prof:prof.name});
+      "Halve the diameter to get the radius, then use the sphere formula: \\[ \\begin{aligned} r &= "+d4+" \\div 2 = "+r+" \\\\ V &= \\frac{4}{3}\\pi("+r+")^3 \\\\ &\\approx "+fmt(ans4)+" \\end{aligned} \\] So the volume is <b>"+fmt(ans4)+" cubic centimetres</b>.",{mode:mode,shape:["surface area","volume","surface area","volume","radius from surface area","radius from surface area"][mode-1],r:r,prof:prof.name});
     q.figure=sphereSVG(null,fmt(d4)+" cm");
     return q;
   }
   if(mode===5){
     var SA5=u1r1(4*Math.PI*r*r);
     var q=numq("A sphere has surface area "+fmt(SA5)+" square centimetres. Determine its radius. Give your answer to the nearest tenth, in centimetres.",r,0.11,
-      "Substitute the known value into the surface area formula \\(SA = 4\\pi r^2\\) and solve for the radius: \\[ \\begin{aligned} "+fmt(SA5)+" &= 4\\pi r^2 \\\\ r^2 &\\approx \\frac{"+fmt(SA5)+"}{4\\pi} \\\\ r &\\approx "+r+" \\end{aligned} \\] So the radius is <b>"+r+" centimetres</b>.",{mode:mode,r:r,prof:prof.name});
+      "Substitute the known value into the surface area formula \\(SA = 4\\pi r^2\\) and solve for the radius: \\[ \\begin{aligned} "+fmt(SA5)+" &= 4\\pi r^2 \\\\ r^2 &\\approx \\frac{"+fmt(SA5)+"}{4\\pi} \\\\ r &\\approx "+r+" \\end{aligned} \\] So the radius is <b>"+r+" centimetres</b>.",{mode:mode,shape:["surface area","volume","surface area","volume","radius from surface area","radius from surface area"][mode-1],r:r,prof:prof.name});
     q.figure=sphereSVG("?",null);
     return q;
   }
   var SA6=u1r1(4*Math.PI*r*r);
   var q=numq("A sphere has surface area "+fmt(SA6)+" square centimetres. Determine its diameter. Give your answer to the nearest tenth, in centimetres.",r*2,0.11,
-    "Substitute the known value into the surface area formula \\(SA = 4\\pi r^2\\) and solve for the radius, then double it: \\[ \\begin{aligned} "+fmt(SA6)+" &= 4\\pi r^2 \\\\ r^2 &\\approx \\frac{"+fmt(SA6)+"}{4\\pi} \\\\ r &\\approx "+r+" \\\\ d &= 2 \\times "+r+" = "+(r*2)+" \\end{aligned} \\] So the diameter is <b>"+(r*2)+" centimetres</b>.",{mode:mode,r:r,prof:prof.name});
+    "Substitute the known value into the surface area formula \\(SA = 4\\pi r^2\\) and solve for the radius, then double it: \\[ \\begin{aligned} "+fmt(SA6)+" &= 4\\pi r^2 \\\\ r^2 &\\approx \\frac{"+fmt(SA6)+"}{4\\pi} \\\\ r &\\approx "+r+" \\\\ d &= 2 \\times "+r+" = "+(r*2)+" \\end{aligned} \\] So the diameter is <b>"+(r*2)+" centimetres</b>.",{mode:mode,shape:["surface area","volume","surface area","volume","radius from surface area","radius from surface area"][mode-1],r:r,prof:prof.name});
   q.figure=sphereSVG(null,"?");
   return q;
 });
@@ -1483,20 +1483,20 @@ E("u1-sphere-pair",1,["5.7","5.8"],2,"gen",function(){
   if(mode===1){
     var ans=u1r1(4*Math.PI*r*r);
     var q=numq("The circumference of the great circle of a "+prof.name+" is \\("+(2*r)+"\\pi\\) cm. Determine the surface area of the sphere. Give your answer to the nearest tenth, in square centimetres.",ans,0.11,
-      "The great circle has the same radius as the sphere, so first recover the radius from its circumference: \\[ \\begin{aligned} 2\\pi r &= "+(2*r)+"\\pi \\\\ r &= "+r+" \\\\ SA &= 4\\pi("+r+")^2 \\\\ &\\approx "+fmt(ans)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans)+" square centimetres</b>.",{mode:mode,r:r,prof:prof.name});
+      "The great circle has the same radius as the sphere, so first recover the radius from its circumference: \\[ \\begin{aligned} 2\\pi r &= "+(2*r)+"\\pi \\\\ r &= "+r+" \\\\ SA &= 4\\pi("+r+")^2 \\\\ &\\approx "+fmt(ans)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans)+" square centimetres</b>.",{mode:mode,shape:["surface area from circumference","volume from surface area","surface area from volume"][mode-1],r:r,prof:prof.name});
     q.figure=sphereSVG("?",null);
     return q;
   }
   if(mode===2){
     var ans2=u1r1(4*Math.PI*r*r*r/3);
     var q=numq("A "+prof.name+" has surface area \\("+(4*r*r)+"\\pi\\) square centimetres. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans2,0.11,
-      "Substitute the known value into the surface area formula \\(SA = 4\\pi r^2\\) and solve for the radius first: \\[ \\begin{aligned} 4\\pi r^2 &= "+(4*r*r)+"\\pi \\\\ r^2 &= "+(r*r)+" \\\\ r &= "+r+" \\\\ V &= \\frac{4}{3}\\pi("+r+")^3 \\\\ &\\approx "+fmt(ans2)+" \\end{aligned} \\] So the volume is <b>"+fmt(ans2)+" cubic centimetres</b>.",{mode:mode,r:r,prof:prof.name});
+      "Substitute the known value into the surface area formula \\(SA = 4\\pi r^2\\) and solve for the radius first: \\[ \\begin{aligned} 4\\pi r^2 &= "+(4*r*r)+"\\pi \\\\ r^2 &= "+(r*r)+" \\\\ r &= "+r+" \\\\ V &= \\frac{4}{3}\\pi("+r+")^3 \\\\ &\\approx "+fmt(ans2)+" \\end{aligned} \\] So the volume is <b>"+fmt(ans2)+" cubic centimetres</b>.",{mode:mode,shape:["surface area from circumference","volume from surface area","surface area from volume"][mode-1],r:r,prof:prof.name});
     q.figure=sphereSVG("?",null);
     return q;
   }
   var r3=3*ri(Math.ceil(prof.lo/3),Math.floor(prof.hi/3)),Vc=4*r3*r3*r3/3,ans3=u1r1(4*Math.PI*r3*r3);
   var q=numq("A "+prof.name+" has volume \\("+Vc+"\\pi\\) cubic centimetres. Determine its surface area. Give your answer to the nearest tenth, in square centimetres.",ans3,0.11,
-    "Substitute the known value into the volume formula \\(V = \\frac{4}{3}\\pi r^3\\) and solve for the radius first: \\[ \\begin{aligned} \\frac{4}{3}\\pi r^3 &= "+Vc+"\\pi \\\\ r^3 &= "+(r3*r3*r3)+" \\\\ r &= "+r3+" \\\\ SA &= 4\\pi("+r3+")^2 \\\\ &\\approx "+fmt(ans3)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans3)+" square centimetres</b>.",{mode:mode,r:r3,prof:prof.name});
+    "Substitute the known value into the volume formula \\(V = \\frac{4}{3}\\pi r^3\\) and solve for the radius first: \\[ \\begin{aligned} \\frac{4}{3}\\pi r^3 &= "+Vc+"\\pi \\\\ r^3 &= "+(r3*r3*r3)+" \\\\ r &= "+r3+" \\\\ SA &= 4\\pi("+r3+")^2 \\\\ &\\approx "+fmt(ans3)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans3)+" square centimetres</b>.",{mode:mode,shape:["surface area from circumference","volume from surface area","surface area from volume"][mode-1],r:r3,prof:prof.name});
   q.figure=sphereSVG("?",null);
   return q;
 });
@@ -1627,16 +1627,16 @@ E("u1-instrument-problem",1,["5.14"],2,"gen",function(){
   if(mode===2){
     var T=ri(2,6),P=pick([25,40,55,70,85,120,150]),ans2=T*100-P;
     return numq("A measuring tape shows that a board is "+T+" metres long. A piece "+P+" centimetres long is cut off one end. Determine the length of the board that remains, in centimetres.",ans2,0.011,
-      "Change the tape reading to centimetres first, then subtract the piece cut off: \\[ \\begin{aligned} "+T+" \\times 100 &= "+(T*100)+" \\\\ "+(T*100)+" - "+P+" &= "+ans2+" \\end{aligned} \\] So the length remaining is <b>"+ans2+" centimetres</b>.",{mode:mode,T:T,P:P});
+      "Change the tape reading to centimetres first, then subtract the piece cut off: \\[ \\begin{aligned} "+T+" \\times 100 &= "+(T*100)+" \\\\ "+(T*100)+" - "+P+" &= "+ans2+" \\end{aligned} \\] So the length remaining is <b>"+ans2+" centimetres</b>.",{mode:mode,shape:["rectangle","board remaining","square post","ruler marks"][mode-1],T:T,P:P});
   }
   if(mode===3){
     var s=ri(6,15),P3=4*s;
     return numq("A tape measure wrapped around a square fence post reads "+P3+" centimetres. The reading is the perimeter of the square cross-section of the post. Determine the width of one face of the post, in centimetres.",s,0.011,
-      "The tape reading covers the four equal faces of the square cross-section, so divide by four: \\[ \\begin{aligned} "+P3+" \\div 4 &= "+s+" \\end{aligned} \\] So one face is <b>"+s+" centimetres</b> wide.",{mode:mode,s:s});
+      "The tape reading covers the four equal faces of the square cross-section, so divide by four: \\[ \\begin{aligned} "+P3+" \\div 4 &= "+s+" \\end{aligned} \\] So one face is <b>"+s+" centimetres</b> wide.",{mode:mode,shape:["rectangle","board remaining","square post","ruler marks"][mode-1],s:s});
   }
   var start=pick([1.5,2.5,3.2,4.6]),len=ri(5,9)+pick([0,0.5]),end=u1r1(start+len);
   var q=numq("On a centimetre ruler, a strip of card starts at the "+fmt(start)+" centimetre mark and ends at the "+fmt(end)+" centimetre mark. Determine the length of the strip, in centimetres.",len,0.011,
-    "Subtract the starting mark from the ending mark, since the strip does not start at zero: \\[ "+fmt(end)+" - "+fmt(start)+" = "+fmt(len)+" \\] The length is <b>"+fmt(len)+" centimetres</b>.",{mode:mode,start:start});
+    "Subtract the starting mark from the ending mark, since the strip does not start at zero: \\[ "+fmt(end)+" - "+fmt(start)+" = "+fmt(len)+" \\] The length is <b>"+fmt(len)+" centimetres</b>.",{mode:mode,shape:["rectangle","board remaining","square post","ruler marks"][mode-1],start:start});
   q.figure=u1figRuler({min:0,max:Math.ceil(end)+1,major:1,minorPer:10,from:start,to:end,unit:"cm"});
   return q;
 });
@@ -1793,7 +1793,7 @@ E("u1-pk-sa-problem", 1, ["5.2"], 2, "gen", function(){
     var cans=Math.ceil(sa/cover-0.0000001);
     var q = numq("A storage tank shaped like a right rectangular prism measures "+fmt(l)+" m long, "+fmt(w)+" m wide and "+fmt(h)+" m high. It will be painted on the outside, on all faces. One can of paint covers "+cover+" square metres. How many cans of paint are needed?", cans, 0.01,
       "Work face by face: the three different faces have areas "+fmt(l*w)+", "+fmt(l*h)+" and "+fmt(w*h)+", and each face has an identical partner opposite it, so the surface area is twice the sum of the three face areas: \\[ \\begin{aligned} SA &= 2("+fmt(l*w)+"+"+fmt(l*h)+"+"+fmt(w*h)+") \\\\ &= "+fmt(sa)+" \\end{aligned} \\] Then \\("+fmt(sa)+" \\div "+cover+" \\approx "+fmt(u2r2(sa/cover))+"\\), so a part can is not enough. The number of cans needed is <b>"+cans+"</b>.",
-      {mode:"paint-cans", l:l, w:w, h:h, cover:cover});
+      {mode:"paint-cans",shape:"paint-cans", l:l, w:w, h:h, cover:cover});
     q.figure = solRectPrism(l, w, h, fmt(l) + " m", fmt(w) + " m", fmt(h) + " m", "Rectangular prism tank with labelled dimensions");
     return q;
   }
@@ -1803,7 +1803,7 @@ E("u1-pk-sa-problem", 1, ["5.2"], 2, "gen", function(){
   var cost=u2r2(sa2*price);
   var q = numq("A gift box shaped like a right rectangular prism measures "+fmt(l2)+" m long, "+fmt(w2)+" m wide and "+fmt(h2)+" m high. It is covered on all faces with fabric that costs $"+price+" per square metre. What is the total cost of the fabric, in dollars, to the nearest cent?", cost, 0.05,
     "Work face by face: the three different faces have areas "+fmt(u2r2(l2*w2))+", "+fmt(u2r2(l2*h2))+" and "+fmt(u2r2(w2*h2))+", and each face has an identical partner opposite it, so the surface area is twice the sum of the three face areas: \\[ \\begin{aligned} SA &= 2("+fmt(u2r2(l2*w2))+"+"+fmt(u2r2(l2*h2))+"+"+fmt(u2r2(w2*h2))+") \\\\ &= "+fmt(u2r2(sa2))+" \\end{aligned} \\] Then \\("+fmt(u2r2(sa2))+" \\times "+price+" = "+fmt(cost)+"\\). The total cost is <b>$"+fmt(cost)+"</b>.",
-    {mode:"fabric-cost", l:l2, w:w2, h:h2, price:price});
+    {mode:"fabric-cost",shape:"fabric-cost", l:l2, w:w2, h:h2, price:price});
     q.figure = solRectPrism(l2, w2, h2, fmt(l2) + " m", fmt(w2) + " m", fmt(h2) + " m", "Rectangular prism box with labelled dimensions");
     return q;
 }, ["Work out the total surface area before you use the coverage or the price.", "Divide the surface area by the coverage per can, or multiply it by the price per square metre."]);
@@ -1920,7 +1920,7 @@ E("u1-pk-area-circle", 1, ["5.2"], 2, "gen", function(){
       {t:fmtF(As,2)+" cm²", fb:"Yes: half of 3.14 x "+rs+"² is "+fmtF(As,2)+" cm²."},
       dsS,
       "\\[ \\begin{aligned} A &= "+FR("3.14 \\times "+rs+"^2","2")+" \\\\ &= "+fmtF(As,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(As,2)+" cm²</b>.",
-      {mode:"semi", r:rs});
+      {mode:"semi",shape:"semicircle", r:rs});
     qS.figure=circleSVG("r = "+rs+" cm","r");
     return qS;
   }
@@ -1937,7 +1937,7 @@ E("u1-pk-area-circle", 1, ["5.2"], 2, "gen", function(){
       {t:fmtF(A,2)+" cm²", fb:"Yes: A = 3.14 x "+r+"² = "+fmtF(A,2)+" cm²."},
       ds,
       "\\[ \\begin{aligned} A &= \\pi r^2 \\\\ &= 3.14 \\times "+r+"^2 \\\\ &= "+fmtF(A,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(A,2)+" cm²</b>.",
-      {mode:"r", r:r});
+      {mode:"r",shape:"circle", r:r});
     q.figure=circleSVG("r = "+r+" cm","r");
     return q;
   }
@@ -1953,7 +1953,7 @@ E("u1-pk-area-circle", 1, ["5.2"], 2, "gen", function(){
     {t:fmtF(A2,2)+" cm²", fb:"Yes: radius is "+r2+" cm, and A = 3.14 x "+r2+"² = "+fmtF(A2,2)+" cm²."},
     ds2,
     "\\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r2+" \\\\ A &= \\pi r^2 = 3.14 \\times "+r2+"^2 \\\\ &= "+fmtF(A2,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(A2,2)+" cm²</b>.",
-    {mode:"d", d:d});
+    {mode:"d",shape:"circle", d:d});
   q2.figure=circleSVG("d = "+d+" cm","d");
   return q2;
 }, ["Area of a circle is pi times the radius squared.", "Start by making sure you have the radius; halve the diameter if that is what is given."]);
@@ -2057,7 +2057,7 @@ E("u1-pk-ratio-problem", 1, ["6.1"], 2, "gen", function () {
     ];
     var prompt = pick(ctxs);
     var sol = "Each ratio part stands for the same scale amount: \\[ \\begin{aligned} \\text{scale} &= " + given + " \\div " + a + " = " + s + " \\\\ \\text{second amount} &= " + b + " \\times " + s + " = " + ans + " \\end{aligned} \\] So the second amount is <b>" + ans + "</b>.";
-    return numq(prompt, ans, 0.01, sol, { mode: "ratio-scale", a: a, b: b });
+    return numq(prompt, ans, 0.01, sol, { mode: "ratio-scale",shape:"scale a ratio", a: a, b: b });
   }
   var pairs2 = [[3, 2], [5, 3], [4, 3], [7, 5], [3, 5], [5, 2]];
   var pr2 = pick(pairs2), a2 = pr2[0], b2 = pr2[1], s2 = ri(2, 8), tot = (a2 + b2) * s2, ans2 = a2 * s2;
@@ -2068,7 +2068,7 @@ E("u1-pk-ratio-problem", 1, ["6.1"], 2, "gen", function () {
   ];
   var prompt2 = pick(ctxs2);
   var sol2 = "Add the ratio parts to find the value of one part, then take the first share: \\[ \\begin{aligned} \\text{one part} &= " + tot + " \\div " + (a2 + b2) + " = " + s2 + " \\\\ \\text{first share} &= " + a2 + " \\times " + s2 + " = " + ans2 + " \\end{aligned} \\] So the first share is <b>" + ans2 + "</b>.";
-  return numq(prompt2, ans2, 0.01, sol2, { mode: "ratio-share", a: a2, b: b2 });
+  return numq(prompt2, ans2, 0.01, sol2, { mode: "ratio-share",shape:"share in a ratio", a: a2, b: b2 });
 }, ["Work out the value of one ratio part first; every part in the ratio has that same value.", "First find the scale or the value of one part from the amount you are given."]);
 E("u1-pk-unit-rate-cost", 1, ["6.1"], 2, "gen", function(){
   var goods=[["muffins","muffin"],["juice boxes","juice box"],["granola bars","granola bar"],["yogurt cups","yogurt cup"],["bagels","bagel"]];
@@ -2423,7 +2423,7 @@ E("u2-perfect",2,["1.8","1.9","1.10"],1,"gen",function(){
     return mcq("How is the number \\("+n+"\\) best classified?",
       ansText,
       ["Perfect square only","Perfect cube only","Both a perfect square and a perfect cube","Neither a perfect square nor a perfect cube"].filter(function(s){return s!==ansText;}),
-      sol,{mode:mode,n:n,ansText:ansText});
+      sol,{mode:mode,shape:["classify","square root","cube root"][mode-1],n:n,ansText:ansText});
   }
   if(mode===2){
     var r3=ri(4,40),n3=r3*r3;
@@ -2433,7 +2433,7 @@ E("u2-perfect",2,["1.8","1.9","1.10"],1,"gen",function(){
       "Find the whole number that multiplies by itself to give \\("+n3+"\\): \\["+
       "\\begin{aligned} "+r3+" \\times "+r3+" &= "+n3+" \\\\ \\sqrt{"+n3+"} &= "+r3+" \\end{aligned} \\]"+
       " The square root is <b>\\("+r3+"\\)</b>.",
-      {mode:mode,n:n3,ansVal:r3});
+      {mode:mode,shape:["classify","square root","cube root"][mode-1],n:n3,ansVal:r3});
   }
   var r4=ri(3,15),n4=r4*r4*r4;
   var ds4=u2pickD3(r4,[r4-1,r4+1,r4+2,r4-2,2*r4]).map(function(v){return "\\("+v+"\\)";});
@@ -2442,7 +2442,7 @@ E("u2-perfect",2,["1.8","1.9","1.10"],1,"gen",function(){
     "Find the whole number that multiplies by itself three times to give \\("+n4+"\\): \\["+
     "\\begin{aligned} "+r4+" \\times "+r4+" \\times "+r4+" &= "+n4+" \\\\ \\sqrt[3]{"+n4+"} &= "+r4+" \\end{aligned} \\]"+
     " The cube root is <b>\\("+r4+"\\)</b>.",
-    {mode:mode,n:n4,ansVal:r4});
+    {mode:mode,shape:["classify","square root","cube root"][mode-1],n:n4,ansVal:r4});
 });
 
 /* ================= 4. index and radicand (1.1, L1) ================= */
@@ -2503,7 +2503,7 @@ E("u2-gcf-lcm",2,["1.14"],1,"gen",function(){
     ""+ans,ds,
     "Write each number as a product of primes: \\[ \\begin{aligned} "+facLines+" \\end{aligned} \\] "+reason+
     " The "+kindWord+" is <b>\\("+ans+"\\)</b>.",
-    {mode:mode,a:a,b:b,c:c,ans:ans,isGcf:isGcf});
+    {mode:mode,shape:(isGcf?"greatest common factor":"least common multiple"),a:a,b:b,c:c,ans:ans,isGcf:isGcf});
 });
 
 /* ================= 6. GCF / LCM problems (1.15, L2, num) ================= */
@@ -2607,7 +2607,7 @@ E("u2-rational-exp",2,["1.3"],1,"gen",function(){
       "In a rational exponent, the denominator is the index of the root and the numerator is the power: \\["+
       "\\begin{aligned} "+b+"^{"+FR(m,n)+"} &= \\left("+u2radS(n,b)+"\\right)^"+m+" \\\\ &= "+radPow(b,m,n)+" \\end{aligned} \\]"+
       " As a radical, the expression is <b>\\("+radPow(b,m,n)+"\\)</b>.",
-      {mode:mode,b:b,m:m,n:n,keyStr:key});
+      {mode:mode,shape:["power to radical","radical to power"][mode-1],b:b,m:m,n:n,keyStr:key});
   }
   var key2="\\("+b+"^{"+FR(m,n)+"}\\)";
   var cands2=["\\("+b+"^{"+FR(n,m)+"}\\)","\\("+b+"^{"+FR(m+1,n)+"}\\)","\\("+b+"^{"+FR(m,n+1)+"}\\)","\\("+b+"^{"+(m*n)+"}\\)","\\("+b+"^{"+FR(m+2,n)+"}\\)"];
@@ -2618,7 +2618,7 @@ E("u2-rational-exp",2,["1.3"],1,"gen",function(){
     "The index of the root becomes the denominator of the exponent and the power on the radicand becomes the numerator: \\["+
     "\\begin{aligned} "+radPow(b,m,n)+" &= \\left("+b+"^"+m+"\\right)^{"+FR(1,n)+"} \\\\ &= "+b+"^{"+FR(m,n)+"} \\end{aligned} \\]"+
     " As a power, the expression is <b>\\("+b+"^{"+FR(m,n)+"}\\)</b>.",
-    {mode:mode,b:b,m:m,n:n,keyStr:key2});
+    {mode:mode,shape:["power to radical","radical to power"][mode-1],b:b,m:m,n:n,keyStr:key2});
 });
 
 /* ================= 10. negative exponents (1.5, L2, num) ================= */
@@ -2927,7 +2927,7 @@ E("u2-problem",2,["1.4"],2,"gen",function(){
       "Each "+prof.per+" multiplies the total by \\("+prof.mult+"\\), so after \\("+t+"\\) "+prof.per+"s the total is the starting amount times \\("+prof.mult+"\\) raised to the power \\("+t+"\\): \\["+
       "\\begin{aligned} \\text{total} &= "+prof.start+" \\times "+prof.mult+"^{"+t+"} \\\\ &= "+prof.start+" \\times "+Math.pow(prof.mult,t)+" \\\\ &= "+ans+" \\end{aligned} \\]"+
       " The total is <b>\\("+ans+"\\)</b> "+prof.unit+".",
-      {mode:mode,start:prof.start,mult:prof.mult,t:t,ans:ans});
+      {mode:mode,shape:["growth","square root","cube root","folding","growth"][mode-1],start:prof.start,mult:prof.mult,t:t,ans:ans});
   }
   if(mode===2){
     var r=ri(4,60),A=r*r;
@@ -2936,7 +2936,7 @@ E("u2-problem",2,["1.4"],2,"gen",function(){
       "For a square, the area is the side length multiplied by itself. Substitute the known area into the area formula and solve: \\["+
       "\\begin{aligned} s^2 &= "+A+" \\\\ s &= \\sqrt{"+A+"} = "+r+" \\end{aligned} \\]"+
       " The side length is <b>\\("+r+"\\) m</b>.",
-      {mode:mode,r:r,A:A,ans:r});
+      {mode:mode,shape:["growth","square root","cube root","folding","growth"][mode-1],r:r,A:A,ans:r});
   }
   if(mode===3){
     var r3=ri(3,30),V=r3*r3*r3;
@@ -2945,7 +2945,7 @@ E("u2-problem",2,["1.4"],2,"gen",function(){
       "For a cube, the volume is the edge length used as a factor three times. Substitute the known volume into the volume formula and solve: \\["+
       "\\begin{aligned} s^3 &= "+V+" \\\\ s &= \\sqrt[3]{"+V+"} = "+r3+" \\end{aligned} \\]"+
       " The edge length is <b>\\("+r3+"\\) cm</b>.",
-      {mode:mode,r:r3,V:V,ans:r3});
+      {mode:mode,shape:["growth","square root","cube root","folding","growth"][mode-1],r:r3,V:V,ans:r3});
   }
   var folds=ri(4,9),th=pick([0.08,0.1,0.12]),ans4=Math.round(th*Math.pow(2,folds)*100)/100;
   return numq("A sheet of paper is \\("+th+"\\) mm thick. It is folded in half, then folded in half again, and so on, for a total of \\("+folds+"\\) folds. How thick, in millimetres, is the folded stack?",
@@ -2953,7 +2953,7 @@ E("u2-problem",2,["1.4"],2,"gen",function(){
     "Each fold doubles the thickness, so after \\("+folds+"\\) folds the thickness is the original thickness times \\(2\\) raised to the power \\("+folds+"\\): \\["+
     "\\begin{aligned} \\text{thickness} &= "+th+" \\times 2^{"+folds+"} \\\\ &= "+th+" \\times "+Math.pow(2,folds)+" \\\\ &= "+ans4+" \\end{aligned} \\]"+
     " The folded stack is <b>\\("+ans4+"\\) mm</b> thick.",
-    {mode:mode,folds:folds,th:th,ans:ans4});
+    {mode:mode,shape:["growth","square root","cube root","folding","growth"][mode-1],folds:folds,th:th,ans:ans4});
 });
 
 /* ================= 17. sorting rational and irrational numbers (1.18, L2) ================= */
@@ -3542,7 +3542,7 @@ E("u2-problem-powers",2,["1.4"],2,"gen",function(){
       "For a square, the area is the side length multiplied by itself. Substitute the given area into the area formula and solve: \\["+
       "\\begin{aligned} s^2 &= "+a+"^{"+e+"} = "+area+" \\\\ s &= \\sqrt{"+area+"} = "+ans+" \\end{aligned} \\]"+
       " The side length is <b>\\("+ans+"\\) cm</b>.",
-      {mode:mode,a:a,k:k,ans:ans});
+      {mode:mode,shape:["side from area","edge from volume","area from side"][mode-1],a:a,k:k,ans:ans});
   }
   if(mode===2){
     var a2=ri(2,6),k2=pick([2,3]),e2=3*k2,ans2=Math.pow(a2,k2),vol=Math.pow(a2,e2);
@@ -3551,7 +3551,7 @@ E("u2-problem-powers",2,["1.4"],2,"gen",function(){
       "For a cube, the volume is the edge length used as a factor three times. Substitute the given volume into the volume formula and solve: \\["+
       "\\begin{aligned} s^3 &= "+a2+"^{"+e2+"} = "+vol+" \\\\ s &= \\sqrt[3]{"+vol+"} = "+ans2+" \\end{aligned} \\]"+
       " The edge length is <b>\\("+ans2+"\\) cm</b>.",
-      {mode:mode,a:a2,k:k2,ans:ans2});
+      {mode:mode,shape:["side from area","edge from volume","area from side"][mode-1],a:a2,k:k2,ans:ans2});
   }
   var a3=ri(2,6),k3=pick([2,3]),ans3=Math.pow(a3,2*k3);
   return numq("A square garden plot has sides of length \\("+a3+"^{"+k3+"}\\) metres. What is the area of the plot, in square metres?",
@@ -3559,7 +3559,7 @@ E("u2-problem-powers",2,["1.4"],2,"gen",function(){
     "For a square, the area is the side length multiplied by itself. Substitute the side length into the area formula: \\["+
     "\\begin{aligned} A &= \\left("+a3+"^{"+k3+"}\\right)^2 \\\\ &= "+a3+"^{"+(2*k3)+"} \\\\ &= "+ans3+" \\end{aligned} \\]"+
     " The area is <b>\\("+ans3+"\\) square metres</b>.",
-    {mode:mode,a:a3,k:k3,ans:ans3});
+    {mode:mode,shape:["side from area","edge from volume","area from side"][mode-1],a:a3,k:k3,ans:ans3});
 });
 
 /* ================= 24. negative exponents from the pattern (1.5, L2, num) ================= */
@@ -4960,7 +4960,7 @@ E("u3-factorable-k", 3, ["3.12"], 2, "gen", function () {
       dExtra = key.concat([c + 2, -(c + 2)]);
       prompt = "Find all integer values of \\(k\\) for which the trinomial \\(x^2 + kx + " + c + "\\) is factorable over the integers.";
       sol = "The trinomial factors over the integers exactly when it splits as \\((x + p)(x + q)\\) with \\(pq = " + c + "\\) and \\(p + q = k\\). The factor pairs of \\(" + c + "\\) are " + pairList(P) + ". Their sums are " + sums.join(", ") + ", and taking both members of a pair negative gives the further sums " + sums.map(function (s) { return -s; }).join(", ") + ". No other pair of integers has product \\(" + c + "\\), so these are all the possible values of \\(k\\). The values of \\(k\\) are <b>" + u3M(u3SetRaw(key)) + "</b>.";
-      sig = { t: "kfac", arm: "mid", c: c };
+      sig = { t: "kfac", arm: "mid",shape:"middle coefficient", c: c };
     } else if (arm === "midneg") {
       var m = ri(6, 48), P2 = u3PairsOf(m);
       if (P2.length < 2 || P2.length > 3) return null;
@@ -4977,7 +4977,7 @@ E("u3-factorable-k", 3, ["3.12"], 2, "gen", function () {
       sol = "The trinomial factors over the integers exactly when it splits as \\((x + p)(x - q)\\) with \\(pq = " + m + "\\), and then \\(k = p - q\\). The factor pairs of \\(" + m + "\\) are " + pairList(P2) + ", and their differences \\(q - p\\) are " + diffs.join(", ") + ". Interchanging the two members of a pair changes the sign of the difference, which gives the negative values of \\(k\\) as well." +
         (hasZero ? " The pair with equal members has difference \\(0\\), so \\(k = 0\\) is included." : "") +
         " The values of \\(k\\) are <b>" + u3M(u3SetRaw(key)) + "</b>.";
-      sig = { t: "kfac", arm: "midneg", c: -m };
+      sig = { t: "kfac", arm: "midneg",shape:"middle coefficient", c: -m };
     } else if (arm === "const") {
       var b = ri(4, 10), prods = [], prs = [];
       for (var p = 1; p < b; p++) { prods.push(p * (b - p)); if (p <= b - p) prs.push([p, b - p]); }
@@ -4988,7 +4988,7 @@ E("u3-factorable-k", 3, ["3.12"], 2, "gen", function () {
       dExtra = key.concat([-(b + 1)]);
       prompt = "Find all positive integer values of \\(k\\) for which the trinomial \\(x^2 + " + b + "x + k\\) is factorable over the integers.";
       sol = "The trinomial factors over the integers exactly when it splits as \\((x + p)(x + q)\\) with \\(p + q = " + b + "\\) and \\(pq = k\\). Because \\(k\\) must be positive, \\(p\\) and \\(q\\) have the same sign, and because their sum is the positive number \\(" + b + "\\), both are positive. The pairs of positive integers with sum \\(" + b + "\\) are " + pairList(prs) + ", and their products are " + key.join(", ") + ". The positive integer values of \\(k\\) are <b>" + u3M(u3SetRaw(key)) + "</b>.";
-      sig = { t: "kfac", arm: "const", b: b };
+      sig = { t: "kfac", arm: "const",shape:"constant term", b: b };
     } else {
       var sgn = pick([1, -1]), m2 = ri(6, 36), c2 = sgn * m2, P3 = u3PairsOf(m2);
       if (P3.length < 2 || P3.length > 3) return null;
@@ -5011,7 +5011,7 @@ E("u3-factorable-k", 3, ["3.12"], 2, "gen", function () {
         ? "The trinomial factors over the integers exactly when \\(k\\) is the sum of a factor pair of \\(" + m2 + "\\) or the negative of such a sum, since the two numbers in a pair are either both positive or both negative. The factor pairs of \\(" + m2 + "\\) are " + pairList(P3) + ", with sums " + P3.map(function (f) { return f[0] + f[1]; }).join(", ") + ". Only the positive sums answer the question."
         : "The trinomial factors over the integers exactly when it splits as \\((x + p)(x - q)\\) with \\(pq = " + m2 + "\\) and \\(k = p - q\\), or with the factors interchanged, which negates \\(k\\). The factor pairs of \\(" + m2 + "\\) are " + pairList(P3) + ", with differences " + P3.map(function (f) { return f[1] - f[0]; }).join(", ") + ". Only the positive differences answer the question.") +
         " The positive integer values of \\(k\\) are <b>" + u3M(u3SetRaw(key)) + "</b>.";
-      sig = { t: "kfac", arm: "posonly", c: c2 };
+      sig = { t: "kfac", arm: "posonly",shape:"middle coefficient", c: c2 };
     }
     var raws = [u3SetRaw(key), u3SetRaw(dMiss), u3SetRaw(dSign), u3SetRaw(dExtra)];
     if (new Set(raws).size !== 4) return null;
@@ -5813,7 +5813,7 @@ E("u4-represent",4,["4.4"],1,"gen",function(){
     return mcq("A relation is given in a table: the \\(x\\) values are \\("+xs.join(", ")+"\\) and the matching \\(y\\) values, in the same order, are \\("+ys.join(", ")+"\\). Which set of ordered pairs represents this relation?",
       key,ds,
       "Pair each \\(x\\) value with the \\(y\\) value in the same position: \\[ \\begin{aligned} "+pairs.map(function(p){return "("+p[0]+", "+p[1]+")";}).join(" \\\\ ")+" \\end{aligned} \\] As a set, the relation is <b>\\("+u4pairsS(pairs)+"\\)</b>.",
-      {mode:mode,pairs:pairs,keyStr:key});
+      {mode:mode,shape:["table to pairs","pairs to words","equation to pair"][mode-1],pairs:pairs,keyStr:key});
   }
   if(mode===2){
     var xs2=shuffle([1,2,3,4,5,6,7,8,9]).slice(0,3).sort(function(a,b){return a-b;});
@@ -5827,7 +5827,7 @@ E("u4-represent",4,["4.4"],1,"gen",function(){
     return mcq("A relation is given as the set of ordered pairs \\("+u4pairsS(pairs2)+"\\). Which description states the same relation in words?",
       key2,ds2,
       "Read each ordered pair in order, first coordinate first: "+desc(pairs2)+". The description that states the same relation is: <b>"+key2+"</b>.",
-      {mode:mode,pairs:pairs2,keyStr:key2});
+      {mode:mode,shape:["table to pairs","pairs to words","equation to pair"][mode-1],pairs:pairs2,keyStr:key2});
   }
   var m=pick([-3,-2,-1,1,2,3]),b=ri(-6,8),x0=ri(1,6);
   var y0=m*x0+b,t=0;while((y0< -20||y0>25)&&t<50){b=ri(-6,8);y0=m*x0+b;t++;}
@@ -5836,7 +5836,7 @@ E("u4-represent",4,["4.4"],1,"gen",function(){
   return mcq("A relation is given by the equation \\(y = "+u4lin(m,b)+"\\). Which ordered pair belongs in a table of values for this relation?",
     key3,ds3,
     "Substitute the first coordinate into the equation and check the result: \\[ \\begin{aligned} y &= "+u4lin(m,b)+" \\\\ y &= "+u4num(m)+"("+x0+") + ("+b+") \\\\ &= "+y0+" \\end{aligned} \\] The ordered pair that belongs is <b>\\("+u4pairS(x0,y0)+"\\)</b>.",
-    {mode:mode,m:m,b:b,x0:x0,y0:y0,keyStr:key3});
+    {mode:mode,shape:["table to pairs","pairs to words","equation to pair"][mode-1],m:m,b:b,x0:x0,y0:y0,keyStr:key3});
 });
 
 /* ================= 5. is a set of pairs a function (4.5, L1, gen) ================= */
@@ -6374,7 +6374,7 @@ E("u4-match-representations",4,["4.37"],2,"gen",function(){
     return mcq("A linear relation is given by the equation \\(y = "+u4lin(m,b)+"\\). Which set of ordered pairs is a table of values for the same relation?",
       key,ds,
       "Evaluate the equation at each input: \\[ \\begin{aligned} "+xs.map(function(x){return "x = "+x+" &\\Rightarrow y = "+(m*x+b);}).join(" \\\\ ")+" \\end{aligned} \\] The matching table is <b>"+key+"</b>.",
-      {mode:mode,m:m,b:b,xs:xs,keyStr:key});
+      {mode:mode,shape:["equation to table","equation to graph description"][mode-1],m:m,b:b,xs:xs,keyStr:key});
   }
   function graphDesc(mm,bb){return "A line that "+(mm>0?"rises":"falls")+" as it moves right, crossing the vertical axis at \\("+bb+"\\)";}
   var key2=graphDesc(m,b);
@@ -6382,7 +6382,7 @@ E("u4-match-representations",4,["4.37"],2,"gen",function(){
   return mcq("A linear relation is given by the equation \\(y = "+u4lin(m,b)+"\\). Which description matches the graph of the same relation?",
     key2,ds2,
     "The coefficient \\("+m+"\\) is "+(m>0?"positive, so the line rises":"negative, so the line falls")+", and the constant \\("+b+"\\) is the vertical intercept. The matching description is: <b>"+key2+"</b>.",
-    {mode:mode,m:m,b:b,keyStr:key2});
+    {mode:mode,shape:["equation to table","equation to graph description"][mode-1],m:m,b:b,keyStr:key2});
 });
 
 /* ================= 24. write function notation (4.45, L1, gen) ================= */
@@ -7030,7 +7030,7 @@ E("u4-eval-rep",4,["4.47"],2,"gen",function(){
     return numq("A function \\(f\\) is given by a table of values: the inputs are \\("+xs.join(", ")+"\\) and the matching outputs, in the same order, are \\("+ys.join(", ")+"\\). What is the value of \\(f("+x0+")\\)?",
       ans,0.011,
       "The value \\(f("+x0+")\\) is the output paired with the input \\("+x0+"\\) in the table. Reading across the table, the input \\("+x0+"\\) is paired with the output \\("+ans+"\\). The value is <b>\\("+ans+"\\)</b>.",
-      {mode:mode,xs:xs,ys:ys,x0:x0,ans:ans});
+      {mode:mode,shape:({table:"table",points:"two points",frac:"equation"})[mode],xs:xs,ys:ys,x0:x0,ans:ans});
   }
   if(mode==="points"){
     var m2=pick([-3,-2,-1,1,2,3]), b2=ri(-6,9);
@@ -7039,14 +7039,14 @@ E("u4-eval-rep",4,["4.47"],2,"gen",function(){
     return numq("The graph of a linear function \\(f\\) passes through the points \\("+u4pairS(x1,y1)+"\\) and \\("+u4pairS(x2,y2)+"\\). What is the value of \\(f("+x0+")\\)?",
       ans2,0.011,
       "First find the rate of change from the two points, then work out the rule of the function: \\[ \\begin{aligned} \\text{rate} &= "+FR(u4num(y2-y1),u4num(x2-x1))+" = "+u4num(m2)+" \\\\ f(x) &= "+u4lin(m2,b2)+" \\\\ f("+x0+") &= "+u4num(m2)+"("+x0+") + ("+b2+") = "+ans2+" \\end{aligned} \\] The value is <b>\\("+ans2+"\\)</b>.",
-      {mode:mode,x1:x1,y1:y1,x2:x2,y2:y2,x0:x0,ans:ans2});
+      {mode:mode,shape:({table:"table",points:"two points",frac:"equation"})[mode],x1:x1,y1:y1,x2:x2,y2:y2,x0:x0,ans:ans2});
   }
   var q=pick([2,3,4]), p=pick([1,2,3,4,5]), k=ri(-3,5); if(k===0)k=2;
   var bb=ri(-8,10), x0f=q*k, ansF=p*k+bb;
   return numq("A linear function is given by \\(f(x) = "+FR(p,q)+"x"+(bb>0?" + "+bb:bb<0?" - "+Math.abs(bb):"")+"\\). What is the value of \\(f("+x0f+")\\)?",
     ansF,0.011,
     "Substitute the given domain value into the function and simplify: \\[ \\begin{aligned} f("+x0f+") &= "+FR(p,q)+"("+x0f+") + ("+bb+") \\\\ &= "+(p*k)+" + ("+bb+") \\\\ &= "+ansF+" \\end{aligned} \\] The value is <b>\\("+ansF+"\\)</b>.",
-    {mode:mode,p:p,q:q,k:k,b:bb,x0:x0f,ans:ansF});
+    {mode:mode,shape:({table:"table",points:"two points",frac:"equation"})[mode],p:p,q:q,k:k,b:bb,x0:x0f,ans:ansF});
 });
 
 /* ================= 48. find the input for a given output, representations (4.48, L2, gen, num, CR 2) ================= */
@@ -7060,20 +7060,20 @@ E("u4-solve-output",4,["4.48"],2,"gen",function(){
     return numq("A function \\(f\\) is given by a table of values: the inputs are \\("+xs.join(", ")+"\\) and the matching outputs, in the same order, are \\("+ys.join(", ")+"\\). For what input value is \\(f(x) = "+target+"\\)?",
       ans,0.011,
       "Look for the given output in the table and read back the input paired with it. The output \\("+target+"\\) appears in the table paired with the input \\("+ans+"\\). The input value is <b>\\("+ans+"\\)</b>.",
-      {mode:mode,xs:xs,ys:ys,target:target,ans:ans});
+      {mode:mode,shape:({table:"table",eqneg:"equation",context:"context equation"})[mode],xs:xs,ys:ys,target:target,ans:ans});
   }
   if(mode==="eqneg"){
     var m2=pick([-4,-3,-2,-1]), b2=ri(-6,12), xA=ri(-5,8), tgt=m2*xA+b2;
     return numq("A linear function is given by \\(g(x) = "+u4lin(m2,b2)+"\\). For what domain value is \\(g(x) = "+tgt+"\\)?",
       xA,0.011,
       "Set the function equal to the given range value and solve for the input: \\[ \\begin{aligned} "+u4lin(m2,b2)+" &= "+tgt+" \\\\ "+u4num(m2)+"x &= "+(tgt-b2)+" \\\\ x &= "+xA+" \\end{aligned} \\] The domain value is <b>\\("+xA+"\\)</b>.",
-      {mode:mode,m:m2,b:b2,target:tgt,ans:xA});
+      {mode:mode,shape:({table:"table",eqneg:"equation",context:"context equation"})[mode],m:m2,b:b2,target:tgt,ans:xA});
   }
   var a=ri(15,40), bw=pick([3,4,5,6,7,8]), w0=ri(2,10), H=a+bw*w0;
   return numq("The height of a tomato plant is modelled by \\(h(w) = "+a+" + "+bw+"w\\) centimetres, where \\(w\\) is the number of weeks since the plant was measured first. After how many weeks does the model give the plant a height of "+H+" centimetres?",
     w0,0.011,
     "Set the model equal to the given height and solve for the number of weeks: \\[ \\begin{aligned} "+a+" + "+bw+"w &= "+H+" \\\\ "+bw+"w &= "+(H-a)+" \\\\ w &= "+w0+" \\end{aligned} \\] The number of weeks is <b>\\("+w0+"\\)</b>.",
-    {mode:mode,a:a,b:bw,target:H,ans:w0});
+    {mode:mode,shape:({table:"table",eqneg:"equation",context:"context equation"})[mode],a:a,b:bw,target:H,ans:w0});
 });
 
 /* ================= 49. describe the graph of a function, both intercepts (4.49, L2, gen) ================= */
@@ -7546,13 +7546,13 @@ E("u5-slope-rise-run",5,["4.18"],1,"gen",function(){
     var x1=ri(0,5),y1=ri(0,10),dx=ri(2,8),dy=0;while(dy===0)dy=ri(-9,9);
     rise=dy;run=dx;
     desc="A line segment joins the points \\("+u5pt(x1,y1)+"\\) and \\("+u5pt(x1+dx,y1+dy)+"\\)";
-    var prm={mode:mode,x1:x1,y1:y1,x2:x1+dx,y2:y1+dy,ansN:u5red(rise,run)[0],ansD:u5red(rise,run)[1]};
+    var prm={mode:mode,shape:["rise and run","rise and run","two points"][mode-1],x1:x1,y1:y1,x2:x1+dx,y2:y1+dy,ansN:u5red(rise,run)[0],ansD:u5red(rise,run)[1]};
   }else{
     var R=ri(2,24),U=ri(2,24);
     if(mode===1){rise=R;desc="A line segment rises "+R+" units over a horizontal run of "+U+" units";}
     else{rise=-R;desc="A line segment falls "+R+" units over a horizontal run of "+U+" units";}
     run=U;
-    var prm={mode:mode,rise:rise,run:run,ansN:u5red(rise,run)[0],ansD:u5red(rise,run)[1]};
+    var prm={mode:mode,shape:["rise and run","rise and run","two points"][mode-1],rise:rise,run:run,ansN:u5red(rise,run)[0],ansD:u5red(rise,run)[1]};
   }
   var ar=u5red(rise,run),ansN=ar[0],ansD=ar[1];
   var key="\\("+u5fs(ansN,ansD)+"\\)";
@@ -7774,14 +7774,14 @@ E("u5-slope-context",5,["4.27"],2,"gen",function(){
     return numq("A new access ramp rises "+actual+" cm over a horizontal run of "+run+" cm. A building standard allows a slope of at most \\(1\\) unit of rise for every \\(12\\) units of run. By how many centimetres must the rise of this ramp be reduced so that it meets the standard exactly?",
       extra,0.001,
       "The greatest rise the standard allows for this run is found from the limiting slope: \\[ \\begin{aligned} \\text{allowed rise} &= \\frac{"+run+"}{12} \\\\ &= "+allowed+" \\end{aligned} \\] The ramp rises "+actual+" cm, which is over the limit, so it must come down by \\("+actual+" - "+allowed+" = "+extra+"\\). The rise must be reduced by <b>\\("+extra+"\\) cm</b>.",
-      {mode:mode,run:run,allowed:allowed,actual:actual,ans:extra});
+      {mode:mode,shape:["reduce the rise","extend the run","steeper slope","slope difference"][mode-1],run:run,allowed:allowed,actual:actual,ans:extra});
   }
   if(mode===2){
     var rise=pick([16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,48]),need=12*rise,short=pick([18,24,30,36,42,48,54,60,72,84,96]),run2=need-short;
     return numq("A garden ramp must rise "+rise+" cm. Its horizontal run is currently "+run2+" cm. A safety guide allows a slope of at most \\(1\\) unit of rise for every \\(12\\) units of run. By how many centimetres must the run be lengthened so that the ramp meets the guide exactly?",
       short,0.001,
       "The shortest run the guide allows for this rise is found from the limiting slope: \\[ \\begin{aligned} \\text{needed run} &= 12 \\times "+rise+" \\\\ &= "+need+" \\end{aligned} \\] The run is "+run2+" cm, which is too short, so it must be lengthened by \\("+need+" - "+run2+" = "+short+"\\). The run must be lengthened by <b>\\("+short+"\\) cm</b>.",
-      {mode:mode,rise:rise,need:need,run:run2,ans:short});
+      {mode:mode,shape:["reduce the rise","extend the run","steeper slope","slope difference"][mode-1],rise:rise,need:need,run:run2,ans:short});
   }
   if(mode===3){
     var r1=ri(2,14),r2=ri(2,14),t=0;while(r2===r1&&t<50){r2=ri(2,14);t++;}
@@ -7789,13 +7789,13 @@ E("u5-slope-context",5,["4.27"],2,"gen",function(){
     return numq("Two roofs each span a horizontal run of \\(20\\) m. One roof rises "+r1+" m over that run and the other rises "+r2+" m over that run. Which roof is steeper is decided by comparing slopes. What is the slope of the steeper roof?",
       ans,0.001,
       "With the same run, the roof with the greater rise has the greater slope. Compare the two slopes: \\[ \\begin{aligned} \\text{first slope} &= \\frac{"+r1+"}{20} = "+(r1/20)+" \\\\ \\text{second slope} &= \\frac{"+r2+"}{20} = "+(r2/20)+" \\end{aligned} \\] The steeper roof is the one rising "+big+" m. Its slope is <b>\\("+ans+"\\)</b>.",
-      {mode:mode,r1:r1,r2:r2,ans:ans});
+      {mode:mode,shape:["reduce the rise","extend the run","steeper slope","slope difference"][mode-1],r1:r1,r2:r2,ans:ans});
   }
   var a1=ri(2,12),gap=pick([3,6,9]),a2=a1+gap,ans2=gap/12;
   return numq("Two garden paths each cover a horizontal run of \\(12\\) m. One path climbs "+a1+" m over that run and the other climbs "+a2+" m over that run. By how much does the slope of the steeper path exceed the slope of the less steep path?",
     ans2,0.001,
     "Find each slope, then subtract: \\[ \\begin{aligned} \\text{steeper slope} &= \\frac{"+a2+"}{12} \\\\ \\text{less steep slope} &= \\frac{"+a1+"}{12} \\\\ \\text{difference} &= \\frac{"+a2+" - "+a1+"}{12} = "+ans2+" \\end{aligned} \\] The slope of the steeper path exceeds the other by <b>\\("+ans2+"\\)</b>.",
-    {mode:mode,r1:a1,r2:a2,ans:ans2});
+    {mode:mode,shape:["reduce the rise","extend the run","steeper slope","slope difference"][mode-1],r1:a1,r2:a2,ans:ans2});
 });
 
 /* ================= 11. match a relation to its graph (4.33, L2, mcq) ================= */
@@ -7859,7 +7859,7 @@ E("u5-graph-form",5,["4.35"],2,"gen",function(){
     return mcq("A linear relation is given in slope-intercept form as \\("+u5ybRaw(mN,mD,b)+"\\) (given in the form \\(y = mx + b\\)). Using the strategy for this form, the line is plotted from its intercept and slope. What is the x-intercept of its graph?",
       key,ds,
       "The x-intercept is where \\(y = 0\\). Set \\(y\\) to \\(0\\) and solve: \\[ \\begin{aligned} 0 &= "+u5coef(mN,mD,"x")+(b>0?" + "+b:b<0?" - "+(-b):"")+" \\\\ x &= "+xi+" \\end{aligned} \\] The x-intercept is <b>\\("+xi+"\\)</b>.",
-      {mode:mode,mN:mN,mD:mD,b:b,ansVal:xi});
+      {mode:mode,shape:["slope-intercept form","general form","slope-point form"][mode-1],mN:mN,mD:mD,b:b,ansVal:xi});
   }
   if(mode===2){
     var s2=u5pickSlope(),mN2=s2[0],mD2=s2[1],b2=ri(-9,9);
@@ -7875,7 +7875,7 @@ E("u5-graph-form",5,["4.35"],2,"gen",function(){
         "The y-intercept is where \\(x = 0\\). Setting \\(x = 0\\) leaves \\("+B+"y "+(C>0?"+ "+C:C<0?"- "+(-C):"")+" = 0\\), which gives \\(y = "+ansVal+"\\).":
         "The x-intercept is where \\(y = 0\\). Setting \\(y = 0\\) leaves \\("+A+"x "+(C>0?"+ "+C:C<0?"- "+(-C):"")+" = 0\\), which gives \\(x = "+ansVal+"\\).")+
       " The "+(targetY?"y-intercept":"x-intercept")+" is <b>\\("+ansVal+"\\)</b>.",
-      {mode:mode,A:A,B:B,C:C,targetY:targetY,ansVal:ansVal});
+      {mode:mode,shape:["slope-intercept form","general form","slope-point form"][mode-1],A:A,B:B,C:C,targetY:targetY,ansVal:ansVal});
   }
   var s3=u5pickSlope(),mN3=s3[0],mD3=s3[1];
   var x1=mD3*ri(-2,3),y1=ri(-8,10),b3=y1-(mN3*x1)/mD3;
@@ -7886,7 +7886,7 @@ E("u5-graph-form",5,["4.35"],2,"gen",function(){
   return mcq("A linear relation is given in slope-point form as \\("+lhs+" = "+rhs+"\\) (given in the form \\(y - y_1 = m(x - x_1)\\)). The line is plotted from the stated point and slope. What is the y-intercept of its graph?",
     key3,ds3,
     "The stated point is \\("+u5pt(x1,y1)+"\\) and the slope is \\("+u5fs(mN3,mD3)+"\\). Work back to where \\(x = 0\\): \\[ \\begin{aligned} b &= y_1 - m x_1 \\\\ &= "+y1+" - ("+u5fs(mN3,mD3)+")("+x1+") \\\\ &= "+b3+" \\end{aligned} \\] The y-intercept is <b>\\("+b3+"\\)</b>.",
-    {mode:mode,mN:mN3,mD:mD3,x1:x1,y1:y1,ansVal:b3});
+    {mode:mode,shape:["slope-intercept form","general form","slope-point form"][mode-1],mN:mN3,mD:mD3,x1:x1,y1:y1,ansVal:b3});
 });
 
 /* ================= 14. equation from contextual data, then use it (4.36, L2, num, CR 2) ================= */
@@ -7946,7 +7946,7 @@ E("u5-rewrite-form",5,["4.39"],2,"gen",function(){
     return mcq("Rewrite the relation \\("+u5genRaw(A,B,C)+"\\) (given in general form, \\(Ax + By + C = 0\\)) in slope-intercept form.",
       key,ds,
       "Isolate \\(y\\): move the \\(x\\) term and the constant across, then divide through by the coefficient of \\(y\\): \\[ \\begin{aligned} "+u5genRaw(A,B,C).replace(" = 0","")+" &= 0 \\\\ y &= "+u5coef(mN,mD,"x")+(b>0?" + "+b:b<0?" - "+(-b):"")+" \\end{aligned} \\] In slope-intercept form, the relation is <b>"+key+"</b>.",
-      {mode:mode,mN:mN,mD:mD,b:b,A:A,B:B,C:C,keyStr:key});
+      {mode:mode,shape:["general to slope-intercept","slope-intercept to general"][mode-1],mN:mN,mD:mD,b:b,A:A,B:B,C:C,keyStr:key});
   }
   var key2="\\("+u5genRaw(A,B,C)+"\\)";
   var alt1=u5genFromLine(-mN,mD,b),alt2=u5genFromLine(mN,mD,-b),alt3=u5genFromLine(mD,mN,b);
@@ -7954,7 +7954,7 @@ E("u5-rewrite-form",5,["4.39"],2,"gen",function(){
   return mcq("Rewrite the relation \\("+u5ybRaw(mN,mD,b)+"\\) (given in slope-intercept form, \\(y = mx + b\\)) in general form, with integer coefficients, a positive coefficient for \\(x\\), and the constant on the same side as the variable terms.",
     key2,ds2,
     "Move every term to one side and clear the fraction in the slope: \\[ \\begin{aligned} "+u5ybRaw(mN,mD,b)+" &\\;\\text{ rearranged} \\\\ "+u5genRaw(A,B,C)+" &\\;\\text{ in general form} \\end{aligned} \\] In general form, the relation is <b>"+key2+"</b>.",
-    {mode:mode,mN:mN,mD:mD,b:b,A:A,B:B,C:C,keyStr:key2});
+    {mode:mode,shape:["general to slope-intercept","slope-intercept to general"][mode-1],mN:mN,mD:mD,b:b,A:A,B:B,C:C,keyStr:key2});
 });
 
 /* ================= 17. equivalent relations (4.40, L2, mcq) ================= */
@@ -8040,7 +8040,7 @@ E("u5-eq-parallel-perp",5,["4.44"],2,"gen",function(){
   return mcq("What is the equation, in the form \\(y = mx + b\\), of the line through the point \\("+u5pt(x,y)+"\\) (coordinates given as \\((x, y)\\)) that is "+word+" to the line \\("+u5ybRaw(m1N,m1D,b1)+"\\)?",
     key,ds,
     slopeReason+" Then substitute the new slope and the given point to find the intercept: \\[ \\begin{aligned} "+y+" &= ("+u5fs(m2N,m2D)+")("+x+") + b \\\\ b &= "+b2+" \\end{aligned} \\] The equation is <b>"+key+"</b>.",
-    {mode:mode,m1N:m1N,m1D:m1D,b1:b1,m2N:m2N,m2D:m2D,x:x,y:y,b2:b2,keyStr:key});
+    {mode:mode,shape:["parallel","perpendicular"][mode-1],m1N:m1N,m1D:m1D,b1:b1,m2N:m2N,m2D:m2D,x:x,y:y,b2:b2,keyStr:key});
 });
 
 /* ================= 22. error in a slope calculation (4.18, 4.43, L2, num, CR 2) ================= */
@@ -8717,7 +8717,7 @@ E("u6-word-problem",6,["4.54"],2,"gen",function(){
       "Let \\(x\\) be the number of loonies and \\(y\\) be the number of toonies. The coin count and the value give the system \\["+
       "\\begin{aligned} x + y &= "+N+" \\\\ x + 2y &= "+V+" \\end{aligned} \\]"+
       " Subtract the first equation from the second to get \\(y = "+(V-N)+"\\), the number of toonies, and then \\(x = "+N+" - "+(V-N)+" = "+nL+"\\), the number of loonies. The number of "+(askL?"loonies":"toonies")+" is <b>"+ans+"</b>.",
-      {mode:mode,N:N,V:V,ans:ans,askL:askL});
+      {mode:mode,shape:["coins","rectangle perimeter","tickets","coins"][mode-1],N:N,V:V,ans:ans,askL:askL});
   }
   if(mode===2){
     var rtype=ri(1,2),W=ri(4,20),L,relText;
@@ -8730,7 +8730,7 @@ E("u6-word-problem",6,["4.54"],2,"gen",function(){
       "Let \\(l\\) be the length and \\(w\\) be the width, in centimetres. The perimeter and the stated relation give the system \\["+
       "\\begin{aligned} 2l + 2w &= "+P+" \\\\ l &= "+(rtype===1?("w + "+dd):(kk+"w"))+" \\end{aligned} \\]"+
       " Halving the perimeter equation gives \\(l + w = "+(P/2)+"\\). Substituting the relation and solving gives \\(w = "+W+"\\) and \\(l = "+L+"\\). The "+(askL2?"length":"width")+" is <b>"+ans2+" cm</b>.",
-      {mode:mode,rtype:rtype,P:P,dd:(rtype===1?dd:0),kk:(rtype===2?kk:0),ans:ans2,askL:askL2});
+      {mode:mode,shape:["coins","rectangle perimeter","tickets","coins"][mode-1],rtype:rtype,P:P,dd:(rtype===1?dd:0),kk:(rtype===2?kk:0),ans:ans2,askL:askL2});
   }
   if(mode===3){
     var pa=pick([8,10,12,15]),pc=pick([4,5,6,7]),A=ri(5,25),C=ri(4,20);
@@ -8741,7 +8741,7 @@ E("u6-word-problem",6,["4.54"],2,"gen",function(){
       "Let \\(x\\) be the number of adult tickets and \\(y\\) be the number of child tickets. The ticket count and the money collected give the system \\["+
       "\\begin{aligned} x + y &= "+N3+" \\\\ "+pa+"x + "+pc+"y &= "+T3+" \\end{aligned} \\]"+
       " Multiply the first equation by \\("+pc+"\\) and subtract it from the second: \\("+(pa-pc)+"x = "+(T3-pc*N3)+"\\), so \\(x = "+A+"\\) adult tickets, and then \\(y = "+N3+" - "+A+" = "+C+"\\) child tickets. The number of "+(askA?"adult":"child")+" tickets is <b>"+ans3+"</b>.",
-      {mode:mode,N:N3,T:T3,pa:pa,pc:pc,ans:ans3,askA:askA});
+      {mode:mode,shape:["coins","rectangle perimeter","tickets","coins"][mode-1],N:N3,T:T3,pa:pa,pc:pc,ans:ans3,askA:askA});
   }
   var nD=ri(5,20),nQ=ri(4,16),N4=nD+nQ,V4=10*nD+25*nQ;
   var askD=Math.random()<0.5,ans4=askD?nD:nQ,other4=askD?nQ:nD;
@@ -8751,7 +8751,7 @@ E("u6-word-problem",6,["4.54"],2,"gen",function(){
     "Let \\(x\\) be the number of dimes and \\(y\\) be the number of quarters. The coin count and the value, in cents, give the system \\["+
     "\\begin{aligned} x + y &= "+N4+" \\\\ 10x + 25y &= "+V4+" \\end{aligned} \\]"+
     " Multiply the first equation by \\(10\\) and subtract it from the second: \\(15y = "+(V4-10*N4)+"\\), so \\(y = "+nQ+"\\) quarters, and then \\(x = "+N4+" - "+nQ+" = "+nD+"\\) dimes. The number of "+(askD?"dimes":"quarters")+" is <b>"+ans4+"</b>.",
-    {mode:mode,N:N4,V:V4,ans:ans4,askD:askD});
+    {mode:mode,shape:["coins","rectangle perimeter","tickets","coins"][mode-1],N:N4,V:V4,ans:ans4,askD:askD});
 });
 
 /* ================= 13. mixture problems (4.54, L2, gen num, CR 2) =================
@@ -8780,7 +8780,7 @@ E("u6-mixture",6,["4.54"],2,"gen",function(){
     " (the second equation is the percent equation multiplied by \\(100\\): the mixture must contain \\("+c+"\\)% of \\("+V+"\\) litres of dissolved substance). Multiply the first equation by \\("+a+"\\) and subtract: \\("+(b-a)+"y = "+(c*V-a*V)+"\\), so \\(y = "+y+"\\), and then \\(x = "+V+" - "+y+" = "+x+"\\). The amount of the \\("+(askA?a:b)+"\\)% solution needed is <b>"+ans+" litres</b>.";
     return numq(prof.who+" "+prof.verb+" a \\("+a+"\\)% "+prof.sub+" with a \\("+b+"\\)% "+prof.sub+" to prepare \\("+V+"\\) litres of a \\("+c+"\\)% "+prof.sub+". How many litres of the \\("+(askA?a:b)+"\\)% solution are needed?",
       ans,0.001,sol,
-      {mode:mode,a:a,b:b,x:x,y:y,V:V,c:c,askA:askA,ans:ans});
+      {mode:mode,shape:["mix solutions","dilute","blend by cost"][mode-1],a:a,b:b,x:x,y:y,V:V,c:c,askA:askA,ans:ans});
   }
   if(mode===2){
     var profs2=[
@@ -8798,7 +8798,7 @@ E("u6-mixture",6,["4.54"],2,"gen",function(){
     " The amount of water to add is <b>"+w+" litres</b>.";
     return numq(prof2.who+" has \\("+V0+"\\) litres of a \\("+a2+"\\)% "+prof2.sub+". Water is added to dilute it to a \\("+c2+"\\)% "+prof2.sub+". How many litres of water must be added?",
       w,0.001,sol2,
-      {mode:mode,V0:V0,a:a2,w:w,c:c2,ans:w});
+      {mode:mode,shape:["mix solutions","dilute","blend by cost"][mode-1],V0:V0,a:a2,w:w,c:c2,ans:w});
   }
   var profs3=[
     {who:"A bulk food shop",i1:"cashews",i2:"dried cranberries",blend:"trail mix"},
@@ -8817,7 +8817,7 @@ E("u6-mixture",6,["4.54"],2,"gen",function(){
   " Multiply the first equation by \\("+p1+"\\) and subtract it from the second: \\("+(p2-p1)+"y = "+(m*W-p1*W)+"\\), so \\(y = "+y3+"\\), and then \\(x = "+W+" - "+y3+" = "+x3+"\\). The amount of "+(ask1?prof3.i1:prof3.i2)+" needed is <b>"+ans3+" kilograms</b>.";
   return numq(prof3.who+" blends "+prof3.i1+" costing "+p1+" dollars per kilogram with "+prof3.i2+" costing "+p2+" dollars per kilogram to make "+W+" kilograms of "+prof3.blend+" worth "+m+" dollars per kilogram. How many kilograms of "+(ask1?prof3.i1:prof3.i2)+" are needed?",
     ans3,0.001,sol3,
-    {mode:mode,p1:p1,p2:p2,x:x3,y:y3,W:W,m:m,ask1:ask1,ans:ans3});
+    {mode:mode,shape:["mix solutions","dilute","blend by cost"][mode-1],p1:p1,p2:p2,x:x3,y:y3,W:W,m:m,ask1:ask1,ans:ans3});
 });
 
 /* ================= 14. rate and distance problems (4.54, L2, gen num, CR 2) =================
@@ -8846,7 +8846,7 @@ E("u6-travel",6,["4.54"],2,"gen",function(){
     " (each right side is the distance \\("+D+"\\) km divided by its travel time). Adding the equations gives \\(2s = "+(u+v)+"\\), so \\(s = "+s+"\\); subtracting gives \\(2c = "+(u-v)+"\\), so \\(c = "+cur+"\\). The "+(askS?("speed of the "+sk.veh+" in "+sk.still):("speed of the "+sk.flow))+" is <b>"+ans+" km/h</b>.";
     return numq("A "+sk.veh+" "+sk.moving+" "+D+" "+sk.unit+" "+sk.down+" and then returns over the same route. The trip "+sk.down+" takes "+t1+" hour"+(t1===1?"":"s")+" and the return trip takes "+t2+" hours. The speed of the "+sk.veh+" in "+sk.still+" and the speed of the "+sk.flow+" stay constant. What is the "+(askS?("speed of the "+sk.veh+" in "+sk.still):("speed of the "+sk.flow))+", in kilometres per hour?",
       ans,0.001,sol,
-      {mode:mode,skin:(sk.veh==="boat"?0:1),u:u,v:v,D:D,t1:t1,t2:t2,s:s,cur:cur,askS:askS,ans:ans});
+      {mode:mode,shape:["wind or current","towards each other","catch up"][mode-1],skin:(sk.veh==="boat"?0:1),u:u,v:v,D:D,t1:t1,t2:t2,s:s,cur:cur,askS:askS,ans:ans});
   }
   if(mode===2){
     var skins2=[
@@ -8863,7 +8863,7 @@ E("u6-travel",6,["4.54"],2,"gen",function(){
     " In that time the first "+sk2.who1+" covers \\("+v1+" \\times "+tm+" = "+(v1*tm)+"\\) km. The "+(askT?"time until they meet":"distance covered by the first "+sk2.who1)+" is <b>"+ans2+(askT?" hours":" km")+"</b>.";
     return numq("Two "+sk2.whoP+" leave "+sk2.from1+" and "+sk2.from2+" at the same time and "+sk2.verb+" along the same route, which is "+D2+" km long. The first travels at "+v1+" km/h and the second at "+v2+" km/h. "+(askT?"How many hours pass until they meet?":"How many kilometres does the first "+sk2.who1+" cover before they meet?"),
       ans2,0.001,sol2,
-      {mode:mode,v1:v1,v2:v2,t:tm,D:D2,askT:askT,ans:ans2});
+      {mode:mode,shape:["wind or current","towards each other","catch up"][mode-1],v1:v1,v2:v2,t:tm,D:D2,askT:askT,ans:ans2});
   }
   var skins3=[
     {veh:"delivery truck",cargo:"highway",speeds:[40,50,60,70,80,90],diffs:[5,10,15,20,25,30]},
@@ -8884,7 +8884,7 @@ E("u6-travel",6,["4.54"],2,"gen",function(){
   " The meeting point is \\("+vB+" \\times "+tc+" = "+dist+"\\) km from the start. The "+(askT3?"time for the second "+sk3.veh+" to catch up":"distance from the start where it catches up")+" is <b>"+ans3b+(askT3?" hours":" km")+"</b>.";
   return numq("A "+sk3.veh+" leaves a depot and travels along a "+sk3.cargo+" at "+vA+" km/h. "+h+" hour"+(h===1?"":"s")+" later, a second "+sk3.veh+" leaves the same depot and follows at "+vB+" km/h. "+(askT3?"How many hours after it leaves does the second "+sk3.veh+" catch up to the first?":"How far from the depot, in kilometres, does the second "+sk3.veh+" catch up to the first?"),
     ans3b,0.001,sol3,
-    {mode:mode,vA:vA,vB:vB,h:h,t:tc,dist:dist,askT:askT3,ans:ans3b});
+    {mode:mode,shape:["wind or current","towards each other","catch up"][mode-1],vA:vA,vB:vB,h:h,t:tc,dist:dist,askT:askT3,ans:ans3b});
 });
 
 /* ---- Prior knowledge tranche entries (Nov 15, 2026) ----
@@ -9556,7 +9556,7 @@ E("u7-pythagoras",7,["7.5","7.7"],1,"gen",function(){
   var pad=1;while(ds.length<3){var cc=ans+pad+2;pad++;if(!seenD[cc]){seenD[cc]=1;ds.push(""+cc);}}
   var q=mcq(prompt,""+ans,balDp(""+ans,ds),
     "The situation forms a right triangle, so the Pythagorean theorem applies. Let \\(x\\) be the length asked for: \\[ "+solSteps+" \\] The length is <b>\\("+ans+"\\) m</b>.",
-    {kind:kind,x:known1,y:known2,ans:ans});
+    {kind:kind,shape:({hyp:"hypotenuse",leg:"leg"})[kind],x:known1,y:known2,ans:ans});
   if(ctx===2||ctx===4||ctx===7||ctx===9||ctx===10){
     q.figure=u7rectDiagSVG(legA,legB);
   }else if(ctx===5){
@@ -9698,7 +9698,7 @@ E("u7-two-triangles",7,["7.7"],2,"gen",function(){
     var q=numq("Two observers stand on level ground on opposite sides of a water tower, \\("+D+"\\) m apart, with the tower between them. Their eyes are each \\("+eye+"\\) m above the ground. From one side, the angle of elevation to the top of the tower is \\("+a1+"^\\circ\\); from the other side, it is \\("+a2+"^\\circ\\). Find the height of the tower, in metres, to the nearest tenth.",
       ans,0.06,
       "Let \\(h\\) be the height of the tower above eye level. The two ground distances are \\("+FR("h","\\tan "+a1+"^\\circ")+"\\) and \\("+FR("h","\\tan "+a2+"^\\circ")+"\\), and together they make \\("+D+"\\) m: \\[ \\begin{aligned} h &= \\frac{"+D+"}{\\frac{1}{\\tan "+a1+"^\\circ} + \\frac{1}{\\tan "+a2+"^\\circ}} \\\\ &\\approx "+u7f1(hSight)+" \\\\ \\text{height} &= "+u7f1(hSight)+" + "+eye+" \\\\ &\\approx "+u7f1(ans)+" \\end{aligned} \\] The height of the tower is <b>\\("+u7f1(ans)+"\\) m</b>.",
-      {mode:mode,D:D,a1:a1,a2:a2,eye:eye,ans:ans});
+      {mode:mode,shape:["opposite sides","same side","rooftop"][mode-1],D:D,a1:a1,a2:a2,eye:eye,ans:ans});
     var hAbv=ans-eye;
     q.figure=u7elevSVG({objX:hAbv/u7tanD(a1),objH:ans,objLabel:"?",obs:[{x:0,eye:eye,eyeLabel:eye+" m",sights:[{y:ans,ang:a1+"°"}]},{x:D,eye:eye,sights:[{y:ans,ang:a2+"°"}]}],ground:[{x1:0,x2:D,label:D+" m"}]});
     return q;
@@ -9711,7 +9711,7 @@ E("u7-two-triangles",7,["7.7"],2,"gen",function(){
     var q=numq("A surveyor measures the height of a cliff from two points on level ground on the same side of the cliff. The points are \\("+d+"\\) m apart, in line with the base of the cliff, and the surveyor's eyes are \\("+eye2+"\\) m above the ground at each point. From the farther point, the angle of elevation to the top of the cliff is \\("+far+"^\\circ\\); from the nearer point, it is \\("+near+"^\\circ\\). Find the height of the cliff, in metres, to the nearest tenth.",
       ans2,0.06,
       "Let \\(h\\) be the height of the cliff above eye level and \\(x\\) the distance from the nearer point to the base. Then \\(h = x \\tan "+near+"^\\circ\\) and \\(h = (x + "+d+") \\tan "+far+"^\\circ\\) in the two triangles. Solving the pair for \\(h\\): \\[ \\begin{aligned} h &= \\frac{"+d+" \\times \\tan "+far+"^\\circ \\times \\tan "+near+"^\\circ}{\\tan "+near+"^\\circ - \\tan "+far+"^\\circ} \\\\ &\\approx "+u7f1(hS)+" \\\\ \\text{height} &= "+u7f1(hS)+" + "+eye2+" \\\\ &\\approx "+u7f1(ans2)+" \\end{aligned} \\] The height of the cliff is <b>\\("+u7f1(ans2)+"\\) m</b>.",
-      {mode:mode,d:d,far:far,near:near,eye:eye2,ans:ans2});
+      {mode:mode,shape:["opposite sides","same side","rooftop"][mode-1],d:d,far:far,near:near,eye:eye2,ans:ans2});
     var hAbv2=ans2-eye2;
     q.figure=u7elevSVG({objX:d+hAbv2/u7tanD(near),objH:ans2,objLabel:"?",obs:[{x:0,eye:eye2,eyeLabel:eye2+" m",sights:[{y:ans2,ang:far+"°"}]},{x:d,eye:eye2,sights:[{y:ans2,ang:near+"°"}]}],ground:[{x1:0,x2:d,label:d+" m"}]});
     return q;
@@ -9721,7 +9721,7 @@ E("u7-two-triangles",7,["7.7"],2,"gen",function(){
   var q=numq("From the flat roof of a shorter building \\("+hs+"\\) m tall, a student measures the taller building across the street. The angle of depression to the base of the taller building is \\("+dep+"^\\circ\\), and the angle of elevation to its top is \\("+elev+"^\\circ\\). Find the height of the taller building, in metres, to the nearest tenth.",
     ans3,0.06,
     "The depression triangle gives the horizontal distance between the buildings first; the elevation triangle then gives the part of the taller building above the roof: \\[ \\begin{aligned} \\text{distance} &= "+FR(hs,"\\tan "+dep+"^\\circ")+" \\\\ &\\approx "+u7f1(distB)+" \\\\ \\text{part above roof} &= "+u7f1(distB)+" \\times \\tan "+elev+"^\\circ \\\\ &\\approx "+u7f1(topPart)+" \\\\ \\text{height} &= "+hs+" + "+u7f1(topPart)+" \\\\ &\\approx "+u7f1(ans3)+" \\end{aligned} \\] The height of the taller building is <b>\\("+u7f1(ans3)+"\\) m</b>.",
-    {mode:mode,hs:hs,dep:dep,elev:elev,ans:ans3});
+    {mode:mode,shape:["opposite sides","same side","rooftop"][mode-1],hs:hs,dep:dep,elev:elev,ans:ans3});
   q.figure=u7elevSVG({objX:distB,objH:ans3,objLabel:"?",base:{x:0,h:hs,label:hs+" m"},obs:[{x:0,eye:hs,sights:[{y:ans3,ang:elev+"°"},{y:0,ang:dep+"°"}]}],ground:[]});
   return q;
 });
@@ -10031,7 +10031,7 @@ E("u7-pk-ladder-context", 7, ["7.5"], 1, "gen", function(){
     var place=pick(["in St. John's","in Gander","in Corner Brook","in Clarenville"]);
     var q=numq("A ladder "+lad+" m long leans against a wall "+place+". Its foot stands "+foot+" m from the wall, and the wall meets the ground at a right angle. How high up the wall does the ladder reach, in metres?", height, 0.01,
       "The ladder is the hypotenuse: \\[ \\begin{aligned} h^{2} &= "+lad+"^{2} - "+foot+"^{2} \\\\ &= "+(lad*lad)+" - "+(foot*foot)+" \\\\ &= "+(height*height)+" \\\\ h &= "+height+" \\end{aligned} \\] The ladder reaches <b>"+height+" m</b> up the wall.",
-      {mode:"reach", foot:foot, height:height, lad:lad});
+      {mode:"reach",shape:"leg", foot:foot, height:height, lad:lad});
     q.figure=triSVG(lad,height,foot,{L:["A","B","C"],side:[lad+" m","?",foot+" m"]});
     return q;
   }
@@ -10040,7 +10040,7 @@ E("u7-pk-ladder-context", 7, ["7.5"], 1, "gen", function(){
     var k3=ri(1,4); var ft=base3[0]*k3, ht=base3[1]*k3, ld=base3[2]*k3;
     var q3=numq("A support cable "+ld+" m long runs from the top of a pole to a point on level ground. The cable touches the ground level at the top of the pole, which is "+ht+" m tall, and the pole meets the ground at a right angle. How far from the base of the pole is the cable anchored, in metres?", ft, 0.01,
       "The cable is the hypotenuse: \\[ \\begin{aligned} f^{2} &= "+ld+"^{2} - "+ht+"^{2} \\\\ &= "+(ld*ld)+" - "+(ht*ht)+" \\\\ &= "+(ft*ft)+" \\\\ f &= "+ft+" \\end{aligned} \\] The anchor is <b>"+ft+" m</b> from the base.",
-      {mode:"foot", ft:ft, ht:ht, ld:ld});
+      {mode:"foot",shape:"leg", ft:ft, ht:ht, ld:ld});
     q3.figure=triSVG(ld,ht,ft,{L:["A","B","C"],side:[ld+" m",ht+" m","?"]});
     return q3;
   }
@@ -10048,7 +10048,7 @@ E("u7-pk-ladder-context", 7, ["7.5"], 1, "gen", function(){
   var sc=ri(1,4); var east=tr2[0]*sc, north=tr2[1]*sc, hyp=tr2[2]*sc;
   var q2=numq("A ferry dock lies "+east+" km east and "+north+" km north of a harbour, in a straight line across open water at a right angle to both legs of the trip. What is the straight-line distance from the harbour to the dock, in kilometres?", hyp, 0.01,
     "The straight line is the hypotenuse: \\[ \\begin{aligned} d^{2} &= "+east+"^{2} + "+north+"^{2} \\\\ &= "+(east*east)+" + "+(north*north)+" \\\\ &= "+(hyp*hyp)+" \\\\ d &= "+hyp+" \\end{aligned} \\] The straight-line distance is <b>"+hyp+" km</b>.",
-    {mode:"distance", east:east, north:north, hyp:hyp});
+    {mode:"distance",shape:"hypotenuse", east:east, north:north, hyp:hyp});
   q2.figure=triSVG(hyp,north,east,{L:["A","B","C"],side:["?",north+" km",east+" km"]});
   return q2;
 }, ["Draw the situation as a right triangle and mark the hypotenuse.", "Decide whether the unknown is a leg (subtract the squares) or the hypotenuse (add the squares)."]);
@@ -10450,14 +10450,14 @@ E("u2-root-context",2,["1.9","1.20"],2,"gen",function(){
     return numq("A square garden plot has an area of \\("+A+"\\) square metres. What is the perimeter of the plot, to the nearest tenth of a metre?",
       per,0.02,
       "Substitute the area into the area formula for a square and solve for the side: \\[ s = \\sqrt{"+A+"} \\approx "+(Math.round(side*100)/100)+" \\] The perimeter is four side lengths: \\[ P = 4 \\times "+(Math.round(side*100)/100)+" \\approx "+per+" \\] The perimeter is about <b>\\("+per+"\\) m</b>.",
-      {mode:mode,A:A,ans:per});
+      {mode:mode,shape:["square perimeter","cube edge"][mode-1],A:A,ans:per});
   }
   var V=pick([50,60,70,80,90,100,110,120,130,140,150,160,175,190,200]);
   var edge=Math.cbrt(V),ans3=Math.round(edge*10)/10;
   return numq("A cube-shaped tank holds \\("+V+"\\) cubic centimetres of water when full. What is the edge length of the tank, to the nearest tenth of a centimetre?",
     ans3,0.02,
     "Substitute the volume into the volume formula for a cube and solve: \\[ s = \\sqrt[3]{"+V+"} \\approx "+(Math.round(edge*100)/100)+" \\] The edge length is about <b>\\("+ans3+"\\) cm</b>.",
-    {mode:mode,V:V,ans:ans3});
+    {mode:mode,shape:["square perimeter","cube edge"][mode-1],V:V,ans:ans3});
 });
 
 /* U2b. Express a mixed radical as an entire radical (1.17, L2, CR 3) */

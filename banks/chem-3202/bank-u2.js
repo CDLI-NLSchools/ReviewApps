@@ -220,11 +220,11 @@ E("u2-61-conjugate-pair",2,["6.1"],1,"gen",function(){
   if(s.ask==="acid"){
     return mcq("The species "+s.sp+" is present in a "+gF(cc3)+" mol/L solution (a "+vv3+" mL sample). What is the conjugate acid of "+s.sp+"?",
       s.ca,[s.cb,s.sp+" itself","H\u2083O\u207A"],
-      "A conjugate acid is formed when the species accepts a proton, so it has one more H and one more unit of positive charge than the original: "+s.sp+" + H\u207A \u2192 "+s.ca+". The conjugate acid is <b>"+s.ca+"</b>.",{sp:s.sp});
+      "A conjugate acid is formed when the species accepts a proton, so it has one more H and one more unit of positive charge than the original: "+s.sp+" + H\u207A \u2192 "+s.ca+". The conjugate acid is <b>"+s.ca+"</b>.",{sp:s.sp,shape:"conjugate-acid"});
   }
   return mcq("The species "+s.sp+" is present in a "+gF(cc3)+" mol/L solution (a "+vv3+" mL sample). What is the conjugate base of "+s.sp+"?",
     s.cb,[s.ca,s.sp+" itself","H\u207A"],
-    "A conjugate base is what remains when the species donates a proton, so it has one fewer H and one more unit of negative charge: "+s.sp+" \u2192 "+s.cb+" + H\u207A. The conjugate base is <b>"+s.cb+"</b>.",{sp:s.sp});
+    "A conjugate base is what remains when the species donates a proton, so it has one fewer H and one more unit of negative charge: "+s.sp+" \u2192 "+s.cb+" + H\u207A. The conjugate base is <b>"+s.cb+"</b>.",{sp:s.sp,shape:"conjugate-base"});
 });
 
 E("u2-61-identify-roles",2,["6.1"],2,"var",varset([
@@ -2069,13 +2069,13 @@ E("u2-64-mc-ph-two-ways",2,["6.4"],2,"gen",function(){
     [ph+1,ph-1,14-ph,ph+2,ph-2,ph+0.5].forEach(function(v){var s=v.toFixed(2);if(s!==cStr&&!seen[s]){seen[s]=1;wr.push(s);}});
     return mcq("What is the pH of a solution with [H\u207A] = "+sci(mant,exp)+" mol/L?",
       cStr,wr.slice(0,3),
-      "pH = \u2212log[H\u207A] = \u2212log("+sci(mant,exp)+") = <b>"+cStr+"</b>.",{exp:exp,mant:mant});
+      "pH = \u2212log[H\u207A] = \u2212log("+sci(mant,exp)+") = <b>"+cStr+"</b>.",{exp:exp,mant:mant,shape:"h-to-ph"});
   }
   var cStr2=sci(mant,exp),seen2={},wr2=[];
   [sci(mant,exp-1),sci(mant,exp+1),sci(10-mant,exp),sci(mant*2>9?mant/2:mant*2,exp),sci(1.00,exp)].forEach(function(s){if(s!==cStr2&&!seen2[s]){seen2[s]=1;wr2.push(s);}});
   return mcq("A solution has a pH of "+ph.toFixed(2)+". What is its [H\u207A] in mol/L?",
     cStr2,wr2.slice(0,3),
-    "[H\u207A] = 10\u207B\u1D56\u1D34 = 10\u207B"+ph.toFixed(2)+" = <b>"+cStr2+" mol/L</b>.",{ph:ph.toFixed(2)});
+    "[H\u207A] = 10\u207B\u1D56\u1D34 = 10\u207B"+ph.toFixed(2)+" = <b>"+cStr2+" mol/L</b>.",{ph:ph.toFixed(2),shape:"ph-to-h"});
 });
 
 E("u2-68-mc-titration-find-conc",2,["6.8"],2,"gen",function(){

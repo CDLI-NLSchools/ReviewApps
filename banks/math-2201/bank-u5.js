@@ -233,7 +233,7 @@ E("u5-histogram-read",5,["8.7"],1,"var",varset([
   var ans=fs[2]+fs[3];
   var rows=labels.map(function(l,i){return "<tr><td>"+l+"</td><td>\\("+fs[i]+"\\)</td></tr>";}).join("");
   var q=numq("A histogram is built from this table of daily high temperatures recorded over "+sum(fs)+" days:<table><tr><th>Temperature (\u00B0C)</th><th>Frequency</th></tr>"+rows+"</table>On how many days was the high temperature <b>\\(20^\\circ \\text{C}\\) or more</b>?",
-    ans,0.001,"Add the frequencies for \\(20\\text{-}29\\) and \\(30\\text{-}39\\): <b>\\("+fs[2]+" + "+fs[3]+" = "+ans+"\\)</b> days.",{fs:fs});
+    ans,0.001,"Add the frequencies for \\(20\\text{-}29\\) and \\(30\\text{-}39\\): <b>\\("+fs[2]+" + "+fs[3]+" = "+ans+"\\)</b> days.",{fs:fs,shape:"table"});
   q.figure=barsSVG([{label:"0-9",f:fs[0]},{label:"10-19",f:fs[1]},{label:"20-29",f:fs[2]},{label:"30-39",f:fs[3]}],{touch:true,yLab:"Frequency",aria:"Histogram of daily high temperatures"});
   return q;
 },
@@ -241,7 +241,7 @@ E("u5-histogram-read",5,["8.7"],1,"var",varset([
   var fs=[ri(2,7),ri(8,13),ri(5,10),ri(1,5)];
   var ans=fs[2]+fs[3];
   var q=numq("The histogram shows daily high temperatures recorded over "+sum(fs)+" days. On how many days was the high temperature <b>\\(20^\\circ \\text{C}\\) or more</b>?",
-    ans,0.001,"Read the bar heights off the frequency axis: the \\(20\\text{-}29\\) bar reaches \\("+fs[2]+"\\) and the \\(30\\text{-}39\\) bar reaches \\("+fs[3]+"\\). Add them: <b>\\("+fs[2]+" + "+fs[3]+" = "+ans+"\\)</b> days.",{fs:fs});
+    ans,0.001,"Read the bar heights off the frequency axis: the \\(20\\text{-}29\\) bar reaches \\("+fs[2]+"\\) and the \\(30\\text{-}39\\) bar reaches \\("+fs[3]+"\\). Add them: <b>\\("+fs[2]+" + "+fs[3]+" = "+ans+"\\)</b> days.",{fs:fs,shape:"histogram"});
   q.figure=barsSVG([{label:"0-9",f:fs[0]},{label:"10-19",f:fs[1]},{label:"20-29",f:fs[2]},{label:"30-39",f:fs[3]}],{touch:true,yLab:"Frequency",aria:"Histogram of daily high temperatures"});
   return q;
 }
@@ -1434,7 +1434,7 @@ E("u5-sd-transform",5,["8.8"],2,"gen",function(){
       key,
       distractors,
       "Adding a constant \\("+(c)+"\\) to every value shifts the mean by \\("+(c)+"\\) without changing how spread out the values are around the mean, so the standard deviation remains \\("+(sd)+"\\). <b>"+(key)+"</b>",
-      {mode:mode,sd:sd,c:c,key:key}
+      {mode:mode,shape:["add a constant","multiply"][mode],sd:sd,c:c,key:key}
     );
   } else {
     var k = ri(2, 5);
@@ -1449,7 +1449,7 @@ E("u5-sd-transform",5,["8.8"],2,"gen",function(){
       key,
       distractors,
       "Multiplying every value in a data set by a positive constant \\("+(k)+"\\) multiplies the standard deviation by \\("+(k)+"\\): \\("+(sd)+" \\times "+(k)+" = "+(sd * k)+"\\). <b>"+(key)+"</b>",
-      {mode:mode,sd:sd,k:k,key:key}
+      {mode:mode,shape:["add a constant","multiply"][mode],sd:sd,k:k,key:key}
     );
   }
 });

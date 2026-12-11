@@ -617,19 +617,19 @@ E("u3-missing-dimension", 3, ["2.4","3.32"], 2, "gen", function(){
     var _bo0=balOpts({t:fmt(wv), fb:"Yes: rearrange the area formula and divide the area by the length."}, [{t:fmt(A-lv), fb:"That subtracts the length from the area. Rearranging area means dividing."},
        {t:fmt(A+lv), fb:"That adds the length to the area. Rearranging area means dividing."},
        {t:fmt(A/lv*2), fb:"That doubles the correct division. Area divided by length gives the width directly."}]); var q=mcq("A rectangular mat has area "+fmt(A)+" \\(\\text{m}^2\\) and length "+lv+" m. What is its width, in metres?", _bo0[0], _bo0[1],
-      "Rearrange \\(A = lw\\) to solve for the width. \\[ \\begin{aligned} w &= A \\div l \\\\ &= "+fmt(A)+" \\div "+lv+" \\\\ &= "+fmt(wv)+"\\ \\text{m} \\end{aligned} \\] The answer is <b>"+fmt(wv)+" metres</b>.", {mode:mode}); q.figure=m12RectAreaSVG(lv,wv,lv+" m","?","A = "+fmt(A)+" m\u00B2"); return q; }
+      "Rearrange \\(A = lw\\) to solve for the width. \\[ \\begin{aligned} w &= A \\div l \\\\ &= "+fmt(A)+" \\div "+lv+" \\\\ &= "+fmt(wv)+"\\ \\text{m} \\end{aligned} \\] The answer is <b>"+fmt(wv)+" metres</b>.", {mode:mode, shape:"mode-"+(mode)}); q.figure=m12RectAreaSVG(lv,wv,lv+" m","?","A = "+fmt(A)+" m\u00B2"); return q; }
   if(mode==="tri"){ var bv=0, hv=0, A2=0, g6=0;
     do { bv=2*ri(2,8); hv=ri(3,11); A2=bv*hv/2; g6++; } while(g6<80 && !u3UniqText([fmt(hv),fmt(A2/bv),fmt(A2-bv),fmt(hv*2)]));
     var _bo1=balOpts({t:fmt(hv), fb:"Yes: double the area, then divide by the base."}, [{t:fmt(A2/bv), fb:"That forgets the half in the triangle formula. The area must be doubled first."},
        {t:fmt(A2-bv), fb:"That subtracts the base from the area. The formula is rearranged with division."},
        {t:fmt(A2*2/bv*2), fb:"That doubles one step too many. Double the area once, then divide by the base."}]); var q=mcq("A triangular banner has area "+fmt(A2)+" \\(\\text{cm}^2\\) and base "+bv+" cm. What is its height, in centimetres?", _bo1[0], _bo1[1],
-      "Rearrange \\(A = \\tfrac{1}{2}bh\\) to solve for the height. \\[ \\begin{aligned} h &= 2A \\div b \\\\ &= "+fmt(2*A2)+" \\div "+bv+" \\\\ &= "+fmt(hv)+"\\ \\text{cm} \\end{aligned} \\] The answer is <b>"+fmt(hv)+" centimetres</b>.", {mode:mode}); q.figure=m12TriAreaSVG(bv,hv,bv+" cm","?"); return q; }
+      "Rearrange \\(A = \\tfrac{1}{2}bh\\) to solve for the height. \\[ \\begin{aligned} h &= 2A \\div b \\\\ &= "+fmt(2*A2)+" \\div "+bv+" \\\\ &= "+fmt(hv)+"\\ \\text{cm} \\end{aligned} \\] The answer is <b>"+fmt(hv)+" centimetres</b>.", {mode:mode, shape:"mode-"+(mode)}); q.figure=m12TriAreaSVG(bv,hv,bv+" cm","?"); return q; }
   var bp=0, hp=0, A3=0, g7=0;
   do { bp=ri(3,12); hp=ri(3,11); A3=bp*hp; g7++; } while(g7<80 && !u3UniqText([fmt(hp),fmt(A3-bp),fmt(A3/bp/2),fmt(A3+bp)]));
   var _bo2=balOpts({t:fmt(hp), fb:"Yes: rearrange the area formula and divide the area by the base."}, [{t:fmt(A3-bp), fb:"That subtracts the base from the area. Rearranging area means dividing."},
      {t:fmt(A3/bp/2), fb:"That halves the correct division. A parallelogram has no half in its formula; that belongs to triangles."},
      {t:fmt(A3+bp), fb:"That adds the base to the area. Rearranging area means dividing."}]); var q=mcq("A parallelogram shaped tile pattern has area "+fmt(A3)+" \\(\\text{cm}^2\\) and base "+bp+" cm. What is its vertical height, in centimetres?", _bo2[0], _bo2[1],
-    "Rearrange \\(A = bh\\) to solve for the height. \\[ \\begin{aligned} h &= A \\div b \\\\ &= "+fmt(A3)+" \\div "+bp+" \\\\ &= "+fmt(hp)+"\\ \\text{cm} \\end{aligned} \\] The answer is <b>"+fmt(hp)+" centimetres</b>.", {mode:mode}); q.figure=m12ParaAreaSVG(bp,hp,bp+" cm","?",null); return q;
+    "Rearrange \\(A = bh\\) to solve for the height. \\[ \\begin{aligned} h &= A \\div b \\\\ &= "+fmt(A3)+" \\div "+bp+" \\\\ &= "+fmt(hp)+"\\ \\text{cm} \\end{aligned} \\] The answer is <b>"+fmt(hp)+" centimetres</b>.", {mode:mode, shape:"mode-"+(mode)}); q.figure=m12ParaAreaSVG(bp,hp,bp+" cm","?",null); return q;
 }, ["Work the area formula backwards from the area you are given.", "Write the formula, put in the known values, then solve for the missing one."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 1. Design in name only: the fixed side and the target area determine the other side by one division.

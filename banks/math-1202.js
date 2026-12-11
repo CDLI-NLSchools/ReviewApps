@@ -590,7 +590,7 @@ E("u1-promo-compare", 1, ["1.2"], 2, "gen", function(){
        {t:"Both signs give the same price per kilogram", fb:"Per kilogram, the prices are "+u1Dol(u1R2(perKgA))+" and "+u1Dol(perKgB)+", which differ."},
        {t:"The per 100 g sign always gives the lower price", fb:"A smaller pricing unit only looks smaller: convert it before deciding. Here per kilogram it is "+u1Dol(u1R2(perKgA))+"."}],
       "\\[ \\begin{aligned} \\text{Sign 1 per kilogram} &= "+u1DolM(a100)+" \\times 10 \\\\ &= "+u1DolM(u1R2(perKgA))+" \\end{aligned} \\] Compare "+u1Dol(u1R2(perKgA))+" per kilogram with "+u1Dol(perKgB)+" per kilogram. The answer is <b>"+(aCheaper?"Sign 1":"Sign 2")+"</b>.",
-      {mode:1,a100:a100,perKgB:perKgB});
+      {mode:1, shape:"mode-"+(1),a100:a100,perKgB:perKgB});
   }
   if(mode===2){
     var items=["bottles of shampoo","cans of soup","pairs of work socks","boxes of tea","jars of jam","tubes of toothpaste"];
@@ -609,7 +609,7 @@ E("u1-promo-compare", 1, ["1.2"], 2, "gen", function(){
        {t:"Both offers cost the same in total", fb:"The totals differ: "+u1Dol(costA)+" at Store A and "+u1Dol(costB)+" at Store B."},
        {t:"The offer with a free item always costs less", fb:"A free item deal can still lose to a large percent off: compare the two totals, "+u1Dol(costA)+" and "+u1Dol(costB)+"."}],
       "\\[ \\begin{aligned} \\text{Store A} &= "+(need-freeN)+" \\times "+u1DolM(p)+" = "+u1DolM(costA)+" \\\\ \\text{Store B} &= "+need+" \\times "+u1DolM(p)+" \\times "+fmt(1-offB/100)+" = "+u1DolM(costB)+" \\end{aligned} \\] The answer is <b>"+(aWins2?"Store A":"Store B")+"</b>.",
-      {mode:2,dealA:dealA,offB:offB,p:p});
+      {mode:2, shape:"mode-"+(2),dealA:dealA,offB:offB,p:p});
   }
   var item3=pick(["winter jacket","pair of boots","backpack","electric kettle","tool set","hockey bag"]);
   var P=pick([60,80,90,100,120,150,180,200]); var dOff=pick([10,15,20,25,30]); var pOff=pick([10,15,20,25,30,35,40]);
@@ -623,7 +623,7 @@ E("u1-promo-compare", 1, ["1.2"], 2, "gen", function(){
      {t:"Both offers give the same final price", fb:"The final prices differ: "+u1Dol(finalD)+" versus "+u1Dol(finalP)+"."},
      {t:"The percent off offer always gives the lower price", fb:"Percent off depends on the starting price: here the two final prices are "+u1Dol(finalD)+" and "+u1Dol(finalP)+"."}],
     "\\[ \\begin{aligned} \\text{Dollars off} &= "+u1DolM(P)+" - "+u1DolM(dOff)+" = "+u1DolM(finalD)+" \\\\ \\text{Percent off} &= "+u1DolM(P)+" \\times "+fmt(1-pOff/100)+" = "+u1DolM(finalP)+" \\end{aligned} \\] The answer is <b>"+(dWins?"the dollars off offer":"the percent off offer")+"</b>.",
-    {mode:3,P:P,dOff:dOff,pOff:pOff});
+    {mode:3, shape:"mode-"+(3),P:P,dOff:dOff,pOff:pOff});
 }, ["Promotions only look simple: turn each offer into an actual cost for the same amount.", "Start by working out the full cost under the first offer."]);
 
 E("u1-percent-change", 1, ["1.4"], 2, "gen", function(){
@@ -650,7 +650,7 @@ E("u1-percent-change", 1, ["1.4"], 2, "gen", function(){
     var opts=ds.map(function(d){ return {t:fmt(d.v)+"%", fb:d.fb}; });
     var _bo0=balOpts({t:fmt(p)+"%", fb:"Yes: the change of "+cx.fmtC(diff)+" divided by the original "+cx.fmtC(O)+" gives "+fmt(p)+"%."}, opts); return mcq(cx.name+" changed from "+cx.fmtC(O)+" to "+cx.fmtC(N)+". What is the percent "+(inc?"increase":"decrease")+"?", _bo0[0], _bo0[1],
       "\\[ \\begin{aligned} \\text{Change} &= |"+fmtF(N,2)+" - "+fmtF(O,2)+"| = "+fmtF(diff,2)+" \\\\ \\text{Percent change} &= \\frac{"+fmtF(diff,2)+"}{"+fmtF(O,2)+"} \\times 100 = "+fmt(p)+"\\% \\end{aligned} \\] The answer is <b>"+fmt(p)+"% "+(inc?"increase":"decrease")+"</b>.",
-      {mode:1,O:O,N:N});
+      {mode:1, shape:"mode-"+(1),O:O,N:N});
   }
   var ans=N;
   var ds2=u1Pick3(ans,[
@@ -662,7 +662,7 @@ E("u1-percent-change", 1, ["1.4"], 2, "gen", function(){
   var opts2=ds2.map(function(d){ return {t:u1Dol(d.v), fb:d.fb}; });
   var _bo1=balOpts({t:u1Dol(ans), fb:"Yes: "+fmt(p)+"% of "+cx.fmtC(O)+" is "+cx.fmtC(diff)+", and the new amount follows from it."}, opts2); return mcq(cx.name+" was "+cx.fmtC(O)+". It then had a percent "+(inc?"increase":"decrease")+" of "+fmt(p)+"%. What is the new amount?", _bo1[0], _bo1[1],
     "\\[ \\begin{aligned} \\text{Change} &= "+fmt(p)+"\\% \\text{ of } "+fmtF(O,2)+" = "+fmtF(diff,2)+" \\\\ \\text{New amount} &= "+fmtF(O,2)+" "+(inc?"+":"-")+" "+fmtF(diff,2)+" = "+fmtF(ans,2)+" \\end{aligned} \\] The answer is <b>"+u1Dol(ans)+"</b>.",
-    {mode:2,O:O,p:p,inc:inc?1:0});
+    {mode:2, shape:"mode-"+(2),O:O,p:p,inc:inc?1:0});
 }, ["Percent change is always measured against the original amount.", "Start by finding the size of the change, then compare it with the original amount."]);
 
 E("u1-convert-rate", 1, ["1.6","1.5"], 2, "gen", function(){
@@ -687,7 +687,7 @@ E("u1-convert-rate", 1, ["1.6","1.5"], 2, "gen", function(){
     return mcq("A bank posts: selling rate 1 "+cu.code+" = "+fmtF(sell,2)+" CAD, purchasing rate 1 "+cu.code+" = "+fmtF(purch,2)+" CAD. Before a trip, a traveller exchanges "+u1Dol(amtCAD)+" for "+cu.name+". How much foreign currency does the traveller receive?",
       {t:fmtF(ansF,2)+" "+cu.code, fb:"Yes: buying foreign currency uses the selling rate, and Canadian dollars are divided by that rate."}, optsA,
       "\\[ \\begin{aligned} \\text{Foreign currency} &= \\frac{\\text{Canadian dollars}}{\\text{selling rate}} = \\frac{"+fmtF(amtCAD,2)+"}{"+fmtF(sell,2)+"} \\\\ &= "+fmtF(ansF,2)+" \\text{ "+cu.code+"} \\end{aligned} \\] The answer is <b>"+fmtF(ansF,2)+" "+cu.code+"</b>.",
-      {mode:1,cu:cu.code,sell:sell});
+      {mode:1, shape:"mode-"+(1),cu:cu.code,sell:sell});
   }
   var amtFor=pick([80,100,120,150,200,250,300,400,500,600]);
   var ansC=u1R2(amtFor*purch);
@@ -700,7 +700,7 @@ E("u1-convert-rate", 1, ["1.6","1.5"], 2, "gen", function(){
   return mcq("A bank posts: selling rate 1 "+cu.code+" = "+fmtF(sell,2)+" CAD, purchasing rate 1 "+cu.code+" = "+fmtF(purch,2)+" CAD. After a trip, a traveller exchanges "+fmt(amtFor)+" "+cu.code+" back into Canadian dollars. How much does the traveller receive?",
     {t:u1Dol(ansC), fb:"Yes: selling foreign currency back uses the purchasing rate, and the foreign amount is multiplied by that rate."}, optsB,
     "\\[ \\begin{aligned} \\text{Canadian dollars} &= \\text{foreign amount} \\times \\text{purchasing rate} \\\\ &= "+fmt(amtFor)+" \\times "+fmtF(purch,2)+" = "+fmtF(ansC,2)+" \\end{aligned} \\] The answer is <b>"+u1Dol(ansC)+"</b>.",
-    {mode:2,cu:cu.code,purch:purch});
+    {mode:2, shape:"mode-"+(2),cu:cu.code,purch:purch});
 }, ["Decide which rate applies first, then decide whether to multiply or divide.", "Start by asking whether the bank is selling foreign currency or purchasing it in this exchange."]);
 
 E("u1-systems-origins", 1, ["3.1","3.8","3.9"], 2, "var", varset([
@@ -794,7 +794,7 @@ E("u1-temp-convert", 1, ["3.6","3.13"], 2, "gen", function(){
         {v:2*C+30, fb:"That is a rough doubling estimate, not the conversion formula result."}
       ])); var q=mcq("The temperature outside is "+C+" degrees Celsius. Convert this temperature to degrees Fahrenheit.", _bo0[0], _bo0[1],
       "\\[ \\begin{aligned} F &= \\frac{9}{5}C + 32 \\\\ &= \\frac{9}{5}("+C+") + 32 \\\\ &= "+fmt(F)+" \\end{aligned} \\] The answer is <b>"+fmt(F)+" degrees Fahrenheit</b>.",
-      {dir:"CtoF",C:C});
+      {dir:"CtoF", shape:"dir-"+("CtoF"),C:C});
     q.figure=u1Thermo(C,true);
     return q;
   }
@@ -806,7 +806,7 @@ E("u1-temp-convert", 1, ["3.6","3.13"], 2, "gen", function(){
       {v:r1((F2-30)/2), fb:"That is a rough halving estimate, not the conversion formula result."}
     ])); var q2=mcq("A weather report from the United States gives a temperature of "+F2+" degrees Fahrenheit. Convert this temperature to degrees Celsius, to one decimal place.", _bo1[0], _bo1[1],
     "\\[ \\begin{aligned} C &= \\frac{5}{9}(F - 32) \\\\ &= \\frac{5}{9}("+F2+" - 32) \\\\ &= "+fmt(C2)+" \\end{aligned} \\] The answer is <b>"+fmt(C2)+" degrees Celsius</b>.",
-    {dir:"FtoC",F:F2});
+    {dir:"FtoC", shape:"dir-"+("FtoC"),F:F2});
   q2.figure=u1Thermo(F2,false);
   return q2;
 }, ["Use the temperature formula for the direction asked, in the right order of steps.", "Start by writing the formula, then substitute the given temperature."]);
@@ -961,14 +961,14 @@ E("u1-cr-currency-convert", 1, ["1.6","1.7"], 2, "gen", function(){
     return numq("The exchange rate is 1 "+cu.code+" = "+fmtF(rate,2)+" CAD. A traveller exchanges "+u1Dol(amtCAD)+" for "+cu.name+". How many "+cu.code+" does the traveller receive? Give the answer to the nearest cent of the foreign currency. Show your work using proportional reasoning.",
       ans, 0.02,
       "\\[ \\begin{aligned} \\frac{\\text{foreign}}{\\text{Canadian}} &= \\frac{1}{"+fmtF(rate,2)+"} \\\\ \\text{Foreign amount} &= \\frac{"+fmtF(amtCAD,2)+"}{"+fmtF(rate,2)+"} = "+fmtF(ans,2)+" \\end{aligned} \\] The answer is <b>"+fmtF(ans,2)+" "+cu.code+"</b>.",
-      {mode:1,cu:cu.code,rate:rate});
+      {mode:1, shape:"mode-"+(1),cu:cu.code,rate:rate});
   }
   var amtFor=pick([90,110,140,175,210,260,320,380,450,520,700]);
   var ans2=u1R2(amtFor*rate);
   return numq("The exchange rate is 1 "+cu.code+" = "+fmtF(rate,2)+" CAD. A traveller has "+fmt(amtFor)+" "+cu.code+" left after a trip and exchanges it back. How many Canadian dollars does the traveller receive? Show your work using proportional reasoning.",
     ans2, 0.02,
     "\\[ \\begin{aligned} \\frac{\\text{Canadian}}{\\text{foreign}} &= \\frac{"+fmtF(rate,2)+"}{1} \\\\ \\text{Canadian amount} &= "+fmt(amtFor)+" \\times "+fmtF(rate,2)+" = "+fmtF(ans2,2)+" \\end{aligned} \\] The answer is <b>"+u1Dol(ans2)+"</b>.",
-    {mode:2,cu:cu.code,rate:rate});
+    {mode:2, shape:"mode-"+(2),cu:cu.code,rate:rate});
 }, ["Set up a proportion with the exchange rate, keeping the units matched.", "Start by writing the rate as a fraction with the currency you want on top."]);
 
 E("u1-cr-estimate-total", 1, ["1.8"], 2, "gen", function(){
@@ -1187,7 +1187,7 @@ E("u1-cr-travel-proportion", 1, ["1.7"], 2, "gen", function(){
     return numq("At an exchange desk, "+u1Dol(baseCAD)+" buys "+fmtF(baseFor,2)+" "+cu.code+". Using proportional reasoning, how many Canadian dollars are needed to buy "+fmt(targetFor)+" "+cu.code+"? Show your work.",
       ans, 0.3,
       "\\[ \\begin{aligned} \\text{Rate} &= \\frac{"+fmtF(baseCAD,2)+"}{"+fmtF(baseFor,2)+"} = "+fmtF(rate,2)+" \\text{ CAD per "+cu.code+"} \\\\ \\text{Canadian dollars} &= "+fmt(targetFor)+" \\times "+fmtF(rate,2)+" = "+fmtF(ans,2)+" \\end{aligned} \\] The answer is <b>"+u1Dol(ans)+"</b>.",
-      {mode:1,cu:cu.code,rate:rate});
+      {mode:1, shape:"mode-"+(1),cu:cu.code,rate:rate});
   }
   var cu2=pick([{code:"USD", name:"US dollars"},{code:"EUR", name:"euros"}]);
   var rate2=pick([1.34,1.38,1.46,1.50,1.54]); var fee=pick([5,8,10,12,15]);
@@ -1195,7 +1195,7 @@ E("u1-cr-travel-proportion", 1, ["1.7"], 2, "gen", function(){
   return numq("The exchange rate is 1 "+cu2.code+" = "+fmtF(rate2,2)+" CAD. A traveller exchanges "+u1Dol(amtCAD2)+", and the exchange desk first takes a flat service fee of "+u1Dol(fee)+" from the Canadian amount, then converts the rest. How many "+cu2.code+" does the traveller receive? Give the answer to two decimal places. Show your work.",
     ans2, 0.05,
     "\\[ \\begin{aligned} \\text{Amount converted} &= "+fmtF(amtCAD2,2)+" - "+fmtF(fee,2)+" = "+fmtF(net,2)+" \\\\ \\text{Foreign amount} &= \\frac{"+fmtF(net,2)+"}{"+fmtF(rate2,2)+"} = "+fmtF(ans2,2)+" \\end{aligned} \\] The answer is <b>"+fmtF(ans2,2)+" "+cu2.code+"</b>.",
-    {mode:2,cu:cu2.code,rate:rate2,fee:fee});
+    {mode:2, shape:"mode-"+(2),cu:cu2.code,rate:rate2,fee:fee});
 }, ["Break the problem into steps: handle any fee or given pair first, then use the proportion.", "Start by finding the rate or the amount that actually gets converted."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Total each way of reaching the needed amount (packs rounded up, times the price) and compare; the taught best-buy chain.
@@ -1691,7 +1691,7 @@ E("u2-error-formula", 2, ["2.5","3.23"], 2, "gen", function(){
       {t:"The student found area: perimeter adds the sides, giving "+right+" m", fb:"Correct: multiplication of length by width is area, and "+wrong+" sq m would also be far too large for this rectangle boundary."},
       [{t:"No error: multiplying length by width is how perimeter is found", fb:"Multiplying length by width gives area, not the distance around."},{t:"The error is only rounding: the correct perimeter is "+(wrong+2)+" m", fb:"The method itself is wrong, not the rounding: perimeter adds sides."},{t:"The student should have divided: the correct perimeter is "+fmt(Math.round(wrong/W*10)/10)+" m", fb:"Division does not give a boundary length here either."}],
       "Perimeter adds the sides, it does not multiply them, and a quick size check also rules out "+wrong+" m around this small rectangle. \\[ P = 2("+L+") + 2("+W+") = "+right+"\\ \\text{m} \\] The answer is <b>area was found instead of perimeter; correct perimeter "+right+" m</b>.",
-      {mode:mode, L:L, W:W});
+      {mode:mode, shape:"mode-"+(mode), L:L, W:W});
   }
   if(mode==="circ"){
     var r=pick([4,5,6,8,10]); var wrong=Math.round(Math.PI*r*10)/10, right=Math.round(2*Math.PI*r*10)/10;
@@ -1699,14 +1699,14 @@ E("u2-error-formula", 2, ["2.5","3.23"], 2, "gen", function(){
       {t:"The student used pi times radius: circumference is 2 pi r, giving about "+fmt(right,1)+" cm", fb:"Correct: the factor 2 is missing, and the result was also about half a sensible circumference."},
       [{t:"No error at all: pi times the radius is exactly how circumference is found", fb:"That formula gives only half the circumference: the full formula is 2 pi r."},{t:"The error is using pi at all: the correct circumference is the diameter, "+(2*r)+" cm", fb:"That is the diameter, not the distance around the circle."},{t:"The student should have squared the radius: the correct value is about "+fmt(Math.round(Math.PI*r*r*10)/10,1)+" cm", fb:"Squaring the radius belongs to the area formula, not circumference."}],
       "The circumference formula needs the factor 2. \\[ C = 2\\pi("+r+") \\approx "+fmt(right,1)+"\\ \\text{cm} \\] The answer is <b>missing factor 2; correct circumference about "+fmt(right,1)+" cm</b>.",
-      {mode:mode, r:r});
+      {mode:mode, shape:"mode-"+(mode), r:r});
   }
   var L=ri(20,50), W=ri(15,40), H=ri(10,30); var wrongP=L*W*H, rightS=L+W+H;
   return mcq("A student finds the shipping size of a parcel "+L+" cm by "+W+" cm by "+H+" cm by multiplying all three measures, getting "+wrongP+" cm. What is the error, and what is the correct shipping size?",
     {t:"The student found volume: shipping size adds the measures, giving "+rightS+" cm", fb:"Correct: L + W + H is a sum, and "+wrongP+" cm is wildly unreasonable as a parcel size sum."},
     [{t:"No error: shipping size is found by multiplying the three measures", fb:"Multiplying gives volume in cubic units, not the shipping size sum."},{t:"The error is in the units only: the correct shipping size is "+wrongP+" m", fb:"Changing units does not fix the operation: the rule adds the three measures."},{t:"The student should have averaged the measures: the correct size is "+fmt(Math.round(rightS/3*10)/10)+" cm", fb:"Averaging divides the sum by 3, which the shipping rule does not do."}],
     "Shipping size is the sum L + W + H. \\[ "+L+" + "+W+" + "+H+" = "+rightS+"\\ \\text{cm} \\] The answer is <b>volume was found instead of the size sum; correct size "+rightS+" cm</b>.",
-    {mode:mode, L:L, W:W, H:H});
+    {mode:mode, shape:"mode-"+(mode), L:L, W:W, H:H});
 }, ["Compare the student method with the correct formula for that measure.", "Name the wrong operation first, then redo the calculation with the right formula."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Perimeter with the gate opening removed: 2L + 2W less the gate; the taught two-step, despite the create name.
@@ -2386,19 +2386,19 @@ E("u3-missing-dimension", 3, ["2.4","3.32"], 2, "gen", function(){
     var _bo0=balOpts({t:fmt(wv), fb:"Yes: rearrange the area formula and divide the area by the length."}, [{t:fmt(A-lv), fb:"That subtracts the length from the area. Rearranging area means dividing."},
        {t:fmt(A+lv), fb:"That adds the length to the area. Rearranging area means dividing."},
        {t:fmt(A/lv*2), fb:"That doubles the correct division. Area divided by length gives the width directly."}]); var q=mcq("A rectangular mat has area "+fmt(A)+" \\(\\text{m}^2\\) and length "+lv+" m. What is its width, in metres?", _bo0[0], _bo0[1],
-      "Rearrange \\(A = lw\\) to solve for the width. \\[ \\begin{aligned} w &= A \\div l \\\\ &= "+fmt(A)+" \\div "+lv+" \\\\ &= "+fmt(wv)+"\\ \\text{m} \\end{aligned} \\] The answer is <b>"+fmt(wv)+" metres</b>.", {mode:mode}); q.figure=m12RectAreaSVG(lv,wv,lv+" m","?","A = "+fmt(A)+" m\u00B2"); return q; }
+      "Rearrange \\(A = lw\\) to solve for the width. \\[ \\begin{aligned} w &= A \\div l \\\\ &= "+fmt(A)+" \\div "+lv+" \\\\ &= "+fmt(wv)+"\\ \\text{m} \\end{aligned} \\] The answer is <b>"+fmt(wv)+" metres</b>.", {mode:mode, shape:"mode-"+(mode)}); q.figure=m12RectAreaSVG(lv,wv,lv+" m","?","A = "+fmt(A)+" m\u00B2"); return q; }
   if(mode==="tri"){ var bv=0, hv=0, A2=0, g6=0;
     do { bv=2*ri(2,8); hv=ri(3,11); A2=bv*hv/2; g6++; } while(g6<80 && !u3UniqText([fmt(hv),fmt(A2/bv),fmt(A2-bv),fmt(hv*2)]));
     var _bo1=balOpts({t:fmt(hv), fb:"Yes: double the area, then divide by the base."}, [{t:fmt(A2/bv), fb:"That forgets the half in the triangle formula. The area must be doubled first."},
        {t:fmt(A2-bv), fb:"That subtracts the base from the area. The formula is rearranged with division."},
        {t:fmt(A2*2/bv*2), fb:"That doubles one step too many. Double the area once, then divide by the base."}]); var q=mcq("A triangular banner has area "+fmt(A2)+" \\(\\text{cm}^2\\) and base "+bv+" cm. What is its height, in centimetres?", _bo1[0], _bo1[1],
-      "Rearrange \\(A = \\tfrac{1}{2}bh\\) to solve for the height. \\[ \\begin{aligned} h &= 2A \\div b \\\\ &= "+fmt(2*A2)+" \\div "+bv+" \\\\ &= "+fmt(hv)+"\\ \\text{cm} \\end{aligned} \\] The answer is <b>"+fmt(hv)+" centimetres</b>.", {mode:mode}); q.figure=m12TriAreaSVG(bv,hv,bv+" cm","?"); return q; }
+      "Rearrange \\(A = \\tfrac{1}{2}bh\\) to solve for the height. \\[ \\begin{aligned} h &= 2A \\div b \\\\ &= "+fmt(2*A2)+" \\div "+bv+" \\\\ &= "+fmt(hv)+"\\ \\text{cm} \\end{aligned} \\] The answer is <b>"+fmt(hv)+" centimetres</b>.", {mode:mode, shape:"mode-"+(mode)}); q.figure=m12TriAreaSVG(bv,hv,bv+" cm","?"); return q; }
   var bp=0, hp=0, A3=0, g7=0;
   do { bp=ri(3,12); hp=ri(3,11); A3=bp*hp; g7++; } while(g7<80 && !u3UniqText([fmt(hp),fmt(A3-bp),fmt(A3/bp/2),fmt(A3+bp)]));
   var _bo2=balOpts({t:fmt(hp), fb:"Yes: rearrange the area formula and divide the area by the base."}, [{t:fmt(A3-bp), fb:"That subtracts the base from the area. Rearranging area means dividing."},
      {t:fmt(A3/bp/2), fb:"That halves the correct division. A parallelogram has no half in its formula; that belongs to triangles."},
      {t:fmt(A3+bp), fb:"That adds the base to the area. Rearranging area means dividing."}]); var q=mcq("A parallelogram shaped tile pattern has area "+fmt(A3)+" \\(\\text{cm}^2\\) and base "+bp+" cm. What is its vertical height, in centimetres?", _bo2[0], _bo2[1],
-    "Rearrange \\(A = bh\\) to solve for the height. \\[ \\begin{aligned} h &= A \\div b \\\\ &= "+fmt(A3)+" \\div "+bp+" \\\\ &= "+fmt(hp)+"\\ \\text{cm} \\end{aligned} \\] The answer is <b>"+fmt(hp)+" centimetres</b>.", {mode:mode}); q.figure=m12ParaAreaSVG(bp,hp,bp+" cm","?",null); return q;
+    "Rearrange \\(A = bh\\) to solve for the height. \\[ \\begin{aligned} h &= A \\div b \\\\ &= "+fmt(A3)+" \\div "+bp+" \\\\ &= "+fmt(hp)+"\\ \\text{cm} \\end{aligned} \\] The answer is <b>"+fmt(hp)+" centimetres</b>.", {mode:mode, shape:"mode-"+(mode)}); q.figure=m12ParaAreaSVG(bp,hp,bp+" cm","?",null); return q;
 }, ["Work the area formula backwards from the area you are given.", "Write the formula, put in the known values, then solve for the missing one."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 1. Design in name only: the fixed side and the target area determine the other side by one division.
@@ -2731,7 +2731,7 @@ E("u4-find-pay-error",4,["1.14"],2,"gen",function(){
   return mcq("A student works out a gross pay. The worker put in "+h+" hours at "+u4M(w)+" per hour, and the student wrote: "+h+" x "+fmtF(w,2)+" = "+fmtF(wrong,2)+". What is the correct gross pay?",
    {t:u4M(good),fb:"Yes: the student's multiplication was off. Hours times wage gives this total."},ds,
    "The setup is right; the multiplication is wrong. \\[ \\begin{aligned} \\text{Gross pay} &= "+h+" \\times "+fmtF(w,2)+" \\\\ &= "+fmtF(good,2)+" \\end{aligned} \\] The correct gross pay is <b>"+u4M(good)+"</b>.",
-   {mode:mode});
+   {mode:mode, shape:"mode-"+(mode)});
  }
  if(mode===2){
   var w2=ri(1500,2300)/100, R=ri(35,40), O=ri(3,8), reg=u4R(R*w2), good2=u4R(reg+O*1.5*w2), student=u4R((R+O)*w2);
@@ -2741,7 +2741,7 @@ E("u4-find-pay-error",4,["1.14"],2,"gen",function(){
   return mcq("A student works out a gross pay. The worker put in "+R+" regular hours and "+O+" overtime hours at "+u4M(w2)+" per hour, with overtime at time and a half. The student paid all "+(R+O)+" hours at the regular rate. What is the correct gross pay?",
    {t:u4M(good2),fb:"Yes: regular hours at the wage, overtime hours at 1.5 times the wage."},ds2,
    "The error is the overtime rate. Correct it and add the parts. \\[ \\begin{aligned} \\text{Regular pay} &= "+R+" \\times "+fmtF(w2,2)+" = "+fmtF(reg,2)+" \\\\ \\text{Overtime pay} &= "+O+" \\times 1.5 \\times "+fmtF(w2,2)+" = "+fmtF(u4R(O*1.5*w2),2)+" \\\\ \\text{Gross pay} &= "+fmtF(reg,2)+" + "+fmtF(u4R(O*1.5*w2),2)+" = "+fmtF(good2,2)+" \\end{aligned} \\] The correct gross pay is <b>"+u4M(good2)+"</b>.",
-   {mode:mode});
+   {mode:mode, shape:"mode-"+(mode)});
  }
  var w3=ri(1400,1900)/100, h3=ri(22,36), tp3=ri(50,180), wage3=u4R(h3*w3), good3=u4R(wage3+tp3);
  var ds3=u4Dist(good3,[{v:wage3,fb:"That repeats the student's error: the tips were left out of gross pay."},
@@ -2750,7 +2750,7 @@ E("u4-find-pay-error",4,["1.14"],2,"gen",function(){
  return mcq("A student works out a server's gross pay. The server worked "+h3+" hours at "+u4M(w3)+" per hour and earned "+u4M(tp3)+" in tips. The student's answer counted only the hourly wage. What is the correct gross pay?",
   {t:u4M(good3),fb:"Yes: gross pay includes both the wage and the tips."},ds3,
   "The error is the missing tips. Add them to the wage. \\[ \\begin{aligned} \\text{Wage} &= "+h3+" \\times "+fmtF(w3,2)+" = "+fmtF(wage3,2)+" \\\\ \\text{Gross pay} &= "+fmtF(wage3,2)+" + "+fmtF(tp3,2)+" = "+fmtF(good3,2)+" \\end{aligned} \\] The correct gross pay is <b>"+u4M(good3)+"</b>.",
-  {mode:mode});
+  {mode:mode, shape:"mode-"+(mode)});
 },["Compare the student's steps with what the pay should include, and find the step that went wrong.","Rebuild the pay from the stem: hours, rate, overtime or tips, whichever apply."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem states the student's error outright, so nothing has to be diagnosed; the graded work is total the deductions and subtract once.
@@ -2783,7 +2783,7 @@ E("u4-deduction-calc",4,["1.16"],2,"gen",function(){
  return mcq("A worker's gross pay for one pay period is "+u4M(G)+". "+stem+" What is the "+name+" deduction for this period?",
   {t:u4M(ded),fb:"Yes: apply the stated rate to the gross pay"+(mode===4?", and respect the stated maximum":"")+"."},ds,
   "A percent deduction is the rate times the gross pay. \\[ \\begin{aligned} \\text{"+name+" deduction} &= "+fmt(rate)+"\\% \\times "+fmtF(G,2)+" \\\\ &= "+fmtF(u4R(G*rate/100),2)+" \\end{aligned} \\]"+capNote+" The "+name+" deduction is <b>"+u4M(ded)+"</b>.",
-  {mode:mode,G:G,rate:rate});
+  {mode:mode, shape:"ded-"+((mode)===4?"capped":"plain"),G:G,rate:rate});
 },["Percent deduction means rate times gross pay. Watch for a stated maximum.","Start by writing the rate as a decimal or as a fraction of 100."]);
 
 E("u4-net-from-deductions",4,["1.17"],2,"gen",function(){
@@ -3405,7 +3405,7 @@ E("u5-trans-relationships", 5, ["3.39","3.41"], 2, "gen", function(){
     dis=u5DegOpts(numAns,[180-numAns, a===numAns? a+18:a, 90, numAns+22]);
     if(mode==="same") dis=u5DegOpts(numAns,[a, 90, numAns+20]);
   }
-  var q=mcq(prompt, {t:ans, fb:corrFb}, dis, sol, {mode:mode,a:a});
+  var q=mcq(prompt, {t:ans, fb:corrFb}, dis, sol, {mode:mode, shape:"mode-"+(mode),a:a});
   if(mode==="alt") q.figure=transversalSVG("TR", a+"\u00B0", "BL", "?", {angle:a, parallel:true});
   else if(mode==="vert") q.figure=u5VertSVG(a);
   else if(mode==="same") q.figure=transversalSVG("TR", a+"\u00B0", "BR", "?", {angle:a, parallel:true});
@@ -3617,17 +3617,17 @@ E("u5-context-angles", 5, ["3.49"], 2, "gen", function(){
   if(mode==="pizza"){
     var n=pick([4,5,6,8,9,10,12]); var ans=360/n;
     var _bo0=balOpts({t:ans+"°", fb:"Yes: the full turn of 360° is shared equally, and 360 divided by "+n+" is "+ans+"."}, u5DegOpts(ans,[180/n, 360/(n+1), 90])); var q=mcq("A round pizza "+ctx+" is cut into "+n+" equal slices from the centre. What is the angle at the centre of each slice?", _bo0[0], _bo0[1],
-      "\\[ \\begin{aligned} \\text{slice angle} &= \\frac{360^\\circ}{"+n+"} \\\\ &= "+ans+"^\\circ \\end{aligned} \\] The answer is <b>"+ans+"°</b>.", {mode:mode,n:n}); q.figure=u5PizzaSVG(n); return q;
+      "\\[ \\begin{aligned} \\text{slice angle} &= \\frac{360^\\circ}{"+n+"} \\\\ &= "+ans+"^\\circ \\end{aligned} \\] The answer is <b>"+ans+"°</b>.", {mode:mode, shape:"ca-"+((mode)==="around"?"around":"equal-parts"),n:n}); q.figure=u5PizzaSVG(n); return q;
   }
   if(mode==="clock"){
     var k=pick([2,3,4,5]); var ans=30*k;
     var _bo1=balOpts({t:ans+"°", fb:"Yes: each hour gap is 30°, and "+k+" gaps give "+k+" times 30, which is "+ans+"."}, u5DegOpts(ans,[30*(k+1), 30*(k-1), 360/k])); var q=mcq("On a clock, neighbouring hour marks are equally spaced around the centre. What is the angle at the centre between the mark for 12 and the mark for "+k+"?", _bo1[0], _bo1[1],
-      "One hour gap is \\(360^\\circ \\div 12 = 30^\\circ\\). \\[ "+k+" \\times 30^\\circ = "+ans+"^\\circ \\] The answer is <b>"+ans+"°</b>.", {mode:mode,k:k}); q.figure=u5ClockSVG(k); return q;
+      "One hour gap is \\(360^\\circ \\div 12 = 30^\\circ\\). \\[ "+k+" \\times 30^\\circ = "+ans+"^\\circ \\] The answer is <b>"+ans+"°</b>.", {mode:mode, shape:"ca-"+((mode)==="around"?"around":"equal-parts"),k:k}); q.figure=u5ClockSVG(k); return q;
   }
   var a=pick([70,85,95,110,125]), b=pick([60,75,90,105]);
   var ans=360-a-b;
   var _bo2=balOpts({t:ans+"°", fb:"Yes: angles around a point add to 360°, and 360 - "+a+" - "+b+" = "+ans+"."}, u5DegOpts(ans,[180-a, 360-a, a+b])); var q=mcq("A rotating garden sprinkler "+ctx+" sweeps a full turn. Two marked stops split the turn into angles of \\("+a+"^\\circ\\) and \\("+b+"^\\circ\\) plus one unmarked sweep. What is the angle of the unmarked sweep?", _bo2[0], _bo2[1],
-    "Angles around a point add to \\(360^\\circ\\). \\[ \\begin{aligned} \\text{unmarked} &= 360^\\circ - "+a+"^\\circ - "+b+"^\\circ \\\\ &= "+ans+"^\\circ \\end{aligned} \\] The answer is <b>"+ans+"°</b>.", {mode:mode,a:a,b:b}); q.figure=u5AroundSVG([a,b,ans],[a+"\u00B0",b+"\u00B0","?"]); return q;
+    "Angles around a point add to \\(360^\\circ\\). \\[ \\begin{aligned} \\text{unmarked} &= 360^\\circ - "+a+"^\\circ - "+b+"^\\circ \\\\ &= "+ans+"^\\circ \\end{aligned} \\] The answer is <b>"+ans+"°</b>.", {mode:mode, shape:"ca-"+((mode)==="around"?"around":"equal-parts"),a:a,b:b}); q.figure=u5AroundSVG([a,b,ans],[a+"\u00B0",b+"\u00B0","?"]); return q;
 }, ["Decide which total the angles share: a full turn, or a count of equal gaps.", "Use the total and share or subtract as the situation describes."]);
 
 E("u5-adjacent-describe", 5, ["3.37","3.36"], 2, "gen", function(){
@@ -3660,7 +3660,7 @@ E("u5-trans-algebra", 5, ["3.40","3.38"], 2, "gen", function(){
   var q=mcq("Two parallel lines are cut by a transversal. The marked angles are "+pairName+". One angle measures \\("+givenExpr+"\\) and the other measures \\("+askedExpr+"\\). What is the measure of the angle marked \\("+askedExpr+"\\)?",
     {t:B+"°", fb:"Yes: solving gives x = "+x0+", and substituting back gives "+B+"°."},
     u5DegOpts(B,pool),
-    (supp?("Same side interior angles add to \\(180^\\circ\\): \\[ \\begin{aligned} "+aC+"x + "+bC+"x + "+c+" &= 180 \\\\ "+(aC+bC)+"x &= "+(180-c)+" \\\\ x &= "+x0+" \\end{aligned} \\]"):("Alternate interior angles are equal: \\[ \\begin{aligned} "+aC+"x &= "+bC+"x + "+c+" \\\\ "+(aC-bC)+"x &= "+c+" \\\\ x &= "+x0+" \\end{aligned} \\]"))+" Substituting back, the asked angle is \\("+bC+"("+x0+") + "+c+" = "+B+"^\\circ\\). The answer is <b>"+B+"°</b>.", {x0:x0,B:B,supp:supp});
+    (supp?("Same side interior angles add to \\(180^\\circ\\): \\[ \\begin{aligned} "+aC+"x + "+bC+"x + "+c+" &= 180 \\\\ "+(aC+bC)+"x &= "+(180-c)+" \\\\ x &= "+x0+" \\end{aligned} \\]"):("Alternate interior angles are equal: \\[ \\begin{aligned} "+aC+"x &= "+bC+"x + "+c+" \\\\ "+(aC-bC)+"x &= "+c+" \\\\ x &= "+x0+" \\end{aligned} \\]"))+" Substituting back, the asked angle is \\("+bC+"("+x0+") + "+c+" = "+B+"^\\circ\\). The answer is <b>"+B+"°</b>.", {x0:x0,B:B,supp:supp, shape:"ta-"+((supp)?"supplementary":"equal")});
   q.figure=transversalSVG(gPos,givenExpr,kPos,askedExpr,{angle:A, parallel:true}); return q;
 }, ["Name the pair from the diagram: the name tells you whether to set the expressions equal or add them to 180.", "Solve for x first, then substitute back into the asked expression."]);
 
@@ -4135,7 +4135,7 @@ E("u6-corner-square", 6, ["3.58","3.57"], 2, "gen", function(){
     var q=mcq(ctx+" by marking "+m1+" "+unit+" along one side and "+m2+" "+unit+" along the other side from the corner. For the corner to be square, what should the distance between the two marks be, in "+(unit==="cm"?"centimetres":"inches")+"?",
       pair[0], pair[1],
       "The marks follow 3:4:5 with each part equal to "+u+" "+unit+". \\[ \\begin{aligned} \\text{diagonal} &= 5 \\times "+u+" = "+diag+" \\end{aligned} \\] Checking with the theorem: \\("+m1+"^2 + "+m2+"^2 = "+(m1*m1+m2*m2)+" = "+diag+"^2\\). The answer is <b>"+diag+" "+unit+"</b>.",
-      {m1:m1,m2:m2,mode:"expect"});
+      {m1:m1,m2:m2,mode:"expect", shape:"mode-"+("expect")});
     q.figure=u6CornerSVG(m1,m2,"?",fmt(m1)+" "+unit,fmt(m2)+" "+unit);
     return q;
   }
@@ -4151,7 +4151,7 @@ E("u6-corner-square", 6, ["3.58","3.57"], 2, "gen", function(){
   var q2=mcq(ctx+". Marks are made "+m1+" "+unit+" along one side and "+m2+" "+unit+" along the other side from the corner, and the distance between the marks measures "+measured+" "+unit+". What does the 3:4:5 check conclude?",
     correct, distractors,
     "Each part is "+u+" "+unit+", so a square corner needs \\(5 \\times "+u+" = "+diag+"\\) "+unit+" between the marks. The measured distance is "+measured+" "+unit+", which differs. The answer is <b>the corner is not square</b>.",
-    {m1:m1,m2:m2,measured:measured,mode:"judge"});
+    {m1:m1,m2:m2,measured:measured,mode:"judge", shape:"mode-"+("judge")});
   q2.figure=u6CornerSVG(m1,m2,fmt(measured)+" "+unit,fmt(m1)+" "+unit,fmt(m2)+" "+unit);
   return q2;
 }, ["The corner check is the 3:4:5 pattern scaled to the job: marks of 3 parts and 4 parts need 5 parts between them.", "Start by finding the size of one part from either mark, then multiply by 5 for the diagonal."]);
@@ -4399,7 +4399,7 @@ E("u6-equivalent-forms", 6, ["2.6","2.4"], 2, "gen", function(){
     return mcq("A right triangle has legs \\(a\\) and \\(b\\) and hypotenuse \\(c\\). Which statement correctly gives forms that are equivalent to \\(a^2 + b^2 = c^2\\)?",
       correct, distractors,
       "Moving \\(a^2\\) across the equals sign gives \\(b^2 = c^2 - a^2\\), and moving \\(b^2\\) gives \\(a^2 = c^2 - b^2\\). Each move keeps the equation balanced, so the forms say the same thing. The answer is <b>the two subtraction forms</b>.",
-      {mode:"symbolic"});
+      {mode:"symbolic", shape:"mode-"+("symbolic")});
   }
   var target=b*b;
   var correct2={t:"\\("+target+"\\), from \\(c^2 - a^2 = "+c+"^2 - "+a+"^2\\)",
@@ -4411,7 +4411,7 @@ E("u6-equivalent-forms", 6, ["2.6","2.4"], 2, "gen", function(){
   return mcq("A right triangle has legs of "+a+" "+unit+" and "+b+" "+unit+" and a hypotenuse of "+c+" "+unit+". A student verifies the form \\(b^2 = c^2 - a^2\\). What value should the student get for \\(b^2\\)?",
     correct2, distractors2,
     "\\[ \\begin{aligned} b^2 &= c^2 - a^2 \\\\ &= "+c+"^2 - "+a+"^2 = "+(c*c)+" - "+(a*a)+" = "+target+" \\end{aligned} \\] This matches \\("+b+"^2 = "+target+"\\) from the standard form, which verifies the two forms agree. The answer is <b>"+target+"</b>.",
-    {a:a,b:b,c:c,mode:"numeric"});
+    {a:a,b:b,c:c,mode:"numeric", shape:"mode-"+("numeric")});
 }, ["Equivalent forms come from moving a squared term across the equals sign and changing its sign.", "Start from the standard form and move one leg squared to the hypotenuse side."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Diagonal by the theorem, then the edge sum less the diagonal; two taught steps.
@@ -5564,7 +5564,7 @@ E("u1-pk-ratio-problem",1,["1.5"], 2, "gen", function () {
     ];
     var prompt = pick(ctxs);
     var sol = "Each ratio part stands for the same scale amount: \\[ \\begin{aligned} \\text{scale} &= " + given + " \\div " + a + " = " + s + " \\\\ \\text{second amount} &= " + b + " \\times " + s + " = " + ans + " \\end{aligned} \\] So the second amount is <b>" + ans + "</b>.";
-    return numq(prompt, ans, 0.01, sol, { mode: "ratio-scale", a: a, b: b });
+    return numq(prompt, ans, 0.01, sol, { mode: "ratio-scale", shape:"mode-"+("ratio-scale"), a: a, b: b });
   }
   var pairs2 = [[3, 2], [5, 3], [4, 3], [7, 5], [3, 5], [5, 2]];
   var pr2 = pick(pairs2), a2 = pr2[0], b2 = pr2[1], s2 = ri(2, 8), tot = (a2 + b2) * s2, ans2 = a2 * s2;
@@ -5575,7 +5575,7 @@ E("u1-pk-ratio-problem",1,["1.5"], 2, "gen", function () {
   ];
   var prompt2 = pick(ctxs2);
   var sol2 = "Add the ratio parts to find the value of one part, then take the first share: \\[ \\begin{aligned} \\text{one part} &= " + tot + " \\div " + (a2 + b2) + " = " + s2 + " \\\\ \\text{first share} &= " + a2 + " \\times " + s2 + " = " + ans2 + " \\end{aligned} \\] So the first share is <b>" + ans2 + "</b>.";
-  return numq(prompt2, ans2, 0.01, sol2, { mode: "ratio-share", a: a2, b: b2 });
+  return numq(prompt2, ans2, 0.01, sol2, { mode: "ratio-share", shape:"mode-"+("ratio-share"), a: a2, b: b2 });
 }, ["Work out the value of one ratio part first; every part in the ratio has that same value.", "First find the scale or the value of one part from the amount you are given."]);
 E("u1-pk-evaluate-power",1,["3.1"], 1, "gen", function () {
   var tuples = [];
@@ -5969,7 +5969,7 @@ E("u3-pk-area-circle",3,["3.31"], 2, "gen", function(){
       {t:fmtF(As,2)+" cm²", fb:"Yes: half of 3.14 x "+rs+"² is "+fmtF(As,2)+" cm²."},
       dsS,
       "\\[ \\begin{aligned} A &= "+FR("3.14 \\times "+rs+"^2","2")+" \\\\ &= "+fmtF(As,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(As,2)+" cm²</b>.",
-      {mode:"semi", r:rs});
+      {mode:"semi", shape:"ac-"+(("semi")==="semi"?"semicircle":"circle"), r:rs});
     qS.figure=circleSVG("r = "+rs+" cm","r");
     return qS;
   }
@@ -5986,7 +5986,7 @@ E("u3-pk-area-circle",3,["3.31"], 2, "gen", function(){
       {t:fmtF(A,2)+" cm²", fb:"Yes: A = 3.14 x "+r+"² = "+fmtF(A,2)+" cm²."},
       ds,
       "\\[ \\begin{aligned} A &= \\pi r^2 \\\\ &= 3.14 \\times "+r+"^2 \\\\ &= "+fmtF(A,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(A,2)+" cm²</b>.",
-      {mode:"r", r:r});
+      {mode:"r", shape:"ac-"+(("r")==="semi"?"semicircle":"circle"), r:r});
     q.figure=circleSVG("r = "+r+" cm","r");
     return q;
   }
@@ -6002,7 +6002,7 @@ E("u3-pk-area-circle",3,["3.31"], 2, "gen", function(){
     {t:fmtF(A2,2)+" cm²", fb:"Yes: radius is "+r2+" cm, and A = 3.14 x "+r2+"² = "+fmtF(A2,2)+" cm²."},
     ds2,
     "\\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r2+" \\\\ A &= \\pi r^2 = 3.14 \\times "+r2+"^2 \\\\ &= "+fmtF(A2,2)+" \\text{ cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(A2,2)+" cm²</b>.",
-    {mode:"d", d:d});
+    {mode:"d", shape:"ac-"+(("d")==="semi"?"semicircle":"circle"), d:d});
   q2.figure=circleSVG("d = "+d+" cm","d");
   return q2;
 }, ["Area of a circle is pi times the radius squared.", "Start by making sure you have the radius; halve the diameter if that is what is given."]);
@@ -6250,20 +6250,20 @@ E("u5-pk-bisector-reason",5,["3.44"],1,"gen",function(){
     var ds=u8numOpts(half,[A,half+4,Math.max(half-4,2)]).map(function(v){return {t:String(v),fb:"A bisector splits the angle into two equal parts, so divide the angle by 2."};});
     var q=mcq("An angle of "+A+" degrees is bisected. What is the measure of each resulting angle?",
       {t:String(half),fb:"Yes: "+A+" divided by 2 is "+half+"."},ds,
-      "The bisector makes two equal angles. \\[ \\begin{aligned} \\text{each angle} &= "+A+" \\div 2 \\\\ &= "+half+"^\\circ \\end{aligned} \\] Each angle is <b>"+half+" degrees</b>.",{mode:mode}); q.figure=figAngleBisectTotal(A+"°"); return q;
+      "The bisector makes two equal angles. \\[ \\begin{aligned} \\text{each angle} &= "+A+" \\div 2 \\\\ &= "+half+"^\\circ \\end{aligned} \\] Each angle is <b>"+half+" degrees</b>.",{mode:mode, shape:"br-"+((mode)==="anglehalf"?"angle":((mode)==="equidist"?"equidistant":"midpoint"))}); q.figure=figAngleBisectTotal(A+"°"); return q;
   }
   if(mode==="equidist"){var d=ri(3,15);
     var cand=u8numOpts(d,[d+2,2*d,Math.max(d-1,1)]);
     var ds2=cand.map(function(v){return {t:String(v),fb:"Points on a perpendicular bisector are the same distance from both endpoints of the segment."};});
     var q=mcq("Point P lies on the perpendicular bisector of segment AB. The distance from P to A is "+d+" cm. What is the distance from P to B?",
       {t:String(d),fb:"Yes: every point on the perpendicular bisector is equidistant from A and B."},ds2,
-      "A point on the perpendicular bisector is the same distance from both endpoints, so the distance from P to B equals the distance from P to A. The distance is <b>"+d+" cm</b>.",{mode:mode}); q.figure=figEqui(null,d+" cm"); return q;
+      "A point on the perpendicular bisector is the same distance from both endpoints, so the distance from P to B equals the distance from P to A. The distance is <b>"+d+" cm</b>.",{mode:mode, shape:"br-"+((mode)==="anglehalf"?"angle":((mode)==="equidist"?"equidistant":"midpoint"))}); q.figure=figEqui(null,d+" cm"); return q;
   }
   var L=ri(4,15)*2;var halfL=L/2;var obj=mode==="midpoint"?pick(["ribbon","board","garden hose","shelf board"]):pick(["rope","ribbon","skateboard ramp edge"]);
   var ds3=u8numOpts(halfL,[L,halfL+2,Math.max(halfL-2,1)]).map(function(v){return {t:String(v),fb:"The perpendicular bisector crosses at the midpoint, halfway along the segment."};});
   var q=mcq("A "+obj+" is "+L+" cm long. Its perpendicular bisector crosses it at M. How far is M from each end?",
     {t:String(halfL),fb:"Yes: the midpoint is halfway along, "+L+" divided by 2."},ds3,
-    "The bisector crosses at the midpoint. \\[ \\begin{aligned} \\text{distance} &= "+L+" \\div 2 \\\\ &= "+halfL+" \\text{ cm} \\end{aligned} \\] M is <b>"+halfL+" cm</b> from each end.",{mode:mode}); q.figure=figSegMid(L+" cm"); return q;
+    "The bisector crosses at the midpoint. \\[ \\begin{aligned} \\text{distance} &= "+L+" \\div 2 \\\\ &= "+halfL+" \\text{ cm} \\end{aligned} \\] M is <b>"+halfL+" cm</b> from each end.",{mode:mode, shape:"br-"+((mode)==="anglehalf"?"angle":((mode)==="equidist"?"equidistant":"midpoint"))}); q.figure=figSegMid(L+" cm"); return q;
 },["A bisector cuts into two equal parts: a segment at its midpoint, an angle into two equal angles.","Start by dividing the given length or angle by 2."]);
 E("u5-pk-parallel-perp",5,["3.35"],1,"gen",function(){
   var jx=pick([-1,0,0,1]),jy=pick([-1,0,1]);var askPara=Math.random()<0.5;var tmpl=ri(0,2);

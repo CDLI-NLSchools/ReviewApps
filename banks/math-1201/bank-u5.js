@@ -169,13 +169,13 @@ E("u5-slope-rise-run",5,["4.18"],1,"gen",function(){
     var x1=ri(0,5),y1=ri(0,10),dx=ri(2,8),dy=0;while(dy===0)dy=ri(-9,9);
     rise=dy;run=dx;
     desc="A line segment joins the points \\("+u5pt(x1,y1)+"\\) and \\("+u5pt(x1+dx,y1+dy)+"\\)";
-    var prm={mode:mode,x1:x1,y1:y1,x2:x1+dx,y2:y1+dy,ansN:u5red(rise,run)[0],ansD:u5red(rise,run)[1]};
+    var prm={mode:mode,shape:["rise and run","rise and run","two points"][mode-1],x1:x1,y1:y1,x2:x1+dx,y2:y1+dy,ansN:u5red(rise,run)[0],ansD:u5red(rise,run)[1]};
   }else{
     var R=ri(2,24),U=ri(2,24);
     if(mode===1){rise=R;desc="A line segment rises "+R+" units over a horizontal run of "+U+" units";}
     else{rise=-R;desc="A line segment falls "+R+" units over a horizontal run of "+U+" units";}
     run=U;
-    var prm={mode:mode,rise:rise,run:run,ansN:u5red(rise,run)[0],ansD:u5red(rise,run)[1]};
+    var prm={mode:mode,shape:["rise and run","rise and run","two points"][mode-1],rise:rise,run:run,ansN:u5red(rise,run)[0],ansD:u5red(rise,run)[1]};
   }
   var ar=u5red(rise,run),ansN=ar[0],ansD=ar[1];
   var key="\\("+u5fs(ansN,ansD)+"\\)";
@@ -397,14 +397,14 @@ E("u5-slope-context",5,["4.27"],2,"gen",function(){
     return numq("A new access ramp rises "+actual+" cm over a horizontal run of "+run+" cm. A building standard allows a slope of at most \\(1\\) unit of rise for every \\(12\\) units of run. By how many centimetres must the rise of this ramp be reduced so that it meets the standard exactly?",
       extra,0.001,
       "The greatest rise the standard allows for this run is found from the limiting slope: \\[ \\begin{aligned} \\text{allowed rise} &= \\frac{"+run+"}{12} \\\\ &= "+allowed+" \\end{aligned} \\] The ramp rises "+actual+" cm, which is over the limit, so it must come down by \\("+actual+" - "+allowed+" = "+extra+"\\). The rise must be reduced by <b>\\("+extra+"\\) cm</b>.",
-      {mode:mode,run:run,allowed:allowed,actual:actual,ans:extra});
+      {mode:mode,shape:["reduce the rise","extend the run","steeper slope","slope difference"][mode-1],run:run,allowed:allowed,actual:actual,ans:extra});
   }
   if(mode===2){
     var rise=pick([16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,48]),need=12*rise,short=pick([18,24,30,36,42,48,54,60,72,84,96]),run2=need-short;
     return numq("A garden ramp must rise "+rise+" cm. Its horizontal run is currently "+run2+" cm. A safety guide allows a slope of at most \\(1\\) unit of rise for every \\(12\\) units of run. By how many centimetres must the run be lengthened so that the ramp meets the guide exactly?",
       short,0.001,
       "The shortest run the guide allows for this rise is found from the limiting slope: \\[ \\begin{aligned} \\text{needed run} &= 12 \\times "+rise+" \\\\ &= "+need+" \\end{aligned} \\] The run is "+run2+" cm, which is too short, so it must be lengthened by \\("+need+" - "+run2+" = "+short+"\\). The run must be lengthened by <b>\\("+short+"\\) cm</b>.",
-      {mode:mode,rise:rise,need:need,run:run2,ans:short});
+      {mode:mode,shape:["reduce the rise","extend the run","steeper slope","slope difference"][mode-1],rise:rise,need:need,run:run2,ans:short});
   }
   if(mode===3){
     var r1=ri(2,14),r2=ri(2,14),t=0;while(r2===r1&&t<50){r2=ri(2,14);t++;}
@@ -412,13 +412,13 @@ E("u5-slope-context",5,["4.27"],2,"gen",function(){
     return numq("Two roofs each span a horizontal run of \\(20\\) m. One roof rises "+r1+" m over that run and the other rises "+r2+" m over that run. Which roof is steeper is decided by comparing slopes. What is the slope of the steeper roof?",
       ans,0.001,
       "With the same run, the roof with the greater rise has the greater slope. Compare the two slopes: \\[ \\begin{aligned} \\text{first slope} &= \\frac{"+r1+"}{20} = "+(r1/20)+" \\\\ \\text{second slope} &= \\frac{"+r2+"}{20} = "+(r2/20)+" \\end{aligned} \\] The steeper roof is the one rising "+big+" m. Its slope is <b>\\("+ans+"\\)</b>.",
-      {mode:mode,r1:r1,r2:r2,ans:ans});
+      {mode:mode,shape:["reduce the rise","extend the run","steeper slope","slope difference"][mode-1],r1:r1,r2:r2,ans:ans});
   }
   var a1=ri(2,12),gap=pick([3,6,9]),a2=a1+gap,ans2=gap/12;
   return numq("Two garden paths each cover a horizontal run of \\(12\\) m. One path climbs "+a1+" m over that run and the other climbs "+a2+" m over that run. By how much does the slope of the steeper path exceed the slope of the less steep path?",
     ans2,0.001,
     "Find each slope, then subtract: \\[ \\begin{aligned} \\text{steeper slope} &= \\frac{"+a2+"}{12} \\\\ \\text{less steep slope} &= \\frac{"+a1+"}{12} \\\\ \\text{difference} &= \\frac{"+a2+" - "+a1+"}{12} = "+ans2+" \\end{aligned} \\] The slope of the steeper path exceeds the other by <b>\\("+ans2+"\\)</b>.",
-    {mode:mode,r1:a1,r2:a2,ans:ans2});
+    {mode:mode,shape:["reduce the rise","extend the run","steeper slope","slope difference"][mode-1],r1:a1,r2:a2,ans:ans2});
 });
 
 /* ================= 11. match a relation to its graph (4.33, L2, mcq) ================= */
@@ -482,7 +482,7 @@ E("u5-graph-form",5,["4.35"],2,"gen",function(){
     return mcq("A linear relation is given in slope-intercept form as \\("+u5ybRaw(mN,mD,b)+"\\) (given in the form \\(y = mx + b\\)). Using the strategy for this form, the line is plotted from its intercept and slope. What is the x-intercept of its graph?",
       key,ds,
       "The x-intercept is where \\(y = 0\\). Set \\(y\\) to \\(0\\) and solve: \\[ \\begin{aligned} 0 &= "+u5coef(mN,mD,"x")+(b>0?" + "+b:b<0?" - "+(-b):"")+" \\\\ x &= "+xi+" \\end{aligned} \\] The x-intercept is <b>\\("+xi+"\\)</b>.",
-      {mode:mode,mN:mN,mD:mD,b:b,ansVal:xi});
+      {mode:mode,shape:["slope-intercept form","general form","slope-point form"][mode-1],mN:mN,mD:mD,b:b,ansVal:xi});
   }
   if(mode===2){
     var s2=u5pickSlope(),mN2=s2[0],mD2=s2[1],b2=ri(-9,9);
@@ -498,7 +498,7 @@ E("u5-graph-form",5,["4.35"],2,"gen",function(){
         "The y-intercept is where \\(x = 0\\). Setting \\(x = 0\\) leaves \\("+B+"y "+(C>0?"+ "+C:C<0?"- "+(-C):"")+" = 0\\), which gives \\(y = "+ansVal+"\\).":
         "The x-intercept is where \\(y = 0\\). Setting \\(y = 0\\) leaves \\("+A+"x "+(C>0?"+ "+C:C<0?"- "+(-C):"")+" = 0\\), which gives \\(x = "+ansVal+"\\).")+
       " The "+(targetY?"y-intercept":"x-intercept")+" is <b>\\("+ansVal+"\\)</b>.",
-      {mode:mode,A:A,B:B,C:C,targetY:targetY,ansVal:ansVal});
+      {mode:mode,shape:["slope-intercept form","general form","slope-point form"][mode-1],A:A,B:B,C:C,targetY:targetY,ansVal:ansVal});
   }
   var s3=u5pickSlope(),mN3=s3[0],mD3=s3[1];
   var x1=mD3*ri(-2,3),y1=ri(-8,10),b3=y1-(mN3*x1)/mD3;
@@ -509,7 +509,7 @@ E("u5-graph-form",5,["4.35"],2,"gen",function(){
   return mcq("A linear relation is given in slope-point form as \\("+lhs+" = "+rhs+"\\) (given in the form \\(y - y_1 = m(x - x_1)\\)). The line is plotted from the stated point and slope. What is the y-intercept of its graph?",
     key3,ds3,
     "The stated point is \\("+u5pt(x1,y1)+"\\) and the slope is \\("+u5fs(mN3,mD3)+"\\). Work back to where \\(x = 0\\): \\[ \\begin{aligned} b &= y_1 - m x_1 \\\\ &= "+y1+" - ("+u5fs(mN3,mD3)+")("+x1+") \\\\ &= "+b3+" \\end{aligned} \\] The y-intercept is <b>\\("+b3+"\\)</b>.",
-    {mode:mode,mN:mN3,mD:mD3,x1:x1,y1:y1,ansVal:b3});
+    {mode:mode,shape:["slope-intercept form","general form","slope-point form"][mode-1],mN:mN3,mD:mD3,x1:x1,y1:y1,ansVal:b3});
 });
 
 /* ================= 14. equation from contextual data, then use it (4.36, L2, num, CR 2) ================= */
@@ -569,7 +569,7 @@ E("u5-rewrite-form",5,["4.39"],2,"gen",function(){
     return mcq("Rewrite the relation \\("+u5genRaw(A,B,C)+"\\) (given in general form, \\(Ax + By + C = 0\\)) in slope-intercept form.",
       key,ds,
       "Isolate \\(y\\): move the \\(x\\) term and the constant across, then divide through by the coefficient of \\(y\\): \\[ \\begin{aligned} "+u5genRaw(A,B,C).replace(" = 0","")+" &= 0 \\\\ y &= "+u5coef(mN,mD,"x")+(b>0?" + "+b:b<0?" - "+(-b):"")+" \\end{aligned} \\] In slope-intercept form, the relation is <b>"+key+"</b>.",
-      {mode:mode,mN:mN,mD:mD,b:b,A:A,B:B,C:C,keyStr:key});
+      {mode:mode,shape:["general to slope-intercept","slope-intercept to general"][mode-1],mN:mN,mD:mD,b:b,A:A,B:B,C:C,keyStr:key});
   }
   var key2="\\("+u5genRaw(A,B,C)+"\\)";
   var alt1=u5genFromLine(-mN,mD,b),alt2=u5genFromLine(mN,mD,-b),alt3=u5genFromLine(mD,mN,b);
@@ -577,7 +577,7 @@ E("u5-rewrite-form",5,["4.39"],2,"gen",function(){
   return mcq("Rewrite the relation \\("+u5ybRaw(mN,mD,b)+"\\) (given in slope-intercept form, \\(y = mx + b\\)) in general form, with integer coefficients, a positive coefficient for \\(x\\), and the constant on the same side as the variable terms.",
     key2,ds2,
     "Move every term to one side and clear the fraction in the slope: \\[ \\begin{aligned} "+u5ybRaw(mN,mD,b)+" &\\;\\text{ rearranged} \\\\ "+u5genRaw(A,B,C)+" &\\;\\text{ in general form} \\end{aligned} \\] In general form, the relation is <b>"+key2+"</b>.",
-    {mode:mode,mN:mN,mD:mD,b:b,A:A,B:B,C:C,keyStr:key2});
+    {mode:mode,shape:["general to slope-intercept","slope-intercept to general"][mode-1],mN:mN,mD:mD,b:b,A:A,B:B,C:C,keyStr:key2});
 });
 
 /* ================= 17. equivalent relations (4.40, L2, mcq) ================= */
@@ -663,7 +663,7 @@ E("u5-eq-parallel-perp",5,["4.44"],2,"gen",function(){
   return mcq("What is the equation, in the form \\(y = mx + b\\), of the line through the point \\("+u5pt(x,y)+"\\) (coordinates given as \\((x, y)\\)) that is "+word+" to the line \\("+u5ybRaw(m1N,m1D,b1)+"\\)?",
     key,ds,
     slopeReason+" Then substitute the new slope and the given point to find the intercept: \\[ \\begin{aligned} "+y+" &= ("+u5fs(m2N,m2D)+")("+x+") + b \\\\ b &= "+b2+" \\end{aligned} \\] The equation is <b>"+key+"</b>.",
-    {mode:mode,m1N:m1N,m1D:m1D,b1:b1,m2N:m2N,m2D:m2D,x:x,y:y,b2:b2,keyStr:key});
+    {mode:mode,shape:["parallel","perpendicular"][mode-1],m1N:m1N,m1D:m1D,b1:b1,m2N:m2N,m2D:m2D,x:x,y:y,b2:b2,keyStr:key});
 });
 
 /* ================= 22. error in a slope calculation (4.18, 4.43, L2, num, CR 2) ================= */

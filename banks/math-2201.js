@@ -1275,7 +1275,7 @@ E("u5-histogram-read",5,["8.7"],1,"var",varset([
   var ans=fs[2]+fs[3];
   var rows=labels.map(function(l,i){return "<tr><td>"+l+"</td><td>\\("+fs[i]+"\\)</td></tr>";}).join("");
   var q=numq("A histogram is built from this table of daily high temperatures recorded over "+sum(fs)+" days:<table><tr><th>Temperature (\u00B0C)</th><th>Frequency</th></tr>"+rows+"</table>On how many days was the high temperature <b>\\(20^\\circ \\text{C}\\) or more</b>?",
-    ans,0.001,"Add the frequencies for \\(20\\text{-}29\\) and \\(30\\text{-}39\\): <b>\\("+fs[2]+" + "+fs[3]+" = "+ans+"\\)</b> days.",{fs:fs});
+    ans,0.001,"Add the frequencies for \\(20\\text{-}29\\) and \\(30\\text{-}39\\): <b>\\("+fs[2]+" + "+fs[3]+" = "+ans+"\\)</b> days.",{fs:fs,shape:"table"});
   q.figure=barsSVG([{label:"0-9",f:fs[0]},{label:"10-19",f:fs[1]},{label:"20-29",f:fs[2]},{label:"30-39",f:fs[3]}],{touch:true,yLab:"Frequency",aria:"Histogram of daily high temperatures"});
   return q;
 },
@@ -1283,7 +1283,7 @@ E("u5-histogram-read",5,["8.7"],1,"var",varset([
   var fs=[ri(2,7),ri(8,13),ri(5,10),ri(1,5)];
   var ans=fs[2]+fs[3];
   var q=numq("The histogram shows daily high temperatures recorded over "+sum(fs)+" days. On how many days was the high temperature <b>\\(20^\\circ \\text{C}\\) or more</b>?",
-    ans,0.001,"Read the bar heights off the frequency axis: the \\(20\\text{-}29\\) bar reaches \\("+fs[2]+"\\) and the \\(30\\text{-}39\\) bar reaches \\("+fs[3]+"\\). Add them: <b>\\("+fs[2]+" + "+fs[3]+" = "+ans+"\\)</b> days.",{fs:fs});
+    ans,0.001,"Read the bar heights off the frequency axis: the \\(20\\text{-}29\\) bar reaches \\("+fs[2]+"\\) and the \\(30\\text{-}39\\) bar reaches \\("+fs[3]+"\\). Add them: <b>\\("+fs[2]+" + "+fs[3]+" = "+ans+"\\)</b> days.",{fs:fs,shape:"histogram"});
   q.figure=barsSVG([{label:"0-9",f:fs[0]},{label:"10-19",f:fs[1]},{label:"20-29",f:fs[2]},{label:"30-39",f:fs[3]}],{touch:true,yLab:"Frequency",aria:"Histogram of daily high temperatures"});
   return q;
 }
@@ -2476,7 +2476,7 @@ E("u5-sd-transform",5,["8.8"],2,"gen",function(){
       key,
       distractors,
       "Adding a constant \\("+(c)+"\\) to every value shifts the mean by \\("+(c)+"\\) without changing how spread out the values are around the mean, so the standard deviation remains \\("+(sd)+"\\). <b>"+(key)+"</b>",
-      {mode:mode,sd:sd,c:c,key:key}
+      {mode:mode,shape:["add a constant","multiply"][mode],sd:sd,c:c,key:key}
     );
   } else {
     var k = ri(2, 5);
@@ -2491,7 +2491,7 @@ E("u5-sd-transform",5,["8.8"],2,"gen",function(){
       key,
       distractors,
       "Multiplying every value in a data set by a positive constant \\("+(k)+"\\) multiplies the standard deviation by \\("+(k)+"\\): \\("+(sd)+" \\times "+(k)+" = "+(sd * k)+"\\). <b>"+(key)+"</b>",
-      {mode:mode,sd:sd,k:k,key:key}
+      {mode:mode,shape:["add a constant","multiply"][mode],sd:sd,k:k,key:key}
     );
   }
 });
@@ -2878,7 +2878,7 @@ E("u1-pk-pythagoras", 1, ["7.2"], 1, "gen",function(){
   var pad=1;while(ds.length<3){var cc=ans+pad+2;pad++;if(!seenD[cc]){seenD[cc]=1;ds.push(""+cc);}}
   var q=mcq(prompt,""+ans,balDp(""+ans,ds),
     "The situation forms a right triangle, so the Pythagorean theorem applies. Let \\(x\\) be the length asked for: \\[ "+solSteps+" \\] The length is <b>\\("+ans+"\\) m</b>.",
-    {kind:kind,x:known1,y:known2,ans:ans});
+    {kind:kind,shape:({hyp:"hypotenuse",leg:"leg"})[kind],x:known1,y:known2,ans:ans});
   if(ctx===2||ctx===4||ctx===7||ctx===9||ctx===10){
     q.figure=u7rectDiagSVG(legA,legB);
   }else if(ctx===5){
@@ -3306,14 +3306,14 @@ E("u1-diagram-two-unknowns",1,["7.1","7.2"],2,"gen",function(){
     q=mcq("In the diagram of \\(\\triangle ABC\\), \\(\\angle A = "+A+"^\\circ\\), \\(\\angle B = "+B+"^\\circ\\) and side \\(c = "+c+"\\text{ m}\\). Side \\(a\\) and \\(\\angle C\\) are both marked ?. Which plan finds both marked unknowns, in a workable order?",
       key,[dR,dW,dU],
       "Side c sits opposite angle C, which is still unknown, so the sine law has no complete pair until the angle sum supplies \\(\\angle C = 180^\\circ - "+A+"^\\circ - "+B+"^\\circ = "+C+"^\\circ\\). The cosine law cannot work from a single side. The workable order is <b>angle sum first, then the sine law</b>.",
-      {mode:mode,A:A,B:B,C:C,c:c});
+      {mode:mode,shape:mode,A:A,B:B,C:C,c:c});
     q.figure=triSVG(a2,b2,c,{L:["A","B","C"],ang:[A+"°",B+"°","?"],side:["?",null,c+" m"],rot:pick([9,12,15,-10,-14])});
   }else{
     var a3=Math.sqrt(b*b+c*c-2*b*c*Math.cos(A*Math.PI/180));
     q=mcq("In the diagram of \\(\\triangle ABC\\), sides \\(b = "+b+"\\text{ m}\\) and \\(c = "+c+"\\text{ m}\\) meet at \\(\\angle A = "+A+"^\\circ\\). Side \\(a\\) and \\(\\angle B\\) are both marked ?. Which plan finds both marked unknowns, in a workable order?",
       key,[dR,dW,dU],
       "The side opposite the known angle A is itself unknown, so the sine law has no complete pair at the start, and the angle sum cannot run with only one known angle. The cosine law first gives side a from the two known sides and their included angle, and then a complete pair exists for the sine law. The workable order is <b>cosine law for the marked side first, then the sine law for the marked angle</b>.",
-      {mode:mode,b:b,c:c,A:A});
+      {mode:mode,shape:mode,b:b,c:c,A:A});
     q.figure=triSVG(a3,b,c,{L:["A","B","C"],ang:[A+"°","?",null],side:["?",""+b+" m",""+c+" m"],rot:pick([9,12,15,-10,-14])});
   }
   return q;
@@ -3405,7 +3405,7 @@ E("u1-diagram-read-value",1,["7.1","7.2"],1,"gen",function(){
       obj=fr.o;frame=fr.f;
       sol="The third angle is \\(\\angle C = 180^\\circ - "+A+"^\\circ - "+B+"^\\circ = "+C+"^\\circ\\). The known "+s+" m side sits opposite \\(\\angle C\\), so the sine law pairs it with the unknown side opposite \\(\\angle A\\): \\(\\frac{x}{\\sin "+A+"^\\circ} = \\frac{"+s+"}{\\sin "+C+"^\\circ}\\), giving \\(x = \\frac{"+s+" \\sin "+A+"^\\circ}{\\sin "+C+"^\\circ} \\approx \\)<b>\\("+key+"\\text{ m}\\)</b>.";
       fig=triSVG(aSide,bSide,s,{L:["A","B","C"],ang:[A+"°",B+"°",null],side:["?",null,s+" m"],rot:pick([9,12,15,-10,-14])});
-      meta={mode:mode,A:A,B:B,C:C,s:s};
+      meta={mode:mode,shape:mode,A:A,B:B,C:C,s:s};
       ok=true;
     }else{
       p=ri(9,26);q=ri(9,26);G=pick([52,58,64,70,76,84,96,104]);
@@ -3424,7 +3424,7 @@ E("u1-diagram-read-value",1,["7.1","7.2"],1,"gen",function(){
       obj="point";
       sol="The unknown side sits opposite the "+G+"° angle, between the two known sides of "+p+" m and "+q+" m, so the cosine law applies: \\(x^2 = "+p+"^2 + "+q+"^2 - 2("+p+")("+q+")\\cos "+G+"^\\circ = "+fmt(p*p+q*q-2*p*q*Math.cos(G*Math.PI/180),1)+"\\), giving \\(x \\approx \\)<b>\\("+key+"\\text{ m}\\)</b>.";
       fig=triSVG(aVal,q,p,{L:["A","B","C"],ang:[G+"°",null,null],side:["?",q+" m",p+" m"],rot:pick([9,12,15,-10,-14])});
-      meta={mode:mode,p:p,q:q,G:G};
+      meta={mode:mode,shape:mode,p:p,q:q,G:G};
       ok=true;
     }
   }
@@ -3475,7 +3475,7 @@ E("u1-sketch-values",1,["7.1","7.2"],2,"gen",function(){
   }
   var q=mcq(frame+" A student sketches the triangle and has to place the three given numbers on it. Which statement assigns the three given numbers to the right positions in the sketch?",
     key,[t1,t2,t3],sol,
-    mode==="SAS"?{mode:mode,p:p,q:qq,G:G}:{mode:mode,G1:G1,G2:G2,s:s});
+    mode==="SAS"?{mode:mode,shape:mode,p:p,q:qq,G:G}:{mode:mode,shape:mode,G1:G1,G2:G2,s:s});
   q.figure=fig;
   return q;
 });
@@ -3601,7 +3601,7 @@ E("u1-diagram-complete-plan",1,["7.1","7.2"],2,"gen",function(){
     ok=os.filter(function(v,i){return os.indexOf(v)===i;}).length===4;
   }
   return mcq(prompt,key,[d1,d2,d3],sol,
-    mode==="ASA"?{mode:mode,A:A,B:B,C:C,c:c}:{mode:mode,b:b,c:c,A:A});
+    mode==="ASA"?{mode:mode,shape:mode,A:A,B:B,C:C,c:c}:{mode:mode,shape:mode,b:b,c:c,A:A});
 });
 // Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the SSA variant turns on the ambiguous-case caveat, but the SSS, SAS and ASA variants are one-fact law selection.
 // LEVELBASIS: u1-diagram-both-laws=which law can start, judged from the givens
@@ -4976,7 +4976,7 @@ E("u1-pk-solve-isosceles", 1, ["7.2"], 2, "gen", function(){
     sol="The two legs are equal, so the Pythagorean theorem gives \\[ \\begin{aligned} x^2 &= "+leg+"^2 + "+leg+"^2 \\\\ x^2 &= "+(2*leg*leg)+" \\\\ x &= "+leg+"\\sqrt{2} \\\\ &\\approx "+u7f1(ans)+" \\end{aligned} \\] The length of the hypotenuse is <b>\\("+u7f1(ans)+"\\) cm</b>.";
   }
   var sLab=(mode===1)?["?",null,hyp+" cm"]:[leg+" cm",null,"?"];
-  var q=numq(prompt,ans,0.06,sol,{mode:mode,leg:leg,hyp:hyp,ans:ans});
+  var q=numq(prompt,ans,0.06,sol,{mode:mode,shape:["leg from hypotenuse","hypotenuse from legs"][mode-1],leg:leg,hyp:hyp,ans:ans});
   q.figure=triSVG(leg,leg,hyp,{L:["A","B","C"],ang:["45°","45°",null],side:sLab,rot:pick([9,12,15,-10,-14])});
   return q;
 });
@@ -5612,12 +5612,12 @@ E("u2-vertex-value",2,["4.11"],2,"var",varset([
   function(){
   var a=pick([1,2,-1]),h=ri(-4,5),k=ri(-8,12);var b=-2*a*h,c=a*h*h+k;
   return numq("Find the "+(a>0?"minimum":"maximum")+" value of \\(y = "+quadB(a,b,c)+"\\)"+".",
-    k,0.011,"The vertex is at \\(x = \\frac{-b}{2a} = "+h+"\\). Substituting: \\(y = "+a+"("+h+")^2 + ("+b+")("+h+") + ("+c+") = \\)<b>\\("+k+"\\)</b>. Since \\(a "+(a>0?">":"<")+" 0\\), the parabola opens "+(a>0?"up and this is a minimum.":"down and this is a maximum."),{a:a,h:h,k:k});
+    k,0.011,"The vertex is at \\(x = \\frac{-b}{2a} = "+h+"\\). Substituting: \\(y = "+a+"("+h+")^2 + ("+b+")("+h+") + ("+c+") = \\)<b>\\("+k+"\\)</b>. Since \\(a "+(a>0?">":"<")+" 0\\), the parabola opens "+(a>0?"up and this is a minimum.":"down and this is a maximum."),{a:a,h:h,k:k,shape:"equation"});
 },
   function(){
   var a=pick([1,2,-1]),h=ri(-4,5),k=ri(-8,12);var b=-2*a*h,c=a*h*h+k;
   var qfig=numq("The graph shows a parabola with its vertex marked. Find the "+(a>0?"minimum":"maximum")+" value of the function.",
-    k,0.011,"The marked point is the vertex, \\(("+h+", "+k+")\\). Since the parabola opens "+(a>0?"up, the vertex is its lowest point, so the minimum value is the y-coordinate of the vertex":"down, the vertex is its highest point, so the maximum value is the y-coordinate of the vertex")+": <b>\\("+k+"\\)</b>.",{a:a,h:h,k:k});
+    k,0.011,"The marked point is the vertex, \\(("+h+", "+k+")\\). Since the parabola opens "+(a>0?"up, the vertex is its lowest point, so the minimum value is the y-coordinate of the vertex":"down, the vertex is its highest point, so the maximum value is the y-coordinate of the vertex")+": <b>\\("+k+"\\)</b>.",{a:a,h:h,k:k,shape:"graph"});
   qfig.figure=parabolaSVG(a,b,c,{labels:"values",marks:[{x:h,y:k}]});
   return qfig;
 }
@@ -5637,12 +5637,12 @@ E("u2-xintercepts",2,["4.4"],2,"var",varset([
   var factored=false;
   var prompt=factored? "A parabola has equation "+factT(1,p,q)+". What is the larger x-intercept?"
                      : "Find the larger x-intercept of \\(y = "+quadB(1,b,c)+"\\)"+".";
-  return numq(prompt,q,0.011,"Factor: "+factT(1,p,q)+". The intercepts are \\(x = "+p+"\\) and \\(x = "+q+"\\); the larger is <b>\\("+q+"\\)</b>.",{p:p,q:q});
+  return numq(prompt,q,0.011,"Factor: "+factT(1,p,q)+". The intercepts are \\(x = "+p+"\\) and \\(x = "+q+"\\); the larger is <b>\\("+q+"\\)</b>.",{p:p,q:q,shape:"equation"});
 },
   function(){
   var p=ri(-9,-1),q=ri(1,10);var b=-(p+q),c=p*q;
   var qfig=numq("The graph shows a parabola with its x-intercepts marked. What is the larger x-intercept?",
-    q,0.011,"The marked intercepts are \\(x = "+p+"\\) and \\(x = "+q+"\\); the larger is <b>\\("+q+"\\)</b>.",{p:p,q:q});
+    q,0.011,"The marked intercepts are \\(x = "+p+"\\) and \\(x = "+q+"\\); the larger is <b>\\("+q+"\\)</b>.",{p:p,q:q,shape:"graph"});
   qfig.figure=parabolaSVG(1,b,c,{labels:"values",marks:[{x:p,y:0},{x:q,y:0}]});
   return qfig;
 }
@@ -5653,12 +5653,12 @@ E("u2-xintercepts-factored",2,["4.4"],1,"var",varset([
   var factored=true;
   var prompt=factored? "A parabola has equation "+factT(1,p,q)+". What is the larger x-intercept?"
                      : "Find the larger x-intercept of \\(y = "+quadB(1,b,c)+"\\)"+".";
-  return numq(prompt,q,0.011,"Factor: "+factT(1,p,q)+". The intercepts are \\(x = "+p+"\\) and \\(x = "+q+"\\); the larger is <b>\\("+q+"\\)</b>.",{p:p,q:q});
+  return numq(prompt,q,0.011,"Factor: "+factT(1,p,q)+". The intercepts are \\(x = "+p+"\\) and \\(x = "+q+"\\); the larger is <b>\\("+q+"\\)</b>.",{p:p,q:q,shape:"equation"});
 },
   function(){
   var p=ri(-9,-1),q=ri(1,10);var b=-(p+q),c=p*q;
   var qfig=numq("The parabola shown in the graph crosses the x-axis at the marked points. What is the larger x-intercept?",
-    q,0.011,"The marked intercepts are \\(x = "+p+"\\) and \\(x = "+q+"\\); the larger is <b>\\("+q+"\\)</b>.",{p:p,q:q});
+    q,0.011,"The marked intercepts are \\(x = "+p+"\\) and \\(x = "+q+"\\); the larger is <b>\\("+q+"\\)</b>.",{p:p,q:q,shape:"graph"});
   qfig.figure=parabolaSVG(1,b,c,{labels:"values",marks:[{x:p,y:0},{x:q,y:0}]});
   return qfig;
 }
@@ -5845,7 +5845,7 @@ E("u2-profit-max",2,["4.2"],2,"gen",function(){
   return numq(ctx+". Its profit is \\(P(x) = -"+(a===1?"":a)+"x^2 + "+b+"x - "+c0+"\\) dollars. "+(mode===0?"What is the greatest profit, in dollars?":"How many are sold when the profit is greatest?"),
     mode===0?pmax:xv,0.011,
     "The profit parabola opens downward, so its greatest value is at the vertex: \\(x = \\frac{-b}{2a} = \\frac{-"+b+"}{"+(-2*a)+"} = "+xv+"\\)"+". Substituting: \\(P("+xv+") = -"+(a===1?"":a)+"("+xv+")^2 + "+b+" \\times "+xv+" - "+c0+" = \\)<b>\\($"+pmax+"\\)</b>"+(mode===1?", reached when <b>\\("+xv+"\\)</b> are sold":"")+".",
-    {a:a,xv:xv,b:b,c0:c0,pmax:pmax,mode:mode});
+    {a:a,xv:xv,b:b,c0:c0,pmax:pmax,mode:mode,shape:["greatest profit","number sold"][mode]});
 });
 // Level 3 audit Nov 29, 2026: retagged 3 to 2. Build the revenue product and read the vertex; the unit's drilled optimization template.
 // LEVELBASIS: u2-revenue-max-price=revenue as price times quantity, maximized at the vertex
@@ -5865,7 +5865,7 @@ E("u2-min-cost",2,["4.2"],2,"gen",function(){
   return numq(ctx[0]+" models its daily cost as \\(C(x) = "+(a===1?"":a)+"x^2 - "+b+"x + "+c+"\\) dollars, where \\(x\\) is the number of "+ctx[1]+". "+(mode===0?"What is the least possible daily cost, in dollars?":"How many "+ctx[1].split(" per day")[0]+" give the least daily cost?"),
     mode===0?cmin:xv,0.011,
     "The cost parabola opens upward, so its least value is at the vertex: \\(x = \\frac{-b}{2a} = \\frac{"+b+"}{"+(2*a)+"} = "+xv+"\\)"+". Substituting: \\(C("+xv+") = "+(a===1?"":a)+"("+xv+")^2 - "+b+" \\times "+xv+" + "+c+" = \\)<b>\\($"+cmin+"\\)</b>"+(mode===1?", reached at <b>\\("+xv+"\\)</b> "+ctx[1]:"")+".",
-    {a:a,xv:xv,b:b,c:c,cmin:cmin,mode:mode});
+    {a:a,xv:xv,b:b,c:c,cmin:cmin,mode:mode,shape:["least cost","number giving least cost"][mode]});
 });
 /* --- 4.4: intercepts --- */
 E("u2-intercepts-read-graph",2,["4.4"],1,"gen",function(){
@@ -6660,7 +6660,7 @@ E("u2-pk-graph-form", 2, ["4.14"], 2, "gen",function(){
     return mcq("A linear relation is given in slope-intercept form as \\("+u5ybRaw(mN,mD,b)+"\\) (given in the form \\(y = mx + b\\)). Using the strategy for this form, the line is plotted from its intercept and slope. What is the x-intercept of its graph?",
       key,ds,
       "The x-intercept is where \\(y = 0\\). Set \\(y\\) to \\(0\\) and solve: \\[ \\begin{aligned} 0 &= "+u5coef(mN,mD,"x")+(b>0?" + "+b:b<0?" - "+(-b):"")+" \\\\ x &= "+xi+" \\end{aligned} \\] The x-intercept is <b>\\("+xi+"\\)</b>.",
-      {mode:mode,mN:mN,mD:mD,b:b,ansVal:xi});
+      {mode:mode,shape:["slope-intercept form","general form","slope-point form"][mode-1],mN:mN,mD:mD,b:b,ansVal:xi});
   }
   if(mode===2){
     var s2=u5pickSlope(),mN2=s2[0],mD2=s2[1],b2=ri(-9,9);
@@ -6676,7 +6676,7 @@ E("u2-pk-graph-form", 2, ["4.14"], 2, "gen",function(){
         "The y-intercept is where \\(x = 0\\). Setting \\(x = 0\\) leaves \\("+B+"y "+(C>0?"+ "+C:C<0?"- "+(-C):"")+" = 0\\), which gives \\(y = "+ansVal+"\\).":
         "The x-intercept is where \\(y = 0\\). Setting \\(y = 0\\) leaves \\("+A+"x "+(C>0?"+ "+C:C<0?"- "+(-C):"")+" = 0\\), which gives \\(x = "+ansVal+"\\).")+
       " The "+(targetY?"y-intercept":"x-intercept")+" is <b>\\("+ansVal+"\\)</b>.",
-      {mode:mode,A:A,B:B,C:C,targetY:targetY,ansVal:ansVal});
+      {mode:mode,shape:["slope-intercept form","general form","slope-point form"][mode-1],A:A,B:B,C:C,targetY:targetY,ansVal:ansVal});
   }
   var s3=u5pickSlope(),mN3=s3[0],mD3=s3[1];
   var x1=mD3*ri(-2,3),y1=ri(-8,10),b3=y1-(mN3*x1)/mD3;
@@ -6687,7 +6687,7 @@ E("u2-pk-graph-form", 2, ["4.14"], 2, "gen",function(){
   return mcq("A linear relation is given in slope-point form as \\("+lhs+" = "+rhs+"\\) (given in the form \\(y - y_1 = m(x - x_1)\\)). The line is plotted from the stated point and slope. What is the y-intercept of its graph?",
     key3,ds3,
     "The stated point is \\("+u5pt(x1,y1)+"\\) and the slope is \\("+u5fs(mN3,mD3)+"\\). Work back to where \\(x = 0\\): \\[ \\begin{aligned} b &= y_1 - m x_1 \\\\ &= "+y1+" - ("+u5fs(mN3,mD3)+")("+x1+") \\\\ &= "+b3+" \\end{aligned} \\] The y-intercept is <b>\\("+b3+"\\)</b>.",
-    {mode:mode,mN:mN3,mD:mD3,x1:x1,y1:y1,ansVal:b3});
+    {mode:mode,shape:["slope-intercept form","general form","slope-point form"][mode-1],mN:mN3,mD:mD3,x1:x1,y1:y1,ansVal:b3});
 });
 /* PK tranche pass for Unit 2. pkFor is Cluster 2's dependent
    indicator list from the prior knowledge map. */
@@ -6828,7 +6828,7 @@ E("u3-discriminant",3,["4.7"],2,"var",varset([
   var correct=kind==="two"?"Two x-intercepts \u2014 \\(b^2 - 4ac\\) is positive":kind==="one"?"One x-intercept \u2014 \\(b^2 - 4ac\\) is zero":"No x-intercepts \u2014 \\(b^2 - 4ac\\) is negative";
   return mcq("How many x-intercepts does the graph of \\(y = "+quadB(a,b,c)+"\\) have?",correct,
     ["Two x-intercepts \u2014 \\(b^2 - 4ac\\) is positive","One x-intercept \u2014 \\(b^2 - 4ac\\) is zero","No x-intercepts \u2014 \\(b^2 - 4ac\\) is negative","It is impossible to tell without graphing"].filter(function(s){return s!==correct;}),
-    "The value under the square root is \\(b^2 - 4ac = "+(b*b)+" - "+(4*a*c)+" = "+D+"\\). "+(D>0?"Positive, so the parabola crosses the x-axis twice.":D===0?"Zero, so the vertex just touches the x-axis \u2014 one intercept (a repeated root).":"Negative, so the parabola never reaches the x-axis."),{a:a,b:b,c:c,D:D});
+    "The value under the square root is \\(b^2 - 4ac = "+(b*b)+" - "+(4*a*c)+" = "+D+"\\). "+(D>0?"Positive, so the parabola crosses the x-axis twice.":D===0?"Zero, so the vertex just touches the x-axis \u2014 one intercept (a repeated root).":"Negative, so the parabola never reaches the x-axis."),{a:a,b:b,c:c,D:D,shape:"equation"});
 },
   function(){
   var kind=pick(["two","one","zero"]);var a=pick([1,2]),b,c,D;
@@ -6838,7 +6838,7 @@ E("u3-discriminant",3,["4.7"],2,"var",varset([
   var correct=kind==="two"?"Two x-intercepts \u2014 \\(b^2 - 4ac\\) is positive":kind==="one"?"One x-intercept \u2014 \\(b^2 - 4ac\\) is zero":"No x-intercepts \u2014 \\(b^2 - 4ac\\) is negative";
   var qfig=mcq("How many x-intercepts does the parabola shown in the graph have?",correct,
     ["Two x-intercepts \u2014 \\(b^2 - 4ac\\) is positive","One x-intercept \u2014 \\(b^2 - 4ac\\) is zero","No x-intercepts \u2014 \\(b^2 - 4ac\\) is negative","It is impossible to tell without graphing"].filter(function(s){return s!==correct;}),
-    "The value under the square root is \\(b^2 - 4ac = "+(b*b)+" - "+(4*a*c)+" = "+D+"\\). "+(D>0?"Positive, so the parabola crosses the x-axis twice.":D===0?"Zero, so the vertex just touches the x-axis \u2014 one intercept (a repeated root).":"Negative, so the parabola never reaches the x-axis."),{a:a,b:b,c:c,D:D});
+    "The value under the square root is \\(b^2 - 4ac = "+(b*b)+" - "+(4*a*c)+" = "+D+"\\). "+(D>0?"Positive, so the parabola crosses the x-axis twice.":D===0?"Zero, so the vertex just touches the x-axis \u2014 one intercept (a repeated root).":"Negative, so the parabola never reaches the x-axis."),{a:a,b:b,c:c,D:D,shape:"graph"});
   var mk=[];if(D>0){var sq=Math.sqrt(D);mk=[{x:(-b-sq)/(2*a),y:0},{x:(-b+sq)/(2*a),y:0}];}else if(D===0){mk=[{x:-b/(2*a),y:0}];}
   qfig.figure=parabolaSVG(a,b,c,{labels:"values",marks:mk});
   return qfig;
@@ -8661,14 +8661,14 @@ E("u6-pk-sa-basic", 6, ["6.10"], 2, "gen",function(){
       "A closed cylindrical paint can has radius "+r+" cm and height "+h+" cm. Determine its total surface area. Give your answer to the nearest tenth, in square centimetres.":
       "The net of a closed cylinder is a rectangle joined to two congruent circles. The circles have radius "+r+" cm, and the rectangle has height "+h+" cm and length equal to the circumference of a circle. Sketch the net in words and determine the total surface area of the cylinder. Give your answer to the nearest tenth, in square centimetres.";
     var q=numq(prompt,ans,0.11,
-      "Build the surface from the net: two circles plus the curved rectangle. The two circles together have area \\(2\\pi("+r+")^2 \\approx "+fmt(u1r1(2*Math.PI*r*r))+"\\), and the rectangle is the circumference by the height, \\(2\\pi("+r+")("+h+") \\approx "+fmt(u1r1(2*Math.PI*r*h))+"\\). Add the parts: \\[ \\begin{aligned} SA &\\approx "+fmt(u1r1(2*Math.PI*r*r))+" + "+fmt(u1r1(2*Math.PI*r*h))+" \\\\ &\\approx "+fmt(ans)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans)+" square centimetres</b>.",{mode:mode,r:r,h:h});
+      "Build the surface from the net: two circles plus the curved rectangle. The two circles together have area \\(2\\pi("+r+")^2 \\approx "+fmt(u1r1(2*Math.PI*r*r))+"\\), and the rectangle is the circumference by the height, \\(2\\pi("+r+")("+h+") \\approx "+fmt(u1r1(2*Math.PI*r*h))+"\\). Add the parts: \\[ \\begin{aligned} SA &\\approx "+fmt(u1r1(2*Math.PI*r*r))+" + "+fmt(u1r1(2*Math.PI*r*h))+" \\\\ &\\approx "+fmt(ans)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans)+" square centimetres</b>.",{mode:mode,shape:["cylinder","cylinder","cone","prism","prism","pyramid"][mode-1],r:r,h:h});
     q.figure=cylinderSVG(r,h,fmt(r)+" cm",fmt(h)+" cm");
     return q;
   }
   if(mode===3){
     var r3=ri(3,9),l3=r3+ri(2,7),ans3=u1r1(Math.PI*r3*(r3+l3));
     var q=numq("A solid cone ornament has radius "+r3+" cm and slant height "+l3+" cm. Determine its total surface area. Give your answer to the nearest tenth, in square centimetres.",ans3,0.11,
-      "Build the surface from the net: the circular base plus the sloped side opened flat. The base has area \\(\\pi("+r3+")^2 \\approx "+fmt(u1r1(Math.PI*r3*r3))+"\\), and the sloped side has area \\(\\pi("+r3+")("+l3+") \\approx "+fmt(u1r1(Math.PI*r3*l3))+"\\). Add the parts: \\[ \\begin{aligned} SA &\\approx "+fmt(u1r1(Math.PI*r3*r3))+" + "+fmt(u1r1(Math.PI*r3*l3))+" \\\\ &\\approx "+fmt(ans3)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans3)+" square centimetres</b>.",{mode:mode,r:r3,l:l3});
+      "Build the surface from the net: the circular base plus the sloped side opened flat. The base has area \\(\\pi("+r3+")^2 \\approx "+fmt(u1r1(Math.PI*r3*r3))+"\\), and the sloped side has area \\(\\pi("+r3+")("+l3+") \\approx "+fmt(u1r1(Math.PI*r3*l3))+"\\). Add the parts: \\[ \\begin{aligned} SA &\\approx "+fmt(u1r1(Math.PI*r3*r3))+" + "+fmt(u1r1(Math.PI*r3*l3))+" \\\\ &\\approx "+fmt(ans3)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans3)+" square centimetres</b>.",{mode:mode,shape:["cylinder","cylinder","cone","prism","prism","pyramid"][mode-1],r:r3,l:l3});
     q.figure=coneSVG(r3,Math.sqrt(Math.max(l3*l3-r3*r3,0.25)),{rLab:fmt(r3)+" cm",lLab:fmt(l3)+" cm"});
     return q;
   }
@@ -8678,13 +8678,13 @@ E("u6-pk-sa-basic", 6, ["6.10"], 2, "gen",function(){
       "A closed rectangular storage box has length "+a+" cm, width "+b+" cm and height "+c+" cm. Determine its total surface area. Give your answer to the nearest tenth, in square centimetres.":
       "The net of a closed rectangular prism is six rectangles in three congruent pairs, with dimensions "+a+" cm by "+b+" cm, "+a+" cm by "+c+" cm, and "+b+" cm by "+c+" cm. Sketch the net in words and determine the total surface area of the prism. Give your answer to the nearest tenth, in square centimetres.";
     var q=numq(prompt4,ans4,0.11,
-      "Add the areas of the three pairs of congruent faces. One pair measures "+a+" cm by "+b+" cm, area "+(a*b)+" each; one pair measures "+a+" cm by "+c+" cm, area "+(a*c)+" each; and one pair measures "+b+" cm by "+c+" cm, area "+(b*c)+" each: \\[ \\begin{aligned} SA &= 2("+(a*b)+") + 2("+(a*c)+") + 2("+(b*c)+") \\\\ &= "+ans4+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans4)+" square centimetres</b>.",{mode:mode,a:a,b:b,c:c});
+      "Add the areas of the three pairs of congruent faces. One pair measures "+a+" cm by "+b+" cm, area "+(a*b)+" each; one pair measures "+a+" cm by "+c+" cm, area "+(a*c)+" each; and one pair measures "+b+" cm by "+c+" cm, area "+(b*c)+" each: \\[ \\begin{aligned} SA &= 2("+(a*b)+") + 2("+(a*c)+") + 2("+(b*c)+") \\\\ &= "+ans4+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans4)+" square centimetres</b>.",{mode:mode,shape:["cylinder","cylinder","cone","prism","prism","pyramid"][mode-1],a:a,b:b,c:c});
     q.figure=rectangularPrismSVG(a,b,c,fmt(a)+" cm",fmt(b)+" cm",fmt(c)+" cm");
     return q;
   }
   var s=ri(4,12),l6=s+ri(2,8),ans6=s*s+2*s*l6;
   var q=numq("A square based pyramid paperweight has base side "+s+" cm and slant height "+l6+" cm. Determine its total surface area. Give your answer to the nearest tenth, in square centimetres.",ans6,0.11,
-    "Build the surface from its faces: the square base plus four congruent triangular faces. The base has area \\("+s+" \\times "+s+" = "+(s*s)+"\\). One triangular face has area \\(\\tfrac{1}{2} \\times "+s+" \\times "+l6+" = "+fmt(s*l6/2)+"\\), so the four faces together have area \\(4 \\times "+fmt(s*l6/2)+" = "+(2*s*l6)+"\\). Add the parts: \\[ \\begin{aligned} SA &= "+(s*s)+" + "+(2*s*l6)+" \\\\ &= "+ans6+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans6)+" square centimetres</b>.",{mode:mode,s:s,l:l6});
+    "Build the surface from its faces: the square base plus four congruent triangular faces. The base has area \\("+s+" \\times "+s+" = "+(s*s)+"\\). One triangular face has area \\(\\tfrac{1}{2} \\times "+s+" \\times "+l6+" = "+fmt(s*l6/2)+"\\), so the four faces together have area \\(4 \\times "+fmt(s*l6/2)+" = "+(2*s*l6)+"\\). Add the parts: \\[ \\begin{aligned} SA &= "+(s*s)+" + "+(2*s*l6)+" \\\\ &= "+ans6+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans6)+" square centimetres</b>.",{mode:mode,shape:["cylinder","cylinder","cone","prism","prism","pyramid"][mode-1],s:s,l:l6});
   q.figure=squarePyramidSVG(s,Math.sqrt(Math.max(l6*l6-(s/2)*(s/2),0.25)),{sLab:fmt(s)+" cm",lLab:fmt(l6)+" cm"});
   return q;
 });
@@ -8693,34 +8693,34 @@ E("u6-pk-vol-basic", 6, ["6.10"], 2, "gen",function(){
   if(mode===1){
     var r=ri(3,10),h=ri(5,16),ans=u1r1(Math.PI*r*r*h);
     var q=numq("A cylindrical water tank has radius "+r+" cm and height "+h+" cm. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans,0.11,
-      "The volume of a cylinder is the area of its base times its height, \\(V = A_b \\times h\\). First find the base area: \\[ \\begin{aligned} A_b &= \\pi r^2 = \\pi("+r+")^2 \\\\ V &= A_b \\times h = \\pi("+r+")^2("+h+") \\\\ &\\approx "+fmt(ans)+" \\end{aligned} \\] So the volume is <b>"+fmt(ans)+" cubic centimetres</b>.",{mode:mode,r:r,h:h});
+      "The volume of a cylinder is the area of its base times its height, \\(V = A_b \\times h\\). First find the base area: \\[ \\begin{aligned} A_b &= \\pi r^2 = \\pi("+r+")^2 \\\\ V &= A_b \\times h = \\pi("+r+")^2("+h+") \\\\ &\\approx "+fmt(ans)+" \\end{aligned} \\] So the volume is <b>"+fmt(ans)+" cubic centimetres</b>.",{mode:mode,shape:["cylinder","cone","prism","triangular prism","pyramid"][mode-1],r:r,h:h});
     q.figure=cylinderSVG(r,h,fmt(r)+" cm",fmt(h)+" cm");
     return q;
   }
   if(mode===2){
     var r2=ri(3,9),h2=pick([6,9,12,15]),ans2=u1r1(Math.PI*r2*r2*h2/3);
     var q=numq("A cone shaped pile of sand has radius "+r2+" cm and height "+h2+" cm. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans2,0.11,
-      "The volume of a cone is one third of the area of its base times its height. First find the base area: \\[ \\begin{aligned} A_b &= \\pi r^2 = \\pi("+r2+")^2 \\\\ V &= \\frac{1}{3} A_b \\times h = \\frac{1}{3}\\pi("+r2+")^2("+h2+") \\\\ &\\approx "+fmt(ans2)+" \\end{aligned} \\] So the volume is <b>"+fmt(ans2)+" cubic centimetres</b>.",{mode:mode,r:r2,h:h2});
+      "The volume of a cone is one third of the area of its base times its height. First find the base area: \\[ \\begin{aligned} A_b &= \\pi r^2 = \\pi("+r2+")^2 \\\\ V &= \\frac{1}{3} A_b \\times h = \\frac{1}{3}\\pi("+r2+")^2("+h2+") \\\\ &\\approx "+fmt(ans2)+" \\end{aligned} \\] So the volume is <b>"+fmt(ans2)+" cubic centimetres</b>.",{mode:mode,shape:["cylinder","cone","prism","triangular prism","pyramid"][mode-1],r:r2,h:h2});
     q.figure=coneSVG(r2,h2,{rLab:fmt(r2)+" cm",hLab:fmt(h2)+" cm"});
     return q;
   }
   if(mode===3){
     var a=ri(3,14),b=ri(3,12),c=ri(3,12),ans3=a*b*c;
     var q=numq("A rectangular storage crate has length "+a+" cm, width "+b+" cm and height "+c+" cm. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans3,0.11,
-      "The volume of a prism is the area of its base times its height, \\(V = A_b \\times h\\). First find the base area: \\[ \\begin{aligned} A_b &= l \\times w = "+a+" \\times "+b+" = "+(a*b)+" \\\\ V &= A_b \\times h = "+(a*b)+" \\times "+c+" \\\\ &= "+ans3+" \\end{aligned} \\] So the volume is <b>"+ans3+" cubic centimetres</b>.",{mode:mode,a:a,b:b,c:c});
+      "The volume of a prism is the area of its base times its height, \\(V = A_b \\times h\\). First find the base area: \\[ \\begin{aligned} A_b &= l \\times w = "+a+" \\times "+b+" = "+(a*b)+" \\\\ V &= A_b \\times h = "+(a*b)+" \\times "+c+" \\\\ &= "+ans3+" \\end{aligned} \\] So the volume is <b>"+ans3+" cubic centimetres</b>.",{mode:mode,shape:["cylinder","cone","prism","triangular prism","pyramid"][mode-1],a:a,b:b,c:c});
     q.figure=rectangularPrismSVG(a,b,c,fmt(a)+" cm",fmt(b)+" cm",fmt(c)+" cm");
     return q;
   }
   if(mode===4){
     var tb=pick([4,6,8,10,12]),th=pick([3,4,5,6]),L=ri(5,14),ans4=(tb*th/2)*L;
     var q=numq("A tent is a triangular prism. Its triangular end has base "+tb+" cm and height "+th+" cm, and the prism is "+L+" cm long. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans4,0.11,
-      "The volume of a prism is the area of its base times its length. The base is the triangular end: \\[ \\begin{aligned} A_b &= \\frac{1}{2}bh = \\frac{1}{2}("+tb+")("+th+") = "+(tb*th/2)+" \\\\ V &= A_b \\times L = "+(tb*th/2)+" \\times "+L+" \\\\ &= "+ans4+" \\end{aligned} \\] So the volume is <b>"+fmt(ans4)+" cubic centimetres</b>.",{mode:mode,tb:tb,th:th,L:L});
+      "The volume of a prism is the area of its base times its length. The base is the triangular end: \\[ \\begin{aligned} A_b &= \\frac{1}{2}bh = \\frac{1}{2}("+tb+")("+th+") = "+(tb*th/2)+" \\\\ V &= A_b \\times L = "+(tb*th/2)+" \\times "+L+" \\\\ &= "+ans4+" \\end{aligned} \\] So the volume is <b>"+fmt(ans4)+" cubic centimetres</b>.",{mode:mode,shape:["cylinder","cone","prism","triangular prism","pyramid"][mode-1],tb:tb,th:th,L:L});
     q.figure=triangularPrismSVG(tb,th,L,fmt(tb)+" cm",fmt(th)+" cm",fmt(L)+" cm");
     return q;
   }
   var s=ri(4,12),h5=pick([3,6,9,12]),ans5=s*s*h5/3;
   var q=numq("A square based pyramid ornament has base side "+s+" cm and height "+h5+" cm. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans5,0.11,
-    "The volume of a pyramid is one third of the area of its base times its height. First find the base area: \\[ \\begin{aligned} A_b &= s^2 = "+s+"^2 = "+(s*s)+" \\\\ V &= \\frac{1}{3} A_b \\times h = \\frac{1}{3}("+s+")^2("+h5+") \\\\ &= "+ans5+" \\end{aligned} \\] So the volume is <b>"+fmt(ans5)+" cubic centimetres</b>.",{mode:mode,s:s,h:h5});
+    "The volume of a pyramid is one third of the area of its base times its height. First find the base area: \\[ \\begin{aligned} A_b &= s^2 = "+s+"^2 = "+(s*s)+" \\\\ V &= \\frac{1}{3} A_b \\times h = \\frac{1}{3}("+s+")^2("+h5+") \\\\ &= "+ans5+" \\end{aligned} \\] So the volume is <b>"+fmt(ans5)+" cubic centimetres</b>.",{mode:mode,shape:["cylinder","cone","prism","triangular prism","pyramid"][mode-1],s:s,h:h5});
   q.figure=squarePyramidSVG(s,h5,{sLab:fmt(s)+" cm",hLab:fmt(h5)+" cm"});
   return q;
 });
@@ -9014,7 +9014,7 @@ E("u6-area2d-tri",6,["6.6"],2,"gen",function(){
     return numq("A scale diagram of a rectangular rink surface states that \\("+a+"\\text{ cm}\\) represents \\("+m+"\\text{ m}\\). On the diagram the surface is \\("+w+"\\text{ cm}\\) long and \\("+h+"\\text{ cm}\\) wide. Find the actual area of the surface, in square metres.",
       A,0.011,
       "Each diagram centimetre represents \\("+fmt(m/a,2)+"\\text{ m}\\). Find the actual side lengths, then the area: \\[ \\begin{aligned} \\text{actual length} &= "+w+" \\times "+fmt(m/a,2)+" = "+fmt(L,1)+"\\text{ m} \\\\ \\text{actual width} &= "+h+" \\times "+fmt(m/a,2)+" = "+fmt(W,1)+"\\text{ m} \\\\ \\text{area} &= "+fmt(L,1)+" \\times "+fmt(W,1)+" \\\\ &= "+fmt(A,2)+"\\text{ m}^2 \\end{aligned} \\] This is reasonable: the diagram itself is only \\("+(w*h)+"\\text{ cm}^2\\), so an actual area of this size fits a full-size surface. The actual area is <b>"+fmt(A,2)+" square metres</b>.",
-      {mode:mode,a:a,m:m,w:w,h:h,A:A});
+      {mode:mode,shape:["rectangle","triangle"][mode],a:a,m:m,w:w,h:h,A:A});
   }
   var pr2=pick([[2,20],[5,20],[2,50],[4,40],[5,30],[10,15]]);
   var a2=pr2[0],m2=pr2[1];
@@ -9024,7 +9024,7 @@ E("u6-area2d-tri",6,["6.6"],2,"gen",function(){
   return numq("A scale diagram of a triangular pennant states that \\("+a2+"\\text{ cm}\\) represents \\("+m2+"\\text{ cm}\\) on the real pennant. On the diagram the base is \\("+b2+"\\text{ cm}\\) and the height is \\("+h2+"\\text{ cm}\\). Find the actual area of the pennant, in square centimetres.",
     A2,0.011,
     "Each diagram centimetre represents \\("+fmt(m2/a2,1)+"\\text{ cm}\\). Find the actual base and height, then the area: \\[ \\begin{aligned} \\text{actual base} &= "+b2+" \\times "+fmt(m2/a2,1)+" = "+fmt(B2,1)+"\\text{ cm} \\\\ \\text{actual height} &= "+h2+" \\times "+fmt(m2/a2,1)+" = "+fmt(H2,1)+"\\text{ cm} \\\\ \\text{area} &= \\frac{"+fmt(B2,1)+" \\times "+fmt(H2,1)+"}{2} \\\\ &= "+fmt(A2,1)+"\\text{ cm}^2 \\end{aligned} \\] This is reasonable: the actual dimensions are each several times the diagram dimensions, so the actual area is larger than the diagram area by the square of that factor. The actual area is <b>"+fmt(A2,1)+" square centimetres</b>.",
-    {mode:mode,a:a2,m:m2,b:b2,h:h2,A:A2});
+    {mode:mode,shape:["rectangle","triangle"][mode],a:a2,m:m2,b:b2,h:h2,A:A2});
 });
 
 /* --- 6.8: scale factor from one dimension of a 3-D object and its
@@ -9086,7 +9086,7 @@ E("u6-model-vol",6,["6.11"],2,"gen",function(){
     return numq("A scale model of "+ctx+" (a rectangular prism) is built to a scale of \\(1 : "+k+"\\). The model is \\("+ml+"\\text{ cm}\\) long, \\("+mw+"\\text{ cm}\\) wide and \\("+mh+"\\text{ cm}\\) high. (a) Find the surface area of the actual object, in square metres. (b) Find its volume, in cubic metres. (Type the volume.)",
       V,0.011,
       "Scale each dimension first: \\[ \\begin{aligned} \\text{actual dimensions} &= "+fmt(L,1)+"\\text{ m} \\times "+fmt(W,1)+"\\text{ m} \\times "+fmt(H,1)+"\\text{ m} \\\\ \\text{(a) surface area} &= 2("+fmt(L,1)+" \\times "+fmt(W,1)+" + "+fmt(L,1)+" \\times "+fmt(H,1)+" + "+fmt(W,1)+" \\times "+fmt(H,1)+") \\\\ &= "+fmt(SA,1)+"\\text{ m}^2 \\\\ \\text{(b) volume} &= "+fmt(L,1)+" \\times "+fmt(W,1)+" \\times "+fmt(H,1)+" \\\\ &= "+fmt(V,1)+"\\text{ m}^3 \\end{aligned} \\] This is reasonable: volumes grow by the cube of the scale factor, \\("+k+"^3\\), so the actual volume is far larger than the model's volume of \\("+(ml*mw*mh)+"\\text{ cm}^3\\). The volume of the actual object is <b>"+fmt(V,1)+" cubic metres</b> (and its surface area is "+fmt(SA,1)+" square metres).",
-      {mode:mode,k:k,SA:SA,V:V});
+      {mode:mode,shape:["prism","cylinder"][mode],k:k,SA:SA,V:V});
   }
   var combos2=[[4,10,25],[5,12,20],[4,8,50],[6,10,25],[5,10,40],[8,12,25]];
   var c2=pick(combos2);var mr=c2[0],mh2=c2[1],k2=c2[2];
@@ -9095,7 +9095,7 @@ E("u6-model-vol",6,["6.11"],2,"gen",function(){
   return numq("A scale model of a cylindrical grain silo is built to a scale of \\(1 : "+k2+"\\). The model has radius \\("+mr+"\\text{ cm}\\) and height \\("+mh2+"\\text{ cm}\\). Use \\(3.14\\) for \\(\\pi\\). (a) Find the surface area of the actual silo, in square metres. (b) Find its volume, in cubic metres. (Type the volume.)",
     Math.round(V2*100)/100,0.011,
     "Scale each dimension first: \\[ \\begin{aligned} \\text{actual radius} &= "+mr+" \\times "+k2+" = "+(mr*k2)+"\\text{ cm} = "+fmt(R,1)+"\\text{ m} \\\\ \\text{actual height} &= "+mh2+" \\times "+k2+" = "+(mh2*k2)+"\\text{ cm} = "+fmt(H2,1)+"\\text{ m} \\\\ \\text{(a) surface area} &= 2 \\times 3.14 \\times "+fmt(R,1)+" \\times ("+fmt(R,1)+" + "+fmt(H2,1)+") \\\\ &= "+fmt(SA2,2)+"\\text{ m}^2 \\\\ \\text{(b) volume} &= 3.14 \\times "+fmt(R,1)+"^2 \\times "+fmt(H2,1)+" \\\\ &= "+fmt(V2,2)+"\\text{ m}^3 \\end{aligned} \\] This is reasonable: volumes grow by the cube of the scale factor, \\("+k2+"^3\\), so the actual volume is far larger than the model's volume. The volume of the actual silo is <b>"+fmt(V2,2)+" cubic metres</b> (and its surface area is "+fmt(SA2,2)+" square metres).",
-    {mode:mode,k:k2,SA:SA2,V:V2});
+    {mode:mode,shape:["prism","cylinder"][mode],k:k2,SA:SA2,V:V2});
 });
 E("u6-model-sa-mc",6,["6.11"],2,"gen",function(){
   var combos=[[10,10,10,20],[8,8,8,25],[10,8,6,25],[12,10,8,20],[10,10,10,10],[15,10,5,20],[20,10,10,10],[9,9,9,40],[14,9,7,20],[11,11,11,20],[16,8,8,25],[18,12,6,20],[13,13,13,10],[15,15,15,20],[12,12,12,10],[9,7,5,40]];
@@ -9122,7 +9122,7 @@ E("u6-model-sa",6,["6.11"],2,"gen",function(){
     return numq("A scale model of a cylindrical water tank is built to a scale of \\(1 : "+k+"\\). The model has radius \\("+mr+"\\text{ cm}\\) and height \\("+mh+"\\text{ cm}\\). Use \\(3.14\\) for \\(\\pi\\). (a) Find the volume of the actual tank, in cubic metres. (b) Find its surface area, in square metres. (Type the surface area.)",
       Math.round(SA*100)/100,0.011,
       "Scale each dimension first: \\[ \\begin{aligned} \\text{actual radius} &= "+mr+" \\times "+k+" = "+(mr*k)+"\\text{ cm} = "+fmt(R,1)+"\\text{ m} \\\\ \\text{actual height} &= "+mh+" \\times "+k+" = "+(mh*k)+"\\text{ cm} = "+fmt(H,1)+"\\text{ m} \\\\ \\text{(a) volume} &= 3.14 \\times "+fmt(R,1)+"^2 \\times "+fmt(H,1)+" \\\\ &= "+fmt(V,2)+"\\text{ m}^3 \\\\ \\text{(b) surface area} &= 2 \\times 3.14 \\times "+fmt(R,1)+" \\times ("+fmt(R,1)+" + "+fmt(H,1)+") \\\\ &= "+fmt(SA,2)+"\\text{ m}^2 \\end{aligned} \\] This is reasonable: surface areas grow by the square of the scale factor, \\("+k+"^2\\), so the actual surface area is far larger than the model's surface area of \\("+fmt(2*3.14*mr*(mr+mh),2)+"\\text{ cm}^2\\). The surface area of the actual tank is <b>"+fmt(SA,2)+" square metres</b> (and its volume is "+fmt(V,2)+" cubic metres).",
-      {mode:mode,k:k,SA:SA,V:V});
+      {mode:mode,shape:["cylinder","prism"][mode],k:k,SA:SA,V:V});
   }
   var combos2=[[12,10,8,25],[10,8,6,50],[20,12,10,20],[15,10,8,20],[10,10,6,40],[16,10,5,25],[18,12,9,20],[22,14,10,20],[13,8,7,50],[17,12,6,25],[19,10,9,20],[21,15,10,20]];
   var c2=pick(combos2);var ml=c2[0],mw=c2[1],mh2=c2[2],k2=c2[3];
@@ -9132,7 +9132,7 @@ E("u6-model-sa",6,["6.11"],2,"gen",function(){
   return numq("A scale model of "+ctx+" (a rectangular prism) is built to a scale of \\(1 : "+k2+"\\). The model is \\("+ml+"\\text{ cm}\\) long, \\("+mw+"\\text{ cm}\\) wide and \\("+mh2+"\\text{ cm}\\) high. (a) Find the volume of the actual building, in cubic metres. (b) Find its surface area, in square metres. (Type the surface area.)",
     Math.round(SA2*100)/100,0.011,
     "Scale each dimension first: \\[ \\begin{aligned} \\text{actual dimensions} &= "+fmt(L,1)+"\\text{ m} \\times "+fmt(W,1)+"\\text{ m} \\times "+fmt(H2,1)+"\\text{ m} \\\\ \\text{(a) volume} &= "+fmt(L,1)+" \\times "+fmt(W,1)+" \\times "+fmt(H2,1)+" \\\\ &= "+fmt(V2,1)+"\\text{ m}^3 \\\\ \\text{(b) surface area} &= 2("+fmt(L,1)+" \\times "+fmt(W,1)+" + "+fmt(L,1)+" \\times "+fmt(H2,1)+" + "+fmt(W,1)+" \\times "+fmt(H2,1)+") \\\\ &= "+fmt(SA2,1)+"\\text{ m}^2 \\end{aligned} \\] This is reasonable: surface areas grow by the square of the scale factor, \\("+k2+"^2\\), so the actual surface area is far larger than the model's surface area of \\("+(2*(ml*mw+ml*mh2+mw*mh2))+"\\text{ cm}^2\\). The surface area of the actual building is <b>"+fmt(SA2,1)+" square metres</b> (and its volume is "+fmt(V2,1)+" cubic metres).",
-    {mode:mode,k:k2,SA:SA2,V:V2});
+    {mode:mode,shape:["cylinder","prism"][mode],k:k2,SA:SA2,V:V2});
 });
 
 /* --- 6.12: contextual problems that involve a scale diagram. --- */
@@ -9192,7 +9192,7 @@ E("u6-diagram-cost",6,["6.12"],2,"gen",function(){
     return numq("A scale diagram of a rectangular garden uses a scale of \\(1 : "+k+"\\). On the diagram the garden is \\("+w+"\\text{ cm}\\) long and \\("+h+"\\text{ cm}\\) wide. Edging for the garden costs $"+r+" per metre. What is the total cost of edging all four sides of the actual garden?",
       cost,0.011,
       "Find the actual side lengths, then the perimeter, then the cost: \\[ \\begin{aligned} \\text{actual length} &= "+w+" \\times "+k+" = "+(w*k)+"\\text{ cm} = "+fmt(w*k/100,1)+"\\text{ m} \\\\ \\text{actual width} &= "+h+" \\times "+k+" = "+(h*k)+"\\text{ cm} = "+fmt(h*k/100,1)+"\\text{ m} \\\\ \\text{perimeter} &= 2("+fmt(w*k/100,1)+" + "+fmt(h*k/100,1)+") = "+per+"\\text{ m} \\\\ \\text{cost} &= "+per+" \\times "+r+" \\\\ &= "+cost+" \\end{aligned} \\] The total cost is <b>$"+cost+"</b>.",
-      {mode:mode,k:k,w:w,h:h,per:per,r:r,cost:cost});
+      {mode:mode,shape:["edging perimeter","area coverage","area coverage"][mode],k:k,w:w,h:h,per:per,r:r,cost:cost});
   }
   var combos=[[6,4,50],[8,5,50],[10,6,50],[6,6,40],[8,4,25],[12,5,40],[9,6,50],[7,5,40],[8,8,25],[10,10,20],[12,8,25],[9,4,100]];
   var c=pick(combos);var w2=c[0],h2=c[1],k2=c[2];
@@ -9203,14 +9203,14 @@ E("u6-diagram-cost",6,["6.12"],2,"gen",function(){
     return numq("A scale diagram of a rectangular garden bed uses a scale of \\(1 : "+k2+"\\). On the diagram the bed is \\("+w2+"\\text{ cm}\\) long and \\("+h2+"\\text{ cm}\\) wide. One bag of mulch covers \\("+cov+"\\text{ m}^2\\). How many bags of mulch must be bought to cover the actual bed?",
       bags,0.011,
       "Find the actual area, then divide by the coverage of one bag: \\[ \\begin{aligned} \\text{actual length} &= "+w2+" \\times "+k2+" = "+(w2*k2)+"\\text{ cm} = "+fmt(w2*k2/100,1)+"\\text{ m} \\\\ \\text{actual width} &= "+h2+" \\times "+k2+" = "+(h2*k2)+"\\text{ cm} = "+fmt(h2*k2/100,1)+"\\text{ m} \\\\ \\text{area} &= "+fmt(w2*k2/100,1)+" \\times "+fmt(h2*k2/100,1)+" = "+fmt(A,2)+"\\text{ m}^2 \\\\ \\text{bags} &= "+fmt(A,2)+" \\div "+cov+" \\\\ &= "+fmt(A/cov,2)+" \\end{aligned} \\] Bags are sold whole, so the result must be rounded up. The number of bags to buy is <b>"+bags+"</b>.",
-      {mode:mode,k:k2,w:w2,h:h2,A:A,cov:cov,bags:bags});
+      {mode:mode,shape:["edging perimeter","area coverage","area coverage"][mode],k:k2,w:w2,h:h2,A:A,cov:cov,bags:bags});
   }
   var cov2=pick([8,10,11,12]);
   var cans=Math.ceil(A/cov2-0.0001);
   return numq("A scale diagram of a rectangular warehouse wall uses a scale of \\(1 : "+k2+"\\). On the diagram the wall is \\("+w2+"\\text{ cm}\\) long and \\("+h2+"\\text{ cm}\\) high. One can of paint covers \\("+cov2+"\\text{ m}^2\\). How many cans of paint must be bought to paint the actual wall?",
     cans,0.011,
     "Find the actual area, then divide by the coverage of one can: \\[ \\begin{aligned} \\text{actual length} &= "+w2+" \\times "+k2+" = "+(w2*k2)+"\\text{ cm} = "+fmt(w2*k2/100,1)+"\\text{ m} \\\\ \\text{actual height} &= "+h2+" \\times "+k2+" = "+(h2*k2)+"\\text{ cm} = "+fmt(h2*k2/100,1)+"\\text{ m} \\\\ \\text{area} &= "+fmt(w2*k2/100,1)+" \\times "+fmt(h2*k2/100,1)+" = "+fmt(A,2)+"\\text{ m}^2 \\\\ \\text{cans} &= "+fmt(A,2)+" \\div "+cov2+" \\\\ &= "+fmt(A/cov2,2)+" \\end{aligned} \\] Cans are sold whole, so the result must be rounded up. The number of cans to buy is <b>"+cans+"</b>.",
-    {mode:mode,k:k2,w:w2,h:h2,A:A,cov:cov2,cans:cans});
+    {mode:mode,shape:["edging perimeter","area coverage","area coverage"][mode],k:k2,w:w2,h:h2,A:A,cov:cov2,cans:cans});
 });
 
 /* --- 6.13: spatial problems that require manipulating formulas. --- */
@@ -9223,7 +9223,7 @@ E("u6-formula-vol",6,["6.13"],2,"gen",function(){
     return numq("The volume of a rectangular prism is given by \\(V = lwh\\). A "+ctx+" shaped as a rectangular prism has volume \\("+V+"\\text{ cm}^3\\), length \\("+l+"\\text{ cm}\\) and width \\("+w+"\\text{ cm}\\). Find its height, in centimetres.",
       h,0.011,
       "Rearrange the formula to isolate the height, then substitute: \\[ \\begin{aligned} V &= lwh \\\\ h &= \\frac{V}{lw} \\\\ &= \\frac{"+V+"}{"+l+" \\times "+w+"} \\\\ &= \\frac{"+V+"}{"+(l*w)+"} \\\\ &= "+h+"\\text{ cm} \\end{aligned} \\] The height is <b>"+h+" centimetres</b>.",
-      {mode:mode,l:l,w:w,h:h,V:V});
+      {mode:mode,shape:["prism","cylinder"][mode],l:l,w:w,h:h,V:V});
   }
   var r=pick([2,3,4,5,6,10]);
   var h2=ri(3,15);
@@ -9231,7 +9231,7 @@ E("u6-formula-vol",6,["6.13"],2,"gen",function(){
   return numq("The volume of a cylinder is given by \\(V = \\pi r^2 h\\). A cylindrical can has volume \\("+fmt(V2,2)+"\\text{ cm}^3\\) and radius \\("+r+"\\text{ cm}\\). Use \\(3.14\\) for \\(\\pi\\). Find its height, in centimetres.",
     h2,0.011,
     "Rearrange the formula to isolate the height, then substitute: \\[ \\begin{aligned} V &= \\pi r^2 h \\\\ h &= \\frac{V}{\\pi r^2} \\\\ &= \\frac{"+fmt(V2,2)+"}{3.14 \\times "+r+"^2} \\\\ &= \\frac{"+fmt(V2,2)+"}{"+fmt(3.14*r*r,2)+"} \\\\ &= "+h2+"\\text{ cm} \\end{aligned} \\] The height is <b>"+h2+" centimetres</b>.",
-    {mode:mode,r:r,h:h2,V:V2});
+    {mode:mode,shape:["prism","cylinder"][mode],r:r,h:h2,V:V2});
 });
 // Level 3 audit Nov 29, 2026: retagged 3 to 2. The stem supplies the formula; substituting and solving for one unknown is the taught routine.
 // LEVELBASIS: u6-formula-sa=solve a given surface area formula for the missing dimension
@@ -9243,14 +9243,14 @@ E("u6-formula-sa",6,["6.13"],2,"gen",function(){
     return numq("The surface area of a closed rectangular prism is given by \\(SA = 2(lw + lh + wh)\\). A storage box has surface area \\("+SA+"\\text{ cm}^2\\), length \\("+l+"\\text{ cm}\\) and width \\("+w+"\\text{ cm}\\). Find its height, in centimetres.",
       h,0.011,
       "Substitute the known values, then rearrange to isolate the height: \\[ \\begin{aligned} SA &= 2(lw + lh + wh) \\\\ "+SA+" &= 2("+l+" \\times "+w+" + "+l+"h + "+w+"h) \\\\ "+(SA/2)+" &= "+(l*w)+" + "+(l+w)+"h \\\\ "+(l+w)+"h &= "+(SA/2)+" - "+(l*w)+" \\\\ &= "+((SA/2)-(l*w))+" \\\\ h &= \\frac{"+((SA/2)-(l*w))+"}{"+(l+w)+"} \\\\ &= "+h+"\\text{ cm} \\end{aligned} \\] The height is <b>"+h+" centimetres</b>.",
-      {mode:mode,l:l,w:w,h:h,SA:SA});
+      {mode:mode,shape:["prism","cube"][mode],l:l,w:w,h:h,SA:SA});
   }
   var s=ri(3,15);
   var SA2=6*s*s;
   return numq("The surface area of a cube is given by \\(SA = 6s^2\\), where \\(s\\) is the side length. A cube has surface area \\("+SA2+"\\text{ cm}^2\\). Find its side length, in centimetres.",
     s,0.011,
     "Rearrange the formula to isolate the side length, then substitute: \\[ \\begin{aligned} SA &= 6s^2 \\\\ s^2 &= \\frac{SA}{6} \\\\ &= \\frac{"+SA2+"}{6} \\\\ &= "+(s*s)+" \\\\ s &= \\sqrt{"+(s*s)+"} \\\\ &= "+s+"\\text{ cm} \\end{aligned} \\] The side length is <b>"+s+" centimetres</b>.",
-    {mode:mode,s:s,SA:SA2});
+    {mode:mode,shape:["prism","cube"][mode],s:s,SA:SA2});
 });
 E("u6-formula-mc",6,["6.13"],2,"gen",function(){
   var mode=ri(0,1);
@@ -9264,7 +9264,7 @@ E("u6-formula-mc",6,["6.13"],2,"gen",function(){
     return mcq("The area of a trapezoid is given by \\(A = \\frac{(a + b)}{2} \\times h\\), where \\(a\\) and \\(b\\) are the parallel sides. A trapezoid has area \\("+A+"\\text{ cm}^2\\), height \\("+h+"\\text{ cm}\\) and one parallel side \\("+b+"\\text{ cm}\\). Find the other parallel side, in centimetres.",
       a+" centimetres",
       [(a+b)+" centimetres",(2*a)+" centimetres",((a+b)/2)+" centimetres"],
-      sol,{mode:mode,a:a,b:b,h:h,A:A});
+      sol,{mode:mode,shape:["trapezoid","cylinder"][mode],a:a,b:b,h:h,A:A});
   }
   var r=pick([3,4,5]);
   var h2=ri(3,12),tries2=0;
@@ -9275,7 +9275,7 @@ E("u6-formula-mc",6,["6.13"],2,"gen",function(){
   return mcq("The volume of a cylinder is given by \\(V = \\pi r^2 h\\). A cylinder has volume \\("+fmt(V,2)+"\\text{ cm}^3\\) and radius \\("+r+"\\text{ cm}\\). Use \\(3.14\\) for \\(\\pi\\). Find its height, in centimetres.",
     h2+" centimetres",
     [(r*h2)+" centimetres",(h2+2*r)+" centimetres",(2*h2)+" centimetres"],
-    sol2,{mode:mode,r:r,h:h2,V:V});
+    sol2,{mode:mode,shape:["trapezoid","cylinder"][mode],r:r,h:h2,V:V});
 });
 
 /* --- 6.15: interpret rates in a context. --- */
@@ -9403,7 +9403,7 @@ E("u6-rate-travel",6,["6.22"],2,"gen",function(){
     return numq("A delivery truck drives from a depot to a first stop, a distance of "+fmt(d1,1)+" km at an average speed of "+v1+" km/h, then continues "+fmt(d2,1)+" km to a second stop at an average speed of "+v2+" km/h. What is the total driving time, in hours?",
       T,0.011,
       "Find the time for each leg, then add: \\[ \\begin{aligned} \\text{first leg} &= \\frac{"+fmt(d1,1)+"}{"+v1+"} = "+fmt(t1,1)+"\\text{ h} \\\\ \\text{second leg} &= \\frac{"+fmt(d2,1)+"}{"+v2+"} = "+fmt(t2,1)+"\\text{ h} \\\\ \\text{total time} &= "+fmt(t1,1)+" + "+fmt(t2,1)+" \\\\ &= "+fmt(T,1)+"\\text{ h} \\end{aligned} \\] The total driving time is <b>"+fmt(T,1)+" hours</b>.",
-      {mode:mode,v1:v1,t1:t1,v2:v2,t2:t2,T:T});
+      {mode:mode,shape:["total time","average speed","fuel cost"][mode],v1:v1,t1:t1,v2:v2,t2:t2,T:T});
   }
   if(mode===1){
     var s1=pick([50,60,70,80,90,100]),u1=pick([0.5,1,1.5,2,2.5,3]);
@@ -9415,7 +9415,7 @@ E("u6-rate-travel",6,["6.22"],2,"gen",function(){
     return numq("A car travels "+fmt(D1,1)+" km in "+fmt(u1,1)+" hours, then a further "+fmt(D2,1)+" km in "+fmt(u2,1)+" hours. What is the average speed for the whole trip, in kilometres per hour?",
       Math.round(avg*10)/10,0.011,
       "Average speed is total distance divided by total time, not the average of the two speeds: \\[ \\begin{aligned} \\text{total distance} &= "+fmt(D1,1)+" + "+fmt(D2,1)+" = "+fmt(D1+D2,1)+"\\text{ km} \\\\ \\text{total time} &= "+fmt(u1,1)+" + "+fmt(u2,1)+" = "+fmt(u1+u2,1)+"\\text{ h} \\\\ \\text{average speed} &= \\frac{"+fmt(D1+D2,1)+"}{"+fmt(u1+u2,1)+"} \\\\ &= "+fmt(avg,1)+"\\text{ km/h} \\end{aligned} \\] The average speed is <b>"+fmt(avg,1)+" kilometres per hour</b>.",
-      {mode:mode,s1:s1,u1:u1,s2:s2,u2:u2,avg:avg});
+      {mode:mode,shape:["total time","average speed","fuel cost"][mode],s1:s1,u1:u1,s2:s2,u2:u2,avg:avg});
   }
   var c=pick([7,8,9,10,11,12]);
   var D=pick([150,200,250,300,350,400,450,500]);
@@ -9425,7 +9425,7 @@ E("u6-rate-travel",6,["6.22"],2,"gen",function(){
   return numq("A truck uses fuel at a rate of "+c+" litres per 100 km. It makes a trip of "+D+" km. Fuel costs $"+fmtF(p,2)+" per litre. What is the fuel cost for the trip, to the nearest cent, in dollars?",
     cost,0.011,
     "Find the fuel used, then its cost: \\[ \\begin{aligned} \\text{fuel used} &= \\frac{"+D+"}{100} \\times "+c+" \\\\ &= "+fmt(litres,1)+"\\text{ L} \\\\ \\text{cost} &= "+fmt(litres,1)+" \\times "+fmtF(p,2)+" \\\\ &= "+fmtF(cost,2)+" \\end{aligned} \\] The fuel cost is <b>$"+fmtF(cost,2)+"</b>.",
-    {mode:mode,c:c,D:D,p:p,litres:litres,cost:cost});
+    {mode:mode,shape:["total time","average speed","fuel cost"][mode],c:c,D:D,p:p,litres:litres,cost:cost});
 });
 /* ============ Class B build (November 22, 2026) ============
    New entries for indicators 6.1, 6.4, 6.7, 6.18, 6.20 and
@@ -10020,7 +10020,7 @@ E("u7-converse-contrapositive",7,["2.3"],2,"gen",function(){
   var sol=ask==="converse"
     ? "The converse swaps the hypothesis and the conclusion, leaving both statements positive: ‘"+conv+"’ The inverse negates both parts without swapping them, and the contrapositive negates both parts and swaps them, so neither of those is the converse."
     : "The contrapositive negates both parts and swaps them: ‘"+contra+"’ The converse swaps the parts without negating them, and the inverse negates both parts without swapping them, so neither of those is the contrapositive.";
-  return mcq("Consider the statement ‘"+orig+"’ Which statement is the "+ask+" of this statement?",key,distract,sol,{h:t.h,c:t.c,nh:t.nh,nc:t.nc,ask:ask});
+  return mcq("Consider the statement ‘"+orig+"’ Which statement is the "+ask+" of this statement?",key,distract,sol,{h:t.h,c:t.c,nh:t.nh,nc:t.nc,ask:ask,shape:ask});
 });
 var U7_FALSE_CONVERSE=[
   {h:"a quadrilateral is a square",c:"it is a rectangle",nh:"a quadrilateral is not a square",nc:"it is not a rectangle",counter:"a rectangle measuring 3 units by 5 units is a rectangle, but it is not a square"},
@@ -10351,7 +10351,7 @@ E("u7-tables-guests",7,["2.9"],2,"gen",function(){
     return numq("A rectangular banquet table seats 6 people: two along each long side and one at each end. Tables are pushed together end to end in a single row, so each added table seats 4 more people. How many tables are needed to seat "+P+" people?",
       t,0.011,
       "Look at the pattern: 1 table seats \\(6\\), 2 tables seat \\(10\\), 3 tables seat \\(14\\). Each added table adds \\(4\\) seats, so \\(t\\) tables seat \\(4t + 2\\) people. Set this equal to the number of people and solve: \\[ \\begin{aligned} 4t + 2 &= "+P+" \\\\ 4t &= "+(P-2)+" \\\\ t &= "+t+" \\end{aligned} \\] The number of tables needed is <b>"+t+"</b>.",
-      {mode:mode,P:P,t:t});
+      {mode:mode,shape:["tables and guests","savings total","fence posts"][mode],P:P,t:t});
   }
   if(mode===1){
     var a=ri(3,10),d=ri(1,4),n=ri(8,20);
@@ -10361,14 +10361,14 @@ E("u7-tables-guests",7,["2.9"],2,"gen",function(){
     return numq("Alex is saving for a trip. In week 1, Alex puts $"+a+" in a jar. Each week after that, Alex puts in $"+d+" more than the week before. How much money is in the jar after "+n+" weeks, in dollars?",
       S,0.011,
       "The weekly amounts form a pattern: \\("+a+", "+(a+d)+", "+(a+2*d)+", \\ldots\\) In week \\("+n+"\\), the amount is \\("+a+" + "+(n-1)+" \\times "+d+" = "+last+"\\) dollars. Pair the first and last weeks, the second and second-last, and so on: each pair sums to \\("+a+" + "+last+" = "+(a+last)+"\\), and there are \\("+n+" \\div 2 = "+(n/2)+"\\) pairs. \\[ \\begin{aligned} \\text{total} &= "+(n/2)+" \\times "+(a+last)+" \\\\ &= "+S+" \\end{aligned} \\] The amount in the jar is <b>$"+S+"</b>.",
-      {mode:mode,a:a,d:d,n:n,S:S});
+      {mode:mode,shape:["tables and guests","savings total","fence posts"][mode],a:a,d:d,n:n,S:S});
   }
   var L=pick([20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80]);
   var posts=L/2+1;
   return numq("A straight fence is built from sections that are each 2 m long. Each section needs one post at its end, and one extra post is placed at the very start of the fence. How many posts are needed for a fence "+L+" m long?",
     posts,0.011,
     "Count the sections first: \\("+L+" \\div 2 = "+(L/2)+"\\) sections. The pattern is one post per section, plus the extra post at the start: \\[ \\begin{aligned} \\text{posts} &= "+(L/2)+" + 1 \\\\ &= "+posts+" \\end{aligned} \\] The number of posts needed is <b>"+posts+"</b>.",
-    {mode:mode,L:L,posts:posts});
+    {mode:mode,shape:["tables and guests","savings total","fence posts"][mode],L:L,posts:posts});
 });
 E("u7-logic-var",7,["2.9"],2,"var",varset([
   function(){return mcq("Four runners, Priya, Marco, June and Theo, finish a race with no ties. Marco finished ahead of June. Theo finished last. Priya finished immediately ahead of Marco. Who finished second?",
@@ -10908,7 +10908,7 @@ E("u2-params-characteristics",2,["4.10"],1,"gen",function(){
     pool.forEach(function(d){if(d!==c&&ds.indexOf(d)<0)ds.push(d);});
     var off=4;while(ds.length<3){var cand=c+off;if(cand!==c&&ds.indexOf(cand)<0)ds.push(cand);off=off>0?-off-1:-off+1;}
     var q=mcq("For "+eq+", what is the y-intercept of the graph?","\\("+c+"\\)",ds.slice(0,3).map(function(d){return "\\("+d+"\\)";}),
-      "The y-intercept is the constant term, \\(c = "+c+"\\): it is where \\(x = 0\\), so \\(y = "+c+"\\)"+".",{mode:mode,a:a,b:b,c:c});
+      "The y-intercept is the constant term, \\(c = "+c+"\\): it is where \\(x = 0\\), so \\(y = "+c+"\\)"+".",{mode:mode,shape:["y-intercept","describe the graph","axis of symmetry"][mode],a:a,b:b,c:c});
     q.figure=parabolaSVG(a,b,c,{});
     return q;
   }
@@ -10917,7 +10917,7 @@ E("u2-params-characteristics",2,["4.10"],1,"gen",function(){
     var good=up?"Opens upward; the vertex is a minimum":"Opens downward; the vertex is a maximum";
     var all=["Opens upward; the vertex is a minimum","Opens upward; the vertex is a maximum","Opens downward; the vertex is a minimum","Opens downward; the vertex is a maximum"];
     var q=mcq("For "+eq+", which statement describes the graph?",good,all.filter(function(x){return x!==good;}),
-      "The sign of \\(a\\) decides the opening: \\(a = "+a+"\\)"+(up?" is positive, so the parabola opens upward and its vertex is the lowest point — a minimum.":" is negative, so the parabola opens downward and its vertex is the highest point — a maximum."),{mode:mode,a:a,b:b,c:c});
+      "The sign of \\(a\\) decides the opening: \\(a = "+a+"\\)"+(up?" is positive, so the parabola opens upward and its vertex is the lowest point — a minimum.":" is negative, so the parabola opens downward and its vertex is the highest point — a maximum."),{mode:mode,shape:["y-intercept","describe the graph","axis of symmetry"][mode],a:a,b:b,c:c});
     q.figure=parabolaSVG(a,b,c,{});
     return q;
   }
@@ -10926,7 +10926,7 @@ E("u2-params-characteristics",2,["4.10"],1,"gen",function(){
   var ans=-k,pool2=[k,-2*k,b,-b,2*k],ds2=[];
   pool2.forEach(function(d){if(d!==ans&&ds2.indexOf(d)<0)ds2.push(d);});
   var q=mcq("For "+eq+", what is the axis of symmetry?","\\(x = "+ans+"\\)",ds2.slice(0,3).map(function(d){return "\\(x = "+d+"\\)";}),
-    "The axis of symmetry is \\(x = \\frac{-b}{2a} = \\frac{-("+b+")}{"+(2*a)+"} = "+ans+"\\)"+".",{mode:mode,a:a,b:b,c:c,k:k});
+    "The axis of symmetry is \\(x = \\frac{-b}{2a} = \\frac{-("+b+")}{"+(2*a)+"} = "+ans+"\\)"+".",{mode:mode,shape:["y-intercept","describe the graph","axis of symmetry"][mode],a:a,b:b,c:c,k:k});
   q.figure=parabolaSVG(a,b,c,{});
   return q;
 });
@@ -11135,7 +11135,7 @@ E("u8-pk-polygon-sum", 8, ["5.5"], 2, "gen", function () {
     var q1 = numq("What is the sum of the interior angles of a " + names[n] + ", in degrees?",
       sum, 0.011,
       "A polygon with n sides splits into n - 2 triangles from one vertex, and each triangle contributes 180 degrees. For a " + names[n] + ", n = " + n + ", so the sum is (" + n + " - 2) x 180 = <b>" + sum + " degrees</b>.",
-      { mode: "pk-polygon-sum", n: n });
+      { mode: "pk-polygon-sum",shape:"angle sum", n: n });
     q1.figure = polySVG(n, false);
     return q1;
   }
@@ -11143,7 +11143,7 @@ E("u8-pk-polygon-sum", 8, ["5.5"], 2, "gen", function () {
   var q2 = numq("A regular " + names[n2] + " has all interior angles equal. What is the measure of one interior angle, in degrees?",
     one, 0.011,
     "The interior angles of a " + names[n2] + " sum to (" + n2 + " - 2) x 180 = " + ((n2 - 2) * 180) + " degrees. A regular polygon shares this sum equally among its " + n2 + " angles, so one angle is " + ((n2 - 2) * 180) + " / " + n2 + " = <b>" + one + " degrees</b>.",
-    { mode: "pk-polygon-one", n: n2 });
+    { mode: "pk-polygon-one",shape:"one interior angle", n: n2 });
   q2.figure = polySVG(n2, true);
   return q2;
 });
@@ -12372,16 +12372,16 @@ E("u8-polygon-inverse",8,["5.5"],1,"gen",function(){
   if(mode===0){
     var n=ri(5,40),S=(n-2)*180;
     return numq("The interior angles of a convex polygon add up to \\("+S+"^\\circ\\). How many sides does the polygon have?",
-      n,0.011,"The sum is \\((n - 2) \\times 180^\\circ\\). So \\(n - 2 = "+S+" \\div 180 = "+(n-2)+"\\), which gives \\(n = \\)<b>\\("+n+"\\)</b>.",{mode:0,n:n});
+      n,0.011,"The sum is \\((n - 2) \\times 180^\\circ\\). So \\(n - 2 = "+S+" \\div 180 = "+(n-2)+"\\), which gives \\(n = \\)<b>\\("+n+"\\)</b>.",{mode:0,shape:"from angle sum",n:n});
   }
   if(mode===1){
     var pair=pick([[5,108],[6,120],[8,135],[9,140],[10,144],[12,150],[15,156],[18,160],[20,162],[24,165]]),n1=pair[0];
     return numq("Each interior angle of a regular polygon measures \\("+pair[1]+"^\\circ\\). How many sides does the polygon have?",
-      n1,0.011,"For a regular polygon each interior angle is \\((n - 2) \\times 180^\\circ \\div n\\). Trying \\(n = "+n1+"\\): \\(("+n1+" - 2) \\times 180 \\div "+n1+" = "+pair[1]+"^\\circ\\). So \\(n = \\)<b>\\("+n1+"\\)</b>. (Equivalently, each exterior angle is \\(180^\\circ - "+pair[1]+"^\\circ = "+(180-pair[1])+"^\\circ\\), and \\(360 \\div "+(180-pair[1])+" = "+n1+"\\).)",{mode:1,n:n1});
+      n1,0.011,"For a regular polygon each interior angle is \\((n - 2) \\times 180^\\circ \\div n\\). Trying \\(n = "+n1+"\\): \\(("+n1+" - 2) \\times 180 \\div "+n1+" = "+pair[1]+"^\\circ\\). So \\(n = \\)<b>\\("+n1+"\\)</b>. (Equivalently, each exterior angle is \\(180^\\circ - "+pair[1]+"^\\circ = "+(180-pair[1])+"^\\circ\\), and \\(360 \\div "+(180-pair[1])+" = "+n1+"\\).)",{mode:1,shape:"from interior angle",n:n1});
   }
   var pr=pick([[4,90],[5,72],[6,60],[8,45],[9,40],[10,36],[12,30],[15,24],[18,20],[20,18],[24,15],[30,12],[36,10],[40,9],[45,8],[60,6],[72,5],[90,4],[120,3],[180,2]]),n2=pr[0];
   return numq("Each exterior angle of a regular polygon measures \\("+pr[1]+"^\\circ\\). How many sides does the polygon have?",
-    n2,0.011,"The exterior angles of any convex polygon add to \\(360^\\circ\\). For a regular polygon they are all equal, so \\(n = 360 \\div "+pr[1]+" = \\)<b>\\("+n2+"\\)</b>.",{mode:2,n:n2});
+    n2,0.011,"The exterior angles of any convex polygon add to \\(360^\\circ\\). For a regular polygon they are all equal, so \\(n = 360 \\div "+pr[1]+" = \\)<b>\\("+n2+"\\)</b>.",{mode:2,shape:"from exterior angle",n:n2});
 });
 E("u8-proof-reason",8,["5.4"],1,"var",varset([
   function(){return mcq("Lines \\(PQ\\) and \\(RS\\) are parallel, cut by a transversal. \\(\\angle a\\) is at the top right of the first intersection, and \\(\\angle b\\) is at the top right of the second intersection. A student writes: “\\(\\angle a = \\angle b\\) because they are alternate interior angles.” What is wrong with the reason?",
@@ -12831,7 +12831,7 @@ E("u8-diagonals",8,["5.5"],1,"gen",function(){
     mode===0
       ?"From one vertex, a diagonal cannot go to the vertex itself or to either of its two neighbours, so it can reach the other \\("+n+" - 3\\) vertices: <b>\\("+ans+"\\)</b> diagonals."
       :"Each of the \\("+n+"\\) vertices connects to \\("+n+" - 3\\) others by a diagonal (not itself, not its two neighbours), and each diagonal is counted twice, once from each end: \\("+n+" \\times "+(n-3)+" \\div 2 = \\)<b>\\("+ans+"\\)</b>.",
-    {n:n,mode:mode,ans:ans});
+    {n:n,mode:mode,shape:["from one vertex","total diagonals"][mode],ans:ans});
 });
 E("u8-isosceles-angles",8,["5.3"],1,"gen",function(){
   var mode=ri(0,1),base,vertex,ans;
@@ -13320,7 +13320,7 @@ E("u2-vertex-shift",2,["4.15"],1,"var",varset([
     key,
     [vt(-h,k)+"; opens "+open,vt(h,-k)+"; opens "+open,vt(-h,-k)+"; opens "+open],
     "In \\(y = a(x - h)^2 + k\\) the vertex is \\((h, k)\\). Here the squared part is \\((x "+(h>0?"- "+h:"+ "+(-h))+")\\), so \\(h = "+h+"\\) (the sign flips from how it appears), and \\(k = "+k+"\\). Since \\(a = "+a+"\\) is "+(a>0?"positive":"negative")+", the graph opens "+open+". The vertex is <b>"+key+"</b>.",
-    {a:a,h:h,k:k});
+    {a:a,h:h,k:k,shape:"equation"});
 },
   function(){
   var a=0,h=0,k=0,tries=0;
@@ -13332,7 +13332,7 @@ E("u2-vertex-shift",2,["4.15"],1,"var",varset([
     key,
     [vt(-h,k)+"; opens "+open,vt(h,-k)+"; opens "+open,vt(-h,-k)+"; opens "+open],
     "The marked point is the vertex, \\(("+h+", "+k+")\\). The arms of the parabola point "+open+", so the graph opens "+open+". The vertex is <b>"+key+"</b>.",
-    {a:a,h:h,k:k});
+    {a:a,h:h,k:k,shape:"graph"});
   qfig.figure=parabolaSVG(a,-2*a*h,a*h*h+k,{labels:"values",marks:[{x:h,y:k}]});
   return qfig;
 }
@@ -13449,7 +13449,7 @@ E("u6-map-distance",6,["6.9"],2,"gen",function(){
     mode===0
       ?"Each map centimetre represents \\("+N+"\\text{ cm} = "+fmt(N/100000,2)+"\\text{ km}\\) on the ground. Actual distance: \\("+dcm+" \\times "+fmt(N/100000,2)+" = \\)<b>\\("+fmt(km,2)+"\\text{ km}\\)</b>."
       :"Each map centimetre represents \\("+fmt(N/100000,2)+"\\text{ km}\\), so the map distance is \\("+km+" \\div "+fmt(N/100000,2)+" = \\)<b>\\("+dcm+"\\text{ cm}\\)</b>.",
-    {N:N,dcm:dcm,km:km,mode:mode,ans:ans});
+    {N:N,dcm:dcm,km:km,mode:mode,shape:["actual distance","map distance"][mode],ans:ans});
 });
 
 /* --- Unit 7: Reasoning --- */

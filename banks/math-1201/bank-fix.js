@@ -139,14 +139,14 @@ E("u2-root-context",2,["1.9","1.20"],2,"gen",function(){
     return numq("A square garden plot has an area of \\("+A+"\\) square metres. What is the perimeter of the plot, to the nearest tenth of a metre?",
       per,0.02,
       "Substitute the area into the area formula for a square and solve for the side: \\[ s = \\sqrt{"+A+"} \\approx "+(Math.round(side*100)/100)+" \\] The perimeter is four side lengths: \\[ P = 4 \\times "+(Math.round(side*100)/100)+" \\approx "+per+" \\] The perimeter is about <b>\\("+per+"\\) m</b>.",
-      {mode:mode,A:A,ans:per});
+      {mode:mode,shape:["square perimeter","cube edge"][mode-1],A:A,ans:per});
   }
   var V=pick([50,60,70,80,90,100,110,120,130,140,150,160,175,190,200]);
   var edge=Math.cbrt(V),ans3=Math.round(edge*10)/10;
   return numq("A cube-shaped tank holds \\("+V+"\\) cubic centimetres of water when full. What is the edge length of the tank, to the nearest tenth of a centimetre?",
     ans3,0.02,
     "Substitute the volume into the volume formula for a cube and solve: \\[ s = \\sqrt[3]{"+V+"} \\approx "+(Math.round(edge*100)/100)+" \\] The edge length is about <b>\\("+ans3+"\\) cm</b>.",
-    {mode:mode,V:V,ans:ans3});
+    {mode:mode,shape:["square perimeter","cube edge"][mode-1],V:V,ans:ans3});
 });
 
 /* U2b. Express a mixed radical as an entire radical (1.17, L2, CR 3) */

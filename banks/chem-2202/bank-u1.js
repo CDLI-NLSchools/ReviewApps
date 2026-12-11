@@ -132,7 +132,7 @@ E("u1-51-name-to-formula",1,["5.1"],1,"gen",function(){
   function gcd(a,b){while(b){var t=a%b;a=b;b=t;}return a;}
   var mol=pick([{n:"carbon dioxide",f:"CO\u2082",w:["CO","C\u2082O","CO\u2083"]},{n:"carbon monoxide",f:"CO",w:["CO\u2082","C\u2082O\u2082","Co"]},{n:"sulfur dioxide",f:"SO\u2082",w:["SO","SO\u2083","S\u2082O"]},{n:"sulfur trioxide",f:"SO\u2083",w:["SO\u2082","S\u2083O","SO\u2084"]},{n:"dinitrogen tetroxide",f:"N\u2082O\u2084",w:["NO\u2082","N\u2084O\u2082","N\u2082O"]},{n:"phosphorus trichloride",f:"PCl\u2083",w:["PCl","P\u2083Cl","PCl\u2085"]},{n:"phosphorus pentachloride",f:"PCl\u2085",w:["PCl\u2083","P\u2085Cl","Cl\u2085P"]},{n:"carbon tetrachloride",f:"CCl\u2084",w:["CCl","C\u2084Cl","CCl\u2083"]},{n:"nitrogen dioxide",f:"NO\u2082",w:["NO","N\u2082O\u2084","NO\u2083"]},{n:"dinitrogen monoxide",f:"N\u2082O",w:["NO","N\u2082O\u2082","NO\u2082"]},{n:"boron trifluoride",f:"BF\u2083",w:["BF","B\u2083F","BF\u2082"]},{n:"silicon dioxide",f:"SiO\u2082",w:["SiO","Si\u2082O","SiO\u2083"]}]);
   if(pick(["ionic","ionic","ionic","molecular"])==="molecular"){
-    return mcq("What is the chemical formula of "+mol.n+"?",mol.f,mol.w,"The name gives the number of each atom directly. Prefixes in the name of a molecular compound become the subscripts in the formula, and a subscript of 1 is not written. The formula is <b>"+mol.f+"</b>.",{name:mol.n});
+    return mcq("What is the chemical formula of "+mol.n+"?",mol.f,mol.w,"The name gives the number of each atom directly. Prefixes in the name of a molecular compound become the subscripts in the formula, and a subscript of 1 is not written. The formula is <b>"+mol.f+"</b>.",{name:mol.n,shape:"molecular"});
   }
   var cats=[{n:"sodium",fd:"Na",q:1,p:0},{n:"potassium",fd:"K",q:1,p:0},{n:"lithium",fd:"Li",q:1,p:0},{n:"silver",fd:"Ag",q:1,p:0},{n:"ammonium",fd:"NH\u2084",q:1,p:1},{n:"magnesium",fd:"Mg",q:2,p:0},{n:"calcium",fd:"Ca",q:2,p:0},{n:"barium",fd:"Ba",q:2,p:0},{n:"strontium",fd:"Sr",q:2,p:0},{n:"zinc",fd:"Zn",q:2,p:0},{n:"copper(II)",fd:"Cu",q:2,p:0},{n:"iron(II)",fd:"Fe",q:2,p:0},{n:"aluminum",fd:"Al",q:3,p:0},{n:"iron(III)",fd:"Fe",q:3,p:0}];
   var ans=[{n:"chloride",fd:"Cl",q:1,p:0},{n:"bromide",fd:"Br",q:1,p:0},{n:"iodide",fd:"I",q:1,p:0},{n:"fluoride",fd:"F",q:1,p:0},{n:"nitrate",fd:"NO\u2083",q:1,p:1},{n:"hydroxide",fd:"OH",q:1,p:1},{n:"oxide",fd:"O",q:2,p:0},{n:"sulfide",fd:"S",q:2,p:0},{n:"sulfate",fd:"SO\u2084",q:2,p:1},{n:"carbonate",fd:"CO\u2083",q:2,p:1},{n:"nitride",fd:"N",q:3,p:0},{n:"phosphate",fd:"PO\u2084",q:3,p:1}];
@@ -146,7 +146,7 @@ E("u1-51-name-to-formula",1,["5.1"],1,"gen",function(){
   var pairs=[[1,1],[2,1],[1,2],[cs+1,as],[cs,as+1],[as,cs],[2,2],[3,2],[cs+2,as],[1,3]],seen={},ds=[];
   var cand=shuffle(pairs.slice());
   for(var i=0;i<cand.length&&ds.length<3;i++){var f=mk(cand[i][0],cand[i][1]);if(f!==correct&&!seen[f]){seen[f]=1;ds.push(f);}}
-  return mcq("What is the chemical formula of "+name+"?",correct,ds,"The "+cat.n+" ion has charge "+cat.q+"+ and the "+an.n+" ion has charge "+an.q+"-. The subscripts are chosen so the total positive charge equals the total negative charge, using "+cs+" cation(s) for every "+as+" anion(s). A polyatomic ion is placed in parentheses when more than one is needed. The formula is <b>"+correct+"</b>.",{name:name});
+  return mcq("What is the chemical formula of "+name+"?",correct,ds,"The "+cat.n+" ion has charge "+cat.q+"+ and the "+an.n+" ion has charge "+an.q+"-. The subscripts are chosen so the total positive charge equals the total negative charge, using "+cs+" cation(s) for every "+as+" anion(s). A polyatomic ion is placed in parentheses when more than one is needed. The formula is <b>"+correct+"</b>.",{name:name,shape:"ionic"});
 });
 
 E("u1-51-formula-to-name",1,["5.1"],1,"gen",function(){
@@ -154,7 +154,7 @@ E("u1-51-formula-to-name",1,["5.1"],1,"gen",function(){
   function gcd(a,b){while(b){var t=a%b;a=b;b=t;}return a;}
   var mol=pick([{f:"CO\u2082",n:"carbon dioxide",w:["carbon monoxide","carbon oxide","dicarbon dioxide"]},{f:"SO\u2083",n:"sulfur trioxide",w:["sulfur dioxide","sulfur oxide","trisulfur oxide"]},{f:"N\u2082O\u2084",n:"dinitrogen tetroxide",w:["nitrogen dioxide","dinitrogen dioxide","nitrogen tetroxide"]},{f:"PCl\u2085",n:"phosphorus pentachloride",w:["phosphorus trichloride","pentaphosphorus chloride","phosphorus chloride"]},{f:"SF\u2086",n:"sulfur hexafluoride",w:["sulfur fluoride","sulfur pentafluoride","hexasulfur fluoride"]},{f:"Cl\u2082O",n:"dichlorine monoxide",w:["chlorine monoxide","dichlorine oxide","chlorine dioxide"]},{f:"NO",n:"nitrogen monoxide",w:["nitrogen dioxide","nitrogen oxide","mononitrogen monoxide"]},{f:"CCl\u2084",n:"carbon tetrachloride",w:["carbon chloride","carbon trichloride","tetracarbon chloride"]}]);
   if(pick(["ionic","ionic","ionic","molecular"])==="molecular"){
-    return mcq("What is the name of "+mol.f+"?",mol.n,mol.w,"Molecular compounds are named with prefixes that state the number of each kind of atom shown by the subscripts. Reading the subscripts in "+mol.f+" gives <b>"+mol.n+"</b>.",{formula:mol.f});
+    return mcq("What is the name of "+mol.f+"?",mol.n,mol.w,"Molecular compounds are named with prefixes that state the number of each kind of atom shown by the subscripts. Reading the subscripts in "+mol.f+" gives <b>"+mol.n+"</b>.",{formula:mol.f,shape:"molecular"});
   }
   var cats=[{n:"sodium",fd:"Na",q:1,p:0},{n:"potassium",fd:"K",q:1,p:0},{n:"lithium",fd:"Li",q:1,p:0},{n:"silver",fd:"Ag",q:1,p:0},{n:"ammonium",fd:"NH\u2084",q:1,p:1},{n:"magnesium",fd:"Mg",q:2,p:0},{n:"calcium",fd:"Ca",q:2,p:0},{n:"barium",fd:"Ba",q:2,p:0},{n:"zinc",fd:"Zn",q:2,p:0},{n:"copper(II)",fd:"Cu",q:2,p:0},{n:"iron(II)",fd:"Fe",q:2,p:0},{n:"copper(I)",fd:"Cu",q:1,p:0},{n:"aluminum",fd:"Al",q:3,p:0},{n:"iron(III)",fd:"Fe",q:3,p:0}];
   var ans=[{n:"chloride",fd:"Cl",q:1,p:0},{n:"bromide",fd:"Br",q:1,p:0},{n:"iodide",fd:"I",q:1,p:0},{n:"fluoride",fd:"F",q:1,p:0},{n:"nitrate",fd:"NO\u2083",q:1,p:1},{n:"hydroxide",fd:"OH",q:1,p:1},{n:"oxide",fd:"O",q:2,p:0},{n:"sulfide",fd:"S",q:2,p:0},{n:"sulfate",fd:"SO\u2084",q:2,p:1},{n:"carbonate",fd:"CO\u2083",q:2,p:1},{n:"nitride",fd:"N",q:3,p:0},{n:"phosphate",fd:"PO\u2084",q:3,p:1}];
@@ -173,7 +173,7 @@ E("u1-51-formula-to-name",1,["5.1"],1,"gen",function(){
   var ex=shuffle(extra.slice());
   for(var j=0;j<ex.length&&ds.length<3;j++){if(ex[j]!==correct&&!seen[ex[j]]){seen[ex[j]]=1;ds.push(ex[j]);}}
   ds=ds.slice(0,3);
-  return mcq("What is the name of "+formula+"?",correct,ds,"The formula contains the "+cat.n+" cation and the "+an.n+" anion, combined so the charges balance. The cation is named first and the anion second, which gives <b>"+correct+"</b>.",{formula:formula});
+  return mcq("What is the name of "+formula+"?",correct,ds,"The formula contains the "+cat.n+" cation and the "+an.n+" anion, combined so the charges balance. The cation is named first and the anion second, which gives <b>"+correct+"</b>.",{formula:formula,shape:"ionic"});
 });
 
 E("u1-51-write-formula",1,["5.1"],2,"gen",function(){
@@ -217,17 +217,17 @@ E("u1-51-acids-hydrates",1,["5.1"],2,"gen",function(){
   var branch=pick(["acid","acid","hydrate","hydrate","molecular"]);
   if(branch==="acid"){
     var a=pick([{f:"HCl(aq)",n:"hydrochloric acid",w:["chloric acid","chlorous acid","hydrogen chloride acid"]},{f:"HBr(aq)",n:"hydrobromic acid",w:["bromic acid","bromous acid","hydrogen bromide acid"]},{f:"HF(aq)",n:"hydrofluoric acid",w:["fluoric acid","fluorous acid","hydrogen fluoride acid"]},{f:"HNO\u2083(aq)",n:"nitric acid",w:["nitrous acid","hydronitric acid","nitrogen acid"]},{f:"H\u2082SO\u2084(aq)",n:"sulfuric acid",w:["sulfurous acid","hydrosulfuric acid","sulfur acid"]},{f:"H\u2082SO\u2083(aq)",n:"sulfurous acid",w:["sulfuric acid","hydrosulfurous acid","sulfur acid"]},{f:"H\u2083PO\u2084(aq)",n:"phosphoric acid",w:["phosphorous acid","hydrophosphoric acid","phosphorus acid"]},{f:"CH\u2083COOH(aq)",n:"acetic acid",w:["carbonic acid","formic acid","hydroacetic acid"]},{f:"H\u2082CO\u2083(aq)",n:"carbonic acid",w:["carbonous acid","hydrocarbonic acid","acetic acid"]}]);
-    return mcq("What is the name of the acid "+a.f+"?",a.n,a.w,"Acids in aqueous solution are named from the anion they contain. An anion ending in ide gives a hydro prefix and an ic ending, an anion ending in ate gives an ic ending, and an anion ending in ite gives an ous ending. Applying the matching pattern gives <b>"+a.n+"</b>.",{formula:a.f});
+    return mcq("What is the name of the acid "+a.f+"?",a.n,a.w,"Acids in aqueous solution are named from the anion they contain. An anion ending in ide gives a hydro prefix and an ic ending, an anion ending in ate gives an ic ending, and an anion ending in ite gives an ous ending. Applying the matching pattern gives <b>"+a.n+"</b>.",{formula:a.f,shape:"acid"});
   }
   if(branch==="hydrate"){
     var salts=[{bf:"CuSO\u2084",bn:"copper(II) sulfate"},{bf:"CaCl\u2082",bn:"calcium chloride"},{bf:"MgSO\u2084",bn:"magnesium sulfate"},{bf:"Na\u2082CO\u2083",bn:"sodium carbonate"},{bf:"BaCl\u2082",bn:"barium chloride"},{bf:"CoCl\u2082",bn:"cobalt(II) chloride"},{bf:"FeSO\u2084",bn:"iron(II) sulfate"},{bf:"ZnSO\u2084",bn:"zinc sulfate"}];
     var pref=["","mono","di","tri","tetra","penta","hexa","hepta","octa","nona","deca","hendeca","dodeca"];
     var s=pick(salts),w=ri(2,10),formula=s.bf+"\u00B7"+w+"H\u2082O",correct=s.bn+" "+pref[w]+"hydrate";
     var ds=[s.bn+" "+pref[w-1]+"hydrate",s.bn+" "+pref[w+1]+"hydrate",s.bn+" "+pref[w+2]+"hydrate"];
-    return mcq("What is the name of the hydrate "+formula+"?",correct,ds,"In a hydrate name, the anhydrous compound is named first. The number of water molecules per formula unit is then stated with a prefix, here "+w+" water molecules, giving the prefix "+pref[w]+". The name is <b>"+correct+"</b>.",{formula:formula,w:w});
+    return mcq("What is the name of the hydrate "+formula+"?",correct,ds,"In a hydrate name, the anhydrous compound is named first. The number of water molecules per formula unit is then stated with a prefix, here "+w+" water molecules, giving the prefix "+pref[w]+". The name is <b>"+correct+"</b>.",{formula:formula,w:w,shape:"hydrate"});
   }
   var m=pick([{f:"N\u2082O\u2084",n:"dinitrogen tetroxide",w:["nitrogen dioxide","dinitrogen dioxide","nitrogen tetroxide"]},{f:"PCl\u2083",n:"phosphorus trichloride",w:["phosphorus chloride","triphosphorus chloride","phosphorus pentachloride"]},{f:"SF\u2086",n:"sulfur hexafluoride",w:["sulfur fluoride","hexasulfur fluoride","sulfur tetrafluoride"]},{f:"CO",n:"carbon monoxide",w:["carbon oxide","carbon dioxide","monocarbon oxide"]},{f:"SO\u2082",n:"sulfur dioxide",w:["sulfur oxide","sulfur monoxide","disulfur oxide"]}]);
-  return mcq("What is the name of the molecular compound "+m.f+"?",m.n,m.w,"The subscripts are read as prefixes in the name, with mono used for a single atom of the second element but omitted for a single atom of the first element. Reading "+m.f+" this way gives <b>"+m.n+"</b>.",{formula:m.f});
+  return mcq("What is the name of the molecular compound "+m.f+"?",m.n,m.w,"The subscripts are read as prefixes in the name, with mono used for a single atom of the second element but omitted for a single atom of the first element. Reading "+m.f+" this way gives <b>"+m.n+"</b>.",{formula:m.f,shape:"molecular"});
 });
 
 E("u1-52-molar-mass",1,["5.2"],2,"gen",function(){
@@ -656,12 +656,12 @@ E("u1-58-concentration",1,["5.8"],2,"gen",function(){
   if(pick(["moles","mass"])==="moles"){
     var n=ri(5,400)/100,v=ri(100,1000),rawC=n/(v/1000);
     var vS=gR(v),vSf=sfStr(vS),leastSf=Math.min(sfStr(gF(n)),vSf),c=sfR(rawC,leastSf);
-    return numq("A solution is made by dissolving "+gF(n)+" mol of solute and making the volume up to "+vS+" mL. Calculate the amount concentration of the solution. Give your answer in mol/L.",c,Math.max(0.01,c*0.02,sfTol(c,leastSf)),"Amount concentration c = n / V. Convert the volume to litres: "+vS+" mL = "+sfF(v/1000,vSf)+" L. Then c = "+gF(n)+" mol / "+sfF(v/1000,vSf)+" L = <b>"+sfK(rawC,leastSf)+" mol/L</b>.",{n:n,v:v});
+    return numq("A solution is made by dissolving "+gF(n)+" mol of solute and making the volume up to "+vS+" mL. Calculate the amount concentration of the solution. Give your answer in mol/L.",c,Math.max(0.01,c*0.02,sfTol(c,leastSf)),"Amount concentration c = n / V. Convert the volume to litres: "+vS+" mL = "+sfF(v/1000,vSf)+" L. Then c = "+gF(n)+" mol / "+sfF(v/1000,vSf)+" L = <b>"+sfK(rawC,leastSf)+" mol/L</b>.",{n:n,v:v,shape:"moles-given"});
   }
   var cps=[{f:"NaCl",m:CHEM_AM.Na+CHEM_AM.Cl},{f:"KNO\u2083",m:CHEM_AM.K+CHEM_AM.N+3*CHEM_AM.O},{f:"C\u2086H\u2081\u2082O\u2086",m:6*CHEM_AM.C+12*CHEM_AM.H+6*CHEM_AM.O},{f:"CuSO\u2084",m:CHEM_AM.Cu+CHEM_AM.S+4*CHEM_AM.O},{f:"NaOH",m:CHEM_AM.Na+CHEM_AM.O+CHEM_AM.H},{f:"CaCl\u2082",m:CHEM_AM.Ca+2*CHEM_AM.Cl}];
   var cp=pick(cps),mass=ri(10,600)/10,v2=pick([250,500,750,1000]),n2=sfR(mass/cp.m,4),rawC2=n2/(v2/1000);
   var v2S=gR(v2),vSf2=sfStr(v2S),leastSf2=Math.min(sfStr(gR(mass)),sfStr(fmtF(cp.m,2)),vSf2),c2=sfR(rawC2,leastSf2);
-  return numq("A solution is made by dissolving "+gR(mass)+" g of "+cp.f+" and making the volume up to "+v2S+" mL. Calculate the amount concentration of the solution. Give your answer in mol/L (the molar mass of "+cp.f+" is "+fmtF(cp.m,2)+" g/mol).",c2,Math.max(0.01,c2*0.02,sfTol(c2,leastSf2)),"First change mass to moles: "+gR(mass)+" g / "+fmtF(cp.m,2)+" g/mol = "+sfF(n2,leastSf2+1)+" mol. Convert the volume: "+v2S+" mL = "+sfF(v2/1000,vSf2)+" L. Then c = n / V = "+sfF(n2,leastSf2+1)+" mol / "+sfF(v2/1000,vSf2)+" L = <b>"+sfK(rawC2,leastSf2)+" mol/L</b>.",{cp:cp.f,mass:mass,v:v2});
+  return numq("A solution is made by dissolving "+gR(mass)+" g of "+cp.f+" and making the volume up to "+v2S+" mL. Calculate the amount concentration of the solution. Give your answer in mol/L (the molar mass of "+cp.f+" is "+fmtF(cp.m,2)+" g/mol).",c2,Math.max(0.01,c2*0.02,sfTol(c2,leastSf2)),"First change mass to moles: "+gR(mass)+" g / "+fmtF(cp.m,2)+" g/mol = "+sfF(n2,leastSf2+1)+" mol. Convert the volume: "+v2S+" mL = "+sfF(v2/1000,vSf2)+" L. Then c = n / V = "+sfF(n2,leastSf2+1)+" mol / "+sfF(v2/1000,vSf2)+" L = <b>"+sfK(rawC2,leastSf2)+" mol/L</b>.",{cp:cp.f,mass:mass,v:v2,shape:"mass-given"});
 });
 
 // Placement ruling, Dec 2, 2026 (Jason): dilution stays under 5.8. The guide elaborates c1V1 = c2V2 only in the Focus for Learning of 8.4, but 8.4's statement concerns society's influence on scientific and technological endeavours, which this calculation item does not assess. The tag follows the assessed performance (stoichiometric calculation, 5.8); the placement is a ruling, not an oversight.
@@ -885,12 +885,12 @@ E("u1-510-airbag-and-fertilizer",1,["5.10"],2,"gen",function(){
   if(pick(["airbag","fertilizer"])==="airbag"){
     var mNaN3=CHEM_AM.Na+3*CHEM_AM.N,mass=ri(20,120),n=sfR(mass/mNaN3,4),nN2=sfR(n*3/2,4),rawAns=nN2*22.7;
     var massS=gR(mass),leastSf=Math.min(sfStr(massS),sfStr(fmtF(mNaN3,2))),ans=sfR(rawAns,leastSf);
-    return numq("A vehicle airbag contains "+massS+" g of sodium azide, NaN\u2083, which decomposes by the reaction 2NaN\u2083 \u2192 2Na + 3N\u2082. What volume of nitrogen gas at STP does the airbag produce? Give your answer in L (the molar mass of NaN\u2083 is "+fmtF(mNaN3,2)+" g/mol).",ans,Math.max(0.05,ans*0.02,sfTol(ans,leastSf)),"Change the mass to moles: "+massS+" g / "+fmtF(mNaN3,2)+" g/mol = "+sfF(n,leastSf+1)+" mol of NaN\u2083. Apply the mole ratio: "+sfF(n,leastSf+1)+" \u00D7 (3 / 2) = "+sfF(nN2,leastSf+1)+" mol of N\u2082. Change to volume at STP: "+sfF(nN2,leastSf+1)+" \u00D7 22.7 L/mol = <b>"+sfK(rawAns,leastSf)+" L</b>.",{mass:mass});
+    return numq("A vehicle airbag contains "+massS+" g of sodium azide, NaN\u2083, which decomposes by the reaction 2NaN\u2083 \u2192 2Na + 3N\u2082. What volume of nitrogen gas at STP does the airbag produce? Give your answer in L (the molar mass of NaN\u2083 is "+fmtF(mNaN3,2)+" g/mol).",ans,Math.max(0.05,ans*0.02,sfTol(ans,leastSf)),"Change the mass to moles: "+massS+" g / "+fmtF(mNaN3,2)+" g/mol = "+sfF(n,leastSf+1)+" mol of NaN\u2083. Apply the mole ratio: "+sfF(n,leastSf+1)+" \u00D7 (3 / 2) = "+sfF(nN2,leastSf+1)+" mol of N\u2082. Change to volume at STP: "+sfF(nN2,leastSf+1)+" \u00D7 22.7 L/mol = <b>"+sfK(rawAns,leastSf)+" L</b>.",{mass:mass,shape:"airbag-gas-volume"});
   }
   var ferts=[{f:"urea, CO(NH\u2082)\u2082",m:CHEM_AM.C+CHEM_AM.O+2*(CHEM_AM.N+2*CHEM_AM.H),nMass:2*CHEM_AM.N},{f:"ammonium nitrate, NH\u2084NO\u2083",m:2*CHEM_AM.N+4*CHEM_AM.H+3*CHEM_AM.O,nMass:2*CHEM_AM.N},{f:"ammonium sulfate, (NH\u2084)\u2082SO\u2084",m:2*CHEM_AM.N+8*CHEM_AM.H+CHEM_AM.S+4*CHEM_AM.O,nMass:2*CHEM_AM.N}];
   var f=pick(ferts),bag=pick([10,20,25,40]),frac=sfR(f.nMass/f.m,4),rawAns=bag*frac;
   var bagS=gR(bag),leastSf=sfStr(bagS),ans=sfR(rawAns,leastSf);
-  return numq("A "+bagS+" kg bag of fertilizer is pure "+f.f+". What mass of nitrogen does the bag contain? Give your answer in kg (the molar mass of the fertilizer is "+fmtF(f.m,2)+" g/mol, and each formula unit contains "+fmtF(f.nMass,2)+" g of nitrogen per mole).",ans,Math.max(0.02,ans*0.02,sfTol(ans,leastSf)),"The fraction of nitrogen by mass is "+fmtF(f.nMass,2)+" / "+fmtF(f.m,2)+" = "+sfF(frac,leastSf+1)+". Multiply by the mass of the bag: "+bagS+" kg \u00D7 "+sfF(frac,leastSf+1)+" = <b>"+sfK(rawAns,leastSf)+" kg</b> of nitrogen.",{fert:f.f,bag:bag});
+  return numq("A "+bagS+" kg bag of fertilizer is pure "+f.f+". What mass of nitrogen does the bag contain? Give your answer in kg (the molar mass of the fertilizer is "+fmtF(f.m,2)+" g/mol, and each formula unit contains "+fmtF(f.nMass,2)+" g of nitrogen per mole).",ans,Math.max(0.02,ans*0.02,sfTol(ans,leastSf)),"The fraction of nitrogen by mass is "+fmtF(f.nMass,2)+" / "+fmtF(f.m,2)+" = "+sfF(frac,leastSf+1)+". Multiply by the mass of the bag: "+bagS+" kg \u00D7 "+sfF(frac,leastSf+1)+" = <b>"+sfK(rawAns,leastSf)+" kg</b> of nitrogen.",{fert:f.f,bag:bag,shape:"fertilizer-nitrogen-mass"});
 });
 
 E("u1-510-application-reasoning",1,["5.10"],2,"var",varset([
@@ -1134,7 +1134,7 @@ E("u1-55-compare-solubility-data", 1, ["5.5"], 2, "gen", function() {
       key,
       distractors,
       "Comparing the maximum mass that dissolves in 100 mL of water at " + gF(temp) + " °C shows that " + reason + ". <b>" + key + "</b>",
-      { askType: 0, askMost: askMost, temp: temp, items: items }
+      { askType: 0, shape: "most-or-least", askMost: askMost, temp: temp, items: items }
     );
   } else {
     var loInt = Math.ceil(lowest.sol + 1.0);
@@ -1150,7 +1150,7 @@ E("u1-55-compare-solubility-data", 1, ["5.5"], 2, "gen", function() {
       key,
       distractors,
       "For a substance to dissolve completely in 100 mL of water, its solubility must be at least " + gF(addedMass) + " g; only " + lowest.name + " has a solubility below " + gF(addedMass) + " g (" + fmtF(lowest.sol, 1) + " g per 100 mL), so excess solid remains. <b>" + key + "</b>",
-      { askType: 1, temp: temp, items: items, addedMass: addedMass }
+      { askType: 1, shape: "will-not-dissolve", temp: temp, items: items, addedMass: addedMass }
     );
   }
 });

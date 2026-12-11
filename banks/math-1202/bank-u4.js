@@ -302,7 +302,7 @@ E("u4-find-pay-error",4,["1.14"],2,"gen",function(){
   return mcq("A student works out a gross pay. The worker put in "+h+" hours at "+u4M(w)+" per hour, and the student wrote: "+h+" x "+fmtF(w,2)+" = "+fmtF(wrong,2)+". What is the correct gross pay?",
    {t:u4M(good),fb:"Yes: the student's multiplication was off. Hours times wage gives this total."},ds,
    "The setup is right; the multiplication is wrong. \\[ \\begin{aligned} \\text{Gross pay} &= "+h+" \\times "+fmtF(w,2)+" \\\\ &= "+fmtF(good,2)+" \\end{aligned} \\] The correct gross pay is <b>"+u4M(good)+"</b>.",
-   {mode:mode});
+   {mode:mode, shape:"mode-"+(mode)});
  }
  if(mode===2){
   var w2=ri(1500,2300)/100, R=ri(35,40), O=ri(3,8), reg=u4R(R*w2), good2=u4R(reg+O*1.5*w2), student=u4R((R+O)*w2);
@@ -312,7 +312,7 @@ E("u4-find-pay-error",4,["1.14"],2,"gen",function(){
   return mcq("A student works out a gross pay. The worker put in "+R+" regular hours and "+O+" overtime hours at "+u4M(w2)+" per hour, with overtime at time and a half. The student paid all "+(R+O)+" hours at the regular rate. What is the correct gross pay?",
    {t:u4M(good2),fb:"Yes: regular hours at the wage, overtime hours at 1.5 times the wage."},ds2,
    "The error is the overtime rate. Correct it and add the parts. \\[ \\begin{aligned} \\text{Regular pay} &= "+R+" \\times "+fmtF(w2,2)+" = "+fmtF(reg,2)+" \\\\ \\text{Overtime pay} &= "+O+" \\times 1.5 \\times "+fmtF(w2,2)+" = "+fmtF(u4R(O*1.5*w2),2)+" \\\\ \\text{Gross pay} &= "+fmtF(reg,2)+" + "+fmtF(u4R(O*1.5*w2),2)+" = "+fmtF(good2,2)+" \\end{aligned} \\] The correct gross pay is <b>"+u4M(good2)+"</b>.",
-   {mode:mode});
+   {mode:mode, shape:"mode-"+(mode)});
  }
  var w3=ri(1400,1900)/100, h3=ri(22,36), tp3=ri(50,180), wage3=u4R(h3*w3), good3=u4R(wage3+tp3);
  var ds3=u4Dist(good3,[{v:wage3,fb:"That repeats the student's error: the tips were left out of gross pay."},
@@ -321,7 +321,7 @@ E("u4-find-pay-error",4,["1.14"],2,"gen",function(){
  return mcq("A student works out a server's gross pay. The server worked "+h3+" hours at "+u4M(w3)+" per hour and earned "+u4M(tp3)+" in tips. The student's answer counted only the hourly wage. What is the correct gross pay?",
   {t:u4M(good3),fb:"Yes: gross pay includes both the wage and the tips."},ds3,
   "The error is the missing tips. Add them to the wage. \\[ \\begin{aligned} \\text{Wage} &= "+h3+" \\times "+fmtF(w3,2)+" = "+fmtF(wage3,2)+" \\\\ \\text{Gross pay} &= "+fmtF(wage3,2)+" + "+fmtF(tp3,2)+" = "+fmtF(good3,2)+" \\end{aligned} \\] The correct gross pay is <b>"+u4M(good3)+"</b>.",
-  {mode:mode});
+  {mode:mode, shape:"mode-"+(mode)});
 },["Compare the student's steps with what the pay should include, and find the step that went wrong.","Rebuild the pay from the stem: hours, rate, overtime or tips, whichever apply."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem states the student's error outright, so nothing has to be diagnosed; the graded work is total the deductions and subtract once.
@@ -354,7 +354,7 @@ E("u4-deduction-calc",4,["1.16"],2,"gen",function(){
  return mcq("A worker's gross pay for one pay period is "+u4M(G)+". "+stem+" What is the "+name+" deduction for this period?",
   {t:u4M(ded),fb:"Yes: apply the stated rate to the gross pay"+(mode===4?", and respect the stated maximum":"")+"."},ds,
   "A percent deduction is the rate times the gross pay. \\[ \\begin{aligned} \\text{"+name+" deduction} &= "+fmt(rate)+"\\% \\times "+fmtF(G,2)+" \\\\ &= "+fmtF(u4R(G*rate/100),2)+" \\end{aligned} \\]"+capNote+" The "+name+" deduction is <b>"+u4M(ded)+"</b>.",
-  {mode:mode,G:G,rate:rate});
+  {mode:mode, shape:"ded-"+((mode)===4?"capped":"plain"),G:G,rate:rate});
 },["Percent deduction means rate times gross pay. Watch for a stated maximum.","Start by writing the rate as a decimal or as a fraction of 100."]);
 
 E("u4-net-from-deductions",4,["1.17"],2,"gen",function(){
