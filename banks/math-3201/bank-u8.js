@@ -199,7 +199,7 @@ E("u8-fcp-restricted",8,["9.19"],2,"gen",function(){
     var factors=[pc];for(var i=1;i<L;i++)factors.push(m-i);
     var ans=factors.reduce(function(x,y){return x*y;},1);
     return numq(L+"-digit numbers are formed from the digits "+set[0]+" to "+set[1]+", with no digit repeated. How many of these numbers are <b>"+(even?"even":"odd")+"</b>?",
-      ans,0.001,"Fill the most restricted position first: the units digit must be "+(even?"even":"odd")+", giving "+pc+" choices from this set. Each remaining position then loses one choice as digits are used: "+factors.join(" × ")+" = "+ans+". Filling left to right without planning runs into trouble at the units position."+J,{T:T,set:set.join("-"),L:L,even:even});
+      ans,0.001,"Fill the most restricted position first: the units digit must be "+(even?"even":"odd")+", giving "+pc+" choices from this set. Each remaining position then loses one choice as digits are used: "+factors.join(" × ")+" = "+ans+". Filling left to right without planning runs into trouble at the units position."+J,{T:T,shape:((T==="people")?"people-ends":((T==="plate"||T==="pin"||T==="code")?"plain-codes":"digit-restriction")),set:set.join("-"),L:L,even:even});
   }
   if(T==="digitsZero"){
     var setZ=pick([[0,9],[0,8],[0,7]]),DZ=rangeDigits(setZ[0],setZ[1]),mz=DZ.length,evenZ=Math.random()<0.5;
@@ -209,11 +209,11 @@ E("u8-fcp-restricted",8,["9.19"],2,"gen",function(){
       var case0=enumNums(DZ,3,pred,0),caseR=totZ-case0;
       var ec=DZ.filter(function(d){return d%2===0&&d!==0;}).length;
       return numq("Three-digit numbers are formed from the digits 0 to "+setZ[1]+", with no digit repeated. How many of these numbers are <b>even</b>?",
-        totZ,0.001,"Split into cases, because 0 behaves differently in the units and hundreds positions. Ends in 0: the hundreds digit has "+(mz-1)+" choices and the tens digit "+(mz-2)+", giving "+case0+" numbers. Ends in an even digit other than 0 ("+ec+" choices): the hundreds digit cannot be 0 or the units digit ("+(mz-2)+" choices) and the tens digit has "+(mz-2)+", giving "+caseR+" numbers. Total: "+case0+" + "+caseR+" = "+totZ+"."+J,{T:T,set:setZ.join("-")});
+        totZ,0.001,"Split into cases, because 0 behaves differently in the units and hundreds positions. Ends in 0: the hundreds digit has "+(mz-1)+" choices and the tens digit "+(mz-2)+", giving "+case0+" numbers. Ends in an even digit other than 0 ("+ec+" choices): the hundreds digit cannot be 0 or the units digit ("+(mz-2)+" choices) and the tens digit has "+(mz-2)+", giving "+caseR+" numbers. Total: "+case0+" + "+caseR+" = "+totZ+"."+J,{T:T,shape:((T==="people")?"people-ends":((T==="plate"||T==="pin"||T==="code")?"plain-codes":"digit-restriction")),set:setZ.join("-")});
     }
     var oc=DZ.filter(function(d){return d%2===1;}).length;
     return numq("Three-digit numbers are formed from the digits 0 to "+setZ[1]+", with no digit repeated. How many of these numbers are <b>odd</b>?",
-      totZ,0.001,"Fill the units position first: "+oc+" odd digits are available. The hundreds digit cannot be 0 or the units digit ("+(mz-2)+" choices), and the tens digit has "+(mz-2)+" choices. Total: "+oc+" × "+(mz-2)+" × "+(mz-2)+" = "+totZ+"."+J,{T:T,set:setZ.join("-")});
+      totZ,0.001,"Fill the units position first: "+oc+" odd digits are available. The hundreds digit cannot be 0 or the units digit ("+(mz-2)+" choices), and the tens digit has "+(mz-2)+" choices. Total: "+oc+" × "+(mz-2)+" × "+(mz-2)+" = "+totZ+"."+J,{T:T,shape:((T==="people")?"people-ends":((T==="plate"||T==="pin"||T==="code")?"plain-codes":"digit-restriction")),set:setZ.join("-")});
   }
   if(T==="mult5"){
     var mset=pick([[[1,9],4],[[1,8],3],[[0,9],3]]);
@@ -221,29 +221,29 @@ E("u8-fcp-restricted",8,["9.19"],2,"gen",function(){
     var predM=function(v){return v%5===0;};
     var u5=enumNums(DM,LM,predM,5),u0=DM.indexOf(0)>=0?enumNums(DM,LM,predM,0):0,totM=u5+u0;
     return numq(LM+"-digit numbers are formed from the digits "+mset[0][0]+" to "+mset[0][1]+", with no digit repeated. How many of these numbers are <b>multiples of 5</b>?",
-      totM,0.001,"A multiple of 5 must end in 0 or 5, so split by the units digit. Ending in 5: fixing the units digit leaves the other positions to be filled from the remaining digits (with the leading digit never 0): "+u5+" numbers."+(u0>0?" Ending in 0: "+u0+" numbers.":" The set has no 0, so this is the only case.")+" Total: "+totM+"."+J,{T:T});
+      totM,0.001,"A multiple of 5 must end in 0 or 5, so split by the units digit. Ending in 5: fixing the units digit leaves the other positions to be filled from the remaining digits (with the leading digit never 0): "+u5+" numbers."+(u0>0?" Ending in 0: "+u0+" numbers.":" The set has no 0, so this is the only case.")+" Total: "+totM+"."+J,{T:T,shape:((T==="people")?"people-ends":((T==="plate"||T==="pin"||T==="code")?"plain-codes":"digit-restriction"))});
   }
   if(T==="plate"){
     var Lp=pick([2,3]),Dp=pick([2,3]),rule=pick(["lettersNR","bothNR","digitsNR"]);
     var lf=rule==="digitsNR"?Math.pow(26,Lp):nPr(26,Lp),df=rule==="lettersNR"?Math.pow(10,Dp):nPr(10,Dp);
     var ruleText=rule==="lettersNR"?"The letters cannot repeat, but the digits may repeat":rule==="bothNR"?"Neither the letters nor the digits can repeat":"The letters may repeat, but the digits cannot repeat";
     return numq("A licence plate has "+Lp+" letters followed by "+Dp+" digits. "+ruleText+". How many different plates are possible?",
-      lf*df,0.001,"Count the two halves with their own rules: the letters give "+lf+" possibilities and the digits give "+df+", and the halves are independent, so multiply: "+(lf*df)+". Positions where repetition is banned shrink (26, 25, ...) while positions allowing it stay constant."+J,{T:T,Lp:Lp,Dp:Dp,rule:rule});
+      lf*df,0.001,"Count the two halves with their own rules: the letters give "+lf+" possibilities and the digits give "+df+", and the halves are independent, so multiply: "+(lf*df)+". Positions where repetition is banned shrink (26, 25, ...) while positions allowing it stay constant."+J,{T:T,shape:((T==="people")?"people-ends":((T==="plate"||T==="pin"||T==="code")?"plain-codes":"digit-restriction")),Lp:Lp,Dp:Dp,rule:rule});
   }
   if(T==="pin"){
     var lenp=pick([4,5,6]),valp=nPr(10,lenp),facp=[];for(var i=0;i<lenp;i++)facp.push(10-i);
     return numq("A PIN is "+lenp+" digits long and no digit may be repeated. How many different PINs are possible?",
-      valp,0.001,"Each position loses a choice as digits are used up: "+facp.join(" × ")+" = "+valp+". (A PIN may start with 0, so the first position keeps all 10 choices.)"+J,{T:T,len:lenp});
+      valp,0.001,"Each position loses a choice as digits are used up: "+facp.join(" × ")+" = "+valp+". (A PIN may start with 0, so the first position keeps all 10 choices.)"+J,{T:T,shape:((T==="people")?"people-ends":((T==="plate"||T==="pin"||T==="code")?"plain-codes":"digit-restriction")),len:lenp});
   }
   if(T==="code"){
     var ac=pick([2,3]),bc=pick([1,2]),dNR=Math.random()<0.5;
     var lv=nPr(26,ac),dv=dNR?nPr(10,bc):Math.pow(10,bc);
     return numq("A code consists of "+ac+" letters (no letter repeated) followed by "+bc+" digit(s)"+(dNR?" (no digit repeated)":" (digits may repeat)")+". How many different codes are possible?",
-      lv*dv,0.001,"The letters contribute "+lv+" possibilities ("+ac+" shrinking choices from 26) and the digits contribute "+dv+", so the total is "+(lv*dv)+". The two parts follow different repetition rules and must be counted separately."+J,{T:T,ac:ac,bc:bc,dNR:dNR});
+      lv*dv,0.001,"The letters contribute "+lv+" possibilities ("+ac+" shrinking choices from 26) and the digits contribute "+dv+", so the total is "+(lv*dv)+". The two parts follow different repetition rules and must be counted separately."+J,{T:T,shape:((T==="people")?"people-ends":((T==="plate"||T==="pin"||T==="code")?"plain-codes":"digit-restriction")),ac:ac,bc:bc,dNR:dNR});
   }
   var np=pick([5,6,7]),valpp=(np-2)*fact(np-1);
   return numq(np+" people are arranging themselves in a line. In how many arrangements is one particular person <b>not</b> at either end?",
-    valpp,0.001,"Place the restricted person first: they have "+(np-2)+" allowed positions (any except the two ends). The other "+(np-1)+" people then arrange freely in \\("+(np-1)+"! = "+fact(np-1)+"\\) ways. Total: \\("+(np-2)+" \\times "+fact(np-1)+" = "+valpp+"\\)."+J,{T:T,n:np});
+    valpp,0.001,"Place the restricted person first: they have "+(np-2)+" allowed positions (any except the two ends). The other "+(np-1)+" people then arrange freely in \\("+(np-1)+"! = "+fact(np-1)+"\\) ways. Total: \\("+(np-2)+" \\times "+fact(np-1)+" = "+valpp+"\\)."+J,{T:T,shape:((T==="people")?"people-ends":((T==="plate"||T==="pin"||T==="code")?"plain-codes":"digit-restriction")),n:np});
 });
 // LEVELBASIS: u8-fcp-cases=taught procedure, multi-step
 E("u8-fcp-cases",8,["9.19"],2,"gen",function(){
@@ -302,54 +302,54 @@ E("u8-factorial-fraction",8,["9.21"],2,"gen",function(){
     var prod=[];for(i=n;i>m;i--)prod.push(i);
     var askV=pick([["Simplify"," and give its value."],["Evaluate","."],["Calculate","."]]);
     return numq(askV[0]+" \\(\\frac{"+n+"!}{"+m+"!}\\)"+askV[1],
-      val,0.001,"Expand and cancel the shared factors: \\(\\frac{"+n+"!}{"+m+"!} = "+prod.join(" \\times ")+" = "+val+"\\). Everything from "+m+" down cancels between the numerator and the denominator.",{n:n,m:m});
+      val,0.001,"Expand and cancel the shared factors: \\(\\frac{"+n+"!}{"+m+"!} = "+prod.join(" \\times ")+" = "+val+"\\). Everything from "+m+" down cancels between the numerator and the denominator.",{n:n,m:m,shape:"numeric"});
   }
   var shape=pick(["p1","p2","p3","n1","p2b","n1b","n2","p4","two","pmix","p3b","n2b","three","p5","n3"]);
   if(shape==="p1")return mcq("Simplify \\(\\frac{(n + 1)!}{n!}\\).",
     MV("n + 1"),[MV("n"),MV("1"),MV("(n + 1) \\times n")],
-    "Expand the numerator one step: \\((n + 1)! = (n + 1) \\times n!\\), so the \\(n!\\) cancels and only \\(n + 1\\) remains.",{shape:shape});
+    "Expand the numerator one step: \\((n + 1)! = (n + 1) \\times n!\\), so the \\(n!\\) cancels and only \\(n + 1\\) remains.",{shape:"symbolic"});
   if(shape==="p2")return mcq("Simplify \\(\\frac{(n + 2)!}{n!}\\).",
     MV("(n + 2)(n + 1)"),[MV("(n + 1) + 1"),MV("(n + 2)(n + 2)"),MV("2n + 3")],
-    "Expand the numerator two steps: \\((n + 2)! = (n + 2)(n + 1) \\times n!\\), so the \\(n!\\) cancels and \\((n + 2)(n + 1)\\) remains.",{shape:shape});
+    "Expand the numerator two steps: \\((n + 2)! = (n + 2)(n + 1) \\times n!\\), so the \\(n!\\) cancels and \\((n + 2)(n + 1)\\) remains.",{shape:"symbolic"});
   if(shape==="p3")return mcq("Simplify \\(\\frac{(n + 3)!}{(n + 1)!}\\).",
     MV("(n + 3)(n + 2)"),[MV("n + 3"),MV("(n + 3)(n + 2)(n + 1)"),MV("2n + 5")],
-    "Expand the numerator down to the denominator: \\((n + 3)! = (n + 3)(n + 2) \\times (n + 1)!\\), so \\((n + 1)!\\) cancels and \\((n + 3)(n + 2)\\) remains.",{shape:shape});
+    "Expand the numerator down to the denominator: \\((n + 3)! = (n + 3)(n + 2) \\times (n + 1)!\\), so \\((n + 1)!\\) cancels and \\((n + 3)(n + 2)\\) remains.",{shape:"symbolic"});
   if(shape==="p2b")return mcq("Simplify \\(\\frac{(n + 2)!}{(n + 1)!}\\).",
     MV("n + 2"),[MV("n + 1"),MV("1"),MV("(n + 2)(n + 1)")],
-    "Expand the numerator one step: \\((n + 2)! = (n + 2) \\times (n + 1)!\\), so the \\((n + 1)!\\) cancels and only \\(n + 2\\) remains.",{shape:shape});
+    "Expand the numerator one step: \\((n + 2)! = (n + 2) \\times (n + 1)!\\), so the \\((n + 1)!\\) cancels and only \\(n + 2\\) remains.",{shape:"symbolic"});
   if(shape==="n1b")return mcq("Simplify \\(\\frac{(n - 1)!}{(n - 2)!}\\).",
     MV("n - 1"),[MV("n - 2"),MV("1"),MV("(n - 1)(n - 2)")],
-    "Expand the numerator one step: \\((n - 1)! = (n - 1) \\times (n - 2)!\\), so the \\((n - 2)!\\) cancels and only \\(n - 1\\) remains.",{shape:shape});
+    "Expand the numerator one step: \\((n - 1)! = (n - 1) \\times (n - 2)!\\), so the \\((n - 2)!\\) cancels and only \\(n - 1\\) remains.",{shape:"symbolic"});
   if(shape==="n2")return mcq("Simplify \\(\\frac{n!}{(n - 2)!}\\).",
     MV("n(n - 1)"),[MV("n - 1"),MV("n^2"),MV("n(n - 1)(n - 2)")],
-    "Expand the numerator two steps: \\(n! = n(n - 1) \\times (n - 2)!\\), so the \\((n - 2)!\\) cancels and \\(n(n - 1)\\) remains.",{shape:shape});
+    "Expand the numerator two steps: \\(n! = n(n - 1) \\times (n - 2)!\\), so the \\((n - 2)!\\) cancels and \\(n(n - 1)\\) remains.",{shape:"symbolic"});
   if(shape==="p4")return mcq("Simplify \\(\\frac{(n + 4)!}{(n + 2)!}\\).",
     MV("(n + 4)(n + 3)"),[MV("n + 4"),MV("(n + 4)(n + 3)(n + 2)"),MV("2n + 7")],
-    "Expand the numerator down to the denominator: \\((n + 4)! = (n + 4)(n + 3) \\times (n + 2)!\\), so \\((n + 2)!\\) cancels and \\((n + 4)(n + 3)\\) remains.",{shape:shape});
+    "Expand the numerator down to the denominator: \\((n + 4)! = (n + 4)(n + 3) \\times (n + 2)!\\), so \\((n + 2)!\\) cancels and \\((n + 4)(n + 3)\\) remains.",{shape:"symbolic"});
   if(shape==="two")return mcq("Simplify \\(\\frac{(2n)!}{(2n - 1)!}\\).",
     MV("2n"),[MV("1"),MV("2n - 1"),MV("(2n)(2n - 1)")],
-    "Expand the numerator one step: \\((2n)! = 2n \\times (2n - 1)!\\), so the \\((2n - 1)!\\) cancels and only \\(2n\\) remains.",{shape:shape});
+    "Expand the numerator one step: \\((2n)! = 2n \\times (2n - 1)!\\), so the \\((2n - 1)!\\) cancels and only \\(2n\\) remains.",{shape:"symbolic"});
   if(shape==="pmix")return mcq("Simplify \\(\\frac{(n + 1)!}{(n - 1)!}\\).",
     MV("(n + 1)n"),[MV("n + 1"),MV("n^2"),MV("(n + 1)n(n - 1)")],
-    "Expand the numerator down to the denominator: \\((n + 1)! = (n + 1)n \\times (n - 1)!\\), so the \\((n - 1)!\\) cancels and \\((n + 1)n\\) remains.",{shape:shape});
+    "Expand the numerator down to the denominator: \\((n + 1)! = (n + 1)n \\times (n - 1)!\\), so the \\((n - 1)!\\) cancels and \\((n + 1)n\\) remains.",{shape:"symbolic"});
   if(shape==="p3b")return mcq("Simplify \\(\\frac{(n + 3)!}{n!}\\).",
     MV("(n + 3)(n + 2)(n + 1)"),[MV("(n + 3)(n + 2)"),MV("(n + 2) + 1"),MV("(n + 3) + (n + 2) + (n + 1)")],
-    "Expand the numerator three steps: \\((n + 3)! = (n + 3)(n + 2)(n + 1) \\times n!\\), so the \\(n!\\) cancels and \\((n + 3)(n + 2)(n + 1)\\) remains.",{shape:shape});
+    "Expand the numerator three steps: \\((n + 3)! = (n + 3)(n + 2)(n + 1) \\times n!\\), so the \\(n!\\) cancels and \\((n + 3)(n + 2)(n + 1)\\) remains.",{shape:"symbolic"});
   if(shape==="n2b")return mcq("Simplify \\(\\frac{(n - 2)!}{(n - 3)!}\\).",
     MV("n - 2"),[MV("n - 3"),MV("1"),MV("(n - 2)(n - 3)")],
-    "Expand the numerator one step: \\((n - 2)! = (n - 2) \\times (n - 3)!\\), so the \\((n - 3)!\\) cancels and only \\(n - 2\\) remains.",{shape:shape});
+    "Expand the numerator one step: \\((n - 2)! = (n - 2) \\times (n - 3)!\\), so the \\((n - 3)!\\) cancels and only \\(n - 2\\) remains.",{shape:"symbolic"});
   if(shape==="three")return mcq("Simplify \\(\\frac{(3n)!}{(3n - 1)!}\\).",
     MV("3n"),[MV("1"),MV("3n - 1"),MV("(3n)(3n - 1)")],
-    "Expand the numerator one step: \\((3n)! = 3n \\times (3n - 1)!\\), so the \\((3n - 1)!\\) cancels and only \\(3n\\) remains.",{shape:shape});
+    "Expand the numerator one step: \\((3n)! = 3n \\times (3n - 1)!\\), so the \\((3n - 1)!\\) cancels and only \\(3n\\) remains.",{shape:"symbolic"});
   if(shape==="p5")return mcq("Simplify \\(\\frac{(n + 5)!}{(n + 4)!}\\).",
     MV("n + 5"),[MV("n + 4"),MV("1"),MV("(n + 5)(n + 4)")],
-    "Expand the numerator one step: \\((n + 5)! = (n + 5) \\times (n + 4)!\\), so the \\((n + 4)!\\) cancels and only \\(n + 5\\) remains.",{shape:shape});
+    "Expand the numerator one step: \\((n + 5)! = (n + 5) \\times (n + 4)!\\), so the \\((n + 4)!\\) cancels and only \\(n + 5\\) remains.",{shape:"symbolic"});
   if(shape==="n3")return mcq("Simplify \\(\\frac{n!}{(n - 3)!}\\).",
     MV("n(n - 1)(n - 2)"),[MV("n(n - 1)"),MV("(n)(n)(n)"),MV("(n - 1) - 1")],
-    "Expand the numerator three steps: \\(n! = n(n - 1)(n - 2) \\times (n - 3)!\\), so the \\((n - 3)!\\) cancels and \\(n(n - 1)(n - 2)\\) remains.",{shape:shape});
+    "Expand the numerator three steps: \\(n! = n(n - 1)(n - 2) \\times (n - 3)!\\), so the \\((n - 3)!\\) cancels and \\(n(n - 1)(n - 2)\\) remains.",{shape:"symbolic"});
   return mcq("Simplify \\(\\frac{n!}{(n - 1)!}\\).",
     MV("n"),[MV("n - 1"),MV("1"),MV("n(n - 1)")],
-    "Expand the numerator one step: \\(n! = n \\times (n - 1)!\\), so the \\((n - 1)!\\) cancels and only \\(n\\) remains.",{shape:shape});
+    "Expand the numerator one step: \\(n! = n \\times (n - 1)!\\), so the \\((n - 1)!\\) cancels and only \\(n\\) remains.",{shape:"symbolic"});
 });
 // LEVELBASIS: u8-factorial-equation=taught procedure, multi-step
 E("u8-factorial-equation",8,["9.22"],2,"gen",function(){
@@ -422,9 +422,9 @@ E("u8-together-apart",8,["9.24"],2,"gen",function(){
   var blockVal=fact(n-1)*2,total=fact(n);
   var ctx=pick(["people stand in a line for a photo","students line up for lunch","runners take their places in a row of lanes"]);
   if(together)return numq(n+" "+ctx+". In how many arrangements are "+names[0]+" and "+names[1]+" standing <b>next to each other</b>?",
-    blockVal,0.001,"Glue the two people together as one block: the block plus the other "+(n-2)+" people make "+(n-1)+" objects, arranged in \\("+(n-1)+"! = "+fact(n-1)+"\\) ways, and the two people can swap inside the block (×2). Total: \\(2 \\times "+fact(n-1)+" = "+blockVal+"\\). Justification for Level 3: the condition is handled by restructuring the objects being counted, not by a direct formula.",{n:n});
+    blockVal,0.001,"Glue the two people together as one block: the block plus the other "+(n-2)+" people make "+(n-1)+" objects, arranged in \\("+(n-1)+"! = "+fact(n-1)+"\\) ways, and the two people can swap inside the block (×2). Total: \\(2 \\times "+fact(n-1)+" = "+blockVal+"\\). Justification for Level 3: the condition is handled by restructuring the objects being counted, not by a direct formula.",{n:n,shape:"together"});
   return numq(n+" "+ctx+". In how many arrangements are "+names[0]+" and "+names[1]+" <b>not</b> next to each other?",
-    total-blockVal,0.001,"Count the complement: there are \\("+n+"! = "+total+"\\) arrangements in total, and the arrangements where the two stand together number \\(2 \\times "+(n-1)+"! = "+blockVal+"\\) (treat the pair as one block). Subtracting: \\("+total+" - "+blockVal+" = "+(total-blockVal)+"\\). Justification for Level 3: the direct count is awkward, so the problem is solved by counting the opposite case.",{n:n});
+    total-blockVal,0.001,"Count the complement: there are \\("+n+"! = "+total+"\\) arrangements in total, and the arrangements where the two stand together number \\(2 \\times "+(n-1)+"! = "+blockVal+"\\) (treat the pair as one block). Subtracting: \\("+total+" - "+blockVal+" = "+(total-blockVal)+"\\). Justification for Level 3: the direct count is awkward, so the problem is solved by counting the opposite case.",{n:n,shape:"apart"});
 });
 // LEVELBASIS: u8-perm-strategy=recognition test
 E("u8-perm-strategy",8,["9.25"],1,"var",varset([
@@ -559,11 +559,11 @@ E("u8-committee-atleast",8,["9.30"],2,"gen",function(){
   if(shape==="atleast"){
     var val=nCr(n,r)-nCr(n-s,r);
     return numq("A committee of "+r+" is to be chosen from "+n+" people, of whom "+s+" are seniors. How many committees include <b>at least one</b> senior?",
-      val,0.001,"Count all committees and subtract the ones the condition forbids (committees with no seniors, chosen entirely from the "+(n-s)+" non-seniors): \\[ \\begin{aligned} \\binom{"+n+"}{"+r+"} - \\binom{"+(n-s)+"}{"+r+"} &= "+nCr(n,r)+" - "+nCr(n-s,r)+" \\\\ &= "+val+" \\end{aligned} \\] Counting 'at least one' directly would need three separate cases; the complement needs one. Justification for Level 3: the productive move is recognizing the complement structure.",{n:n,r:r,s:s});
+      val,0.001,"Count all committees and subtract the ones the condition forbids (committees with no seniors, chosen entirely from the "+(n-s)+" non-seniors): \\[ \\begin{aligned} \\binom{"+n+"}{"+r+"} - \\binom{"+(n-s)+"}{"+r+"} &= "+nCr(n,r)+" - "+nCr(n-s,r)+" \\\\ &= "+val+" \\end{aligned} \\] Counting 'at least one' directly would need three separate cases; the complement needs one. Justification for Level 3: the productive move is recognizing the complement structure.",{n:n,r:r,s:s,shape:"at-least-one"});
   }
   var val2=nCr(n-1,r-1);
   return numq("A committee of "+r+" is to be chosen from "+n+" people, and one particular person, the club president, <b>must</b> be on it. How many different committees are possible?",
-    val2,0.001,"Reserve one seat for the president, then choose the remaining "+(r-1)+" members from the other "+(n-1)+" people: \\[ \\begin{aligned} \\binom{"+(n-1)+"}{"+(r-1)+"} &= "+val2+" \\end{aligned} \\] Fixing the required member first turns a conditional problem into a plain combination. Justification for Level 3: the seat-reservation restructure has to be seen before any formula applies.",{n:n,r:r});
+    val2,0.001,"Reserve one seat for the president, then choose the remaining "+(r-1)+" members from the other "+(n-1)+" people: \\[ \\begin{aligned} \\binom{"+(n-1)+"}{"+(r-1)+"} &= "+val2+" \\end{aligned} \\] Fixing the required member first turns a conditional problem into a plain combination. Justification for Level 3: the seat-reservation restructure has to be seen before any formula applies.",{n:n,r:r,shape:"must-include"});
 });
 // LEVELBASIS: u8-comb-strategy=recognition test
 E("u8-comb-strategy",8,["9.31"],1,"var",varset([
@@ -634,7 +634,7 @@ E("u8-pathways",8,["9.30"],2,"gen",function(){
     var qp=numq("A path travels from point A to point B along the lines of the grid in the diagram, moving only to the right or up. Point B is "+m+" moves to the right and "+n+" moves up from point A. How many different paths are there from A to B?",
       ans,0.001,
       "Every path uses "+(m+n)+" moves in total: "+m+" to the right and "+n+" up, in some order. Choosing which "+m+" of the "+(m+n)+" moves are the rightward ones fixes the whole path, so the count is a combination: \\[ \\begin{aligned} \\binom{"+(m+n)+"}{"+m+"} &= "+ans+" \\end{aligned} \\] The tempting wrong counts miss the structure: "+m+" \\times "+n+" = "+(m*n)+" counts the blocks of the grid, and "+(m+n)+" counts only the moves in a single path.",
-      {arm:arm,m:m,n:n});
+      {arm:arm, shape:"arm-"+(arm),m:m,n:n});
     qp.figure=pathGridSVG(m,n,{});
     return qp;
   }
@@ -644,7 +644,7 @@ E("u8-pathways",8,["9.30"],2,"gen",function(){
     var qw=numq("A path travels from point A to point B along the lines of the grid in the diagram, moving only to the right or up, and the path must pass through point P. How many different paths are there from A to B through P?",
       ans2,0.001,
       "Split the journey at P. From A to P the path makes "+px+" rightward and "+py+" upward moves, in any order: \\(\\binom{"+(px+py)+"}{"+px+"} = "+leg1+"\\) paths. From P to B it makes "+(m2-px)+" rightward and "+(n2-py)+" upward moves: \\(\\binom{"+((m2-px)+(n2-py))+"}{"+(m2-px)+"} = "+leg2+"\\) paths. Every first leg can be followed by every second leg, so multiply: \\("+leg1+" \\times "+leg2+" = "+ans2+"\\).",
-      {arm:arm,m:m2,n:n2,px:px,py:py});
+      {arm:arm, shape:"arm-"+(arm),m:m2,n:n2,px:px,py:py});
     qw.figure=pathGridSVG(m2,n2,{wp:[px,py]});
     return qw;
   }
@@ -661,7 +661,7 @@ E("u8-pathways-context",8,["9.30"],2,"gen",function(){
     var qb=numq("A path travels from point A to point B along the lines of the grid in the diagram, moving only to the right or up. The intersection marked with a cross cannot be used. How many different paths from A to B avoid the marked intersection?",
       ans3,0.001,
       "Count all the paths, then remove the ones that use the marked intersection. In total there are \\(\\binom{"+(m3+n3)+"}{"+m3+"} = "+tot+"\\) paths. A path through the marked intersection is two legs: A to the intersection in \\(\\binom{"+(bx+by)+"}{"+bx+"}\\) ways and onward to B in \\(\\binom{"+((m3-bx)+(n3-by))+"}{"+(m3-bx)+"}\\) ways, giving "+thru+" paths to remove. Avoiding it: \\("+tot+" - "+thru+" = "+ans3+"\\)."+J,
-      {arm:arm,m:m3,n:n3,bx:bx,by:by});
+      {arm:arm, shape:"arm-"+(arm),m:m3,n:n3,bx:bx,by:by});
     qb.figure=pathGridSVG(m3,n3,{blk:[bx,by]});
     return qb;
   }
@@ -677,7 +677,7 @@ E("u8-pathways-context",8,["9.30"],2,"gen",function(){
     var qs=numq(stp.who+" walks from "+stp.from+" to "+stp.to+" along the streets shown in the diagram, walking only east or north, and stops at "+stp.stop+" on the way. The stop is marked as point P in the diagram: it is "+sx+" blocks east and "+sy+" blocks north of the start. The destination is "+m5+" blocks east and "+n5+" blocks north of the start (point A marks the start and point B the destination). How many different routes can "+stp.who+" take that pass the stop?",
       ans5,0.001,
       "Pull the grid out of the story first: eastward and northward blocks are the moves, and the stop splits the walk into two legs. From the start to "+stp.stop+" the walk makes "+sx+" eastward and "+sy+" northward blocks, in any order: \\(\\binom{"+(sx+sy)+"}{"+sx+"} = "+sleg1+"\\) routes. From the stop to the destination it makes "+(m5-sx)+" eastward and "+(n5-sy)+" northward blocks: \\(\\binom{"+((m5-sx)+(n5-sy))+"}{"+(m5-sx)+"} = "+sleg2+"\\) routes. Every first leg can be followed by every second leg, so multiply: \\("+sleg1+" \\times "+sleg2+" = "+ans5+"\\). The street grid is a combination in disguise on each leg: the blocks travelled are chosen, not arranged one by one."+J,
-      {arm:arm,m:m5,n:n5,px:sx,py:sy});
+      {arm:arm, shape:"arm-"+(arm),m:m5,n:n5,px:sx,py:sy});
     qs.figure=pathGridSVG(m5,n5,{wp:[sx,sy]});
     return qs;
   }
@@ -691,7 +691,7 @@ E("u8-pathways-context",8,["9.30"],2,"gen",function(){
   var qc=numq(ctx.who+" walks from "+ctx.from+" to "+ctx.to+" along the streets shown in the diagram, walking only east or north. The destination is "+m4+" blocks east and "+n4+" blocks north of the start (point A marks the start and point B the destination). How many different routes can "+ctx.who+" take?",
     ans4,0.001,
     "Lay the walk out as moves: every route makes "+m4+" eastward blocks and "+n4+" northward blocks, "+(m4+n4)+" blocks in total, and the route is fixed once the positions of the "+m4+" eastward blocks among the "+(m4+n4)+" are chosen: \\[ \\begin{aligned} \\binom{"+(m4+n4)+"}{"+m4+"} &= "+ans4+" \\end{aligned} \\] The street grid is a combination in disguise: the blocks travelled are chosen, not arranged one by one."+J,
-    {arm:arm,m:m4,n:n4});
+    {arm:arm, shape:"arm-"+(arm),m:m4,n:n4});
   qc.figure=pathGridSVG(m4,n4,{});
   return qc;
 });

@@ -300,7 +300,7 @@ E("u4-coterminal", 4, ["7.7", "7.8"], 1, "gen", function () {
       return mcq("Which angle is coterminal with " + th + "°?",
         corr, u4dist3(corr, cands),
         "Coterminal angles differ by a multiple of \\(360^\\circ\\). Since \\(" + th + "^\\circ " + (k >= 0 ? "- " + (360 * k) : "+ " + (360 * -k)) + "^\\circ = " + b + "^\\circ\\), the angle coterminal with " + th + "° in the interval from 0° to 360° is <b>" + b + "°</b>.",
-        { mode: "findDeg", b: b, k: k });
+        { mode: "findDeg",shape:"coterminal angle degrees", b: b, k: k });
     }
     var d = pick(u4DEGS), kk = pick([1, 1, 2, -1]);
     var given = d + 360 * kk;
@@ -309,7 +309,7 @@ E("u4-coterminal", 4, ["7.7", "7.8"], 1, "gen", function () {
     return mcq("Which angle is coterminal with \\(" + u4radBig(given) + "\\)?",
       corrR, u4dist3(corrR, candsR),
       "Coterminal angles differ by a multiple of \\(2\\pi\\). Since \\(" + u4radBig(given) + " " + (kk >= 0 ? "- " + (2 * kk) : "+ " + (2 * -kk)) + "\\pi = " + u4radS(d) + "\\), the angle coterminal with \\(" + u4radBig(given) + "\\) in the interval from 0 to \\(2\\pi\\) is <b>\\(" + u4radS(d) + "\\)</b>.",
-      { mode: "findRad", d: d, k: kk });
+      { mode: "findRad",shape:"coterminal angle radians", d: d, k: kk });
   }
   if (Math.random() < 0.6) {
     var bb = pick([10, 20, 30, 40, 50, 60, 70, 80, 100, 110, 120, 130, 140, 150, 160, 170, 190, 200, 210, 220, 230, 240, 250, 260, 280, 290, 300, 310, 320, 330, 340, 350, -10, -20, -30, -40, -50, -60, -70, -80, -100, -110, -120, -130, -140, -150, -160, -170]);
@@ -318,7 +318,7 @@ E("u4-coterminal", 4, ["7.7", "7.8"], 1, "gen", function () {
     return mcq("The general form of the measures of all angles coterminal with " + bb + "° is",
       corrF, disF,
       "Angles coterminal with " + bb + "° are found by adding or subtracting full rotations of \\(360^\\circ\\), so the general form is <b>" + corrF + "</b>.",
-      { mode: "formDeg", b: bb });
+      { mode: "formDeg",shape:"general form degrees", b: bb });
   }
   var dd2 = pick([30, 45, 60, 120, 135, 150, 210, 225, 240, 300, 315, 330]);
   var corrG = "\\(" + u4radS(dd2) + " + 2\\pi n\\), \\(n \\in I\\)";
@@ -328,7 +328,7 @@ E("u4-coterminal", 4, ["7.7", "7.8"], 1, "gen", function () {
   return mcq("The general form of the measures of all angles coterminal with \\(" + u4radS(dd2) + "\\) is",
     corrG, disG,
     "Angles coterminal with \\(" + u4radS(dd2) + "\\) are found by adding or subtracting full rotations of \\(2\\pi\\), so the general form is <b>" + corrG + "</b>.",
-    { mode: "formRad", d: dd2 });
+    { mode: "formRad",shape:"general form radians", d: dd2 });
 });
 
 /* ---- 7.9: arc length a = r(theta), solved for each of the three quantities ---- */
@@ -340,28 +340,28 @@ E("u4-arc-length", 4, ["7.9"], 1, "gen", function () {
     return numq("An arc is cut on a circle of radius " + r + " cm by a central angle of " + fmt(th, 1) + " rad. What is the length of the arc, to the nearest tenth of a centimetre?",
       Math.round(a * 10) / 10, 0.06,
       "Arc length is \\(a = r\\theta\\), with the angle in radians: \\[ \\begin{aligned} a &= r\\theta \\\\ &= " + r + " \\times " + fmt(th, 1) + " \\\\ &= " + fmt(a, 1) + " \\text{ cm} \\end{aligned} \\] The arc length is <b>" + fmt(a, 1) + " cm</b>.",
-      { mode: "a", r: r, th: th });
+      { mode: "a",shape:"arc length", r: r, th: th });
   }
   if (mode === "r") {
     var r2 = ri(3, 30), th2 = ri(4, 31) / 10, a2 = r2 * th2;
     return numq("An arc of length " + fmt(a2, 1) + " cm is cut on a circle by a central angle of " + fmt(th2, 1) + " rad. What is the radius of the circle, in centimetres?",
       r2, 0.01,
       "Solve \\(a = r\\theta\\) for \\(r\\): \\[ \\begin{aligned} r &= \\frac{a}{\\theta} \\\\ &= \\frac{" + fmt(a2, 1) + "}{" + fmt(th2, 1) + "} \\\\ &= " + r2 + " \\text{ cm} \\end{aligned} \\] The radius is <b>" + r2 + " cm</b>.",
-      { mode: "r", r: r2, th: th2 });
+      { mode: "r",shape:"radius", r: r2, th: th2 });
   }
   if (mode === "t") {
     var r3 = pick([4, 5, 8, 10, 20, 25, 40, 50]), th3 = ri(3, 30) / 10, a3 = r3 * th3;
     return numq("An arc of length " + fmt(a3, 1) + " cm is cut on a circle of radius " + r3 + " cm. What is the measure of the central angle, to the nearest tenth of a radian?",
       Math.round(th3 * 10) / 10, 0.06,
       "Solve \\(a = r\\theta\\) for \\(\\theta\\): \\[ \\begin{aligned} \\theta &= \\frac{a}{r} \\\\ &= \\frac{" + fmt(a3, 1) + "}{" + r3 + "} \\\\ &= " + fmt(th3, 1) + " \\text{ rad} \\end{aligned} \\] The angle is <b>" + fmt(th3, 1) + " rad</b>.",
-      { mode: "t", r: r3, th: th3 });
+      { mode: "t",shape:"central angle", r: r3, th: th3 });
   }
   var thD = pick([30, 45, 60, 90, 120, 135, 150, 180, 210, 240, 270, 300, 315, 330]), rD = ri(2, 20);
   var aD = rD * thD * Math.PI / 180;
   return numq("An arc is cut on a circle of radius " + rD + " cm by a central angle of " + thD + "°. What is the length of the arc, to the nearest tenth of a centimetre?",
     Math.round(aD * 10) / 10, 0.06,
     "The formula \\(a = r\\theta\\) needs the angle in radians: \\(" + thD + "^\\circ = " + u4radS(thD) + "\\) rad. Then \\[ \\begin{aligned} a &= r\\theta \\\\ &= " + rD + " \\times " + u4radS(thD) + " \\\\ &\\approx " + fmt(aD, 1) + " \\text{ cm} \\end{aligned} \\] The arc length is <b>" + fmt(aD, 1) + " cm</b>.",
-    { mode: "deg", r: rD, thD: thD });
+    { mode: "deg",shape:"arc length from degrees", r: rD, thD: thD });
 });
 
 /* ---- 7.10, 7.11: the equation of a circle centred at the origin ---- */
@@ -373,21 +373,21 @@ E("u4-circle-equation", 4, ["7.10", "7.11"], 1, "gen", function () {
     return mcq("What is the equation of the circle with centre (0, 0) and radius " + r + "?",
       corr, ["\\(x^2 + y^2 = " + r + "\\)", "\\(x^2 + y^2 = " + (2 * r * r) + "\\)", "\\(x^2 - y^2 = " + (r * r) + "\\)"],
       "A circle centred at the origin with radius \\(r\\) has equation \\(x^2 + y^2 = r^2\\). With \\(r = " + r + "\\): \\[ \\begin{aligned} x^2 + y^2 &= " + r + "^2 \\\\ &= " + (r * r) + " \\end{aligned} \\] The equation is <b>" + corr + "</b>.",
-      { mode: "r", r: r });
+      { mode: "r",shape:"equation from radius", r: r });
   }
   if (mode === "diam") {
     var d = pick([6, 8, 10, 12, 14, 16, 18, 20, 22, 24]), rr = d / 2, corr2 = "\\(x^2 + y^2 = " + (rr * rr) + "\\)";
     return mcq("What is the equation of the circle with centre (0, 0) and diameter " + d + "?",
       corr2, ["\\(x^2 + y^2 = " + (d * d) + "\\)", "\\(x^2 + y^2 = " + rr + "\\)", "\\(x^2 - y^2 = " + (rr * rr) + "\\)"],
       "The radius is half the diameter: \\(r = " + d + " \\div 2 = " + rr + "\\). Then \\[ \\begin{aligned} x^2 + y^2 &= r^2 \\\\ &= " + rr + "^2 \\\\ &= " + (rr * rr) + " \\end{aligned} \\] The equation is <b>" + corr2 + "</b>.",
-      { mode: "diam", d: d });
+      { mode: "diam",shape:"equation from diameter", d: d });
   }
   if (mode === "fromEq") {
     var k = pick([9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196]), rk = Math.sqrt(k);
     return mcq("What is the radius of the circle \\(x^2 + y^2 = " + k + "\\)?",
       "" + rk, u4dist3("" + rk, ["" + k, (k % 2 === 1 ? "\\(\\frac{" + k + "}{2}\\)" : "" + (k / 2)), "" + (2 * rk), "" + (rk + 1), "" + (3 * rk)]),
       "Comparing with \\(x^2 + y^2 = r^2\\) gives \\(r^2 = " + k + "\\), so \\(r = \\sqrt{" + k + "} = " + rk + "\\). The radius is <b>" + rk + "</b>.",
-      { mode: "fromEq", k: k });
+      { mode: "fromEq",shape:"radius from equation", k: k });
   }
   if (mode === "point") {
     var pt = pick([[3, 4], [4, 3], [6, 8], [8, 6], [5, 12], [12, 5], [9, 12], [12, 9], [8, 15], [15, 8], [7, 24], [24, 7]]);
@@ -395,13 +395,13 @@ E("u4-circle-equation", 4, ["7.10", "7.11"], 1, "gen", function () {
     return mcq("A circle with centre (0, 0) passes through the point (" + pt[0] + ", " + pt[1] + "). What is its equation?",
       corr3, u4dist3(corr3, ["\\(x^2 + y^2 = " + (pt[0] + pt[1]) + "\\)", "\\(x^2 + y^2 = " + Math.abs(pt[0] * pt[0] - pt[1] * pt[1]) + "\\)", "\\(x^2 + y^2 = " + (2 * r2v) + "\\)", "\\((x - " + pt[0] + ")^2 + (y - " + pt[1] + ")^2 = " + r2v + "\\)"]),
       "The radius squared is the squared distance from the origin to the point: \\[ \\begin{aligned} r^2 &= " + pt[0] + "^2 + " + pt[1] + "^2 \\\\ &= " + (pt[0] * pt[0]) + " + " + (pt[1] * pt[1]) + " \\\\ &= " + r2v + " \\end{aligned} \\] The equation is <b>" + corr3 + "</b>.",
-      { mode: "point", pt: pt });
+      { mode: "point",shape:"equation through a point", pt: pt });
   }
   var m = pick([2, 3, 5, 6, 7, 10, 11, 13, 14, 15]), corr4 = "\\(x^2 + y^2 = " + m + "\\)";
   return mcq("What is the equation of the circle with centre (0, 0) and radius \\(\\sqrt{" + m + "}\\)?",
     corr4, u4dist3(corr4, ["\\(x^2 + y^2 = \\sqrt{" + m + "}\\)", "\\(x^2 + y^2 = " + (2 * m) + "\\)", "\\(x^2 + y^2 = " + (m * m) + "\\)", "\\(x^2 + y^2 = " + (3 * m) + "\\)"]),
     "Squaring the radius: \\(r^2 = \\left(\\sqrt{" + m + "}\\right)^2 = " + m + "\\), so the equation is <b>" + corr4 + "</b>.",
-    { mode: "sqrt", m: m });
+    { mode: "sqrt",shape:"equation from radius", m: m });
 });
 
 /* ---- 7.12, 7.17: a point on the terminal arm (find a ratio, or find the angle) ---- */
@@ -422,7 +422,7 @@ E("u4-point-ratios-angle", 4, ["7.12", "7.17"], 2, "gen", function () {
     q = mcq("The point P(" + X + ", " + Y + ") lies on the terminal arm of an angle \\(\\theta\\) in standard position. What is the value of \\(\\" + kind + "\\theta\\)?",
       corr, u4dist3(corr, cands),
       "First find \\(r\\): \\[ \\begin{aligned} r &= \\sqrt{x^2 + y^2} \\\\ &= \\sqrt{" + (X * X) + " + " + (Y * Y) + "} \\\\ &= " + R + " \\end{aligned} \\] With \\(x = " + X + "\\), \\(y = " + Y + "\\) and \\(r = " + R + "\\), the ratio \\(\\" + kind + "\\theta\\) is <b>" + corr + "</b>.",
-      { mode: "ratio", kind: kind, X: X, Y: Y });
+      { mode: "ratio",shape:"ratio", kind: kind, X: X, Y: Y });
   } else {
     var phi = Math.round(Math.atan2(Math.abs(Y), Math.abs(X)) * 180 / Math.PI);
     var angs = [phi, 180 - phi, 180 + phi, 360 - phi];
@@ -430,7 +430,7 @@ E("u4-point-ratios-angle", 4, ["7.12", "7.17"], 2, "gen", function () {
     q = mcq("The point P(" + X + ", " + Y + ") lies on the terminal arm of an angle \\(\\theta\\) in standard position, with \\(0^\\circ \\le \\theta < 360^\\circ\\). What is the measure of \\(\\theta\\), to the nearest degree?",
       target + "°", angs.filter(function (a) { return a !== target; }).map(function (a) { return a + "°"; }),
       "The reference angle is \\(\\tan^{-1}\\left(\\frac{|y|}{|x|}\\right) = \\tan^{-1}\\left(\\frac{" + Math.abs(Y) + "}{" + Math.abs(X) + "}\\right) \\approx " + phi + "^\\circ\\). The point is in Quadrant " + ["I", "II", "III", "IV"][quad - 1] + ", so \\(\\theta = " + target + "^\\circ\\) to the nearest degree.",
-      { mode: "angle", X: X, Y: Y, quad: quad });
+      { mode: "angle",shape:"angle", X: X, Y: Y, quad: quad });
   }
   q.figure = fig;
   return q;

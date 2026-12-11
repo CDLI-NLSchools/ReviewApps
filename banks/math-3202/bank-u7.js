@@ -107,7 +107,7 @@ E("u7-poly-angle-sum", 7, ["3.12"], 1, "gen", function(){
         {v:180*(n-2)/n, fb:"That is the measure of each interior angle. The question asks for the sum of all of them."}
       ], "°", true)); var q=mcq(ctx+" What is the sum of its interior angles?", _bo0[0], _bo0[1],
       "Use the formula sheet formula \\(S = 180(n-2)\\), where \\(n\\) is the number of sides.\n\\[ \\begin{aligned} S &= 180("+n+"-2) \\\\ &= 180 \\times "+(n-2)+" \\\\ &= "+S+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+S+"°</b>.",
-      {mode:"sum", n:n});
+      {mode:"sum", shape:"mode-"+("sum"), n:n});
     q.figure=polygonSVG(regPts(n), {aria:"Regular polygon with "+n+" sides"});
     return q;
   }
@@ -118,7 +118,7 @@ E("u7-poly-angle-sum", 7, ["3.12"], 1, "gen", function(){
       {v:m-2, fb:"That subtracts 2. Dividing by 180 gives \\(n-2\\), so 2 must be added to get \\(n\\)."}
     ], "", true)); return mcq("The interior angles of a regular polygon add to \\("+Sm+"^\\circ\\). How many sides does the polygon have?", _bo1[0], _bo1[1],
     "Work backwards from \\(S = 180(n-2)\\).\n\\[ \\begin{aligned} "+Sm+" &= 180(n-2) \\\\ n-2 &= "+Sm+" \\div 180 \\\\ &= "+(m-2)+" \\\\ n &= "+(m-2)+" + 2 = "+m+" \\end{aligned} \\]\nThe answer is <b>"+m+" sides</b>.",
-    {mode:"revsum", n:m});
+    {mode:"revsum", shape:"mode-"+("revsum"), n:m});
 }, ["Recall the formula that connects the angle sum to the number of sides.", "Start from S = 180(n - 2), and work forwards or backwards depending on what is given."]);
 
 E("u7-iso-angles", 7, ["3.10"], 2, "gen", function(){
@@ -133,7 +133,7 @@ E("u7-iso-angles", 7, ["3.10"], 2, "gen", function(){
         {v:180-2*V, fb:"That doubles the vertex angle before subtracting. Only one vertex angle is subtracted from 180°, then the rest is split equally."}
       ], "°"),
       "The angles opposite equal sides are equal, so the two base angles are the same. Together with the vertex angle they add to \\(180^\\circ\\).\n\\[ \\begin{aligned} \\text{base angle} &= \\frac{180^\\circ - "+V+"^\\circ}{2} \\\\ &= \\frac{"+(180-V)+"^\\circ}{2} \\\\ &= "+base+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+base+"°</b>.",
-      {mode:"vertex-given", V:V});
+      {mode:"vertex-given", shape:"iso-"+(("vertex-given")==="exterior"?"exterior":"isosceles"), V:V});
     q.figure=polygonSVG(triPts(base,base,V), {L:["A","B","C"], ang:{0:"?", 2:V+"°"}, tickSegs:[[2,0],[1,2]], aria:"Isosceles triangle with the vertex angle labelled"});
     return q;
   }
@@ -147,7 +147,7 @@ E("u7-iso-angles", 7, ["3.10"], 2, "gen", function(){
         {v:90-b, fb:"That finds the complement of the base angle, as if the triangle were right angled. Use the full 180° angle sum instead."}
       ], "°"),
       "The two base angles are equal, so together they measure \\(2 \\times "+b+"^\\circ = "+(2*b)+"^\\circ\\). All three angles add to \\(180^\\circ\\).\n\\[ \\begin{aligned} \\text{vertex angle} &= 180^\\circ - 2 \\times "+b+"^\\circ \\\\ &= 180^\\circ - "+(2*b)+"^\\circ \\\\ &= "+vert+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+vert+"°</b>.",
-      {mode:"base-given", b:b});
+      {mode:"base-given", shape:"iso-"+(("base-given")==="exterior"?"exterior":"isosceles"), b:b});
     q.figure=polygonSVG(triPts(b,b,vert), {L:["A","B","C"], ang:{0:b+"°", 2:"?"}, tickSegs:[[2,0],[1,2]], aria:"Isosceles triangle with a base angle labelled"});
     return q;
   }
@@ -162,7 +162,7 @@ E("u7-iso-angles", 7, ["3.10"], 2, "gen", function(){
       {v:180-B, fb:"That subtracts one interior angle from 180°. The exterior angle equals the sum of the two non-adjacent interior angles."}
     ], "°"),
     "An exterior angle of a triangle equals the sum of the two non-adjacent interior angles.\n\\[ \\begin{aligned} \\text{exterior angle} &= "+A+"^\\circ + "+B+"^\\circ \\\\ &= "+ext+"^\\circ \\end{aligned} \\]\nThis matches the straight line at \\(C\\): the interior angle there is \\(180^\\circ - "+ext+"^\\circ = "+C+"^\\circ\\). The answer is <b>"+ext+"°</b>.",
-    {mode:"exterior", A:A, B:B});
+    {mode:"exterior", shape:"iso-"+(("exterior")==="exterior"?"exterior":"isosceles"), A:A, B:B});
   q.figure=polygonSVG(triPts(A,B,C), {L:["A","B","C"], ang:{0:A+"°", 1:B+"°"}, extIdx:2, extLab:"?", aria:"Triangle with an exterior angle at C"});
   return q;
 }, ["Sort out which angles are equal, or which angles the exterior angle combines.", "Start from the triangle angle sum of 180 degrees, and use the equal angles or the straight line where the diagram shows them."]);
@@ -179,7 +179,7 @@ E("u7-para-angles", 7, ["3.11"], 2, "gen", function(){
       {v:360-A, fb:"That subtracts one angle from the full 360° total. Use the parallelogram rules for the specific angle asked about."}
     ], "°"),
     (askOpp?"Opposite angles of a parallelogram are equal. Angle \\(C\\) is opposite angle \\(A\\), so it has the same measure.":"Angles beside each other in a parallelogram are supplementary: they add to \\(180^\\circ\\) because the sides are parallel.\n\\[ \\begin{aligned} \\angle B &= 180^\\circ - "+A+"^\\circ \\\\ &= "+ans+"^\\circ \\end{aligned} \\]")+"\nThe answer is <b>"+ans+"°</b>.",
-    {A:A, ask:askOpp?"opposite":"adjacent"});
+    {A:A, ask:askOpp?"opposite":"adjacent", shape:"ask-"+(askOpp?"opposite":"adjacent")});
   var ang={0:A+"°"}; ang[target]="?";
   q.figure=polygonSVG([[0,0],[8.5,0],[10,4.6],[1.5,4.6]], {L:["A","B","C","D"], ang:ang, aria:"Parallelogram with angle A labelled"});
   return q;
@@ -201,7 +201,7 @@ E("u7-poly-each-angle", 7, ["3.12"], 2, "gen", function(){
         {v:M+20, fb:"That is 20 too high. Find the sum with S = 180(n - 2) first, then divide by the number of sides."}
       ], "°", true),
       "First find the sum with \\(S = 180(n-2)\\), then share it equally among the \\("+n+"\\) angles using \\(M = \\frac{180(n-2)}{n}\\).\n\\[ \\begin{aligned} M &= \\frac{180("+n+"-2)}{"+n+"} \\\\ &= \\frac{"+S+"}{"+n+"} \\\\ &= "+M+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+M+"°</b>.",
-      {mode:"each", n:n});
+      {mode:"each", shape:"mode-"+("each"), n:n});
     q.figure=polygonSVG(regPts(n), {aria:"Regular polygon with "+n+" sides"});
     return q;
   }
@@ -218,7 +218,7 @@ E("u7-poly-each-angle", 7, ["3.12"], 2, "gen", function(){
         {v:E1+10, fb:"That is close but off. The exterior angles total exactly 360°, shared equally among the sides."}
       ], "°", true),
       "The exterior angles of a polygon add to \\(360^\\circ\\). In a regular polygon they are all equal.\n\\[ \\begin{aligned} \\text{each exterior angle} &= \\frac{360^\\circ}{"+n1+"} \\\\ &= "+E1+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+E1+"°</b>.",
-      {mode:"exterior", n:n1});
+      {mode:"exterior", shape:"mode-"+("exterior"), n:n1});
     q.figure=polygonSVG(regPts(n1), {aria:"Regular polygon with "+n1+" sides"});
     return q;
   }
@@ -232,7 +232,7 @@ E("u7-poly-each-angle", 7, ["3.12"], 2, "gen", function(){
         {v:n2-2, fb:"That is 2 too few. The count comes from 360 divided by the exterior angle of "+E2+"°."}
       ], "", true),
       "At each vertex, the interior and exterior angles add to \\(180^\\circ\\). The exterior angles add to \\(360^\\circ\\) in total.\n\\[ \\begin{aligned} \\text{exterior angle} &= 180^\\circ - "+M2+"^\\circ = "+E2+"^\\circ \\\\ n &= \\frac{360}{"+E2+"} = "+n2+" \\end{aligned} \\]\nThe answer is <b>"+n2+" sides</b>.",
-      {mode:"sides-from-angle", n:n2});
+      {mode:"sides-from-angle", shape:"mode-"+("sides-from-angle"), n:n2});
   }
   if(mode===4){
     var n4=pick(INTN), S4=180*(n4-2), M4=S4/n4;
@@ -246,7 +246,7 @@ E("u7-poly-each-angle", 7, ["3.12"], 2, "gen", function(){
         {v:M4+20, fb:"That is 20 too high. First recover the side count from the sum, then divide the sum by it."}
       ], "°", true),
       "Recover the side count from \\("+S4+" = 180(n-2)\\): \\(n-2 = "+(n4-2)+"\\), so \\(n = "+n4+"\\). Then share the sum equally.\n\\[ \\begin{aligned} M &= \\frac{"+S4+"}{"+n4+"} \\\\ &= "+M4+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+M4+"°</b>.",
-      {mode:"each-from-sum", n:n4});
+      {mode:"each-from-sum", shape:"mode-"+("each-from-sum"), n:n4});
   }
   if(mode===5){
     var n5=pick(EXTN), E5=360/n5;
@@ -260,7 +260,7 @@ E("u7-poly-each-angle", 7, ["3.12"], 2, "gen", function(){
         {v:n5-1, fb:"That is 1 too few. The count is 360 divided by the exterior angle."}
       ], "", true),
       "The exterior angles of a polygon add to \\(360^\\circ\\), and in a regular polygon they are all equal.\n\\[ \\begin{aligned} n &= \\frac{360}{"+E5+"} \\\\ &= "+n5+" \\end{aligned} \\]\nThe answer is <b>"+n5+" sides</b>.",
-      {mode:"sides-from-exterior", n:n5});
+      {mode:"sides-from-exterior", shape:"mode-"+("sides-from-exterior"), n:n5});
   }
   var n3=pick(EXTN), E3=360/n3, M3=180-E3;
   return mcq("Each exterior angle of a regular polygon measures \\("+E3+"^\\circ\\). What is the measure of each interior angle?",
@@ -271,7 +271,7 @@ E("u7-poly-each-angle", 7, ["3.12"], 2, "gen", function(){
       {v:90+E3, fb:"That adds the exterior angle to a right angle. At one vertex, the interior and exterior angles add to 180°, a straight line."}
     ], "°", true),
     "At each vertex of a polygon, the interior angle and the exterior angle sit on a straight line, so they add to \\(180^\\circ\\).\n\\[ \\begin{aligned} \\text{interior angle} &= 180^\\circ - "+E3+"^\\circ \\\\ &= "+M3+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+M3+"°</b>.",
-    {mode:"interior-from-exterior", n:n3});
+    {mode:"interior-from-exterior", shape:"mode-"+("interior-from-exterior"), n:n3});
 }, ["Decide whether the question is about the sum, each interior angle, or each exterior angle before calculating.", "Start with the two totals: interior angles use S = 180(n - 2), and exterior angles always add to 360."]);
 
 E("u7-property-applies", 7, ["3.13"], 2, "var", varset([
@@ -452,7 +452,7 @@ E("u7-poly-challenge", 7, ["3.12", "3.15"], 2, "gen", function(){
         {v:S+180, fb:"That is one 180 too many. Check the multiplication 180 times "+(n-2)+"."}
       ], "°", true)); q=mcq("A regular polygon has \\("+n+"\\) sides. What is the sum of its interior angles?", _boq0[0], _boq0[1],
       "Use \\(S = 180(n-2)\\).\n\\[ \\begin{aligned} S &= 180("+n+"-2) \\\\ &= 180 \\times "+(n-2)+" \\\\ &= "+S+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+S+"°</b>.",
-      {mode:"sum", n:n});
+      {mode:"sum", shape:"mode-"+("sum"), n:n});
     q.figure=polygonSVG(regPts(n), {aria:"Regular polygon with "+n+" sides"});
     return q;
   }
@@ -468,7 +468,7 @@ E("u7-poly-challenge", 7, ["3.12", "3.15"], 2, "gen", function(){
         {v:M-9, fb:"That is close but off. Compute the sum first, then divide by "+n1+"."}
       ], "°", true)); q=mcq("A regular polygon has \\("+n1+"\\) sides. What is the measure of each interior angle?", _boq1[0], _boq1[1],
       "Use \\(M = \\frac{180(n-2)}{n}\\).\n\\[ \\begin{aligned} M &= \\frac{180("+n1+"-2)}{"+n1+"} \\\\ &= \\frac{"+S1+"}{"+n1+"} \\\\ &= "+M+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+M+"°</b>.",
-      {mode:"each", n:n1});
+      {mode:"each", shape:"mode-"+("each"), n:n1});
     q.figure=polygonSVG(regPts(n1), {aria:"Regular polygon with "+n1+" sides"});
     return q;
   }
@@ -484,7 +484,7 @@ E("u7-poly-challenge", 7, ["3.12", "3.15"], 2, "gen", function(){
         {v:E2-6, fb:"That is close but off. The exterior angles total exactly 360°, shared equally."}
       ], "°", true)); q=mcq("A regular polygon has \\("+n2+"\\) sides. What is the measure of each exterior angle?", _boq2[0], _boq2[1],
       "The exterior angles of a polygon add to \\(360^\\circ\\), and in a regular polygon they are equal.\n\\[ \\begin{aligned} \\text{each exterior angle} &= \\frac{360^\\circ}{"+n2+"} \\\\ &= "+E2+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+E2+"°</b>.",
-      {mode:"exterior", n:n2});
+      {mode:"exterior", shape:"mode-"+("exterior"), n:n2});
     q.figure=polygonSVG(regPts(n2), {aria:"Regular polygon with "+n2+" sides"});
     return q;
   }
@@ -498,7 +498,7 @@ E("u7-poly-challenge", 7, ["3.12", "3.15"], 2, "gen", function(){
         {v:n3-1, fb:"That is 1 too few. Divide 360 by the exterior angle of "+E3+"°."}
       ], "", true)); return mcq("Each interior angle of a regular polygon measures \\("+M3+"^\\circ\\). How many sides does the polygon have?", _bo0[0], _bo0[1],
       "Find the exterior angle first, then use the exterior total of \\(360^\\circ\\).\n\\[ \\begin{aligned} \\text{exterior angle} &= 180^\\circ - "+M3+"^\\circ = "+E3+"^\\circ \\\\ n &= \\frac{360}{"+E3+"} = "+n3+" \\end{aligned} \\]\nThe answer is <b>"+n3+" sides</b>.",
-      {mode:"sides-from-angle", n:n3});
+      {mode:"sides-from-angle", shape:"mode-"+("sides-from-angle"), n:n3});
   }
   if(mode===4){
     var n4=ri(5,30), S4=180*(n4-2);
@@ -510,7 +510,7 @@ E("u7-poly-challenge", 7, ["3.12", "3.15"], 2, "gen", function(){
         {v:n4-1, fb:"That is 1 too few. Divide the sum by 180 first, then add 2."}
       ], "", true)); return mcq("The interior angles of a regular polygon add to \\("+S4+"^\\circ\\). How many sides does the polygon have?", _bo1[0], _bo1[1],
       "Work backwards from \\(S = 180(n-2)\\).\n\\[ \\begin{aligned} n-2 &= \\frac{"+S4+"}{180} = "+(n4-2)+" \\\\ n &= "+(n4-2)+" + 2 = "+n4+" \\end{aligned} \\]\nThe answer is <b>"+n4+" sides</b>.",
-      {mode:"sides-from-sum", n:n4});
+      {mode:"sides-from-sum", shape:"mode-"+("sides-from-sum"), n:n4});
   }
   if(mode===6){
     var n6=pick(INTN), M6=180*(n6-2)/n6, E6=360/n6;
@@ -522,7 +522,7 @@ E("u7-poly-challenge", 7, ["3.12", "3.15"], 2, "gen", function(){
         {v:90, fb:"That is a right angle. The exterior angle here is the supplement of "+M6+"°."}
       ], "°", true)); return mcq("Each interior angle of a regular polygon measures \\("+M6+"^\\circ\\). What is the measure of each exterior angle?", _bo2[0], _bo2[1],
       "At each vertex, the interior and exterior angles sit on a straight line.\n\\[ \\begin{aligned} \\text{exterior angle} &= 180^\\circ - "+M6+"^\\circ \\\\ &= "+E6+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+E6+"°</b>.",
-      {mode:"exterior-from-interior", n:n6});
+      {mode:"exterior-from-interior", shape:"mode-"+("exterior-from-interior"), n:n6});
   }
   var n5=ri(5,20);
   var _boq3=balOpts(
@@ -535,7 +535,7 @@ E("u7-poly-challenge", 7, ["3.12", "3.15"], 2, "gen", function(){
       {v:n5+2, fb:"That is 2 too many. The number of lines of symmetry of a regular polygon equals its number of sides."}
     ], "", true)); q=mcq("How many lines of symmetry does a regular polygon with \\("+n5+"\\) sides have?", _boq3[0], _boq3[1],
     "A regular polygon has as many lines of symmetry as it has sides: one through each vertex and the midpoint of the opposite side, or between opposite vertices and sides. With \\("+n5+"\\) sides, the count is <b>"+n5+" lines of symmetry</b>.",
-    {mode:"symmetry", n:n5});
+    {mode:"symmetry", shape:"mode-"+("symmetry"), n:n5});
   q.figure=polygonSVG(regPts(n5), {aria:"Regular polygon with "+n5+" sides"});
   return q;
 }, ["Choose the polygon formula that matches what is given: a side count, an angle, or an angle sum.", "Start by deciding whether to work forwards from the side count or backwards from an angle or a sum."]);
@@ -631,7 +631,7 @@ E("u7-pk-trans-relationships", 7, ["3.12"], 2, "gen", function(){
     dis=u5DegOpts(numAns,[180-numAns, a===numAns? a+18:a, 90, numAns+22]);
     if(mode==="same") dis=u5DegOpts(numAns,[a, 90, numAns+20]);
   }
-  var q=mcq(prompt, {t:ans, fb:corrFb}, dis, sol, {mode:mode,a:a});
+  var q=mcq(prompt, {t:ans, fb:corrFb}, dis, sol, {mode:mode, shape:"mode-"+(mode),a:a});
   if(mode==="alt") q.figure=transversalSVG("TR", a+"\u00B0", "BL", "?", {angle:a, parallel:true});
   else if(mode==="vert") q.figure=u5VertSVG(a);
   else if(mode==="same") q.figure=transversalSVG("TR", a+"\u00B0", "BR", "?", {angle:a, parallel:true});
@@ -685,7 +685,7 @@ E("u7-pk-trans-algebra", 7, ["3.12"], 2, "gen", function(){
   var q=mcq("Two parallel lines are cut by a transversal. The marked angles are "+pairName+". One angle measures \\("+givenExpr+"\\) and the other measures \\("+askedExpr+"\\). What is the measure of the angle marked \\("+askedExpr+"\\)?",
     {t:B+"°", fb:"Yes: solving gives x = "+x0+", and substituting back gives "+B+"°."},
     u5DegOpts(B,pool),
-    (supp?("Same side interior angles add to \\(180^\\circ\\): \\[ \\begin{aligned} "+aC+"x + "+bC+"x + "+c+" &= 180 \\\\ "+(aC+bC)+"x &= "+(180-c)+" \\\\ x &= "+x0+" \\end{aligned} \\]"):("Alternate interior angles are equal: \\[ \\begin{aligned} "+aC+"x &= "+bC+"x + "+c+" \\\\ "+(aC-bC)+"x &= "+c+" \\\\ x &= "+x0+" \\end{aligned} \\]"))+" Substituting back, the asked angle is \\("+bC+"("+x0+") + "+c+" = "+B+"^\\circ\\). The answer is <b>"+B+"°</b>.", {x0:x0,B:B,supp:supp});
+    (supp?("Same side interior angles add to \\(180^\\circ\\): \\[ \\begin{aligned} "+aC+"x + "+bC+"x + "+c+" &= 180 \\\\ "+(aC+bC)+"x &= "+(180-c)+" \\\\ x &= "+x0+" \\end{aligned} \\]"):("Alternate interior angles are equal: \\[ \\begin{aligned} "+aC+"x &= "+bC+"x + "+c+" \\\\ "+(aC-bC)+"x &= "+c+" \\\\ x &= "+x0+" \\end{aligned} \\]"))+" Substituting back, the asked angle is \\("+bC+"("+x0+") + "+c+" = "+B+"^\\circ\\). The answer is <b>"+B+"°</b>.", {x0:x0,B:B,supp:supp, shape:"ta-"+((supp)?"supplementary":"equal")});
   q.figure=transversalSVG(gPos,givenExpr,kPos,askedExpr,{angle:A, parallel:true}); return q;
 }, ["Name the pair from the diagram: the name tells you whether to set the expressions equal or add them to 180.", "Solve for x first, then substitute back into the asked expression."]);
 

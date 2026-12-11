@@ -708,7 +708,7 @@ E("u1-error-simplify-gen",1,["3.7"],2,"gen",function(){
     return mcq("A student simplifies \\("+expr+"\\) and gets \\("+stu+"\\). What is the <b>correct</b> simplified form?",
       MV(key),[MV(stu),MV(linS(a,t)),MV(linS(a,b))],
       "Every term in the numerator must be divided by "+a+": \\(\\frac{"+a+"x}{"+a+"} + \\frac{"+b+"}{"+a+"} = x + "+t+"\\). The student divided only the first term by "+a+" and left the second term unchanged. The correct simplified form is <b>\\("+key+"\\)</b>.",
-      {fam:fam,a:a,t:t,b:b});
+      {fam:fam, shape:"fam-"+(fam),a:a,t:t,b:b});
   }
   if(fam==="one"){
     var bb=ri(2,6),m=ri(2,9),a2=bb*m;
@@ -718,7 +718,7 @@ E("u1-error-simplify-gen",1,["3.7"],2,"gen",function(){
     return mcq("A student simplifies \\("+expr2+"\\) and gets \\("+stu2+"\\). What is the <b>correct</b> simplified form?",
       MV(""+m),[MV(stu2),MV(trap),MV(linS(1,0))],
       "Divide the numerator and the denominator by \\("+bb+"x\\): \\(\\frac{"+a2+"x}{"+bb+"x} = \\frac{"+a2+"}{"+bb+"} = "+m+"\\). The \\(x\\) in the numerator cancels with the \\(x\\) in the denominator, leaving 1 in the numerator where the student kept an \\(x\\). The correct simplified form is <b>\\("+m+"\\)</b>.",
-      {fam:fam,a:a2,bb:bb,m:m});
+      {fam:fam, shape:"fam-"+(fam),a:a2,bb:bb,m:m});
   }
   var r=ri(3,9);
   var expr3=FR(quadR(r,-r),linF(-r));
@@ -727,7 +727,7 @@ E("u1-error-simplify-gen",1,["3.7"],2,"gen",function(){
   return mcq("A student simplifies \\("+expr3+"\\) and gets "+stu3+". What is the <b>correct</b> simplified form?",
     key3,[stu3,"\\("+linS(1,-r)+"\\), where \\(x \\ne "+r+"\\)","\\("+linS(1,r)+"\\), where \\(x \\ne "+r+"\\)"],
     "Factor the numerator first: \\("+quadR(r,-r)+" = (x - "+r+")(x + "+r+")\\), a difference of squares. Cancelling the common factor \\((x + "+r+")\\) with the denominator leaves \\(x - "+r+"\\); the student kept the wrong factor. The restriction comes from the original denominator, which is zero when \\(x = "+(-r)+"\\). The correct simplified form is <b>"+key3+"</b>.",
-    {fam:fam,r:r});
+    {fam:fam, shape:"fam-"+(fam),r:r});
 });
 // LEVELBASIS: u1-strategy-divide=taught procedure, multi-step
 E("u1-strategy-divide",1,["3.8"],2,"var",varset([
@@ -762,7 +762,7 @@ E("u1-npv-product",1,["3.9"],2,"gen",function(){
       lst([p,q]),
       [lst([p,q,s]),lst([p]),lst([s,tt])],
       "Only the denominators of the original product matter, and they are read before any cancelling: \\("+linF(p)+"\\) is zero when \\(x = "+p+"\\) and \\("+linF(q)+"\\) is zero when \\(x = "+q+"\\). The numerator factors \\("+linF(s)+"\\) and \\("+linF(tt)+"\\) may be zero without making the product undefined. The non-permissible values are <b>"+lst([p,q])+"</b>.",
-      {mode:mode,p:p,q:q,s:s,t:tt});
+      {mode:mode, shape:"mode-"+(mode),p:p,q:q,s:s,t:tt});
   }
   var p2=draw([]),r1=draw([p2]),r2=draw([p2,r1]),s2=draw([p2,r1,r2]),c=ri(2,9);
   var expr2=FR(linF(s2),linF(p2))+" \\times "+FR(""+c,quadR(r1,r2));
@@ -770,7 +770,7 @@ E("u1-npv-product",1,["3.9"],2,"gen",function(){
     lst([p2,r1,r2]),
     [lst([p2,r1,r2,s2]),lst([r1,r2]),lst([p2,r1])],
     "Only the denominators of the original product matter, and they are read before any cancelling. The denominators are \\("+linF(p2)+"\\) and \\("+quadR(r1,r2)+" = "+linF(r1)+linF(r2)+"\\). Setting each factor equal to zero gives \\(x = "+p2+"\\), \\(x = "+r1+"\\) and \\(x = "+r2+"\\). The numerator factor \\("+linF(s2)+"\\) does not restrict the product. The non-permissible values are <b>"+lst([p2,r1,r2])+"</b>.",
-    {mode:mode,p:p2,r1:r1,r2:r2,s:s2,c:c});
+    {mode:mode, shape:"mode-"+(mode),p:p2,r1:r1,r2:r2,s:s2,c:c});
 });
 // LEVELBASIS: u1-sub-cancel=taught procedure, multi-step
 E("u1-sub-cancel",1,["3.10"],2,"gen",function(){
@@ -899,7 +899,7 @@ E("u2-characteristics-equation",2,["3.18"],1,"gen",function(){
     return mcq("Which statement describes the <b>end behaviour</b> of \\("+f+"\\)?",
       "It extends from "+corr,
       ["It extends from "+(a>0?"Quadrant II to Quadrant IV":"Quadrant III to Quadrant I"),"It extends from Quadrant II to Quadrant I","It extends from Quadrant III to Quadrant IV"],
-      "The function is a cubic (odd degree) with leading coefficient "+a+". "+(a>0?"A positive leading coefficient means the left end falls and the right end rises: Quadrant III to Quadrant I.":"A negative leading coefficient reverses the cubic: Quadrant II to Quadrant IV.")+" The roots affect where the graph crosses the axis, not the end behaviour.",{feat:feat,a:a});
+      "The function is a cubic (odd degree) with leading coefficient "+a+". "+(a>0?"A positive leading coefficient means the left end falls and the right end rises: Quadrant III to Quadrant I.":"A negative leading coefficient reverses the cubic: Quadrant II to Quadrant IV.")+" The roots affect where the graph crosses the axis, not the end behaviour.",{feat:feat,a:a,shape:"feat-end"});
   }
   if(feat==="count"){
     var shape=pick(["distinct","double","triple"]);
@@ -912,7 +912,7 @@ E("u2-characteristics-equation",2,["3.18"],1,"gen",function(){
     return mcq("How many <b>distinct x-intercepts</b> does \\("+fstr+"\\) have?",
       ""+fcnt,["0","1","2","3"].filter(function(x){return x!==""+fcnt;}),
       (shape==="distinct"?"Each of the three different linear factors gives its own x-intercept: \\(x = "+u+"\\), \\(x = "+v+"\\) and \\(x = "+w+"\\).":(shape==="double"?"The squared factor "+linF(u)+"^2 touches the axis at \\(x = "+u+"\\) but it is still only one distinct intercept; together with \\(x = "+v+"\\) there are 2 distinct x-intercepts.":"The cubed factor gives a single distinct x-intercept, \\(x = "+u+"\\), where the graph flattens and crosses."))+" The count is <b>"+fcnt+"</b>.",
-      {feat:feat,shape:shape});
+      {feat:feat,shape:"feat-count"});
   }
   var a3=pick([2,3,-2,-3]),p=ri(-5,5),qq=ri(-5,5),rr=ri(-5,5),t3=0;
   while((p===0||qq===0||rr===0||p===qq||p===rr||qq===rr)&&t3<80){p=ri(-5,5);qq=ri(-5,5);rr=ri(-5,5);t3++;}
@@ -922,7 +922,7 @@ E("u2-characteristics-equation",2,["3.18"],1,"gen",function(){
   return mcq("What is the <b>y-intercept</b> of \\(f(x) = "+(a3<0?"-":"")+Math.abs(a3)+linF(p)+linF(qq)+linF(rr)+"\\)?",
     ""+Y,[""+(a3*P),""+(-P),""+S],
     "Set \\(x = 0\\): each factor becomes the negative of its root, so \\(f(0) = "+a3+" \\times ("+(-p)+") \\times ("+(-qq)+") \\times ("+(-rr)+") = "+Y+"\\). Three negative factors give a negative product before the leading coefficient is applied. The y-intercept is <b>"+Y+"</b>.",
-    {feat:"yint",Y:Y});
+    {feat:"yint",Y:Y,shape:"feat-yint"});
 });
 // LEVELBASIS: u2-match-equation-graph=indicator-named taught procedure
 E("u2-match-equation-graph",2,["3.19"],2,"gen",function(){
@@ -983,7 +983,7 @@ E("u2-graph-characteristics",2,["3.17"],1,"gen",function(){
     var q=mcq("What is the <b>range</b> of the polynomial function shown?",
       "\\(\\{y \\mid "+corr+", \\ y \\in \\mathbb{R}\\}\\)",
       ["\\(\\{y \\mid y \\ge "+(-k)+", \\ y \\in \\mathbb{R}\\}\\)","\\(\\{y \\mid "+(s>0?("y \\le "+k):("y \\ge "+k))+", \\ y \\in \\mathbb{R}\\}\\)","\\(\\{y \\mid y \\in \\mathbb{R}\\}\\)"],
-      "The vertex of the parabola is at \\(y = "+k+"\\) and the graph "+(s>0?"opens upward, so every value from "+k+" upward occurs":"opens downward, so every value from "+k+" downward occurs")+". The range is <b>\\(\\{y \\mid "+corr+"\\}\\)</b>.",{feat:feat,k:k});
+      "The vertex of the parabola is at \\(y = "+k+"\\) and the graph "+(s>0?"opens upward, so every value from "+k+" upward occurs":"opens downward, so every value from "+k+" downward occurs")+". The range is <b>\\(\\{y \\mid "+corr+"\\}\\)</b>.",{feat:feat, shape:"feat-"+(feat),k:k});
     q.figure=functionPlotSVG(fn,-6,6,-10,14);return q;
   }
   if(feat==="xint"){
@@ -993,7 +993,7 @@ E("u2-graph-characteristics",2,["3.17"],1,"gen",function(){
     var roots=[r1,r2,-2];var distinct=new Set(roots).size;
     var q2=mcq("How many <b>x-intercepts</b> does the graphed polynomial function have?",
       ""+distinct,["0","1","2","3"].filter(function(v){return v!==""+distinct;}),
-      "Count where the curve crosses the x-axis: it crosses at "+distinct+" distinct point"+(distinct===1?"":"s")+", so there are <b>"+distinct+" x-intercepts</b>.",{feat:feat,distinct:distinct});
+      "Count where the curve crosses the x-axis: it crosses at "+distinct+" distinct point"+(distinct===1?"":"s")+", so there are <b>"+distinct+" x-intercepts</b>.",{feat:feat, shape:"feat-"+(feat),distinct:distinct});
     q2.figure=functionPlotSVG(fn2,-6,6,-30,30);return q2;
   }
   var k3=pick([-6,-3,2,4,6]),a3=pick([1,-1]),h3=ri(-2,1),Y3,vals3,g3=0;
@@ -1002,7 +1002,7 @@ E("u2-graph-characteristics",2,["3.17"],1,"gen",function(){
   var fn3=function(x){return a3*(x-h3)*(x-h3)+k3;};
   var q3=mcq("What is the <b>y-intercept</b> of the graphed polynomial function?",
     ""+Y3,[""+k3,""+(-Y3),""+(a3*(h3+1)*(h3+1)+k3)],
-    "The y-intercept is where the curve crosses the y-axis, at \\(x = 0\\). Reading the graph there gives <b>"+Y3+"</b>. (The vertex value "+k3+" is the distractor: it is read at the turning point, not at the y-axis.)",{feat:feat});
+    "The y-intercept is where the curve crosses the y-axis, at \\(x = 0\\). Reading the graph there gives <b>"+Y3+"</b>. (The vertex value "+k3+" is the distractor: it is read at the turning point, not at the y-axis.)",{feat:feat, shape:"feat-"+(feat)});
   q3.figure=functionPlotSVG(fn3,-6,6,-10,14);return q3;
 });
 // Level audit Nov 25, 2026: retagged 1 to 2. The matching list bundles four characteristics (degree, leading coefficient sign, turning points, y-intercept); coordinating several graph readings to discriminate the options is Webb DOK 2, not a single read.
@@ -1072,7 +1072,7 @@ E("u2-correct-the-claim-cr",2,["3.17"],2,"var",varset([
        "Both ends of the graph rise without bound",
        "Both ends of the graph fall without bound"],
       "The degree is odd and the leading coefficient is negative, so the two ends go in opposite directions: the left end rises and the right end falls. The student described the end behaviour of a cubic with a positive leading coefficient.",
-      {sc:"end-behaviour"});
+      {sc:"end-behaviour", shape:"sc-"+("end-behaviour")});
   },
   function(){
     var r=pick([1,2,3]), s=pick([-3,-2,-1,4]);
@@ -1083,7 +1083,7 @@ E("u2-correct-the-claim-cr",2,["3.17"],2,"var",varset([
        "The graph touches the x-axis at \\(x = "+s+"\\) and turns around",
        "The graph crosses the x-axis at \\(x = "+r+"\\) and flattens there"],
       "The factor "+linF(r)+" appears squared, so the zero at \\(x = "+r+"\\) has multiplicity 2, an even multiplicity: the graph touches the axis there and turns around rather than crossing. The zero at \\(x = "+s+"\\) has multiplicity 1, so the graph crosses there.",
-      {sc:"multiplicity"});
+      {sc:"multiplicity", shape:"sc-"+("multiplicity")});
   },
   function(){
     var a=pick([1,2,-1,-2]), b=ri(-4,4), c=ri(-5,5), d=ri(-6,6);
@@ -1093,7 +1093,7 @@ E("u2-correct-the-claim-cr",2,["3.17"],2,"var",varset([
        "A cubic function has exactly three turning points, as the student says",
        "A cubic function can have any number of turning points"],
       "The derivative of a cubic is a quadratic, which has at most two zeros, so a cubic graph has at most two turning points. (Some cubics, such as \\(y = x^3\\), have none, so exactly two is not guaranteed either.)",
-      {sc:"turning-points"});
+      {sc:"turning-points", shape:"sc-"+("turning-points")});
   }
 ]));
 // LEVELBASIS: u2-zeros-and-intercept-cr=taught procedure, multi-step
@@ -1247,14 +1247,14 @@ E("u3-decimal-convert",3,["7.1"],1,"gen",function(){
     return numq("Convert "+r+" radians to degrees, to the nearest degree.",
       Math.round(deg),1.5,
       "Multiply by \\(\\frac{180^\\circ}{\\pi}\\): \\("+r+" \\times \\frac{180^\\circ}{\\pi} \\approx "+fmt(deg,1)+"^\\circ\\), which rounds to <b>"+Math.round(deg)+"°</b>. A proportion works the same way: \\(\\frac{180^\\circ}{\\pi} = \\frac{x}{"+r+"}\\).",
-      {r:r});
+      {r:r,shape:"rad-to-deg"});
   }
   var dg=pick([55,65,70,80,85,95,100,105,115,125,140,155,160,170,185,195,200,205,215,230,245,250,260,275,290,305,320,325,335,350]);
   var rad=dg*Math.PI/180;
   return numq("Convert \\("+dg+"^\\circ\\) to radians, to two decimal places.",
     Math.round(rad*100)/100,0.02,
     "Multiply by \\(\\frac{\\pi}{180^\\circ}\\): \\("+dg+" \\times \\frac{\\pi}{180} \\approx "+fmt(rad,3)+"\\), which rounds to <b>"+fmt(Math.round(rad*100)/100,2)+"</b> radians.",
-    {dg:dg});
+    {dg:dg,shape:"deg-to-rad"});
 });
 // LEVELBASIS: u3-graph-amplitude=direct recall
 E("u3-graph-amplitude",3,["7.2"],1,"gen",function(){
@@ -1280,14 +1280,14 @@ E("u3-graph-period-midline",3,["7.2"],1,"gen",function(){
     var q=mcq("What is the <b>period</b> of the sinusoidal function shown, in degrees?",
       ""+per,pd,
       "One complete cycle of the graph spans "+per+"° before the pattern repeats (measure peak to peak or start to start of a cycle). The period is <b>"+per+"°</b>. The coefficient \\(b = "+b+"\\) is not itself the period; the period is \\(\\frac{360^\\circ}{b}\\).",
-      {feat:feat,b:b});
+      {feat:feat, shape:"feat-"+(feat),b:b});
     q.figure=functionPlotSVG(fn,0,720,-(a+Math.abs(d)+2),a+Math.abs(d)+2,{gx:90,gy:1,labelX:true,labelY:true});
     return q;
   }
   var q2=mcq("What is the <b>equation of the midline</b> (sinusoidal axis) of the function shown?",
     "y = "+d,["y = "+a,"y = "+(d+a),"y = "+(-d===0?1:-d)],
     "The graph oscillates evenly between \\(y = "+(d+a)+"\\) and \\(y = "+(d-a)+"\\); the midline sits halfway between them: \\(\\frac{"+(d+a)+" + ("+(d-a)+")}{2} = "+d+"\\). The midline is <b>\\(y = "+d+"\\)</b>.",
-    {feat:feat,d:d});
+    {feat:feat, shape:"feat-"+(feat),d:d});
   q2.figure=functionPlotSVG(fn,0,720,-(a+Math.abs(d)+2),a+Math.abs(d)+2,{gx:90,gy:1,labelX:true,labelY:true});
   return q2;
 });
@@ -1372,14 +1372,14 @@ E("u3-eq-amplitude-period",3,["7.4"],1,"gen",function(){
     return mcq("What is the <b>amplitude</b> of \\("+eq+"\\)?",
       _na[0],_na[1],
       "The amplitude is \\(|a|\\), the size of the coefficient in front of the "+trig+" term: \\(|"+a+"| = "+Math.abs(a)+"\\). The sign of \\(a\\) only flips the graph; it does not change the amplitude.",
-      {feat:feat,a:a,b:b});
+      {feat:feat, shape:"feat-"+(feat),a:a,b:b});
   }
   var per=360/b;
   var _np=normOpts(""+per,[""+b,""+(360*b===per?180:360*b),""+(per===360?90:360)]);
   return mcq("What is the <b>period</b>, in degrees, of \\("+eq+"\\)?",
     _np[0],_np[1],
     "The period is \\(\\frac{360^\\circ}{b} = \\frac{360^\\circ}{"+b+"} = "+per+"^\\circ\\). The coefficient \\(b = "+b+"\\) compresses or stretches the basic cycle; it is not the period itself.",
-    {feat:feat,b:b,per:per});
+    {feat:feat, shape:"feat-"+(feat),b:b,per:per});
 });
 // LEVELBASIS: u3-eq-range-midline=direct recall
 E("u3-eq-range-midline",3,["7.4"],1,"gen",function(){
@@ -1391,13 +1391,13 @@ E("u3-eq-range-midline",3,["7.4"],1,"gen",function(){
     return mcq("What is the <b>equation of the midline</b> of \\("+eq+"\\)?",
       "y = "+d,["y = "+a,"y = "+(-d),"y = "+(d+Math.abs(a))],
       "The midline is set by the vertical shift \\(d\\): the graph oscillates evenly around \\(y = d = "+d+"\\). The value \\("+hi+"\\) is the maximum, not the midline.",
-      {feat:feat,d:d});
+      {feat:feat, shape:"feat-"+(feat),d:d});
   }
   return mcq("What is the <b>range</b> of \\("+eq+"\\)?",
     "\\(\\{y \\mid "+lo+" \\le y \\le "+hi+"\\}\\)",
     ["\\(\\{y \\mid "+(-Math.abs(a))+" \\le y \\le "+Math.abs(a)+"\\}\\)","\\(\\{y \\mid "+d+" \\le y \\le "+hi+"\\}\\)","\\(\\{y \\mid "+lo+" \\le y \\le "+d+"\\}\\)"],
     "The amplitude is \\(|a| = "+Math.abs(a)+"\\), so the graph runs from \\(d - |a| = "+lo+"\\) up to \\(d + |a| = "+hi+"\\) around the midline \\(y = "+d+"\\). The interval that stops at the midline, and the one that forgets the vertical shift, are the traps.",
-    {feat:feat,a:a,d:d});
+    {feat:feat, shape:"feat-"+(feat),a:a,d:d});
 });
 // LEVELBASIS: u3-eq-phase-shift=direct recall
 E("u3-eq-phase-shift",3,["7.4"],1,"var",varset([
@@ -1474,12 +1474,12 @@ E("u3-data-fit-params",3,["7.6"],1,"gen",function(){
     var q=mcq("Heights of a tide in Petty Harbour are recorded every 3 hours. "+tbl+" Which value, in metres, is the <b>amplitude</b> of a sinusoidal model of this data?",
       fmt(a),[fmt(d),fmt(d+a),fmt(2*a)],
       "The heights run from a low of "+fmt(d-a)+" m to a high of "+fmt(d+a)+" m around a midline of "+fmt(d)+" m. The amplitude is the distance from the midline to the high: "+fmt(d+a)+" - "+fmt(d)+" = <b>"+fmt(a)+" m</b>.",
-      {feat:feat,a:a,d:d}); q.figure=fig; return q;
+      {feat:feat, shape:"feat-"+(feat),a:a,d:d}); q.figure=fig; return q;
   }
   var q=mcq("Heights of a tide in Petty Harbour are recorded every 3 hours. "+tbl+" Which value, in hours, is the <b>period</b> of a sinusoidal model of this data?",
     "12",["6","24","3"],
     "The pattern high, mid, low, mid returns to its starting height at 12 h (high at 3 h repeats at 15 h), so one full cycle takes <b>12 h</b>. The 6 h figure is only the high-to-low half cycle.",
-    {feat:feat,a:a,d:d}); q.figure=fig; return q;
+    {feat:feat, shape:"feat-"+(feat),a:a,d:d}); q.figure=fig; return q;
 });
 // LEVELBASIS: u3-data-equation=taught procedure, multi-step
 E("u3-data-equation",3,["7.6"],2,"gen",function(){
@@ -1730,7 +1730,7 @@ E("u4-graph-characteristics",4,["4.12"],1,"gen",function(){
       "\\(\\{y \\mid y > 0, \\ y \\in \\mathbb{R}\\}\\)",
       ["\\(\\{y \\mid y > "+A+", \\ y \\in \\mathbb{R}\\}\\)","\\(\\{y \\mid y \\ge 0, \\ y \\in \\mathbb{R}\\}\\)","\\(\\{y \\mid y \\in \\mathbb{R}\\}\\)"],
       "The curve stays above the x-axis and approaches it without ever touching: there are no zero or negative outputs, but every positive value occurs. The range is <b>\\(\\{y \\mid y > 0\\}\\)</b>. Note the curve passes through \\((0, "+A+")\\) but "+A+" is the y-intercept, not a boundary of the range.",
-      {feat:feat,A:A,bp:bp});
+      {feat:feat, shape:"feat-"+(feat),A:A,bp:bp});
     q.figure=functionPlotSVG(fn,win.x0,win.x1,win.y0,win.y1,{gx:1,gy:5,labelX:true});return q;
   }
   if(feat==="yint"){
@@ -1738,7 +1738,7 @@ E("u4-graph-characteristics",4,["4.12"],1,"gen",function(){
     var q2=mcq("What is the <b>y-intercept</b> of the exponential function shown?",
       ny[0],ny[1],
       "The y-intercept is where the curve crosses the y-axis, at \\(x = 0\\). Reading the graph there gives <b>"+A+"</b>.",
-      {feat:feat,A:A,bp:bp});
+      {feat:feat, shape:"feat-"+(feat),A:A,bp:bp});
     q2.figure=functionPlotSVG(fn,win.x0,win.x1,win.y0,win.y1,{gx:1,gy:5,labelX:true});return q2;
   }
   var growth=bv>1;
@@ -1748,7 +1748,7 @@ E("u4-graph-characteristics",4,["4.12"],1,"gen",function(){
      "It has an x-intercept where the curve crosses the axis",
      "Its range includes negative values"],
     "Reading left to right, the curve "+(growth?"climbs steadily, so the function is increasing":"falls steadily toward the x-axis, so the function is decreasing")+". An exponential of the form \\(y = a(b)^x\\) with \\(a > 0\\) never crosses the x-axis and never takes negative values, which rules out the other two statements.",
-    {feat:feat,A:A,bp:bp});
+    {feat:feat, shape:"feat-"+(feat),A:A,bp:bp});
   q3.figure=functionPlotSVG(fn,win.x0,win.x1,win.y0,win.y1,{gx:1,gy:5,labelX:true});return q3;
 });
 // LEVELBASIS: u4-eq-characteristics=direct recall
@@ -1779,20 +1779,20 @@ E("u4-eq-characteristics",4,["4.13"],1,"gen",function(){
     return mcq("What is the <b>y-intercept</b> of \\("+eq+"\\)?",
       ny[0],ny[1],
       "Set \\(x = 0\\): any base to the power 0 is 1, so \\(y = "+A+" \\times 1 = "+A+"\\). The y-intercept of \\(y = a(b)^x\\) is always \\(a\\): <b>"+A+"</b>.",
-      {feat:feat,A:A});
+      {feat:feat, shape:"feat-"+(feat),A:A});
   }
   if(feat==="range"){
     return mcq("What is the <b>range</b> of \\("+eq+"\\)?",
       "\\(\\{y \\mid y > 0, \\ y \\in \\mathbb{R}\\}\\)",
       ["\\(\\{y \\mid y > "+A+", \\ y \\in \\mathbb{R}\\}\\)","\\(\\{y \\mid y \\ge 0, \\ y \\in \\mathbb{R}\\}\\)","\\(\\{y \\mid y < 0, \\ y \\in \\mathbb{R}\\}\\)"],
       "Powers of a positive base are always positive, and multiplying by \\(a = "+A+" > 0\\) keeps them positive, so every output is greater than 0 and the x-axis is a horizontal asymptote. The range is <b>\\(\\{y \\mid y > 0\\}\\)</b>, whatever the values of \\(a\\) and \\(b\\).",
-      {feat:feat,A:A});
+      {feat:feat, shape:"feat-"+(feat),A:A});
   }
   var nf=normOpts(fmt(bv),[""+A,""+fmt(A*bv),""+fmt(bv*bv)]);
   return mcq("For \\("+eq+"\\), by what <b>factor</b> does the value of \\(y\\) change each time \\(x\\) increases by 1?",
     nf[0],nf[1],
     "Each increase of 1 in \\(x\\) adds one more multiplication by the base: \\(y\\) is multiplied by \\(b = "+fmt(bv)+"\\) every step. That constant multiple is the growth (or decay) factor; \\(a = "+A+"\\) is only the starting value at \\(x = 0\\).",
-    {feat:feat,A:A,bp:bp});
+    {feat:feat, shape:"feat-"+(feat),A:A,bp:bp});
 });
 // LEVELBASIS: u4-match-graph=taught procedure, multi-step
 E("u4-match-graph",4,["4.11"],2,"gen",function(){
@@ -1973,13 +1973,13 @@ E("u4-growth-model-eval",4,["4.9"],2,"gen",function(){
     return numq(ctx.w+" is modelled by \\(P(t) = "+P0+"("+b+")^{t/"+D+"}\\), where \\(t\\) is in "+ctx.u+". What is the population after "+t+" "+ctx.u+"?",
       ans,0.01,
       "Substitute \\(t = "+t+"\\): the exponent is \\(\\frac{"+t+"}{"+D+"} = "+kk+"\\), the number of growth periods that have passed. \\[ \\begin{aligned} P("+t+") &= "+P0+" \\times "+b+"^{"+kk+"} \\\\ &= "+P0+" \\times "+Math.pow(b,kk)+" \\\\ &= "+ans+" \\end{aligned} \\]",
-      {fam:fam,P0:P0,b:b,D:D});
+      {fam:fam, shape:"fam-"+(fam),P0:P0,b:b,D:D});
   }
   var kk2=pick([2,3,4]),target=P0*Math.pow(b,kk2),ans2=D*kk2;
   return numq(ctx.w+" is modelled by \\(P(t) = "+P0+"("+b+")^{t/"+D+"}\\), where \\(t\\) is in "+ctx.u+". After how many "+ctx.u+" does the population reach "+target+"?",
     ans2,0.01,
     "Set the model equal to the target and solve: \\[ \\begin{aligned} "+P0+"("+b+")^{t/"+D+"} &= "+target+" \\\\ ("+b+")^{t/"+D+"} &= "+Math.pow(b,kk2)+" \\\\ \\frac{t}{"+D+"} &= "+kk2+" \\\\ t &= "+ans2+" \\end{aligned} \\] The target is "+kk2+" growth periods of "+D+" "+ctx.u+" each, so \\(t = "+ans2+"\\) "+ctx.u+".",
-    {fam:fam,P0:P0,b:b,D:D});
+    {fam:fam, shape:"fam-"+(fam),P0:P0,b:b,D:D});
 });
 // LEVELBASIS: u4-half-life=taught procedure, multi-step
 E("u4-half-life",4,["4.9"],2,"gen",function(){
@@ -1993,13 +1993,13 @@ E("u4-half-life",4,["4.9"],2,"gen",function(){
     return numq(ctx.w+" has a half-life of "+h+" "+ctx.u+" and starts at "+A0+" "+ctx.amt+". The amount remaining is modelled by \\(A(t) = "+A0+"\\left(\\frac{1}{2}\\right)^{t/"+h+"}\\). How many "+ctx.amt+" remain after "+t+" "+ctx.u+"?",
       ans,0.01,
       "The exponent counts half-lives: \\(\\frac{"+t+"}{"+h+"} = "+kk+"\\). So \\(A("+t+") = "+A0+" \\times \\left(\\frac{1}{2}\\right)^{"+kk+"} = \\frac{"+A0+"}{"+Math.pow(2,kk)+"} = "+ans+"\\) "+ctx.amt+".",
-      {fam:fam,A0:A0,h:h});
+      {fam:fam, shape:"fam-"+(fam),A0:A0,h:h});
   }
   var kk2=pick([2,3,4]),target=A0/Math.pow(2,kk2),ans2=h*kk2;
   return numq(ctx.w+" has a half-life of "+h+" "+ctx.u+" and starts at "+A0+" "+ctx.amt+". After how many "+ctx.u+" will only "+target+" "+ctx.amt+" remain?",
     ans2,0.01,
     "Count the halvings: "+A0+" halves to "+(A0/2)+", then "+(A0/4)+", reaching "+target+" after "+kk2+" half-lives. Each takes "+h+" "+ctx.u+", so the time is \\("+kk2+" \\times "+h+" = "+ans2+"\\) "+ctx.u+".",
-    {fam:fam,A0:A0,h:h});
+    {fam:fam, shape:"fam-"+(fam),A0:A0,h:h});
 });
 // LEVELBASIS: u4-compound-model=taught procedure, multi-step
 E("u4-compound-model",4,["4.9"],2,"gen",function(){
@@ -2015,7 +2015,7 @@ E("u4-compound-model",4,["4.9"],2,"gen",function(){
       "\\("+model(istr,n+"t")+"\\)",
       ["\\("+model(fmt(r/100,2),n+"t")+"\\)","\\("+model(istr,"t")+"\\)","\\("+model(fmt(r/100/n/n,4),n+"t")+"\\)"],
       "Compound interest uses \\(A = P\\left(1 + \\frac{r}{n}\\right)^{nt}\\): the rate per period is \\(\\frac{"+r+"\\%}{"+n+"} = "+fmt(r/n,2)+"\\% = "+istr+"\\), and there are \\("+n+"t\\) periods in \\(t\\) years. Forgetting to divide the rate, or forgetting to multiply the exponent by "+n+", gives the traps.",
-      {fam:fam,P:P,r:r,n:n});
+      {fam:fam,P:P,r:r,n:n,shape:"choose"});
   }
   var P2=pick([1200,1800,2400,3000,3600]);
   var ask=pick(["rate","freq"]);
@@ -2023,13 +2023,13 @@ E("u4-compound-model",4,["4.9"],2,"gen",function(){
     return mcq("An investment is modelled by \\(A(t) = "+P2+"(1 + "+istr+")^{"+n+"t}\\). What is the <b>annual</b> interest rate?",
       r+"%",[fmt(r/n,2)+"%",(r*n)+"%",fmt(i*100,2)+"% compounded "+nName],
       "The amount inside the brackets is the rate per period: "+istr+" = "+fmt(r/n,2)+"% per period, with "+n+" periods per year. The annual (nominal) rate is "+n+" \\(\\times\\) "+fmt(r/n,2)+"% = <b>"+r+"%</b>. Reading "+istr+" itself as the annual rate is the trap.",
-      {fam:fam,ask:ask,r:r,n:n});
+      {fam:fam,ask:ask,r:r,n:n,shape:"read-"+ask});
   }
   return mcq("An investment is modelled by \\(A(t) = "+P2+"(1 + "+istr+")^{"+n+"t}\\). How often is the interest compounded?",
     n===2?"Semi-annually (twice a year)":(n===4?"Quarterly (four times a year)":"Monthly (twelve times a year)"),
     ["Annually (once a year)","Semi-annually (twice a year)","Quarterly (four times a year)","Monthly (twelve times a year)"].filter(function(v){return v.indexOf(n===2?"Semi":(n===4?"Quarterly":"Monthly"))!==0;}),
     "In \\(A = P(1 + i)^{nt}\\), the coefficient of \\(t\\) in the exponent counts the compounding periods per year: here it is "+n+", so interest is compounded "+n+" times a year, "+(n===2?"semi-annually":(n===4?"quarterly":"monthly"))+". (The per-period rate \\(i = "+istr+"\\) agrees: it is the "+r+"% annual rate divided by "+n+".)",
-    {fam:fam,ask:ask,r:r,n:n});
+    {fam:fam,ask:ask,r:r,n:n,shape:"read-"+ask});
 });
 // LEVELBASIS: u4-app-decision=taught procedure, multi-step
 E("u4-app-decision",4,["4.5"],2,"var",varset([
@@ -2214,13 +2214,13 @@ E("u5-convert-form",5,["1.1"],1,"gen",function(){
       MV(ex),
       [MV(e+"^{"+b+"} = "+v),MV(b+"^{"+v+"} = "+e),MV(v+"^{"+b+"} = "+e)],
       "In \\("+lg+"\\), the base is \\("+b+"\\), the logarithm itself is the exponent, and the argument \\("+v+"\\) is the result of the power: \\("+ex+"\\). The distractors move the exponent onto the wrong base or swap the exponent with the result.",
-      {b:b,e:e,toExp:1});
+      {b:b,e:e,toExp:1,shape:"to-exponential"});
   }
   return mcq("Which logarithmic equation is equivalent to \\("+ex+"\\)?",
     MV(lg),
     [MV(lgS(b,""+e)+" = "+v),MV(lgS(v,""+b)+" = "+e),MV(lgS(e,""+v)+" = "+b)],
     "The base of the power stays the base of the logarithm, the exponent \\("+e+"\\) becomes the value of the logarithm, and the result \\("+v+"\\) becomes the argument: \\("+lg+"\\). The distractors swap the argument with the exponent, or use the wrong base.",
-    {b:b,e:e,toExp:0});
+    {b:b,e:e,toExp:0,shape:"to-logarithmic"});
 });
 // LEVELBASIS: u5-solve-log-basic=one cued step
 E("u5-solve-log-basic",5,["1.1"],1,"gen",function(){
@@ -2500,7 +2500,7 @@ E("u5-interpret-graph",5,["4.4"],1,"gen",function(){
     q=mcq("A quantity \\(y\\) is modelled against an input \\(x\\) by the logarithmic function graphed below, with a point marked on the curve. What is the value of \\(y\\) when \\(x = "+xv+"\\)?",
       ""+yv,dis3(yv,[m,k,yv+1]),
       "The marked point sits over \\(x = "+xv+"\\). Since \\("+xv+" = "+b+"^{"+m+"}\\), the logarithm contributes \\("+m+"\\) and the vertical shift contributes \\("+k+"\\), so \\(y = "+m+" + "+(k<0?"("+k+")":k)+" = "+yv+"\\). Reading the height of the marked point off the grid confirms it.",
-      {feat:feat,b:b,k:k,m:m});
+      {feat:feat, shape:"feat-"+(feat),b:b,k:k,m:m});
     q.figure=fig([[xv,yv]]);
     return q;
   }
@@ -2509,7 +2509,7 @@ E("u5-interpret-graph",5,["4.4"],1,"gen",function(){
       "It increases by exactly 1",
       ["It increases by "+b+" too","It is multiplied by "+b+" as well","It stays the same throughout"],
       "Multiplying the argument of a logarithm by its base raises the logarithm by exactly 1: \\(\\log_{"+b+"}("+b+"x) = \\log_{"+b+"} x + 1\\). Read it off the graph: equal multiplications of \\(x\\) always produce the same increase of 1 in \\(y\\), which is the defining behaviour of this model.",
-      {feat:feat,b:b,k:k});
+      {feat:feat, shape:"feat-"+(feat),b:b,k:k});
     q.figure=fig([]);
     return q;
   }
@@ -2518,7 +2518,7 @@ E("u5-interpret-graph",5,["4.4"],1,"gen",function(){
       MV("x > 0"),
       [MV("x \\ge 0"),"All real numbers",MV("x > 1")],
       "The curve has a vertical asymptote at \\(x = 0\\) and exists only to the right of it, because a logarithm is defined only for positive arguments: the inputs satisfy \\(x > 0\\). The outputs, by contrast, run over all real numbers.",
-      {feat:feat,b:b,k:k});
+      {feat:feat, shape:"feat-"+(feat),b:b,k:k});
     q.figure=fig([]);
     return q;
   }
@@ -2527,7 +2527,7 @@ E("u5-interpret-graph",5,["4.4"],1,"gen",function(){
   q=mcq("A quantity \\(y\\) is modelled against an input \\(x\\) by the logarithmic function graphed below. At what value of \\(x\\) does the graph cross the x-axis?",
     MV(corr),dsx.map(function(s){return MV(s);}),
     "The crossing has \\(y = 0\\), so the logarithm part must equal \\("+(0-k)+"\\): \\(\\log_{"+b+"} x = "+(0-k)+"\\), giving \\(x = "+b+"^{"+(0-k)+"} = "+corr+"\\). The shift moves the crossing away from the unshifted position \\(x = 1\\).",
-    {feat:feat,b:b,k:k});
+    {feat:feat, shape:"feat-"+(feat),b:b,k:k});
   q.figure=fig([]);
   return q;
 });
@@ -2750,17 +2750,17 @@ E("u5-graph-char",5,["4.14"],1,"gen",function(){
       q=mcq("The graph shows a logarithmic function. What is the equation of its <b>vertical asymptote</b>?",
         MV("x = "+h),[MV("x = "+(-h)),MV("y = "+h),MV("x = "+(h+1))],
         "The curve climbs without bound as \\(x\\) approaches \\("+h+"\\) from the right, and it does not exist to the left: the argument of the logarithm reaches 0 at \\(x = "+h+"\\), so the vertical asymptote is \\(x = "+h+"\\).",
-        {form:form,feat:feat,b:b,h:h});
+        {form:form,feat:feat, shape:"feat-"+(feat),b:b,h:h});
     } else if(feat==="domain"){
       q=mcq("The graph shows a logarithmic function. What is its <b>domain</b>?",
         MV("x > "+h),[MV("x > "+(-h)),MV("x < "+h),"All real numbers"],
         "The graph exists only for \\(x\\) greater than \\("+h+"\\), because the argument of a logarithm must be positive and the asymptote at \\(x = "+h+"\\) bounds the curve. The domain is \\(x > "+h+"\\); the range, not the domain, is all real numbers.",
-        {form:form,feat:feat,b:b,h:h});
+        {form:form,feat:feat, shape:"feat-"+(feat),b:b,h:h});
     } else {
       q=mcq("The graph shows a logarithmic function. What is its <b>x-intercept</b>?",
         ""+(h+1),dis3(h+1,[h-1,1-h,h+3]),
         "The graph crosses the x-axis one unit to the right of its asymptote: a logarithm equals 0 when its argument is 1, and here the argument reaches 1 at \\(x = "+(h+1)+"\\).",
-        {form:form,feat:feat,b:b,h:h});
+        {form:form,feat:feat, shape:"feat-"+(feat),b:b,h:h});
     }
     q.figure=figA;
     return q;
@@ -2774,18 +2774,18 @@ E("u5-graph-char",5,["4.14"],1,"gen",function(){
     q=mcq("The graph shows a logarithmic function. What is its <b>x-intercept</b>?",
       MV(corr),dis3s(corr,[pvStr(b,k),"1",pvStr(b,-k+(k>0?-1:1))],["0",""+(b+1),"2"]).map(function(s){return MV(s);}),
       "The crossing has \\(y = 0\\), and the graph is a logarithm of base \\("+b+"\\) shifted by \\("+k+"\\), so the logarithm part must equal \\("+(0-k)+"\\): the intercept is \\(x = "+b+"^{"+(0-k)+"} = "+corr+"\\). Reading where the curve crosses the axis confirms it.",
-      {form:form,feat:feat2,b:b,k:k});
+      {form:form,feat:feat2, shape:"feat-"+(feat2),b:b,k:k});
   } else if(feat2==="valueAt"){
     q=mcq("The graph shows a logarithmic function. What is the value of \\(y\\) when \\(x = "+b+"\\)?",
       ""+(1+k),dis3(1+k,[k,1,1-k]),
       "At \\(x = "+b+"\\) the logarithm of its own base contributes exactly 1, and the vertical shift adds \\("+k+"\\), so \\(y = 1 + "+(k<0?"("+k+")":k)+" = "+(1+k)+"\\), which matches the height of the curve over \\(x = "+b+"\\) on the graph.",
-      {form:form,feat:feat2,b:b,k:k});
+      {form:form,feat:feat2, shape:"feat-"+(feat2),b:b,k:k});
   } else {
     q=mcq("The graph shows a logarithmic function. What is its <b>range</b>?",
       "All real numbers",
       ["All y-values greater than "+k,"All y-values greater than 0",MV("x > 0")],
       "The curve rises through every height: as \\(x\\) grows the values climb without bound, and near the asymptote at \\(x = 0\\) they fall without bound. So the range is all real numbers; it is the domain that is restricted, to \\(x > 0\\).",
-      {form:form,feat:feat2,b:b,k:k});
+      {form:form,feat:feat2, shape:"feat-"+(feat2),b:b,k:k});
   }
   q.figure=figB;
   return q;
@@ -2800,20 +2800,20 @@ E("u5-eq-char",5,["4.15"],1,"gen",function(){
     if(feat==="xint")return mcq("Consider the function \\("+eq+"\\). What is its <b>x-intercept</b>?",
       "1",dis3s("1",["0",""+b,"-1"],["2"]),
       "The intercept has \\(y = 0\\), and the coefficient \\("+av+"\\) is not zero, so the logarithm itself must be 0: \\(\\log_{"+b+"} x = 0\\) at \\(x = 1\\), whatever the base and coefficient. The intercept is 1.",
-      {form:form,feat:feat,b:b,av:av});
+      {form:form,feat:feat, shape:"feat-"+(feat),b:b,av:av});
     if(feat==="domain")return mcq("Consider the function \\("+eq+"\\). What is its <b>domain</b>?",
       MV("x > 0"),[MV("x \\ge 0"),MV("x < 0"),"All real numbers"],
       "A logarithm is defined only for positive arguments, and multiplying by the coefficient \\("+av+"\\) does not change that: the domain is \\(x > 0\\). It is the range that covers all real numbers.",
-      {form:form,feat:feat,b:b,av:av});
+      {form:form,feat:feat, shape:"feat-"+(feat),b:b,av:av});
     if(feat==="valueAt")return mcq("Consider the function \\("+eq+"\\). What is the value of \\(y\\) when \\(x = "+(b*b)+"\\)?",
       ""+(2*av),dis3(2*av,[av,2,-2*av]),
       "At \\(x = "+(b*b)+" = "+b+"^2\\), the logarithm is 2, and the coefficient multiplies it: \\(y = "+av+" \\times 2 = "+(2*av)+"\\). The distractors forget the coefficient or forget the power in the argument.",
-      {form:form,feat:feat,b:b,av:av});
+      {form:form,feat:feat, shape:"feat-"+(feat),b:b,av:av});
     return mcq("Consider the function \\("+eq+"\\). Which statement describes the function?",
       av>0?"It is increasing":"It is decreasing",
       [av>0?"It is decreasing":"It is increasing","It is constant","It has a maximum value"],
       "The base \\("+b+"\\) is greater than 1, so the logarithm itself increases; the coefficient \\("+av+"\\) is "+(av>0?"positive, which preserves the increase":"negative, which flips the graph and makes it decrease")+". So the function is "+(av>0?"increasing":"decreasing")+", with no maximum.",
-      {form:form,feat:feat,b:b,av:av});
+      {form:form,feat:feat, shape:"feat-"+(feat),b:b,av:av});
   }
   if(form==="k"){
     var k=pick([-2,-1,1,2]);
@@ -2824,16 +2824,16 @@ E("u5-eq-char",5,["4.15"],1,"gen",function(){
       return mcq("Consider the function \\("+eq+"\\). What is its <b>x-intercept</b>?",
         MV(corr),dis3s(corr,[pvStr(b,k),"1",pvStr(b,-k+(k>0?-1:1))],["0","2"]).map(function(s){return MV(s);}),
         "Set \\(y = 0\\): the logarithm must equal \\("+(0-k)+"\\), so \\(x = "+b+"^{"+(0-k)+"} = "+corr+"\\). The vertical shift moves the intercept away from the unshifted value of 1.",
-        {form:form,feat:feat,b:b,k:k});
+        {form:form,feat:feat, shape:"feat-"+(feat),b:b,k:k});
     }
     if(feat==="valueAt1")return mcq("Consider the function \\("+eq+"\\). What is the value of \\(y\\) when \\(x = 1\\)?",
       ""+k,dis3(k,[0,1,-k]),
       "Every logarithm is 0 at \\(x = 1\\), so only the shift survives: \\(y = 0 + "+(k<0?"("+k+")":k)+" = "+k+"\\).",
-      {form:form,feat:feat,b:b,k:k});
+      {form:form,feat:feat, shape:"feat-"+(feat),b:b,k:k});
     return mcq("Consider the function \\("+eq+"\\). What is the equation of its <b>vertical asymptote</b>?",
       MV("x = 0"),[MV("y = "+k),MV("x = "+k),MV("y = 0")],
       "The shift is vertical, so it moves the graph up or down but not sideways: the argument still reaches 0 at \\(x = 0\\), and the vertical asymptote stays at \\(x = 0\\).",
-      {form:form,feat:feat,b:b,k:k});
+      {form:form,feat:feat, shape:"feat-"+(feat),b:b,k:k});
   }
   var h=pick([-3,-2,-1,1,2,3]);
   eq="y = \\log_{"+b+"} \\left("+linS(1,-h)+"\\right)";
@@ -2841,15 +2841,15 @@ E("u5-eq-char",5,["4.15"],1,"gen",function(){
   if(feat==="asymp")return mcq("Consider the function \\("+eq+"\\). What is the equation of its <b>vertical asymptote</b>?",
     MV("x = "+h),[MV("x = "+(-h)),MV("y = "+h),MV("x = "+(h+1))],
     "The asymptote sits where the argument is 0: \\("+linS(1,-h)+" = 0\\) gives \\(x = "+h+"\\). The shift inside the argument moves the asymptote sideways with it.",
-    {form:form,feat:feat,b:b,h:h});
+    {form:form,feat:feat, shape:"feat-"+(feat),b:b,h:h});
   if(feat==="domain")return mcq("Consider the function \\("+eq+"\\). What is its <b>domain</b>?",
     MV("x > "+h),[MV("x > "+(-h)),MV("x < "+h),"All real numbers"],
     "The argument must be positive: \\("+linS(1,-h)+" > 0\\) means \\(x > "+h+"\\). The domain is \\(x > "+h+"\\); the range is all real numbers.",
-    {form:form,feat:feat,b:b,h:h});
+    {form:form,feat:feat, shape:"feat-"+(feat),b:b,h:h});
   return mcq("Consider the function \\("+eq+"\\). What is its <b>x-intercept</b>?",
     ""+(h+1),dis3(h+1,[h-1,1-h,h+3]),
     "A logarithm is 0 when its argument is 1: \\("+linS(1,-h)+" = 1\\) gives \\(x = "+(h+1)+"\\), one unit to the right of the asymptote.",
-    {form:form,feat:feat,b:b,h:h});
+    {form:form,feat:feat, shape:"feat-"+(feat),b:b,h:h});
 });
 
 /* --- Level 2 depth build, December 4, 2026: one new Level 2 entry for
@@ -2959,7 +2959,7 @@ E("u5-interpret-change",5,["4.4"],2,"gen",function(){
     var q=numq(cx.q1+" How many more "+cx.u+" does the model give after "+x2+" "+cx.inp+" than after "+x1+"?",
       y2-y1,0.01,
       "Read the two marked points off the graph: after \\("+x1+" "+cx.inp+"\\) the value is \\("+y1+" "+cx.u+"\\), and after \\("+x2+" "+cx.inp+"\\) it is \\("+y2+" "+cx.u+"\\). The increase is \\("+y2+" - "+y1+" = "+(y2-y1)+" "+cx.u+"\\). This is the behaviour the graph is showing: multiplying the time by \\("+Math.pow(b,m2-m1)+"\\) added "+(y2-y1)+" "+cx.u+"\\), and any equal multiplication of the time adds the same amount on a logarithmic model. The increase is <b>"+(y2-y1)+" "+cx.u+"</b>.",
-      {feat:feat,b:b,k:k,m1:m1,m2:m2});
+      {feat:feat, shape:"feat-"+(feat),b:b,k:k,m1:m1,m2:m2});
     q.figure=fig([[x1,y1],[x2,y2]]);
     return q;
   }
@@ -2967,7 +2967,7 @@ E("u5-interpret-change",5,["4.4"],2,"gen",function(){
   var q2=numq(cx.q1+" After how many "+cx.inp+" does the model give a "+cx.yv+" of "+yv+" "+cx.u+"?",
     xv,0.01,
     "Find \\("+yv+"\\) on the vertical axis, move across to the curve, and then down to the horizontal axis: the marked point at that height is \\(("+xv+", "+yv+")\\), so the model reaches a "+cx.yv+" of \\("+yv+" "+cx.u+"\\) at \\(t = "+xv+"\\). The time is <b>"+xv+" "+cx.inp+"</b>.",
-    {feat:feat,b:b,k:k,m:m});
+    {feat:feat, shape:"feat-"+(feat),b:b,k:k,m:m});
   q2.figure=fig([[xv,yv]]);
   return q2;
 });
@@ -3164,23 +3164,23 @@ function normOpts(key,ds){
   if(feat==="principal")return mcq("A financial calculation uses the formula \\("+formula+"\\). What is the <b>principal</b>?",
     mon(P),[mon(Math.round(P*(1+s.i))),mon(P*2),mon(Math.round(P/2))],
     "In \\(A = P(1 + i)^n\\) the principal is the starting amount the growth factor is applied to: here \\(P\\) is "+mon(P)+". The first distractor is the amount after one period, not the amount invested.",
-    {feat:feat,P:P});
+    {feat:feat, shape:"feat-"+(feat),P:P});
   if(feat==="perrate"){
     var prOpts=normOpts(fmt(s.r/s.m,2)+"%",s.m===1?[fmt(s.r/2,2)+"%",fmt(s.r*2,2)+"%",fmt(s.r+1,2)+"%"]:[s.r+"%",fmt(s.r/s.m/2,2)+"%",fmt(s.r/s.m+1,2)+"%"]);
     return mcq("A financial calculation uses the formula \\("+formula+"\\). What is the <b>interest rate per compounding period</b>?",
     prOpts[0],prOpts[1],
     "The number added to 1 in the growth factor is the periodic rate: \\(i = "+fmt(s.i,4)+"\\), which is \\("+fmt(s.r/s.m,2)+"\\%\\). That is the annual rate of "+s.r+"% divided by the "+s.m+" compounding period(s) per year; using the full annual rate is the first distractor's error.",
-    {feat:feat,P:P});}
+    {feat:feat, shape:"feat-"+(feat),P:P});}
   if(feat==="periods"){
     var pdOpts=normOpts(""+s.n,dis3(s.n,[s.n/s.m,s.n*s.m,s.m]).map(function(v){var x=parseFloat(v);return isNaN(x)?v:fmt(x,2);}));
     return mcq("A financial calculation uses the formula \\("+formula+"\\). How many <b>compounding periods</b> are there in total?",
     pdOpts[0],pdOpts[1],
     "The exponent in \\(A = P(1 + i)^n\\) counts the periods directly: \\(n = "+s.n+"\\). It already combines the term ("+s.term+") with the "+s.m+" period(s) per year; dividing by the frequency again is the first distractor's error.",
-    {feat:feat,P:P});}
+    {feat:feat, shape:"feat-"+(feat),P:P});}
   return mcq("A financial calculation uses the formula \\("+formula+"\\) for an annual rate of "+s.r+"%. How often is the interest <b>compounded</b>?",
     s.fw,["annually","semi-annually","quarterly","monthly"].filter(function(w){return w!==s.fw;}),
     "The periodic rate inside the formula is \\("+fmt(s.i,4)+"\\), and \\("+s.r+"\\% \\div "+fmt(s.i*100,2)+"\\% = "+s.m+"\\), so the annual rate is split into "+s.m+" period(s) per year: the interest is compounded "+s.fw+".",
-    {feat:feat,P:P});
+    {feat:feat, shape:"feat-"+(feat),P:P});
 });
 // LEVELBASIS: u6-simple-interest=one cued step
 E("u6-simple-interest",6,["1.8"],1,"gen",function(){
@@ -3237,12 +3237,12 @@ E("u6-compare-frequency",6,["1.9"],2,"gen",function(){
   if(askDiff)return numq("An investment of "+mon(P)+" is offered at "+r+"% for one year. How much <b>more</b> interest is earned if the interest is compounded quarterly rather than annually, in dollars?",
     Math.round((Aq-Aa)*100)/100,0.05,
     "Cost out both options for the year: "+block+" More frequent compounding earns more because the interest starts earning interest sooner. The extra interest is "+mon(Aq-Aa)+".",
-    {r:r,P:P});
+    {r:r,P:P,shape:"difference"});
   return mcq("An investment of "+mon(P)+" is offered at "+r+"% for one year, with a choice of compounding period. Which choice earns the <b>most</b> interest?",
     "Compounded quarterly",
     ["Compounded annually","Compounded semi-annually","All three earn exactly the same"],
     "Cost out all three for the year: "+block+" With the rate and term fixed, the most frequent compounding wins, because each interest credit starts earning interest of its own sooner.",
-    {r:r,P:P});
+    {r:r,P:P,shape:"which-most"});
 });
 var U6CC=[
   {at:"simple interest at 10% for 3 years",af:1+0.10*3,bt:"compound interest at 9% compounded annually for 3 years",bf:Math.pow(1.09,3)},
@@ -3283,9 +3283,9 @@ E("u6-payments-term",6,["1.11"],1,"gen",function(){
   var f=pick([{w:"weekly",per:52},{w:"bi-weekly",per:26},{w:"semi-monthly",per:24},{w:"monthly",per:12},{w:"quarterly",per:4},{w:"semi-annually",per:2}]);
   var y=ri(1,6),count=f.per*y,toYears=Math.random()<0.5;
   if(toYears)return numq("A loan is repaid with "+count+" "+f.w+" payments. How many years does the repayment take?",
-    y,0.001,"There are "+f.per+" "+f.w+" payments in one year, and \\("+count+" \\div "+f.per+" = "+y+"\\), so the repayment takes "+y+" year"+(y===1?"":"s")+".",{f:f.w});
+    y,0.001,"There are "+f.per+" "+f.w+" payments in one year, and \\("+count+" \\div "+f.per+" = "+y+"\\), so the repayment takes "+y+" year"+(y===1?"":"s")+".",{f:f.w,shape:"to-years"});
   return numq("A loan is repaid with "+f.w+" payments over "+y+" years. How many payments are made in total?",
-    count,0.001,"There are "+f.per+" "+f.w+" payments in each year, and \\("+f.per+" \\times "+y+" = "+count+"\\), so "+count+" payments are made in total.",{f:f.w,y:y});
+    count,0.001,"There are "+f.per+" "+f.w+" payments in each year, and \\("+f.per+" \\times "+y+" = "+count+"\\), so "+count+" payments are made in total.",{f:f.w,y:y,shape:"to-payments"});
 });
 // LEVELBASIS: u6-amortization-read=direct recall
 E("u6-amortization-read",6,["1.11"],1,"gen",function(){
@@ -3628,7 +3628,7 @@ E("u7-operations",7,["2.4"],2,"gen",function(){
     roster(result),
     distract.map(roster),
     "First list the sets: A = "+roster(got.A)+" and B = "+roster(got.B)+". Applying the operation gives "+roster(result)+". Each distractor is a different operation on the same two sets, so work out exactly which operation the question names before listing elements.",
-    {op:op.key,a:got.pa.n,b:got.pb.n});
+    {op:op.key, shape:"op-"+(op.key),a:got.pa.n,b:got.pb.n});
 });
 /* --- what a region represents (2.3) --- */
 var U7CTX=[
@@ -3658,17 +3658,17 @@ E("u7-region-meaning",7,["2.3"],1,"gen",function(){
     reg.phrase(c),
     [others[0].phrase(c),others[1].phrase(c),others[2].phrase(c)],
     "Read the star's position: it sits "+(reg.key==="Aonly"?"inside A but outside B":reg.key==="Bonly"?"inside B but outside A":reg.key==="both"?"inside both circles":"outside both circles")+", so it represents "+reg.phrase(c)+". In set notation this region is \\("+reg.notn+"\\).",
-    {ctx:c.lA,reg:reg.key,style:style}); q.figure=fig; return q;}
+    {ctx:c.lA,reg:reg.key,style:style, shape:"style-"+(style)}); q.figure=fig; return q;}
   if(style==="phrase2not"){var q=mcq(head+"Which set notation represents: "+reg.phrase(c)+"?",
     MV(reg.notn),
     [MV(others[0].notn),MV(others[1].notn),MV(others[2].notn)],
     "\"And\" between conditions means intersection, \"or\" means union, and \"do not\" adds a complement. The description matches \\("+reg.notn+"\\): check each distractor by reading it back into words.",
-    {ctx:c.lA,reg:reg.key,style:style}); q.figure=fig; return q;}
+    {ctx:c.lA,reg:reg.key,style:style, shape:"style-"+(style)}); q.figure=fig; return q;}
   var q=mcq(head+"Which description matches the set notation \\("+reg.notn+"\\)?",
     reg.phrase(c),
     [others[0].phrase(c),others[1].phrase(c),others[2].phrase(c)],
     "Read the notation piece by piece: \\(\\cap\\) is \"and\", \\(\\cup\\) is \"or\", and a prime means \"not\". That gives: "+reg.phrase(c)+".",
-    {ctx:c.lA,reg:reg.key,style:style}); q.figure=fig; return q;
+    {ctx:c.lA,reg:reg.key,style:style, shape:"style-"+(style)}); q.figure=fig; return q;
 });
 
 /* --- organizing information in Venn diagrams (2.2) --- */
@@ -3717,9 +3717,9 @@ E("u7-venn-fill",7,["2.2"],2,"gen",function(){
 E("u7-venn-missing",7,["2.2"],2,"gen",function(){
   var c=pick(U7SURVEY),r=u7regions(),total=r.aO+r.both+r.bO+r.none;
   if(Math.random()<0.5){var q=numq("A Venn diagram for a survey (A: "+c.lA+", B: "+c.lB+") shows "+r.aO+" students in A only, "+r.both+" in both, "+r.bO+" in B only, and "+r.none+" in neither. How many students were surveyed?",
-    total,0.001,"Every surveyed student sits in exactly one region, so add all four regions: \\("+r.aO+" + "+r.both+" + "+r.bO+" + "+r.none+" = "+total+"\\).",{ctx:c.lA}); q.figure=venn2SVG(r.aO,r.both,r.bO,r.none,c.lA,c.lB,null); return q;}
+    total,0.001,"Every surveyed student sits in exactly one region, so add all four regions: \\("+r.aO+" + "+r.both+" + "+r.bO+" + "+r.none+" = "+total+"\\).",{ctx:c.lA,shape:"total"}); q.figure=venn2SVG(r.aO,r.both,r.bO,r.none,c.lA,c.lB,null); return q;}
   var q=numq("A survey of "+total+" students (A: "+c.lA+", B: "+c.lB+") has a Venn diagram showing "+r.both+" students in both sets, "+r.bO+" in B only, and "+r.none+" in neither. How many students are in A only?",
-    r.aO,0.001,"The four regions must add to the total surveyed, so the missing region is \\("+total+" - "+r.both+" - "+r.bO+" - "+r.none+" = "+r.aO+"\\) students.",{ctx:c.lA}); q.figure=venn2SVG("?",r.both,r.bO,r.none,c.lA,c.lB,null); return q;
+    r.aO,0.001,"The four regions must add to the total surveyed, so the missing region is \\("+total+" - "+r.both+" - "+r.bO+" - "+r.none+" = "+r.aO+"\\) students.",{ctx:c.lA,shape:"missing-region"}); q.figure=venn2SVG("?",r.both,r.bO,r.none,c.lA,c.lB,null); return q;
 });
 // LEVELBASIS: u7-venn-three-read=direct recall
 E("u7-venn-three-read",7,["2.2"],1,"gen",function(){
@@ -4158,7 +4158,7 @@ E("u8-fcp-restricted",8,["9.19"],2,"gen",function(){
     var factors=[pc];for(var i=1;i<L;i++)factors.push(m-i);
     var ans=factors.reduce(function(x,y){return x*y;},1);
     return numq(L+"-digit numbers are formed from the digits "+set[0]+" to "+set[1]+", with no digit repeated. How many of these numbers are <b>"+(even?"even":"odd")+"</b>?",
-      ans,0.001,"Fill the most restricted position first: the units digit must be "+(even?"even":"odd")+", giving "+pc+" choices from this set. Each remaining position then loses one choice as digits are used: "+factors.join(" × ")+" = "+ans+". Filling left to right without planning runs into trouble at the units position."+J,{T:T,set:set.join("-"),L:L,even:even});
+      ans,0.001,"Fill the most restricted position first: the units digit must be "+(even?"even":"odd")+", giving "+pc+" choices from this set. Each remaining position then loses one choice as digits are used: "+factors.join(" × ")+" = "+ans+". Filling left to right without planning runs into trouble at the units position."+J,{T:T,shape:((T==="people")?"people-ends":((T==="plate"||T==="pin"||T==="code")?"plain-codes":"digit-restriction")),set:set.join("-"),L:L,even:even});
   }
   if(T==="digitsZero"){
     var setZ=pick([[0,9],[0,8],[0,7]]),DZ=rangeDigits(setZ[0],setZ[1]),mz=DZ.length,evenZ=Math.random()<0.5;
@@ -4168,11 +4168,11 @@ E("u8-fcp-restricted",8,["9.19"],2,"gen",function(){
       var case0=enumNums(DZ,3,pred,0),caseR=totZ-case0;
       var ec=DZ.filter(function(d){return d%2===0&&d!==0;}).length;
       return numq("Three-digit numbers are formed from the digits 0 to "+setZ[1]+", with no digit repeated. How many of these numbers are <b>even</b>?",
-        totZ,0.001,"Split into cases, because 0 behaves differently in the units and hundreds positions. Ends in 0: the hundreds digit has "+(mz-1)+" choices and the tens digit "+(mz-2)+", giving "+case0+" numbers. Ends in an even digit other than 0 ("+ec+" choices): the hundreds digit cannot be 0 or the units digit ("+(mz-2)+" choices) and the tens digit has "+(mz-2)+", giving "+caseR+" numbers. Total: "+case0+" + "+caseR+" = "+totZ+"."+J,{T:T,set:setZ.join("-")});
+        totZ,0.001,"Split into cases, because 0 behaves differently in the units and hundreds positions. Ends in 0: the hundreds digit has "+(mz-1)+" choices and the tens digit "+(mz-2)+", giving "+case0+" numbers. Ends in an even digit other than 0 ("+ec+" choices): the hundreds digit cannot be 0 or the units digit ("+(mz-2)+" choices) and the tens digit has "+(mz-2)+", giving "+caseR+" numbers. Total: "+case0+" + "+caseR+" = "+totZ+"."+J,{T:T,shape:((T==="people")?"people-ends":((T==="plate"||T==="pin"||T==="code")?"plain-codes":"digit-restriction")),set:setZ.join("-")});
     }
     var oc=DZ.filter(function(d){return d%2===1;}).length;
     return numq("Three-digit numbers are formed from the digits 0 to "+setZ[1]+", with no digit repeated. How many of these numbers are <b>odd</b>?",
-      totZ,0.001,"Fill the units position first: "+oc+" odd digits are available. The hundreds digit cannot be 0 or the units digit ("+(mz-2)+" choices), and the tens digit has "+(mz-2)+" choices. Total: "+oc+" × "+(mz-2)+" × "+(mz-2)+" = "+totZ+"."+J,{T:T,set:setZ.join("-")});
+      totZ,0.001,"Fill the units position first: "+oc+" odd digits are available. The hundreds digit cannot be 0 or the units digit ("+(mz-2)+" choices), and the tens digit has "+(mz-2)+" choices. Total: "+oc+" × "+(mz-2)+" × "+(mz-2)+" = "+totZ+"."+J,{T:T,shape:((T==="people")?"people-ends":((T==="plate"||T==="pin"||T==="code")?"plain-codes":"digit-restriction")),set:setZ.join("-")});
   }
   if(T==="mult5"){
     var mset=pick([[[1,9],4],[[1,8],3],[[0,9],3]]);
@@ -4180,29 +4180,29 @@ E("u8-fcp-restricted",8,["9.19"],2,"gen",function(){
     var predM=function(v){return v%5===0;};
     var u5=enumNums(DM,LM,predM,5),u0=DM.indexOf(0)>=0?enumNums(DM,LM,predM,0):0,totM=u5+u0;
     return numq(LM+"-digit numbers are formed from the digits "+mset[0][0]+" to "+mset[0][1]+", with no digit repeated. How many of these numbers are <b>multiples of 5</b>?",
-      totM,0.001,"A multiple of 5 must end in 0 or 5, so split by the units digit. Ending in 5: fixing the units digit leaves the other positions to be filled from the remaining digits (with the leading digit never 0): "+u5+" numbers."+(u0>0?" Ending in 0: "+u0+" numbers.":" The set has no 0, so this is the only case.")+" Total: "+totM+"."+J,{T:T});
+      totM,0.001,"A multiple of 5 must end in 0 or 5, so split by the units digit. Ending in 5: fixing the units digit leaves the other positions to be filled from the remaining digits (with the leading digit never 0): "+u5+" numbers."+(u0>0?" Ending in 0: "+u0+" numbers.":" The set has no 0, so this is the only case.")+" Total: "+totM+"."+J,{T:T,shape:((T==="people")?"people-ends":((T==="plate"||T==="pin"||T==="code")?"plain-codes":"digit-restriction"))});
   }
   if(T==="plate"){
     var Lp=pick([2,3]),Dp=pick([2,3]),rule=pick(["lettersNR","bothNR","digitsNR"]);
     var lf=rule==="digitsNR"?Math.pow(26,Lp):nPr(26,Lp),df=rule==="lettersNR"?Math.pow(10,Dp):nPr(10,Dp);
     var ruleText=rule==="lettersNR"?"The letters cannot repeat, but the digits may repeat":rule==="bothNR"?"Neither the letters nor the digits can repeat":"The letters may repeat, but the digits cannot repeat";
     return numq("A licence plate has "+Lp+" letters followed by "+Dp+" digits. "+ruleText+". How many different plates are possible?",
-      lf*df,0.001,"Count the two halves with their own rules: the letters give "+lf+" possibilities and the digits give "+df+", and the halves are independent, so multiply: "+(lf*df)+". Positions where repetition is banned shrink (26, 25, ...) while positions allowing it stay constant."+J,{T:T,Lp:Lp,Dp:Dp,rule:rule});
+      lf*df,0.001,"Count the two halves with their own rules: the letters give "+lf+" possibilities and the digits give "+df+", and the halves are independent, so multiply: "+(lf*df)+". Positions where repetition is banned shrink (26, 25, ...) while positions allowing it stay constant."+J,{T:T,shape:((T==="people")?"people-ends":((T==="plate"||T==="pin"||T==="code")?"plain-codes":"digit-restriction")),Lp:Lp,Dp:Dp,rule:rule});
   }
   if(T==="pin"){
     var lenp=pick([4,5,6]),valp=nPr(10,lenp),facp=[];for(var i=0;i<lenp;i++)facp.push(10-i);
     return numq("A PIN is "+lenp+" digits long and no digit may be repeated. How many different PINs are possible?",
-      valp,0.001,"Each position loses a choice as digits are used up: "+facp.join(" × ")+" = "+valp+". (A PIN may start with 0, so the first position keeps all 10 choices.)"+J,{T:T,len:lenp});
+      valp,0.001,"Each position loses a choice as digits are used up: "+facp.join(" × ")+" = "+valp+". (A PIN may start with 0, so the first position keeps all 10 choices.)"+J,{T:T,shape:((T==="people")?"people-ends":((T==="plate"||T==="pin"||T==="code")?"plain-codes":"digit-restriction")),len:lenp});
   }
   if(T==="code"){
     var ac=pick([2,3]),bc=pick([1,2]),dNR=Math.random()<0.5;
     var lv=nPr(26,ac),dv=dNR?nPr(10,bc):Math.pow(10,bc);
     return numq("A code consists of "+ac+" letters (no letter repeated) followed by "+bc+" digit(s)"+(dNR?" (no digit repeated)":" (digits may repeat)")+". How many different codes are possible?",
-      lv*dv,0.001,"The letters contribute "+lv+" possibilities ("+ac+" shrinking choices from 26) and the digits contribute "+dv+", so the total is "+(lv*dv)+". The two parts follow different repetition rules and must be counted separately."+J,{T:T,ac:ac,bc:bc,dNR:dNR});
+      lv*dv,0.001,"The letters contribute "+lv+" possibilities ("+ac+" shrinking choices from 26) and the digits contribute "+dv+", so the total is "+(lv*dv)+". The two parts follow different repetition rules and must be counted separately."+J,{T:T,shape:((T==="people")?"people-ends":((T==="plate"||T==="pin"||T==="code")?"plain-codes":"digit-restriction")),ac:ac,bc:bc,dNR:dNR});
   }
   var np=pick([5,6,7]),valpp=(np-2)*fact(np-1);
   return numq(np+" people are arranging themselves in a line. In how many arrangements is one particular person <b>not</b> at either end?",
-    valpp,0.001,"Place the restricted person first: they have "+(np-2)+" allowed positions (any except the two ends). The other "+(np-1)+" people then arrange freely in \\("+(np-1)+"! = "+fact(np-1)+"\\) ways. Total: \\("+(np-2)+" \\times "+fact(np-1)+" = "+valpp+"\\)."+J,{T:T,n:np});
+    valpp,0.001,"Place the restricted person first: they have "+(np-2)+" allowed positions (any except the two ends). The other "+(np-1)+" people then arrange freely in \\("+(np-1)+"! = "+fact(np-1)+"\\) ways. Total: \\("+(np-2)+" \\times "+fact(np-1)+" = "+valpp+"\\)."+J,{T:T,shape:((T==="people")?"people-ends":((T==="plate"||T==="pin"||T==="code")?"plain-codes":"digit-restriction")),n:np});
 });
 // LEVELBASIS: u8-fcp-cases=taught procedure, multi-step
 E("u8-fcp-cases",8,["9.19"],2,"gen",function(){
@@ -4261,54 +4261,54 @@ E("u8-factorial-fraction",8,["9.21"],2,"gen",function(){
     var prod=[];for(i=n;i>m;i--)prod.push(i);
     var askV=pick([["Simplify"," and give its value."],["Evaluate","."],["Calculate","."]]);
     return numq(askV[0]+" \\(\\frac{"+n+"!}{"+m+"!}\\)"+askV[1],
-      val,0.001,"Expand and cancel the shared factors: \\(\\frac{"+n+"!}{"+m+"!} = "+prod.join(" \\times ")+" = "+val+"\\). Everything from "+m+" down cancels between the numerator and the denominator.",{n:n,m:m});
+      val,0.001,"Expand and cancel the shared factors: \\(\\frac{"+n+"!}{"+m+"!} = "+prod.join(" \\times ")+" = "+val+"\\). Everything from "+m+" down cancels between the numerator and the denominator.",{n:n,m:m,shape:"numeric"});
   }
   var shape=pick(["p1","p2","p3","n1","p2b","n1b","n2","p4","two","pmix","p3b","n2b","three","p5","n3"]);
   if(shape==="p1")return mcq("Simplify \\(\\frac{(n + 1)!}{n!}\\).",
     MV("n + 1"),[MV("n"),MV("1"),MV("(n + 1) \\times n")],
-    "Expand the numerator one step: \\((n + 1)! = (n + 1) \\times n!\\), so the \\(n!\\) cancels and only \\(n + 1\\) remains.",{shape:shape});
+    "Expand the numerator one step: \\((n + 1)! = (n + 1) \\times n!\\), so the \\(n!\\) cancels and only \\(n + 1\\) remains.",{shape:"symbolic"});
   if(shape==="p2")return mcq("Simplify \\(\\frac{(n + 2)!}{n!}\\).",
     MV("(n + 2)(n + 1)"),[MV("(n + 1) + 1"),MV("(n + 2)(n + 2)"),MV("2n + 3")],
-    "Expand the numerator two steps: \\((n + 2)! = (n + 2)(n + 1) \\times n!\\), so the \\(n!\\) cancels and \\((n + 2)(n + 1)\\) remains.",{shape:shape});
+    "Expand the numerator two steps: \\((n + 2)! = (n + 2)(n + 1) \\times n!\\), so the \\(n!\\) cancels and \\((n + 2)(n + 1)\\) remains.",{shape:"symbolic"});
   if(shape==="p3")return mcq("Simplify \\(\\frac{(n + 3)!}{(n + 1)!}\\).",
     MV("(n + 3)(n + 2)"),[MV("n + 3"),MV("(n + 3)(n + 2)(n + 1)"),MV("2n + 5")],
-    "Expand the numerator down to the denominator: \\((n + 3)! = (n + 3)(n + 2) \\times (n + 1)!\\), so \\((n + 1)!\\) cancels and \\((n + 3)(n + 2)\\) remains.",{shape:shape});
+    "Expand the numerator down to the denominator: \\((n + 3)! = (n + 3)(n + 2) \\times (n + 1)!\\), so \\((n + 1)!\\) cancels and \\((n + 3)(n + 2)\\) remains.",{shape:"symbolic"});
   if(shape==="p2b")return mcq("Simplify \\(\\frac{(n + 2)!}{(n + 1)!}\\).",
     MV("n + 2"),[MV("n + 1"),MV("1"),MV("(n + 2)(n + 1)")],
-    "Expand the numerator one step: \\((n + 2)! = (n + 2) \\times (n + 1)!\\), so the \\((n + 1)!\\) cancels and only \\(n + 2\\) remains.",{shape:shape});
+    "Expand the numerator one step: \\((n + 2)! = (n + 2) \\times (n + 1)!\\), so the \\((n + 1)!\\) cancels and only \\(n + 2\\) remains.",{shape:"symbolic"});
   if(shape==="n1b")return mcq("Simplify \\(\\frac{(n - 1)!}{(n - 2)!}\\).",
     MV("n - 1"),[MV("n - 2"),MV("1"),MV("(n - 1)(n - 2)")],
-    "Expand the numerator one step: \\((n - 1)! = (n - 1) \\times (n - 2)!\\), so the \\((n - 2)!\\) cancels and only \\(n - 1\\) remains.",{shape:shape});
+    "Expand the numerator one step: \\((n - 1)! = (n - 1) \\times (n - 2)!\\), so the \\((n - 2)!\\) cancels and only \\(n - 1\\) remains.",{shape:"symbolic"});
   if(shape==="n2")return mcq("Simplify \\(\\frac{n!}{(n - 2)!}\\).",
     MV("n(n - 1)"),[MV("n - 1"),MV("n^2"),MV("n(n - 1)(n - 2)")],
-    "Expand the numerator two steps: \\(n! = n(n - 1) \\times (n - 2)!\\), so the \\((n - 2)!\\) cancels and \\(n(n - 1)\\) remains.",{shape:shape});
+    "Expand the numerator two steps: \\(n! = n(n - 1) \\times (n - 2)!\\), so the \\((n - 2)!\\) cancels and \\(n(n - 1)\\) remains.",{shape:"symbolic"});
   if(shape==="p4")return mcq("Simplify \\(\\frac{(n + 4)!}{(n + 2)!}\\).",
     MV("(n + 4)(n + 3)"),[MV("n + 4"),MV("(n + 4)(n + 3)(n + 2)"),MV("2n + 7")],
-    "Expand the numerator down to the denominator: \\((n + 4)! = (n + 4)(n + 3) \\times (n + 2)!\\), so \\((n + 2)!\\) cancels and \\((n + 4)(n + 3)\\) remains.",{shape:shape});
+    "Expand the numerator down to the denominator: \\((n + 4)! = (n + 4)(n + 3) \\times (n + 2)!\\), so \\((n + 2)!\\) cancels and \\((n + 4)(n + 3)\\) remains.",{shape:"symbolic"});
   if(shape==="two")return mcq("Simplify \\(\\frac{(2n)!}{(2n - 1)!}\\).",
     MV("2n"),[MV("1"),MV("2n - 1"),MV("(2n)(2n - 1)")],
-    "Expand the numerator one step: \\((2n)! = 2n \\times (2n - 1)!\\), so the \\((2n - 1)!\\) cancels and only \\(2n\\) remains.",{shape:shape});
+    "Expand the numerator one step: \\((2n)! = 2n \\times (2n - 1)!\\), so the \\((2n - 1)!\\) cancels and only \\(2n\\) remains.",{shape:"symbolic"});
   if(shape==="pmix")return mcq("Simplify \\(\\frac{(n + 1)!}{(n - 1)!}\\).",
     MV("(n + 1)n"),[MV("n + 1"),MV("n^2"),MV("(n + 1)n(n - 1)")],
-    "Expand the numerator down to the denominator: \\((n + 1)! = (n + 1)n \\times (n - 1)!\\), so the \\((n - 1)!\\) cancels and \\((n + 1)n\\) remains.",{shape:shape});
+    "Expand the numerator down to the denominator: \\((n + 1)! = (n + 1)n \\times (n - 1)!\\), so the \\((n - 1)!\\) cancels and \\((n + 1)n\\) remains.",{shape:"symbolic"});
   if(shape==="p3b")return mcq("Simplify \\(\\frac{(n + 3)!}{n!}\\).",
     MV("(n + 3)(n + 2)(n + 1)"),[MV("(n + 3)(n + 2)"),MV("(n + 2) + 1"),MV("(n + 3) + (n + 2) + (n + 1)")],
-    "Expand the numerator three steps: \\((n + 3)! = (n + 3)(n + 2)(n + 1) \\times n!\\), so the \\(n!\\) cancels and \\((n + 3)(n + 2)(n + 1)\\) remains.",{shape:shape});
+    "Expand the numerator three steps: \\((n + 3)! = (n + 3)(n + 2)(n + 1) \\times n!\\), so the \\(n!\\) cancels and \\((n + 3)(n + 2)(n + 1)\\) remains.",{shape:"symbolic"});
   if(shape==="n2b")return mcq("Simplify \\(\\frac{(n - 2)!}{(n - 3)!}\\).",
     MV("n - 2"),[MV("n - 3"),MV("1"),MV("(n - 2)(n - 3)")],
-    "Expand the numerator one step: \\((n - 2)! = (n - 2) \\times (n - 3)!\\), so the \\((n - 3)!\\) cancels and only \\(n - 2\\) remains.",{shape:shape});
+    "Expand the numerator one step: \\((n - 2)! = (n - 2) \\times (n - 3)!\\), so the \\((n - 3)!\\) cancels and only \\(n - 2\\) remains.",{shape:"symbolic"});
   if(shape==="three")return mcq("Simplify \\(\\frac{(3n)!}{(3n - 1)!}\\).",
     MV("3n"),[MV("1"),MV("3n - 1"),MV("(3n)(3n - 1)")],
-    "Expand the numerator one step: \\((3n)! = 3n \\times (3n - 1)!\\), so the \\((3n - 1)!\\) cancels and only \\(3n\\) remains.",{shape:shape});
+    "Expand the numerator one step: \\((3n)! = 3n \\times (3n - 1)!\\), so the \\((3n - 1)!\\) cancels and only \\(3n\\) remains.",{shape:"symbolic"});
   if(shape==="p5")return mcq("Simplify \\(\\frac{(n + 5)!}{(n + 4)!}\\).",
     MV("n + 5"),[MV("n + 4"),MV("1"),MV("(n + 5)(n + 4)")],
-    "Expand the numerator one step: \\((n + 5)! = (n + 5) \\times (n + 4)!\\), so the \\((n + 4)!\\) cancels and only \\(n + 5\\) remains.",{shape:shape});
+    "Expand the numerator one step: \\((n + 5)! = (n + 5) \\times (n + 4)!\\), so the \\((n + 4)!\\) cancels and only \\(n + 5\\) remains.",{shape:"symbolic"});
   if(shape==="n3")return mcq("Simplify \\(\\frac{n!}{(n - 3)!}\\).",
     MV("n(n - 1)(n - 2)"),[MV("n(n - 1)"),MV("(n)(n)(n)"),MV("(n - 1) - 1")],
-    "Expand the numerator three steps: \\(n! = n(n - 1)(n - 2) \\times (n - 3)!\\), so the \\((n - 3)!\\) cancels and \\(n(n - 1)(n - 2)\\) remains.",{shape:shape});
+    "Expand the numerator three steps: \\(n! = n(n - 1)(n - 2) \\times (n - 3)!\\), so the \\((n - 3)!\\) cancels and \\(n(n - 1)(n - 2)\\) remains.",{shape:"symbolic"});
   return mcq("Simplify \\(\\frac{n!}{(n - 1)!}\\).",
     MV("n"),[MV("n - 1"),MV("1"),MV("n(n - 1)")],
-    "Expand the numerator one step: \\(n! = n \\times (n - 1)!\\), so the \\((n - 1)!\\) cancels and only \\(n\\) remains.",{shape:shape});
+    "Expand the numerator one step: \\(n! = n \\times (n - 1)!\\), so the \\((n - 1)!\\) cancels and only \\(n\\) remains.",{shape:"symbolic"});
 });
 // LEVELBASIS: u8-factorial-equation=taught procedure, multi-step
 E("u8-factorial-equation",8,["9.22"],2,"gen",function(){
@@ -4381,9 +4381,9 @@ E("u8-together-apart",8,["9.24"],2,"gen",function(){
   var blockVal=fact(n-1)*2,total=fact(n);
   var ctx=pick(["people stand in a line for a photo","students line up for lunch","runners take their places in a row of lanes"]);
   if(together)return numq(n+" "+ctx+". In how many arrangements are "+names[0]+" and "+names[1]+" standing <b>next to each other</b>?",
-    blockVal,0.001,"Glue the two people together as one block: the block plus the other "+(n-2)+" people make "+(n-1)+" objects, arranged in \\("+(n-1)+"! = "+fact(n-1)+"\\) ways, and the two people can swap inside the block (×2). Total: \\(2 \\times "+fact(n-1)+" = "+blockVal+"\\). Justification for Level 3: the condition is handled by restructuring the objects being counted, not by a direct formula.",{n:n});
+    blockVal,0.001,"Glue the two people together as one block: the block plus the other "+(n-2)+" people make "+(n-1)+" objects, arranged in \\("+(n-1)+"! = "+fact(n-1)+"\\) ways, and the two people can swap inside the block (×2). Total: \\(2 \\times "+fact(n-1)+" = "+blockVal+"\\). Justification for Level 3: the condition is handled by restructuring the objects being counted, not by a direct formula.",{n:n,shape:"together"});
   return numq(n+" "+ctx+". In how many arrangements are "+names[0]+" and "+names[1]+" <b>not</b> next to each other?",
-    total-blockVal,0.001,"Count the complement: there are \\("+n+"! = "+total+"\\) arrangements in total, and the arrangements where the two stand together number \\(2 \\times "+(n-1)+"! = "+blockVal+"\\) (treat the pair as one block). Subtracting: \\("+total+" - "+blockVal+" = "+(total-blockVal)+"\\). Justification for Level 3: the direct count is awkward, so the problem is solved by counting the opposite case.",{n:n});
+    total-blockVal,0.001,"Count the complement: there are \\("+n+"! = "+total+"\\) arrangements in total, and the arrangements where the two stand together number \\(2 \\times "+(n-1)+"! = "+blockVal+"\\) (treat the pair as one block). Subtracting: \\("+total+" - "+blockVal+" = "+(total-blockVal)+"\\). Justification for Level 3: the direct count is awkward, so the problem is solved by counting the opposite case.",{n:n,shape:"apart"});
 });
 // LEVELBASIS: u8-perm-strategy=recognition test
 E("u8-perm-strategy",8,["9.25"],1,"var",varset([
@@ -4518,11 +4518,11 @@ E("u8-committee-atleast",8,["9.30"],2,"gen",function(){
   if(shape==="atleast"){
     var val=nCr(n,r)-nCr(n-s,r);
     return numq("A committee of "+r+" is to be chosen from "+n+" people, of whom "+s+" are seniors. How many committees include <b>at least one</b> senior?",
-      val,0.001,"Count all committees and subtract the ones the condition forbids (committees with no seniors, chosen entirely from the "+(n-s)+" non-seniors): \\[ \\begin{aligned} \\binom{"+n+"}{"+r+"} - \\binom{"+(n-s)+"}{"+r+"} &= "+nCr(n,r)+" - "+nCr(n-s,r)+" \\\\ &= "+val+" \\end{aligned} \\] Counting 'at least one' directly would need three separate cases; the complement needs one. Justification for Level 3: the productive move is recognizing the complement structure.",{n:n,r:r,s:s});
+      val,0.001,"Count all committees and subtract the ones the condition forbids (committees with no seniors, chosen entirely from the "+(n-s)+" non-seniors): \\[ \\begin{aligned} \\binom{"+n+"}{"+r+"} - \\binom{"+(n-s)+"}{"+r+"} &= "+nCr(n,r)+" - "+nCr(n-s,r)+" \\\\ &= "+val+" \\end{aligned} \\] Counting 'at least one' directly would need three separate cases; the complement needs one. Justification for Level 3: the productive move is recognizing the complement structure.",{n:n,r:r,s:s,shape:"at-least-one"});
   }
   var val2=nCr(n-1,r-1);
   return numq("A committee of "+r+" is to be chosen from "+n+" people, and one particular person, the club president, <b>must</b> be on it. How many different committees are possible?",
-    val2,0.001,"Reserve one seat for the president, then choose the remaining "+(r-1)+" members from the other "+(n-1)+" people: \\[ \\begin{aligned} \\binom{"+(n-1)+"}{"+(r-1)+"} &= "+val2+" \\end{aligned} \\] Fixing the required member first turns a conditional problem into a plain combination. Justification for Level 3: the seat-reservation restructure has to be seen before any formula applies.",{n:n,r:r});
+    val2,0.001,"Reserve one seat for the president, then choose the remaining "+(r-1)+" members from the other "+(n-1)+" people: \\[ \\begin{aligned} \\binom{"+(n-1)+"}{"+(r-1)+"} &= "+val2+" \\end{aligned} \\] Fixing the required member first turns a conditional problem into a plain combination. Justification for Level 3: the seat-reservation restructure has to be seen before any formula applies.",{n:n,r:r,shape:"must-include"});
 });
 // LEVELBASIS: u8-comb-strategy=recognition test
 E("u8-comb-strategy",8,["9.31"],1,"var",varset([
@@ -4593,7 +4593,7 @@ E("u8-pathways",8,["9.30"],2,"gen",function(){
     var qp=numq("A path travels from point A to point B along the lines of the grid in the diagram, moving only to the right or up. Point B is "+m+" moves to the right and "+n+" moves up from point A. How many different paths are there from A to B?",
       ans,0.001,
       "Every path uses "+(m+n)+" moves in total: "+m+" to the right and "+n+" up, in some order. Choosing which "+m+" of the "+(m+n)+" moves are the rightward ones fixes the whole path, so the count is a combination: \\[ \\begin{aligned} \\binom{"+(m+n)+"}{"+m+"} &= "+ans+" \\end{aligned} \\] The tempting wrong counts miss the structure: "+m+" \\times "+n+" = "+(m*n)+" counts the blocks of the grid, and "+(m+n)+" counts only the moves in a single path.",
-      {arm:arm,m:m,n:n});
+      {arm:arm, shape:"arm-"+(arm),m:m,n:n});
     qp.figure=pathGridSVG(m,n,{});
     return qp;
   }
@@ -4603,7 +4603,7 @@ E("u8-pathways",8,["9.30"],2,"gen",function(){
     var qw=numq("A path travels from point A to point B along the lines of the grid in the diagram, moving only to the right or up, and the path must pass through point P. How many different paths are there from A to B through P?",
       ans2,0.001,
       "Split the journey at P. From A to P the path makes "+px+" rightward and "+py+" upward moves, in any order: \\(\\binom{"+(px+py)+"}{"+px+"} = "+leg1+"\\) paths. From P to B it makes "+(m2-px)+" rightward and "+(n2-py)+" upward moves: \\(\\binom{"+((m2-px)+(n2-py))+"}{"+(m2-px)+"} = "+leg2+"\\) paths. Every first leg can be followed by every second leg, so multiply: \\("+leg1+" \\times "+leg2+" = "+ans2+"\\).",
-      {arm:arm,m:m2,n:n2,px:px,py:py});
+      {arm:arm, shape:"arm-"+(arm),m:m2,n:n2,px:px,py:py});
     qw.figure=pathGridSVG(m2,n2,{wp:[px,py]});
     return qw;
   }
@@ -4620,7 +4620,7 @@ E("u8-pathways-context",8,["9.30"],2,"gen",function(){
     var qb=numq("A path travels from point A to point B along the lines of the grid in the diagram, moving only to the right or up. The intersection marked with a cross cannot be used. How many different paths from A to B avoid the marked intersection?",
       ans3,0.001,
       "Count all the paths, then remove the ones that use the marked intersection. In total there are \\(\\binom{"+(m3+n3)+"}{"+m3+"} = "+tot+"\\) paths. A path through the marked intersection is two legs: A to the intersection in \\(\\binom{"+(bx+by)+"}{"+bx+"}\\) ways and onward to B in \\(\\binom{"+((m3-bx)+(n3-by))+"}{"+(m3-bx)+"}\\) ways, giving "+thru+" paths to remove. Avoiding it: \\("+tot+" - "+thru+" = "+ans3+"\\)."+J,
-      {arm:arm,m:m3,n:n3,bx:bx,by:by});
+      {arm:arm, shape:"arm-"+(arm),m:m3,n:n3,bx:bx,by:by});
     qb.figure=pathGridSVG(m3,n3,{blk:[bx,by]});
     return qb;
   }
@@ -4636,7 +4636,7 @@ E("u8-pathways-context",8,["9.30"],2,"gen",function(){
     var qs=numq(stp.who+" walks from "+stp.from+" to "+stp.to+" along the streets shown in the diagram, walking only east or north, and stops at "+stp.stop+" on the way. The stop is marked as point P in the diagram: it is "+sx+" blocks east and "+sy+" blocks north of the start. The destination is "+m5+" blocks east and "+n5+" blocks north of the start (point A marks the start and point B the destination). How many different routes can "+stp.who+" take that pass the stop?",
       ans5,0.001,
       "Pull the grid out of the story first: eastward and northward blocks are the moves, and the stop splits the walk into two legs. From the start to "+stp.stop+" the walk makes "+sx+" eastward and "+sy+" northward blocks, in any order: \\(\\binom{"+(sx+sy)+"}{"+sx+"} = "+sleg1+"\\) routes. From the stop to the destination it makes "+(m5-sx)+" eastward and "+(n5-sy)+" northward blocks: \\(\\binom{"+((m5-sx)+(n5-sy))+"}{"+(m5-sx)+"} = "+sleg2+"\\) routes. Every first leg can be followed by every second leg, so multiply: \\("+sleg1+" \\times "+sleg2+" = "+ans5+"\\). The street grid is a combination in disguise on each leg: the blocks travelled are chosen, not arranged one by one."+J,
-      {arm:arm,m:m5,n:n5,px:sx,py:sy});
+      {arm:arm, shape:"arm-"+(arm),m:m5,n:n5,px:sx,py:sy});
     qs.figure=pathGridSVG(m5,n5,{wp:[sx,sy]});
     return qs;
   }
@@ -4650,7 +4650,7 @@ E("u8-pathways-context",8,["9.30"],2,"gen",function(){
   var qc=numq(ctx.who+" walks from "+ctx.from+" to "+ctx.to+" along the streets shown in the diagram, walking only east or north. The destination is "+m4+" blocks east and "+n4+" blocks north of the start (point A marks the start and point B the destination). How many different routes can "+ctx.who+" take?",
     ans4,0.001,
     "Lay the walk out as moves: every route makes "+m4+" eastward blocks and "+n4+" northward blocks, "+(m4+n4)+" blocks in total, and the route is fixed once the positions of the "+m4+" eastward blocks among the "+(m4+n4)+" are chosen: \\[ \\begin{aligned} \\binom{"+(m4+n4)+"}{"+m4+"} &= "+ans4+" \\end{aligned} \\] The street grid is a combination in disguise: the blocks travelled are chosen, not arranged one by one."+J,
-    {arm:arm,m:m4,n:n4});
+    {arm:arm, shape:"arm-"+(arm),m:m4,n:n4});
   qc.figure=pathGridSVG(m4,n4,{});
   return qc;
 });
@@ -5215,7 +5215,7 @@ E("u9-convert-odds-prob",9,["9.4"],1,"gen",function(){
     return mcq("The odds in favour of an event are "+a+" : "+b+". What is the <b>probability</b> of the event?",
       MV(frN(a,a+b)),
       pick3Frac([a,a+b],[[a,b],[b,a+b],[a,a+b+1],[a+1,a+b]]),
-      "Odds a : b mean a favourable outcomes out of a + b total. Here the probability is \\("+frN(a,a+b)+"\\) (part to whole). The distractor \\("+frN(a,b)+"\\) just copies the odds into a fraction, which is the part-to-part mistake.",{a:a,b:b,dir:"o2p"});
+      "Odds a : b mean a favourable outcomes out of a + b total. Here the probability is \\("+frN(a,a+b)+"\\) (part to whole). The distractor \\("+frN(a,b)+"\\) just copies the odds into a fraction, which is the part-to-part mistake.",{a:a,b:b,dir:"o2p", shape:"dir-"+("o2p")});
   }
   var p=pick([1,2,3,4,5]),q=pick([6,7,8,9,10,12]);while(q<=p)q++;
   var g=gcd2(p,q);p/=g;q/=g;
@@ -5223,7 +5223,7 @@ E("u9-convert-odds-prob",9,["9.4"],1,"gen",function(){
   return mcq("The probability of an event is \\("+frN(p,q)+"\\) (in lowest terms). What are the <b>odds in favour</b> of the event?",
     ratioStr(p,q-p),
     [againstStr,ratioStr(p,q),(2*p)+" : "+(2*(q-p))],
-    "The probability says p favourable outcomes out of q in total, so the unfavourable count is q − p = "+(q-p)+". Odds in favour compare the parts: "+ratioStr(p,q-p)+". The second option reads the probability itself as odds, the standard confusion.",{p:p,q:q,dir:"p2o"});
+    "The probability says p favourable outcomes out of q in total, so the unfavourable count is q − p = "+(q-p)+". Odds in favour compare the parts: "+ratioStr(p,q-p)+". The second option reads the probability itself as odds, the standard confusion.",{p:p,q:q,dir:"p2o", shape:"dir-"+("p2o")});
 });
 // LEVELBASIS: u9-context-prob=one cued step
 E("u9-context-prob",9,["9.5"],1,"gen",function(){
@@ -5399,7 +5399,7 @@ E("u9-represent-events",9,["9.9"],2,"gen",function(){
       MV(frN(T[0],total)),
       pick3Frac([T[0],total],pool),
       "Read the matching region(s) of the Venn diagram: "+T[0]+" of the "+total+" students fall in the region for "+T[1]+", so the probability is \\("+frN(T[0],total)+"\\). The diagram is a graphic organizer for the events: each region is one combination of A and B.",
-      {ctx:c.lA,target:target});
+      {ctx:c.lA,target:target,shape:"venn-probability"});
     q.figure=fig;
     return q;
   }
@@ -5409,7 +5409,7 @@ E("u9-represent-events",9,["9.9"],2,"gen",function(){
   var sym=nA+nB-2*inter;
   return mcq("For two events in a sample space of "+U+" equally likely outcomes, \\(n(A) = "+nA+"\\), \\(n(B) = "+nB+"\\) and \\(n(A \\cap B) = "+inter+"\\). How many outcomes are in A or B <b>but not both</b>?",
     MV(sym),[MV(nA+nB-inter),MV(inter),MV(U-(nA+nB-inter))],
-    "\"A or B but not both\" is the union with the overlap removed twice over: \\(n(A) + n(B) - 2 \\times n(A \\cap B) = "+nA+" + "+nB+" - "+(2*inter)+" = "+sym+"\\). The first distractor is the full union (both included); the last is the complement of the union.",{nA:nA,nB:nB});
+    "\"A or B but not both\" is the union with the overlap removed twice over: \\(n(A) + n(B) - 2 \\times n(A \\cap B) = "+nA+" + "+nB+" - "+(2*inter)+" = "+sym+"\\). The first distractor is the full union (both included); the last is the complement of the union.",{nA:nA,nB:nB,shape:"notation-count"});
 });
 // LEVELBASIS: u9-me-prob=one cued step
 E("u9-me-prob",9,["9.10"],1,"gen",function(){
@@ -5580,7 +5580,7 @@ E("u9-create-solve-game",9,["9.15"],2,"gen",function(){
     return mcq("A game draws two "+ctx.split(" in ")[0]+" without replacement from a "+ctx.split(" in ")[1]+" that holds red and blue ones. Design the contents so that the probability of drawing <b>two red</b> ones is exactly \\("+frN(correct[0]*(correct[0]-1),correct[1]*(correct[1]-1))+"\\). Which contents work?",
       correct[0]+" red out of "+correct[1]+" in total",
       ds.map(function(p){return p[0]+" red out of "+p[1]+" in total";}),
-      "Without replacement the draws are dependent: the probability is \\(\\frac{r}{t} \\times \\frac{r - 1}{t - 1}\\). For the chosen contents: \\(\\frac{"+correct[0]+"}{"+correct[1]+"} \\times \\frac{"+(correct[0]-1)+"}{"+(correct[1]-1)+"} = "+frN(correct[0]*(correct[0]-1),correct[1]*(correct[1]-1))+"\\), exactly the target. Each other contents choice gives a different value, which checking one by one confirms. Justification for Level 3: the design runs backwards from a target probability through a dependent-events model.",{r:correct[0],t:correct[1]});
+      "Without replacement the draws are dependent: the probability is \\(\\frac{r}{t} \\times \\frac{r - 1}{t - 1}\\). For the chosen contents: \\(\\frac{"+correct[0]+"}{"+correct[1]+"} \\times \\frac{"+(correct[0]-1)+"}{"+(correct[1]-1)+"} = "+frN(correct[0]*(correct[0]-1),correct[1]*(correct[1]-1))+"\\), exactly the target. Each other contents choice gives a different value, which checking one by one confirms. Justification for Level 3: the design runs backwards from a target probability through a dependent-events model.",{r:correct[0],t:correct[1],shape:"without-replacement"});
   }
   var pairs2=[[1,2],[2,5],[3,5],[1,3],[3,4],[2,3],[1,4],[3,6]];
   var correct2=pick(pairs2),tv2=Math.pow(correct2[0]/correct2[1],2);
@@ -5589,7 +5589,7 @@ E("u9-create-solve-game",9,["9.15"],2,"gen",function(){
   return mcq("A game draws one "+ctx.split(" in ")[0].slice(0,-1)+" from a "+ctx.split(" in ")[1]+", replaces it, and draws again. Design the contents so that the probability of drawing <b>red both times</b> is exactly \\("+frN(correct2[0]*correct2[0],correct2[1]*correct2[1])+"\\). Which contents work?",
     correct2[0]+" red out of "+correct2[1]+" in total",
     ds2.map(function(p){return p[0]+" red out of "+p[1]+" in total";}),
-    "With replacement the draws are independent, so the probability is the square of the single-draw probability: \\(\\left(\\frac{"+correct2[0]+"}{"+correct2[1]+"}\\right)^2 = "+frN(correct2[0]*correct2[0],correct2[1]*correct2[1])+"\\), exactly the target. Justification for Level 3: the design runs backwards from a target probability, and spotting that the target must be a perfect square of the single-draw probability is the key insight.",{r:correct2[0],t:correct2[1],wr:1});
+    "With replacement the draws are independent, so the probability is the square of the single-draw probability: \\(\\left(\\frac{"+correct2[0]+"}{"+correct2[1]+"}\\right)^2 = "+frN(correct2[0]*correct2[0],correct2[1]*correct2[1])+"\\), exactly the target. Justification for Level 3: the design runs backwards from a target probability, and spotting that the target must be a perfect square of the single-draw probability is the key insight.",{r:correct2[0],t:correct2[1],wr:1,shape:"with-replacement"});
 });
 /* --- odds in context (9.5), permutations (9.28), combinations (9.32) --- */
 // LEVELBASIS: u9-odds-context=taught procedure, multi-step
@@ -5857,7 +5857,7 @@ E("u9-convert-both-ways",9,["9.4"],2,"gen",function(){
     return mcq("The probability that a school team wins its next game is stated as "+P+"%. Which statement gives both odds correctly?",
       key,[d1,d2,d3],
       "A probability of "+P+"% is \\("+frN(f,f+u)+"\\) in lowest terms: "+f+" favourable outcomes out of "+(f+u)+", leaving "+u+" unfavourable. Odds compare the parts directly, so the odds in favour are "+ratioStr(f,u)+", and the odds against reverse the pair, "+ratioStr(u,f)+". Together: <b>odds in favour "+ratioStr(f,u)+", odds against "+ratioStr(u,f)+"</b>.",
-      {arm:"pct",P:P});
+      {arm:"pct", shape:"arm-"+("pct"),P:P});
   }
   var f2=pick([1,2,3,4]),u2=pick([2,3,4,5]);if(f2===u2)u2=u2+1;
   var T2=f2+u2;
@@ -5869,7 +5869,7 @@ E("u9-convert-both-ways",9,["9.4"],2,"gen",function(){
   return mcq("The odds against an event are "+u2+" : "+f2+". Which statement gives both probabilities correctly?",
     key2,[d21,d22,d23],
     "Odds against of "+u2+" : "+f2+" mean "+u2+" unfavourable outcomes for every "+f2+" favourable ones, "+T2+" outcomes in total. The probability of the event is the favourable part of the whole, \\("+frN(f2,T2)+"\\) (initial substitution: "+f2+" over "+T2+"), and the probability that it does not happen is the other part of the whole, \\("+frN(u2,T2)+"\\) . Together: <b>the probability of the event is \\("+frN(f2,T2)+"\\) and the probability that it does not happen is \\("+frN(u2,T2)+"\\)</b>.",
-    {arm:"odds",f:f2,u:u2});
+    {arm:"odds", shape:"arm-"+("odds"),f:f2,u:u2});
 });
 /* --- recovering a count from odds (9.5) --- */
 // LEVELBASIS: u9-odds-count-back=taught procedure, multi-step
@@ -6096,7 +6096,7 @@ E("u9-binomial-prob",9,["9.13","9.32"],2,"gen",function(){
     sol=head+"At least "+(n-1)+" leaves only two cases: \\[ P(X \\ge "+(n-1)+") = P(X = "+(n-1)+") + P(X = "+n+") = "+frN(t1,den)+" + "+frN(t2,den)+" = "+frN(num,den)+" \\approx "+fmt(num/den,3)+" \\]";
   }
   return numq(cx.setup(n)+" What is the probability that "+ev+"? Give your answer as a decimal (to three decimal places).",
-    Math.round(num/den*1000)/1000,0.002,sol,{arm:arm,cx:cx.id,n:n,lo:lo,hi:hi,a:a,d:d});
+    Math.round(num/den*1000)/1000,0.002,sol,{arm:arm, shape:"arm-"+(arm),cx:cx.id,n:n,lo:lo,hi:hi,a:a,d:d});
 });
 var BIN_EXP=[
   {id:"bolts",n:40,a:1,d:8,item:"defective bolts",fail:"non-defective bolts",run:"batch of 40 bolts",
@@ -6774,7 +6774,7 @@ E("u3-pk-find-side",3,["7.1"],1,"gen",function(){
   var q=numq("A right triangle ABC has the right angle at C and angle "+V+" is \\("+theta+"^\\circ\\). In the triangle, "+givenText+". Find the length of side "+targetName+", in centimetres, to the nearest tenth.",
     ans,0.06,
     "Let \\(x\\) be the length of side "+targetName+". The known and unknown sides give this ratio at angle "+V+": \\[ \\begin{aligned} "+steps+" \\end{aligned} \\] The length of side "+targetName+" is <b>\\("+u7f1(ans)+"\\) cm</b>.",
-    {mode:mode,V:V,theta:theta,given:given,ans:ans});
+    {mode:mode, shape:"mode-"+(mode),V:V,theta:theta,given:given,ans:ans});
   var oppV,adjV,hypV;
   if(mode===1){hypV=given;oppV=given*u7sinD(theta);adjV=given*u7cosD(theta);}
   else if(mode===2){hypV=given;adjV=given*u7cosD(theta);oppV=given*u7sinD(theta);}
@@ -6791,7 +6791,7 @@ E("u3-pk-find-side",3,["7.1"],1,"gen",function(){
 // LEVELBASIS: u3-pk-solve-triangle=taught procedure, multi-step
 E("u3-pk-solve-triangle",3,["7.1"],2,"gen",function(){
   var fam=ri(1,4),facts,tasks=[];
-  var P={fam:fam};
+  var P={fam:fam, shape:"fam-"+(fam)};
   if(fam===1){
     var H=ri(14,50),theta=pick(U7_ANGLES);P.H=H;P.theta=theta;
     facts="the hypotenuse AB is \\("+H+"\\) cm and angle A is \\("+theta+"^\\circ\\)";
@@ -6985,7 +6985,7 @@ E("u3-pk-params-characteristics",3,["7.1"],1,"gen",function(){
     pool.forEach(function(d){if(d!==c&&ds.indexOf(d)<0)ds.push(d);});
     var off=4;while(ds.length<3){var cand=c+off;if(cand!==c&&ds.indexOf(cand)<0)ds.push(cand);off=off>0?-off-1:-off+1;}
     var q=mcq("For "+eq+", what is the y-intercept of the graph?","\\("+c+"\\)",ds.slice(0,3).map(function(d){return "\\("+d+"\\)";}),
-      "The y-intercept is the constant term, \\(c = "+c+"\\): it is where \\(x = 0\\), so \\(y = "+c+"\\)"+".",{mode:mode,a:a,b:b,c:c});
+      "The y-intercept is the constant term, \\(c = "+c+"\\): it is where \\(x = 0\\), so \\(y = "+c+"\\)"+".",{mode:mode, shape:"mode-"+(mode),a:a,b:b,c:c});
     q.figure=parabolaSVG(a,b,c,{});
     return q;
   }
@@ -6994,7 +6994,7 @@ E("u3-pk-params-characteristics",3,["7.1"],1,"gen",function(){
     var good=up?"Opens upward; the vertex is a minimum":"Opens downward; the vertex is a maximum";
     var all=["Opens upward; the vertex is a minimum","Opens upward; the vertex is a maximum","Opens downward; the vertex is a minimum","Opens downward; the vertex is a maximum"];
     var q=mcq("For "+eq+", which statement describes the graph?",good,all.filter(function(x){return x!==good;}),
-      "The sign of \\(a\\) decides the opening: \\(a = "+a+"\\)"+(up?" is positive, so the parabola opens upward and its vertex is the lowest point — a minimum.":" is negative, so the parabola opens downward and its vertex is the highest point — a maximum."),{mode:mode,a:a,b:b,c:c});
+      "The sign of \\(a\\) decides the opening: \\(a = "+a+"\\)"+(up?" is positive, so the parabola opens upward and its vertex is the lowest point — a minimum.":" is negative, so the parabola opens downward and its vertex is the highest point — a maximum."),{mode:mode, shape:"mode-"+(mode),a:a,b:b,c:c});
     q.figure=parabolaSVG(a,b,c,{});
     return q;
   }
@@ -7003,7 +7003,7 @@ E("u3-pk-params-characteristics",3,["7.1"],1,"gen",function(){
   var ans=-k,pool2=[k,-2*k,b,-b,2*k],ds2=[];
   pool2.forEach(function(d){if(d!==ans&&ds2.indexOf(d)<0)ds2.push(d);});
   var q=mcq("For "+eq+", what is the axis of symmetry?","\\(x = "+ans+"\\)",ds2.slice(0,3).map(function(d){return "\\(x = "+d+"\\)";}),
-    "The axis of symmetry is \\(x = \\frac{-b}{2a} = \\frac{-("+b+")}{"+(2*a)+"} = "+ans+"\\)"+".",{mode:mode,a:a,b:b,c:c,k:k});
+    "The axis of symmetry is \\(x = \\frac{-b}{2a} = \\frac{-("+b+")}{"+(2*a)+"} = "+ans+"\\)"+".",{mode:mode, shape:"mode-"+(mode),a:a,b:b,c:c,k:k});
   q.figure=parabolaSVG(a,b,c,{});
   return q;
 });
@@ -7047,7 +7047,7 @@ E("u4-pk-two-laws",4,["4.1"], 1, "gen", function () {
   }
   return numq("Evaluate \\(" + expr + "\\) by first writing it as a single power.", val, 0,
     "Apply the exponent law first, then evaluate: \\[ \\begin{aligned} " + steps + " \\end{aligned} \\] So the value is <b>" + fmt(val) + "</b>.",
-    { mode: "two-laws-" + mode, a: a });
+    { mode: "two-laws-" + mode, shape:"mode-"+("two-laws-" + mode), a: a });
 }, ["Use an exponent law to write the expression as one power first.", "Combine the exponents with the matching law, then evaluate that power."]);
 // Level audit Nov 25, 2026: retagged 2 to 1. Each deal is one exponent law application (product, quotient, power, or power of a product), the Level 1 boundary test; compare u4-pk-two-laws at Level 1.
 // LEVELBASIS: u4-pk-laws-integral=one cued step
@@ -7063,7 +7063,7 @@ E("u4-pk-laws-integral",4,["4.1"],1,"gen",function(){
       "When multiplying powers with the same base, add the exponents: \\["+
       "\\begin{aligned} x^{"+a+"} \\times x^{"+b+"} &= x^{"+a+" + "+b+"} \\\\ &= x^{"+(a+b)+"} \\end{aligned} \\]"+
       " The simplified form is <b>\\(x^{"+(a+b)+"}\\)</b>.",
-      {mode:mode,a:a,b:b,keyStr:key});
+      {mode:mode, shape:"mode-"+(mode),a:a,b:b,keyStr:key});
   }
   if(mode===2){
     var a2=ri(5,12),b2=ri(2,10),t2=0;
@@ -7075,7 +7075,7 @@ E("u4-pk-laws-integral",4,["4.1"],1,"gen",function(){
       "When dividing powers with the same base, subtract the exponents: \\["+
       "\\begin{aligned} "+FR("x^{"+a2+"}","x^{"+b2+"}")+" &= x^{"+a2+" - "+b2+"} \\\\ &= x^{"+(a2-b2)+"} \\end{aligned} \\]"+
       " The simplified form is <b>\\(x^{"+(a2-b2)+"}\\)</b>.",
-      {mode:mode,a:a2,b:b2,keyStr:key2});
+      {mode:mode, shape:"mode-"+(mode),a:a2,b:b2,keyStr:key2});
   }
   if(mode===3){
     var a3=ri(2,4),b3=ri(2,4);
@@ -7087,7 +7087,7 @@ E("u4-pk-laws-integral",4,["4.1"],1,"gen",function(){
       "When a power is raised to a power, multiply the exponents: \\["+
       "\\begin{aligned} \\left(x^{"+a3+"}\\right)^{"+b3+"} &= x^{"+a3+" \\times "+b3+"} \\\\ &= x^{"+(a3*b3)+"} \\end{aligned} \\]"+
       " The simplified form is <b>\\(x^{"+(a3*b3)+"}\\)</b>.",
-      {mode:mode,a:a3,b:b3,keyStr:key3});
+      {mode:mode, shape:"mode-"+(mode),a:a3,b:b3,keyStr:key3});
   }
   if(mode===4){
     var a4=ri(2,6);
@@ -7098,7 +7098,7 @@ E("u4-pk-laws-integral",4,["4.1"],1,"gen",function(){
       "A power of a product applies the exponent to each factor: \\["+
       "\\begin{aligned} (xy)^{"+a4+"} &= x^{"+a4+"}y^{"+a4+"} \\end{aligned} \\]"+
       " The simplified form is <b>\\(x^{"+a4+"}y^{"+a4+"}\\)</b>.",
-      {mode:mode,a:a4,keyStr:key4});
+      {mode:mode, shape:"mode-"+(mode),a:a4,keyStr:key4});
   }
   if(mode===5){
     var a5=ri(3,8),b5=ri(3,8),c5=ri(3,8),d5=ri(3,8);
@@ -7109,7 +7109,7 @@ E("u4-pk-laws-integral",4,["4.1"],1,"gen",function(){
       "Group the powers base by base and add exponents for each base: \\["+
       "\\begin{aligned} x^{"+a5+"}y^{"+b5+"} \\times x^{"+c5+"}y^{"+d5+"} &= x^{"+a5+" + "+c5+"}y^{"+b5+" + "+d5+"} \\\\ &= x^{"+(a5+c5)+"}y^{"+(b5+d5)+"} \\end{aligned} \\]"+
       " The simplified form is <b>\\(x^{"+(a5+c5)+"}y^{"+(b5+d5)+"}\\)</b>.",
-      {mode:mode,a:a5,b:b5,c:c5,d:d5,keyStr:key5});
+      {mode:mode, shape:"mode-"+(mode),a:a5,b:b5,c:c5,d:d5,keyStr:key5});
   }
   var b6=ri(2,8),c6=pick([3,4,5,6,7]);
   var key6="\\("+c6+"y^{"+b6+"}\\)";
@@ -7119,7 +7119,7 @@ E("u4-pk-laws-integral",4,["4.1"],1,"gen",function(){
     "Any nonzero base to the exponent \\(0\\) equals \\(1\\), so \\(x^0 = 1\\) and the factor \\(x\\) drops out without changing the coefficient: \\["+
     "\\begin{aligned} "+c6+"x^0y^{"+b6+"} &= "+c6+"(1)y^{"+b6+"} \\\\ &= "+c6+"y^{"+b6+"} \\end{aligned} \\]"+
     " The simplified form is <b>\\("+c6+"y^{"+b6+"}\\)</b>.",
-    {mode:mode,b:b6,c:c6,keyStr:key6});
+    {mode:mode, shape:"mode-"+(mode),b:b6,c:c6,keyStr:key6});
 });
 // LEVELBASIS: u4-pk-rational-pattern=recognition test
 E("u4-pk-rational-pattern",4,["4.1"],1,"var",varset([
@@ -7189,7 +7189,7 @@ E("u5-pk-laws-rational",5,["1.1"],2,"gen",function(){
     key,ds,
     lawText+": \\[ \\begin{aligned} "+exprStr+" &= "+(key.slice(2,-2))+" \\end{aligned} \\]"+
     " The simplified form is <b>"+key+"</b>.",
-    {mode:mode,base:base,p:p,q:q,r:r,s:s,eN:eN,eD:eD,keyStr:key});
+    {mode:mode, shape:"mode-"+(mode),base:base,p:p,q:q,r:r,s:s,eN:eN,eD:eD,keyStr:key});
 });
 // LEVELBASIS: u5-pk-negative-exp=one cued step
 E("u5-pk-negative-exp",5,["1.1"],1,"gen",function(){
@@ -7241,7 +7241,7 @@ E("u5-pk-evaluate-exp",5,["1.1"],1,"gen",function(){
       "The denominator names the root and the numerator names the power: \\["+
       "\\begin{aligned} "+b+"^{"+FR(m,n)+"} &= \\left("+u2radS(n,b)+"\\right)^"+m+" \\\\ &= "+r+"^"+m+" \\\\ &= "+ans+" \\end{aligned} \\]"+
       " The value is <b>\\("+ans+"\\)</b>.",
-      {mode:mode,b:b,m:m,n:n,r:r,ans:ans});
+      {mode:mode, shape:"mode-"+(mode),b:b,m:m,n:n,r:r,ans:ans});
   }
   if(mode===2){
     var fam=pick([2,5]),n2,m2,r2;
@@ -7253,7 +7253,7 @@ E("u5-pk-evaluate-exp",5,["1.1"],1,"gen",function(){
       "Take the root first, then the power, then the reciprocal for the negative exponent: \\["+
       "\\begin{aligned} "+b2+"^{-"+FR(m2,n2)+"} &= "+FR(1,b2+"^{"+FR(m2,n2)+" }")+" \\\\ &= "+FR(1,den+"")+" \\\\ &= "+ans2+" \\end{aligned} \\]"+
       " The value is <b>\\("+ans2+"\\)</b>.",
-      {mode:mode,b:b2,m:m2,n:n2,r:r2,ans:ans2});
+      {mode:mode, shape:"mode-"+(mode),b:b2,m:m2,n:n2,r:r2,ans:ans2});
   }
   if(mode===3){
     var nA=pick([2,3]),rA=nA===2?ri(2,10):ri(2,5),mA=ri(1,3),tgA=0;
@@ -7269,7 +7269,7 @@ E("u5-pk-evaluate-exp",5,["1.1"],1,"gen",function(){
       "Evaluate each power separately, root first and then the power: \\["+
       "\\begin{aligned} "+bA+"^{"+FR(mA,nA)+"} &= "+vA+" \\\\ "+bB+"^{"+FR(mB,nB)+"} &= "+vB+" \\\\ "+vA+" + "+vB+" &= "+ans3+" \\end{aligned} \\]"+
       " The value is <b>\\("+ans3+"\\)</b>.",
-      {mode:mode,bA:bA,mA:mA,nA:nA,bB:bB,mB:mB,nB:nB,ans:ans3});
+      {mode:mode, shape:"mode-"+(mode),bA:bA,mA:mA,nA:nA,bB:bB,mB:mB,nB:nB,ans:ans3});
   }
   var a4=ri(2,6),p4=ri(1,3),q4=p4+ri(1,4),ans4=Math.pow(a4,q4-p4);
   return numq("Evaluate \\("+a4+"^{-"+p4+"} \\times "+a4+"^{"+q4+"}\\).",
@@ -7277,7 +7277,7 @@ E("u5-pk-evaluate-exp",5,["1.1"],1,"gen",function(){
     "The bases are the same, so add the exponents (the negative exponent subtracts): \\["+
     "\\begin{aligned} "+a4+"^{-"+p4+"} \\times "+a4+"^{"+q4+"} &= "+a4+"^{"+(q4-p4)+"} \\\\ &= "+ans4+" \\end{aligned} \\]"+
     " The value is <b>\\("+ans4+"\\)</b>.",
-    {mode:mode,a:a4,p:p4,q:q4,ans:ans4});
+    {mode:mode, shape:"mode-"+(mode),a:a4,p:p4,q:q4,ans:ans4});
 });
 // LEVELBASIS: u5-pk-rational-exp=one cued step
 E("u5-pk-rational-exp",5,["1.1"],1,"gen",function(){
@@ -7304,7 +7304,7 @@ E("u5-pk-rational-exp",5,["1.1"],1,"gen",function(){
       "In a rational exponent, the denominator is the index of the root and the numerator is the power: \\["+
       "\\begin{aligned} "+b+"^{"+FR(m,n)+"} &= \\left("+u2radS(n,b)+"\\right)^"+m+" \\\\ &= "+radPow(b,m,n)+" \\end{aligned} \\]"+
       " As a radical, the expression is <b>\\("+radPow(b,m,n)+"\\)</b>.",
-      {mode:mode,b:b,m:m,n:n,keyStr:key});
+      {mode:mode, shape:"mode-"+(mode),b:b,m:m,n:n,keyStr:key});
   }
   var key2="\\("+b+"^{"+FR(m,n)+"}\\)";
   var cands2=["\\("+b+"^{"+FR(n,m)+"}\\)","\\("+b+"^{"+FR(m+1,n)+"}\\)","\\("+b+"^{"+FR(m,n+1)+"}\\)","\\("+b+"^{"+(m*n)+"}\\)","\\("+b+"^{"+FR(m+2,n)+"}\\)"];
@@ -7315,7 +7315,7 @@ E("u5-pk-rational-exp",5,["1.1"],1,"gen",function(){
     "The index of the root becomes the denominator of the exponent and the power on the radicand becomes the numerator: \\["+
     "\\begin{aligned} "+radPow(b,m,n)+" &= \\left("+b+"^"+m+"\\right)^{"+FR(1,n)+"} \\\\ &= "+b+"^{"+FR(m,n)+"} \\end{aligned} \\]"+
     " As a power, the expression is <b>\\("+b+"^{"+FR(m,n)+"}\\)</b>.",
-    {mode:mode,b:b,m:m,n:n,keyStr:key2});
+    {mode:mode, shape:"mode-"+(mode),b:b,m:m,n:n,keyStr:key2});
 });
 // LEVELBASIS: u6-pk-percent-of=one cued step
 E("u6-pk-percent-of",6,["1.6"], 1, "gen", function () {
@@ -7527,7 +7527,7 @@ E("u8-pk-sample-space",8,["9.16"],1,"gen",function(){
       var dsT=u7numOpts(total,[total+ncols,total-d,d+ncols]).map(function(v){return {t:String(v),fb:"Multiply the outcomes of one event by the outcomes of the other, or count every cell in the table."};});
       var qT=mcq("The table shows all outcomes when a "+(useSpin?"three-section spinner is spun":"coin is tossed")+" and a "+d+"-sided die is rolled. How many outcomes are in the sample space?",
         {t:String(total),fb:"Yes: "+d+" die results times "+ncols+" results from the other event gives "+total+"."},dsT,
-        "Multiply the outcomes of each event: \\("+d+" \\times "+ncols+" = "+total+"\\). The sample space has <b>"+total+"</b> outcomes.",{mode:"table"});
+        "Multiply the outcomes of each event: \\("+d+" \\times "+ncols+" = "+total+"\\). The sample space has <b>"+total+"</b> outcomes.",{mode:"table", shape:"mode-"+("table")});
       qT.figure=u7tableSVG("Die",colHead,rows);return qT;
     }
     if(ask==="dienum"){var target=ri(1,d);
@@ -7536,7 +7536,7 @@ E("u8-pk-sample-space",8,["9.16"],1,"gen",function(){
       var dsD=u7numOpts(cnc,[cnc+1,ctot,d]).map(function(v){return {t:String(v),fb:"Find the row for that die number and count its cells, one for each result of the other event."};});
       var qD=mcq("The table shows all outcomes when a coin is tossed and a "+d+"-sided die is rolled. How many outcomes have die number "+target+"?",
         {t:String(cnc),fb:"Yes: die number "+target+" appears once with heads and once with tails."},dsD,
-        "The row for die number "+target+" holds one cell for heads and one for tails. The answer is <b>"+cnc+"</b> outcomes.",{mode:"table"});
+        "The row for die number "+target+" holds one cell for heads and one for tails. The answer is <b>"+cnc+"</b> outcomes.",{mode:"table", shape:"mode-"+("table")});
       qD.figure=u7tableSVG("Die",chead,crows);return qD;
     }
     var k=ri(1,d);var face=pick(["H","T"]);
@@ -7545,7 +7545,7 @@ E("u8-pk-sample-space",8,["9.16"],1,"gen",function(){
     var dsS=u7numOpts(1,[2,d,ctot]).map(function(v){return {t:String(v),fb:"A single exact combination appears exactly once in a complete outcome table."};});
     var qS=mcq("The table shows all outcomes when a coin is tossed and a "+d+"-sided die is rolled. How many outcomes are exactly "+face+k+" (coin result "+face+", die number "+k+")?",
       {t:"1",fb:"Yes: that exact combination fills exactly one cell of the table."},dsS,
-      "Each cell of the table is one exact combination, and "+face+k+" fills one cell. The answer is <b>1</b>.",{mode:"table"});
+      "Each cell of the table is one exact combination, and "+face+k+" fills one cell. The answer is <b>1</b>.",{mode:"table", shape:"mode-"+("table")});
     qS.figure=u7tableSVG("Die",chead,crows);return qS;
   }
   var devA=[["coin",2],["three-section spinner",3],["four-section spinner",4],["five-section spinner",5],["six-sided die",6],["eight-sided die",8]];
@@ -7557,12 +7557,12 @@ E("u8-pk-sample-space",8,["9.16"],1,"gen",function(){
     var dsF=u7numOpts(A[1],[B[1],tot,A[1]+B[1]]).map(function(v){return {t:String(v),fb:"Fix the named result for the second event; the first event can still show any of its outcomes."};});
     return mcq("A "+A[0]+" is used together with a "+B[0]+". In the combined sample space, how many outcomes show one specified result on the "+B[0]+" (with any result on the "+A[0]+")?",
       {t:String(A[1]),fb:"Yes: the second event is fixed, and the "+A[0]+" can show any of its "+A[1]+" outcomes."},dsF,
-      "With the second event fixed at one result, the first event still has "+A[1]+" possible results. The answer is <b>"+A[1]+"</b> outcomes.",{mode:"favcount"});
+      "With the second event fixed at one result, the first event still has "+A[1]+" possible results. The answer is <b>"+A[1]+"</b> outcomes.",{mode:"favcount", shape:"mode-"+("favcount")});
   }
   var ds3=u7numOpts(tot,[A[1]+B[1],tot+4,Math.max(tot-2,2),tot*2]).map(function(v){return {t:String(v),fb:"For independent events, multiply the number of outcomes of each event."};});
   return mcq("A "+A[0]+" is used together with a "+B[0]+". How many outcomes are in the combined sample space?",
     {t:String(tot),fb:"Yes: "+A[1]+" outcomes times "+B[1]+" outcomes gives "+tot+"."},ds3,
-    "The events are independent, so multiply: \\("+A[1]+" \\times "+B[1]+" = "+tot+"\\). The sample space has <b>"+tot+"</b> outcomes.",{mode:"count"});
+    "The events are independent, so multiply: \\("+A[1]+" \\times "+B[1]+" = "+tot+"\\). The sample space has <b>"+tot+"</b> outcomes.",{mode:"count", shape:"mode-"+("count")});
 },["For two independent events, multiply the outcome counts to size the sample space.","Start by counting the outcomes of each event on its own."]);
 // LEVELBASIS: u9-pk-product-rule=one cued step
 E("u9-pk-product-rule",9,["9.1"], 1, "gen", function () {
@@ -7667,7 +7667,7 @@ E("u9-pk-exp-vs-theor-b",9,["9.1"],1,"gen",function(){
     return mcq("In "+trials+" trials of "+theo[0]+", the outcome occurred "+obs+" times. Which statement compares the probabilities correctly?",
       {t:larger,fb:"Yes: the experimental value is "+u7fracStr(obs,trials)+" and the theoretical value is "+u7fracStr(theo[1],theo[2])+", and comparing them gives this result."},
       [{t:other,fb:"Compare the two values directly: experimental is "+obs+"/"+trials+", theoretical is "+theo[1]+"/"+theo[2]+"."},{t:"The two probabilities are exactly equal",fb:"The counts do not match the theoretical share exactly, so the probabilities differ."},{t:"The two cannot be compared directly",fb:"Both are fractions between 0 and 1, so they can be compared directly."}],
-      "Experimental probability: \\("+FR(obs,trials)+"\\). Theoretical probability: \\("+FR(theo[1],theo[2])+"\\). Comparing the two, <b>"+larger.toLowerCase()+"</b>.",{mode:"compare"});
+      "Experimental probability: \\("+FR(obs,trials)+"\\). Theoretical probability: \\("+FR(theo[1],theo[2])+"\\). Comparing the two, <b>"+larger.toLowerCase()+"</b>.",{mode:"compare", shape:"mode-"+("compare")});
   }
   var cs=u7fracStr(obs,trials);
   var seen={};seen[_vk(cs)]=1;var ds=[];
@@ -7675,7 +7675,7 @@ E("u9-pk-exp-vs-theor-b",9,["9.1"],1,"gen",function(){
   var e=2;while(ds.length<3){var a2=u7fracStr(e,trials);if(!seen[_vk(a2)]){seen[_vk(a2)]=1;ds.push({t:"\\("+a2+"\\)",fb:"Experimental probability uses the observed count over the number of trials, then simplifies."});}e++;}
   return mcq("In "+trials+" trials of "+theo[0]+", the outcome occurred "+obs+" times. What is the experimental probability of the outcome?",
     {t:"\\("+cs+"\\)",fb:"Yes: "+obs+" successes out of "+trials+" trials simplifies to "+cs+"."},ds,
-    "Experimental probability is successes over trials. \\(P = "+FR(obs,trials)+" = "+cs+"\\). The experimental probability is <b>\\("+cs+"\\)</b>.",{mode:"expfrac"});
+    "Experimental probability is successes over trials. \\(P = "+FR(obs,trials)+" = "+cs+"\\). The experimental probability is <b>\\("+cs+"\\)</b>.",{mode:"expfrac", shape:"mode-"+("expfrac")});
 },["Experimental probability comes from results: successes divided by trials.","Start by writing the observed count over the total number of trials."]);
 // LEVELBASIS: u9-pk-combined-decision=recognition test
 E("u9-pk-combined-decision",9,["9.1"], 1, "var", varset([

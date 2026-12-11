@@ -429,7 +429,7 @@ E("u1-mixed-wide", 1, ["3.9","3.7","3.5"], 2, "gen", function(){
     var _bo0=balOpts(O1(ans,"Yes: the true value can sit half a smallest unit "+(askMax?"above":"below")+" the reading."), [O1(askMax?R-half:R+half,"That is the opposite end of the interval."),
        O1(askMax?R+S:R-S,"That uses a full smallest unit instead of half of one."),
        O1(R,"That ignores the uncertainty in the reading.")]); return mcq("A measurement is recorded as "+u1Fmt(R)+" units using an instrument whose smallest unit is "+u1Fmt(S)+" units. What is the "+(askMax?"largest":"smallest")+" value, in units, the true measurement could be?", _bo0[0], _bo0[1],
-      "\\[ \\begin{aligned} \\text{Uncertainty} &= \\frac{"+u1Fmt(S)+"}{2} = "+u1Fmt(half)+" \\\\ \\text{"+(askMax?"Largest":"Smallest")+"} &= "+u1Fmt(R)+" "+(askMax?"+":"-")+" "+u1Fmt(half)+" = "+u1Fmt(ans)+" \\end{aligned} \\] The answer is <b>"+u1Fmt(ans)+" units</b>.", {mode:1,R:R,S:S});
+      "\\[ \\begin{aligned} \\text{Uncertainty} &= \\frac{"+u1Fmt(S)+"}{2} = "+u1Fmt(half)+" \\\\ \\text{"+(askMax?"Largest":"Smallest")+"} &= "+u1Fmt(R)+" "+(askMax?"+":"-")+" "+u1Fmt(half)+" = "+u1Fmt(ans)+" \\end{aligned} \\] The answer is <b>"+u1Fmt(ans)+" units</b>.", {mode:1, shape:"mode-"+(1),R:R,S:S});
   }
   if(mode===2){
     var N=pick([40,60,80,120,160,200,250,400]); var p=pick([1,2,3,4,5,8,10]); var tol=N*p/100;
@@ -438,7 +438,7 @@ E("u1-mixed-wide", 1, ["3.9","3.7","3.5"], 2, "gen", function(){
     var _bo1=balOpts(O2(ans2,"Yes: the tolerance amount is "+u1Fmt(tol)+" units."), [O2(askMax2?N-tol:N+tol,"That is the opposite end of the range."),
        O2(askMax2?N+p:N-p,"That treats the percent as a number of units."),
        O2(N,"That is the nominal value with no tolerance applied.")]); return mcq("A part is specified as "+u1Fmt(N)+" units with a tolerance of "+u1Fmt(p)+"%. What is the "+(askMax2?"maximum":"minimum")+" acceptable value, in units?", _bo1[0], _bo1[1],
-      "\\[ \\begin{aligned} \\text{Tolerance} &= "+u1Fmt(p)+"\\% \\text{ of } "+u1Fmt(N)+" = "+u1Fmt(tol)+" \\\\ \\text{"+(askMax2?"Maximum":"Minimum")+"} &= "+u1Fmt(N)+" "+(askMax2?"+":"-")+" "+u1Fmt(tol)+" = "+u1Fmt(ans2)+" \\end{aligned} \\] The answer is <b>"+u1Fmt(ans2)+" units</b>.", {mode:2,N:N,p:p});
+      "\\[ \\begin{aligned} \\text{Tolerance} &= "+u1Fmt(p)+"\\% \\text{ of } "+u1Fmt(N)+" = "+u1Fmt(tol)+" \\\\ \\text{"+(askMax2?"Maximum":"Minimum")+"} &= "+u1Fmt(N)+" "+(askMax2?"+":"-")+" "+u1Fmt(tol)+" = "+u1Fmt(ans2)+" \\end{aligned} \\] The answer is <b>"+u1Fmt(ans2)+" units</b>.", {mode:2, shape:"mode-"+(2),N:N,p:p});
   }
   if(mode===3){
     var T=pick([15,25,35,45,55,75,90]); var eA=pick([0.2,0.4,0.6,1,1.4]); var eB=pick([0.3,0.5,0.9,1.2,1.8,2.4]);
@@ -448,7 +448,7 @@ E("u1-mixed-wide", 1, ["3.9","3.7","3.5"], 2, "gen", function(){
     var _bo2=balOpts({t:(aWins?"P is more accurate, with an error of "+u1Fmt(eA)+" units.":"Q is more accurate, with an error of "+u1Fmt(eB)+" units."), fb:"Yes: compare each error with the true value."}, [{t:(aWins?"Q is more accurate, with an error of "+u1Fmt(eB)+" units.":"P is more accurate, with an error of "+u1Fmt(eA)+" units."), fb:"That instrument has the larger error."},
        {t:"Both are equally accurate.", fb:"The errors are "+u1Fmt(eA)+" and "+u1Fmt(eB)+" units, which differ."},
        {t:"P is more precise, so it must be more accurate.", fb:"Precision is about repeated readings agreeing; only one reading from each is given here."}]); return mcq("The true value of a quantity is "+u1Fmt(T)+" units. Instrument P reads "+u1Fmt(rA)+" units and instrument Q reads "+u1Fmt(rB)+" units. Which statement is correct?", _bo2[0], _bo2[1],
-      "\\[ \\begin{aligned} \\text{Error P} &= |"+u1Fmt(rA)+" - "+u1Fmt(T)+"| = "+u1Fmt(eA)+" \\\\ \\text{Error Q} &= |"+u1Fmt(rB)+" - "+u1Fmt(T)+"| = "+u1Fmt(eB)+" \\end{aligned} \\] The smaller error wins. The answer is <b>"+(aWins?"P":"Q")+" is more accurate</b>.", {mode:3,T:T});
+      "\\[ \\begin{aligned} \\text{Error P} &= |"+u1Fmt(rA)+" - "+u1Fmt(T)+"| = "+u1Fmt(eA)+" \\\\ \\text{Error Q} &= |"+u1Fmt(rB)+" - "+u1Fmt(T)+"| = "+u1Fmt(eB)+" \\end{aligned} \\] The smaller error wins. The answer is <b>"+(aWins?"P":"Q")+" is more accurate</b>.", {mode:3, shape:"mode-"+(3),T:T});
   }
   var N4=pick([30,45,60,90,120,150]); var T4=pick([0.5,1,1.5,2,3]); var lo=N4-T4, hi=N4+T4;
   var test=pick([lo-1, lo, (lo+hi)/2, hi, hi+1, hi+2]);
@@ -456,7 +456,7 @@ E("u1-mixed-wide", 1, ["3.9","3.7","3.5"], 2, "gen", function(){
   var _bo3=balOpts({t:inside?"Yes, it is inside the acceptable range.":"No, it is outside the acceptable range.", fb:inside?"Yes: "+u1Fmt(test)+" lies between "+u1Fmt(lo)+" and "+u1Fmt(hi)+".":"Correct: "+u1Fmt(test)+" lies outside "+u1Fmt(lo)+" to "+u1Fmt(hi)+"."}, [{t:inside?"No, it is outside the acceptable range.":"Yes, it is inside the acceptable range.", fb:"Compare the measurement with both ends of the range: "+u1Fmt(lo)+" to "+u1Fmt(hi)+"."},
      {t:"Yes, every measurement passes.", fb:"Measurements outside the tolerance range fail inspection."},
      {t:"No, only the exact nominal value passes.", fb:"The tolerance allows a range around the nominal value, not just the nominal value itself."}]); return mcq("A component must measure between "+u1Fmt(lo)+" units and "+u1Fmt(hi)+" units, inclusive, to pass inspection (nominal "+u1Fmt(N4)+", tolerance plus or minus "+u1Fmt(T4)+"). A component measures "+u1Fmt(test)+" units. Does it pass?", _bo3[0], _bo3[1],
-    "The acceptable range runs from "+u1Fmt(N4)+" minus "+u1Fmt(T4)+" to "+u1Fmt(N4)+" plus "+u1Fmt(T4)+", that is "+u1Fmt(lo)+" to "+u1Fmt(hi)+". The measurement "+u1Fmt(test)+" is "+(inside?"inside":"outside")+" that range. The answer is <b>"+(inside?"yes, it passes":"no, it fails")+"</b>.", {mode:4,N:N4,T:T4,test:test});
+    "The acceptable range runs from "+u1Fmt(N4)+" minus "+u1Fmt(T4)+" to "+u1Fmt(N4)+" plus "+u1Fmt(T4)+", that is "+u1Fmt(lo)+" to "+u1Fmt(hi)+". The measurement "+u1Fmt(test)+" is "+(inside?"inside":"outside")+" that range. The answer is <b>"+(inside?"yes, it passes":"no, it fails")+"</b>.", {mode:4, shape:"mode-"+(4),N:N4,T:T4,test:test});
 }, ["Sort out which idea the question is using: uncertainty, tolerance, or error from a true value.", "Start by writing down the key given value and what must be found from it."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught precision and accuracy classification: two taught checks (spread, centre) select one of the four named forms the stem itself supplies.

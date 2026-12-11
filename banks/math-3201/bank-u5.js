@@ -72,13 +72,13 @@ E("u5-convert-form",5,["1.1"],1,"gen",function(){
       MV(ex),
       [MV(e+"^{"+b+"} = "+v),MV(b+"^{"+v+"} = "+e),MV(v+"^{"+b+"} = "+e)],
       "In \\("+lg+"\\), the base is \\("+b+"\\), the logarithm itself is the exponent, and the argument \\("+v+"\\) is the result of the power: \\("+ex+"\\). The distractors move the exponent onto the wrong base or swap the exponent with the result.",
-      {b:b,e:e,toExp:1});
+      {b:b,e:e,toExp:1,shape:"to-exponential"});
   }
   return mcq("Which logarithmic equation is equivalent to \\("+ex+"\\)?",
     MV(lg),
     [MV(lgS(b,""+e)+" = "+v),MV(lgS(v,""+b)+" = "+e),MV(lgS(e,""+v)+" = "+b)],
     "The base of the power stays the base of the logarithm, the exponent \\("+e+"\\) becomes the value of the logarithm, and the result \\("+v+"\\) becomes the argument: \\("+lg+"\\). The distractors swap the argument with the exponent, or use the wrong base.",
-    {b:b,e:e,toExp:0});
+    {b:b,e:e,toExp:0,shape:"to-logarithmic"});
 });
 // LEVELBASIS: u5-solve-log-basic=one cued step
 E("u5-solve-log-basic",5,["1.1"],1,"gen",function(){
@@ -358,7 +358,7 @@ E("u5-interpret-graph",5,["4.4"],1,"gen",function(){
     q=mcq("A quantity \\(y\\) is modelled against an input \\(x\\) by the logarithmic function graphed below, with a point marked on the curve. What is the value of \\(y\\) when \\(x = "+xv+"\\)?",
       ""+yv,dis3(yv,[m,k,yv+1]),
       "The marked point sits over \\(x = "+xv+"\\). Since \\("+xv+" = "+b+"^{"+m+"}\\), the logarithm contributes \\("+m+"\\) and the vertical shift contributes \\("+k+"\\), so \\(y = "+m+" + "+(k<0?"("+k+")":k)+" = "+yv+"\\). Reading the height of the marked point off the grid confirms it.",
-      {feat:feat,b:b,k:k,m:m});
+      {feat:feat, shape:"feat-"+(feat),b:b,k:k,m:m});
     q.figure=fig([[xv,yv]]);
     return q;
   }
@@ -367,7 +367,7 @@ E("u5-interpret-graph",5,["4.4"],1,"gen",function(){
       "It increases by exactly 1",
       ["It increases by "+b+" too","It is multiplied by "+b+" as well","It stays the same throughout"],
       "Multiplying the argument of a logarithm by its base raises the logarithm by exactly 1: \\(\\log_{"+b+"}("+b+"x) = \\log_{"+b+"} x + 1\\). Read it off the graph: equal multiplications of \\(x\\) always produce the same increase of 1 in \\(y\\), which is the defining behaviour of this model.",
-      {feat:feat,b:b,k:k});
+      {feat:feat, shape:"feat-"+(feat),b:b,k:k});
     q.figure=fig([]);
     return q;
   }
@@ -376,7 +376,7 @@ E("u5-interpret-graph",5,["4.4"],1,"gen",function(){
       MV("x > 0"),
       [MV("x \\ge 0"),"All real numbers",MV("x > 1")],
       "The curve has a vertical asymptote at \\(x = 0\\) and exists only to the right of it, because a logarithm is defined only for positive arguments: the inputs satisfy \\(x > 0\\). The outputs, by contrast, run over all real numbers.",
-      {feat:feat,b:b,k:k});
+      {feat:feat, shape:"feat-"+(feat),b:b,k:k});
     q.figure=fig([]);
     return q;
   }
@@ -385,7 +385,7 @@ E("u5-interpret-graph",5,["4.4"],1,"gen",function(){
   q=mcq("A quantity \\(y\\) is modelled against an input \\(x\\) by the logarithmic function graphed below. At what value of \\(x\\) does the graph cross the x-axis?",
     MV(corr),dsx.map(function(s){return MV(s);}),
     "The crossing has \\(y = 0\\), so the logarithm part must equal \\("+(0-k)+"\\): \\(\\log_{"+b+"} x = "+(0-k)+"\\), giving \\(x = "+b+"^{"+(0-k)+"} = "+corr+"\\). The shift moves the crossing away from the unshifted position \\(x = 1\\).",
-    {feat:feat,b:b,k:k});
+    {feat:feat, shape:"feat-"+(feat),b:b,k:k});
   q.figure=fig([]);
   return q;
 });
@@ -608,17 +608,17 @@ E("u5-graph-char",5,["4.14"],1,"gen",function(){
       q=mcq("The graph shows a logarithmic function. What is the equation of its <b>vertical asymptote</b>?",
         MV("x = "+h),[MV("x = "+(-h)),MV("y = "+h),MV("x = "+(h+1))],
         "The curve climbs without bound as \\(x\\) approaches \\("+h+"\\) from the right, and it does not exist to the left: the argument of the logarithm reaches 0 at \\(x = "+h+"\\), so the vertical asymptote is \\(x = "+h+"\\).",
-        {form:form,feat:feat,b:b,h:h});
+        {form:form,feat:feat, shape:"feat-"+(feat),b:b,h:h});
     } else if(feat==="domain"){
       q=mcq("The graph shows a logarithmic function. What is its <b>domain</b>?",
         MV("x > "+h),[MV("x > "+(-h)),MV("x < "+h),"All real numbers"],
         "The graph exists only for \\(x\\) greater than \\("+h+"\\), because the argument of a logarithm must be positive and the asymptote at \\(x = "+h+"\\) bounds the curve. The domain is \\(x > "+h+"\\); the range, not the domain, is all real numbers.",
-        {form:form,feat:feat,b:b,h:h});
+        {form:form,feat:feat, shape:"feat-"+(feat),b:b,h:h});
     } else {
       q=mcq("The graph shows a logarithmic function. What is its <b>x-intercept</b>?",
         ""+(h+1),dis3(h+1,[h-1,1-h,h+3]),
         "The graph crosses the x-axis one unit to the right of its asymptote: a logarithm equals 0 when its argument is 1, and here the argument reaches 1 at \\(x = "+(h+1)+"\\).",
-        {form:form,feat:feat,b:b,h:h});
+        {form:form,feat:feat, shape:"feat-"+(feat),b:b,h:h});
     }
     q.figure=figA;
     return q;
@@ -632,18 +632,18 @@ E("u5-graph-char",5,["4.14"],1,"gen",function(){
     q=mcq("The graph shows a logarithmic function. What is its <b>x-intercept</b>?",
       MV(corr),dis3s(corr,[pvStr(b,k),"1",pvStr(b,-k+(k>0?-1:1))],["0",""+(b+1),"2"]).map(function(s){return MV(s);}),
       "The crossing has \\(y = 0\\), and the graph is a logarithm of base \\("+b+"\\) shifted by \\("+k+"\\), so the logarithm part must equal \\("+(0-k)+"\\): the intercept is \\(x = "+b+"^{"+(0-k)+"} = "+corr+"\\). Reading where the curve crosses the axis confirms it.",
-      {form:form,feat:feat2,b:b,k:k});
+      {form:form,feat:feat2, shape:"feat-"+(feat2),b:b,k:k});
   } else if(feat2==="valueAt"){
     q=mcq("The graph shows a logarithmic function. What is the value of \\(y\\) when \\(x = "+b+"\\)?",
       ""+(1+k),dis3(1+k,[k,1,1-k]),
       "At \\(x = "+b+"\\) the logarithm of its own base contributes exactly 1, and the vertical shift adds \\("+k+"\\), so \\(y = 1 + "+(k<0?"("+k+")":k)+" = "+(1+k)+"\\), which matches the height of the curve over \\(x = "+b+"\\) on the graph.",
-      {form:form,feat:feat2,b:b,k:k});
+      {form:form,feat:feat2, shape:"feat-"+(feat2),b:b,k:k});
   } else {
     q=mcq("The graph shows a logarithmic function. What is its <b>range</b>?",
       "All real numbers",
       ["All y-values greater than "+k,"All y-values greater than 0",MV("x > 0")],
       "The curve rises through every height: as \\(x\\) grows the values climb without bound, and near the asymptote at \\(x = 0\\) they fall without bound. So the range is all real numbers; it is the domain that is restricted, to \\(x > 0\\).",
-      {form:form,feat:feat2,b:b,k:k});
+      {form:form,feat:feat2, shape:"feat-"+(feat2),b:b,k:k});
   }
   q.figure=figB;
   return q;
@@ -658,20 +658,20 @@ E("u5-eq-char",5,["4.15"],1,"gen",function(){
     if(feat==="xint")return mcq("Consider the function \\("+eq+"\\). What is its <b>x-intercept</b>?",
       "1",dis3s("1",["0",""+b,"-1"],["2"]),
       "The intercept has \\(y = 0\\), and the coefficient \\("+av+"\\) is not zero, so the logarithm itself must be 0: \\(\\log_{"+b+"} x = 0\\) at \\(x = 1\\), whatever the base and coefficient. The intercept is 1.",
-      {form:form,feat:feat,b:b,av:av});
+      {form:form,feat:feat, shape:"feat-"+(feat),b:b,av:av});
     if(feat==="domain")return mcq("Consider the function \\("+eq+"\\). What is its <b>domain</b>?",
       MV("x > 0"),[MV("x \\ge 0"),MV("x < 0"),"All real numbers"],
       "A logarithm is defined only for positive arguments, and multiplying by the coefficient \\("+av+"\\) does not change that: the domain is \\(x > 0\\). It is the range that covers all real numbers.",
-      {form:form,feat:feat,b:b,av:av});
+      {form:form,feat:feat, shape:"feat-"+(feat),b:b,av:av});
     if(feat==="valueAt")return mcq("Consider the function \\("+eq+"\\). What is the value of \\(y\\) when \\(x = "+(b*b)+"\\)?",
       ""+(2*av),dis3(2*av,[av,2,-2*av]),
       "At \\(x = "+(b*b)+" = "+b+"^2\\), the logarithm is 2, and the coefficient multiplies it: \\(y = "+av+" \\times 2 = "+(2*av)+"\\). The distractors forget the coefficient or forget the power in the argument.",
-      {form:form,feat:feat,b:b,av:av});
+      {form:form,feat:feat, shape:"feat-"+(feat),b:b,av:av});
     return mcq("Consider the function \\("+eq+"\\). Which statement describes the function?",
       av>0?"It is increasing":"It is decreasing",
       [av>0?"It is decreasing":"It is increasing","It is constant","It has a maximum value"],
       "The base \\("+b+"\\) is greater than 1, so the logarithm itself increases; the coefficient \\("+av+"\\) is "+(av>0?"positive, which preserves the increase":"negative, which flips the graph and makes it decrease")+". So the function is "+(av>0?"increasing":"decreasing")+", with no maximum.",
-      {form:form,feat:feat,b:b,av:av});
+      {form:form,feat:feat, shape:"feat-"+(feat),b:b,av:av});
   }
   if(form==="k"){
     var k=pick([-2,-1,1,2]);
@@ -682,16 +682,16 @@ E("u5-eq-char",5,["4.15"],1,"gen",function(){
       return mcq("Consider the function \\("+eq+"\\). What is its <b>x-intercept</b>?",
         MV(corr),dis3s(corr,[pvStr(b,k),"1",pvStr(b,-k+(k>0?-1:1))],["0","2"]).map(function(s){return MV(s);}),
         "Set \\(y = 0\\): the logarithm must equal \\("+(0-k)+"\\), so \\(x = "+b+"^{"+(0-k)+"} = "+corr+"\\). The vertical shift moves the intercept away from the unshifted value of 1.",
-        {form:form,feat:feat,b:b,k:k});
+        {form:form,feat:feat, shape:"feat-"+(feat),b:b,k:k});
     }
     if(feat==="valueAt1")return mcq("Consider the function \\("+eq+"\\). What is the value of \\(y\\) when \\(x = 1\\)?",
       ""+k,dis3(k,[0,1,-k]),
       "Every logarithm is 0 at \\(x = 1\\), so only the shift survives: \\(y = 0 + "+(k<0?"("+k+")":k)+" = "+k+"\\).",
-      {form:form,feat:feat,b:b,k:k});
+      {form:form,feat:feat, shape:"feat-"+(feat),b:b,k:k});
     return mcq("Consider the function \\("+eq+"\\). What is the equation of its <b>vertical asymptote</b>?",
       MV("x = 0"),[MV("y = "+k),MV("x = "+k),MV("y = 0")],
       "The shift is vertical, so it moves the graph up or down but not sideways: the argument still reaches 0 at \\(x = 0\\), and the vertical asymptote stays at \\(x = 0\\).",
-      {form:form,feat:feat,b:b,k:k});
+      {form:form,feat:feat, shape:"feat-"+(feat),b:b,k:k});
   }
   var h=pick([-3,-2,-1,1,2,3]);
   eq="y = \\log_{"+b+"} \\left("+linS(1,-h)+"\\right)";
@@ -699,15 +699,15 @@ E("u5-eq-char",5,["4.15"],1,"gen",function(){
   if(feat==="asymp")return mcq("Consider the function \\("+eq+"\\). What is the equation of its <b>vertical asymptote</b>?",
     MV("x = "+h),[MV("x = "+(-h)),MV("y = "+h),MV("x = "+(h+1))],
     "The asymptote sits where the argument is 0: \\("+linS(1,-h)+" = 0\\) gives \\(x = "+h+"\\). The shift inside the argument moves the asymptote sideways with it.",
-    {form:form,feat:feat,b:b,h:h});
+    {form:form,feat:feat, shape:"feat-"+(feat),b:b,h:h});
   if(feat==="domain")return mcq("Consider the function \\("+eq+"\\). What is its <b>domain</b>?",
     MV("x > "+h),[MV("x > "+(-h)),MV("x < "+h),"All real numbers"],
     "The argument must be positive: \\("+linS(1,-h)+" > 0\\) means \\(x > "+h+"\\). The domain is \\(x > "+h+"\\); the range is all real numbers.",
-    {form:form,feat:feat,b:b,h:h});
+    {form:form,feat:feat, shape:"feat-"+(feat),b:b,h:h});
   return mcq("Consider the function \\("+eq+"\\). What is its <b>x-intercept</b>?",
     ""+(h+1),dis3(h+1,[h-1,1-h,h+3]),
     "A logarithm is 0 when its argument is 1: \\("+linS(1,-h)+" = 1\\) gives \\(x = "+(h+1)+"\\), one unit to the right of the asymptote.",
-    {form:form,feat:feat,b:b,h:h});
+    {form:form,feat:feat, shape:"feat-"+(feat),b:b,h:h});
 });
 
 /* --- Level 2 depth build, December 4, 2026: one new Level 2 entry for
@@ -817,7 +817,7 @@ E("u5-interpret-change",5,["4.4"],2,"gen",function(){
     var q=numq(cx.q1+" How many more "+cx.u+" does the model give after "+x2+" "+cx.inp+" than after "+x1+"?",
       y2-y1,0.01,
       "Read the two marked points off the graph: after \\("+x1+" "+cx.inp+"\\) the value is \\("+y1+" "+cx.u+"\\), and after \\("+x2+" "+cx.inp+"\\) it is \\("+y2+" "+cx.u+"\\). The increase is \\("+y2+" - "+y1+" = "+(y2-y1)+" "+cx.u+"\\). This is the behaviour the graph is showing: multiplying the time by \\("+Math.pow(b,m2-m1)+"\\) added "+(y2-y1)+" "+cx.u+"\\), and any equal multiplication of the time adds the same amount on a logarithmic model. The increase is <b>"+(y2-y1)+" "+cx.u+"</b>.",
-      {feat:feat,b:b,k:k,m1:m1,m2:m2});
+      {feat:feat, shape:"feat-"+(feat),b:b,k:k,m1:m1,m2:m2});
     q.figure=fig([[x1,y1],[x2,y2]]);
     return q;
   }
@@ -825,7 +825,7 @@ E("u5-interpret-change",5,["4.4"],2,"gen",function(){
   var q2=numq(cx.q1+" After how many "+cx.inp+" does the model give a "+cx.yv+" of "+yv+" "+cx.u+"?",
     xv,0.01,
     "Find \\("+yv+"\\) on the vertical axis, move across to the curve, and then down to the horizontal axis: the marked point at that height is \\(("+xv+", "+yv+")\\), so the model reaches a "+cx.yv+" of \\("+yv+" "+cx.u+"\\) at \\(t = "+xv+"\\). The time is <b>"+xv+" "+cx.inp+"</b>.",
-    {feat:feat,b:b,k:k,m:m});
+    {feat:feat, shape:"feat-"+(feat),b:b,k:k,m:m});
   q2.figure=fig([[xv,yv]]);
   return q2;
 });

@@ -150,21 +150,21 @@ E("u5-shift-k",5,["7.24"],1,"gen",function(){
     return mcq("What is the equation of the <b>midline</b> of \\("+eq+"\\)?",
       "y = "+k,dis,
       "Adding "+k+" shifts every point of the base graph "+(k>0?"up":"down")+" by "+Math.abs(k)+", so the graph oscillates about the line \\(y = "+k+"\\) instead of \\(y = 0\\). The midline is <b>\\(y = "+k+"\\)</b>.",
-      {trig:trig,k:k,ask:ask});
+      {trig:trig,k:k,ask:ask,shape:ask});
   }
   if(ask==="max"){
     var dis2=u5Dis3(""+(k+1),[""+(k-1),"1",""+(k+2),"-1","2",""+(k+3)]);
     return mcq("What is the <b>maximum value</b> of \\("+eq+"\\)?",
       ""+(k+1),dis2,
       "The base function \\(\\"+trig+" x\\) has maximum value 1. The + "+k+" shifts the graph "+(k>0?"up":"down")+", so the maximum value becomes \\(1 + ("+k+") = "+(k+1)+"\\). The maximum value is <b>"+(k+1)+"</b>.",
-      {trig:trig,k:k,ask:ask});
+      {trig:trig,k:k,ask:ask,shape:ask});
   }
   if(ask==="min"){
     var dis3=u5Dis3(""+(k-1),["-1",""+(k+1),""+(k-2),"1",""+(k-3),"0"]);
     return mcq("What is the <b>minimum value</b> of \\("+eq+"\\)?",
       ""+(k-1),dis3,
       "The base function \\(\\"+trig+" x\\) has minimum value -1. The + "+k+" shifts the graph "+(k>0?"up":"down")+", so the minimum value becomes \\(-1 + ("+k+") = "+(k-1)+"\\). The minimum value is <b>"+(k-1)+"</b>.",
-      {trig:trig,k:k,ask:ask});
+      {trig:trig,k:k,ask:ask,shape:ask});
   }
   var corr="\\(["+(k-1)+", "+(k+1)+"]\\)";
   var pool=["\\([-1, 1]\\)","\\(["+k+", "+(k+2)+"]\\)","\\(["+(k-2)+", "+k+"]\\)","\\(["+(k-1)+", "+(k+2)+"]\\)","\\([0, "+(2*k)+"]\\)","\\(["+(k-2)+", "+(k+2)+"]\\)"];
@@ -172,7 +172,7 @@ E("u5-shift-k",5,["7.24"],1,"gen",function(){
   return mcq("What is the <b>range</b> of \\("+eq+"\\)?",
     corr,dis4,
     "The base function takes values from -1 to 1. Shifting "+(k>0?"up":"down")+" by "+Math.abs(k)+" moves the whole band: the lowest value is \\(-1 + ("+k+") = "+(k-1)+"\\) and the highest is \\(1 + ("+k+") = "+(k+1)+"\\). The range is <b>\\(["+(k-1)+", "+(k+1)+"]\\)</b>.",
-    {trig:trig,k:k,ask:ask});
+    {trig:trig,k:k,ask:ask,shape:ask});
 });
 // LEVELBASIS: u5-period-b=one cued step
 E("u5-period-b",5,["7.23"],1,"gen",function(){
@@ -244,7 +244,7 @@ E("u5-characteristics",5,["7.27"],1,"gen",function(){
     prompt="For the function \\("+eq+"\\), graphed below, what is its <b>phase shift</b>?";
     sol=(h===0?"The argument is \\(" + "\\" + trig + " " + (b===1?"":b) + "x\\) with nothing subtracted from \\(x\\), so there is <b>no horizontal shift</b>.":"The shift is read from \\((x - ("+h+"^\\circ))\\): the graph is shifted <b>"+Math.abs(h)+"° to the "+(h>0?"right":"left")+"</b> from the base graph.");
   }
-  var q=mcq(prompt,corr,dis,sol,{trig:trig,a:a,b:b,h:h,k:k,ask:ask});
+  var q=mcq(prompt,corr,dis,sol,{trig:trig,a:a,b:b,h:h,k:k,ask:ask,shape:ask});
   q.figure=functionPlotSVG(fn,0,540,Math.min(k-a-1,-2),Math.max(k+a+1,2),{gx:90,gy:1,labelX:true,labelY:true});
   return q;
 });
@@ -273,13 +273,13 @@ E("u5-key-points",5,["7.26"],1,"gen",function(){
     return numq("What is the <b>maximum value</b> of \\("+eq+"\\)?",
       a+k,0.001,
       "The trigonometric part tops out at 1, so the maximum value is \\("+a+"(1) + ("+k+") = "+(a+k)+"\\). The maximum value is <b>"+(a+k)+"</b>.",
-      {trig:trig,a:a,b:b,h:h,k:k,ask:ask});
+      {trig:trig,a:a,b:b,h:h,k:k,ask:ask,shape:ask});
   }
   if(ask==="min"){
     return numq("What is the <b>minimum value</b> of \\("+eq+"\\)?",
       k-a,0.001,
       "The trigonometric part bottoms out at -1, so the minimum value is \\("+a+"(-1) + ("+k+") = "+(k-a)+"\\). The minimum value is <b>"+(k-a)+"</b>.",
-      {trig:trig,a:a,b:b,h:h,k:k,ask:ask});
+      {trig:trig,a:a,b:b,h:h,k:k,ask:ask,shape:ask});
   }
   var x;
   if(trig==="sin"){x=h+90/b;}
@@ -287,7 +287,7 @@ E("u5-key-points",5,["7.26"],1,"gen",function(){
   return numq("For \\("+eq+"\\), find the smallest value of \\(x \\ge 0^\\circ\\) at which the function reaches its <b>maximum</b> value.",
     x,0.001,
     "The maximum occurs where the argument of the "+(trig==="sin"?"sine":"cosine")+" equals "+(trig==="sin"?"\\(90^\\circ\\)":"\\(0^\\circ\\)")+" (or a full cycle later): \\[ \\begin{aligned} "+b+"(x "+(h>=0?"- "+h:"+ "+(-h))+") &= "+(trig==="sin"?"90":"0")+"^\\circ \\\\ x &= "+x+"^\\circ \\end{aligned} \\] The smallest such value with \\(x \\ge 0^\\circ\\) is <b>"+x+"°</b>.",
-    {trig:trig,a:a,b:b,h:h,k:k,ask:ask});
+    {trig:trig,a:a,b:b,h:h,k:k,ask:ask,shape:ask});
 });
 // LEVELBASIS: u5-tan-features=taught procedure, multi-step
 E("u5-tan-features",5,["7.32","7.33"],2,"gen",function(){
@@ -301,21 +301,21 @@ E("u5-tan-features",5,["7.32","7.33"],2,"gen",function(){
     return mcq("What is the <b>period</b>, in degrees, of \\("+eq+"\\)?",
       ""+P,dis,
       "The tangent function repeats every \\(180^\\circ\\); with the coefficient \\(b = "+b+"\\), the period is \\(\\frac{180^\\circ}{"+b+"} = "+P+"^\\circ\\). The period is <b>"+P+"°</b>.",
-      {b:b,s:s,h:h,ask:ask});
+      {b:b,s:s,h:h,ask:ask,shape:ask});
   }
   if(ask==="asymcount"){
     var c1=asym.length,dis2=u5Dis3(""+c1,[""+(c1-1),""+(c1+1),""+(c1+2),""+(2*c1),""+(b*L/180)]);
     return mcq("How many <b>vertical asymptotes</b> does the graph of \\("+eq+"\\) have on the interval \\(0^\\circ < x < "+L+"^\\circ\\)?",
       ""+c1,dis2,
       "The asymptotes of the tangent graph occur where its argument equals \\(90^\\circ + 180^\\circ n\\), here at \\(x = "+asym.map(function(v){return fmt(v)+"^\\circ";}).join(", ")+"\\). That is <b>"+c1+"</b> asymptotes on the interval.",
-      {b:b,s:s,h:h,L:L,ask:ask});
+      {b:b,s:s,h:h,L:L,ask:ask,shape:ask});
   }
   if(ask==="zerocount"){
     var c2=zeros.length,dis3=u5Dis3(""+c2,[""+(c2-1),""+(c2+1),""+(c2+2),""+(2*c2),""+(b*L/180)]);
     return mcq("How many <b>zeros</b> does the graph of \\("+eq+"\\) have on the interval \\(0^\\circ \\le x < "+L+"^\\circ\\)?",
       ""+c2,dis3,
       "The tangent graph crosses the x-axis where its argument equals \\(180^\\circ n\\), here at \\(x = "+zeros.map(function(v){return fmt(v)+"^\\circ";}).join(", ")+"\\). That is <b>"+c2+"</b> zeros on the interval.",
-      {b:b,s:s,h:h,L:L,ask:ask});
+      {b:b,s:s,h:h,L:L,ask:ask,shape:ask});
   }
   if(ask==="range"){
     return mcq("What is the <b>range</b> of \\("+eq+"\\)?",
@@ -324,7 +324,7 @@ E("u5-tan-features",5,["7.32","7.33"],2,"gen",function(){
        "\\(\\{y \\mid y \\ge 0, \\ y \\in \\mathbb{R}\\}\\)",
        "\\(\\{y \\mid y \\ne 0, \\ y \\in \\mathbb{R}\\}\\)"],
       "Between consecutive asymptotes, the tangent graph climbs from the bottom of the graph to the top without skipping any value, so it takes <b>every real value</b>. Unlike sine and cosine, tangent is not trapped between -1 and 1.",
-      {b:b,s:s,h:h,ask:ask});
+      {b:b,s:s,h:h,ask:ask,shape:ask});
   }
   var st=h+90/b,step=180/b;
   var corr="\\(x \\ne "+fmt(st)+"^\\circ + "+fmt(step)+"^\\circ n\\)";
@@ -334,7 +334,7 @@ E("u5-tan-features",5,["7.32","7.33"],2,"gen",function(){
   return mcq("What is the <b>domain</b> of \\("+eq+"\\)?",
     corr,dis4,
     "Tangent is undefined where its argument equals \\(90^\\circ + 180^\\circ n\\). Solving \\("+b+"(x - "+h+"^\\circ) = 90^\\circ + 180^\\circ n\\) gives \\(x = "+fmt(st)+"^\\circ + "+fmt(step)+"^\\circ n\\), and these values are excluded from the domain: <b>"+corr+"</b>.",
-    {b:b,s:s,h:h,ask:ask});
+    {b:b,s:s,h:h,ask:ask,shape:ask});
 });
 // LEVELBASIS: u5-which-solution=shortcut test
 E("u5-which-solution",5,["7.36","7.35"],1,"gen",function(){
@@ -503,7 +503,7 @@ E("u5-general-solution",5,["7.38"],2,"gen",function(){
     return mcq("The zeros of \\("+eq+"\\) are exactly the solutions of \\(\\"+trig+" "+(b===1?"":b)+"x = 0\\). What is the <b>general solution</b> of \\(\\"+trig+" "+(b===1?"":b)+"x = 0\\), in degrees?",
       corr,dis,
       "The zeros repeat every \\("+fmt(p0)+"^\\circ\\), starting from "+(s0===0?"\\(0^\\circ\\)":"\\("+fmt(s0)+"^\\circ\\)")+". Listing the zeros of the function in order gives the pattern <b>"+corr+"</b>, where \\(n\\) is any integer.",
-      {trig:trig,b:b,a:a,ask:ask});
+      {trig:trig,b:b,a:a,ask:ask,shape:ask});
   }
   if(ask==="zeroslist"){
     var S=u5Solve(trig,b,0,360),other=(trig==="sin"?"cos":"sin");
@@ -515,14 +515,14 @@ E("u5-general-solution",5,["7.38"],2,"gen",function(){
     return mcq("Which list gives all of the <b>zeros</b> of \\("+eq+"\\) on \\([0^\\circ, 360^\\circ)\\)?",
       u5SetStr(S),dis2,
       "Zeros occur where \\(\\"+trig+" "+(b===1?"":b)+"x = 0\\). On \\([0^\\circ, 360^\\circ)\\) these are <b>"+u5SetStr(S)+"</b>; extending the pattern by the period gives the general solution.",
-      {trig:trig,b:b,a:a,ask:ask});
+      {trig:trig,b:b,a:a,ask:ask,shape:ask});
   }
   var L=pick([360,720,1080]),cnt=u5Solve(trig,b,0,L).length;
   var dis3=u5Dis3(""+cnt,[""+(cnt-1),""+(cnt+1),""+(cnt/2),""+(2*cnt),""+(b*L/360)]);
   return mcq("How many <b>zeros</b> does \\("+eq+"\\) have on \\([0^\\circ, "+L+"^\\circ)\\)?",
     ""+cnt,dis3,
     "In each \\(360^\\circ\\) the graph crosses the x-axis "+(2*b)+" times (the zeros of \\(\\"+trig+" "+(b===1?"":b)+"x\\)), and the interval holds "+(L/360)+" such blocks, giving \\("+(2*b)+" \\times "+(L/360)+" = "+cnt+"\\) zeros. These are the first "+cnt+" values listed by the general solution. The count is <b>"+cnt+"</b>.",
-    {trig:trig,b:b,a:a,L:L,ask:ask});
+    {trig:trig,b:b,a:a,L:L,ask:ask,shape:ask});
 });
 function u5ModEq(fnName,D,A,trig,bDeg,sign){
   return "\\("+fnName+"(t) = "+D+(sign<0?" - ":" + ")+(A===1?"":A)+"\\"+trig+"("+bDeg+"^\\circ t)\\)";
@@ -557,14 +557,14 @@ E("u5-model-build",5,["7.31"],2,"gen",function(){
     return mcq(stemEq+" Which function models the "+tLab+" "+(unit==="°C"?"\\(T\\)":"")+" after \\(t\\) "+(ctx==="buoy"?"seconds":(ctx==="wheel"?"minutes":"hours"))+"?",
       corr,dis,
       "The midline is the average of the extremes: \\(\\frac{"+(D-A)+" + "+(D+A)+"}{2} = "+D+"\\), and the amplitude is \\(\\frac{"+(D+A)+" - "+(D-A)+"}{2} = "+A+"\\). One cycle takes "+P+" "+(ctx==="buoy"?"seconds":(ctx==="wheel"?"minutes":"hours"))+", so the coefficient is \\(\\frac{360^\\circ}{"+P+"} = "+b+"^\\circ\\) per unit of \\(t\\). The motion starts at a "+(startMax?"maximum":"minimum")+", which calls for a "+(startMax?"positive":"negative")+" cosine. The model is <b>"+corr+"</b>.",
-      {ctx:ctx,A:A,D:D,P:P,ask:ask});
+      {ctx:ctx,A:A,D:D,P:P,ask:ask,shape:ask});
   }
   var tFrac=pick([1/4,1/2,1/6,1/3]),tv=P*tFrac,cosv=Math.cos(360*tFrac*Math.PI/180);
   var val=D+sign*A*cosv;
   return numq(stemVal+" What is the "+tLab+" at \\(t = "+fmt(tv)+"\\) "+(ctx==="buoy"?"seconds":(ctx==="wheel"?"minutes":"hours"))+"? Give the value in "+(unit==="°C"?"degrees Celsius":"metres")+".",
     Math.round(val*100)/100,0.02,
     "Build the model first: midline "+D+", amplitude "+A+", starting at a "+(startMax?"maximum":"minimum")+", so \\("+fnName+"(t) = "+D+" "+(sign<0?"-":"+")+" "+A+"\\cos("+b+"^\\circ t)\\). Then \\[ \\begin{aligned} "+fnName+"("+fmt(tv)+") &= "+D+" "+(sign<0?"-":"+")+" "+A+"\\cos("+(360*tFrac)+"^\\circ) \\\\ &= "+D+" "+(sign<0?"-":"+")+" "+A+"("+fmt(cosv)+") \\\\ &= "+fmt(val)+" \\end{aligned} \\] The "+tLab+" is <b>"+fmt(val)+" "+unit+"</b>.",
-    {ctx:ctx,A:A,D:D,P:P,ask:ask,tv:tv});
+    {ctx:ctx,A:A,D:D,P:P,ask:ask,shape:ask,tv:tv});
 });
 // LEVELBASIS: u5-model-conditions=taught procedure, multi-step
 E("u5-model-conditions",5,["7.29","7.30"],2,"gen",function(){

@@ -219,7 +219,7 @@ E("u2-round-basic", 2, ["3.3"], 1, "gen", function(){
         {t: fmt(d3) + " cm³", fb: "That value comes from the volume formula for a sphere, which gives cubic units, not surface area."}
       ],
       "Use the formula sheet form \\(SA = 4\\pi r^2\\): \\[ \\begin{aligned} SA &= 4\\pi (" + r + ")^2 \\\\ &= 4\\pi (" + (r*r) + ") \\\\ &\\approx " + SA + " \\end{aligned} \\] The surface area is <b>about " + SA + " cm²</b>.",
-      {mode: "sphere", r: r});
+      {mode: "sphere", shape:"mode-"+("sphere"), r: r});
     q1.figure = u2SphereFig(r, "cm");
     return q1;
   }
@@ -234,7 +234,7 @@ E("u2-round-basic", 2, ["3.3"], 1, "gen", function(){
       {t: fmt(e3) + " cm²", fb: "That counts the base twice. The cone has one base, so pi r squared appears once."}
     ],
     "Unfold the cone: its net is the circular base plus the curved side opened flat. The base is a circle of radius " + rc + ", with area \\(\\pi (" + rc + ")^2 \\approx " + fmt(Math.round(Math.PI*rc*rc)) + "\\). The curved side has area \\(\\pi (" + rc + ")(" + sl + ") \\approx " + fmt(Math.round(Math.PI*rc*sl)) + "\\). Add the two parts of the net: \\[ \\begin{aligned} SA &\\approx " + fmt(Math.round(Math.PI*rc*rc)) + " + " + fmt(Math.round(Math.PI*rc*sl)) + " \\\\ &\\approx " + SAc + " \\end{aligned} \\] The surface area is <b>about " + SAc + " cm²</b>.",
-    {mode: "cone", r: rc, s: sl});
+    {mode: "cone", shape:"mode-"+("cone"), r: rc, s: sl});
   q2.figure = u2ConeFig(rc, sl, "cm");
   return q2;
 }, ["Picture each solid opened flat where that is possible: a cone unrolls into a circle and a curved side, while a sphere cannot be unrolled, so its surface area comes from its radius relation.", "For a cone, work out the base and the slanted side separately, then add."]);
@@ -258,7 +258,7 @@ E("u2-unit-choice", 2, ["4.10"], 1, "gen", function(){
         {t: rate + " m² ÷ (" + area + " m² per unit)", fb: "That divides the rate by the area. The area to cover goes on top so the units cancel correctly."}
       ],
       "In unit analysis, set up the division so the unwanted unit cancels: \\[" + area + " \\text{ m}^2 \\div " + rate + " \\frac{\\text{m}^2}{\\text{unit}} = " + fmt(area / rate) + " \\text{ units} \\] The calculation is <b>" + area + " m² ÷ (" + rate + " m² per unit)</b>.",
-      {mode: "coverage", area: area, rate: rate});
+      {mode: "coverage", shape:"mode-"+("coverage"), area: area, rate: rate});
   }
   var v = pick([2.5, 3, 3.5, 4, 4.5, 5, 6]);
   return mcq(nm + " measured a surface area of " + fmt(v) + " m² and needs the value in cm². Which setup converts it correctly?",
@@ -269,7 +269,7 @@ E("u2-unit-choice", 2, ["4.10"], 1, "gen", function(){
       {t: fmt(v) + " ÷ 10 000", fb: "Dividing converts cm² back to m². Going from m² to the smaller cm² makes the number larger, so multiply."}
     ],
     "A square metre is a square 100 cm on a side, so \\(1 \\text{ m}^2 = 100 \\times 100 = 10\\,000 \\text{ cm}^2\\). Convert by multiplying: <b>" + fmt(v) + " × 10 000</b>.",
-    {mode: "area-convert", v: v});
+    {mode: "area-convert", shape:"mode-"+("area-convert"), v: v});
 }, ["Track the units: the setup is right when the unwanted unit cancels and only the wanted unit is left.", "For coverage, start with the total area and divide by the coverage of one unit."]);
 
 /* ---------- Level 2, multiple choice ---------- */
@@ -291,7 +291,7 @@ E("u2-cylinder-sa", 2, ["3.3","2.1"], 2, "gen", function(){
       {t: fmt(open ? Math.round(Math.PI*r*r + Math.PI*r*h) : Math.round(2*Math.PI*r*r + Math.PI*r*h)) + " cm²", fb: open ? "That replaces the curved side 2 pi r h with pi r h, which halves the side area." : "That keeps both circular bases but halves the curved side. The side term is 2 pi r h, not pi r h."}
     ],
     "Build the painted area from the parts of the net. The curved side unrolls into a rectangle whose length is the circumference of the base, \\(2\\pi (" + r + ")\\), and whose width is the height, " + h + ", so its area is \\(2\\pi (" + r + ")(" + h + ") \\approx " + fmtF(2*Math.PI*r*h,1) + "\\). " + (open ? "The drum has one circular base, of area \\(\\pi (" + r + ")^2 \\approx " + fmtF(Math.PI*r*r,1) + "\\)." : "Each circular base has area \\(\\pi (" + r + ")^2 \\approx " + fmtF(Math.PI*r*r,1) + "\\), and a closed container has two bases, about " + fmtF(2*Math.PI*r*r,1) + " together.") + " Add the parts: \\[ \\begin{aligned} SA &\\approx " + fmtF(2*Math.PI*r*h,1) + " + " + (open ? fmtF(Math.PI*r*r,1) : fmtF(2*Math.PI*r*r,1)) + " \\\\ &\\approx " + A + " \\end{aligned} \\] The painted area is <b>about " + A + " cm²</b>. Written as one line, this total is the formula sheet form \\(SA = 2\\pi r^2 + 2\\pi rh\\)" + (open ? ", with one base removed for the open top" : "") + ".",
-    {r: r, h: h, open: open});
+    {r: r, h: h, open: open, shape:"cyl-"+((open)?"open":"closed")});
   q.figure = u2CylFig(r, h, "cm");
   return q;
 }, ["Decide first how many circular bases the object actually has.", "Work out the curved side, 2 pi r h, then add the base or bases that are painted."]);
@@ -348,7 +348,7 @@ E("u2-dim-change", 2, ["3.5"], 2, "gen", function(){
         {t: fmt(base + base * k) + " cm²", fb: "That adds one scaled copy to the original. Scaling every dimension multiplies the whole area by " + (k*k) + "."}
       ],
       "When every dimension is multiplied by " + k + ", each face is multiplied by \\(" + k + "^2 = " + (k*k) + "\\), so the total surface area is multiplied by " + (k*k) + ": \\[" + base + " \\times " + (k*k) + " = " + ans + "\\] The new surface area is <b>" + ans + " cm²</b>.",
-      {mode: "all-dims", k: k, base: base});
+      {mode: "all-dims", shape:"mode-"+("all-dims"), k: k, base: base});
   }
   var l = ri(3,8), w = ri(3,8), h = ri(2,6);
   var SA0 = 2*l*w + 2*l*h + 2*w*h;
@@ -361,7 +361,7 @@ E("u2-dim-change", 2, ["3.5"], 2, "gen", function(){
       {t: fmt(SA0 + 2*l*w) + " cm²", fb: "That adds only the growth of the top and bottom. The front and back faces also grow when the length doubles."}
     ],
     "Work face by face. The top and bottom faces use the length, so each one doubles: together they give \\(2 \\times (2 \\times " + l + ") \\times " + w + " = " + (2*(2*l)*w) + "\\). The front and back faces also use the length: \\(2 \\times (2 \\times " + l + ") \\times " + h + " = " + (2*(2*l)*h) + "\\). The two end faces, " + w + " by " + h + ", do not change: \\(2 \\times " + w + " \\times " + h + " = " + (2*w*h) + "\\). Add the three groups: \\[ \\begin{aligned} SA &= " + (2*(2*l)*w) + " + " + (2*(2*l)*h) + " + " + (2*w*h) + " \\\\ &= " + SA1 + " \\end{aligned} \\] The new surface area is <b>" + SA1 + " cm²</b>.",
-    {mode: "one-dim", l: l, w: w, h: h});
+    {mode: "one-dim", shape:"mode-"+("one-dim"), l: l, w: w, h: h});
 }, ["Ask which dimensions changed, then decide how each face is affected.", "Scaling every dimension squares the scale factor for area; changing one dimension changes only the faces that use it."]);
 
 E("u2-trades-formula", 2, ["2.3"], 2, "var", varset([
@@ -422,7 +422,7 @@ E("u2-error-id", 2, ["2.5"], 2, "gen", function(){
        {t: fmt(half) + " cm²", fb: "That adds each face once. Each face size appears twice on a closed box."},
        {t: fmt(2*l*w + 2*l*h) + " cm²", fb: "That doubles two face sizes but leaves out the side faces."}],
       "The written step multiplies the three dimensions, which is the volume. Surface area adds the areas of the faces: the box has faces of " + (l*w) + ", " + (l*h) + " and " + (w*h) + ", and each size appears twice: \\[ \\begin{aligned} SA &= 2(" + (l*w) + ") + 2(" + (l*h) + ") + 2(" + (w*h) + ") \\\\ &= " + SA + " \\end{aligned} \\] The corrected surface area is <b>" + SA + " cm²</b>.",
-      {mode: "volume-error", l: l, w: w, h: h});
+      {mode: "volume-error", shape:"mode-"+("volume-error"), l: l, w: w, h: h});
   }
   if (mode === 1) {
     var d = pick([6,8,10,12,14]), hh = ri(5,14), r = d / 2;
@@ -435,7 +435,7 @@ E("u2-error-id", 2, ["2.5"], 2, "gen", function(){
        {t: fmt(sideOnly) + " cm²", fb: "That drops the two circular bases. A closed cylinder includes both ends."},
        {t: fmt(Math.round(Math.PI*r*r + 2*Math.PI*r*hh)) + " cm²", fb: "That fixes the radius but counts only one base. The cylinder is closed, so it has two."}],
       "First correct the radius: \\(r = " + d + " \\div 2 = " + r + "\\). Then build the surface from its parts: the two circular ends together have area \\(2\\pi (" + r + ")^2 \\approx " + fmtF(2*Math.PI*r*r,1) + "\\), and the curved side unrolls into a rectangle of area \\(2\\pi (" + r + ")(" + hh + ") \\approx " + fmtF(2*Math.PI*r*hh,1) + "\\). Add the parts: \\[ \\begin{aligned} SA &\\approx " + fmtF(2*Math.PI*r*r,1) + " + " + fmtF(2*Math.PI*r*hh,1) + " \\\\ &\\approx " + SA2 + " \\end{aligned} \\] The corrected surface area is <b>about " + SA2 + " cm²</b>.",
-      {mode: "diameter-error", d: d, h: hh});
+      {mode: "diameter-error", shape:"mode-"+("diameter-error"), d: d, h: hh});
   }
   var b, sl, t2 = 0;
   do { b = ri(4,12); sl = ri(5,14); t2++; } while (t2 < 60 && b === sl);
@@ -446,7 +446,7 @@ E("u2-error-id", 2, ["2.5"], 2, "gen", function(){
      {t: fmt(2*b*sl) + " cm²", fb: "That fixes the triangles but drops the square base."},
      {t: fmt(b*b + b*sl) + " cm²", fb: "That counts only two of the four triangular sides."}],
     "Each of the four sides is a triangle with area \\(\\tfrac{1}{2} b s\\): \\[ \\begin{aligned} SA &= b^2 + 4\\left(\\tfrac{1}{2} b s\\right) \\\\ &= " + (b*b) + " + " + (2*b*sl) + " \\\\ &= " + SA3 + " \\end{aligned} \\] The corrected surface area is <b>" + SA3 + " cm²</b>.",
-    {mode: "triangle-error", b: b, s: sl});
+    {mode: "triangle-error", shape:"mode-"+("triangle-error"), b: b, s: sl});
 }, ["Read the written work and name the exact step that breaks the formula.", "Common breaks: a volume product for area, the diameter used as the radius, or a triangle treated as a rectangle."]);
 
 E("u2-equiv-forms", 2, ["2.6"], 2, "gen", function(){
@@ -645,7 +645,7 @@ E("u2-composite-sa",2,["3.3","2.4"],2, "gen", function(){
        {t: fmt(2*l*h + 2*w*h) + " cm²", fb: "That counts the four sides but drops the bottom face, which is painted on the outside."},
        {t: fmt(l*w + l*h + w*h) + " cm²", fb: "That counts one of each face size. The side faces come in pairs."}],
       "An open-top box keeps the base and both pairs of sides, and drops the top face. The base is " + l + " by " + w + ", area " + (l*w) + "; the front and back are " + l + " by " + h + ", area " + (l*h) + " each; and the two sides are " + w + " by " + h + ", area " + (w*h) + " each: \\[ \\begin{aligned} SA &= " + (l*w) + " + 2(" + (l*h) + ") + 2(" + (w*h) + ") \\\\ &= " + SA + " \\end{aligned} \\] The painted area is <b>" + SA + " cm²</b>.",
-      {mode: "open-box", l: l, w: w, h: h});
+      {mode: "open-box", shape:"mode-"+("open-box"), l: l, w: w, h: h});
   }
   if (mode === 1) {
     var r = ri(3,9), hh = ri(5,14);
@@ -656,7 +656,7 @@ E("u2-composite-sa",2,["3.3","2.4"],2, "gen", function(){
        {t: fmt(Math.round(2*Math.PI*r*hh)) + " m²", fb: "That is the curved wall only. The dome roof is painted too."},
        {t: fmt(Math.round(2*Math.PI*r*hh + 2*Math.PI*r*r + Math.PI*r*r)) + " m²", fb: "That adds the circular bottom, which sits on the ground and is not painted."}],
       "Build the painted surface from its two parts. The cylinder wall unrolls into a rectangle with length the circumference and width the height: \\(2\\pi (" + r + ")(" + hh + ") \\approx " + fmtF(2*Math.PI*r*hh,1) + "\\). The dome is half of a sphere surface: \\(\\tfrac{1}{2}\\left(4\\pi (" + r + ")^2\\right) \\approx " + fmtF(2*Math.PI*r*r,1) + "\\). Add the parts: \\[ \\begin{aligned} SA &\\approx " + fmtF(2*Math.PI*r*hh,1) + " + " + fmtF(2*Math.PI*r*r,1) + " \\\\ &\\approx " + SAt + " \\end{aligned} \\] The painted area is <b>about " + SAt + " m²</b>.",
-      {mode: "tank-dome", r: r, h: hh});
+      {mode: "tank-dome", shape:"mode-"+("tank-dome"), r: r, h: hh});
   }
   var L, W, H, l2, w2, h2, ts = 0;
   do { L = ri(8,14); W = ri(6,10); H = ri(4,7); l2 = ri(3,6); w2 = ri(3,5); h2 = ri(2,5); ts++; }
@@ -670,7 +670,7 @@ E("u2-composite-sa",2,["3.3","2.4"],2, "gen", function(){
      {t: fmt(SA1 + SA2 - contact) + " cm²", fb: "That removes the contact area once, but it is hidden on the top of one box and the bottom of the other, so remove it twice."},
      {t: fmt(SA1 + SA2 - 2 * l2 * h2) + " cm²", fb: "That removes the wrong rectangle. The boxes touch on the smaller box's base, length by width."}],
     "Find each box from its faces first. The bottom box has face areas " + (L*W) + ", " + (L*H) + " and " + (W*H) + ", each appearing twice, for a total of " + SA1 + ". The top box has face areas " + (l2*w2) + ", " + (l2*h2) + " and " + (w2*h2) + ", each appearing twice, for a total of " + SA2 + ". The boxes touch over a " + l2 + " by " + w2 + " rectangle of area " + contact + ", which is hidden on both boxes: \\[ \\begin{aligned} SA &= " + SA1 + " + " + SA2 + " - 2(" + contact + ") \\\\ &= " + SAs + " \\end{aligned} \\] The painted area is <b>" + SAs + " cm²</b>.",
-    {mode: "stacked", L: L, W: W, H: H, l2: l2, w2: w2, h2: h2});
+    {mode: "stacked", shape:"mode-"+("stacked"), L: L, W: W, H: H, l2: l2, w2: w2, h2: h2});
 }, ["Break the object into its pieces, then adjust for faces that are missing or hidden where pieces join.", "A joined face is hidden on both pieces, so its area comes off twice."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Reverse in form only: rearranging a surface area formula for one unknown is the unit's taught manipulation routine, identical in all three modes, and the options are checkable by substitution (reverse-construction qualification).
@@ -686,7 +686,7 @@ E("u2-manip-advanced",2,["3.4","2.2"],2, "gen", function(){
        {t: fmt(Math.round((SA - Math.PI*r*r) / (Math.PI * 2 * r) * 10) / 10) +"", fb: "That divides by 2 pi r. The side term is pi r s, so divide by pi r."},
        {t: fmt(2 * s) +"", fb: "That doubles the slant height. Check the division step after the base is removed."}]); return mcq("A cone has radius " + r + " cm and surface area " + fmtF(SA,1) + " cm². " + nm + " rearranges the cone formula to find the slant height. What is the slant height, to the nearest tenth of a centimetre?", _bo0[0], _bo0[1],
       "Rearrange \\(SA = \\pi r^2 + \\pi r s\\): \\[ \\begin{aligned} \\pi r s &= " + fmtF(SA,1) + " - \\pi (" + r + ")^2 \\\\ s &= \\frac{" + fmtF(Math.PI*r*s,1) + "}{\\pi (" + r + ")} \\\\ &\\approx " + s + " \\end{aligned} \\] The slant height is <b>about " + s + " cm</b>.",
-      {mode: "cone-slant", r: r, s: s});
+      {mode: "cone-slant", shape:"mode-"+("cone-slant"), r: r, s: s});
   }
   if (mode === 1) {
     var side = ri(3,12), SAq = 6 * side * side;
@@ -694,7 +694,7 @@ E("u2-manip-advanced",2,["3.4","2.2"],2, "gen", function(){
        {t: fmt(SAq / 6) +"", fb: "That is the area of one face, in square centimetres. The edge is the square root of that area."},
        {t: fmt(side * 2) +"", fb: "That doubles the edge. After dividing by 6, the square root gives the edge directly."}]); return mcq("A cube-shaped dice vault has a surface area of " + SAq + " cm². " + nm + " needs the length of one edge to cut a liner. What is the edge length, in centimetres?", _bo1[0], _bo1[1],
       "A cube has 6 equal faces: \\[ \\begin{aligned} 6s^2 &= " + SAq + " \\\\ s^2 &= " + (side*side) + " \\\\ s &= " + side + " \\end{aligned} \\] The edge length is <b>" + side + " cm</b>.",
-      {mode: "cube-edge", side: side});
+      {mode: "cube-edge", shape:"mode-"+("cube-edge"), side: side});
   }
   var rs = ri(4,14);
   var SAs2 = 4 * Math.PI * rs * rs;
@@ -702,7 +702,7 @@ E("u2-manip-advanced",2,["3.4","2.2"],2, "gen", function(){
      {t: fmt(Math.round(Math.sqrt(SAs2 / (2 * Math.PI)) * 10) / 10) +"", fb: "That divides by 2 pi. The full factor in the formula is 4 pi."},
      {t: fmt(2 * rs) +"", fb: "That is the diameter. The rearranged formula gives the radius."}]); return mcq("A spherical tank has surface area " + fmtF(SAs2,1) + " cm². " + nm + " rearranges the sphere formula to find the radius. What is the radius, to the nearest tenth of a centimetre?", _bo2[0], _bo2[1],
     "Rearrange \\(SA = 4\\pi r^2\\): \\[ \\begin{aligned} r^2 &= \\frac{" + fmtF(SAs2,1) + "}{4\\pi} \\\\ &= " + fmtF(rs*rs,1) + " \\\\ r &\\approx " + rs + " \\end{aligned} \\] The radius is <b>about " + rs + " cm</b>.",
-    {mode: "sphere-radius", r: rs});
+    {mode: "sphere-radius", shape:"mode-"+("sphere-radius"), r: rs});
 }, ["Rearrange the formula in two stages: remove the added terms, then undo the coefficient and the square.", "Identify which term contains the unknown, isolate that term, then divide and take roots as needed."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. One taught relationship applied (area ratio is the square of the scale factor), or both surface areas computed and subtracted.

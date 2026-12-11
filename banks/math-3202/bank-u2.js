@@ -99,7 +99,7 @@ E("u2-linear-characteristics", 2, ["2.1"], 1, "gen", function(){
        {t:"The graph is a straight line, but the steps in \\(y\\) double each time \\(x\\) increases by 1.", fb:"On a straight line the steps stay equal: they do not double."},
        {t:"The points jump randomly from place to place with no pattern in the steps at all.", fb:"The points lie on a straight line with a regular step pattern."}],
       "A linear relation graphs as a straight line. Here each increase of 1 in \\(x\\) changes \\(y\\) by "+m+" every time. The answer is <b>the graph is a straight line with equal steps in \\(y\\)</b>.",
-      {mode:1,m:m,b:b});
+      {mode:1, shape:"mode-"+(1),m:m,b:b});
     q.figure=u2GridFig(5,yMax,pts,[0,b,4,4*m+b],null,scC.xl,scC.yl);
     return q;
   }
@@ -112,7 +112,7 @@ E("u2-linear-characteristics", 2, ["2.1"], 1, "gen", function(){
        {t:"The values of \\(y\\) are all the same at every step of the table.", fb:"The \\(y\\) values increase by "+m2+" each step."},
        {t:"There is no pattern connecting \\(x\\) and \\(y\\) anywhere in the table.", fb:"There is a clear pattern: add "+m2+" to \\(y\\) at each step."}],
       "\\[ \\begin{aligned} \\text{First differences} &= "+m2+",\\ "+m2+",\\ "+m2+",\\ "+m2+" \\end{aligned} \\] Constant first differences mean the relation is linear. The answer is <b>the first differences are constant at "+m2+"</b>.",
-      {mode:2,m:m2,b:b2});
+      {mode:2, shape:"mode-"+(2),m:m2,b:b2});
     q2.figure=u2TableFig(rows);
     return q2;
   }
@@ -125,7 +125,7 @@ E("u2-linear-characteristics", 2, ["2.1"], 1, "gen", function(){
      {t:"Each term adds a larger amount than the term before it, every time.", fb:"The added amount stays at "+d+" each time."},
      {t:"The terms increase and then decrease in a repeating cycle.", fb:"The terms increase steadily by "+d+"."}],
     "The gaps are "+seq[1]+" minus "+seq[0]+", "+seq[2]+" minus "+seq[1]+", and so on: each gap is "+d+". The answer is <b>each term adds the same amount, "+d+"</b>.",
-    {mode:3,a:a,d:d});
+    {mode:3, shape:"mode-"+(3),a:a,d:d});
 }, ["Look for what stays the same: the straightness of the graph, the first differences, or the gap between terms.", "Start by checking how the values change from one step to the next."]);
 
 E("u2-sort-one", 2, ["2.2"], 1, "gen", function(){
@@ -148,7 +148,7 @@ E("u2-sort-one", 2, ["2.2"], 1, "gen", function(){
     var a=pick([2,3,4,5,6,7,8,9,11,13,15,20]); var seq, key, sol;
     if(linear){ var d=pick([2,3,4,5,6,7,9]); seq=[0,1,2,3].map(function(i){return a+i*d;}); key="linConst"; sol="The gaps between terms are all equal, so the change is constant and the pattern is linear. The answer is <b>linear, because the change is constant</b>."; }
     else { var nk=ri(1,2); if(nk===1){ var r=pick([2,3]); seq=[0,1,2,3].map(function(i){return a*Math.pow(r,i);}); } else { seq=[0,1,2,3].map(function(i){return a+i*i;}); } key="nonGrow"; sol="The gaps between terms grow as the terms grow, so the change is not constant and the pattern is nonlinear. The answer is <b>nonlinear, because the change keeps growing</b>."; }
-    return build("Sort this number pattern: "+seq.join(", ")+", ... Which sorting is correct?", key, sol, {mode:1,linear:linear?1:0}, null);
+    return build("Sort this number pattern: "+seq.join(", ")+", ... Which sorting is correct?", key, sol, {mode:1, shape:"mode-"+(1),linear:linear?1:0}, null);
   }
   if(mode===2){
     var lin2=Math.random()<0.5; var m=pick([2,3,4,5]); var b=pick([1,3,4,6,9]);
@@ -157,7 +157,7 @@ E("u2-sort-one", 2, ["2.2"], 1, "gen", function(){
     var fig=u2TableFig(rows);
     var key2=lin2?"linConst":"nonGrow";
     var sol2=lin2?"The first differences of the \\(y\\) values are constant, so the table shows a linear relation. The answer is <b>linear, because the change is constant</b>.":"The first differences of the \\(y\\) values grow from step to step, so the table shows a nonlinear relation. The answer is <b>nonlinear, because the change keeps growing</b>.";
-    return build("Sort the relation shown in the table of values. Which sorting is correct?", key2, sol2, {mode:2,linear:lin2?1:0}, fig);
+    return build("Sort the relation shown in the table of values. Which sorting is correct?", key2, sol2, {mode:2, shape:"mode-"+(2),linear:lin2?1:0}, fig);
   }
   var lin3=Math.random()<0.5;
   var pts=[], curve=null, line=null, yMax3=10;
@@ -175,7 +175,7 @@ E("u2-sort-one", 2, ["2.2"], 1, "gen", function(){
   var opts3=combosG.filter(function(c){return c.key!==key3;}).map(function(c){return {t:c.t, fb:"That pairing does not fit the graph shown: check the shape first, then the label."};});
   var q3=mcq("Sort the relation shown in the graph. Which sorting is correct?", {t:correct3.t, fb:"Yes: the shape and the label match."}, opts3,
     lin3?"The plotted points lie on a straight line, which is the graph of a linear relation. The answer is <b>linear, because the graph is a straight line</b>.":"The plotted points follow a curve that gets steeper, which is a nonlinear relation. The answer is <b>nonlinear, because the graph curves</b>.",
-    {mode:3,linear:lin3?1:0});
+    {mode:3, shape:"mode-"+(3),linear:lin3?1:0});
   q3.figure=fig3;
   return q3;
 }, ["Sort by the change pattern or the shape, not by whether the values get bigger.", "Start by finding how the values change from step to step, or whether the graph is straight."]);
@@ -466,7 +466,7 @@ E("u2-wide-mixed", 2, ["2.8","2.7","2.4"], 2, "gen", function(){
     pool1.forEach(function(c){ var s=u2EqTex(c.mm,c.bb); if(opts.length<3&&!seen1[s]){ seen1[s]=1; opts.push(OE(c.mm,c.bb,c.fb)); } });
     var q=mcq("The graph shows a linear relation. Which equation describes it?",
       OE(m,b,"Yes: the line meets the vertical axis at "+b+" and rises "+m+" per step."), opts,
-      "The intercept is "+b+" and the slope is rise over run, which is "+m+". \\[ "+u2EqTex(m,b)+" \\] The answer is <b>\\("+u2EqTex(m,b)+"\\)</b>.", {mode:1,m:m,b:b});
+      "The intercept is "+b+" and the slope is rise over run, which is "+m+". \\[ "+u2EqTex(m,b)+" \\] The answer is <b>\\("+u2EqTex(m,b)+"\\)</b>.", {mode:1, shape:"mode-"+(1),m:m,b:b});
     q.figure=u2GridFig(5,4*m+b+1,pts,[0,b,4,4*m+b],null,"x","y");
     return q;
   }
@@ -484,7 +484,7 @@ E("u2-wide-mixed", 2, ["2.8","2.7","2.4"], 2, "gen", function(){
     pool2.forEach(function(c){ var s=u2EqTex(c.mm,c.bb); if(opts2.length<3&&!seen2[s]){ seen2[s]=1; opts2.push({t:"\\("+s+"\\)", fb:c.fb}); } });
     var q2=mcq("The table of values shows a linear relation. Which equation describes it?",
       {t:"\\("+u2EqTex(m2,b2)+"\\)", fb:"Yes: the value at \\(x = 0\\) is the intercept and the first differences give the slope."}, opts2,
-      "At \\(x = 0\\), \\(y = "+b2+"\\), so the intercept is "+b2+". The first differences are "+m2+", so the slope is "+m2+". \\[ "+u2EqTex(m2,b2)+" \\] The answer is <b>\\("+u2EqTex(m2,b2)+"\\)</b>.", {mode:2,m:m2,b:b2});
+      "At \\(x = 0\\), \\(y = "+b2+"\\), so the intercept is "+b2+". The first differences are "+m2+", so the slope is "+m2+". \\[ "+u2EqTex(m2,b2)+" \\] The answer is <b>\\("+u2EqTex(m2,b2)+"\\)</b>.", {mode:2, shape:"mode-"+(2),m:m2,b:b2});
     q2.figure=u2TableFig(rows);
     return q2;
   }
@@ -503,7 +503,7 @@ E("u2-wide-mixed", 2, ["2.8","2.7","2.4"], 2, "gen", function(){
     return mcq("A service charges according to \\(C = "+M+"h + "+B+"\\), where \\(h\\) is hours. What is the cost for "+x3+" hours?",
       O3(ans,"Yes: substitute and follow the order of operations."),
       opts3,
-      "\\[ \\begin{aligned} C &= "+M+"("+x3+") + "+B+" \\\\ &= "+(M*x3)+" + "+B+" \\\\ &= "+ans+" \\end{aligned} \\] The answer is <b>"+ans+"</b>.", {mode:3,M:M,B:B,x:x3});
+      "\\[ \\begin{aligned} C &= "+M+"("+x3+") + "+B+" \\\\ &= "+(M*x3)+" + "+B+" \\\\ &= "+ans+" \\end{aligned} \\] The answer is <b>"+ans+"</b>.", {mode:3, shape:"mode-"+(3),M:M,B:B,x:x3});
   }
   var M4=pick([7,9,13,16,24]); var B4=pick([12,18,24,36,48]); var x4=pick([3,4,5,6,8]); var out4=M4*x4+B4;
   function O4(v,fb){ return {t:String(v), fb:fb}; }
@@ -519,7 +519,7 @@ E("u2-wide-mixed", 2, ["2.8","2.7","2.4"], 2, "gen", function(){
   return mcq("A club's total cost is \\(C = "+M4+"n + "+B4+"\\), where \\(n\\) is the number of members on a trip. The total cost is "+out4+". How many members went?",
     O4(x4,"Yes: subtract the fixed amount, then divide by the per-member rate."),
     opts4,
-    "\\[ \\begin{aligned} "+out4+" &= "+M4+"n + "+B4+" \\\\ n &= \\frac{"+out4+" - "+B4+"}{"+M4+"} = \\frac{"+(out4-B4)+"}{"+M4+"} = "+x4+" \\end{aligned} \\] The answer is <b>"+x4+"</b>.", {mode:4,M:M4,B:B4,x:x4});
+    "\\[ \\begin{aligned} "+out4+" &= "+M4+"n + "+B4+" \\\\ n &= \\frac{"+out4+" - "+B4+"}{"+M4+"} = \\frac{"+(out4-B4)+"}{"+M4+"} = "+x4+" \\end{aligned} \\] The answer is <b>"+x4+"</b>.", {mode:4, shape:"mode-"+(4),M:M4,B:B4,x:x4});
 }, ["Decide first whether the question gives a graph, a table, an output or an input.", "Start by pulling out the slope and the starting value, or the given value to substitute."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 1. The stem hands over the exact form, pattern included; the student slots in the rate and the fee. One cued application finishes the question.

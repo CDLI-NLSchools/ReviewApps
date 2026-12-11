@@ -570,7 +570,7 @@ E("u8-design-analyse", 8, ["3.25", "3.24"], 2, "gen", function(){
         {p:B, fb:"That is the vertex on the original motif. Shape R is a moved copy, not the original."}
       ]),
       "Shape \\(R\\) sits in Quadrant III and is the image of the motif under a rotation of \\(180^\\circ\\) about the origin, with rule \\((x, y) \\to (-x, -y)\\).\n\\[ "+u8cp(B)+" \\to "+u8cp(ansR)+" \\]\nThe answer is <b>"+u8cp(ansR)+"</b>.",
-      {mode:"coords"});
+      {mode:"coords", shape:"mode-"+("coords")});
     q.figure=u8grid(figs, 6);
     return q;
   }
@@ -581,7 +581,7 @@ E("u8-design-analyse", 8, ["3.25", "3.24"], 2, "gen", function(){
         {t:"Only the y-axis", fb:"The y-axis works, but the x-axis works as well: shape P reflects onto shape S and shape Q onto shape R."},
         {t:"Only the line y = x", fb:"Reflecting in the line y = x would move the motif to a position where no copy sits, because the motif is not symmetric across that diagonal."} ],
       "The design has a matching copy in every quadrant. Reflecting in the \\(y\\)-axis swaps \\(P\\) with \\(Q\\) and \\(S\\) with \\(R\\); reflecting in the \\(x\\)-axis swaps \\(P\\) with \\(S\\) and \\(Q\\) with \\(R\\). Both axes map the design onto itself. The answer is <b>both the x-axis and the y-axis</b>.",
-      {mode:"symmetry"});
+      {mode:"symmetry", shape:"mode-"+("symmetry")});
     q.figure=u8grid(figs, 6);
     return q;
   }
@@ -596,7 +596,7 @@ E("u8-design-analyse", 8, ["3.25", "3.24"], 2, "gen", function(){
     {t:"Shape P is moved by "+target.trans+".", fb:"Yes: shape "+targetName+" sits in "+quad[targetName]+", and "+target.trans+" is exactly the move that takes the motif there."},
     dists,
     "Shape \\("+targetName+"\\) sits in "+quad[targetName]+". Comparing it with the motif in Quadrant I, the move that carries \\(P\\) onto \\("+targetName+"\\) is "+target.trans+". A reflection is also what makes the design symmetric: each axis of the grid is a mirror line pairing the copies. The answer is <b>"+target.trans+"</b>.",
-    {mode:"identify", target:targetName});
+    {mode:"identify", shape:"mode-"+("identify"), target:targetName});
   q.figure=u8grid(figs, 6);
   return q;
 }, ["Use the quadrant of each copy and how the motif is flipped or turned to reach it.", "Start by locating the named copy on the grid, then compare its position and orientation with the original motif."]);
@@ -673,7 +673,7 @@ E("u8-challenge", 8, ["3.21", "3.22", "3.23"], 2, "gen", function(){
       {t:u8desc(t), fb:"Yes: vertex A moves from "+u8cp(tri[0])+" to "+u8cp(img[0])+", which matches "+u8desc(t)+", and the same rule fits B and C."},
       dists,
       "Track vertex \\(A\\): it starts at "+u8cp(tri[0])+" and ends at "+u8cp(img[0])+". The rule \\("+u8rule(t)+"\\) for "+u8desc(t)+" produces that move, and checking \\(B\\) and \\(C\\) confirms it. The answer is <b>"+u8desc(t)+"</b>.",
-      {mode:"identify", t:t.k});
+      {mode:"identify", shape:"mode-"+("identify"), t:t.k});
     q.figure=u8grid([{pts:tri, labs:["A","B","C"]}, {pts:img, labs:["A'","B'","C'"], dash:true}], 7);
     return q;
   }
@@ -697,7 +697,7 @@ E("u8-challenge", 8, ["3.21", "3.22", "3.23"], 2, "gen", function(){
         {p:[-ans[0], -ans[1]], fb:"That flips both signs of the correct final position. Recheck the rules used at each step."}
       ]),
       "Work through the steps in order with the rules \\("+u8rule(pr[0])+"\\) then \\("+u8rule(pr[1])+"\\).\n\\[ \\begin{aligned} "+names[vi]+u8cp(P)+" &\\to "+u8cp(mid)+" \\\\ &\\to "+u8cp(ans)+" \\end{aligned} \\]\nThe answer is <b>"+u8cp(ans)+"</b>.",
-      {mode:"combined", v:names[vi]});
+      {mode:"combined", shape:"mode-"+("combined"), v:names[vi]});
     q.figure=u8grid([{pts:tri2, labs:names}], 7);
     return q;
   }
@@ -712,7 +712,7 @@ E("u8-challenge", 8, ["3.21", "3.22", "3.23"], 2, "gen", function(){
     {t:u8cp(ans3), fb:"Yes: the rule \\("+u8rule(t3)+"\\) sends "+u8cp(P3)+" to "+u8cp(ans3)+"."},
     u8mkCoordD(ans3, cands3),
     "The rule for "+u8desc(t3)+" is \\("+u8rule(t3)+"\\) applied to vertex \\("+names3[vi3]+u8cp(P3)+"\\).\n\\[ "+names3[vi3]+u8cp(P3)+" \\to "+names3[vi3]+"'"+u8cp(ans3)+" \\]\nThe answer is <b>"+u8cp(ans3)+"</b>.",
-    {mode:"single", t:t3.k});
+    {mode:"single", shape:"mode-"+("single"), t:t3.k});
   q.figure=u8grid([{pts:tri3, labs:names3}], 7);
   return q;
 }, ["Sort out the type of transformation first: sliding, flipping, turning, or scaling, and in which order for combined moves.", "Start by following one labelled vertex and applying the stated rule or rules to it alone."]);

@@ -381,7 +381,7 @@ E("u8-trig-in-trades", 8, ["2.3"], 2, "gen", function () {
             { t: "\\(\\theta = \\tan^{-1}\\left(" + FR(run, rise) + "\\right)\\)", fb: "That flips the ratio, which gives the complement of the angle instead." },
             { t: "\\(\\theta = \\cos^{-1}\\left(" + FR(rise, run) + "\\right)\\)", fb: "Cosine pairs the adjacent side with the hypotenuse, and no hypotenuse is given here." }];
     sol = "Rise and run are the opposite and adjacent sides, so their ratio is a tangent. The worker uses the inverse tangent: \\(\\theta = \\tan^{-1}\\left(" + FR(rise, run) + "\\right) \\approx " + fmt(Math.atan(rise / run) / U8R) + "^\\circ\\). The answer is <b>\\(\\theta = \\tan^{-1}\\left(" + FR(rise, run) + "\\right)\\)</b>.";
-    var q = mcq(prompt, correct, dist, sol, { mode: mode, rise: rise, run: run });
+    var q = mcq(prompt, correct, dist, sol, { mode: mode, shape:"tt-"+(((mode)===1||(mode)===2)?"side":"angle"), rise: rise, run: run });
     q.figure = u8RTFigV(["", "", ""], "?", run + " m", rise + " m", "");
     return q;
   }
@@ -393,7 +393,7 @@ E("u8-trig-in-trades", 8, ["2.3"], 2, "gen", function () {
             { t: "\\(h = " + d + " \\div \\tan(" + a + "^\\circ)\\)", fb: "That rearrangement finds a distance from a height, the reverse of this job." },
             { t: "\\(h = " + d + " \\times \\cos(" + a + "^\\circ)\\)", fb: "Cosine pairs the ground distance with a sloped side, not with the vertical height." }];
     sol = "The measured ground distance is adjacent to the angle and the height is opposite, so the surveyor uses tangent: \\(h = " + d + " \\times \\tan(" + a + "^\\circ) = " + fmt(d * u8tan(a)) + "\\) m. The answer is <b>\\(h = " + d + " \\times \\tan(" + a + "^\\circ)\\)</b>.";
-    var q = mcq(prompt, correct, dist, sol, { mode: mode, a: a, d: d });
+    var q = mcq(prompt, correct, dist, sol, { mode: mode, shape:"tt-"+(((mode)===1||(mode)===2)?"side":"angle"), a: a, d: d });
     q.figure = u8ElevFig(a, d + " m", "?");
     return q;
   }
@@ -405,7 +405,7 @@ E("u8-trig-in-trades", 8, ["2.3"], 2, "gen", function () {
             { t: "\\(h = " + L + " \\div \\sin(" + a2 + "^\\circ)\\)", fb: "Dividing would make h longer than the panel itself, but a leg cannot exceed the hypotenuse." },
             { t: "\\(h = " + L + " \\times \\tan(" + a2 + "^\\circ)\\)", fb: "Tangent needs the roof distance under the panel, which is not the given length." }];
     sol = "The panel is the hypotenuse and the raised edge is the side opposite the " + a2 + "° angle, so the installer uses sine: \\(h = " + L + " \\times \\sin(" + a2 + "^\\circ) = " + fmt(L * u8sin(a2)) + "\\) m. The answer is <b>\\(h = " + L + " \\times \\sin(" + a2 + "^\\circ)\\)</b>.";
-    var q = mcq(prompt, correct, dist, sol, { mode: mode, a: a2, L: L });
+    var q = mcq(prompt, correct, dist, sol, { mode: mode, shape:"tt-"+(((mode)===1||(mode)===2)?"side":"angle"), a: a2, L: L });
     q.figure = u8RTFigV(["", "", ""], a2 + "°", "", "?", L + " m");
     return q;
   }
@@ -416,7 +416,7 @@ E("u8-trig-in-trades", 8, ["2.3"], 2, "gen", function () {
           { t: "\\(\\theta = \\sin^{-1}\\left(" + FR(drop, len) + "\\right)\\)", fb: "Sine would need the sloped pipe length itself, not the horizontal run." },
           { t: "\\(\\theta = " + FR(drop, len) + " \\times 90^\\circ\\)", fb: "A ratio is not a fraction of a right angle. Angles from ratios come from an inverse trig function." }];
   sol = "Drop and run are opposite and adjacent sides, a tangent ratio. The plumber uses the inverse tangent: \\(\\theta = \\tan^{-1}\\left(" + FR(drop, len) + "\\right) \\approx " + fmt(Math.atan(drop / len) / U8R) + "^\\circ\\). The answer is <b>\\(\\theta = \\tan^{-1}\\left(" + FR(drop, len) + "\\right)\\)</b>.";
-  var q = mcq(prompt, correct, dist, sol, { mode: mode, drop: drop, len: len });
+  var q = mcq(prompt, correct, dist, sol, { mode: mode, shape:"tt-"+(((mode)===1||(mode)===2)?"side":"angle"), drop: drop, len: len });
   q.figure = u8RTFigV(["", "", ""], "?", len + " m", drop + " m", "");
   return q;
 }, ["Decide what the worker knows and what the worker needs, as sides of a right triangle.", "Match those two sides to a ratio; an angle answer needs an inverse ratio."]);
@@ -520,7 +520,7 @@ E("u8-cr-direct-side", 8, ["2.1"], 2, "gen", function () {
   var q = numq(m.ctx(a, g) + " Give your answer to one decimal place.",
     ans, 0.3,
     "Here " + m.rel + ", so use \\(\\" + m.fn + "\\) and solve for the unknown side. \\[ \\begin{aligned} \\text{unknown} &= " + expr + " \\\\ &= " + fmt(ans) + " \\text{ m} \\end{aligned} \\] The answer is <b>" + fmtF(ans, 1) + " m</b>.",
-    { mode: modes.indexOf(m), a: a, g: g });
+    { mode: modes.indexOf(m), shape:"mode-"+(modes.indexOf(m)), a: a, g: g });
   var mi = modes.indexOf(m);
   if (mi === 2) { q.figure = u8ElevFig(a, g + " m", "?"); }
   else if (mi === 5) { q.figure = u8ElevFig(a, "?", g + " m"); }
@@ -565,7 +565,7 @@ E("u8-cr-clinometer-two-readings", 8, ["5.1", "2.4"], 2, "gen", function () {
     var q0 = numq("For a clinometer activity, a student stands " + d + " m from a red maple and reads a " + a + "° angle of elevation to the top. The clinometer is " + fmtF(eye, 1) + " m above the ground. Find the height of the tree, in metres, to one decimal place.",
       ans, 0.3,
       "The clinometer reading gives the height above the instrument first. \\[ \\begin{aligned} h_{\\text{above}} &= " + d + " \\times \\tan(" + a + "^\\circ) = " + fmt(raw) + " \\text{ m} \\\\ \\text{tree} &= " + fmt(raw) + " + " + fmtF(eye, 1) + " = " + fmt(ans) + " \\text{ m} \\end{aligned} \\] The answer is <b>" + fmtF(ans, 1) + " m</b>.",
-      { mode: mode, d: d, a: a, eye: eye });
+      { mode: mode, shape:"mode-"+(mode), d: d, a: a, eye: eye });
     q0.figure = u8ElevFig(a, d + " m", "?");
     return q0;
   }
@@ -575,7 +575,7 @@ E("u8-cr-clinometer-two-readings", 8, ["5.1", "2.4"], 2, "gen", function () {
   var q1 = numq("For a clinometer activity, a student cannot reach the base of a tall spruce. From a first spot the angle of elevation to the top is " + aF + "°. The student walks " + s + " m straight toward the tree and reads " + aN + "°. Ignoring the small clinometer height, find the height of the tree, in metres, to one decimal place.",
     h, 0.5,
     "Let h be the tree height and x the distance from the nearer spot to the tree. Both readings form right triangles sharing h. \\[ \\begin{aligned} x &= " + FR("h", "\\tan(" + aN + "^\\circ)") + ", \\quad x + " + s + " = " + FR("h", "\\tan(" + aF + "^\\circ)") + " \\\\ " + s + " &= h\\left(" + FR(1, "\\tan(" + aF + "^\\circ)") + " - " + FR(1, "\\tan(" + aN + "^\\circ)") + "\\right) \\\\ h &= " + FR(s, "\\left(" + FR(1, "\\tan(" + aF + "^\\circ)") + " - " + FR(1, "\\tan(" + aN + "^\\circ)") + "\\right)") + " = " + fmt(h) + " \\text{ m} \\end{aligned} \\] Check: the nearer distance is " + fmt(x) + " m and the farther is " + fmt(xf) + " m, and they differ by " + s + " m. The answer is <b>" + fmtF(h, 1) + " m</b>.",
-    { mode: mode, s: s, aF: aF, aN: aN });
+    { mode: mode, shape:"mode-"+(mode), s: s, aF: aF, aN: aN });
   q1.figure = u8TwoElevFig(aF, aN, s + " m", "?");
   return q1;
 }, ["Each reading makes a right triangle with the top of the tree, and the triangles share the tree height.", "Write the ground distance from each spot using the height, then use the gap between the spots."]);

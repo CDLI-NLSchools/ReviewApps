@@ -260,7 +260,7 @@ E("u9-counting-organizers",9,["9.1","9.4"],1,"gen",function(){
     return numq("A list is used to count "+ctx.w+" made from "+x+" "+ctx.a.trim()+" and "+y+" "+ctx.b+". How many "+ctx.w+" are on the list?",
       x*y,0.001,
       "Each of the "+x+" "+ctx.a.trim()+" can be paired with each of the "+y+" "+ctx.b+", so the list has \\("+x+" \\times "+y+" = "+(x*y)+"\\) entries.",
-      {x:x,y:y,mode:mode});
+      {x:x,y:y,mode:mode,shape:({two:"two stages",three:"three stages",back:"options from endpoints",row:"orders in a row"})[mode]});
   }
   if(mode==="three"){
     var c3=pick([
@@ -273,7 +273,7 @@ E("u9-counting-organizers",9,["9.1","9.4"],1,"gen",function(){
     var q=numq("A tree diagram is used to count the "+c3.w+" that can be made from "+c3.parts+". How many endpoints does the tree diagram have?",
       tot,0.001,
       "Each stage of the tree splits every branch again: \\("+c3.v[0]+" \\times "+c3.v[1]+" \\times "+c3.v[2]+" = "+tot+"\\) endpoints.",
-      {mode:mode,tot:tot});
+      {mode:mode,shape:({two:"two stages",three:"three stages",back:"options from endpoints",row:"orders in a row"})[mode],tot:tot});
       q.figure=treeSVG(c3.v.map(function(n,i){var opts=[];for(var j=1;j<=n;j++)opts.push(""+j);return {title:c3.t[i],options:opts};}));
       return q;
   }
@@ -286,7 +286,7 @@ E("u9-counting-organizers",9,["9.1","9.4"],1,"gen",function(){
     var q=numq("A tree diagram is used to count the orders in which "+c4.n+" "+c4.what+" can be placed in a row. How many orders does the tree diagram show?",
       u9fact(c4.n),0.001,
       "At each stage of the tree, one fewer item remains: \\("+parts4.join(" \\times ")+" = "+u9fact(c4.n)+"\\) orders.",
-      {n:c4.n,mode:mode});
+      {n:c4.n,mode:mode,shape:({two:"two stages",three:"three stages",back:"options from endpoints",row:"orders in a row"})[mode]});
       var letters=["A","B","C","D"].slice(0,c4.n), ord=["1st","2nd","3rd","4th"], stages=[];
       for(var si=0;si<c4.n;si++){(function(idx){stages.push({title:ord[idx]+" position",options:function(path){return letters.filter(function(L){return path.indexOf(L)<0;});}});})(si);}
       q.figure=treeSVG(stages);
@@ -296,7 +296,7 @@ E("u9-counting-organizers",9,["9.1","9.4"],1,"gen",function(){
   return numq("A tree diagram for a two-stage choice has "+pair[0]+" endpoints. The first stage has "+pair[1]+" options. How many options are there at the second stage?",
     pair[0]/pair[1],0.001,
     "The endpoints are the first-stage options repeated for each second-stage option, so the second stage has \\("+pair[0]+" \\div "+pair[1]+" = "+(pair[0]/pair[1])+"\\) options.",
-    {mode:mode,tot:pair[0],first:pair[1]});
+    {mode:mode,shape:({two:"two stages",three:"three stages",back:"options from endpoints",row:"orders in a row"})[mode],tot:pair[0],first:pair[1]});
 });
 
 /* ---------- 9.3: the Fundamental Counting Principle (L2) ---------- */
@@ -626,9 +626,9 @@ E("u9-perm-constraints",9,["9.10"],2,"gen",function(){
   var stem=stems[mode].charAt(0).toUpperCase()+stems[mode].slice(1);
   if(Math.random()<0.45){
     var dis=u9opts(u9big(key),cands.map(u9big));
-    if(dis) return mcq(stem,u9big(key),dis,sol,{n:n,mode:mode});
+    if(dis) return mcq(stem,u9big(key),dis,sol,{n:n,mode:mode,shape:mode});
   }
-  return numq(stem,key,0.001,sol,{n:n,mode:mode});
+  return numq(stem,key,0.001,sol,{n:n,mode:mode,shape:mode});
 });
 
 /* ---------- 9.11: permutation or combination (L3) ---------- */
@@ -947,7 +947,7 @@ E("u9-pathways",9,["9.12"],2,"gen",function(){
     var qp=numq("A path travels from point A to point B along the lines of the grid in the diagram, moving only to the right or up. Point B is "+m+" moves to the right and "+n+" moves up from point A. How many different paths are there from A to B?",
       ans,0.001,
       "Every path uses "+(m+n)+" moves in total: "+m+" to the right and "+n+" up, in some order. Choosing which "+m+" of the "+(m+n)+" moves are the rightward ones fixes the whole path, so the count is a combination:\\[ \\begin{aligned} "+u9binS(m+n,m)+" &= "+u9big(ans)+" \\end{aligned} \\] The tempting wrong counts miss the structure: "+m+" \\times "+n+" = "+(m*n)+" counts the blocks of the grid, and "+(m+n)+" counts only the moves in a single path.",
-      {arm:arm,m:m,n:n});
+      {arm:arm,shape:arm,m:m,n:n});
     qp.figure=u9pathSVG(m,n,{});
     return qp;
   }
@@ -957,7 +957,7 @@ E("u9-pathways",9,["9.12"],2,"gen",function(){
     var qw=numq("A path travels from point A to point B along the lines of the grid in the diagram, moving only to the right or up, and the path must pass through point P. How many different paths are there from A to B through P?",
       ans2,0.001,
       "Split the journey at P. From A to P the path makes "+px+" rightward and "+py+" upward moves, in any order: \\("+u9binS(px+py,px)+" = "+leg1+"\\) paths. From P to B it makes "+(m2-px)+" rightward and "+(n2-py)+" upward moves: \\("+u9binS((m2-px)+(n2-py),m2-px)+" = "+leg2+"\\) paths. Every first leg can be followed by every second leg, so multiply: \\("+leg1+" \\times "+leg2+" = "+u9big(ans2)+"\\).",
-      {arm:arm,m:m2,n:n2,px:px,py:py});
+      {arm:arm,shape:arm,m:m2,n:n2,px:px,py:py});
     qw.figure=u9pathSVG(m2,n2,{wp:[px,py]});
     return qw;
   }
@@ -973,7 +973,7 @@ E("u9-pathways-context",9,["9.12"],2,"gen",function(){
     var qb=numq("A path travels from point A to point B along the lines of the grid in the diagram, moving only to the right or up. The intersection marked with a cross cannot be used. How many different paths from A to B avoid the marked intersection?",
       ans3,0.001,
       "Count all the paths, then remove the ones that use the marked intersection. In total there are \\("+u9binS(m3+n3,m3)+" = "+tot+"\\) paths. A path through the marked intersection is two legs: A to the intersection in \\("+u9binS(bx+by,bx)+"\\) ways and onward to B in \\("+u9binS((m3-bx)+(n3-by),m3-bx)+"\\) ways, giving "+thru+" paths to remove. Avoiding it: \\("+tot+" - "+thru+" = "+u9big(ans3)+"\\).",
-      {arm:arm,m:m3,n:n3,bx:bx,by:by});
+      {arm:arm,shape:arm,m:m3,n:n3,bx:bx,by:by});
     qb.figure=u9pathSVG(m3,n3,{blk:[bx,by]});
     return qb;
   }
@@ -984,7 +984,7 @@ E("u9-pathways-context",9,["9.12"],2,"gen",function(){
     var qs=numq("In a park, trails run along the lines of the grid in the diagram. A walker travels from the gate at point A to the lookout at point B, following trails only to the right or up, and stops at "+stp+" on the way. The stop is marked as point P in the diagram: it is "+sx+" trail sections to the right and "+sy+" sections up from the gate, and the lookout is "+m5+" sections to the right and "+n5+" sections up from the gate. How many different routes can the walker take that pass the stop?",
       ans5,0.001,
       "Pull the grid out of the story first: rightward and upward sections are the moves, and the stop splits the walk into two legs. From the gate to "+stp+" the walker makes "+sx+" rightward and "+sy+" upward sections, in any order: \\("+u9binS(sx+sy,sx)+" = "+sleg1+"\\) routes. From the stop to the lookout the walker makes "+(m5-sx)+" rightward and "+(n5-sy)+" upward sections: \\("+u9binS((m5-sx)+(n5-sy),m5-sx)+" = "+sleg2+"\\) routes. Every first leg can be followed by every second leg, so multiply: \\("+sleg1+" \\times "+sleg2+" = "+u9big(ans5)+"\\). The trail grid is a combination in disguise on each leg: the sections travelled are chosen, not arranged one by one.",
-      {arm:arm,m:m5,n:n5,px:sx,py:sy});
+      {arm:arm,shape:arm,m:m5,n:n5,px:sx,py:sy});
     qs.figure=u9pathSVG(m5,n5,{wp:[sx,sy]});
     return qs;
   }
@@ -992,7 +992,7 @@ E("u9-pathways-context",9,["9.12"],2,"gen",function(){
   var qc=numq("In a park, trails run along the lines of the grid in the diagram. A walker travels from the gate at point A to the lookout at point B, following trails only to the right or up. The lookout is "+m4+" trail sections to the right and "+n4+" trail sections up from the gate. How many different routes can the walker take?",
     ans4,0.001,
     "Lay the walk out as moves: every route makes "+m4+" rightward sections and "+n4+" upward sections, "+(m4+n4)+" sections in total, and the route is fixed once the positions of the "+m4+" rightward sections among the "+(m4+n4)+" are chosen:\\[ \\begin{aligned} "+u9binS(m4+n4,m4)+" &= "+u9big(ans4)+" \\end{aligned} \\] The trail grid is a combination in disguise: the sections travelled are chosen, not arranged one by one.",
-    {arm:arm,m:m4,n:n4});
+    {arm:arm,shape:arm,m:m4,n:n4});
   qc.figure=u9pathSVG(m4,n4,{});
   return qc;
 });

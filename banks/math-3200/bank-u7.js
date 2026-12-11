@@ -397,9 +397,9 @@ E("u7-identify-growth-decay",7,["4.48"],1,"gen",function(){
     var lin="\\(y = "+(ask==="decay"?"-":"")+pick([2,3,4])+"x + "+pick([3,5,7,9])+"\\)";
     if(ask==="decay")
       return mcq("Which function represents <b>exponential decay</b>?",dec,[gro,negD,lin],
-        "Exponential decay needs a positive coefficient and a base between \\(0\\) and \\(1\\). Only <b>"+dec+"</b> has both: the base \\(\\frac{"+fr[0]+"}{"+fr[1]+"}\\) is less than \\(1\\), so the values shrink as \\(x\\) grows. A negative coefficient flips the graph, and the last option is linear, not exponential.",{ask:ask});
+        "Exponential decay needs a positive coefficient and a base between \\(0\\) and \\(1\\). Only <b>"+dec+"</b> has both: the base \\(\\frac{"+fr[0]+"}{"+fr[1]+"}\\) is less than \\(1\\), so the values shrink as \\(x\\) grows. A negative coefficient flips the graph, and the last option is linear, not exponential.",{ask:ask,shape:ask});
     return mcq("Which function represents <b>exponential growth</b>?",gro,[dec,negG,lin],
-      "Exponential growth needs a positive coefficient and a base greater than \\(1\\). Only <b>"+gro+"</b> has both, so its values increase faster and faster as \\(x\\) grows. A base between \\(0\\) and \\(1\\) gives decay, a negative coefficient flips the graph, and the last option is linear, not exponential.",{ask:ask});
+      "Exponential growth needs a positive coefficient and a base greater than \\(1\\). Only <b>"+gro+"</b> has both, so its values increase faster and faster as \\(x\\) grows. A base between \\(0\\) and \\(1\\) gives decay, a negative coefficient flips the graph, and the last option is linear, not exponential.",{ask:ask,shape:ask});
   }
   if(ask==="yint"){
     var a2=pick([2,3,4,5,6,7,8,9]),b2=pick([2,3,4,5,10,0.5,0.25,1.5]);
@@ -407,7 +407,7 @@ E("u7-identify-growth-decay",7,["4.48"],1,"gen",function(){
     var dis2=u7pick3(""+a2,[""+b2,"1",fmt(a2*b2,3),""+(a2+1)]);
     return mcq("What is the <b>y-intercept</b> of the graph of \\(y = "+a2+" ("+fmt(b2,3)+")^{x}\\)?",
       ""+a2,balDp(""+a2,dis2),
-      "The y-intercept occurs at \\(x = 0\\). Since \\(("+fmt(b2,3)+")^{0} = 1\\), the value is \\("+a2+" \\times 1 = "+a2+"\\). The y-intercept is <b>"+a2+"</b>.",{ask:ask});
+      "The y-intercept occurs at \\(x = 0\\). Since \\(("+fmt(b2,3)+")^{0} = 1\\), the value is \\("+a2+" \\times 1 = "+a2+"\\). The y-intercept is <b>"+a2+"</b>.",{ask:ask,shape:ask});
   }
   if(ask==="domain"){
     var b3=pick([2,3,10,"\\frac{1}{2}"]);
@@ -415,14 +415,14 @@ E("u7-identify-growth-decay",7,["4.48"],1,"gen",function(){
     return mcq("What is the <b>domain</b> of the function \\(y = "+b3s+"^{x}\\)?",
       "the set of all real numbers",
       ["\\(\\{x \\mid x > 0\\}\\)","\\(\\{x \\mid x \\ge 0\\}\\)","every real number except zero itself"],
-      "An exponential function is defined for every real exponent: positive, negative and zero inputs all give a value. The domain is <b>the set of all real numbers</b>. It is the range, not the domain, that is restricted.",{ask:ask});
+      "An exponential function is defined for every real exponent: positive, negative and zero inputs all give a value. The domain is <b>the set of all real numbers</b>. It is the range, not the domain, that is restricted.",{ask:ask,shape:ask});
   }
   var a4=pick([2,3,4,5]),b4=pick([2,3,5,"\\frac{1}{3}"]);
   var b4s=typeof b4==="string"?"\\left("+b4+"\\right)":""+b4;
   return mcq("What is the <b>range</b> of the function \\(y = "+a4+" "+b4s+"^{x}\\)?",
     "\\(\\{y \\mid y > 0\\}\\)",
     ["\\(\\{y \\mid y \\ge 0\\}\\)","\\(\\{y \\mid y < 0\\}\\)","the set of all real numbers"],
-    "The power "+(typeof b4==="string"?"\\(\\left(\\frac{1}{3}\\right)^{x}\\)":"\\("+b4+"^{x}\\)")+" is always positive, and multiplying by \\("+a4+"\\) keeps it positive. The graph approaches \\(y = 0\\) but never reaches it, so the range is <b>\\(\\{y \\mid y > 0\\}\\)</b>.",{ask:ask});
+    "The power "+(typeof b4==="string"?"\\(\\left(\\frac{1}{3}\\right)^{x}\\)":"\\("+b4+"^{x}\\)")+" is always positive, and multiplying by \\("+a4+"\\) keeps it positive. The graph approaches \\(y = 0\\) but never reaches it, so the range is <b>\\(\\{y \\mid y > 0\\}\\)</b>.",{ask:ask,shape:ask});
 });
 
 // LEVELBASIS: u7-sketch-key-points=direct recall
@@ -439,21 +439,21 @@ E("u7-sketch-key-points",7,["4.35"],1,"gen",function(){
   if(ask==="yint"){
     var dis=u7pick3(""+a,["0",fmt(cv,3),"1","-1",fmt(a*cv,3)]);
     q=mcq("The graph of "+eqStr+" is shown. What is its <b>y-intercept</b>?",""+a,balDp(""+a,dis),
-      "The graph crosses the y-axis at the marked point \\((0, "+a+")\\), and substituting \\(x = 0\\) gives \\(y = "+(a===1?"":a)+" \\times 1 = "+a+"\\). The y-intercept is <b>"+a+"</b>.",{ask:ask,a:a,c:c});
+      "The graph crosses the y-axis at the marked point \\((0, "+a+")\\), and substituting \\(x = 0\\) gives \\(y = "+(a===1?"":a)+" \\times 1 = "+a+"\\). The y-intercept is <b>"+a+"</b>.",{ask:ask,shape:({asym:"asymptote",pt1:"point on graph",ptm1:"point on graph",yint:"y-intercept"})[ask],a:a,c:c});
   }else if(ask==="pt1"){
     var v1=u7rat(a*c[0],c[1]),v1i=u7rat(a*c[1],c[0]);
     var dis2=u7pick3("\\((1, "+v1+")\\)",["\\((1, "+v1i+")\\)","\\(("+u7rat(c[0],c[1])+", "+a+")\\)","\\((0, "+v1+")\\)"]);
     q=mcq("The graph of "+eqStr+" is shown. Which point lies on the graph?","\\((1, "+v1+")\\)",dis2,
-      "At \\(x = 1\\) the function value is \\("+(a===1?"":a)+" \\times "+u7rat(c[0],c[1])+" = "+v1+"\\), and the marked point \\((1, "+v1+")\\) sits on the curve. The point <b>\\((1, "+v1+")\\)</b> lies on the graph.",{ask:ask,a:a,c:c});
+      "At \\(x = 1\\) the function value is \\("+(a===1?"":a)+" \\times "+u7rat(c[0],c[1])+" = "+v1+"\\), and the marked point \\((1, "+v1+")\\) sits on the curve. The point <b>\\((1, "+v1+")\\)</b> lies on the graph.",{ask:ask,shape:({asym:"asymptote",pt1:"point on graph",ptm1:"point on graph",yint:"y-intercept"})[ask],a:a,c:c});
   }else if(ask==="ptm1"){
     var vm=u7rat(a*c[1],c[0]),vp=u7rat(a*c[0],c[1]);
     var dis3=u7pick3("\\((-1, "+vm+")\\)",["\\((-1, "+vp+")\\)","\\((1, "+vm+")\\)","\\((-1, -"+vm+")\\)"]);
     q=mcq("The graph of "+eqStr+" is shown. Which point lies on the graph?","\\((-1, "+vm+")\\)",dis3,
-      "At \\(x = -1\\) the function value is \\("+(a===1?"":a)+" \\times "+u7baseStr(c)+"^{-1} = "+vm+"\\), since a negative exponent gives the reciprocal of the base. The point <b>\\((-1, "+vm+")\\)</b> lies on the graph.",{ask:ask,a:a,c:c});
+      "At \\(x = -1\\) the function value is \\("+(a===1?"":a)+" \\times "+u7baseStr(c)+"^{-1} = "+vm+"\\), since a negative exponent gives the reciprocal of the base. The point <b>\\((-1, "+vm+")\\)</b> lies on the graph.",{ask:ask,shape:({asym:"asymptote",pt1:"point on graph",ptm1:"point on graph",yint:"y-intercept"})[ask],a:a,c:c});
   }else{
     q=mcq("The graph of "+eqStr+" is shown. What is the <b>horizontal asymptote</b> of the graph?",
       "\\(y = 0\\)",["\\(x = 0\\)","\\(y = 1\\)","\\(y = -1\\)"],
-      "As \\(x\\) moves far in the direction where the base raised to \\(x\\) shrinks, the values approach \\(0\\) without ever reaching it, and the curve flattens along the x-axis. The horizontal asymptote is <b>\\(y = 0\\)</b>.",{ask:ask,a:a,c:c});
+      "As \\(x\\) moves far in the direction where the base raised to \\(x\\) shrinks, the values approach \\(0\\) without ever reaching it, and the curve flattens along the x-axis. The horizontal asymptote is <b>\\(y = 0\\)</b>.",{ask:ask,shape:({asym:"asymptote",pt1:"point on graph",ptm1:"point on graph",yint:"y-intercept"})[ask],a:a,c:c});
   }
   q.figure=fig;
   return q;
@@ -484,7 +484,7 @@ E("u7-transformed-graph",7,["4.36"],1,"gen",function(){
     return mcq("The graph of \\(y = "+u7baseStr(c)+"^{x}\\) is "+(refl?"reflected in the \\(x\\)-axis and ":"")+"translated "+Math.abs(hh)+" units "+dirH+" and "+Math.abs(kk)+" units "+dirK+". What is the equation of the image graph?",
       corrEq,disEq,
       "A translation of "+Math.abs(hh)+" units "+dirH+" replaces \\(x\\) with \\(x"+u7sgn(-hh)+"\\), "+(refl?"the reflection changes the sign of the coefficient, and ":"")+"a translation of "+Math.abs(kk)+" units "+dirK+" adds \\("+kk+"\\) to the whole function. The image is <b>"+corrEq+"</b>.",
-      {ask:ask,form:form});
+      {ask:ask,shape:ask,form:form});
   }
   if(ask==="trans"){
     var dH=h>0?"right":"left",dK=k>0?"up":"down";
@@ -496,7 +496,7 @@ E("u7-transformed-graph",7,["4.36"],1,"gen",function(){
     return mcq("The graph of \\(y = "+u7baseStr(c)+"^{x}\\) is transformed into the graph of "+eq+". Which translation is involved?",
       corrT,disT,
       "In "+eq+", the exponent \\(x"+u7sgn(-h)+"\\) means the graph shifts "+Math.abs(h)+" units "+dH+" (the sign inside the exponent works in the opposite direction), and the term \\("+u7sgn(k)+"\\) at the end shifts it "+Math.abs(k)+" units "+dK+". The translation is <b>"+corrT+"</b>.",
-      {ask:ask,form:form,h:h,k:k});
+      {ask:ask,shape:ask,form:form,h:h,k:k});
   }
   if(ask==="map"){
     var aStr=a===1?"":(a===-1?"-":""+a);
@@ -507,7 +507,7 @@ E("u7-transformed-graph",7,["4.36"],1,"gen",function(){
     return mcq("Each point \\((x, y)\\) on the graph of \\(y = "+u7baseStr(c)+"^{x}\\) is mapped to a point on the graph of "+eq+". What is the mapping rule?",
       corrM,disM,
       "The exponent \\(x"+u7sgn(-h)+"\\) shifts every point "+Math.abs(h)+" units "+(h>0?"right":"left")+", so \\(x\\) becomes \\(x"+u7sgn(h)+"\\) in the image. The coefficient "+(a===1?"leaves the \\(y\\)-values unchanged":(a===-1?"negates the \\(y\\)-values":"multiplies the \\(y\\)-values by \\("+a+"\\)"))+", and the final term shifts them by \\("+k+"\\) . The mapping rule is <b>"+corrM+"</b>.",
-      {ask:ask,form:form,a:a,h:h,k:k});
+      {ask:ask,shape:ask,form:form,a:a,h:h,k:k});
   }
   /* Window redesigned Dec 10, 2026 (fig-promotion-stage2b.md, the
      verified fault it left): the old span ignored the shift h and
@@ -531,7 +531,7 @@ E("u7-transformed-graph",7,["4.36"],1,"gen",function(){
   if(ask==="asym"){
     var q1=mcq("The graph of "+eq+" is shown. What is the <b>horizontal asymptote</b> of the graph?",
       "\\(y = "+k+"\\)",["\\(y = "+(-k)+"\\)","\\(y = 0\\)","\\(x = "+k+"\\)"],
-      "The power part of "+eq+" stays positive and can get as close to \\(0\\) as we like, so the values of the function approach \\(0 "+u7sgn(k)+" = "+k+"\\) without reaching it. The dashed line on the graph is the horizontal asymptote, <b>\\(y = "+k+"\\)</b>.",{ask:ask,form:form,k:k});
+      "The power part of "+eq+" stays positive and can get as close to \\(0\\) as we like, so the values of the function approach \\(0 "+u7sgn(k)+" = "+k+"\\) without reaching it. The dashed line on the graph is the horizontal asymptote, <b>\\(y = "+k+"\\)</b>.",{ask:ask,shape:ask,form:form,k:k});
     q1.figure=fig;return q1;
   }
   var corrR=a>0?"\\(\\{y \\mid y > "+k+"\\}\\)":"\\(\\{y \\mid y < "+k+"\\}\\)";
@@ -539,7 +539,7 @@ E("u7-transformed-graph",7,["4.36"],1,"gen",function(){
               :["\\(\\{y \\mid y \\le "+k+"\\}\\)","\\(\\{y \\mid y > "+k+"\\}\\)","\\(\\{x \\mid x < "+k+"\\}\\)"];
   var q2=mcq("The graph of "+eq+" is shown. What is the <b>range</b> of the function?",
     corrR,disR,
-    "The power part is always positive. "+(a>0?"Multiplying by \\("+a+"\\) keeps the values positive, and adding \\("+k+"\\) moves them above \\("+k+"\\), never reaching it.":"Multiplying by \\("+a+"\\) makes the values negative, and adding \\("+k+"\\) moves them below \\("+k+"\\), never reaching it.")+" The range is <b>"+corrR+"</b>.",{ask:ask,form:form,a:a,k:k});
+    "The power part is always positive. "+(a>0?"Multiplying by \\("+a+"\\) keeps the values positive, and adding \\("+k+"\\) moves them above \\("+k+"\\), never reaching it.":"Multiplying by \\("+a+"\\) makes the values negative, and adding \\("+k+"\\) moves them below \\("+k+"\\), never reaching it.")+" The range is <b>"+corrR+"</b>.",{ask:ask,shape:ask,form:form,a:a,k:k});
   q2.figure=fig;return q2;
 });
 
@@ -556,7 +556,7 @@ E("u7-characteristics",7,["4.48"],1,"gen",function(){
              "The graph is "+dirF+" and its y-intercept is \\("+u7rat(c[0],c[1])+"\\)."];
     var q=mcq("Which statement is <b>true</b> for the graph of "+eq+"?",
       corr,dis,
-      "The base \\("+u7rat(c[0],c[1])+"\\) is "+(cv>1?"greater than \\(1\\), so the values grow as \\(x\\) increases: the graph is "+dir+".":"less than \\(1\\), so the values shrink as \\(x\\) increases: the graph is "+dir+".")+" At \\(x = 0\\) the value is \\("+a+" \\times 1 = "+a+"\\), so the y-intercept is \\("+a+"\\). The true statement is: <b>"+corr+"</b>",{ask:ask});
+      "The base \\("+u7rat(c[0],c[1])+"\\) is "+(cv>1?"greater than \\(1\\), so the values grow as \\(x\\) increases: the graph is "+dir+".":"less than \\(1\\), so the values shrink as \\(x\\) increases: the graph is "+dir+".")+" At \\(x = 0\\) the value is \\("+a+" \\times 1 = "+a+"\\), so the y-intercept is \\("+a+"\\). The true statement is: <b>"+corr+"</b>",{ask:ask,shape:"true statement"});
     var spT=Math.min(3,Math.max(1.5,Math.log(28/a)/Math.log(Math.max(cv,1/cv))));
     q.figure=functionPlotSVG(function(x){return a*Math.pow(cv,x);},-spT,spT,undefined,undefined,{gx:1,gy:5,labelX:true,labelY:true,points:[[0,a]]});
     return q;
@@ -571,7 +571,7 @@ E("u7-characteristics",7,["4.48"],1,"gen",function(){
               "The line \\(x = "+k2+"\\) is the horizontal asymptote of the graph shown."];
     var q=mcq("Which statement best describes the <b>horizontal asymptote</b> of the graph of "+eq2+"?",
       corr2,dis2,
-      "The power in "+eq2+" is always positive and can become as small as we like, so the function values approach \\("+k2+"\\) (the asymptote \\("+asy+"\\)) without ever equalling it. That is the significance of the asymptote: it is a boundary the graph approaches but never reaches, and the value \\("+k2+"\\) is excluded from the range.",{ask:ask,k:k2});
+      "The power in "+eq2+" is always positive and can become as small as we like, so the function values approach \\("+k2+"\\) (the asymptote \\("+asy+"\\)) without ever equalling it. That is the significance of the asymptote: it is a boundary the graph approaches but never reaches, and the value \\("+k2+"\\) is excluded from the range.",{ask:ask,shape:"asymptote",k:k2});
     q.figure=functionPlotSVG(function(x){return Math.pow(c2[0]/c2[1],x)+k2;},-3,3,undefined,undefined,{gx:1,gy:1,labelX:true,labelY:true,asymY:k2});
     return q;
   }
@@ -591,7 +591,7 @@ E("u7-characteristics",7,["4.48"],1,"gen",function(){
         "It has an x-intercept at the point where the graph meets its horizontal asymptote, far out to the right of the graph."];
     var q=mcq("Which statement about the <b>x-intercept</b> of the graph of "+eq3+" is correct?",
       corr3,dis3,
-      "The range of "+eq3+" is \\(\\{y \\mid y > "+k3+"\\}\\) because the power is positive and the graph is shifted by \\("+k3+"\\) . "+(has?"Since \\(0\\) is greater than \\("+k3+"\\), the value \\(0\\) is in the range, so the graph crosses the x-axis: it has an x-intercept. The point \\((0, "+(1+k3)+")\\) is the y-intercept, not the x-intercept.":"Since every value stays above \\("+k3+" > 0\\), the graph never reaches \\(y = 0\\), so there is no x-intercept.")+" The correct statement is: <b>"+corr3+"</b>",{ask:ask,k:k3});
+      "The range of "+eq3+" is \\(\\{y \\mid y > "+k3+"\\}\\) because the power is positive and the graph is shifted by \\("+k3+"\\) . "+(has?"Since \\(0\\) is greater than \\("+k3+"\\), the value \\(0\\) is in the range, so the graph crosses the x-axis: it has an x-intercept. The point \\((0, "+(1+k3)+")\\) is the y-intercept, not the x-intercept.":"Since every value stays above \\("+k3+" > 0\\), the graph never reaches \\(y = 0\\), so there is no x-intercept.")+" The correct statement is: <b>"+corr3+"</b>",{ask:ask,shape:"x-intercept",k:k3});
     q.figure=functionPlotSVG(function(x){return Math.pow(c3[0]/c3[1],x)+k3;},-3,3,undefined,undefined,{gx:1,gy:1,labelX:true,labelY:true});
     return q;
   }
@@ -601,14 +601,14 @@ E("u7-characteristics",7,["4.48"],1,"gen",function(){
     var q=mcq("What is the <b>domain</b> of the function \\(y = "+u7expStr(a4,c4,"x",k4)+"\\)?",
       "\\(\\mathbb{R}\\)",
       ["\\(\\{x \\mid x > 0\\}\\)","\\(\\{x \\mid x \\ge 0\\}\\)","\\(\\{x \\mid x \\ne 0\\}\\)"],
-      "The exponent \\(x\\) can be any real number: the power is defined for positive, negative and zero inputs alike, and the shifts do not restrict the inputs. The domain is <b>all real numbers</b>.",{ask:ask});
+      "The exponent \\(x\\) can be any real number: the power is defined for positive, negative and zero inputs alike, and the shifts do not restrict the inputs. The domain is <b>all real numbers</b>.",{ask:ask,shape:"domain"});
     q.figure=functionPlotSVG(function(x){return a4*Math.pow(c4[0]/c4[1],x)+k4;},-3,3,undefined,undefined,{gx:1,gy:1,labelX:true,labelY:true,asymY:k4,showAsymptoteEquations:true}); /* domain ask: the equation is given data; the range ask below omits it */
     return q;
   }
   var q=mcq("What is the <b>range</b> of the function \\(y = "+u7expStr(a4,c4,"x",k4)+"\\)?",
     "\\(\\{y \\mid y > "+k4+"\\}\\)",
     ["\\(\\{y \\mid y \\ge "+k4+"\\}\\)","\\(\\{y \\mid y > 0\\}\\)","the set of all real numbers"],
-    "The power is always positive, and multiplying by \\("+a4+"\\) keeps it positive, so the function values are all greater than the shift \\("+k4+"\\) and can approach it as closely as we like without reaching it. The range is <b>\\(\\{y \\mid y > "+k4+"\\}\\)</b>.",{ask:ask,k:k4});
+    "The power is always positive, and multiplying by \\("+a4+"\\) keeps it positive, so the function values are all greater than the shift \\("+k4+"\\) and can approach it as closely as we like without reaching it. The range is <b>\\(\\{y \\mid y > "+k4+"\\}\\)</b>.",{ask:ask,shape:"range",k:k4});
     q.figure=functionPlotSVG(function(x){return a4*Math.pow(c4[0]/c4[1],x)+k4;},-3,3,undefined,undefined,{gx:1,gy:1,labelX:true,labelY:true,asymY:k4});
     return q;
 });
@@ -666,13 +666,13 @@ E("u7-model-from-data",7,["4.30"],2,"gen",function(){
       ans5,Math.max(0.6,ans5*0.01),
       "Compare consecutive values: each count is the previous one multiplied by \\("+fStr+"\\), so the model is \\(N(t) = "+A0+" \\left("+fStr+"\\right)^{t}\\). Then:"+
       "\\[ \\begin{aligned} N("+t5+") &= "+A0+" \\left("+fStr+"\\right)^{"+t5+"} \\\\ &= "+A0+" \\times "+fmt(Math.pow(f,t5),4)+" \\\\ &= "+fmt(ans5,2)+" \\end{aligned} \\]",
-      {ask:ask,f:f,A0:A0,t:t5});
+      {ask:ask,shape:ask,f:f,A0:A0,t:t5});
   }
   if(ask==="time"){
     var kk=pick([4,5,6]),target=Math.round(A0*Math.pow(f,kk)*100)/100;
     return numq(spec.ctx+" The counts are: "+table+" Assuming the pattern continues, after how many "+spec.tu+" will the amount reach "+fmt(target,2)+" "+spec.unit+"?",
       kk,0.1,
-      "Each value is the previous one multiplied by \\("+fStr+"\\), so the model is \\(N(t) = "+A0+" \\left("+fStr+"\\right)^{t}\\). The target satisfies \\("+fmt(target,2)+" = "+A0+" \\times \\left("+fStr+"\\right)^{"+kk+"}\\), since \\(\\left("+fStr+"\\right)^{"+kk+"} = "+fmt(Math.pow(f,kk),4)+"\\) and \\("+A0+" \\times "+fmt(Math.pow(f,kk),4)+" = "+fmt(target,2)+"\\). The amount reaches the target after <b>"+kk+" "+spec.tu+"</b>.",{ask:ask,f:f,A0:A0,k:kk});
+      "Each value is the previous one multiplied by \\("+fStr+"\\), so the model is \\(N(t) = "+A0+" \\left("+fStr+"\\right)^{t}\\). The target satisfies \\("+fmt(target,2)+" = "+A0+" \\times \\left("+fStr+"\\right)^{"+kk+"}\\), since \\(\\left("+fStr+"\\right)^{"+kk+"} = "+fmt(Math.pow(f,kk),4)+"\\) and \\("+A0+" \\times "+fmt(Math.pow(f,kk),4)+" = "+fmt(target,2)+"\\). The amount reaches the target after <b>"+kk+" "+spec.tu+"</b>.",{ask:ask,shape:ask,f:f,A0:A0,k:kk});
   }
   var corrM="\\(N(t) = "+A0+" \\left("+fStr+"\\right)^{t}\\)";
   var disM=["\\(N(t) = "+A0+" \\left("+u7rat(spec.f[1],spec.f[0])+"\\right)^{t}\\)",
@@ -680,7 +680,7 @@ E("u7-model-from-data",7,["4.30"],2,"gen",function(){
             "\\(N(t) = "+fmt(vals[1],2)+" \\left("+fStr+"\\right)^{t}\\)"];
   return mcq(spec.ctx+" The counts are: "+table+" Which function models the amount \\(N(t)\\) after \\(t\\) "+spec.tu+"?",
     corrM,disM,
-    "The starting value is \\("+A0+"\\) (at \\(t = 0\\)), and each value is the previous one multiplied by \\("+fStr+"\\): the ratios are all \\("+fStr+"\\). A constant ratio means an exponential model, <b>"+corrM+"</b>. The option with a \\(t\\) added on is linear and fits only the first step.",{ask:ask,f:f,A0:A0});
+    "The starting value is \\("+A0+"\\) (at \\(t = 0\\)), and each value is the previous one multiplied by \\("+fStr+"\\): the ratios are all \\("+fStr+"\\). A constant ratio means an exponential model, <b>"+corrM+"</b>. The option with a \\(t\\) added on is linear and fits only the first step.",{ask:ask,shape:ask,f:f,A0:A0});
 });
 
 // LEVELBASIS: u7-traits-match-cr=taught procedure, multi-step

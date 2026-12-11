@@ -107,7 +107,7 @@ E("u8-convert-form",8,["1.1","1.2"],1,"gen",function(){
       ["\\(" + e + "\\) raised to the power \\(" + b + "\\) gives \\(" + A + "\\)",
        "\\(" + b + "\\) raised to the power \\(" + A + "\\) gives \\(" + e + "\\)",
        "\\(" + A + "\\) raised to the power \\(" + b + "\\) gives \\(" + e + "\\)"],
-      sol, {mode:mode, b:b, e:e});
+      sol, {mode:mode,shape:({toExp:"to exponential form",toLog:"to logarithmic form",meaning:"meaning"})[mode], b:b, e:e});
   }
   if (mode === "toExp"){
     var dis = neg
@@ -117,7 +117,7 @@ E("u8-convert-form",8,["1.1","1.2"],1,"gen",function(){
       : ["\\(" + u8pow(e, b) + " = " + Astr + "\\)",
          "\\(" + u8pow(b, A) + " = " + e + "\\)",
          "\\(" + u8pow(A, b) + " = " + e + "\\)"];
-    return mcq("Write \\(" + logEq + "\\) in exponential form.", "\\(" + expEq + "\\)", dis, sol, {mode:mode, b:b, e:e});
+    return mcq("Write \\(" + logEq + "\\) in exponential form.", "\\(" + expEq + "\\)", dis, sol, {mode:mode,shape:({toExp:"to exponential form",toLog:"to logarithmic form",meaning:"meaning"})[mode], b:b, e:e});
   }
   var dis2 = neg
     ? ["\\(" + u8L(b, Astr) + " = " + (-e) + "\\)",
@@ -126,7 +126,7 @@ E("u8-convert-form",8,["1.1","1.2"],1,"gen",function(){
     : ["\\(" + u8L(e, Astr) + " = " + b + "\\)",
        "\\(" + u8L(b, "" + e) + " = " + A + "\\)",
        "\\(" + u8L(A, "" + b) + " = " + e + "\\)"];
-  return mcq("Write \\(" + expEq + "\\) in logarithmic form.", "\\(" + logEq + "\\)", dis2, sol, {mode:mode, b:b, e:e});
+  return mcq("Write \\(" + expEq + "\\) in logarithmic form.", "\\(" + logEq + "\\)", dis2, sol, {mode:mode,shape:({toExp:"to exponential form",toLog:"to logarithmic form",meaning:"meaning"})[mode], b:b, e:e});
 });
 
 // LEVELBASIS: u8-exact-value=direct recall
@@ -197,7 +197,7 @@ E("u8-estimate-approx",8,["1.4","1.8"],1,"gen",function(){
        seg((k + 1) + " < " + expr + " < " + (k + 2)),
        seg(expr + " = " + k)],
       "Use benchmark powers of the base: \\(" + b + "^{" + k + "} = " + lo + "\\) and \\(" + b + "^{" + (k + 1) + "} = " + hi + "\\). Since \\(" + lo + " < " + A + " < " + hi + "\\), the logarithm lies between \\(" + k + "\\) and \\(" + (k + 1) + "\\).",
-      {mode:"bracket", b:b, A:A});
+      {mode:"bracket",shape:"between integers", b:b, A:A});
   }
   var bb = pick([2,10]);
   var tab = bb === 2 ? u8LOG2S : u8LOG10S;
@@ -214,7 +214,7 @@ E("u8-estimate-approx",8,["1.4","1.8"],1,"gen",function(){
   else { target = "\\sqrt{" + m + "}"; ans = v / 2;
     why = "A square root is the power \\(\\tfrac{1}{2}\\), so by the power law the value is \\(\\tfrac{1}{2} \\times " + vStr + " = " + fmt(ans, 3) + "\\)."; }
   return numq("Given that \\(" + u8L(bb, m) + " \\approx " + vStr + "\\), determine the approximate value of \\(" + u8L(bb, target) + "\\).",
-    ans, 0.02, "Rewrite the argument using the given value. " + why, {mode:"given", bb:bb, m:m, form:form});
+    ans, 0.02, "Rewrite the argument using the given value. " + why, {mode:"given",shape:"from a given logarithm", bb:bb, m:m, form:form});
 });
 
 // LEVELBASIS: u8-laws-illustrate=direct recall
@@ -273,7 +273,7 @@ E("u8-laws-equivalent",8,["1.7"],2,"gen",function(){
        "\\(" + u8L(b, X) + " + " + u8L(b, Y) + " - " + u8L(b, Z) + "\\)",
        "\\(" + E1 + u8L(b, X) + " - " + E2 + u8L(b, Y) + " - " + E3 + u8L(b, Z) + "\\)"],
       "Apply the quotient law, then the product law, then the power law: " + steps + " The quotient contributes the subtraction, and each exponent becomes a coefficient.",
-      {mode:"expand", b:b});
+      {mode:"expand",shape:"expand", b:b});
   }
   return mcq("Which single logarithm is equivalent to " + expanded + "?",
     single,
@@ -281,7 +281,7 @@ E("u8-laws-equivalent",8,["1.7"],2,"gen",function(){
      "\\(" + u8L(b, "\\left(" + u8frac(Z + "^{" + E3 + "}", X + "^{" + E1 + "} " + Y + "^{" + E2 + "}") + "\\right)") + "\\)",
      "\\(" + u8L(b, "\\left(" + u8frac("(" + E1 + X + ")(" + E2 + Y + ")", "(" + E3 + Z + ")") + "\\right)") + "\\)"],
     "Reverse the laws: each coefficient becomes an exponent (power law), the sum becomes a product (product law), and the subtracted term goes to the denominator (quotient law): " + steps,
-    {mode:"condense", b:b});
+    {mode:"condense",shape:"condense", b:b});
 });
 
 // LEVELBASIS: u8-solve-exp-logs=taught procedure, multi-step
@@ -377,14 +377,14 @@ E("u8-log-scales",8,["4.34"],1,"gen",function(){
     return numq("An earthquake near " + place + " measured \\(" + M1 + "\\) on the Richter scale. An earlier earthquake in the same region measured \\(" + M2 + "\\). How many times as intense was the stronger earthquake?",
       Math.pow(10, d), 0.01,
       "On the Richter scale, each increase of \\(1\\) means \\(10\\) times the intensity. The magnitudes differ by \\(" + d + "\\), so the intensity ratio is \\(10^{" + d + "} = " + Math.pow(10, d) + "\\).",
-      {mode:mode, d:d});
+      {mode:mode,shape:({pdiff:"pH ratio",pinv:"pH from ratio",rdiff:"Richter ratio",rinv:"Richter difference"})[mode], d:d});
   }
   if (mode === "rinv"){
     var dd = ri(1,5), times = Math.pow(10, dd);
     return numq("One earthquake is \\(" + times + "\\) times as intense as a second earthquake. How much greater is the Richter magnitude of the stronger earthquake?",
       dd, 0.01,
       "Intensity multiplies by \\(10\\) for each step of \\(1\\) on the scale. Since \\(" + times + " = 10^{" + dd + "}\\), the magnitudes differ by \\(" + dd + "\\).",
-      {mode:mode, d:dd});
+      {mode:mode,shape:({pdiff:"pH ratio",pinv:"pH from ratio",rdiff:"Richter ratio",rinv:"Richter difference"})[mode], d:dd});
   }
   if (mode === "pdiff"){
     var p1 = ri(2,6), dp = ri(1,4), p2 = p1 + dp; if (p2 > 9) p2 = 9;
@@ -392,13 +392,13 @@ E("u8-log-scales",8,["4.34"],1,"gen",function(){
     return numq("Solution A has a pH of \\(" + p1 + "\\) and solution B has a pH of \\(" + p2 + "\\). How many times as acidic is solution A as solution B?",
       Math.pow(10, dpp), 0.01,
       "On the pH scale, a decrease of \\(1\\) means \\(10\\) times the acidity. The pH values differ by \\(" + dpp + "\\), so solution A is \\(10^{" + dpp + "} = " + Math.pow(10, dpp) + "\\) times as acidic.",
-      {mode:mode, d:dpp});
+      {mode:mode,shape:({pdiff:"pH ratio",pinv:"pH from ratio",rdiff:"Richter ratio",rinv:"Richter difference"})[mode], d:dpp});
   }
   var pA = pick([1.5,2,2.5,3,3.5,4]), dpn = ri(1,4);
   return numq("Solution A is \\(" + Math.pow(10, dpn) + "\\) times as acidic as solution B. If solution A has a pH of \\(" + pA + "\\), what is the pH of solution B?",
     pA + dpn, 0.01,
     "Being \\(" + Math.pow(10, dpn) + "\\) times as acidic means the pH is \\(" + dpn + "\\) steps lower on the scale, since each step is a factor of \\(10\\). Solution B is less acidic, so its pH is higher: \\(" + pA + " + " + dpn + " = " + (pA + dpn) + "\\).",
-    {mode:mode, d:dpn});
+    {mode:mode,shape:({pdiff:"pH ratio",pinv:"pH from ratio",rdiff:"Richter ratio",rinv:"Richter difference"})[mode], d:dpn});
 });
 
 // LEVELBASIS: u8-transformed-log=taught procedure, multi-step
@@ -477,28 +477,28 @@ E("u8-transformed-log-features",8,["4.39","4.49"],1,"gen",function(){
     var ans = h + Math.pow(b, j);
     var q=numq("What is the \\(x\\)-intercept of the graph of \\(" + fn2 + "\\)?", ans, 0.01,
       "Set \\(y = 0\\): \\[ \\begin{aligned} " + (a === -1 ? "-" : "" + a) + u8L(b, argS) + u8sgn(kk2) + " &= 0 \\\\ " + u8L(b, argS) + " &= " + j + " \\\\ " + argS + " &= " + b + "^{" + j + "} = " + fmt(Math.pow(b, j), 3) + " \\\\ x &= " + fmt(ans, 3) + " \\end{aligned} \\] The intercept is \\(x = " + fmt(ans, 3) + "\\).",
-      {ask:ask, b:b});q.figure=u8tlogFig(b,a,h,kk2, ask!=="asym" && ask!=="domain");return q;
+      {ask:ask,shape:ask, b:b});q.figure=u8tlogFig(b,a,h,kk2, ask!=="asym" && ask!=="domain");return q;
   }
   if (ask === "asym"){ q=mcq("What is the vertical asymptote of the graph of \\(" + fn + "\\)?",
     "\\(x = " + h + "\\)",
     ["\\(x = " + (-h) + "\\)", "\\(x = " + k + "\\)", "\\(y = " + k + "\\)"],
     "The logarithm is defined only when its argument is positive: \\(" + argS + " > 0\\), so \\(x > " + h + "\\). The graph approaches the line \\(x = " + h + "\\) without ever touching it.",
-    {ask:ask, b:b, h:h});q.figure=u8tlogFig(b,a,h,k, ask!=="asym" && ask!=="domain");return q; }
+    {ask:ask,shape:ask, b:b, h:h});q.figure=u8tlogFig(b,a,h,k, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "domain"){ q=mcq("What is the domain of \\(" + fn + "\\)?",
     "\\(x > " + h + "\\)",
     ["\\(x < " + h + "\\)", "\\(x > " + k + "\\)", "all real numbers"],
     "The argument of the logarithm must be positive: \\(" + argS + " > 0\\) gives \\(x > " + h + "\\).",
-    {ask:ask, b:b, h:h});q.figure=u8tlogFig(b,a,h,k, ask!=="asym" && ask!=="domain");return q; }
+    {ask:ask,shape:ask, b:b, h:h});q.figure=u8tlogFig(b,a,h,k, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "range"){ q=mcq("What is the range of \\(" + fn + "\\)?",
     "all real numbers",
     ["\\(y > " + k + "\\)", "\\(y < " + k + "\\)", "positive real numbers only"],
     "As \\(" + argS + "\\) approaches \\(0\\), the logarithm falls without bound, and as \\(" + argS + "\\) grows, it rises without bound. The vertical shift and stretch do not bound the values, so every real number occurs.",
-    {ask:ask, b:b});q.figure=u8tlogFig(b,a,h,k, ask!=="asym" && ask!=="domain");return q; }
+    {ask:ask,shape:ask, b:b});q.figure=u8tlogFig(b,a,h,k, ask!=="asym" && ask!=="domain");return q; }
   var q=mcq("The graph of \\(" + fn + "\\) is",
     a > 0 ? "increasing" : "decreasing",
     [a > 0 ? "decreasing" : "increasing", "constant", "first increasing, then decreasing"],
     (a > 0 ? "The coefficient \\(" + a + "\\) is positive and the base \\(" + b + "\\) is greater than \\(1\\), so larger inputs give larger values." : "The coefficient \\(" + a + "\\) is negative, so the base graph is reflected: larger inputs give smaller values."),
-    {ask:ask, b:b});q.figure=u8tlogFig(b,a,h,k, ask!=="asym" && ask!=="domain");return q;
+    {ask:ask,shape:ask, b:b});q.figure=u8tlogFig(b,a,h,k, ask!=="asym" && ask!=="domain");return q;
 });
 
 // LEVELBASIS: u8-model-log=taught procedure, multi-step
@@ -586,7 +586,7 @@ E("u8-inverse-graph",8,["4.37"],1,"gen",function(){
       "\\(y = x\\)",
       ["\\(y = -x\\)", "the \\(x\\)-axis", "the \\(y\\)-axis"],
       "The two functions are inverses, so each point \\((a, b)\\) on one graph corresponds to the point \\((b, a)\\) on the other. Swapping the coordinates of every point is a reflection in the line \\(y = x\\).",
-      {mode:mode, c:c});
+      {mode:mode,shape:mode, c:c});
     q.figure = u8invSVG(c); return q;
   }
   if (mode === "swap"){
@@ -596,13 +596,13 @@ E("u8-inverse-graph",8,["4.37"],1,"gen",function(){
         "its range",
         ["its domain", "its \\(x\\)-intercept", "its asymptote"],
         "Inverse functions swap domain and range: \\(y = " + u8L(c2, "x") + "\\) has domain \\(x > 0\\), and \\(y = " + c2 + "^{x}\\) has range \\(y > 0\\). The domains are different: the exponential function is defined for every real \\(x\\).",
-        {mode:mode, c:c2});if(c2<=3)q.figure=u8invSVG(c2);return q;
+        {mode:mode,shape:mode, c:c2});if(c2<=3)q.figure=u8invSVG(c2);return q;
     }
     var q=mcq("The range of \\(y = " + c2 + "^{x}\\) is the same as which feature of \\(y = " + u8L(c2, "x") + "\\)?",
       "its domain",
       ["its range", "its \\(y\\)-intercept", "its asymptote"],
       "Inverse functions swap domain and range: \\(y = " + c2 + "^{x}\\) has range \\(y > 0\\), and \\(y = " + u8L(c2, "x") + "\\) has domain \\(x > 0\\).",
-      {mode:mode, c:c2});if(c2<=3)q.figure=u8invSVG(c2);return q;
+      {mode:mode,shape:mode, c:c2});if(c2<=3)q.figure=u8invSVG(c2);return q;
   }
   if (mode === "intercepts"){
     var c3 = pick([2,3,5,10]);
@@ -612,7 +612,7 @@ E("u8-inverse-graph",8,["4.37"],1,"gen",function(){
        "Both graphs pass through the point \\((0, 0)\\)",
        "Both graphs pass through the point \\((1, 1)\\)"],
       "The logarithm is \\(0\\) when its argument is \\(1\\), so \\((1, 0)\\) is on the logarithmic graph. The exponential function has value \\(1\\) at \\(x = 0\\), so \\((0, 1)\\) is on its graph. The two points are the image of each other under the swap \\((a, b) \\to (b, a)\\).",
-      {mode:mode, c:c3});
+      {mode:mode,shape:mode, c:c3});
   }
   var c4, p;
   if (mode === "exp2log"){
@@ -627,7 +627,7 @@ E("u8-inverse-graph",8,["4.37"],1,"gen",function(){
        "\\(\\left(" + vs + ", " + (-p) + "\\right)\\)",
        "\\(\\left(" + (-p) + ", " + vs + "\\right)\\)"],
       "Inverse functions swap coordinates: the point \\(\\left(" + p + ", " + vs + "\\right)\\) on \\(y = " + c4 + "^{x}\\) corresponds to \\(\\left(" + vs + ", " + p + "\\right)\\) on \\(y = " + u8L(c4, "x") + "\\), since \\(" + u8L(c4, vs) + " = " + p + "\\).",
-      {mode:mode, c:c4, p:p});if(c4<=3)q.figure=u8invSVG(c4);return q;
+      {mode:mode,shape:mode, c:c4, p:p});if(c4<=3)q.figure=u8invSVG(c4);return q;
   }
   c4 = pick([2,3,5,10]);
   var ps2 = c4 === 2 ? [-3,-2,-1,1,2,3] : (c4 === 3 ? [-2,-1,1,2,3] : (c4 === 5 ? [-1,1,2] : [-2,-1,1,2,3]));
@@ -640,7 +640,7 @@ E("u8-inverse-graph",8,["4.37"],1,"gen",function(){
      "\\(\\left(" + (-p) + ", " + vs2 + "\\right)\\)",
      "\\(\\left(" + vs2 + ", " + (-p) + "\\right)\\)"],
     "Inverse functions swap coordinates: the point \\(\\left(" + vs2 + ", " + p + "\\right)\\) on \\(y = " + u8L(c4, "x") + "\\) corresponds to \\(\\left(" + p + ", " + vs2 + "\\right)\\) on \\(y = " + c4 + "^{x}\\), since \\(" + c4 + "^{" + p + "} = " + vs2 + "\\).",
-    {mode:mode, c:c4, p:p});if(c4<=3)q.figure=u8invSVG(c4);return q;
+    {mode:mode,shape:mode, c:c4, p:p});if(c4<=3)q.figure=u8invSVG(c4);return q;
 });
 
 // LEVELBASIS: u8-laws-error=taught procedure, multi-step

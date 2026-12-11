@@ -809,7 +809,7 @@ E("u6-exact-values", 6, ["7.45"], 2, "gen", function () {
       return mcq("Determine the exact value of \\(" + expr + "\\).",
         key, dis,
         "Use the " + (sgn > 0 ? "sum" : "difference") + " identity for tangent: \\[ \\begin{aligned} " + tanF + " \\\\ &= \\frac{" + u6TANSC[A] + (sgn > 0 ? " + " : " - ") + "(" + u6TANSC[B] + ")}{1 " + (sgn > 0 ? "-" : "+") + " \\left(" + u6TANSC[A] + "\\right)\\left(" + u6TANSC[B] + "\\right)} \\end{aligned} \\] Rationalizing the denominator gives <b>" + key + "</b>.",
-        { mode: "sum", T: T, kind: kind, keyVal: Math.tan(T * Math.PI / 180) });
+        { mode: "sum",shape:"sum and difference", T: T, kind: kind, keyVal: Math.tan(T * Math.PI / 180) });
     }
     var SA = u6sp.apply(null, u6SC[A].s), CA = u6sp.apply(null, u6SC[A].c);
     var SB = u6sp.apply(null, u6SC[B].s), CB = u6sp.apply(null, u6SC[B].c);
@@ -836,7 +836,7 @@ E("u6-exact-values", 6, ["7.45"], 2, "gen", function () {
     return mcq("Determine the exact value of \\(" + expr + "\\).",
       key, dis,
       "Use the " + (sgn > 0 ? "sum" : "difference") + " identity: \\[ \\begin{aligned} " + formF + " \\\\ &= " + midStr + " \\\\ &= " + keyS + " \\end{aligned} \\] The exact value is <b>" + key + "</b>.",
-      { mode: "sum", T: T, kind: kind, keyVal: keyVal });
+      { mode: "sum",shape:"sum and difference", T: T, kind: kind, keyVal: keyVal });
   }
   var TR = pick([[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25]]);
   var p = TR[0], q = TR[1], r = TR[2];
@@ -866,7 +866,7 @@ E("u6-exact-values", 6, ["7.45"], 2, "gen", function () {
   return mcq("Given \\(" + givenStr + "\\), where \\(" + v + "\\) is in Quadrant " + Q + ", determine the exact value of \\(" + askStr + "\\).",
     key, dis,
     "Quadrant " + Q + " fixes the sign of the other ratio: \\(" + otherStr + "\\) (a " + p + "-" + q + "-" + r + " triangle). Then \\[ \\begin{aligned} " + step + " \\end{aligned} \\] The exact value is <b>" + key + "</b>.",
-    { mode: "dbl", sN: sN, cN: cN, r: r, ask: ask, keyVal: keyVal });
+    { mode: "dbl",shape:"double angle", sN: sN, cN: cN, r: r, ask: ask, keyVal: keyVal });
 });
 
 /* ---- 7.37: identify the error in a worked solution ---- */

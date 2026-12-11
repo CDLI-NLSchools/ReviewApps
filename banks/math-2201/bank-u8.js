@@ -327,7 +327,7 @@ E("u2-params-characteristics",2,["4.10"],1,"gen",function(){
     pool.forEach(function(d){if(d!==c&&ds.indexOf(d)<0)ds.push(d);});
     var off=4;while(ds.length<3){var cand=c+off;if(cand!==c&&ds.indexOf(cand)<0)ds.push(cand);off=off>0?-off-1:-off+1;}
     var q=mcq("For "+eq+", what is the y-intercept of the graph?","\\("+c+"\\)",ds.slice(0,3).map(function(d){return "\\("+d+"\\)";}),
-      "The y-intercept is the constant term, \\(c = "+c+"\\): it is where \\(x = 0\\), so \\(y = "+c+"\\)"+".",{mode:mode,a:a,b:b,c:c});
+      "The y-intercept is the constant term, \\(c = "+c+"\\): it is where \\(x = 0\\), so \\(y = "+c+"\\)"+".",{mode:mode,shape:["y-intercept","describe the graph","axis of symmetry"][mode],a:a,b:b,c:c});
     q.figure=parabolaSVG(a,b,c,{});
     return q;
   }
@@ -336,7 +336,7 @@ E("u2-params-characteristics",2,["4.10"],1,"gen",function(){
     var good=up?"Opens upward; the vertex is a minimum":"Opens downward; the vertex is a maximum";
     var all=["Opens upward; the vertex is a minimum","Opens upward; the vertex is a maximum","Opens downward; the vertex is a minimum","Opens downward; the vertex is a maximum"];
     var q=mcq("For "+eq+", which statement describes the graph?",good,all.filter(function(x){return x!==good;}),
-      "The sign of \\(a\\) decides the opening: \\(a = "+a+"\\)"+(up?" is positive, so the parabola opens upward and its vertex is the lowest point — a minimum.":" is negative, so the parabola opens downward and its vertex is the highest point — a maximum."),{mode:mode,a:a,b:b,c:c});
+      "The sign of \\(a\\) decides the opening: \\(a = "+a+"\\)"+(up?" is positive, so the parabola opens upward and its vertex is the lowest point — a minimum.":" is negative, so the parabola opens downward and its vertex is the highest point — a maximum."),{mode:mode,shape:["y-intercept","describe the graph","axis of symmetry"][mode],a:a,b:b,c:c});
     q.figure=parabolaSVG(a,b,c,{});
     return q;
   }
@@ -345,7 +345,7 @@ E("u2-params-characteristics",2,["4.10"],1,"gen",function(){
   var ans=-k,pool2=[k,-2*k,b,-b,2*k],ds2=[];
   pool2.forEach(function(d){if(d!==ans&&ds2.indexOf(d)<0)ds2.push(d);});
   var q=mcq("For "+eq+", what is the axis of symmetry?","\\(x = "+ans+"\\)",ds2.slice(0,3).map(function(d){return "\\(x = "+d+"\\)";}),
-    "The axis of symmetry is \\(x = \\frac{-b}{2a} = \\frac{-("+b+")}{"+(2*a)+"} = "+ans+"\\)"+".",{mode:mode,a:a,b:b,c:c,k:k});
+    "The axis of symmetry is \\(x = \\frac{-b}{2a} = \\frac{-("+b+")}{"+(2*a)+"} = "+ans+"\\)"+".",{mode:mode,shape:["y-intercept","describe the graph","axis of symmetry"][mode],a:a,b:b,c:c,k:k});
   q.figure=parabolaSVG(a,b,c,{});
   return q;
 });
@@ -554,7 +554,7 @@ E("u8-pk-polygon-sum", 8, ["5.5"], 2, "gen", function () {
     var q1 = numq("What is the sum of the interior angles of a " + names[n] + ", in degrees?",
       sum, 0.011,
       "A polygon with n sides splits into n - 2 triangles from one vertex, and each triangle contributes 180 degrees. For a " + names[n] + ", n = " + n + ", so the sum is (" + n + " - 2) x 180 = <b>" + sum + " degrees</b>.",
-      { mode: "pk-polygon-sum", n: n });
+      { mode: "pk-polygon-sum",shape:"angle sum", n: n });
     q1.figure = polySVG(n, false);
     return q1;
   }
@@ -562,7 +562,7 @@ E("u8-pk-polygon-sum", 8, ["5.5"], 2, "gen", function () {
   var q2 = numq("A regular " + names[n2] + " has all interior angles equal. What is the measure of one interior angle, in degrees?",
     one, 0.011,
     "The interior angles of a " + names[n2] + " sum to (" + n2 + " - 2) x 180 = " + ((n2 - 2) * 180) + " degrees. A regular polygon shares this sum equally among its " + n2 + " angles, so one angle is " + ((n2 - 2) * 180) + " / " + n2 + " = <b>" + one + " degrees</b>.",
-    { mode: "pk-polygon-one", n: n2 });
+    { mode: "pk-polygon-one",shape:"one interior angle", n: n2 });
   q2.figure = polySVG(n2, true);
   return q2;
 });

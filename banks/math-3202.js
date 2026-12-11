@@ -848,7 +848,7 @@ E("u1-mixed-wide", 1, ["3.9","3.7","3.5"], 2, "gen", function(){
     var _bo0=balOpts(O1(ans,"Yes: the true value can sit half a smallest unit "+(askMax?"above":"below")+" the reading."), [O1(askMax?R-half:R+half,"That is the opposite end of the interval."),
        O1(askMax?R+S:R-S,"That uses a full smallest unit instead of half of one."),
        O1(R,"That ignores the uncertainty in the reading.")]); return mcq("A measurement is recorded as "+u1Fmt(R)+" units using an instrument whose smallest unit is "+u1Fmt(S)+" units. What is the "+(askMax?"largest":"smallest")+" value, in units, the true measurement could be?", _bo0[0], _bo0[1],
-      "\\[ \\begin{aligned} \\text{Uncertainty} &= \\frac{"+u1Fmt(S)+"}{2} = "+u1Fmt(half)+" \\\\ \\text{"+(askMax?"Largest":"Smallest")+"} &= "+u1Fmt(R)+" "+(askMax?"+":"-")+" "+u1Fmt(half)+" = "+u1Fmt(ans)+" \\end{aligned} \\] The answer is <b>"+u1Fmt(ans)+" units</b>.", {mode:1,R:R,S:S});
+      "\\[ \\begin{aligned} \\text{Uncertainty} &= \\frac{"+u1Fmt(S)+"}{2} = "+u1Fmt(half)+" \\\\ \\text{"+(askMax?"Largest":"Smallest")+"} &= "+u1Fmt(R)+" "+(askMax?"+":"-")+" "+u1Fmt(half)+" = "+u1Fmt(ans)+" \\end{aligned} \\] The answer is <b>"+u1Fmt(ans)+" units</b>.", {mode:1, shape:"mode-"+(1),R:R,S:S});
   }
   if(mode===2){
     var N=pick([40,60,80,120,160,200,250,400]); var p=pick([1,2,3,4,5,8,10]); var tol=N*p/100;
@@ -857,7 +857,7 @@ E("u1-mixed-wide", 1, ["3.9","3.7","3.5"], 2, "gen", function(){
     var _bo1=balOpts(O2(ans2,"Yes: the tolerance amount is "+u1Fmt(tol)+" units."), [O2(askMax2?N-tol:N+tol,"That is the opposite end of the range."),
        O2(askMax2?N+p:N-p,"That treats the percent as a number of units."),
        O2(N,"That is the nominal value with no tolerance applied.")]); return mcq("A part is specified as "+u1Fmt(N)+" units with a tolerance of "+u1Fmt(p)+"%. What is the "+(askMax2?"maximum":"minimum")+" acceptable value, in units?", _bo1[0], _bo1[1],
-      "\\[ \\begin{aligned} \\text{Tolerance} &= "+u1Fmt(p)+"\\% \\text{ of } "+u1Fmt(N)+" = "+u1Fmt(tol)+" \\\\ \\text{"+(askMax2?"Maximum":"Minimum")+"} &= "+u1Fmt(N)+" "+(askMax2?"+":"-")+" "+u1Fmt(tol)+" = "+u1Fmt(ans2)+" \\end{aligned} \\] The answer is <b>"+u1Fmt(ans2)+" units</b>.", {mode:2,N:N,p:p});
+      "\\[ \\begin{aligned} \\text{Tolerance} &= "+u1Fmt(p)+"\\% \\text{ of } "+u1Fmt(N)+" = "+u1Fmt(tol)+" \\\\ \\text{"+(askMax2?"Maximum":"Minimum")+"} &= "+u1Fmt(N)+" "+(askMax2?"+":"-")+" "+u1Fmt(tol)+" = "+u1Fmt(ans2)+" \\end{aligned} \\] The answer is <b>"+u1Fmt(ans2)+" units</b>.", {mode:2, shape:"mode-"+(2),N:N,p:p});
   }
   if(mode===3){
     var T=pick([15,25,35,45,55,75,90]); var eA=pick([0.2,0.4,0.6,1,1.4]); var eB=pick([0.3,0.5,0.9,1.2,1.8,2.4]);
@@ -867,7 +867,7 @@ E("u1-mixed-wide", 1, ["3.9","3.7","3.5"], 2, "gen", function(){
     var _bo2=balOpts({t:(aWins?"P is more accurate, with an error of "+u1Fmt(eA)+" units.":"Q is more accurate, with an error of "+u1Fmt(eB)+" units."), fb:"Yes: compare each error with the true value."}, [{t:(aWins?"Q is more accurate, with an error of "+u1Fmt(eB)+" units.":"P is more accurate, with an error of "+u1Fmt(eA)+" units."), fb:"That instrument has the larger error."},
        {t:"Both are equally accurate.", fb:"The errors are "+u1Fmt(eA)+" and "+u1Fmt(eB)+" units, which differ."},
        {t:"P is more precise, so it must be more accurate.", fb:"Precision is about repeated readings agreeing; only one reading from each is given here."}]); return mcq("The true value of a quantity is "+u1Fmt(T)+" units. Instrument P reads "+u1Fmt(rA)+" units and instrument Q reads "+u1Fmt(rB)+" units. Which statement is correct?", _bo2[0], _bo2[1],
-      "\\[ \\begin{aligned} \\text{Error P} &= |"+u1Fmt(rA)+" - "+u1Fmt(T)+"| = "+u1Fmt(eA)+" \\\\ \\text{Error Q} &= |"+u1Fmt(rB)+" - "+u1Fmt(T)+"| = "+u1Fmt(eB)+" \\end{aligned} \\] The smaller error wins. The answer is <b>"+(aWins?"P":"Q")+" is more accurate</b>.", {mode:3,T:T});
+      "\\[ \\begin{aligned} \\text{Error P} &= |"+u1Fmt(rA)+" - "+u1Fmt(T)+"| = "+u1Fmt(eA)+" \\\\ \\text{Error Q} &= |"+u1Fmt(rB)+" - "+u1Fmt(T)+"| = "+u1Fmt(eB)+" \\end{aligned} \\] The smaller error wins. The answer is <b>"+(aWins?"P":"Q")+" is more accurate</b>.", {mode:3, shape:"mode-"+(3),T:T});
   }
   var N4=pick([30,45,60,90,120,150]); var T4=pick([0.5,1,1.5,2,3]); var lo=N4-T4, hi=N4+T4;
   var test=pick([lo-1, lo, (lo+hi)/2, hi, hi+1, hi+2]);
@@ -875,7 +875,7 @@ E("u1-mixed-wide", 1, ["3.9","3.7","3.5"], 2, "gen", function(){
   var _bo3=balOpts({t:inside?"Yes, it is inside the acceptable range.":"No, it is outside the acceptable range.", fb:inside?"Yes: "+u1Fmt(test)+" lies between "+u1Fmt(lo)+" and "+u1Fmt(hi)+".":"Correct: "+u1Fmt(test)+" lies outside "+u1Fmt(lo)+" to "+u1Fmt(hi)+"."}, [{t:inside?"No, it is outside the acceptable range.":"Yes, it is inside the acceptable range.", fb:"Compare the measurement with both ends of the range: "+u1Fmt(lo)+" to "+u1Fmt(hi)+"."},
      {t:"Yes, every measurement passes.", fb:"Measurements outside the tolerance range fail inspection."},
      {t:"No, only the exact nominal value passes.", fb:"The tolerance allows a range around the nominal value, not just the nominal value itself."}]); return mcq("A component must measure between "+u1Fmt(lo)+" units and "+u1Fmt(hi)+" units, inclusive, to pass inspection (nominal "+u1Fmt(N4)+", tolerance plus or minus "+u1Fmt(T4)+"). A component measures "+u1Fmt(test)+" units. Does it pass?", _bo3[0], _bo3[1],
-    "The acceptable range runs from "+u1Fmt(N4)+" minus "+u1Fmt(T4)+" to "+u1Fmt(N4)+" plus "+u1Fmt(T4)+", that is "+u1Fmt(lo)+" to "+u1Fmt(hi)+". The measurement "+u1Fmt(test)+" is "+(inside?"inside":"outside")+" that range. The answer is <b>"+(inside?"yes, it passes":"no, it fails")+"</b>.", {mode:4,N:N4,T:T4,test:test});
+    "The acceptable range runs from "+u1Fmt(N4)+" minus "+u1Fmt(T4)+" to "+u1Fmt(N4)+" plus "+u1Fmt(T4)+", that is "+u1Fmt(lo)+" to "+u1Fmt(hi)+". The measurement "+u1Fmt(test)+" is "+(inside?"inside":"outside")+" that range. The answer is <b>"+(inside?"yes, it passes":"no, it fails")+"</b>.", {mode:4, shape:"mode-"+(4),N:N4,T:T4,test:test});
 }, ["Sort out which idea the question is using: uncertainty, tolerance, or error from a true value.", "Start by writing down the key given value and what must be found from it."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught precision and accuracy classification: two taught checks (spread, centre) select one of the four named forms the stem itself supplies.
@@ -1216,7 +1216,7 @@ E("u2-linear-characteristics", 2, ["2.1"], 1, "gen", function(){
        {t:"The graph is a straight line, but the steps in \\(y\\) double each time \\(x\\) increases by 1.", fb:"On a straight line the steps stay equal: they do not double."},
        {t:"The points jump randomly from place to place with no pattern in the steps at all.", fb:"The points lie on a straight line with a regular step pattern."}],
       "A linear relation graphs as a straight line. Here each increase of 1 in \\(x\\) changes \\(y\\) by "+m+" every time. The answer is <b>the graph is a straight line with equal steps in \\(y\\)</b>.",
-      {mode:1,m:m,b:b});
+      {mode:1, shape:"mode-"+(1),m:m,b:b});
     q.figure=u2GridFig(5,yMax,pts,[0,b,4,4*m+b],null,scC.xl,scC.yl);
     return q;
   }
@@ -1229,7 +1229,7 @@ E("u2-linear-characteristics", 2, ["2.1"], 1, "gen", function(){
        {t:"The values of \\(y\\) are all the same at every step of the table.", fb:"The \\(y\\) values increase by "+m2+" each step."},
        {t:"There is no pattern connecting \\(x\\) and \\(y\\) anywhere in the table.", fb:"There is a clear pattern: add "+m2+" to \\(y\\) at each step."}],
       "\\[ \\begin{aligned} \\text{First differences} &= "+m2+",\\ "+m2+",\\ "+m2+",\\ "+m2+" \\end{aligned} \\] Constant first differences mean the relation is linear. The answer is <b>the first differences are constant at "+m2+"</b>.",
-      {mode:2,m:m2,b:b2});
+      {mode:2, shape:"mode-"+(2),m:m2,b:b2});
     q2.figure=u2TableFig(rows);
     return q2;
   }
@@ -1242,7 +1242,7 @@ E("u2-linear-characteristics", 2, ["2.1"], 1, "gen", function(){
      {t:"Each term adds a larger amount than the term before it, every time.", fb:"The added amount stays at "+d+" each time."},
      {t:"The terms increase and then decrease in a repeating cycle.", fb:"The terms increase steadily by "+d+"."}],
     "The gaps are "+seq[1]+" minus "+seq[0]+", "+seq[2]+" minus "+seq[1]+", and so on: each gap is "+d+". The answer is <b>each term adds the same amount, "+d+"</b>.",
-    {mode:3,a:a,d:d});
+    {mode:3, shape:"mode-"+(3),a:a,d:d});
 }, ["Look for what stays the same: the straightness of the graph, the first differences, or the gap between terms.", "Start by checking how the values change from one step to the next."]);
 
 E("u2-sort-one", 2, ["2.2"], 1, "gen", function(){
@@ -1265,7 +1265,7 @@ E("u2-sort-one", 2, ["2.2"], 1, "gen", function(){
     var a=pick([2,3,4,5,6,7,8,9,11,13,15,20]); var seq, key, sol;
     if(linear){ var d=pick([2,3,4,5,6,7,9]); seq=[0,1,2,3].map(function(i){return a+i*d;}); key="linConst"; sol="The gaps between terms are all equal, so the change is constant and the pattern is linear. The answer is <b>linear, because the change is constant</b>."; }
     else { var nk=ri(1,2); if(nk===1){ var r=pick([2,3]); seq=[0,1,2,3].map(function(i){return a*Math.pow(r,i);}); } else { seq=[0,1,2,3].map(function(i){return a+i*i;}); } key="nonGrow"; sol="The gaps between terms grow as the terms grow, so the change is not constant and the pattern is nonlinear. The answer is <b>nonlinear, because the change keeps growing</b>."; }
-    return build("Sort this number pattern: "+seq.join(", ")+", ... Which sorting is correct?", key, sol, {mode:1,linear:linear?1:0}, null);
+    return build("Sort this number pattern: "+seq.join(", ")+", ... Which sorting is correct?", key, sol, {mode:1, shape:"mode-"+(1),linear:linear?1:0}, null);
   }
   if(mode===2){
     var lin2=Math.random()<0.5; var m=pick([2,3,4,5]); var b=pick([1,3,4,6,9]);
@@ -1274,7 +1274,7 @@ E("u2-sort-one", 2, ["2.2"], 1, "gen", function(){
     var fig=u2TableFig(rows);
     var key2=lin2?"linConst":"nonGrow";
     var sol2=lin2?"The first differences of the \\(y\\) values are constant, so the table shows a linear relation. The answer is <b>linear, because the change is constant</b>.":"The first differences of the \\(y\\) values grow from step to step, so the table shows a nonlinear relation. The answer is <b>nonlinear, because the change keeps growing</b>.";
-    return build("Sort the relation shown in the table of values. Which sorting is correct?", key2, sol2, {mode:2,linear:lin2?1:0}, fig);
+    return build("Sort the relation shown in the table of values. Which sorting is correct?", key2, sol2, {mode:2, shape:"mode-"+(2),linear:lin2?1:0}, fig);
   }
   var lin3=Math.random()<0.5;
   var pts=[], curve=null, line=null, yMax3=10;
@@ -1292,7 +1292,7 @@ E("u2-sort-one", 2, ["2.2"], 1, "gen", function(){
   var opts3=combosG.filter(function(c){return c.key!==key3;}).map(function(c){return {t:c.t, fb:"That pairing does not fit the graph shown: check the shape first, then the label."};});
   var q3=mcq("Sort the relation shown in the graph. Which sorting is correct?", {t:correct3.t, fb:"Yes: the shape and the label match."}, opts3,
     lin3?"The plotted points lie on a straight line, which is the graph of a linear relation. The answer is <b>linear, because the graph is a straight line</b>.":"The plotted points follow a curve that gets steeper, which is a nonlinear relation. The answer is <b>nonlinear, because the graph curves</b>.",
-    {mode:3,linear:lin3?1:0});
+    {mode:3, shape:"mode-"+(3),linear:lin3?1:0});
   q3.figure=fig3;
   return q3;
 }, ["Sort by the change pattern or the shape, not by whether the values get bigger.", "Start by finding how the values change from step to step, or whether the graph is straight."]);
@@ -1583,7 +1583,7 @@ E("u2-wide-mixed", 2, ["2.8","2.7","2.4"], 2, "gen", function(){
     pool1.forEach(function(c){ var s=u2EqTex(c.mm,c.bb); if(opts.length<3&&!seen1[s]){ seen1[s]=1; opts.push(OE(c.mm,c.bb,c.fb)); } });
     var q=mcq("The graph shows a linear relation. Which equation describes it?",
       OE(m,b,"Yes: the line meets the vertical axis at "+b+" and rises "+m+" per step."), opts,
-      "The intercept is "+b+" and the slope is rise over run, which is "+m+". \\[ "+u2EqTex(m,b)+" \\] The answer is <b>\\("+u2EqTex(m,b)+"\\)</b>.", {mode:1,m:m,b:b});
+      "The intercept is "+b+" and the slope is rise over run, which is "+m+". \\[ "+u2EqTex(m,b)+" \\] The answer is <b>\\("+u2EqTex(m,b)+"\\)</b>.", {mode:1, shape:"mode-"+(1),m:m,b:b});
     q.figure=u2GridFig(5,4*m+b+1,pts,[0,b,4,4*m+b],null,"x","y");
     return q;
   }
@@ -1601,7 +1601,7 @@ E("u2-wide-mixed", 2, ["2.8","2.7","2.4"], 2, "gen", function(){
     pool2.forEach(function(c){ var s=u2EqTex(c.mm,c.bb); if(opts2.length<3&&!seen2[s]){ seen2[s]=1; opts2.push({t:"\\("+s+"\\)", fb:c.fb}); } });
     var q2=mcq("The table of values shows a linear relation. Which equation describes it?",
       {t:"\\("+u2EqTex(m2,b2)+"\\)", fb:"Yes: the value at \\(x = 0\\) is the intercept and the first differences give the slope."}, opts2,
-      "At \\(x = 0\\), \\(y = "+b2+"\\), so the intercept is "+b2+". The first differences are "+m2+", so the slope is "+m2+". \\[ "+u2EqTex(m2,b2)+" \\] The answer is <b>\\("+u2EqTex(m2,b2)+"\\)</b>.", {mode:2,m:m2,b:b2});
+      "At \\(x = 0\\), \\(y = "+b2+"\\), so the intercept is "+b2+". The first differences are "+m2+", so the slope is "+m2+". \\[ "+u2EqTex(m2,b2)+" \\] The answer is <b>\\("+u2EqTex(m2,b2)+"\\)</b>.", {mode:2, shape:"mode-"+(2),m:m2,b:b2});
     q2.figure=u2TableFig(rows);
     return q2;
   }
@@ -1620,7 +1620,7 @@ E("u2-wide-mixed", 2, ["2.8","2.7","2.4"], 2, "gen", function(){
     return mcq("A service charges according to \\(C = "+M+"h + "+B+"\\), where \\(h\\) is hours. What is the cost for "+x3+" hours?",
       O3(ans,"Yes: substitute and follow the order of operations."),
       opts3,
-      "\\[ \\begin{aligned} C &= "+M+"("+x3+") + "+B+" \\\\ &= "+(M*x3)+" + "+B+" \\\\ &= "+ans+" \\end{aligned} \\] The answer is <b>"+ans+"</b>.", {mode:3,M:M,B:B,x:x3});
+      "\\[ \\begin{aligned} C &= "+M+"("+x3+") + "+B+" \\\\ &= "+(M*x3)+" + "+B+" \\\\ &= "+ans+" \\end{aligned} \\] The answer is <b>"+ans+"</b>.", {mode:3, shape:"mode-"+(3),M:M,B:B,x:x3});
   }
   var M4=pick([7,9,13,16,24]); var B4=pick([12,18,24,36,48]); var x4=pick([3,4,5,6,8]); var out4=M4*x4+B4;
   function O4(v,fb){ return {t:String(v), fb:fb}; }
@@ -1636,7 +1636,7 @@ E("u2-wide-mixed", 2, ["2.8","2.7","2.4"], 2, "gen", function(){
   return mcq("A club's total cost is \\(C = "+M4+"n + "+B4+"\\), where \\(n\\) is the number of members on a trip. The total cost is "+out4+". How many members went?",
     O4(x4,"Yes: subtract the fixed amount, then divide by the per-member rate."),
     opts4,
-    "\\[ \\begin{aligned} "+out4+" &= "+M4+"n + "+B4+" \\\\ n &= \\frac{"+out4+" - "+B4+"}{"+M4+"} = \\frac{"+(out4-B4)+"}{"+M4+"} = "+x4+" \\end{aligned} \\] The answer is <b>"+x4+"</b>.", {mode:4,M:M4,B:B4,x:x4});
+    "\\[ \\begin{aligned} "+out4+" &= "+M4+"n + "+B4+" \\\\ n &= \\frac{"+out4+" - "+B4+"}{"+M4+"} = \\frac{"+(out4-B4)+"}{"+M4+"} = "+x4+" \\end{aligned} \\] The answer is <b>"+x4+"</b>.", {mode:4, shape:"mode-"+(4),M:M4,B:B4,x:x4});
 }, ["Decide first whether the question gives a graph, a table, an output or an input.", "Start by pulling out the slope and the starting value, or the given value to substitute."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 1. The stem hands over the exact form, pattern included; the student slots in the rate and the fee. One cued application finishes the question.
@@ -2140,7 +2140,7 @@ E("u3-context-match-gen", 3, ["6.13"], 2, "gen", function(){
   var q=mcq("The graph shows a quantity changing over time. Which context matches the shape of the graph?",
     {t:correctTxt, fb:"Yes: "+sh.why+", which matches that story."}, opts,
     "Describe the shape first: "+sh.why+". The context whose story follows that shape is the match. The answer is <b>"+correctTxt+"</b>.",
-    {shape:si, scale:scale});
+    {shape:"ctx-"+si, scale:scale});
   q.figure=u3Plot(pts,6,yMax,"Time","Amount",true);
   return q;
 }, ["Match the story to the shape, section by section.", "Start by saying whether the graph rises, levels off or falls in each part."]);
@@ -2687,7 +2687,7 @@ E("u4-error-median-mode", 4, ["6.3","6.1"], 2, "gen", function(){
     var opts=u4NumDist(med,cands,1);
     var _bo0=balOpts({t:fmt(med), fb:"Yes: ordered, the values are "+s.join(", ")+", and the middle one is "+fmt(med)+"."}, opts); return mcq("Data: "+vals.join(", ")+". A student takes the middle value of the list as written, "+unsortedMid+", and calls it the median. What is the correct median?", _bo0[0], _bo0[1],
       "Order first: "+s.join(", ")+". The middle ordered value is the median. The answer is <b>"+fmt(med)+"</b>.",
-      {vals:vals, med:med});
+      {vals:vals, med:med, shape:"median-error"});
   }
   var modeV=ri(2,10), vals=[modeV,modeV,modeV], g2=0;
   while(vals.length<8 && g2++<300){ var v=ri(1,14); var cnt=vals.filter(function(x){return x===v;}).length; if(v!==modeV && cnt<2) vals.push(v); }
@@ -2700,7 +2700,7 @@ E("u4-error-median-mode", 4, ["6.3","6.1"], 2, "gen", function(){
   var opts2=u4NumDist(modeV,cands2,1);
   var _bo1=balOpts({t:String(modeV), fb:"Yes: "+modeV+" occurs 3 times, more than any other value."}, opts2); return mcq("Data: "+vals.join(", ")+". A student says the mode is "+big+", the largest value. What is the correct mode?", _bo1[0], _bo1[1],
     "Count frequencies: \\("+modeV+"\\) occurs 3 times, more often than any other value, including the largest value. The mode is <b>"+modeV+"</b>.",
-    {vals:vals, mode:modeV});
+    {vals:vals, mode:modeV, shape:"mode-error"});
 }, ["Name the error in the shown method, then apply the correct method.", "Start by recalling what the measure in the question is defined to be."]);
 
 E("u4-advantages-weighting", 4, ["6.4","6.5"], 2, "var", varset([
@@ -2894,7 +2894,7 @@ E("u4-measure-advanced", 4, ["6.1","6.8","6.6"], 2, "gen", function(){
     var opts=u4NumDist(miss,cands,2);
     var _bo0=balOpts({t:String(miss), fb:"Yes: the mean fixes the total at "+fmt(total)+", and subtracting the known values leaves "+miss+"."}, opts); return mcq("A data set of "+n+" values has a mean of "+fmt(meanV)+". The known values are "+known.join(", ")+". What is the missing value?", _bo0[0], _bo0[1],
       "The mean fixes the total. \\[ \\begin{aligned} \\text{Total} &= "+n+" \\times "+fmt(meanV)+" = "+fmt(total)+" \\\\ \\text{Missing} &= "+fmt(total)+" - "+u4Sum(known)+" \\\\ &= "+miss+" \\end{aligned} \\] The answer is <b>"+miss+"</b>.",
-      {mode:mode, known:known});
+      {mode:mode, shape:"mode-"+(mode), known:known});
   }
   if(mode==="combined"){
     var n1=pick([4,5,6]), n2=pick([4,5,6]), m1=ri(55,85), m2=m1+pick([-18,-12,-9,9,12,18]);
@@ -2906,7 +2906,7 @@ E("u4-measure-advanced", 4, ["6.1","6.8","6.6"], 2, "gen", function(){
     var opts=u4NumDist(ans,cands,1);
     var _bo1=balOpts({t:fmt(ans), fb:"Yes: weight each mean by its group size, add the totals, and divide by "+(n1+n2)+"."}, opts); return mcq("One group of "+n1+" students has a mean score of "+m1+". Another group of "+n2+" students has a mean score of "+m2+". What is the mean score of all "+(n1+n2)+" students combined?", _bo1[0], _bo1[1],
       "Recover each group total, then combine. \\[ \\begin{aligned} \\text{Combined mean} &= \\frac{"+n1+" \\times "+m1+" + "+n2+" \\times "+m2+"}{"+(n1+n2)+"} \\\\ &= "+fmt(ans)+" \\end{aligned} \\] The answer is <b>"+fmt(ans)+"</b>.",
-      {mode:mode, n1:n1, n2:n2});
+      {mode:mode, shape:"mode-"+(mode), n1:n1, n2:n2});
   }
   if(mode==="trim2"){
     var vals=[], i2; for(i2=0;i2<10;i2++) vals.push(ri(20,96));
@@ -2918,7 +2918,7 @@ E("u4-measure-advanced", 4, ["6.1","6.8","6.6"], 2, "gen", function(){
     var opts=u4NumDist(ans,cands,1);
     var _bo2=balOpts({t:fmt(ans), fb:"Yes: after dropping "+s[0]+", "+s[1]+", "+s[8]+" and "+s[9]+", the six remaining values total "+u4Sum(rest)+"."}, opts); return mcq("Data: "+vals.join(", ")+". A trimmed mean drops the two lowest and two highest values. What is the trimmed mean?", _bo2[0], _bo2[1],
       "Order and trim: drop "+s[0]+", "+s[1]+", "+s[8]+", "+s[9]+". \\[ \\begin{aligned} \\text{Trimmed mean} &= \\frac{"+u4Sum(rest)+"}{6} \\\\ &= "+fmt(ans)+" \\end{aligned} \\] The answer is <b>"+fmt(ans)+"</b>.",
-      {mode:mode, vals:vals});
+      {mode:mode, shape:"mode-"+(mode), vals:vals});
   }
   var base=ri(22,34), cluster=[], j;
   for(j=0;j<7;j++) cluster.push(base+ri(-4,5));
@@ -2931,7 +2931,7 @@ E("u4-measure-advanced", 4, ["6.1","6.8","6.6"], 2, "gen", function(){
   var opts=u4NumDist(medAfter,cands,1);
   var _bo3=balOpts({t:fmt(medAfter), fb:"Yes: the remaining values in order are "+u4Sorted(cluster).join(", ")+", with middle value "+fmt(medAfter)+"."}, opts); return mcq("Data: "+all.join(", ")+". The value "+out+" is an outlier and is removed. What is the median of the remaining data?", _bo3[0], _bo3[1],
     "Remove \\("+out+"\\), order the rest: "+u4Sorted(cluster).join(", ")+". The middle value is the median. The answer is <b>"+fmt(medAfter)+"</b>.",
-    {mode:mode, out:out});
+    {mode:mode, shape:"mode-"+(mode), out:out});
 }, ["Work out which total, order, or weighting the question is really asking for.", "Start by writing what is given: the totals, the ordered values, or the group sizes."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Two mean computations and a subtraction; the outlier is named in the stem, so nothing has to be diagnosed.
@@ -2987,7 +2987,7 @@ E("u4-pk-median-mode", 4, ["6.1"],1,"gen",function(){
     var ds=cand.filter(function(v){return v!==correct;}).slice(0,3).map(function(v){return {t:v,fb:"Count how often each value appears. The mode is the value that appears most often."};});
     while(ds.length<3){var v=String(modeV+ds.length+3);ds.push({t:v,fb:"Count how often each value appears."});}
     return mcq("Data set: "+vals.join(", ")+". What is the mode?",{t:correct,fb:"Yes: "+modeV+" appears three times, more often than any other value."},ds,
-      "Count the frequency of each value. The value "+modeV+" appears 3 times, more than any other value. The mode is <b>"+modeV+"</b>.",{mode:"mode"});
+      "Count the frequency of each value. The value "+modeV+" appears 3 times, more than any other value. The mode is <b>"+modeV+"</b>.",{mode:"mode", shape:"mode-"+("mode")});
   }
   var n=pick([5,7]);vals=[];for(var i=0;i<n;i++)vals.push(ri(1,16));
   var med=u7median(vals);var srt=vals.slice().sort(function(a,b){return a-b;});
@@ -2996,22 +2996,22 @@ E("u4-pk-median-mode", 4, ["6.1"],1,"gen",function(){
   while(ds2.length<3){var w=fmt(med+ds2.length+2);ds2.push({t:w,fb:"Order the values first, then take the middle one."});}
   ds2=precPair(fmt(med),ds2);
   return mcq("Data set: "+vals.join(", ")+". What is the median?",{t:fmt(med),fb:"Yes: ordered, the list is "+srt.join(", ")+", and the middle value is "+fmt(med)+"."},ds2,
-    "Order the values: "+srt.join(", ")+". With "+n+" values, the middle position holds <b>"+fmt(med)+"</b>.",{mode:"median"});
+    "Order the values: "+srt.join(", ")+". With "+n+" values, the middle position holds <b>"+fmt(med)+"</b>.",{mode:"median", shape:"mode-"+("median")});
 },["Order the values first for the median; count frequencies for the mode.","Start by rewriting the data set in increasing order."]);
 
 E("u4-pk-median-range", 4, ["6.1"],1,"gen",function(){
   var mode=pick(["median6","median5","range"]);
   if(mode==="range"){var lo=ri(3,12),hi=lo+ri(5,16);var vals=[lo,hi];for(var i=0;i<4;i++)vals.push(ri(lo,hi));vals=shuffle(vals);
     return numq("Data set: "+vals.join(", ")+". What is the range?",hi-lo,0,
-      "The largest value is "+hi+" and the smallest is "+lo+". \\[ \\begin{aligned} \\text{range} &= "+hi+" - "+lo+" \\\\ &= "+(hi-lo)+" \\end{aligned} \\] The range is <b>"+(hi-lo)+"</b>.",{mode:"range"});
+      "The largest value is "+hi+" and the smallest is "+lo+". \\[ \\begin{aligned} \\text{range} &= "+hi+" - "+lo+" \\\\ &= "+(hi-lo)+" \\end{aligned} \\] The range is <b>"+(hi-lo)+"</b>.",{mode:"range", shape:"mr-"+(("range")==="range"?"range":"median")});
   }
   if(mode==="median5"){var v5=[];for(var a=0;a<5;a++)v5.push(ri(2,18));var s5=v5.slice().sort(function(x,y){return x-y;});var med5=s5[2];
     return numq("Data set: "+v5.join(", ")+". What is the median?",med5,0,
-      "Order the values: "+s5.join(", ")+". The middle value is <b>"+med5+"</b>.",{mode:"median5"});
+      "Order the values: "+s5.join(", ")+". The middle value is <b>"+med5+"</b>.",{mode:"median5", shape:"mr-"+(("median5")==="range"?"range":"median")});
   }
   var v6=[];for(var b=0;b<6;b++)v6.push(ri(2,20));var s6=v6.slice().sort(function(x,y){return x-y;});var med6=(s6[2]+s6[3])/2;
   return numq("Data set: "+v6.join(", ")+". What is the median?",med6,0.01,
-    "Order the values: "+s6.join(", ")+". With six values, average the two middle values. \\[ \\begin{aligned} \\text{median} &= \\frac{"+s6[2]+" + "+s6[3]+"}{2} \\\\ &= "+fmt(med6)+" \\end{aligned} \\] The median is <b>"+fmt(med6)+"</b>.",{mode:"median6"});
+    "Order the values: "+s6.join(", ")+". With six values, average the two middle values. \\[ \\begin{aligned} \\text{median} &= \\frac{"+s6[2]+" + "+s6[3]+"}{2} \\\\ &= "+fmt(med6)+" \\end{aligned} \\] The median is <b>"+fmt(med6)+"</b>.",{mode:"median6", shape:"mr-"+(("median6")==="range"?"range":"median")});
 },["Order the values before finding a median; the range needs only the two extremes.","Start by rewriting the data set in increasing order."]);
 
 E("u4-pk-median-range-2", 4, ["6.1"], 2, "gen", function(){
@@ -3052,20 +3052,20 @@ E("u4-pk-central-problem", 4, ["6.2"],2,"gen",function(){
     var m5=u7mean(vals);
     return numq("Data set: "+all.join(", ")+". The largest value is an outlier. What is the mean of the remaining five values?",
       m5,0.01,
-      "Remove the outlier "+out+". The remaining values total "+fmt(m5*5)+". \\[ \\begin{aligned} \\text{mean} &= "+fmt(m5*5)+" \\div 5 \\\\ &= "+fmt(m5)+" \\end{aligned} \\] The mean is <b>"+fmt(m5)+"</b>.",{mode:"remove"});
+      "Remove the outlier "+out+". The remaining values total "+fmt(m5*5)+". \\[ \\begin{aligned} \\text{mean} &= "+fmt(m5*5)+" \\div 5 \\\\ &= "+fmt(m5)+" \\end{aligned} \\] The mean is <b>"+fmt(m5)+"</b>.",{mode:"remove", shape:"mode-"+("remove")});
   }
   if(mode==="combine"){
     var n1=pick([4,5]),n2=pick([4,5]);var m1=ri(6,11),m2=ri(7,13);var ans=(n1*m1+n2*m2)/(n1+n2);
     return numq("Group A has "+n1+" students with a mean score of "+m1+". Group B has "+n2+" students with a mean score of "+m2+". What is the mean score of all the students combined?",
       ans,0.01,
-      "Turn each mean back into a total. \\[ \\begin{aligned} \\text{total} &= "+n1+" \\times "+m1+" + "+n2+" \\times "+m2+" = "+(n1*m1+n2*m2)+" \\\\ \\text{mean} &= "+(n1*m1+n2*m2)+" \\div "+(n1+n2)+" = "+fmt(ans)+" \\end{aligned} \\] The combined mean is <b>"+fmt(ans)+"</b>.",{mode:"combine"});
+      "Turn each mean back into a total. \\[ \\begin{aligned} \\text{total} &= "+n1+" \\times "+m1+" + "+n2+" \\times "+m2+" = "+(n1*m1+n2*m2)+" \\\\ \\text{mean} &= "+(n1*m1+n2*m2)+" \\div "+(n1+n2)+" = "+fmt(ans)+" \\end{aligned} \\] The combined mean is <b>"+fmt(ans)+"</b>.",{mode:"combine", shape:"mode-"+("combine")});
   }
   var cur=[ri(5,9),ri(5,9),ri(5,9),ri(5,9)];var s=cur.reduce(function(a,b){return a+b;},0);var target=ri(72,88);var need=target/10*5-s;var guard=0;
   while((need<1||need>10)&&guard<30){cur=[ri(5,9),ri(5,9),ri(5,9),ri(5,9)];s=cur.reduce(function(a,b){return a+b;},0);need=target/10*5-s;guard++;}
   if(need<1||need>10){cur=[7,7,7,7];s=28;target=76;need=10;}
   return numq("After four tests, a student's scores are "+cur.join(", ")+" out of 10. What score on the fifth test gives an overall mean of "+fmt(target/10,1)+" out of 10?",
     need,0.01,
-    "Five tests with mean "+fmt(target/10,1)+" must total \\(5 \\times "+fmt(target/10,1)+" = "+fmt(target/2,1)+"\\). \\[ \\begin{aligned} \\text{fifth score} &= "+fmt(target/2,1)+" - "+s+" \\\\ &= "+fmt(need,1)+" \\end{aligned} \\] The fifth score is <b>"+fmt(need,1)+"</b>.",{mode:"target"});
+    "Five tests with mean "+fmt(target/10,1)+" must total \\(5 \\times "+fmt(target/10,1)+" = "+fmt(target/2,1)+"\\). \\[ \\begin{aligned} \\text{fifth score} &= "+fmt(target/2,1)+" - "+s+" \\\\ &= "+fmt(need,1)+" \\end{aligned} \\] The fifth score is <b>"+fmt(need,1)+"</b>.",{mode:"target", shape:"mode-"+("target")});
 },["Turn means into totals first; totals are what combine and compare.","Start by multiplying each mean by its number of values."]);
 
 /* PK tranche metadata pass for Unit 4. pkFor is the unit's cluster
@@ -3541,7 +3541,7 @@ E("u5-pk-credit-interest", 5, ["1.3"], 2, "gen", function(){
     return numq(who+" carries a credit card balance of "+u6d(B)+". The card charges "+fmt(mr)+"% interest per month, charged each month on the starting balance. No payments are made and no new purchases are added for "+m+" months. How much interest builds up, in dollars?",
       Math.round(I*100)/100, 0.05,
       "Multiply the balance by the monthly rate and the number of months. \\[ \\begin{aligned} I &= "+fmt(B)+" \\times "+fmt(mr/100,4)+" \\times "+m+" \\\\ &= "+fmtF(I,2)+" \\end{aligned} \\] The interest that builds up is <b>"+u6d(I)+"</b>.",
-      {mode:"card", B:B, mr:mr, m:m});
+      {mode:"card", shape:"ci-"+(("card")==="card"?"card":"loan"), B:B, mr:mr, m:m});
   }
   var P=pick([800,1000,1500,2000,2500,3000,4000]);
   var r=pick([5,6,7,8,9,11]);
@@ -3551,12 +3551,12 @@ E("u5-pk-credit-interest", 5, ["1.3"], 2, "gen", function(){
     return numq(who+" takes a personal loan of "+u6d(P)+" at a simple interest rate of "+fmt(r)+"% per year for "+t+" years to pay for "+u6goal()+". How much interest is paid over the loan, in dollars?",
       Math.round(I2*100)/100, 0.05,
       "Use \\(I = Prt\\). \\[ \\begin{aligned} I &= "+fmt(P)+" \\times "+fmt(r/100,4)+" \\times "+t+" \\\\ &= "+fmtF(I2,2)+" \\end{aligned} \\] The interest paid is <b>"+u6d(I2)+"</b>.",
-      {mode:"loanI", P:P, r:r, t:t});
+      {mode:"loanI", shape:"ci-"+(("loanI")==="card"?"card":"loan"), P:P, r:r, t:t});
   }
   return numq(who+" takes a personal loan of "+u6d(P)+" at a simple interest rate of "+fmt(r)+"% per year for "+t+" years to pay for "+u6goal()+". What is the total amount repaid, in dollars?",
     Math.round(tot*100)/100, 0.05,
     "Find the interest first, then add the principal. \\[ \\begin{aligned} I &= "+fmt(P)+" \\times "+fmt(r/100,4)+" \\times "+t+" = "+fmtF(I2,2)+" \\\\ \\text{Total repaid} &= "+fmt(P)+" + "+fmtF(I2,2)+" = "+fmtF(tot,2)+" \\end{aligned} \\] The total amount repaid is <b>"+u6d(tot)+"</b>.",
-    {mode:"loanTot", P:P, r:r, t:t});
+    {mode:"loanTot", shape:"ci-"+(("loanTot")==="card"?"card":"loan"), P:P, r:r, t:t});
 }, ["Pick the interest model the stem describes: a monthly rate on a card balance, or I = Prt on a loan.", "First identify the balance or principal, the rate and the time period."]);
 
 E("u5-pk-card-vs-loan", 5, ["1.3"], 2, "gen", function(){
@@ -3607,7 +3607,7 @@ E("u5-pk-percent-change", 5, ["1.11"], 2, "gen", function(){
     var opts=ds.map(function(d){ return {t:fmt(d.v)+"%", fb:d.fb}; });
     var _bo0=balOpts({t:fmt(p)+"%", fb:"Yes: the change of "+cx.fmtC(diff)+" divided by the original "+cx.fmtC(O)+" gives "+fmt(p)+"%."}, opts); return mcq(cx.name+" changed from "+cx.fmtC(O)+" to "+cx.fmtC(N)+". What is the percent "+(inc?"increase":"decrease")+"?", _bo0[0], _bo0[1],
       "\\[ \\begin{aligned} \\text{Change} &= |"+fmtF(N,2)+" - "+fmtF(O,2)+"| = "+fmtF(diff,2)+" \\\\ \\text{Percent change} &= \\frac{"+fmtF(diff,2)+"}{"+fmtF(O,2)+"} \\times 100 = "+fmt(p)+"\\% \\end{aligned} \\] The answer is <b>"+fmt(p)+"% "+(inc?"increase":"decrease")+"</b>.",
-      {mode:1,O:O,N:N});
+      {mode:1, shape:"mode-"+(1),O:O,N:N});
   }
   var ans=N;
   var ds2=u1Pick3(ans,[
@@ -3619,7 +3619,7 @@ E("u5-pk-percent-change", 5, ["1.11"], 2, "gen", function(){
   var opts2=ds2.map(function(d){ return {t:u1Dol(d.v), fb:d.fb}; });
   var _bo1=balOpts({t:u1Dol(ans), fb:"Yes: "+fmt(p)+"% of "+cx.fmtC(O)+" is "+cx.fmtC(diff)+", and the new amount follows from it."}, opts2); return mcq(cx.name+" was "+cx.fmtC(O)+". It then had a percent "+(inc?"increase":"decrease")+" of "+fmt(p)+"%. What is the new amount?", _bo1[0], _bo1[1],
     "\\[ \\begin{aligned} \\text{Change} &= "+fmt(p)+"\\% \\text{ of } "+fmtF(O,2)+" = "+fmtF(diff,2)+" \\\\ \\text{New amount} &= "+fmtF(O,2)+" "+(inc?"+":"-")+" "+fmtF(diff,2)+" = "+fmtF(ans,2)+" \\end{aligned} \\] The answer is <b>"+u1Dol(ans)+"</b>.",
-    {mode:2,O:O,p:p,inc:inc?1:0});
+    {mode:2, shape:"mode-"+(2),O:O,p:p,inc:inc?1:0});
 }, ["Percent change is always measured against the original amount.", "Start by finding the size of the change, then compare it with the original amount."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Two-step budget routine: balance first, then the gap to the goal, including the negative-balance case.
@@ -4282,7 +4282,7 @@ E("u6-pk-deduction-calc", 6, ["1.15"],2,"gen",function(){
  return mcq("A worker's gross pay for one pay period is "+u4M(G)+". "+stem+" What is the "+name+" deduction for this period?",
   {t:u4M(ded),fb:"Yes: apply the stated rate to the gross pay"+(mode===4?", and respect the stated maximum":"")+"."},ds,
   "A percent deduction is the rate times the gross pay. \\[ \\begin{aligned} \\text{"+name+" deduction} &= "+fmt(rate)+"\\% \\times "+fmtF(G,2)+" \\\\ &= "+fmtF(u4R(G*rate/100),2)+" \\end{aligned} \\]"+capNote+" The "+name+" deduction is <b>"+u4M(ded)+"</b>.",
-  {mode:mode,G:G,rate:rate});
+  {mode:mode, shape:"ded-"+((mode)===4?"capped":"plain"),G:G,rate:rate});
 },["Percent deduction means rate times gross pay. Watch for a stated maximum.","Start by writing the rate as a decimal or as a fraction of 100."]);
 
 E("u6-pk-net-from-deductions", 6, ["1.15"],2,"gen",function(){
@@ -4426,7 +4426,7 @@ E("u7-poly-angle-sum", 7, ["3.12"], 1, "gen", function(){
         {v:180*(n-2)/n, fb:"That is the measure of each interior angle. The question asks for the sum of all of them."}
       ], "°", true)); var q=mcq(ctx+" What is the sum of its interior angles?", _bo0[0], _bo0[1],
       "Use the formula sheet formula \\(S = 180(n-2)\\), where \\(n\\) is the number of sides.\n\\[ \\begin{aligned} S &= 180("+n+"-2) \\\\ &= 180 \\times "+(n-2)+" \\\\ &= "+S+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+S+"°</b>.",
-      {mode:"sum", n:n});
+      {mode:"sum", shape:"mode-"+("sum"), n:n});
     q.figure=polygonSVG(regPts(n), {aria:"Regular polygon with "+n+" sides"});
     return q;
   }
@@ -4437,7 +4437,7 @@ E("u7-poly-angle-sum", 7, ["3.12"], 1, "gen", function(){
       {v:m-2, fb:"That subtracts 2. Dividing by 180 gives \\(n-2\\), so 2 must be added to get \\(n\\)."}
     ], "", true)); return mcq("The interior angles of a regular polygon add to \\("+Sm+"^\\circ\\). How many sides does the polygon have?", _bo1[0], _bo1[1],
     "Work backwards from \\(S = 180(n-2)\\).\n\\[ \\begin{aligned} "+Sm+" &= 180(n-2) \\\\ n-2 &= "+Sm+" \\div 180 \\\\ &= "+(m-2)+" \\\\ n &= "+(m-2)+" + 2 = "+m+" \\end{aligned} \\]\nThe answer is <b>"+m+" sides</b>.",
-    {mode:"revsum", n:m});
+    {mode:"revsum", shape:"mode-"+("revsum"), n:m});
 }, ["Recall the formula that connects the angle sum to the number of sides.", "Start from S = 180(n - 2), and work forwards or backwards depending on what is given."]);
 
 E("u7-iso-angles", 7, ["3.10"], 2, "gen", function(){
@@ -4452,7 +4452,7 @@ E("u7-iso-angles", 7, ["3.10"], 2, "gen", function(){
         {v:180-2*V, fb:"That doubles the vertex angle before subtracting. Only one vertex angle is subtracted from 180°, then the rest is split equally."}
       ], "°"),
       "The angles opposite equal sides are equal, so the two base angles are the same. Together with the vertex angle they add to \\(180^\\circ\\).\n\\[ \\begin{aligned} \\text{base angle} &= \\frac{180^\\circ - "+V+"^\\circ}{2} \\\\ &= \\frac{"+(180-V)+"^\\circ}{2} \\\\ &= "+base+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+base+"°</b>.",
-      {mode:"vertex-given", V:V});
+      {mode:"vertex-given", shape:"iso-"+(("vertex-given")==="exterior"?"exterior":"isosceles"), V:V});
     q.figure=polygonSVG(triPts(base,base,V), {L:["A","B","C"], ang:{0:"?", 2:V+"°"}, tickSegs:[[2,0],[1,2]], aria:"Isosceles triangle with the vertex angle labelled"});
     return q;
   }
@@ -4466,7 +4466,7 @@ E("u7-iso-angles", 7, ["3.10"], 2, "gen", function(){
         {v:90-b, fb:"That finds the complement of the base angle, as if the triangle were right angled. Use the full 180° angle sum instead."}
       ], "°"),
       "The two base angles are equal, so together they measure \\(2 \\times "+b+"^\\circ = "+(2*b)+"^\\circ\\). All three angles add to \\(180^\\circ\\).\n\\[ \\begin{aligned} \\text{vertex angle} &= 180^\\circ - 2 \\times "+b+"^\\circ \\\\ &= 180^\\circ - "+(2*b)+"^\\circ \\\\ &= "+vert+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+vert+"°</b>.",
-      {mode:"base-given", b:b});
+      {mode:"base-given", shape:"iso-"+(("base-given")==="exterior"?"exterior":"isosceles"), b:b});
     q.figure=polygonSVG(triPts(b,b,vert), {L:["A","B","C"], ang:{0:b+"°", 2:"?"}, tickSegs:[[2,0],[1,2]], aria:"Isosceles triangle with a base angle labelled"});
     return q;
   }
@@ -4481,7 +4481,7 @@ E("u7-iso-angles", 7, ["3.10"], 2, "gen", function(){
       {v:180-B, fb:"That subtracts one interior angle from 180°. The exterior angle equals the sum of the two non-adjacent interior angles."}
     ], "°"),
     "An exterior angle of a triangle equals the sum of the two non-adjacent interior angles.\n\\[ \\begin{aligned} \\text{exterior angle} &= "+A+"^\\circ + "+B+"^\\circ \\\\ &= "+ext+"^\\circ \\end{aligned} \\]\nThis matches the straight line at \\(C\\): the interior angle there is \\(180^\\circ - "+ext+"^\\circ = "+C+"^\\circ\\). The answer is <b>"+ext+"°</b>.",
-    {mode:"exterior", A:A, B:B});
+    {mode:"exterior", shape:"iso-"+(("exterior")==="exterior"?"exterior":"isosceles"), A:A, B:B});
   q.figure=polygonSVG(triPts(A,B,C), {L:["A","B","C"], ang:{0:A+"°", 1:B+"°"}, extIdx:2, extLab:"?", aria:"Triangle with an exterior angle at C"});
   return q;
 }, ["Sort out which angles are equal, or which angles the exterior angle combines.", "Start from the triangle angle sum of 180 degrees, and use the equal angles or the straight line where the diagram shows them."]);
@@ -4498,7 +4498,7 @@ E("u7-para-angles", 7, ["3.11"], 2, "gen", function(){
       {v:360-A, fb:"That subtracts one angle from the full 360° total. Use the parallelogram rules for the specific angle asked about."}
     ], "°"),
     (askOpp?"Opposite angles of a parallelogram are equal. Angle \\(C\\) is opposite angle \\(A\\), so it has the same measure.":"Angles beside each other in a parallelogram are supplementary: they add to \\(180^\\circ\\) because the sides are parallel.\n\\[ \\begin{aligned} \\angle B &= 180^\\circ - "+A+"^\\circ \\\\ &= "+ans+"^\\circ \\end{aligned} \\]")+"\nThe answer is <b>"+ans+"°</b>.",
-    {A:A, ask:askOpp?"opposite":"adjacent"});
+    {A:A, ask:askOpp?"opposite":"adjacent", shape:"ask-"+(askOpp?"opposite":"adjacent")});
   var ang={0:A+"°"}; ang[target]="?";
   q.figure=polygonSVG([[0,0],[8.5,0],[10,4.6],[1.5,4.6]], {L:["A","B","C","D"], ang:ang, aria:"Parallelogram with angle A labelled"});
   return q;
@@ -4520,7 +4520,7 @@ E("u7-poly-each-angle", 7, ["3.12"], 2, "gen", function(){
         {v:M+20, fb:"That is 20 too high. Find the sum with S = 180(n - 2) first, then divide by the number of sides."}
       ], "°", true),
       "First find the sum with \\(S = 180(n-2)\\), then share it equally among the \\("+n+"\\) angles using \\(M = \\frac{180(n-2)}{n}\\).\n\\[ \\begin{aligned} M &= \\frac{180("+n+"-2)}{"+n+"} \\\\ &= \\frac{"+S+"}{"+n+"} \\\\ &= "+M+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+M+"°</b>.",
-      {mode:"each", n:n});
+      {mode:"each", shape:"mode-"+("each"), n:n});
     q.figure=polygonSVG(regPts(n), {aria:"Regular polygon with "+n+" sides"});
     return q;
   }
@@ -4537,7 +4537,7 @@ E("u7-poly-each-angle", 7, ["3.12"], 2, "gen", function(){
         {v:E1+10, fb:"That is close but off. The exterior angles total exactly 360°, shared equally among the sides."}
       ], "°", true),
       "The exterior angles of a polygon add to \\(360^\\circ\\). In a regular polygon they are all equal.\n\\[ \\begin{aligned} \\text{each exterior angle} &= \\frac{360^\\circ}{"+n1+"} \\\\ &= "+E1+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+E1+"°</b>.",
-      {mode:"exterior", n:n1});
+      {mode:"exterior", shape:"mode-"+("exterior"), n:n1});
     q.figure=polygonSVG(regPts(n1), {aria:"Regular polygon with "+n1+" sides"});
     return q;
   }
@@ -4551,7 +4551,7 @@ E("u7-poly-each-angle", 7, ["3.12"], 2, "gen", function(){
         {v:n2-2, fb:"That is 2 too few. The count comes from 360 divided by the exterior angle of "+E2+"°."}
       ], "", true),
       "At each vertex, the interior and exterior angles add to \\(180^\\circ\\). The exterior angles add to \\(360^\\circ\\) in total.\n\\[ \\begin{aligned} \\text{exterior angle} &= 180^\\circ - "+M2+"^\\circ = "+E2+"^\\circ \\\\ n &= \\frac{360}{"+E2+"} = "+n2+" \\end{aligned} \\]\nThe answer is <b>"+n2+" sides</b>.",
-      {mode:"sides-from-angle", n:n2});
+      {mode:"sides-from-angle", shape:"mode-"+("sides-from-angle"), n:n2});
   }
   if(mode===4){
     var n4=pick(INTN), S4=180*(n4-2), M4=S4/n4;
@@ -4565,7 +4565,7 @@ E("u7-poly-each-angle", 7, ["3.12"], 2, "gen", function(){
         {v:M4+20, fb:"That is 20 too high. First recover the side count from the sum, then divide the sum by it."}
       ], "°", true),
       "Recover the side count from \\("+S4+" = 180(n-2)\\): \\(n-2 = "+(n4-2)+"\\), so \\(n = "+n4+"\\). Then share the sum equally.\n\\[ \\begin{aligned} M &= \\frac{"+S4+"}{"+n4+"} \\\\ &= "+M4+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+M4+"°</b>.",
-      {mode:"each-from-sum", n:n4});
+      {mode:"each-from-sum", shape:"mode-"+("each-from-sum"), n:n4});
   }
   if(mode===5){
     var n5=pick(EXTN), E5=360/n5;
@@ -4579,7 +4579,7 @@ E("u7-poly-each-angle", 7, ["3.12"], 2, "gen", function(){
         {v:n5-1, fb:"That is 1 too few. The count is 360 divided by the exterior angle."}
       ], "", true),
       "The exterior angles of a polygon add to \\(360^\\circ\\), and in a regular polygon they are all equal.\n\\[ \\begin{aligned} n &= \\frac{360}{"+E5+"} \\\\ &= "+n5+" \\end{aligned} \\]\nThe answer is <b>"+n5+" sides</b>.",
-      {mode:"sides-from-exterior", n:n5});
+      {mode:"sides-from-exterior", shape:"mode-"+("sides-from-exterior"), n:n5});
   }
   var n3=pick(EXTN), E3=360/n3, M3=180-E3;
   return mcq("Each exterior angle of a regular polygon measures \\("+E3+"^\\circ\\). What is the measure of each interior angle?",
@@ -4590,7 +4590,7 @@ E("u7-poly-each-angle", 7, ["3.12"], 2, "gen", function(){
       {v:90+E3, fb:"That adds the exterior angle to a right angle. At one vertex, the interior and exterior angles add to 180°, a straight line."}
     ], "°", true),
     "At each vertex of a polygon, the interior angle and the exterior angle sit on a straight line, so they add to \\(180^\\circ\\).\n\\[ \\begin{aligned} \\text{interior angle} &= 180^\\circ - "+E3+"^\\circ \\\\ &= "+M3+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+M3+"°</b>.",
-    {mode:"interior-from-exterior", n:n3});
+    {mode:"interior-from-exterior", shape:"mode-"+("interior-from-exterior"), n:n3});
 }, ["Decide whether the question is about the sum, each interior angle, or each exterior angle before calculating.", "Start with the two totals: interior angles use S = 180(n - 2), and exterior angles always add to 360."]);
 
 E("u7-property-applies", 7, ["3.13"], 2, "var", varset([
@@ -4771,7 +4771,7 @@ E("u7-poly-challenge", 7, ["3.12", "3.15"], 2, "gen", function(){
         {v:S+180, fb:"That is one 180 too many. Check the multiplication 180 times "+(n-2)+"."}
       ], "°", true)); q=mcq("A regular polygon has \\("+n+"\\) sides. What is the sum of its interior angles?", _boq0[0], _boq0[1],
       "Use \\(S = 180(n-2)\\).\n\\[ \\begin{aligned} S &= 180("+n+"-2) \\\\ &= 180 \\times "+(n-2)+" \\\\ &= "+S+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+S+"°</b>.",
-      {mode:"sum", n:n});
+      {mode:"sum", shape:"mode-"+("sum"), n:n});
     q.figure=polygonSVG(regPts(n), {aria:"Regular polygon with "+n+" sides"});
     return q;
   }
@@ -4787,7 +4787,7 @@ E("u7-poly-challenge", 7, ["3.12", "3.15"], 2, "gen", function(){
         {v:M-9, fb:"That is close but off. Compute the sum first, then divide by "+n1+"."}
       ], "°", true)); q=mcq("A regular polygon has \\("+n1+"\\) sides. What is the measure of each interior angle?", _boq1[0], _boq1[1],
       "Use \\(M = \\frac{180(n-2)}{n}\\).\n\\[ \\begin{aligned} M &= \\frac{180("+n1+"-2)}{"+n1+"} \\\\ &= \\frac{"+S1+"}{"+n1+"} \\\\ &= "+M+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+M+"°</b>.",
-      {mode:"each", n:n1});
+      {mode:"each", shape:"mode-"+("each"), n:n1});
     q.figure=polygonSVG(regPts(n1), {aria:"Regular polygon with "+n1+" sides"});
     return q;
   }
@@ -4803,7 +4803,7 @@ E("u7-poly-challenge", 7, ["3.12", "3.15"], 2, "gen", function(){
         {v:E2-6, fb:"That is close but off. The exterior angles total exactly 360°, shared equally."}
       ], "°", true)); q=mcq("A regular polygon has \\("+n2+"\\) sides. What is the measure of each exterior angle?", _boq2[0], _boq2[1],
       "The exterior angles of a polygon add to \\(360^\\circ\\), and in a regular polygon they are equal.\n\\[ \\begin{aligned} \\text{each exterior angle} &= \\frac{360^\\circ}{"+n2+"} \\\\ &= "+E2+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+E2+"°</b>.",
-      {mode:"exterior", n:n2});
+      {mode:"exterior", shape:"mode-"+("exterior"), n:n2});
     q.figure=polygonSVG(regPts(n2), {aria:"Regular polygon with "+n2+" sides"});
     return q;
   }
@@ -4817,7 +4817,7 @@ E("u7-poly-challenge", 7, ["3.12", "3.15"], 2, "gen", function(){
         {v:n3-1, fb:"That is 1 too few. Divide 360 by the exterior angle of "+E3+"°."}
       ], "", true)); return mcq("Each interior angle of a regular polygon measures \\("+M3+"^\\circ\\). How many sides does the polygon have?", _bo0[0], _bo0[1],
       "Find the exterior angle first, then use the exterior total of \\(360^\\circ\\).\n\\[ \\begin{aligned} \\text{exterior angle} &= 180^\\circ - "+M3+"^\\circ = "+E3+"^\\circ \\\\ n &= \\frac{360}{"+E3+"} = "+n3+" \\end{aligned} \\]\nThe answer is <b>"+n3+" sides</b>.",
-      {mode:"sides-from-angle", n:n3});
+      {mode:"sides-from-angle", shape:"mode-"+("sides-from-angle"), n:n3});
   }
   if(mode===4){
     var n4=ri(5,30), S4=180*(n4-2);
@@ -4829,7 +4829,7 @@ E("u7-poly-challenge", 7, ["3.12", "3.15"], 2, "gen", function(){
         {v:n4-1, fb:"That is 1 too few. Divide the sum by 180 first, then add 2."}
       ], "", true)); return mcq("The interior angles of a regular polygon add to \\("+S4+"^\\circ\\). How many sides does the polygon have?", _bo1[0], _bo1[1],
       "Work backwards from \\(S = 180(n-2)\\).\n\\[ \\begin{aligned} n-2 &= \\frac{"+S4+"}{180} = "+(n4-2)+" \\\\ n &= "+(n4-2)+" + 2 = "+n4+" \\end{aligned} \\]\nThe answer is <b>"+n4+" sides</b>.",
-      {mode:"sides-from-sum", n:n4});
+      {mode:"sides-from-sum", shape:"mode-"+("sides-from-sum"), n:n4});
   }
   if(mode===6){
     var n6=pick(INTN), M6=180*(n6-2)/n6, E6=360/n6;
@@ -4841,7 +4841,7 @@ E("u7-poly-challenge", 7, ["3.12", "3.15"], 2, "gen", function(){
         {v:90, fb:"That is a right angle. The exterior angle here is the supplement of "+M6+"°."}
       ], "°", true)); return mcq("Each interior angle of a regular polygon measures \\("+M6+"^\\circ\\). What is the measure of each exterior angle?", _bo2[0], _bo2[1],
       "At each vertex, the interior and exterior angles sit on a straight line.\n\\[ \\begin{aligned} \\text{exterior angle} &= 180^\\circ - "+M6+"^\\circ \\\\ &= "+E6+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+E6+"°</b>.",
-      {mode:"exterior-from-interior", n:n6});
+      {mode:"exterior-from-interior", shape:"mode-"+("exterior-from-interior"), n:n6});
   }
   var n5=ri(5,20);
   var _boq3=balOpts(
@@ -4854,7 +4854,7 @@ E("u7-poly-challenge", 7, ["3.12", "3.15"], 2, "gen", function(){
       {v:n5+2, fb:"That is 2 too many. The number of lines of symmetry of a regular polygon equals its number of sides."}
     ], "", true)); q=mcq("How many lines of symmetry does a regular polygon with \\("+n5+"\\) sides have?", _boq3[0], _boq3[1],
     "A regular polygon has as many lines of symmetry as it has sides: one through each vertex and the midpoint of the opposite side, or between opposite vertices and sides. With \\("+n5+"\\) sides, the count is <b>"+n5+" lines of symmetry</b>.",
-    {mode:"symmetry", n:n5});
+    {mode:"symmetry", shape:"mode-"+("symmetry"), n:n5});
   q.figure=polygonSVG(regPts(n5), {aria:"Regular polygon with "+n5+" sides"});
   return q;
 }, ["Choose the polygon formula that matches what is given: a side count, an angle, or an angle sum.", "Start by deciding whether to work forwards from the side count or backwards from an angle or a sum."]);
@@ -4950,7 +4950,7 @@ E("u7-pk-trans-relationships", 7, ["3.12"], 2, "gen", function(){
     dis=u5DegOpts(numAns,[180-numAns, a===numAns? a+18:a, 90, numAns+22]);
     if(mode==="same") dis=u5DegOpts(numAns,[a, 90, numAns+20]);
   }
-  var q=mcq(prompt, {t:ans, fb:corrFb}, dis, sol, {mode:mode,a:a});
+  var q=mcq(prompt, {t:ans, fb:corrFb}, dis, sol, {mode:mode, shape:"mode-"+(mode),a:a});
   if(mode==="alt") q.figure=transversalSVG("TR", a+"\u00B0", "BL", "?", {angle:a, parallel:true});
   else if(mode==="vert") q.figure=u5VertSVG(a);
   else if(mode==="same") q.figure=transversalSVG("TR", a+"\u00B0", "BR", "?", {angle:a, parallel:true});
@@ -5004,7 +5004,7 @@ E("u7-pk-trans-algebra", 7, ["3.12"], 2, "gen", function(){
   var q=mcq("Two parallel lines are cut by a transversal. The marked angles are "+pairName+". One angle measures \\("+givenExpr+"\\) and the other measures \\("+askedExpr+"\\). What is the measure of the angle marked \\("+askedExpr+"\\)?",
     {t:B+"°", fb:"Yes: solving gives x = "+x0+", and substituting back gives "+B+"°."},
     u5DegOpts(B,pool),
-    (supp?("Same side interior angles add to \\(180^\\circ\\): \\[ \\begin{aligned} "+aC+"x + "+bC+"x + "+c+" &= 180 \\\\ "+(aC+bC)+"x &= "+(180-c)+" \\\\ x &= "+x0+" \\end{aligned} \\]"):("Alternate interior angles are equal: \\[ \\begin{aligned} "+aC+"x &= "+bC+"x + "+c+" \\\\ "+(aC-bC)+"x &= "+c+" \\\\ x &= "+x0+" \\end{aligned} \\]"))+" Substituting back, the asked angle is \\("+bC+"("+x0+") + "+c+" = "+B+"^\\circ\\). The answer is <b>"+B+"°</b>.", {x0:x0,B:B,supp:supp});
+    (supp?("Same side interior angles add to \\(180^\\circ\\): \\[ \\begin{aligned} "+aC+"x + "+bC+"x + "+c+" &= 180 \\\\ "+(aC+bC)+"x &= "+(180-c)+" \\\\ x &= "+x0+" \\end{aligned} \\]"):("Alternate interior angles are equal: \\[ \\begin{aligned} "+aC+"x &= "+bC+"x + "+c+" \\\\ "+(aC-bC)+"x &= "+c+" \\\\ x &= "+x0+" \\end{aligned} \\]"))+" Substituting back, the asked angle is \\("+bC+"("+x0+") + "+c+" = "+B+"^\\circ\\). The answer is <b>"+B+"°</b>.", {x0:x0,B:B,supp:supp, shape:"ta-"+((supp)?"supplementary":"equal")});
   q.figure=transversalSVG(gPos,givenExpr,kPos,askedExpr,{angle:A, parallel:true}); return q;
 }, ["Name the pair from the diagram: the name tells you whether to set the expressions equal or add them to 180.", "Solve for x first, then substitute back into the asked expression."]);
 
@@ -5596,7 +5596,7 @@ E("u8-design-analyse", 8, ["3.25", "3.24"], 2, "gen", function(){
         {p:B, fb:"That is the vertex on the original motif. Shape R is a moved copy, not the original."}
       ]),
       "Shape \\(R\\) sits in Quadrant III and is the image of the motif under a rotation of \\(180^\\circ\\) about the origin, with rule \\((x, y) \\to (-x, -y)\\).\n\\[ "+u8cp(B)+" \\to "+u8cp(ansR)+" \\]\nThe answer is <b>"+u8cp(ansR)+"</b>.",
-      {mode:"coords"});
+      {mode:"coords", shape:"mode-"+("coords")});
     q.figure=u8grid(figs, 6);
     return q;
   }
@@ -5607,7 +5607,7 @@ E("u8-design-analyse", 8, ["3.25", "3.24"], 2, "gen", function(){
         {t:"Only the y-axis", fb:"The y-axis works, but the x-axis works as well: shape P reflects onto shape S and shape Q onto shape R."},
         {t:"Only the line y = x", fb:"Reflecting in the line y = x would move the motif to a position where no copy sits, because the motif is not symmetric across that diagonal."} ],
       "The design has a matching copy in every quadrant. Reflecting in the \\(y\\)-axis swaps \\(P\\) with \\(Q\\) and \\(S\\) with \\(R\\); reflecting in the \\(x\\)-axis swaps \\(P\\) with \\(S\\) and \\(Q\\) with \\(R\\). Both axes map the design onto itself. The answer is <b>both the x-axis and the y-axis</b>.",
-      {mode:"symmetry"});
+      {mode:"symmetry", shape:"mode-"+("symmetry")});
     q.figure=u8grid(figs, 6);
     return q;
   }
@@ -5622,7 +5622,7 @@ E("u8-design-analyse", 8, ["3.25", "3.24"], 2, "gen", function(){
     {t:"Shape P is moved by "+target.trans+".", fb:"Yes: shape "+targetName+" sits in "+quad[targetName]+", and "+target.trans+" is exactly the move that takes the motif there."},
     dists,
     "Shape \\("+targetName+"\\) sits in "+quad[targetName]+". Comparing it with the motif in Quadrant I, the move that carries \\(P\\) onto \\("+targetName+"\\) is "+target.trans+". A reflection is also what makes the design symmetric: each axis of the grid is a mirror line pairing the copies. The answer is <b>"+target.trans+"</b>.",
-    {mode:"identify", target:targetName});
+    {mode:"identify", shape:"mode-"+("identify"), target:targetName});
   q.figure=u8grid(figs, 6);
   return q;
 }, ["Use the quadrant of each copy and how the motif is flipped or turned to reach it.", "Start by locating the named copy on the grid, then compare its position and orientation with the original motif."]);
@@ -5699,7 +5699,7 @@ E("u8-challenge", 8, ["3.21", "3.22", "3.23"], 2, "gen", function(){
       {t:u8desc(t), fb:"Yes: vertex A moves from "+u8cp(tri[0])+" to "+u8cp(img[0])+", which matches "+u8desc(t)+", and the same rule fits B and C."},
       dists,
       "Track vertex \\(A\\): it starts at "+u8cp(tri[0])+" and ends at "+u8cp(img[0])+". The rule \\("+u8rule(t)+"\\) for "+u8desc(t)+" produces that move, and checking \\(B\\) and \\(C\\) confirms it. The answer is <b>"+u8desc(t)+"</b>.",
-      {mode:"identify", t:t.k});
+      {mode:"identify", shape:"mode-"+("identify"), t:t.k});
     q.figure=u8grid([{pts:tri, labs:["A","B","C"]}, {pts:img, labs:["A'","B'","C'"], dash:true}], 7);
     return q;
   }
@@ -5723,7 +5723,7 @@ E("u8-challenge", 8, ["3.21", "3.22", "3.23"], 2, "gen", function(){
         {p:[-ans[0], -ans[1]], fb:"That flips both signs of the correct final position. Recheck the rules used at each step."}
       ]),
       "Work through the steps in order with the rules \\("+u8rule(pr[0])+"\\) then \\("+u8rule(pr[1])+"\\).\n\\[ \\begin{aligned} "+names[vi]+u8cp(P)+" &\\to "+u8cp(mid)+" \\\\ &\\to "+u8cp(ans)+" \\end{aligned} \\]\nThe answer is <b>"+u8cp(ans)+"</b>.",
-      {mode:"combined", v:names[vi]});
+      {mode:"combined", shape:"mode-"+("combined"), v:names[vi]});
     q.figure=u8grid([{pts:tri2, labs:names}], 7);
     return q;
   }
@@ -5738,7 +5738,7 @@ E("u8-challenge", 8, ["3.21", "3.22", "3.23"], 2, "gen", function(){
     {t:u8cp(ans3), fb:"Yes: the rule \\("+u8rule(t3)+"\\) sends "+u8cp(P3)+" to "+u8cp(ans3)+"."},
     u8mkCoordD(ans3, cands3),
     "The rule for "+u8desc(t3)+" is \\("+u8rule(t3)+"\\) applied to vertex \\("+names3[vi3]+u8cp(P3)+"\\).\n\\[ "+names3[vi3]+u8cp(P3)+" \\to "+names3[vi3]+"'"+u8cp(ans3)+" \\]\nThe answer is <b>"+u8cp(ans3)+"</b>.",
-    {mode:"single", t:t3.k});
+    {mode:"single", shape:"mode-"+("single"), t:t3.k});
   q.figure=u8grid([{pts:tri3, labs:names3}], 7);
   return q;
 }, ["Sort out the type of transformation first: sliding, flipping, turning, or scaling, and in which order for combined moves.", "Start by following one labelled vertex and applying the stated rule or rules to it alone."]);
@@ -6495,7 +6495,7 @@ E("u9-mixed-wide", 9, ["5.1","5.2","5.3"], 2, "gen", function(){
     var dists=u9mkD(cv,[[a*u9sin(A)/u9sin(B),"That swaps the two angles in the ratio."],[a*u9sin(C)/u9sin(A),"That uses the third angle for the side being found."],[a*u9sin(B)/u9sin(C),"That divides by the sine of the third angle instead of the known pair."]]);
     var q=mcq("In triangle ABC, angle A is \\("+A+"^\\circ\\), angle B is \\("+B+"^\\circ\\) and side \\(a\\) is "+a+" m. What is side \\(b\\), to one decimal place?",
       {t:fmtF(cv,1), fb:"Yes: the sine law with the known pair a and A."}, dists,
-      "Use the sine law. \\[ \\begin{aligned} \\frac{b}{\\sin "+B+"^\\circ} &= \\frac{"+a+"}{\\sin "+A+"^\\circ} \\\\ b &= "+fmtF(cv,1)+" \\end{aligned} \\] The answer is <b>"+fmtF(cv,1)+" m</b>.", {mode:"wide-sine-side", A:A, B:B, a:a});
+      "Use the sine law. \\[ \\begin{aligned} \\frac{b}{\\sin "+B+"^\\circ} &= \\frac{"+a+"}{\\sin "+A+"^\\circ} \\\\ b &= "+fmtF(cv,1)+" \\end{aligned} \\] The answer is <b>"+fmtF(cv,1)+" m</b>.", {mode:"wide-sine-side", shape:"mode-"+("wide-sine-side"), A:A, B:B, a:a});
     q.figure=triSVG(a,b,c,{side:[String(a),"?",""],ang:[""+A+"°",""+B+"°",""],L:["A","B","C"]});
     return q;
   }
@@ -6505,7 +6505,7 @@ E("u9-mixed-wide", 9, ["5.1","5.2","5.3"], 2, "gen", function(){
     var dists2=u9mkDeg(cv2,[[180-Bv,"That is the supplement; side b is shorter than side a, so angle B is acute here."],[u9deg(Math.asin(Math.min(0.999,b2*u9cos(A2)/a2))),"That uses the cosine of the given angle in the setup."]]);
     var q2=mcq("In triangle ABC, angle A is \\("+A2+"^\\circ\\), side \\(a\\) is "+a2+" m and side \\(b\\) is "+b2+" m. What is angle B, to the nearest degree?",
       {t:String(cv2), fb:"Yes: the sine law with the known pair a and A."}, dists2,
-      "Use the sine law. \\[ \\begin{aligned} \\frac{\\sin B}{"+b2+"} &= \\frac{\\sin "+A2+"^\\circ}{"+a2+"} \\\\ B &= "+cv2+"^\\circ \\end{aligned} \\] The answer is <b>"+cv2+" degrees</b>.", {mode:"wide-sine-angle", A:A2, a:a2, b:b2});
+      "Use the sine law. \\[ \\begin{aligned} \\frac{\\sin B}{"+b2+"} &= \\frac{\\sin "+A2+"^\\circ}{"+a2+"} \\\\ B &= "+cv2+"^\\circ \\end{aligned} \\] The answer is <b>"+cv2+" degrees</b>.", {mode:"wide-sine-angle", shape:"mode-"+("wide-sine-angle"), A:A2, a:a2, b:b2});
     q2.figure=triSVG(a2,b2,c2,{side:[String(a2),String(b2),""],ang:[""+A2+"°","?",""],L:(null)||["A","B","C"],nora:true});
     return q2;
   }
@@ -6515,7 +6515,7 @@ E("u9-mixed-wide", 9, ["5.1","5.2","5.3"], 2, "gen", function(){
     var dists3=u9mkD(cv3,[[Math.sqrt(b3*b3+c3*c3),"That treats the contained angle as a right angle."],[Math.sqrt(b3*b3+c3*c3+2*b3*c3*u9cos(A3)),"That adds the last term of the cosine law instead of subtracting it."]]);
     var q3=mcq("In triangle ABC, sides \\(b\\) and \\(c\\) are "+b3+" m and "+c3+" m, with angle A, between them, equal to \\("+A3+"^\\circ\\). What is side \\(a\\), to one decimal place?",
       {t:fmtF(cv3,1), fb:"Yes: two sides and the contained angle call for the cosine law."}, dists3,
-      "Use the cosine law. \\[ \\begin{aligned} a^2 &= "+b3+"^2 + "+c3+"^2 - 2("+b3+")("+c3+") \\cos "+A3+"^\\circ \\\\ a &= "+fmtF(cv3,1)+" \\end{aligned} \\] The answer is <b>"+fmtF(cv3,1)+" m</b>.", {mode:"wide-cosine-side", b:b3, c:c3, A:A3});
+      "Use the cosine law. \\[ \\begin{aligned} a^2 &= "+b3+"^2 + "+c3+"^2 - 2("+b3+")("+c3+") \\cos "+A3+"^\\circ \\\\ a &= "+fmtF(cv3,1)+" \\end{aligned} \\] The answer is <b>"+fmtF(cv3,1)+" m</b>.", {mode:"wide-cosine-side", shape:"mode-"+("wide-cosine-side"), b:b3, c:c3, A:A3});
     q3.figure=triSVG(a3,b3,c3,{side:["?",String(b3),String(c3)],ang:[""+A3+"°","",""],L:["A","B","C"]});
     return q3;
   }
@@ -6528,7 +6528,7 @@ E("u9-mixed-wide", 9, ["5.1","5.2","5.3"], 2, "gen", function(){
     var dists4=u9mkDeg(cv4,[[angs[1],"That is angle B, not the angle opposite side a."],[angs[2],"That is angle C, not the angle opposite side a."],[180-angs[0],"That is the supplement of angle A."]]);
     var q4=mcq("Triangle ABC has sides \\(a = "+fmtF(a4,1)+"\\) m, \\(b = "+fmtF(b4,1)+"\\) m and \\(c = "+c4+"\\) m. What is angle A, to the nearest degree?",
       {t:String(cv4), fb:"Yes: three sides call for the cosine law in angle form."}, dists4,
-      "Use the cosine law in angle form. \\[ \\begin{aligned} \\cos A &= \\frac{"+fmtF(b4,1)+"^2 + "+c4+"^2 - "+fmtF(a4,1)+"^2}{2("+fmtF(b4,1)+")("+c4+")} \\\\ A &= "+cv4+"^\\circ \\end{aligned} \\] The answer is <b>"+cv4+" degrees</b>.", {mode:"wide-cosine-angle", a:a4, b:b4, c:c4});
+      "Use the cosine law in angle form. \\[ \\begin{aligned} \\cos A &= \\frac{"+fmtF(b4,1)+"^2 + "+c4+"^2 - "+fmtF(a4,1)+"^2}{2("+fmtF(b4,1)+")("+c4+")} \\\\ A &= "+cv4+"^\\circ \\end{aligned} \\] The answer is <b>"+cv4+" degrees</b>.", {mode:"wide-cosine-angle", shape:"mode-"+("wide-cosine-angle"), a:a4, b:b4, c:c4});
     q4.figure=triSVG(a4,b4,c4,{side:[fmtF(a4,1),fmtF(b4,1),String(c4)],ang:["?","",""],L:(null)||["A","B","C"],nora:true});
     return q4;
   }
@@ -6546,7 +6546,7 @@ E("u9-mixed-wide", 9, ["5.1","5.2","5.3"], 2, "gen", function(){
   var q5=mcq("A triangle is to be built with angle A equal to \\("+A5+"^\\circ\\), side \\(b\\) equal to "+b5+" m, and side \\(a\\), opposite angle A, equal to "+fmtF(a5,1)+" m. The height from the far vertex to the base line works out to "+fmtF(hD,1)+" m. How many different triangles fit these givens?",
     {t:correctCount, fb:fbMap[correctCount]}, dists5,
     "Compare side a with the height and with side b. The height is \\("+fmtF(hD,1)+"\\) m and side b is "+b5+" m, while side a is "+fmtF(a5,1)+" m. "+fbMap[correctCount]+" The answer is <b>"+correctCount+"</b>.",
-    {mode:"wide-ambiguous", A:A5, b:b5, a:a5, kase:kase});
+    {mode:"wide-ambiguous", shape:"mode-"+("wide-ambiguous"), A:A5, b:b5, a:a5, kase:kase});
   q5.figure=u9AmbFig(A5, b5, a5, b5*u9sin(A5));
   return q5;
 }, ["Sort the givens first, then pick the law that matches the pattern.", "Look for a known side and opposite angle pair, two sides with the contained angle, or all three sides."]);
@@ -6647,7 +6647,7 @@ E("u9r-find-side", 9, ["5.3"], 1, "gen", function(){
   var q=mcq("In the right triangle shown, the right angle is at A and angle B is \\("+th+"^\\circ\\). Find the length of the side marked ?, to one decimal place.",
     {t:fmtF(ans,1), fb:"Yes: the setup "+(mode===0?"uses sine with the hypotenuse":mode===1?"uses cosine with the hypotenuse":"uses tangent with the adjacent side")+" and solves to that length."}, dists,
     "Pick the ratio built from the known side and the side being found, for angle B. \\[ \\begin{aligned} "+setup+" \\\\ x &= "+fmtF(ans,1)+" \\end{aligned} \\] The side is <b>"+fmtF(ans,1)+"</b> long.",
-    {mode:"bridge-find-side", th:th, sub:mode});
+    {mode:"bridge-find-side", th:th, sub:mode, shape:"sub-"+(mode)});
   q.figure=triSVG(a,b,c,{side:givenLab,ang:["90°",""+th+"°",""],L:["A","B","C"]});
   return q;
 }, ["For the marked angle, name the known side and the side being found: opposite, adjacent or hypotenuse.", "Choose the ratio that uses exactly those two sides, then solve it."]);
@@ -6694,7 +6694,7 @@ E("u9r-find-side-workplace", 9, ["5.3"], 2, "gen", function(){
   var q=mcq(story+" Give the answer to one decimal place.",
     {t:fmtF(ans,1), fb:"Yes: the ratio matches the known side and the side being found, and it solves to that value."}, dists,
     "Draw the right triangle in your work and pick the ratio using the known side and the side being found. \\[ \\begin{aligned} "+setup+" \\\\ x &= "+fmtF(ans,1)+" \\end{aligned} \\] The answer is <b>"+fmtF(ans,1)+" m</b>.",
-    {mode:"bridge-workplace", th:th, sub:mode, ctx:ctxNames[ctx]});
+    {mode:"bridge-workplace", th:th, sub:mode, shape:"sub-"+(mode), ctx:ctxNames[ctx]});
   q.figure=triSVG(a,b,c,{side:givenLab,ang:["90°",""+th+"°",""],L:["A","B","C"]});
   return q;
 }, ["Sketch the right triangle and mark the known side and the side being found for the given angle.", "Choose the ratio that uses exactly those two sides, then solve it."]);
@@ -6758,7 +6758,7 @@ E("u9r-elevation-depression", 9, ["5.3"], 2, "gen", function(){
   var q=mcq(story+" Give the answer to one decimal place.",
     {t:fmtF(ans,1), fb:"Yes: the height and the ground distance are the two legs, so the tangent ratio connects them with the angle."}, dists,
     "The height and the ground distance are the opposite and adjacent legs for the marked angle, so use the tangent ratio. \\[ \\begin{aligned} "+setup+" \\\\ x &= "+fmtF(ans,1)+" \\end{aligned} \\] The answer is <b>"+fmtF(ans,1)+" m</b>.",
-    {mode:"bridge-elevation", th:th, sub:mode});
+    {mode:"bridge-elevation", th:th, sub:mode, shape:"sub-"+(mode)});
   q.figure=triSVG(hyp,h,d,{side:givenLab,ang:["90°",""+th+"°",""],L:["A","B","C"]});
   return q;
 }, ["The height and the ground distance are the two legs of a right triangle. Name them opposite and adjacent for the marked angle.", "The ratio using the two legs is tangent. Set it up with the angle, then solve."]);
@@ -7247,33 +7247,33 @@ E("u10-wide-mixed", 10, ["7.1","7.2","7.4","7.7"], 1, "gen", function(){
     var cats=["red","blue","green","gold"];
     var dists=u10mkPct(cv,[[100-pct,"That is the percent for the other colours combined."],[100*counts[(fav+1)%4]/total,"That uses another colour's count."],[counts[fav],"That is the raw count with a percent sign."]]).map(function(d){return {t:d.t+"%", fb:d.fb};});
     var _bo0=balOpts({t:fmtF(cv,1)+"%", fb:"Yes: the tally for that colour over the total spins, as a percent."}, dists); return mcq("A spinner was spun "+total+" times with these tallies: red "+counts[0]+", blue "+counts[1]+", green "+counts[2]+", gold "+counts[3]+". Based on the data, what is the probability of "+cats[fav]+" as a percent, to one decimal place?", _bo0[0], _bo0[1],
-      "Use the data. \\[ \\begin{aligned} P &= \\frac{"+counts[fav]+"}{"+total+"} \\\\ &= "+fmtF(cv,1)+"\\% \\end{aligned} \\] The answer is <b>"+fmtF(cv,1)+"%</b>.", {mode:"wide-data-pct", fav:fav});
+      "Use the data. \\[ \\begin{aligned} P &= \\frac{"+counts[fav]+"}{"+total+"} \\\\ &= "+fmtF(cv,1)+"\\% \\end{aligned} \\] The answer is <b>"+fmtF(cv,1)+"%</b>.", {mode:"wide-data-pct", shape:"mode-"+("wide-data-pct"), fav:fav});
   }
   if(mode===1){
     var a=ri(2,11), b=ri(2,11); if(a===b) b+=2;
     var pct2=100*b/(a+b), cv2=Math.round(pct2*10)/10;
     var dists2=u10mkPct(cv2,[[100*a/(a+b),"That treats the first odds number as favourable. Odds against put the unfavourable parts first."],[100*a/b,"That is the odds against written as a percent, not a probability."],[100*b/a,"That flips the odds parts and gives a value that is not this probability."]]).map(function(d){return {t:d.t+"%", fb:d.fb};});
     var _bo1=balOpts({t:fmtF(cv2,1)+"%", fb:"Yes: odds against a : b leave b favourable parts out of a plus b in total."}, dists2); return mcq("The odds against an event are "+a+" : "+b+". What is the probability of the event, as a percent, to one decimal place?", _bo1[0], _bo1[1],
-      "Odds against "+a+" : "+b+" mean "+a+" unfavourable parts and "+b+" favourable parts. \\[ \\begin{aligned} P &= \\frac{"+b+"}{"+a+" + "+b+"} \\\\ &= "+fmtF(cv2,1)+"\\% \\end{aligned} \\] The answer is <b>"+fmtF(cv2,1)+"%</b>.", {mode:"wide-odds-against", a:a, b:b});
+      "Odds against "+a+" : "+b+" mean "+a+" unfavourable parts and "+b+" favourable parts. \\[ \\begin{aligned} P &= \\frac{"+b+"}{"+a+" + "+b+"} \\\\ &= "+fmtF(cv2,1)+"\\% \\end{aligned} \\] The answer is <b>"+fmtF(cv2,1)+"%</b>.", {mode:"wide-odds-against", shape:"mode-"+("wide-odds-against"), a:a, b:b});
   }
   if(mode===2){
     var pair=pick(u10PAIRS), f=pair[0], t=pair[1], dec=f/t, pct3=100*f/t;
     var dists3=u10mkNum(dec,[[pct3,"That is the percent value. A decimal probability stays between 0 and 1."],[1-dec,"That is the decimal for the event not happening."],[dec*10,"That shifts the decimal one place too far."]],2).map(function(d){return {t:d.t, fb:d.fb};});
     var _bo2=balOpts({t:fmt(dec), fb:"Yes: divide the numerator by the denominator."}, dists3); return mcq("A probability is given as "+u10fr(f,t)+". Express it as a decimal, to two decimal places where needed.", _bo2[0], _bo2[1],
-      "\\[ \\begin{aligned} \\frac{"+f+"}{"+t+"} &= "+fmt(dec)+" \\end{aligned} \\] The answer is <b>"+fmt(dec)+"</b>.", {mode:"wide-express-dec", f:f, t:t});
+      "\\[ \\begin{aligned} \\frac{"+f+"}{"+t+"} &= "+fmt(dec)+" \\end{aligned} \\] The answer is <b>"+fmt(dec)+"</b>.", {mode:"wide-express-dec", shape:"mode-"+("wide-express-dec"), f:f, t:t});
   }
   if(mode===3){
     var pair3=pick(u10PAIRS), f3=pair3[0], t3=pair3[1], mult3=ri(6,30), N3=t3*mult3, exp3=f3*mult3;
     var dists4=u10mkNum(exp3,[ [(t3-f3)*mult3,"That counts the trials where the event does not happen."],[N3,"That says the event happens every trial. The probability is below 1."],[f3*mult3*2,"That doubles the expected count. Multiply the probability by the number of trials once."]],0).map(function(d){return {t:d.t, fb:d.fb};});
     var _bo3=balOpts({t:String(exp3), fb:"Yes: expected count is the probability times the number of trials."}, dists4); return mcq("An event has probability "+u10fr(f3,t3)+". In "+N3+" trials, about how many times should the event be expected to happen?", _bo3[0], _bo3[1],
-      "\\[ \\begin{aligned} \\text{Expected} &= "+N3+" \\times \\frac{"+f3+"}{"+t3+"} \\\\ &= "+exp3+" \\end{aligned} \\] The answer is <b>"+exp3+"</b>.", {mode:"wide-expected", f:f3, t:t3, N:N3});
+      "\\[ \\begin{aligned} \\text{Expected} &= "+N3+" \\times \\frac{"+f3+"}{"+t3+"} \\\\ &= "+exp3+" \\end{aligned} \\] The answer is <b>"+exp3+"</b>.", {mode:"wide-expected", shape:"mode-"+("wide-expected"), f:f3, t:t3, N:N3});
   }
   if(mode===4){
     var pair4=pick(u10PAIRS), f4=pair4[0], t4=pair4[1], prize=pick([10,15,20,25,30,40,50]);
     var payout=prize*f4/t4;
     var dists5=u10mkNum(payout,[ [prize*(t4-f4)/t4,"That is the expected payout tied to not winning. A win pays the prize."],[prize,"That pays the full prize every game. Winning has a probability below 1."],[prize*f4,"That forgets to divide by the total in the probability."]],2).map(function(d){return {t:"$"+d.t, fb:d.fb};});
     var _bo4=balOpts({t:"$"+fmtF(payout,2), fb:"Yes: expected payout is the prize times the probability of winning."}, dists5); return mcq("A fairground game pays a prize of $"+prize+" when a player wins, and the probability of winning is "+u10fr(f4,t4)+". What is the expected payout per game, in dollars?", _bo4[0], _bo4[1],
-      "\\[ \\begin{aligned} \\text{Expected payout} &= "+prize+" \\times \\frac{"+f4+"}{"+t4+"} \\\\ &= "+fmtF(payout,2)+" \\end{aligned} \\] The answer is <b>$"+fmtF(payout,2)+"</b>.", {mode:"wide-payout", f:f4, t:t4, prize:prize});
+      "\\[ \\begin{aligned} \\text{Expected payout} &= "+prize+" \\times \\frac{"+f4+"}{"+t4+"} \\\\ &= "+fmtF(payout,2)+" \\end{aligned} \\] The answer is <b>$"+fmtF(payout,2)+"</b>.", {mode:"wide-payout", shape:"mode-"+("wide-payout"), f:f4, t:t4, prize:prize});
   }
   var pA=pick(u10PAIRS), pB=pick(u10PAIRS), guard=0;
   while(pA[0]/pA[1]===pB[0]/pB[1] && guard++<40){ pB=pick(u10PAIRS); }
@@ -7284,7 +7284,7 @@ E("u10-wide-mixed", 10, ["7.1","7.2","7.4","7.7"], 1, "gen", function(){
   });
   var _bo5=balOpts({t:correctTxt, fb:"Yes: comparing the two fractions shows that game has the larger value."}, dists6); return mcq("Game A is won with probability "+u10fr(pA[0],pA[1])+" and Game B is won with probability "+u10fr(pB[0],pB[1])+". Which game gives the greater probability of winning?", _bo5[0], _bo5[1],
     "Write both probabilities as decimals: Game A is "+fmt(pA[0]/pA[1])+" and Game B is "+fmt(pB[0]/pB[1])+". The larger value belongs to "+correctTxt+". The answer is <b>"+correctTxt+"</b>.",
-    {mode:"wide-compare", fa:pA[0], ta:pA[1], fb:pB[0], tb:pB[1]});
+    {mode:"wide-compare", shape:"mode-"+("wide-compare"), fa:pA[0], ta:pA[1], fb:pB[0], tb:pB[1]});
 }, ["Sort out which form each part of the question uses before calculating.", "Convert odds or fractions into a probability first, then answer the question asked."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Three taught steps chained: odds to probability, trials to probability, subtract in percent form.

@@ -86,14 +86,14 @@ E("u3-decimal-convert",3,["7.1"],1,"gen",function(){
     return numq("Convert "+r+" radians to degrees, to the nearest degree.",
       Math.round(deg),1.5,
       "Multiply by \\(\\frac{180^\\circ}{\\pi}\\): \\("+r+" \\times \\frac{180^\\circ}{\\pi} \\approx "+fmt(deg,1)+"^\\circ\\), which rounds to <b>"+Math.round(deg)+"°</b>. A proportion works the same way: \\(\\frac{180^\\circ}{\\pi} = \\frac{x}{"+r+"}\\).",
-      {r:r});
+      {r:r,shape:"rad-to-deg"});
   }
   var dg=pick([55,65,70,80,85,95,100,105,115,125,140,155,160,170,185,195,200,205,215,230,245,250,260,275,290,305,320,325,335,350]);
   var rad=dg*Math.PI/180;
   return numq("Convert \\("+dg+"^\\circ\\) to radians, to two decimal places.",
     Math.round(rad*100)/100,0.02,
     "Multiply by \\(\\frac{\\pi}{180^\\circ}\\): \\("+dg+" \\times \\frac{\\pi}{180} \\approx "+fmt(rad,3)+"\\), which rounds to <b>"+fmt(Math.round(rad*100)/100,2)+"</b> radians.",
-    {dg:dg});
+    {dg:dg,shape:"deg-to-rad"});
 });
 // LEVELBASIS: u3-graph-amplitude=direct recall
 E("u3-graph-amplitude",3,["7.2"],1,"gen",function(){
@@ -119,14 +119,14 @@ E("u3-graph-period-midline",3,["7.2"],1,"gen",function(){
     var q=mcq("What is the <b>period</b> of the sinusoidal function shown, in degrees?",
       ""+per,pd,
       "One complete cycle of the graph spans "+per+"° before the pattern repeats (measure peak to peak or start to start of a cycle). The period is <b>"+per+"°</b>. The coefficient \\(b = "+b+"\\) is not itself the period; the period is \\(\\frac{360^\\circ}{b}\\).",
-      {feat:feat,b:b});
+      {feat:feat, shape:"feat-"+(feat),b:b});
     q.figure=functionPlotSVG(fn,0,720,-(a+Math.abs(d)+2),a+Math.abs(d)+2,{gx:90,gy:1,labelX:true,labelY:true});
     return q;
   }
   var q2=mcq("What is the <b>equation of the midline</b> (sinusoidal axis) of the function shown?",
     "y = "+d,["y = "+a,"y = "+(d+a),"y = "+(-d===0?1:-d)],
     "The graph oscillates evenly between \\(y = "+(d+a)+"\\) and \\(y = "+(d-a)+"\\); the midline sits halfway between them: \\(\\frac{"+(d+a)+" + ("+(d-a)+")}{2} = "+d+"\\). The midline is <b>\\(y = "+d+"\\)</b>.",
-    {feat:feat,d:d});
+    {feat:feat, shape:"feat-"+(feat),d:d});
   q2.figure=functionPlotSVG(fn,0,720,-(a+Math.abs(d)+2),a+Math.abs(d)+2,{gx:90,gy:1,labelX:true,labelY:true});
   return q2;
 });
@@ -211,14 +211,14 @@ E("u3-eq-amplitude-period",3,["7.4"],1,"gen",function(){
     return mcq("What is the <b>amplitude</b> of \\("+eq+"\\)?",
       _na[0],_na[1],
       "The amplitude is \\(|a|\\), the size of the coefficient in front of the "+trig+" term: \\(|"+a+"| = "+Math.abs(a)+"\\). The sign of \\(a\\) only flips the graph; it does not change the amplitude.",
-      {feat:feat,a:a,b:b});
+      {feat:feat, shape:"feat-"+(feat),a:a,b:b});
   }
   var per=360/b;
   var _np=normOpts(""+per,[""+b,""+(360*b===per?180:360*b),""+(per===360?90:360)]);
   return mcq("What is the <b>period</b>, in degrees, of \\("+eq+"\\)?",
     _np[0],_np[1],
     "The period is \\(\\frac{360^\\circ}{b} = \\frac{360^\\circ}{"+b+"} = "+per+"^\\circ\\). The coefficient \\(b = "+b+"\\) compresses or stretches the basic cycle; it is not the period itself.",
-    {feat:feat,b:b,per:per});
+    {feat:feat, shape:"feat-"+(feat),b:b,per:per});
 });
 // LEVELBASIS: u3-eq-range-midline=direct recall
 E("u3-eq-range-midline",3,["7.4"],1,"gen",function(){
@@ -230,13 +230,13 @@ E("u3-eq-range-midline",3,["7.4"],1,"gen",function(){
     return mcq("What is the <b>equation of the midline</b> of \\("+eq+"\\)?",
       "y = "+d,["y = "+a,"y = "+(-d),"y = "+(d+Math.abs(a))],
       "The midline is set by the vertical shift \\(d\\): the graph oscillates evenly around \\(y = d = "+d+"\\). The value \\("+hi+"\\) is the maximum, not the midline.",
-      {feat:feat,d:d});
+      {feat:feat, shape:"feat-"+(feat),d:d});
   }
   return mcq("What is the <b>range</b> of \\("+eq+"\\)?",
     "\\(\\{y \\mid "+lo+" \\le y \\le "+hi+"\\}\\)",
     ["\\(\\{y \\mid "+(-Math.abs(a))+" \\le y \\le "+Math.abs(a)+"\\}\\)","\\(\\{y \\mid "+d+" \\le y \\le "+hi+"\\}\\)","\\(\\{y \\mid "+lo+" \\le y \\le "+d+"\\}\\)"],
     "The amplitude is \\(|a| = "+Math.abs(a)+"\\), so the graph runs from \\(d - |a| = "+lo+"\\) up to \\(d + |a| = "+hi+"\\) around the midline \\(y = "+d+"\\). The interval that stops at the midline, and the one that forgets the vertical shift, are the traps.",
-    {feat:feat,a:a,d:d});
+    {feat:feat, shape:"feat-"+(feat),a:a,d:d});
 });
 // LEVELBASIS: u3-eq-phase-shift=direct recall
 E("u3-eq-phase-shift",3,["7.4"],1,"var",varset([
@@ -313,12 +313,12 @@ E("u3-data-fit-params",3,["7.6"],1,"gen",function(){
     var q=mcq("Heights of a tide in Petty Harbour are recorded every 3 hours. "+tbl+" Which value, in metres, is the <b>amplitude</b> of a sinusoidal model of this data?",
       fmt(a),[fmt(d),fmt(d+a),fmt(2*a)],
       "The heights run from a low of "+fmt(d-a)+" m to a high of "+fmt(d+a)+" m around a midline of "+fmt(d)+" m. The amplitude is the distance from the midline to the high: "+fmt(d+a)+" - "+fmt(d)+" = <b>"+fmt(a)+" m</b>.",
-      {feat:feat,a:a,d:d}); q.figure=fig; return q;
+      {feat:feat, shape:"feat-"+(feat),a:a,d:d}); q.figure=fig; return q;
   }
   var q=mcq("Heights of a tide in Petty Harbour are recorded every 3 hours. "+tbl+" Which value, in hours, is the <b>period</b> of a sinusoidal model of this data?",
     "12",["6","24","3"],
     "The pattern high, mid, low, mid returns to its starting height at 12 h (high at 3 h repeats at 15 h), so one full cycle takes <b>12 h</b>. The 6 h figure is only the high-to-low half cycle.",
-    {feat:feat,a:a,d:d}); q.figure=fig; return q;
+    {feat:feat, shape:"feat-"+(feat),a:a,d:d}); q.figure=fig; return q;
 });
 // LEVELBASIS: u3-data-equation=taught procedure, multi-step
 E("u3-data-equation",3,["7.6"],2,"gen",function(){

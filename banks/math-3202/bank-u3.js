@@ -255,7 +255,7 @@ E("u3-context-match-gen", 3, ["6.13"], 2, "gen", function(){
   var q=mcq("The graph shows a quantity changing over time. Which context matches the shape of the graph?",
     {t:correctTxt, fb:"Yes: "+sh.why+", which matches that story."}, opts,
     "Describe the shape first: "+sh.why+". The context whose story follows that shape is the match. The answer is <b>"+correctTxt+"</b>.",
-    {shape:si, scale:scale});
+    {shape:"ctx-"+si, scale:scale});
   q.figure=u3Plot(pts,6,yMax,"Time","Amount",true);
   return q;
 }, ["Match the story to the shape, section by section.", "Start by saying whether the graph rises, levels off or falls in each part."]);

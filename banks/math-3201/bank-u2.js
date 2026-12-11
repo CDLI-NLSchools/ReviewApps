@@ -109,7 +109,7 @@ E("u2-characteristics-equation",2,["3.18"],1,"gen",function(){
     return mcq("Which statement describes the <b>end behaviour</b> of \\("+f+"\\)?",
       "It extends from "+corr,
       ["It extends from "+(a>0?"Quadrant II to Quadrant IV":"Quadrant III to Quadrant I"),"It extends from Quadrant II to Quadrant I","It extends from Quadrant III to Quadrant IV"],
-      "The function is a cubic (odd degree) with leading coefficient "+a+". "+(a>0?"A positive leading coefficient means the left end falls and the right end rises: Quadrant III to Quadrant I.":"A negative leading coefficient reverses the cubic: Quadrant II to Quadrant IV.")+" The roots affect where the graph crosses the axis, not the end behaviour.",{feat:feat,a:a});
+      "The function is a cubic (odd degree) with leading coefficient "+a+". "+(a>0?"A positive leading coefficient means the left end falls and the right end rises: Quadrant III to Quadrant I.":"A negative leading coefficient reverses the cubic: Quadrant II to Quadrant IV.")+" The roots affect where the graph crosses the axis, not the end behaviour.",{feat:feat,a:a,shape:"feat-end"});
   }
   if(feat==="count"){
     var shape=pick(["distinct","double","triple"]);
@@ -122,7 +122,7 @@ E("u2-characteristics-equation",2,["3.18"],1,"gen",function(){
     return mcq("How many <b>distinct x-intercepts</b> does \\("+fstr+"\\) have?",
       ""+fcnt,["0","1","2","3"].filter(function(x){return x!==""+fcnt;}),
       (shape==="distinct"?"Each of the three different linear factors gives its own x-intercept: \\(x = "+u+"\\), \\(x = "+v+"\\) and \\(x = "+w+"\\).":(shape==="double"?"The squared factor "+linF(u)+"^2 touches the axis at \\(x = "+u+"\\) but it is still only one distinct intercept; together with \\(x = "+v+"\\) there are 2 distinct x-intercepts.":"The cubed factor gives a single distinct x-intercept, \\(x = "+u+"\\), where the graph flattens and crosses."))+" The count is <b>"+fcnt+"</b>.",
-      {feat:feat,shape:shape});
+      {feat:feat,shape:"feat-count"});
   }
   var a3=pick([2,3,-2,-3]),p=ri(-5,5),qq=ri(-5,5),rr=ri(-5,5),t3=0;
   while((p===0||qq===0||rr===0||p===qq||p===rr||qq===rr)&&t3<80){p=ri(-5,5);qq=ri(-5,5);rr=ri(-5,5);t3++;}
@@ -132,7 +132,7 @@ E("u2-characteristics-equation",2,["3.18"],1,"gen",function(){
   return mcq("What is the <b>y-intercept</b> of \\(f(x) = "+(a3<0?"-":"")+Math.abs(a3)+linF(p)+linF(qq)+linF(rr)+"\\)?",
     ""+Y,[""+(a3*P),""+(-P),""+S],
     "Set \\(x = 0\\): each factor becomes the negative of its root, so \\(f(0) = "+a3+" \\times ("+(-p)+") \\times ("+(-qq)+") \\times ("+(-rr)+") = "+Y+"\\). Three negative factors give a negative product before the leading coefficient is applied. The y-intercept is <b>"+Y+"</b>.",
-    {feat:"yint",Y:Y});
+    {feat:"yint",Y:Y,shape:"feat-yint"});
 });
 // LEVELBASIS: u2-match-equation-graph=indicator-named taught procedure
 E("u2-match-equation-graph",2,["3.19"],2,"gen",function(){
@@ -193,7 +193,7 @@ E("u2-graph-characteristics",2,["3.17"],1,"gen",function(){
     var q=mcq("What is the <b>range</b> of the polynomial function shown?",
       "\\(\\{y \\mid "+corr+", \\ y \\in \\mathbb{R}\\}\\)",
       ["\\(\\{y \\mid y \\ge "+(-k)+", \\ y \\in \\mathbb{R}\\}\\)","\\(\\{y \\mid "+(s>0?("y \\le "+k):("y \\ge "+k))+", \\ y \\in \\mathbb{R}\\}\\)","\\(\\{y \\mid y \\in \\mathbb{R}\\}\\)"],
-      "The vertex of the parabola is at \\(y = "+k+"\\) and the graph "+(s>0?"opens upward, so every value from "+k+" upward occurs":"opens downward, so every value from "+k+" downward occurs")+". The range is <b>\\(\\{y \\mid "+corr+"\\}\\)</b>.",{feat:feat,k:k});
+      "The vertex of the parabola is at \\(y = "+k+"\\) and the graph "+(s>0?"opens upward, so every value from "+k+" upward occurs":"opens downward, so every value from "+k+" downward occurs")+". The range is <b>\\(\\{y \\mid "+corr+"\\}\\)</b>.",{feat:feat, shape:"feat-"+(feat),k:k});
     q.figure=functionPlotSVG(fn,-6,6,-10,14);return q;
   }
   if(feat==="xint"){
@@ -203,7 +203,7 @@ E("u2-graph-characteristics",2,["3.17"],1,"gen",function(){
     var roots=[r1,r2,-2];var distinct=new Set(roots).size;
     var q2=mcq("How many <b>x-intercepts</b> does the graphed polynomial function have?",
       ""+distinct,["0","1","2","3"].filter(function(v){return v!==""+distinct;}),
-      "Count where the curve crosses the x-axis: it crosses at "+distinct+" distinct point"+(distinct===1?"":"s")+", so there are <b>"+distinct+" x-intercepts</b>.",{feat:feat,distinct:distinct});
+      "Count where the curve crosses the x-axis: it crosses at "+distinct+" distinct point"+(distinct===1?"":"s")+", so there are <b>"+distinct+" x-intercepts</b>.",{feat:feat, shape:"feat-"+(feat),distinct:distinct});
     q2.figure=functionPlotSVG(fn2,-6,6,-30,30);return q2;
   }
   var k3=pick([-6,-3,2,4,6]),a3=pick([1,-1]),h3=ri(-2,1),Y3,vals3,g3=0;
@@ -212,7 +212,7 @@ E("u2-graph-characteristics",2,["3.17"],1,"gen",function(){
   var fn3=function(x){return a3*(x-h3)*(x-h3)+k3;};
   var q3=mcq("What is the <b>y-intercept</b> of the graphed polynomial function?",
     ""+Y3,[""+k3,""+(-Y3),""+(a3*(h3+1)*(h3+1)+k3)],
-    "The y-intercept is where the curve crosses the y-axis, at \\(x = 0\\). Reading the graph there gives <b>"+Y3+"</b>. (The vertex value "+k3+" is the distractor: it is read at the turning point, not at the y-axis.)",{feat:feat});
+    "The y-intercept is where the curve crosses the y-axis, at \\(x = 0\\). Reading the graph there gives <b>"+Y3+"</b>. (The vertex value "+k3+" is the distractor: it is read at the turning point, not at the y-axis.)",{feat:feat, shape:"feat-"+(feat)});
   q3.figure=functionPlotSVG(fn3,-6,6,-10,14);return q3;
 });
 // Level audit Nov 25, 2026: retagged 1 to 2. The matching list bundles four characteristics (degree, leading coefficient sign, turning points, y-intercept); coordinating several graph readings to discriminate the options is Webb DOK 2, not a single read.
@@ -282,7 +282,7 @@ E("u2-correct-the-claim-cr",2,["3.17"],2,"var",varset([
        "Both ends of the graph rise without bound",
        "Both ends of the graph fall without bound"],
       "The degree is odd and the leading coefficient is negative, so the two ends go in opposite directions: the left end rises and the right end falls. The student described the end behaviour of a cubic with a positive leading coefficient.",
-      {sc:"end-behaviour"});
+      {sc:"end-behaviour", shape:"sc-"+("end-behaviour")});
   },
   function(){
     var r=pick([1,2,3]), s=pick([-3,-2,-1,4]);
@@ -293,7 +293,7 @@ E("u2-correct-the-claim-cr",2,["3.17"],2,"var",varset([
        "The graph touches the x-axis at \\(x = "+s+"\\) and turns around",
        "The graph crosses the x-axis at \\(x = "+r+"\\) and flattens there"],
       "The factor "+linF(r)+" appears squared, so the zero at \\(x = "+r+"\\) has multiplicity 2, an even multiplicity: the graph touches the axis there and turns around rather than crossing. The zero at \\(x = "+s+"\\) has multiplicity 1, so the graph crosses there.",
-      {sc:"multiplicity"});
+      {sc:"multiplicity", shape:"sc-"+("multiplicity")});
   },
   function(){
     var a=pick([1,2,-1,-2]), b=ri(-4,4), c=ri(-5,5), d=ri(-6,6);
@@ -303,7 +303,7 @@ E("u2-correct-the-claim-cr",2,["3.17"],2,"var",varset([
        "A cubic function has exactly three turning points, as the student says",
        "A cubic function can have any number of turning points"],
       "The derivative of a cubic is a quadratic, which has at most two zeros, so a cubic graph has at most two turning points. (Some cubics, such as \\(y = x^3\\), have none, so exactly two is not guaranteed either.)",
-      {sc:"turning-points"});
+      {sc:"turning-points", shape:"sc-"+("turning-points")});
   }
 ]));
 // LEVELBASIS: u2-zeros-and-intercept-cr=taught procedure, multi-step

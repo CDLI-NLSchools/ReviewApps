@@ -122,7 +122,7 @@ E("u4-graph-characteristics",4,["4.12"],1,"gen",function(){
       "\\(\\{y \\mid y > 0, \\ y \\in \\mathbb{R}\\}\\)",
       ["\\(\\{y \\mid y > "+A+", \\ y \\in \\mathbb{R}\\}\\)","\\(\\{y \\mid y \\ge 0, \\ y \\in \\mathbb{R}\\}\\)","\\(\\{y \\mid y \\in \\mathbb{R}\\}\\)"],
       "The curve stays above the x-axis and approaches it without ever touching: there are no zero or negative outputs, but every positive value occurs. The range is <b>\\(\\{y \\mid y > 0\\}\\)</b>. Note the curve passes through \\((0, "+A+")\\) but "+A+" is the y-intercept, not a boundary of the range.",
-      {feat:feat,A:A,bp:bp});
+      {feat:feat, shape:"feat-"+(feat),A:A,bp:bp});
     q.figure=functionPlotSVG(fn,win.x0,win.x1,win.y0,win.y1,{gx:1,gy:5,labelX:true});return q;
   }
   if(feat==="yint"){
@@ -130,7 +130,7 @@ E("u4-graph-characteristics",4,["4.12"],1,"gen",function(){
     var q2=mcq("What is the <b>y-intercept</b> of the exponential function shown?",
       ny[0],ny[1],
       "The y-intercept is where the curve crosses the y-axis, at \\(x = 0\\). Reading the graph there gives <b>"+A+"</b>.",
-      {feat:feat,A:A,bp:bp});
+      {feat:feat, shape:"feat-"+(feat),A:A,bp:bp});
     q2.figure=functionPlotSVG(fn,win.x0,win.x1,win.y0,win.y1,{gx:1,gy:5,labelX:true});return q2;
   }
   var growth=bv>1;
@@ -140,7 +140,7 @@ E("u4-graph-characteristics",4,["4.12"],1,"gen",function(){
      "It has an x-intercept where the curve crosses the axis",
      "Its range includes negative values"],
     "Reading left to right, the curve "+(growth?"climbs steadily, so the function is increasing":"falls steadily toward the x-axis, so the function is decreasing")+". An exponential of the form \\(y = a(b)^x\\) with \\(a > 0\\) never crosses the x-axis and never takes negative values, which rules out the other two statements.",
-    {feat:feat,A:A,bp:bp});
+    {feat:feat, shape:"feat-"+(feat),A:A,bp:bp});
   q3.figure=functionPlotSVG(fn,win.x0,win.x1,win.y0,win.y1,{gx:1,gy:5,labelX:true});return q3;
 });
 // LEVELBASIS: u4-eq-characteristics=direct recall
@@ -171,20 +171,20 @@ E("u4-eq-characteristics",4,["4.13"],1,"gen",function(){
     return mcq("What is the <b>y-intercept</b> of \\("+eq+"\\)?",
       ny[0],ny[1],
       "Set \\(x = 0\\): any base to the power 0 is 1, so \\(y = "+A+" \\times 1 = "+A+"\\). The y-intercept of \\(y = a(b)^x\\) is always \\(a\\): <b>"+A+"</b>.",
-      {feat:feat,A:A});
+      {feat:feat, shape:"feat-"+(feat),A:A});
   }
   if(feat==="range"){
     return mcq("What is the <b>range</b> of \\("+eq+"\\)?",
       "\\(\\{y \\mid y > 0, \\ y \\in \\mathbb{R}\\}\\)",
       ["\\(\\{y \\mid y > "+A+", \\ y \\in \\mathbb{R}\\}\\)","\\(\\{y \\mid y \\ge 0, \\ y \\in \\mathbb{R}\\}\\)","\\(\\{y \\mid y < 0, \\ y \\in \\mathbb{R}\\}\\)"],
       "Powers of a positive base are always positive, and multiplying by \\(a = "+A+" > 0\\) keeps them positive, so every output is greater than 0 and the x-axis is a horizontal asymptote. The range is <b>\\(\\{y \\mid y > 0\\}\\)</b>, whatever the values of \\(a\\) and \\(b\\).",
-      {feat:feat,A:A});
+      {feat:feat, shape:"feat-"+(feat),A:A});
   }
   var nf=normOpts(fmt(bv),[""+A,""+fmt(A*bv),""+fmt(bv*bv)]);
   return mcq("For \\("+eq+"\\), by what <b>factor</b> does the value of \\(y\\) change each time \\(x\\) increases by 1?",
     nf[0],nf[1],
     "Each increase of 1 in \\(x\\) adds one more multiplication by the base: \\(y\\) is multiplied by \\(b = "+fmt(bv)+"\\) every step. That constant multiple is the growth (or decay) factor; \\(a = "+A+"\\) is only the starting value at \\(x = 0\\).",
-    {feat:feat,A:A,bp:bp});
+    {feat:feat, shape:"feat-"+(feat),A:A,bp:bp});
 });
 // LEVELBASIS: u4-match-graph=taught procedure, multi-step
 E("u4-match-graph",4,["4.11"],2,"gen",function(){
@@ -365,13 +365,13 @@ E("u4-growth-model-eval",4,["4.9"],2,"gen",function(){
     return numq(ctx.w+" is modelled by \\(P(t) = "+P0+"("+b+")^{t/"+D+"}\\), where \\(t\\) is in "+ctx.u+". What is the population after "+t+" "+ctx.u+"?",
       ans,0.01,
       "Substitute \\(t = "+t+"\\): the exponent is \\(\\frac{"+t+"}{"+D+"} = "+kk+"\\), the number of growth periods that have passed. \\[ \\begin{aligned} P("+t+") &= "+P0+" \\times "+b+"^{"+kk+"} \\\\ &= "+P0+" \\times "+Math.pow(b,kk)+" \\\\ &= "+ans+" \\end{aligned} \\]",
-      {fam:fam,P0:P0,b:b,D:D});
+      {fam:fam, shape:"fam-"+(fam),P0:P0,b:b,D:D});
   }
   var kk2=pick([2,3,4]),target=P0*Math.pow(b,kk2),ans2=D*kk2;
   return numq(ctx.w+" is modelled by \\(P(t) = "+P0+"("+b+")^{t/"+D+"}\\), where \\(t\\) is in "+ctx.u+". After how many "+ctx.u+" does the population reach "+target+"?",
     ans2,0.01,
     "Set the model equal to the target and solve: \\[ \\begin{aligned} "+P0+"("+b+")^{t/"+D+"} &= "+target+" \\\\ ("+b+")^{t/"+D+"} &= "+Math.pow(b,kk2)+" \\\\ \\frac{t}{"+D+"} &= "+kk2+" \\\\ t &= "+ans2+" \\end{aligned} \\] The target is "+kk2+" growth periods of "+D+" "+ctx.u+" each, so \\(t = "+ans2+"\\) "+ctx.u+".",
-    {fam:fam,P0:P0,b:b,D:D});
+    {fam:fam, shape:"fam-"+(fam),P0:P0,b:b,D:D});
 });
 // LEVELBASIS: u4-half-life=taught procedure, multi-step
 E("u4-half-life",4,["4.9"],2,"gen",function(){
@@ -385,13 +385,13 @@ E("u4-half-life",4,["4.9"],2,"gen",function(){
     return numq(ctx.w+" has a half-life of "+h+" "+ctx.u+" and starts at "+A0+" "+ctx.amt+". The amount remaining is modelled by \\(A(t) = "+A0+"\\left(\\frac{1}{2}\\right)^{t/"+h+"}\\). How many "+ctx.amt+" remain after "+t+" "+ctx.u+"?",
       ans,0.01,
       "The exponent counts half-lives: \\(\\frac{"+t+"}{"+h+"} = "+kk+"\\). So \\(A("+t+") = "+A0+" \\times \\left(\\frac{1}{2}\\right)^{"+kk+"} = \\frac{"+A0+"}{"+Math.pow(2,kk)+"} = "+ans+"\\) "+ctx.amt+".",
-      {fam:fam,A0:A0,h:h});
+      {fam:fam, shape:"fam-"+(fam),A0:A0,h:h});
   }
   var kk2=pick([2,3,4]),target=A0/Math.pow(2,kk2),ans2=h*kk2;
   return numq(ctx.w+" has a half-life of "+h+" "+ctx.u+" and starts at "+A0+" "+ctx.amt+". After how many "+ctx.u+" will only "+target+" "+ctx.amt+" remain?",
     ans2,0.01,
     "Count the halvings: "+A0+" halves to "+(A0/2)+", then "+(A0/4)+", reaching "+target+" after "+kk2+" half-lives. Each takes "+h+" "+ctx.u+", so the time is \\("+kk2+" \\times "+h+" = "+ans2+"\\) "+ctx.u+".",
-    {fam:fam,A0:A0,h:h});
+    {fam:fam, shape:"fam-"+(fam),A0:A0,h:h});
 });
 // LEVELBASIS: u4-compound-model=taught procedure, multi-step
 E("u4-compound-model",4,["4.9"],2,"gen",function(){
@@ -407,7 +407,7 @@ E("u4-compound-model",4,["4.9"],2,"gen",function(){
       "\\("+model(istr,n+"t")+"\\)",
       ["\\("+model(fmt(r/100,2),n+"t")+"\\)","\\("+model(istr,"t")+"\\)","\\("+model(fmt(r/100/n/n,4),n+"t")+"\\)"],
       "Compound interest uses \\(A = P\\left(1 + \\frac{r}{n}\\right)^{nt}\\): the rate per period is \\(\\frac{"+r+"\\%}{"+n+"} = "+fmt(r/n,2)+"\\% = "+istr+"\\), and there are \\("+n+"t\\) periods in \\(t\\) years. Forgetting to divide the rate, or forgetting to multiply the exponent by "+n+", gives the traps.",
-      {fam:fam,P:P,r:r,n:n});
+      {fam:fam,P:P,r:r,n:n,shape:"choose"});
   }
   var P2=pick([1200,1800,2400,3000,3600]);
   var ask=pick(["rate","freq"]);
@@ -415,13 +415,13 @@ E("u4-compound-model",4,["4.9"],2,"gen",function(){
     return mcq("An investment is modelled by \\(A(t) = "+P2+"(1 + "+istr+")^{"+n+"t}\\). What is the <b>annual</b> interest rate?",
       r+"%",[fmt(r/n,2)+"%",(r*n)+"%",fmt(i*100,2)+"% compounded "+nName],
       "The amount inside the brackets is the rate per period: "+istr+" = "+fmt(r/n,2)+"% per period, with "+n+" periods per year. The annual (nominal) rate is "+n+" \\(\\times\\) "+fmt(r/n,2)+"% = <b>"+r+"%</b>. Reading "+istr+" itself as the annual rate is the trap.",
-      {fam:fam,ask:ask,r:r,n:n});
+      {fam:fam,ask:ask,r:r,n:n,shape:"read-"+ask});
   }
   return mcq("An investment is modelled by \\(A(t) = "+P2+"(1 + "+istr+")^{"+n+"t}\\). How often is the interest compounded?",
     n===2?"Semi-annually (twice a year)":(n===4?"Quarterly (four times a year)":"Monthly (twelve times a year)"),
     ["Annually (once a year)","Semi-annually (twice a year)","Quarterly (four times a year)","Monthly (twelve times a year)"].filter(function(v){return v.indexOf(n===2?"Semi":(n===4?"Quarterly":"Monthly"))!==0;}),
     "In \\(A = P(1 + i)^{nt}\\), the coefficient of \\(t\\) in the exponent counts the compounding periods per year: here it is "+n+", so interest is compounded "+n+" times a year, "+(n===2?"semi-annually":(n===4?"quarterly":"monthly"))+". (The per-period rate \\(i = "+istr+"\\) agrees: it is the "+r+"% annual rate divided by "+n+".)",
-    {fam:fam,ask:ask,r:r,n:n});
+    {fam:fam,ask:ask,r:r,n:n,shape:"read-"+ask});
 });
 // LEVELBASIS: u4-app-decision=taught procedure, multi-step
 E("u4-app-decision",4,["4.5"],2,"var",varset([

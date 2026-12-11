@@ -346,7 +346,7 @@ E("u3-cone-pyramid-volume", 3, ["3.12","3.15"], 2, "gen", function(){
        {t:fmt(Math.round(ds[1]))+" cm\u00B3", fb:"That takes one half; a cone takes one third, not one half."},
        {t:fmt(Math.round(ds[2]))+" cm\u00B3", fb:"That forgets to square the radius before dividing by 3."}],
       "For a cone, \\(V = \\frac{\\pi r^2 h}{3}\\). \\[ \\begin{aligned} V &= \\frac{\\pi ("+r+")^2 ("+h+")}{3} \\\\ &\\approx "+fmt(ans)+"\\ \\text{cm}^3 \\end{aligned} \\] The answer is <b>about "+fmt(Math.round(ans))+" cm\u00B3</b>.",
-      {mode:mode,r:r,h:h});
+      {mode:mode, shape:"mode-"+(mode),r:r,h:h});
     q.figure=u3vConeFig(r,h,"cm");
     return q;
   }
@@ -358,7 +358,7 @@ E("u3-cone-pyramid-volume", 3, ["3.12","3.15"], 2, "gen", function(){
      {t:fmt(ds2[1])+" cm\u00B3", fb:"That takes one half; a pyramid takes one third, not one half."},
      {t:fmt(ds2[2])+" cm\u00B3", fb:"That is only the base area; the height and the one third are both missing."}],
     "For a square pyramid, \\(V = \\frac{lwh}{3}\\). \\[ \\begin{aligned} V &= \\frac{"+l+" \\times "+w+" \\times "+h+"}{3} \\\\ &= "+fmt(ans2)+"\\ \\text{cm}^3 \\end{aligned} \\] The answer is <b>"+fmt(ans2)+" cm\u00B3</b>.",
-    {mode:mode,l:l,w:w,h:h});
+    {mode:mode, shape:"mode-"+(mode),l:l,w:w,h:h});
   q2.figure=u3vPyrFig(l,w,h,"cm");
   return q2;
 }, ["Cones and pyramids each take one third of the matching cylinder or prism.", "Find the full cylinder or prism volume first, then divide by 3."]);
@@ -386,7 +386,7 @@ E("u3-capacity-tools", 3, ["3.13","3.6"], 2, "gen", function(){
        {t:start+"", fb:"That is the starting level of the water alone."},
        {t:(fin+start)+"", fb:"Adding the two levels double counts the water; subtract to find the rise."}]); return mcq("A graduated cylinder holds "+start+" mL of water. A stone is lowered in and the level rises to "+fin+" mL. The stone is a solid, so the rise measures the space it takes up. What is the volume of the stone, in cubic centimetres?", _bo0[0], _bo0[1],
       "Displacement: subtract the starting level from the final level. \\[ \\begin{aligned} V &= "+fin+" - "+start+" \\\\ &= "+vol+"\\ \\text{mL} = "+vol+"\\ \\text{cm}^3 \\end{aligned} \\] The answer is <b>"+vol+" cm\u00B3</b>.",
-      {mode:mode,start:start,fin:fin});
+      {mode:mode, shape:"mode-"+(mode),start:start,fin:fin});
   }
   if(mode==="fill"){
     var cap=pick([400,500,600,800,1000]), frac=pick([[1,2,"one half"],[1,4,"one quarter"],[3,4,"three quarters"]]);
@@ -395,14 +395,14 @@ E("u3-capacity-tools", 3, ["3.13","3.6"], 2, "gen", function(){
        {t:(cap+amt)+"", fb:"That adds the full capacity to the filled amount, which double counts the jug."},
        {t:(amt/2)+"", fb:"That halves the filled amount a second time; apply the fraction once."}]); return mcq("A measuring jug has a capacity of "+cap+" mL. It is filled to the "+frac[2]+" mark. How much liquid is in the jug, in millilitres?", _bo1[0], _bo1[1],
       "Capacity is what the jug can hold in total; multiply by the filled fraction. \\[ \\begin{aligned} \\text{Amount} &= "+cap+" \\times \\frac{"+frac[0]+"}{"+frac[1]+"} \\\\ &= "+amt+"\\ \\text{mL} \\end{aligned} \\] The answer is <b>"+amt+" mL</b>.",
-      {mode:mode,cap:cap,amt:amt});
+      {mode:mode, shape:"mode-"+(mode),cap:cap,amt:amt});
   }
   var spoon=pick([5,15]), n=ri(4,12), tot=spoon*n;
   var _bo2=balOpts({t:tot+"", fb:"Yes: spoonfuls times the size of one spoon."}, [{t:(tot-spoon)+"", fb:"That is one spoonful short of the full bottle."},
      {t:spoon+"", fb:"That is one spoonful only, not the whole bottle."},
      {t:(tot*10)+"", fb:"That is ten times too large; multiply the count by the spoon size once."}]); return mcq("A cook measures syrup with a "+spoon+" mL measuring spoon. A bottle takes "+n+" level spoonfuls to empty. What is the capacity of the bottle, in millilitres?", _bo2[0], _bo2[1],
     "Multiply the number of spoonfuls by the capacity of one spoon. \\[ \\begin{aligned} \\text{Capacity} &= "+n+" \\times "+spoon+" \\\\ &= "+tot+"\\ \\text{mL} \\end{aligned} \\] The answer is <b>"+tot+" mL</b>.",
-    {mode:mode,spoon:spoon,n:n});
+    {mode:mode, shape:"mode-"+(mode),spoon:spoon,n:n});
 }, ["Capacity work uses a measuring tool: a level, a fill fraction, or a count of spoonfuls.", "For displacement subtract the two levels; for a fill fraction multiply it by the full capacity."]);
 
 E("u3-dimension-change", 3, ["3.14"], 2, "gen", function(){
@@ -420,7 +420,7 @@ E("u3-dimension-change", 3, ["3.14"], 2, "gen", function(){
     {t:fmt(ans)+" cm\u00B3", fb:"Yes: the volume scales by the factor for the change described."},
     ds.map(function(x,i){return {t:fmt(x)+" cm\u00B3", fb:"That scaling factor does not match the change: count how many dimensions changed and whether a radius was squared."};}),
     "Volume scales by the product of the dimension factors. Here the factor is \\("+fmt(s.f)+"\\). \\[ \\begin{aligned} V_{new} &= "+V+" \\times "+fmt(s.f)+" \\\\ &= "+fmt(ans)+"\\ \\text{cm}^3 \\end{aligned} \\] The answer is <b>"+fmt(ans)+" cm\u00B3</b>.",
-    {change:s.d, V:V});
+    {change:s.d, shape:"dc-"+(/every/.test((s.d))?"all":(/radius/.test((s.d))?"radius":"one")), V:V});
 }, ["Each changed dimension contributes its own factor, and a radius change counts twice because it is squared.", "Decide the factor for one changed dimension, then multiply the factors together."]);
 
 E("u3-one-third", 3, ["3.15"], 2, "gen", function(){
@@ -507,7 +507,7 @@ E("u3-error-analysis", 3, ["2.5"], 2, "gen", function(){
        {t:"There is no error; "+fmt(Math.round(wrong))+" cm\u00B3 is correct, exactly as the student worked it out", fb:"That value is the cylinder volume for the same base and height, so the one third is missing."},
        {t:"The student should have used the surface area formula in its place", fb:"The question asks for volume; the fix is the one third in the cone volume formula."}],
       "A cone is one third of the matching cylinder. \\[ \\begin{aligned} V &= \\frac{\\pi ("+r+")^2 ("+h+")}{3} \\\\ &\\approx "+fmt(right)+"\\ \\text{cm}^3 \\end{aligned} \\] The answer is <b>the student used the cylinder formula; divide by 3</b>.",
-      {mode:mode,r:r,h:h});
+      {mode:mode, shape:"mode-"+(mode),r:r,h:h});
   }
   if(mode==="cylDiameter"){
     var d=pick([8,10,12,14,16,20]), h=ri(6,16), r=d/2, wrong=Math.PI*d*d*h, right=Math.PI*r*r*h;
@@ -517,7 +517,7 @@ E("u3-error-analysis", 3, ["2.5"], 2, "gen", function(){
        {t:"There is no error; "+fmt(Math.round(wrong))+" cm\u00B3 is correct, exactly as the student worked it out", fb:"The diameter was squared in place of the radius, so the value is too large."},
        {t:"The student should have added the height and diameter first, before multiplying", fb:"Adding lengths is not part of the cylinder volume formula."}],
       "The radius is half the diameter: \\(r = "+r+"\\ \\text{cm}\\). \\[ \\begin{aligned} V &= \\pi ("+r+")^2 ("+h+") \\\\ &\\approx "+fmt(right)+"\\ \\text{cm}^3 \\end{aligned} \\] The answer is <b>the student used the diameter as the radius</b>.",
-      {mode:mode,d:d,h:h});
+      {mode:mode, shape:"mode-"+(mode),d:d,h:h});
   }
   if(mode==="sphereSquare"){
     var r2=ri(3,9), wrong=4*Math.PI*r2*r2/3, right=4*Math.PI*r2*r2*r2/3;
@@ -527,7 +527,7 @@ E("u3-error-analysis", 3, ["2.5"], 2, "gen", function(){
        {t:"There is no error; "+fmt(Math.round(wrong))+" cm\u00B3 is correct, exactly as the student worked it out", fb:"That value comes from the radius squared, so it understates the volume."},
        {t:"The student should have used the circumference formula instead of the volume formula", fb:"Circumference is a length; the question asks for volume."}],
       "Sphere volume cubes the radius. \\[ \\begin{aligned} V &= \\frac{4\\pi ("+r2+")^3}{3} \\\\ &\\approx "+fmt(right)+"\\ \\text{cm}^3 \\end{aligned} \\] The answer is <b>the student squared the radius instead of cubing it</b>.",
-      {mode:mode,r:r2});
+      {mode:mode, shape:"mode-"+(mode),r:r2});
   }
   var l=ri(4,9), w=ri(4,9), h2=ri(6,14), wrong2=l*w*h2, right2=wrong2/3;
   return mcq("A student finds the volume of a square based pyramid with base "+l+" cm by "+w+" cm and height "+h2+" cm and gets "+fmt(wrong2)+" cm\u00B3. Which statement identifies and corrects the error?",
@@ -536,7 +536,7 @@ E("u3-error-analysis", 3, ["2.5"], 2, "gen", function(){
      {t:"There is no error; "+fmt(wrong2)+" cm\u00B3 is correct, exactly as the student worked it out", fb:"That is the full prism volume for the same base and height."},
      {t:"The student should have found the base perimeter first, not the volume", fb:"Perimeter is not part of the pyramid volume formula."}],
     "A pyramid is one third of the matching prism. \\[ \\begin{aligned} V &= \\frac{"+l+" \\times "+w+" \\times "+h2+"}{3} \\\\ &= "+fmt(right2)+"\\ \\text{cm}^3 \\end{aligned} \\] The answer is <b>the student used the prism formula; divide by 3</b>.",
-    {mode:mode,l:l,w:w,h:h2});
+    {mode:mode, shape:"mode-"+(mode),l:l,w:w,h:h2});
 }, ["Compare the student value with the matching straight sided solid.", "Check for the classic errors: a missing one third, the diameter used as the radius, or a radius squared instead of cubed."]);
 
 E("u3-equivalent-forms", 3, ["2.6"], 2, "var", varset([

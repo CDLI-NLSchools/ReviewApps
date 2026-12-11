@@ -734,7 +734,7 @@ E("u4-pk-line-graph", 4, ["6.4"],1,"gen",function(){
     ds=u7numOpts(vals[i3],[vals[i3]+2,Math.max(vals[i3]-2,0),vals[(i3+2)%5]]).map(function(v){return {t:String(v),fb:"Find "+days[i3]+" on the horizontal axis and read the point value above it."};});
     prompt="The line graph shows the daily high temperature for five days. What was the temperature on "+days[i3]+"?";sol="The point above "+days[i3]+" sits at "+vals[i3]+" degrees. The answer is <b>"+vals[i3]+" degrees</b>.";
   }
-  var q=mcq(prompt,{t:correct,fb:"Yes, that reading matches the line graph."},ds,sol,{mode:mode});
+  var q=mcq(prompt,{t:correct,fb:"Yes, that reading matches the line graph."},ds,sol,{mode:mode, shape:"mode-"+(mode)});
   q.figure=u7lineSVG(days,vals,"Degrees");
   return q;
 },["Each point on a line graph gives the value for that day.","Start by reading the two values you need straight off the graph."]);

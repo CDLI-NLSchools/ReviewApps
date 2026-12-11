@@ -657,7 +657,7 @@ E("u1-error-simplify-gen",1,["3.7"],2,"gen",function(){
     return mcq("A student simplifies \\("+expr+"\\) and gets \\("+stu+"\\). What is the <b>correct</b> simplified form?",
       MV(key),[MV(stu),MV(linS(a,t)),MV(linS(a,b))],
       "Every term in the numerator must be divided by "+a+": \\(\\frac{"+a+"x}{"+a+"} + \\frac{"+b+"}{"+a+"} = x + "+t+"\\). The student divided only the first term by "+a+" and left the second term unchanged. The correct simplified form is <b>\\("+key+"\\)</b>.",
-      {fam:fam,a:a,t:t,b:b});
+      {fam:fam, shape:"fam-"+(fam),a:a,t:t,b:b});
   }
   if(fam==="one"){
     var bb=ri(2,6),m=ri(2,9),a2=bb*m;
@@ -667,7 +667,7 @@ E("u1-error-simplify-gen",1,["3.7"],2,"gen",function(){
     return mcq("A student simplifies \\("+expr2+"\\) and gets \\("+stu2+"\\). What is the <b>correct</b> simplified form?",
       MV(""+m),[MV(stu2),MV(trap),MV(linS(1,0))],
       "Divide the numerator and the denominator by \\("+bb+"x\\): \\(\\frac{"+a2+"x}{"+bb+"x} = \\frac{"+a2+"}{"+bb+"} = "+m+"\\). The \\(x\\) in the numerator cancels with the \\(x\\) in the denominator, leaving 1 in the numerator where the student kept an \\(x\\). The correct simplified form is <b>\\("+m+"\\)</b>.",
-      {fam:fam,a:a2,bb:bb,m:m});
+      {fam:fam, shape:"fam-"+(fam),a:a2,bb:bb,m:m});
   }
   var r=ri(3,9);
   var expr3=FR(quadR(r,-r),linF(-r));
@@ -676,7 +676,7 @@ E("u1-error-simplify-gen",1,["3.7"],2,"gen",function(){
   return mcq("A student simplifies \\("+expr3+"\\) and gets "+stu3+". What is the <b>correct</b> simplified form?",
     key3,[stu3,"\\("+linS(1,-r)+"\\), where \\(x \\ne "+r+"\\)","\\("+linS(1,r)+"\\), where \\(x \\ne "+r+"\\)"],
     "Factor the numerator first: \\("+quadR(r,-r)+" = (x - "+r+")(x + "+r+")\\), a difference of squares. Cancelling the common factor \\((x + "+r+")\\) with the denominator leaves \\(x - "+r+"\\); the student kept the wrong factor. The restriction comes from the original denominator, which is zero when \\(x = "+(-r)+"\\). The correct simplified form is <b>"+key3+"</b>.",
-    {fam:fam,r:r});
+    {fam:fam, shape:"fam-"+(fam),r:r});
 });
 // LEVELBASIS: u1-strategy-divide=taught procedure, multi-step
 E("u1-strategy-divide",1,["3.8"],2,"var",varset([
@@ -711,7 +711,7 @@ E("u1-npv-product",1,["3.9"],2,"gen",function(){
       lst([p,q]),
       [lst([p,q,s]),lst([p]),lst([s,tt])],
       "Only the denominators of the original product matter, and they are read before any cancelling: \\("+linF(p)+"\\) is zero when \\(x = "+p+"\\) and \\("+linF(q)+"\\) is zero when \\(x = "+q+"\\). The numerator factors \\("+linF(s)+"\\) and \\("+linF(tt)+"\\) may be zero without making the product undefined. The non-permissible values are <b>"+lst([p,q])+"</b>.",
-      {mode:mode,p:p,q:q,s:s,t:tt});
+      {mode:mode, shape:"mode-"+(mode),p:p,q:q,s:s,t:tt});
   }
   var p2=draw([]),r1=draw([p2]),r2=draw([p2,r1]),s2=draw([p2,r1,r2]),c=ri(2,9);
   var expr2=FR(linF(s2),linF(p2))+" \\times "+FR(""+c,quadR(r1,r2));
@@ -719,7 +719,7 @@ E("u1-npv-product",1,["3.9"],2,"gen",function(){
     lst([p2,r1,r2]),
     [lst([p2,r1,r2,s2]),lst([r1,r2]),lst([p2,r1])],
     "Only the denominators of the original product matter, and they are read before any cancelling. The denominators are \\("+linF(p2)+"\\) and \\("+quadR(r1,r2)+" = "+linF(r1)+linF(r2)+"\\). Setting each factor equal to zero gives \\(x = "+p2+"\\), \\(x = "+r1+"\\) and \\(x = "+r2+"\\). The numerator factor \\("+linF(s2)+"\\) does not restrict the product. The non-permissible values are <b>"+lst([p2,r1,r2])+"</b>.",
-    {mode:mode,p:p2,r1:r1,r2:r2,s:s2,c:c});
+    {mode:mode, shape:"mode-"+(mode),p:p2,r1:r1,r2:r2,s:s2,c:c});
 });
 // LEVELBASIS: u1-sub-cancel=taught procedure, multi-step
 E("u1-sub-cancel",1,["3.10"],2,"gen",function(){

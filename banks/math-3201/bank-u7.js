@@ -157,7 +157,7 @@ E("u7-operations",7,["2.4"],2,"gen",function(){
     roster(result),
     distract.map(roster),
     "First list the sets: A = "+roster(got.A)+" and B = "+roster(got.B)+". Applying the operation gives "+roster(result)+". Each distractor is a different operation on the same two sets, so work out exactly which operation the question names before listing elements.",
-    {op:op.key,a:got.pa.n,b:got.pb.n});
+    {op:op.key, shape:"op-"+(op.key),a:got.pa.n,b:got.pb.n});
 });
 /* --- what a region represents (2.3) --- */
 var U7CTX=[
@@ -187,17 +187,17 @@ E("u7-region-meaning",7,["2.3"],1,"gen",function(){
     reg.phrase(c),
     [others[0].phrase(c),others[1].phrase(c),others[2].phrase(c)],
     "Read the star's position: it sits "+(reg.key==="Aonly"?"inside A but outside B":reg.key==="Bonly"?"inside B but outside A":reg.key==="both"?"inside both circles":"outside both circles")+", so it represents "+reg.phrase(c)+". In set notation this region is \\("+reg.notn+"\\).",
-    {ctx:c.lA,reg:reg.key,style:style}); q.figure=fig; return q;}
+    {ctx:c.lA,reg:reg.key,style:style, shape:"style-"+(style)}); q.figure=fig; return q;}
   if(style==="phrase2not"){var q=mcq(head+"Which set notation represents: "+reg.phrase(c)+"?",
     MV(reg.notn),
     [MV(others[0].notn),MV(others[1].notn),MV(others[2].notn)],
     "\"And\" between conditions means intersection, \"or\" means union, and \"do not\" adds a complement. The description matches \\("+reg.notn+"\\): check each distractor by reading it back into words.",
-    {ctx:c.lA,reg:reg.key,style:style}); q.figure=fig; return q;}
+    {ctx:c.lA,reg:reg.key,style:style, shape:"style-"+(style)}); q.figure=fig; return q;}
   var q=mcq(head+"Which description matches the set notation \\("+reg.notn+"\\)?",
     reg.phrase(c),
     [others[0].phrase(c),others[1].phrase(c),others[2].phrase(c)],
     "Read the notation piece by piece: \\(\\cap\\) is \"and\", \\(\\cup\\) is \"or\", and a prime means \"not\". That gives: "+reg.phrase(c)+".",
-    {ctx:c.lA,reg:reg.key,style:style}); q.figure=fig; return q;
+    {ctx:c.lA,reg:reg.key,style:style, shape:"style-"+(style)}); q.figure=fig; return q;
 });
 
 /* --- organizing information in Venn diagrams (2.2) --- */
@@ -246,9 +246,9 @@ E("u7-venn-fill",7,["2.2"],2,"gen",function(){
 E("u7-venn-missing",7,["2.2"],2,"gen",function(){
   var c=pick(U7SURVEY),r=u7regions(),total=r.aO+r.both+r.bO+r.none;
   if(Math.random()<0.5){var q=numq("A Venn diagram for a survey (A: "+c.lA+", B: "+c.lB+") shows "+r.aO+" students in A only, "+r.both+" in both, "+r.bO+" in B only, and "+r.none+" in neither. How many students were surveyed?",
-    total,0.001,"Every surveyed student sits in exactly one region, so add all four regions: \\("+r.aO+" + "+r.both+" + "+r.bO+" + "+r.none+" = "+total+"\\).",{ctx:c.lA}); q.figure=venn2SVG(r.aO,r.both,r.bO,r.none,c.lA,c.lB,null); return q;}
+    total,0.001,"Every surveyed student sits in exactly one region, so add all four regions: \\("+r.aO+" + "+r.both+" + "+r.bO+" + "+r.none+" = "+total+"\\).",{ctx:c.lA,shape:"total"}); q.figure=venn2SVG(r.aO,r.both,r.bO,r.none,c.lA,c.lB,null); return q;}
   var q=numq("A survey of "+total+" students (A: "+c.lA+", B: "+c.lB+") has a Venn diagram showing "+r.both+" students in both sets, "+r.bO+" in B only, and "+r.none+" in neither. How many students are in A only?",
-    r.aO,0.001,"The four regions must add to the total surveyed, so the missing region is \\("+total+" - "+r.both+" - "+r.bO+" - "+r.none+" = "+r.aO+"\\) students.",{ctx:c.lA}); q.figure=venn2SVG("?",r.both,r.bO,r.none,c.lA,c.lB,null); return q;
+    r.aO,0.001,"The four regions must add to the total surveyed, so the missing region is \\("+total+" - "+r.both+" - "+r.bO+" - "+r.none+" = "+r.aO+"\\) students.",{ctx:c.lA,shape:"missing-region"}); q.figure=venn2SVG("?",r.both,r.bO,r.none,c.lA,c.lB,null); return q;
 });
 // LEVELBASIS: u7-venn-three-read=direct recall
 E("u7-venn-three-read",7,["2.2"],1,"gen",function(){

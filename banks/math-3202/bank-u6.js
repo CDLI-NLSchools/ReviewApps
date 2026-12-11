@@ -567,7 +567,7 @@ E("u6-pk-deduction-calc", 6, ["1.15"],2,"gen",function(){
  return mcq("A worker's gross pay for one pay period is "+u4M(G)+". "+stem+" What is the "+name+" deduction for this period?",
   {t:u4M(ded),fb:"Yes: apply the stated rate to the gross pay"+(mode===4?", and respect the stated maximum":"")+"."},ds,
   "A percent deduction is the rate times the gross pay. \\[ \\begin{aligned} \\text{"+name+" deduction} &= "+fmt(rate)+"\\% \\times "+fmtF(G,2)+" \\\\ &= "+fmtF(u4R(G*rate/100),2)+" \\end{aligned} \\]"+capNote+" The "+name+" deduction is <b>"+u4M(ded)+"</b>.",
-  {mode:mode,G:G,rate:rate});
+  {mode:mode, shape:"ded-"+((mode)===4?"capped":"plain"),G:G,rate:rate});
 },["Percent deduction means rate times gross pay. Watch for a stated maximum.","Start by writing the rate as a decimal or as a fraction of 100."]);
 
 E("u6-pk-net-from-deductions", 6, ["1.15"],2,"gen",function(){

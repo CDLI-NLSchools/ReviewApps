@@ -179,7 +179,7 @@ E("u4-error-median-mode", 4, ["6.3","6.1"], 2, "gen", function(){
     var opts=u4NumDist(med,cands,1);
     var _bo0=balOpts({t:fmt(med), fb:"Yes: ordered, the values are "+s.join(", ")+", and the middle one is "+fmt(med)+"."}, opts); return mcq("Data: "+vals.join(", ")+". A student takes the middle value of the list as written, "+unsortedMid+", and calls it the median. What is the correct median?", _bo0[0], _bo0[1],
       "Order first: "+s.join(", ")+". The middle ordered value is the median. The answer is <b>"+fmt(med)+"</b>.",
-      {vals:vals, med:med});
+      {vals:vals, med:med, shape:"median-error"});
   }
   var modeV=ri(2,10), vals=[modeV,modeV,modeV], g2=0;
   while(vals.length<8 && g2++<300){ var v=ri(1,14); var cnt=vals.filter(function(x){return x===v;}).length; if(v!==modeV && cnt<2) vals.push(v); }
@@ -192,7 +192,7 @@ E("u4-error-median-mode", 4, ["6.3","6.1"], 2, "gen", function(){
   var opts2=u4NumDist(modeV,cands2,1);
   var _bo1=balOpts({t:String(modeV), fb:"Yes: "+modeV+" occurs 3 times, more than any other value."}, opts2); return mcq("Data: "+vals.join(", ")+". A student says the mode is "+big+", the largest value. What is the correct mode?", _bo1[0], _bo1[1],
     "Count frequencies: \\("+modeV+"\\) occurs 3 times, more often than any other value, including the largest value. The mode is <b>"+modeV+"</b>.",
-    {vals:vals, mode:modeV});
+    {vals:vals, mode:modeV, shape:"mode-error"});
 }, ["Name the error in the shown method, then apply the correct method.", "Start by recalling what the measure in the question is defined to be."]);
 
 E("u4-advantages-weighting", 4, ["6.4","6.5"], 2, "var", varset([
@@ -386,7 +386,7 @@ E("u4-measure-advanced", 4, ["6.1","6.8","6.6"], 2, "gen", function(){
     var opts=u4NumDist(miss,cands,2);
     var _bo0=balOpts({t:String(miss), fb:"Yes: the mean fixes the total at "+fmt(total)+", and subtracting the known values leaves "+miss+"."}, opts); return mcq("A data set of "+n+" values has a mean of "+fmt(meanV)+". The known values are "+known.join(", ")+". What is the missing value?", _bo0[0], _bo0[1],
       "The mean fixes the total. \\[ \\begin{aligned} \\text{Total} &= "+n+" \\times "+fmt(meanV)+" = "+fmt(total)+" \\\\ \\text{Missing} &= "+fmt(total)+" - "+u4Sum(known)+" \\\\ &= "+miss+" \\end{aligned} \\] The answer is <b>"+miss+"</b>.",
-      {mode:mode, known:known});
+      {mode:mode, shape:"mode-"+(mode), known:known});
   }
   if(mode==="combined"){
     var n1=pick([4,5,6]), n2=pick([4,5,6]), m1=ri(55,85), m2=m1+pick([-18,-12,-9,9,12,18]);
@@ -398,7 +398,7 @@ E("u4-measure-advanced", 4, ["6.1","6.8","6.6"], 2, "gen", function(){
     var opts=u4NumDist(ans,cands,1);
     var _bo1=balOpts({t:fmt(ans), fb:"Yes: weight each mean by its group size, add the totals, and divide by "+(n1+n2)+"."}, opts); return mcq("One group of "+n1+" students has a mean score of "+m1+". Another group of "+n2+" students has a mean score of "+m2+". What is the mean score of all "+(n1+n2)+" students combined?", _bo1[0], _bo1[1],
       "Recover each group total, then combine. \\[ \\begin{aligned} \\text{Combined mean} &= \\frac{"+n1+" \\times "+m1+" + "+n2+" \\times "+m2+"}{"+(n1+n2)+"} \\\\ &= "+fmt(ans)+" \\end{aligned} \\] The answer is <b>"+fmt(ans)+"</b>.",
-      {mode:mode, n1:n1, n2:n2});
+      {mode:mode, shape:"mode-"+(mode), n1:n1, n2:n2});
   }
   if(mode==="trim2"){
     var vals=[], i2; for(i2=0;i2<10;i2++) vals.push(ri(20,96));
@@ -410,7 +410,7 @@ E("u4-measure-advanced", 4, ["6.1","6.8","6.6"], 2, "gen", function(){
     var opts=u4NumDist(ans,cands,1);
     var _bo2=balOpts({t:fmt(ans), fb:"Yes: after dropping "+s[0]+", "+s[1]+", "+s[8]+" and "+s[9]+", the six remaining values total "+u4Sum(rest)+"."}, opts); return mcq("Data: "+vals.join(", ")+". A trimmed mean drops the two lowest and two highest values. What is the trimmed mean?", _bo2[0], _bo2[1],
       "Order and trim: drop "+s[0]+", "+s[1]+", "+s[8]+", "+s[9]+". \\[ \\begin{aligned} \\text{Trimmed mean} &= \\frac{"+u4Sum(rest)+"}{6} \\\\ &= "+fmt(ans)+" \\end{aligned} \\] The answer is <b>"+fmt(ans)+"</b>.",
-      {mode:mode, vals:vals});
+      {mode:mode, shape:"mode-"+(mode), vals:vals});
   }
   var base=ri(22,34), cluster=[], j;
   for(j=0;j<7;j++) cluster.push(base+ri(-4,5));
@@ -423,7 +423,7 @@ E("u4-measure-advanced", 4, ["6.1","6.8","6.6"], 2, "gen", function(){
   var opts=u4NumDist(medAfter,cands,1);
   var _bo3=balOpts({t:fmt(medAfter), fb:"Yes: the remaining values in order are "+u4Sorted(cluster).join(", ")+", with middle value "+fmt(medAfter)+"."}, opts); return mcq("Data: "+all.join(", ")+". The value "+out+" is an outlier and is removed. What is the median of the remaining data?", _bo3[0], _bo3[1],
     "Remove \\("+out+"\\), order the rest: "+u4Sorted(cluster).join(", ")+". The middle value is the median. The answer is <b>"+fmt(medAfter)+"</b>.",
-    {mode:mode, out:out});
+    {mode:mode, shape:"mode-"+(mode), out:out});
 }, ["Work out which total, order, or weighting the question is really asking for.", "Start by writing what is given: the totals, the ordered values, or the group sizes."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Two mean computations and a subtraction; the outlier is named in the stem, so nothing has to be diagnosed.
@@ -479,7 +479,7 @@ E("u4-pk-median-mode", 4, ["6.1"],1,"gen",function(){
     var ds=cand.filter(function(v){return v!==correct;}).slice(0,3).map(function(v){return {t:v,fb:"Count how often each value appears. The mode is the value that appears most often."};});
     while(ds.length<3){var v=String(modeV+ds.length+3);ds.push({t:v,fb:"Count how often each value appears."});}
     return mcq("Data set: "+vals.join(", ")+". What is the mode?",{t:correct,fb:"Yes: "+modeV+" appears three times, more often than any other value."},ds,
-      "Count the frequency of each value. The value "+modeV+" appears 3 times, more than any other value. The mode is <b>"+modeV+"</b>.",{mode:"mode"});
+      "Count the frequency of each value. The value "+modeV+" appears 3 times, more than any other value. The mode is <b>"+modeV+"</b>.",{mode:"mode", shape:"mode-"+("mode")});
   }
   var n=pick([5,7]);vals=[];for(var i=0;i<n;i++)vals.push(ri(1,16));
   var med=u7median(vals);var srt=vals.slice().sort(function(a,b){return a-b;});
@@ -488,22 +488,22 @@ E("u4-pk-median-mode", 4, ["6.1"],1,"gen",function(){
   while(ds2.length<3){var w=fmt(med+ds2.length+2);ds2.push({t:w,fb:"Order the values first, then take the middle one."});}
   ds2=precPair(fmt(med),ds2);
   return mcq("Data set: "+vals.join(", ")+". What is the median?",{t:fmt(med),fb:"Yes: ordered, the list is "+srt.join(", ")+", and the middle value is "+fmt(med)+"."},ds2,
-    "Order the values: "+srt.join(", ")+". With "+n+" values, the middle position holds <b>"+fmt(med)+"</b>.",{mode:"median"});
+    "Order the values: "+srt.join(", ")+". With "+n+" values, the middle position holds <b>"+fmt(med)+"</b>.",{mode:"median", shape:"mode-"+("median")});
 },["Order the values first for the median; count frequencies for the mode.","Start by rewriting the data set in increasing order."]);
 
 E("u4-pk-median-range", 4, ["6.1"],1,"gen",function(){
   var mode=pick(["median6","median5","range"]);
   if(mode==="range"){var lo=ri(3,12),hi=lo+ri(5,16);var vals=[lo,hi];for(var i=0;i<4;i++)vals.push(ri(lo,hi));vals=shuffle(vals);
     return numq("Data set: "+vals.join(", ")+". What is the range?",hi-lo,0,
-      "The largest value is "+hi+" and the smallest is "+lo+". \\[ \\begin{aligned} \\text{range} &= "+hi+" - "+lo+" \\\\ &= "+(hi-lo)+" \\end{aligned} \\] The range is <b>"+(hi-lo)+"</b>.",{mode:"range"});
+      "The largest value is "+hi+" and the smallest is "+lo+". \\[ \\begin{aligned} \\text{range} &= "+hi+" - "+lo+" \\\\ &= "+(hi-lo)+" \\end{aligned} \\] The range is <b>"+(hi-lo)+"</b>.",{mode:"range", shape:"mr-"+(("range")==="range"?"range":"median")});
   }
   if(mode==="median5"){var v5=[];for(var a=0;a<5;a++)v5.push(ri(2,18));var s5=v5.slice().sort(function(x,y){return x-y;});var med5=s5[2];
     return numq("Data set: "+v5.join(", ")+". What is the median?",med5,0,
-      "Order the values: "+s5.join(", ")+". The middle value is <b>"+med5+"</b>.",{mode:"median5"});
+      "Order the values: "+s5.join(", ")+". The middle value is <b>"+med5+"</b>.",{mode:"median5", shape:"mr-"+(("median5")==="range"?"range":"median")});
   }
   var v6=[];for(var b=0;b<6;b++)v6.push(ri(2,20));var s6=v6.slice().sort(function(x,y){return x-y;});var med6=(s6[2]+s6[3])/2;
   return numq("Data set: "+v6.join(", ")+". What is the median?",med6,0.01,
-    "Order the values: "+s6.join(", ")+". With six values, average the two middle values. \\[ \\begin{aligned} \\text{median} &= \\frac{"+s6[2]+" + "+s6[3]+"}{2} \\\\ &= "+fmt(med6)+" \\end{aligned} \\] The median is <b>"+fmt(med6)+"</b>.",{mode:"median6"});
+    "Order the values: "+s6.join(", ")+". With six values, average the two middle values. \\[ \\begin{aligned} \\text{median} &= \\frac{"+s6[2]+" + "+s6[3]+"}{2} \\\\ &= "+fmt(med6)+" \\end{aligned} \\] The median is <b>"+fmt(med6)+"</b>.",{mode:"median6", shape:"mr-"+(("median6")==="range"?"range":"median")});
 },["Order the values before finding a median; the range needs only the two extremes.","Start by rewriting the data set in increasing order."]);
 
 E("u4-pk-median-range-2", 4, ["6.1"], 2, "gen", function(){
@@ -544,20 +544,20 @@ E("u4-pk-central-problem", 4, ["6.2"],2,"gen",function(){
     var m5=u7mean(vals);
     return numq("Data set: "+all.join(", ")+". The largest value is an outlier. What is the mean of the remaining five values?",
       m5,0.01,
-      "Remove the outlier "+out+". The remaining values total "+fmt(m5*5)+". \\[ \\begin{aligned} \\text{mean} &= "+fmt(m5*5)+" \\div 5 \\\\ &= "+fmt(m5)+" \\end{aligned} \\] The mean is <b>"+fmt(m5)+"</b>.",{mode:"remove"});
+      "Remove the outlier "+out+". The remaining values total "+fmt(m5*5)+". \\[ \\begin{aligned} \\text{mean} &= "+fmt(m5*5)+" \\div 5 \\\\ &= "+fmt(m5)+" \\end{aligned} \\] The mean is <b>"+fmt(m5)+"</b>.",{mode:"remove", shape:"mode-"+("remove")});
   }
   if(mode==="combine"){
     var n1=pick([4,5]),n2=pick([4,5]);var m1=ri(6,11),m2=ri(7,13);var ans=(n1*m1+n2*m2)/(n1+n2);
     return numq("Group A has "+n1+" students with a mean score of "+m1+". Group B has "+n2+" students with a mean score of "+m2+". What is the mean score of all the students combined?",
       ans,0.01,
-      "Turn each mean back into a total. \\[ \\begin{aligned} \\text{total} &= "+n1+" \\times "+m1+" + "+n2+" \\times "+m2+" = "+(n1*m1+n2*m2)+" \\\\ \\text{mean} &= "+(n1*m1+n2*m2)+" \\div "+(n1+n2)+" = "+fmt(ans)+" \\end{aligned} \\] The combined mean is <b>"+fmt(ans)+"</b>.",{mode:"combine"});
+      "Turn each mean back into a total. \\[ \\begin{aligned} \\text{total} &= "+n1+" \\times "+m1+" + "+n2+" \\times "+m2+" = "+(n1*m1+n2*m2)+" \\\\ \\text{mean} &= "+(n1*m1+n2*m2)+" \\div "+(n1+n2)+" = "+fmt(ans)+" \\end{aligned} \\] The combined mean is <b>"+fmt(ans)+"</b>.",{mode:"combine", shape:"mode-"+("combine")});
   }
   var cur=[ri(5,9),ri(5,9),ri(5,9),ri(5,9)];var s=cur.reduce(function(a,b){return a+b;},0);var target=ri(72,88);var need=target/10*5-s;var guard=0;
   while((need<1||need>10)&&guard<30){cur=[ri(5,9),ri(5,9),ri(5,9),ri(5,9)];s=cur.reduce(function(a,b){return a+b;},0);need=target/10*5-s;guard++;}
   if(need<1||need>10){cur=[7,7,7,7];s=28;target=76;need=10;}
   return numq("After four tests, a student's scores are "+cur.join(", ")+" out of 10. What score on the fifth test gives an overall mean of "+fmt(target/10,1)+" out of 10?",
     need,0.01,
-    "Five tests with mean "+fmt(target/10,1)+" must total \\(5 \\times "+fmt(target/10,1)+" = "+fmt(target/2,1)+"\\). \\[ \\begin{aligned} \\text{fifth score} &= "+fmt(target/2,1)+" - "+s+" \\\\ &= "+fmt(need,1)+" \\end{aligned} \\] The fifth score is <b>"+fmt(need,1)+"</b>.",{mode:"target"});
+    "Five tests with mean "+fmt(target/10,1)+" must total \\(5 \\times "+fmt(target/10,1)+" = "+fmt(target/2,1)+"\\). \\[ \\begin{aligned} \\text{fifth score} &= "+fmt(target/2,1)+" - "+s+" \\\\ &= "+fmt(need,1)+" \\end{aligned} \\] The fifth score is <b>"+fmt(need,1)+"</b>.",{mode:"target", shape:"mode-"+("target")});
 },["Turn means into totals first; totals are what combine and compare.","Start by multiplying each mean by its number of values."]);
 
 /* PK tranche metadata pass for Unit 4. pkFor is the unit's cluster

@@ -2719,7 +2719,7 @@ E("u4-coterminal", 4, ["7.7", "7.8"], 1, "gen", function () {
       return mcq("Which angle is coterminal with " + th + "°?",
         corr, u4dist3(corr, cands),
         "Coterminal angles differ by a multiple of \\(360^\\circ\\). Since \\(" + th + "^\\circ " + (k >= 0 ? "- " + (360 * k) : "+ " + (360 * -k)) + "^\\circ = " + b + "^\\circ\\), the angle coterminal with " + th + "° in the interval from 0° to 360° is <b>" + b + "°</b>.",
-        { mode: "findDeg", b: b, k: k });
+        { mode: "findDeg",shape:"coterminal angle degrees", b: b, k: k });
     }
     var d = pick(u4DEGS), kk = pick([1, 1, 2, -1]);
     var given = d + 360 * kk;
@@ -2728,7 +2728,7 @@ E("u4-coterminal", 4, ["7.7", "7.8"], 1, "gen", function () {
     return mcq("Which angle is coterminal with \\(" + u4radBig(given) + "\\)?",
       corrR, u4dist3(corrR, candsR),
       "Coterminal angles differ by a multiple of \\(2\\pi\\). Since \\(" + u4radBig(given) + " " + (kk >= 0 ? "- " + (2 * kk) : "+ " + (2 * -kk)) + "\\pi = " + u4radS(d) + "\\), the angle coterminal with \\(" + u4radBig(given) + "\\) in the interval from 0 to \\(2\\pi\\) is <b>\\(" + u4radS(d) + "\\)</b>.",
-      { mode: "findRad", d: d, k: kk });
+      { mode: "findRad",shape:"coterminal angle radians", d: d, k: kk });
   }
   if (Math.random() < 0.6) {
     var bb = pick([10, 20, 30, 40, 50, 60, 70, 80, 100, 110, 120, 130, 140, 150, 160, 170, 190, 200, 210, 220, 230, 240, 250, 260, 280, 290, 300, 310, 320, 330, 340, 350, -10, -20, -30, -40, -50, -60, -70, -80, -100, -110, -120, -130, -140, -150, -160, -170]);
@@ -2737,7 +2737,7 @@ E("u4-coterminal", 4, ["7.7", "7.8"], 1, "gen", function () {
     return mcq("The general form of the measures of all angles coterminal with " + bb + "° is",
       corrF, disF,
       "Angles coterminal with " + bb + "° are found by adding or subtracting full rotations of \\(360^\\circ\\), so the general form is <b>" + corrF + "</b>.",
-      { mode: "formDeg", b: bb });
+      { mode: "formDeg",shape:"general form degrees", b: bb });
   }
   var dd2 = pick([30, 45, 60, 120, 135, 150, 210, 225, 240, 300, 315, 330]);
   var corrG = "\\(" + u4radS(dd2) + " + 2\\pi n\\), \\(n \\in I\\)";
@@ -2747,7 +2747,7 @@ E("u4-coterminal", 4, ["7.7", "7.8"], 1, "gen", function () {
   return mcq("The general form of the measures of all angles coterminal with \\(" + u4radS(dd2) + "\\) is",
     corrG, disG,
     "Angles coterminal with \\(" + u4radS(dd2) + "\\) are found by adding or subtracting full rotations of \\(2\\pi\\), so the general form is <b>" + corrG + "</b>.",
-    { mode: "formRad", d: dd2 });
+    { mode: "formRad",shape:"general form radians", d: dd2 });
 });
 
 /* ---- 7.9: arc length a = r(theta), solved for each of the three quantities ---- */
@@ -2759,28 +2759,28 @@ E("u4-arc-length", 4, ["7.9"], 1, "gen", function () {
     return numq("An arc is cut on a circle of radius " + r + " cm by a central angle of " + fmt(th, 1) + " rad. What is the length of the arc, to the nearest tenth of a centimetre?",
       Math.round(a * 10) / 10, 0.06,
       "Arc length is \\(a = r\\theta\\), with the angle in radians: \\[ \\begin{aligned} a &= r\\theta \\\\ &= " + r + " \\times " + fmt(th, 1) + " \\\\ &= " + fmt(a, 1) + " \\text{ cm} \\end{aligned} \\] The arc length is <b>" + fmt(a, 1) + " cm</b>.",
-      { mode: "a", r: r, th: th });
+      { mode: "a",shape:"arc length", r: r, th: th });
   }
   if (mode === "r") {
     var r2 = ri(3, 30), th2 = ri(4, 31) / 10, a2 = r2 * th2;
     return numq("An arc of length " + fmt(a2, 1) + " cm is cut on a circle by a central angle of " + fmt(th2, 1) + " rad. What is the radius of the circle, in centimetres?",
       r2, 0.01,
       "Solve \\(a = r\\theta\\) for \\(r\\): \\[ \\begin{aligned} r &= \\frac{a}{\\theta} \\\\ &= \\frac{" + fmt(a2, 1) + "}{" + fmt(th2, 1) + "} \\\\ &= " + r2 + " \\text{ cm} \\end{aligned} \\] The radius is <b>" + r2 + " cm</b>.",
-      { mode: "r", r: r2, th: th2 });
+      { mode: "r",shape:"radius", r: r2, th: th2 });
   }
   if (mode === "t") {
     var r3 = pick([4, 5, 8, 10, 20, 25, 40, 50]), th3 = ri(3, 30) / 10, a3 = r3 * th3;
     return numq("An arc of length " + fmt(a3, 1) + " cm is cut on a circle of radius " + r3 + " cm. What is the measure of the central angle, to the nearest tenth of a radian?",
       Math.round(th3 * 10) / 10, 0.06,
       "Solve \\(a = r\\theta\\) for \\(\\theta\\): \\[ \\begin{aligned} \\theta &= \\frac{a}{r} \\\\ &= \\frac{" + fmt(a3, 1) + "}{" + r3 + "} \\\\ &= " + fmt(th3, 1) + " \\text{ rad} \\end{aligned} \\] The angle is <b>" + fmt(th3, 1) + " rad</b>.",
-      { mode: "t", r: r3, th: th3 });
+      { mode: "t",shape:"central angle", r: r3, th: th3 });
   }
   var thD = pick([30, 45, 60, 90, 120, 135, 150, 180, 210, 240, 270, 300, 315, 330]), rD = ri(2, 20);
   var aD = rD * thD * Math.PI / 180;
   return numq("An arc is cut on a circle of radius " + rD + " cm by a central angle of " + thD + "°. What is the length of the arc, to the nearest tenth of a centimetre?",
     Math.round(aD * 10) / 10, 0.06,
     "The formula \\(a = r\\theta\\) needs the angle in radians: \\(" + thD + "^\\circ = " + u4radS(thD) + "\\) rad. Then \\[ \\begin{aligned} a &= r\\theta \\\\ &= " + rD + " \\times " + u4radS(thD) + " \\\\ &\\approx " + fmt(aD, 1) + " \\text{ cm} \\end{aligned} \\] The arc length is <b>" + fmt(aD, 1) + " cm</b>.",
-    { mode: "deg", r: rD, thD: thD });
+    { mode: "deg",shape:"arc length from degrees", r: rD, thD: thD });
 });
 
 /* ---- 7.10, 7.11: the equation of a circle centred at the origin ---- */
@@ -2792,21 +2792,21 @@ E("u4-circle-equation", 4, ["7.10", "7.11"], 1, "gen", function () {
     return mcq("What is the equation of the circle with centre (0, 0) and radius " + r + "?",
       corr, ["\\(x^2 + y^2 = " + r + "\\)", "\\(x^2 + y^2 = " + (2 * r * r) + "\\)", "\\(x^2 - y^2 = " + (r * r) + "\\)"],
       "A circle centred at the origin with radius \\(r\\) has equation \\(x^2 + y^2 = r^2\\). With \\(r = " + r + "\\): \\[ \\begin{aligned} x^2 + y^2 &= " + r + "^2 \\\\ &= " + (r * r) + " \\end{aligned} \\] The equation is <b>" + corr + "</b>.",
-      { mode: "r", r: r });
+      { mode: "r",shape:"equation from radius", r: r });
   }
   if (mode === "diam") {
     var d = pick([6, 8, 10, 12, 14, 16, 18, 20, 22, 24]), rr = d / 2, corr2 = "\\(x^2 + y^2 = " + (rr * rr) + "\\)";
     return mcq("What is the equation of the circle with centre (0, 0) and diameter " + d + "?",
       corr2, ["\\(x^2 + y^2 = " + (d * d) + "\\)", "\\(x^2 + y^2 = " + rr + "\\)", "\\(x^2 - y^2 = " + (rr * rr) + "\\)"],
       "The radius is half the diameter: \\(r = " + d + " \\div 2 = " + rr + "\\). Then \\[ \\begin{aligned} x^2 + y^2 &= r^2 \\\\ &= " + rr + "^2 \\\\ &= " + (rr * rr) + " \\end{aligned} \\] The equation is <b>" + corr2 + "</b>.",
-      { mode: "diam", d: d });
+      { mode: "diam",shape:"equation from diameter", d: d });
   }
   if (mode === "fromEq") {
     var k = pick([9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196]), rk = Math.sqrt(k);
     return mcq("What is the radius of the circle \\(x^2 + y^2 = " + k + "\\)?",
       "" + rk, u4dist3("" + rk, ["" + k, (k % 2 === 1 ? "\\(\\frac{" + k + "}{2}\\)" : "" + (k / 2)), "" + (2 * rk), "" + (rk + 1), "" + (3 * rk)]),
       "Comparing with \\(x^2 + y^2 = r^2\\) gives \\(r^2 = " + k + "\\), so \\(r = \\sqrt{" + k + "} = " + rk + "\\). The radius is <b>" + rk + "</b>.",
-      { mode: "fromEq", k: k });
+      { mode: "fromEq",shape:"radius from equation", k: k });
   }
   if (mode === "point") {
     var pt = pick([[3, 4], [4, 3], [6, 8], [8, 6], [5, 12], [12, 5], [9, 12], [12, 9], [8, 15], [15, 8], [7, 24], [24, 7]]);
@@ -2814,13 +2814,13 @@ E("u4-circle-equation", 4, ["7.10", "7.11"], 1, "gen", function () {
     return mcq("A circle with centre (0, 0) passes through the point (" + pt[0] + ", " + pt[1] + "). What is its equation?",
       corr3, u4dist3(corr3, ["\\(x^2 + y^2 = " + (pt[0] + pt[1]) + "\\)", "\\(x^2 + y^2 = " + Math.abs(pt[0] * pt[0] - pt[1] * pt[1]) + "\\)", "\\(x^2 + y^2 = " + (2 * r2v) + "\\)", "\\((x - " + pt[0] + ")^2 + (y - " + pt[1] + ")^2 = " + r2v + "\\)"]),
       "The radius squared is the squared distance from the origin to the point: \\[ \\begin{aligned} r^2 &= " + pt[0] + "^2 + " + pt[1] + "^2 \\\\ &= " + (pt[0] * pt[0]) + " + " + (pt[1] * pt[1]) + " \\\\ &= " + r2v + " \\end{aligned} \\] The equation is <b>" + corr3 + "</b>.",
-      { mode: "point", pt: pt });
+      { mode: "point",shape:"equation through a point", pt: pt });
   }
   var m = pick([2, 3, 5, 6, 7, 10, 11, 13, 14, 15]), corr4 = "\\(x^2 + y^2 = " + m + "\\)";
   return mcq("What is the equation of the circle with centre (0, 0) and radius \\(\\sqrt{" + m + "}\\)?",
     corr4, u4dist3(corr4, ["\\(x^2 + y^2 = \\sqrt{" + m + "}\\)", "\\(x^2 + y^2 = " + (2 * m) + "\\)", "\\(x^2 + y^2 = " + (m * m) + "\\)", "\\(x^2 + y^2 = " + (3 * m) + "\\)"]),
     "Squaring the radius: \\(r^2 = \\left(\\sqrt{" + m + "}\\right)^2 = " + m + "\\), so the equation is <b>" + corr4 + "</b>.",
-    { mode: "sqrt", m: m });
+    { mode: "sqrt",shape:"equation from radius", m: m });
 });
 
 /* ---- 7.12, 7.17: a point on the terminal arm (find a ratio, or find the angle) ---- */
@@ -2841,7 +2841,7 @@ E("u4-point-ratios-angle", 4, ["7.12", "7.17"], 2, "gen", function () {
     q = mcq("The point P(" + X + ", " + Y + ") lies on the terminal arm of an angle \\(\\theta\\) in standard position. What is the value of \\(\\" + kind + "\\theta\\)?",
       corr, u4dist3(corr, cands),
       "First find \\(r\\): \\[ \\begin{aligned} r &= \\sqrt{x^2 + y^2} \\\\ &= \\sqrt{" + (X * X) + " + " + (Y * Y) + "} \\\\ &= " + R + " \\end{aligned} \\] With \\(x = " + X + "\\), \\(y = " + Y + "\\) and \\(r = " + R + "\\), the ratio \\(\\" + kind + "\\theta\\) is <b>" + corr + "</b>.",
-      { mode: "ratio", kind: kind, X: X, Y: Y });
+      { mode: "ratio",shape:"ratio", kind: kind, X: X, Y: Y });
   } else {
     var phi = Math.round(Math.atan2(Math.abs(Y), Math.abs(X)) * 180 / Math.PI);
     var angs = [phi, 180 - phi, 180 + phi, 360 - phi];
@@ -2849,7 +2849,7 @@ E("u4-point-ratios-angle", 4, ["7.12", "7.17"], 2, "gen", function () {
     q = mcq("The point P(" + X + ", " + Y + ") lies on the terminal arm of an angle \\(\\theta\\) in standard position, with \\(0^\\circ \\le \\theta < 360^\\circ\\). What is the measure of \\(\\theta\\), to the nearest degree?",
       target + "°", angs.filter(function (a) { return a !== target; }).map(function (a) { return a + "°"; }),
       "The reference angle is \\(\\tan^{-1}\\left(\\frac{|y|}{|x|}\\right) = \\tan^{-1}\\left(\\frac{" + Math.abs(Y) + "}{" + Math.abs(X) + "}\\right) \\approx " + phi + "^\\circ\\). The point is in Quadrant " + ["I", "II", "III", "IV"][quad - 1] + ", so \\(\\theta = " + target + "^\\circ\\) to the nearest degree.",
-      { mode: "angle", X: X, Y: Y, quad: quad });
+      { mode: "angle",shape:"angle", X: X, Y: Y, quad: quad });
   }
   q.figure = fig;
   return q;
@@ -3907,21 +3907,21 @@ E("u5-shift-k",5,["7.24"],1,"gen",function(){
     return mcq("What is the equation of the <b>midline</b> of \\("+eq+"\\)?",
       "y = "+k,dis,
       "Adding "+k+" shifts every point of the base graph "+(k>0?"up":"down")+" by "+Math.abs(k)+", so the graph oscillates about the line \\(y = "+k+"\\) instead of \\(y = 0\\). The midline is <b>\\(y = "+k+"\\)</b>.",
-      {trig:trig,k:k,ask:ask});
+      {trig:trig,k:k,ask:ask,shape:ask});
   }
   if(ask==="max"){
     var dis2=u5Dis3(""+(k+1),[""+(k-1),"1",""+(k+2),"-1","2",""+(k+3)]);
     return mcq("What is the <b>maximum value</b> of \\("+eq+"\\)?",
       ""+(k+1),dis2,
       "The base function \\(\\"+trig+" x\\) has maximum value 1. The + "+k+" shifts the graph "+(k>0?"up":"down")+", so the maximum value becomes \\(1 + ("+k+") = "+(k+1)+"\\). The maximum value is <b>"+(k+1)+"</b>.",
-      {trig:trig,k:k,ask:ask});
+      {trig:trig,k:k,ask:ask,shape:ask});
   }
   if(ask==="min"){
     var dis3=u5Dis3(""+(k-1),["-1",""+(k+1),""+(k-2),"1",""+(k-3),"0"]);
     return mcq("What is the <b>minimum value</b> of \\("+eq+"\\)?",
       ""+(k-1),dis3,
       "The base function \\(\\"+trig+" x\\) has minimum value -1. The + "+k+" shifts the graph "+(k>0?"up":"down")+", so the minimum value becomes \\(-1 + ("+k+") = "+(k-1)+"\\). The minimum value is <b>"+(k-1)+"</b>.",
-      {trig:trig,k:k,ask:ask});
+      {trig:trig,k:k,ask:ask,shape:ask});
   }
   var corr="\\(["+(k-1)+", "+(k+1)+"]\\)";
   var pool=["\\([-1, 1]\\)","\\(["+k+", "+(k+2)+"]\\)","\\(["+(k-2)+", "+k+"]\\)","\\(["+(k-1)+", "+(k+2)+"]\\)","\\([0, "+(2*k)+"]\\)","\\(["+(k-2)+", "+(k+2)+"]\\)"];
@@ -3929,7 +3929,7 @@ E("u5-shift-k",5,["7.24"],1,"gen",function(){
   return mcq("What is the <b>range</b> of \\("+eq+"\\)?",
     corr,dis4,
     "The base function takes values from -1 to 1. Shifting "+(k>0?"up":"down")+" by "+Math.abs(k)+" moves the whole band: the lowest value is \\(-1 + ("+k+") = "+(k-1)+"\\) and the highest is \\(1 + ("+k+") = "+(k+1)+"\\). The range is <b>\\(["+(k-1)+", "+(k+1)+"]\\)</b>.",
-    {trig:trig,k:k,ask:ask});
+    {trig:trig,k:k,ask:ask,shape:ask});
 });
 // LEVELBASIS: u5-period-b=one cued step
 E("u5-period-b",5,["7.23"],1,"gen",function(){
@@ -4001,7 +4001,7 @@ E("u5-characteristics",5,["7.27"],1,"gen",function(){
     prompt="For the function \\("+eq+"\\), graphed below, what is its <b>phase shift</b>?";
     sol=(h===0?"The argument is \\(" + "\\" + trig + " " + (b===1?"":b) + "x\\) with nothing subtracted from \\(x\\), so there is <b>no horizontal shift</b>.":"The shift is read from \\((x - ("+h+"^\\circ))\\): the graph is shifted <b>"+Math.abs(h)+"° to the "+(h>0?"right":"left")+"</b> from the base graph.");
   }
-  var q=mcq(prompt,corr,dis,sol,{trig:trig,a:a,b:b,h:h,k:k,ask:ask});
+  var q=mcq(prompt,corr,dis,sol,{trig:trig,a:a,b:b,h:h,k:k,ask:ask,shape:ask});
   q.figure=functionPlotSVG(fn,0,540,Math.min(k-a-1,-2),Math.max(k+a+1,2),{gx:90,gy:1,labelX:true,labelY:true});
   return q;
 });
@@ -4030,13 +4030,13 @@ E("u5-key-points",5,["7.26"],1,"gen",function(){
     return numq("What is the <b>maximum value</b> of \\("+eq+"\\)?",
       a+k,0.001,
       "The trigonometric part tops out at 1, so the maximum value is \\("+a+"(1) + ("+k+") = "+(a+k)+"\\). The maximum value is <b>"+(a+k)+"</b>.",
-      {trig:trig,a:a,b:b,h:h,k:k,ask:ask});
+      {trig:trig,a:a,b:b,h:h,k:k,ask:ask,shape:ask});
   }
   if(ask==="min"){
     return numq("What is the <b>minimum value</b> of \\("+eq+"\\)?",
       k-a,0.001,
       "The trigonometric part bottoms out at -1, so the minimum value is \\("+a+"(-1) + ("+k+") = "+(k-a)+"\\). The minimum value is <b>"+(k-a)+"</b>.",
-      {trig:trig,a:a,b:b,h:h,k:k,ask:ask});
+      {trig:trig,a:a,b:b,h:h,k:k,ask:ask,shape:ask});
   }
   var x;
   if(trig==="sin"){x=h+90/b;}
@@ -4044,7 +4044,7 @@ E("u5-key-points",5,["7.26"],1,"gen",function(){
   return numq("For \\("+eq+"\\), find the smallest value of \\(x \\ge 0^\\circ\\) at which the function reaches its <b>maximum</b> value.",
     x,0.001,
     "The maximum occurs where the argument of the "+(trig==="sin"?"sine":"cosine")+" equals "+(trig==="sin"?"\\(90^\\circ\\)":"\\(0^\\circ\\)")+" (or a full cycle later): \\[ \\begin{aligned} "+b+"(x "+(h>=0?"- "+h:"+ "+(-h))+") &= "+(trig==="sin"?"90":"0")+"^\\circ \\\\ x &= "+x+"^\\circ \\end{aligned} \\] The smallest such value with \\(x \\ge 0^\\circ\\) is <b>"+x+"°</b>.",
-    {trig:trig,a:a,b:b,h:h,k:k,ask:ask});
+    {trig:trig,a:a,b:b,h:h,k:k,ask:ask,shape:ask});
 });
 // LEVELBASIS: u5-tan-features=taught procedure, multi-step
 E("u5-tan-features",5,["7.32","7.33"],2,"gen",function(){
@@ -4058,21 +4058,21 @@ E("u5-tan-features",5,["7.32","7.33"],2,"gen",function(){
     return mcq("What is the <b>period</b>, in degrees, of \\("+eq+"\\)?",
       ""+P,dis,
       "The tangent function repeats every \\(180^\\circ\\); with the coefficient \\(b = "+b+"\\), the period is \\(\\frac{180^\\circ}{"+b+"} = "+P+"^\\circ\\). The period is <b>"+P+"°</b>.",
-      {b:b,s:s,h:h,ask:ask});
+      {b:b,s:s,h:h,ask:ask,shape:ask});
   }
   if(ask==="asymcount"){
     var c1=asym.length,dis2=u5Dis3(""+c1,[""+(c1-1),""+(c1+1),""+(c1+2),""+(2*c1),""+(b*L/180)]);
     return mcq("How many <b>vertical asymptotes</b> does the graph of \\("+eq+"\\) have on the interval \\(0^\\circ < x < "+L+"^\\circ\\)?",
       ""+c1,dis2,
       "The asymptotes of the tangent graph occur where its argument equals \\(90^\\circ + 180^\\circ n\\), here at \\(x = "+asym.map(function(v){return fmt(v)+"^\\circ";}).join(", ")+"\\). That is <b>"+c1+"</b> asymptotes on the interval.",
-      {b:b,s:s,h:h,L:L,ask:ask});
+      {b:b,s:s,h:h,L:L,ask:ask,shape:ask});
   }
   if(ask==="zerocount"){
     var c2=zeros.length,dis3=u5Dis3(""+c2,[""+(c2-1),""+(c2+1),""+(c2+2),""+(2*c2),""+(b*L/180)]);
     return mcq("How many <b>zeros</b> does the graph of \\("+eq+"\\) have on the interval \\(0^\\circ \\le x < "+L+"^\\circ\\)?",
       ""+c2,dis3,
       "The tangent graph crosses the x-axis where its argument equals \\(180^\\circ n\\), here at \\(x = "+zeros.map(function(v){return fmt(v)+"^\\circ";}).join(", ")+"\\). That is <b>"+c2+"</b> zeros on the interval.",
-      {b:b,s:s,h:h,L:L,ask:ask});
+      {b:b,s:s,h:h,L:L,ask:ask,shape:ask});
   }
   if(ask==="range"){
     return mcq("What is the <b>range</b> of \\("+eq+"\\)?",
@@ -4081,7 +4081,7 @@ E("u5-tan-features",5,["7.32","7.33"],2,"gen",function(){
        "\\(\\{y \\mid y \\ge 0, \\ y \\in \\mathbb{R}\\}\\)",
        "\\(\\{y \\mid y \\ne 0, \\ y \\in \\mathbb{R}\\}\\)"],
       "Between consecutive asymptotes, the tangent graph climbs from the bottom of the graph to the top without skipping any value, so it takes <b>every real value</b>. Unlike sine and cosine, tangent is not trapped between -1 and 1.",
-      {b:b,s:s,h:h,ask:ask});
+      {b:b,s:s,h:h,ask:ask,shape:ask});
   }
   var st=h+90/b,step=180/b;
   var corr="\\(x \\ne "+fmt(st)+"^\\circ + "+fmt(step)+"^\\circ n\\)";
@@ -4091,7 +4091,7 @@ E("u5-tan-features",5,["7.32","7.33"],2,"gen",function(){
   return mcq("What is the <b>domain</b> of \\("+eq+"\\)?",
     corr,dis4,
     "Tangent is undefined where its argument equals \\(90^\\circ + 180^\\circ n\\). Solving \\("+b+"(x - "+h+"^\\circ) = 90^\\circ + 180^\\circ n\\) gives \\(x = "+fmt(st)+"^\\circ + "+fmt(step)+"^\\circ n\\), and these values are excluded from the domain: <b>"+corr+"</b>.",
-    {b:b,s:s,h:h,ask:ask});
+    {b:b,s:s,h:h,ask:ask,shape:ask});
 });
 // LEVELBASIS: u5-which-solution=shortcut test
 E("u5-which-solution",5,["7.36","7.35"],1,"gen",function(){
@@ -4260,7 +4260,7 @@ E("u5-general-solution",5,["7.38"],2,"gen",function(){
     return mcq("The zeros of \\("+eq+"\\) are exactly the solutions of \\(\\"+trig+" "+(b===1?"":b)+"x = 0\\). What is the <b>general solution</b> of \\(\\"+trig+" "+(b===1?"":b)+"x = 0\\), in degrees?",
       corr,dis,
       "The zeros repeat every \\("+fmt(p0)+"^\\circ\\), starting from "+(s0===0?"\\(0^\\circ\\)":"\\("+fmt(s0)+"^\\circ\\)")+". Listing the zeros of the function in order gives the pattern <b>"+corr+"</b>, where \\(n\\) is any integer.",
-      {trig:trig,b:b,a:a,ask:ask});
+      {trig:trig,b:b,a:a,ask:ask,shape:ask});
   }
   if(ask==="zeroslist"){
     var S=u5Solve(trig,b,0,360),other=(trig==="sin"?"cos":"sin");
@@ -4272,14 +4272,14 @@ E("u5-general-solution",5,["7.38"],2,"gen",function(){
     return mcq("Which list gives all of the <b>zeros</b> of \\("+eq+"\\) on \\([0^\\circ, 360^\\circ)\\)?",
       u5SetStr(S),dis2,
       "Zeros occur where \\(\\"+trig+" "+(b===1?"":b)+"x = 0\\). On \\([0^\\circ, 360^\\circ)\\) these are <b>"+u5SetStr(S)+"</b>; extending the pattern by the period gives the general solution.",
-      {trig:trig,b:b,a:a,ask:ask});
+      {trig:trig,b:b,a:a,ask:ask,shape:ask});
   }
   var L=pick([360,720,1080]),cnt=u5Solve(trig,b,0,L).length;
   var dis3=u5Dis3(""+cnt,[""+(cnt-1),""+(cnt+1),""+(cnt/2),""+(2*cnt),""+(b*L/360)]);
   return mcq("How many <b>zeros</b> does \\("+eq+"\\) have on \\([0^\\circ, "+L+"^\\circ)\\)?",
     ""+cnt,dis3,
     "In each \\(360^\\circ\\) the graph crosses the x-axis "+(2*b)+" times (the zeros of \\(\\"+trig+" "+(b===1?"":b)+"x\\)), and the interval holds "+(L/360)+" such blocks, giving \\("+(2*b)+" \\times "+(L/360)+" = "+cnt+"\\) zeros. These are the first "+cnt+" values listed by the general solution. The count is <b>"+cnt+"</b>.",
-    {trig:trig,b:b,a:a,L:L,ask:ask});
+    {trig:trig,b:b,a:a,L:L,ask:ask,shape:ask});
 });
 function u5ModEq(fnName,D,A,trig,bDeg,sign){
   return "\\("+fnName+"(t) = "+D+(sign<0?" - ":" + ")+(A===1?"":A)+"\\"+trig+"("+bDeg+"^\\circ t)\\)";
@@ -4314,14 +4314,14 @@ E("u5-model-build",5,["7.31"],2,"gen",function(){
     return mcq(stemEq+" Which function models the "+tLab+" "+(unit==="°C"?"\\(T\\)":"")+" after \\(t\\) "+(ctx==="buoy"?"seconds":(ctx==="wheel"?"minutes":"hours"))+"?",
       corr,dis,
       "The midline is the average of the extremes: \\(\\frac{"+(D-A)+" + "+(D+A)+"}{2} = "+D+"\\), and the amplitude is \\(\\frac{"+(D+A)+" - "+(D-A)+"}{2} = "+A+"\\). One cycle takes "+P+" "+(ctx==="buoy"?"seconds":(ctx==="wheel"?"minutes":"hours"))+", so the coefficient is \\(\\frac{360^\\circ}{"+P+"} = "+b+"^\\circ\\) per unit of \\(t\\). The motion starts at a "+(startMax?"maximum":"minimum")+", which calls for a "+(startMax?"positive":"negative")+" cosine. The model is <b>"+corr+"</b>.",
-      {ctx:ctx,A:A,D:D,P:P,ask:ask});
+      {ctx:ctx,A:A,D:D,P:P,ask:ask,shape:ask});
   }
   var tFrac=pick([1/4,1/2,1/6,1/3]),tv=P*tFrac,cosv=Math.cos(360*tFrac*Math.PI/180);
   var val=D+sign*A*cosv;
   return numq(stemVal+" What is the "+tLab+" at \\(t = "+fmt(tv)+"\\) "+(ctx==="buoy"?"seconds":(ctx==="wheel"?"minutes":"hours"))+"? Give the value in "+(unit==="°C"?"degrees Celsius":"metres")+".",
     Math.round(val*100)/100,0.02,
     "Build the model first: midline "+D+", amplitude "+A+", starting at a "+(startMax?"maximum":"minimum")+", so \\("+fnName+"(t) = "+D+" "+(sign<0?"-":"+")+" "+A+"\\cos("+b+"^\\circ t)\\). Then \\[ \\begin{aligned} "+fnName+"("+fmt(tv)+") &= "+D+" "+(sign<0?"-":"+")+" "+A+"\\cos("+(360*tFrac)+"^\\circ) \\\\ &= "+D+" "+(sign<0?"-":"+")+" "+A+"("+fmt(cosv)+") \\\\ &= "+fmt(val)+" \\end{aligned} \\] The "+tLab+" is <b>"+fmt(val)+" "+unit+"</b>.",
-    {ctx:ctx,A:A,D:D,P:P,ask:ask,tv:tv});
+    {ctx:ctx,A:A,D:D,P:P,ask:ask,shape:ask,tv:tv});
 });
 // LEVELBASIS: u5-model-conditions=taught procedure, multi-step
 E("u5-model-conditions",5,["7.29","7.30"],2,"gen",function(){
@@ -5515,7 +5515,7 @@ E("u6-exact-values", 6, ["7.45"], 2, "gen", function () {
       return mcq("Determine the exact value of \\(" + expr + "\\).",
         key, dis,
         "Use the " + (sgn > 0 ? "sum" : "difference") + " identity for tangent: \\[ \\begin{aligned} " + tanF + " \\\\ &= \\frac{" + u6TANSC[A] + (sgn > 0 ? " + " : " - ") + "(" + u6TANSC[B] + ")}{1 " + (sgn > 0 ? "-" : "+") + " \\left(" + u6TANSC[A] + "\\right)\\left(" + u6TANSC[B] + "\\right)} \\end{aligned} \\] Rationalizing the denominator gives <b>" + key + "</b>.",
-        { mode: "sum", T: T, kind: kind, keyVal: Math.tan(T * Math.PI / 180) });
+        { mode: "sum",shape:"sum and difference", T: T, kind: kind, keyVal: Math.tan(T * Math.PI / 180) });
     }
     var SA = u6sp.apply(null, u6SC[A].s), CA = u6sp.apply(null, u6SC[A].c);
     var SB = u6sp.apply(null, u6SC[B].s), CB = u6sp.apply(null, u6SC[B].c);
@@ -5542,7 +5542,7 @@ E("u6-exact-values", 6, ["7.45"], 2, "gen", function () {
     return mcq("Determine the exact value of \\(" + expr + "\\).",
       key, dis,
       "Use the " + (sgn > 0 ? "sum" : "difference") + " identity: \\[ \\begin{aligned} " + formF + " \\\\ &= " + midStr + " \\\\ &= " + keyS + " \\end{aligned} \\] The exact value is <b>" + key + "</b>.",
-      { mode: "sum", T: T, kind: kind, keyVal: keyVal });
+      { mode: "sum",shape:"sum and difference", T: T, kind: kind, keyVal: keyVal });
   }
   var TR = pick([[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25]]);
   var p = TR[0], q = TR[1], r = TR[2];
@@ -5572,7 +5572,7 @@ E("u6-exact-values", 6, ["7.45"], 2, "gen", function () {
   return mcq("Given \\(" + givenStr + "\\), where \\(" + v + "\\) is in Quadrant " + Q + ", determine the exact value of \\(" + askStr + "\\).",
     key, dis,
     "Quadrant " + Q + " fixes the sign of the other ratio: \\(" + otherStr + "\\) (a " + p + "-" + q + "-" + r + " triangle). Then \\[ \\begin{aligned} " + step + " \\end{aligned} \\] The exact value is <b>" + key + "</b>.",
-    { mode: "dbl", sN: sN, cN: cN, r: r, ask: ask, keyVal: keyVal });
+    { mode: "dbl",shape:"double angle", sN: sN, cN: cN, r: r, ask: ask, keyVal: keyVal });
 });
 
 /* ---- 7.37: identify the error in a worked solution ---- */
@@ -6734,9 +6734,9 @@ E("u7-identify-growth-decay",7,["4.48"],1,"gen",function(){
     var lin="\\(y = "+(ask==="decay"?"-":"")+pick([2,3,4])+"x + "+pick([3,5,7,9])+"\\)";
     if(ask==="decay")
       return mcq("Which function represents <b>exponential decay</b>?",dec,[gro,negD,lin],
-        "Exponential decay needs a positive coefficient and a base between \\(0\\) and \\(1\\). Only <b>"+dec+"</b> has both: the base \\(\\frac{"+fr[0]+"}{"+fr[1]+"}\\) is less than \\(1\\), so the values shrink as \\(x\\) grows. A negative coefficient flips the graph, and the last option is linear, not exponential.",{ask:ask});
+        "Exponential decay needs a positive coefficient and a base between \\(0\\) and \\(1\\). Only <b>"+dec+"</b> has both: the base \\(\\frac{"+fr[0]+"}{"+fr[1]+"}\\) is less than \\(1\\), so the values shrink as \\(x\\) grows. A negative coefficient flips the graph, and the last option is linear, not exponential.",{ask:ask,shape:ask});
     return mcq("Which function represents <b>exponential growth</b>?",gro,[dec,negG,lin],
-      "Exponential growth needs a positive coefficient and a base greater than \\(1\\). Only <b>"+gro+"</b> has both, so its values increase faster and faster as \\(x\\) grows. A base between \\(0\\) and \\(1\\) gives decay, a negative coefficient flips the graph, and the last option is linear, not exponential.",{ask:ask});
+      "Exponential growth needs a positive coefficient and a base greater than \\(1\\). Only <b>"+gro+"</b> has both, so its values increase faster and faster as \\(x\\) grows. A base between \\(0\\) and \\(1\\) gives decay, a negative coefficient flips the graph, and the last option is linear, not exponential.",{ask:ask,shape:ask});
   }
   if(ask==="yint"){
     var a2=pick([2,3,4,5,6,7,8,9]),b2=pick([2,3,4,5,10,0.5,0.25,1.5]);
@@ -6744,7 +6744,7 @@ E("u7-identify-growth-decay",7,["4.48"],1,"gen",function(){
     var dis2=u7pick3(""+a2,[""+b2,"1",fmt(a2*b2,3),""+(a2+1)]);
     return mcq("What is the <b>y-intercept</b> of the graph of \\(y = "+a2+" ("+fmt(b2,3)+")^{x}\\)?",
       ""+a2,balDp(""+a2,dis2),
-      "The y-intercept occurs at \\(x = 0\\). Since \\(("+fmt(b2,3)+")^{0} = 1\\), the value is \\("+a2+" \\times 1 = "+a2+"\\). The y-intercept is <b>"+a2+"</b>.",{ask:ask});
+      "The y-intercept occurs at \\(x = 0\\). Since \\(("+fmt(b2,3)+")^{0} = 1\\), the value is \\("+a2+" \\times 1 = "+a2+"\\). The y-intercept is <b>"+a2+"</b>.",{ask:ask,shape:ask});
   }
   if(ask==="domain"){
     var b3=pick([2,3,10,"\\frac{1}{2}"]);
@@ -6752,14 +6752,14 @@ E("u7-identify-growth-decay",7,["4.48"],1,"gen",function(){
     return mcq("What is the <b>domain</b> of the function \\(y = "+b3s+"^{x}\\)?",
       "the set of all real numbers",
       ["\\(\\{x \\mid x > 0\\}\\)","\\(\\{x \\mid x \\ge 0\\}\\)","every real number except zero itself"],
-      "An exponential function is defined for every real exponent: positive, negative and zero inputs all give a value. The domain is <b>the set of all real numbers</b>. It is the range, not the domain, that is restricted.",{ask:ask});
+      "An exponential function is defined for every real exponent: positive, negative and zero inputs all give a value. The domain is <b>the set of all real numbers</b>. It is the range, not the domain, that is restricted.",{ask:ask,shape:ask});
   }
   var a4=pick([2,3,4,5]),b4=pick([2,3,5,"\\frac{1}{3}"]);
   var b4s=typeof b4==="string"?"\\left("+b4+"\\right)":""+b4;
   return mcq("What is the <b>range</b> of the function \\(y = "+a4+" "+b4s+"^{x}\\)?",
     "\\(\\{y \\mid y > 0\\}\\)",
     ["\\(\\{y \\mid y \\ge 0\\}\\)","\\(\\{y \\mid y < 0\\}\\)","the set of all real numbers"],
-    "The power "+(typeof b4==="string"?"\\(\\left(\\frac{1}{3}\\right)^{x}\\)":"\\("+b4+"^{x}\\)")+" is always positive, and multiplying by \\("+a4+"\\) keeps it positive. The graph approaches \\(y = 0\\) but never reaches it, so the range is <b>\\(\\{y \\mid y > 0\\}\\)</b>.",{ask:ask});
+    "The power "+(typeof b4==="string"?"\\(\\left(\\frac{1}{3}\\right)^{x}\\)":"\\("+b4+"^{x}\\)")+" is always positive, and multiplying by \\("+a4+"\\) keeps it positive. The graph approaches \\(y = 0\\) but never reaches it, so the range is <b>\\(\\{y \\mid y > 0\\}\\)</b>.",{ask:ask,shape:ask});
 });
 
 // LEVELBASIS: u7-sketch-key-points=direct recall
@@ -6776,21 +6776,21 @@ E("u7-sketch-key-points",7,["4.35"],1,"gen",function(){
   if(ask==="yint"){
     var dis=u7pick3(""+a,["0",fmt(cv,3),"1","-1",fmt(a*cv,3)]);
     q=mcq("The graph of "+eqStr+" is shown. What is its <b>y-intercept</b>?",""+a,balDp(""+a,dis),
-      "The graph crosses the y-axis at the marked point \\((0, "+a+")\\), and substituting \\(x = 0\\) gives \\(y = "+(a===1?"":a)+" \\times 1 = "+a+"\\). The y-intercept is <b>"+a+"</b>.",{ask:ask,a:a,c:c});
+      "The graph crosses the y-axis at the marked point \\((0, "+a+")\\), and substituting \\(x = 0\\) gives \\(y = "+(a===1?"":a)+" \\times 1 = "+a+"\\). The y-intercept is <b>"+a+"</b>.",{ask:ask,shape:({asym:"asymptote",pt1:"point on graph",ptm1:"point on graph",yint:"y-intercept"})[ask],a:a,c:c});
   }else if(ask==="pt1"){
     var v1=u7rat(a*c[0],c[1]),v1i=u7rat(a*c[1],c[0]);
     var dis2=u7pick3("\\((1, "+v1+")\\)",["\\((1, "+v1i+")\\)","\\(("+u7rat(c[0],c[1])+", "+a+")\\)","\\((0, "+v1+")\\)"]);
     q=mcq("The graph of "+eqStr+" is shown. Which point lies on the graph?","\\((1, "+v1+")\\)",dis2,
-      "At \\(x = 1\\) the function value is \\("+(a===1?"":a)+" \\times "+u7rat(c[0],c[1])+" = "+v1+"\\), and the marked point \\((1, "+v1+")\\) sits on the curve. The point <b>\\((1, "+v1+")\\)</b> lies on the graph.",{ask:ask,a:a,c:c});
+      "At \\(x = 1\\) the function value is \\("+(a===1?"":a)+" \\times "+u7rat(c[0],c[1])+" = "+v1+"\\), and the marked point \\((1, "+v1+")\\) sits on the curve. The point <b>\\((1, "+v1+")\\)</b> lies on the graph.",{ask:ask,shape:({asym:"asymptote",pt1:"point on graph",ptm1:"point on graph",yint:"y-intercept"})[ask],a:a,c:c});
   }else if(ask==="ptm1"){
     var vm=u7rat(a*c[1],c[0]),vp=u7rat(a*c[0],c[1]);
     var dis3=u7pick3("\\((-1, "+vm+")\\)",["\\((-1, "+vp+")\\)","\\((1, "+vm+")\\)","\\((-1, -"+vm+")\\)"]);
     q=mcq("The graph of "+eqStr+" is shown. Which point lies on the graph?","\\((-1, "+vm+")\\)",dis3,
-      "At \\(x = -1\\) the function value is \\("+(a===1?"":a)+" \\times "+u7baseStr(c)+"^{-1} = "+vm+"\\), since a negative exponent gives the reciprocal of the base. The point <b>\\((-1, "+vm+")\\)</b> lies on the graph.",{ask:ask,a:a,c:c});
+      "At \\(x = -1\\) the function value is \\("+(a===1?"":a)+" \\times "+u7baseStr(c)+"^{-1} = "+vm+"\\), since a negative exponent gives the reciprocal of the base. The point <b>\\((-1, "+vm+")\\)</b> lies on the graph.",{ask:ask,shape:({asym:"asymptote",pt1:"point on graph",ptm1:"point on graph",yint:"y-intercept"})[ask],a:a,c:c});
   }else{
     q=mcq("The graph of "+eqStr+" is shown. What is the <b>horizontal asymptote</b> of the graph?",
       "\\(y = 0\\)",["\\(x = 0\\)","\\(y = 1\\)","\\(y = -1\\)"],
-      "As \\(x\\) moves far in the direction where the base raised to \\(x\\) shrinks, the values approach \\(0\\) without ever reaching it, and the curve flattens along the x-axis. The horizontal asymptote is <b>\\(y = 0\\)</b>.",{ask:ask,a:a,c:c});
+      "As \\(x\\) moves far in the direction where the base raised to \\(x\\) shrinks, the values approach \\(0\\) without ever reaching it, and the curve flattens along the x-axis. The horizontal asymptote is <b>\\(y = 0\\)</b>.",{ask:ask,shape:({asym:"asymptote",pt1:"point on graph",ptm1:"point on graph",yint:"y-intercept"})[ask],a:a,c:c});
   }
   q.figure=fig;
   return q;
@@ -6821,7 +6821,7 @@ E("u7-transformed-graph",7,["4.36"],1,"gen",function(){
     return mcq("The graph of \\(y = "+u7baseStr(c)+"^{x}\\) is "+(refl?"reflected in the \\(x\\)-axis and ":"")+"translated "+Math.abs(hh)+" units "+dirH+" and "+Math.abs(kk)+" units "+dirK+". What is the equation of the image graph?",
       corrEq,disEq,
       "A translation of "+Math.abs(hh)+" units "+dirH+" replaces \\(x\\) with \\(x"+u7sgn(-hh)+"\\), "+(refl?"the reflection changes the sign of the coefficient, and ":"")+"a translation of "+Math.abs(kk)+" units "+dirK+" adds \\("+kk+"\\) to the whole function. The image is <b>"+corrEq+"</b>.",
-      {ask:ask,form:form});
+      {ask:ask,shape:ask,form:form});
   }
   if(ask==="trans"){
     var dH=h>0?"right":"left",dK=k>0?"up":"down";
@@ -6833,7 +6833,7 @@ E("u7-transformed-graph",7,["4.36"],1,"gen",function(){
     return mcq("The graph of \\(y = "+u7baseStr(c)+"^{x}\\) is transformed into the graph of "+eq+". Which translation is involved?",
       corrT,disT,
       "In "+eq+", the exponent \\(x"+u7sgn(-h)+"\\) means the graph shifts "+Math.abs(h)+" units "+dH+" (the sign inside the exponent works in the opposite direction), and the term \\("+u7sgn(k)+"\\) at the end shifts it "+Math.abs(k)+" units "+dK+". The translation is <b>"+corrT+"</b>.",
-      {ask:ask,form:form,h:h,k:k});
+      {ask:ask,shape:ask,form:form,h:h,k:k});
   }
   if(ask==="map"){
     var aStr=a===1?"":(a===-1?"-":""+a);
@@ -6844,7 +6844,7 @@ E("u7-transformed-graph",7,["4.36"],1,"gen",function(){
     return mcq("Each point \\((x, y)\\) on the graph of \\(y = "+u7baseStr(c)+"^{x}\\) is mapped to a point on the graph of "+eq+". What is the mapping rule?",
       corrM,disM,
       "The exponent \\(x"+u7sgn(-h)+"\\) shifts every point "+Math.abs(h)+" units "+(h>0?"right":"left")+", so \\(x\\) becomes \\(x"+u7sgn(h)+"\\) in the image. The coefficient "+(a===1?"leaves the \\(y\\)-values unchanged":(a===-1?"negates the \\(y\\)-values":"multiplies the \\(y\\)-values by \\("+a+"\\)"))+", and the final term shifts them by \\("+k+"\\) . The mapping rule is <b>"+corrM+"</b>.",
-      {ask:ask,form:form,a:a,h:h,k:k});
+      {ask:ask,shape:ask,form:form,a:a,h:h,k:k});
   }
   /* Window redesigned Dec 10, 2026 (fig-promotion-stage2b.md, the
      verified fault it left): the old span ignored the shift h and
@@ -6868,7 +6868,7 @@ E("u7-transformed-graph",7,["4.36"],1,"gen",function(){
   if(ask==="asym"){
     var q1=mcq("The graph of "+eq+" is shown. What is the <b>horizontal asymptote</b> of the graph?",
       "\\(y = "+k+"\\)",["\\(y = "+(-k)+"\\)","\\(y = 0\\)","\\(x = "+k+"\\)"],
-      "The power part of "+eq+" stays positive and can get as close to \\(0\\) as we like, so the values of the function approach \\(0 "+u7sgn(k)+" = "+k+"\\) without reaching it. The dashed line on the graph is the horizontal asymptote, <b>\\(y = "+k+"\\)</b>.",{ask:ask,form:form,k:k});
+      "The power part of "+eq+" stays positive and can get as close to \\(0\\) as we like, so the values of the function approach \\(0 "+u7sgn(k)+" = "+k+"\\) without reaching it. The dashed line on the graph is the horizontal asymptote, <b>\\(y = "+k+"\\)</b>.",{ask:ask,shape:ask,form:form,k:k});
     q1.figure=fig;return q1;
   }
   var corrR=a>0?"\\(\\{y \\mid y > "+k+"\\}\\)":"\\(\\{y \\mid y < "+k+"\\}\\)";
@@ -6876,7 +6876,7 @@ E("u7-transformed-graph",7,["4.36"],1,"gen",function(){
               :["\\(\\{y \\mid y \\le "+k+"\\}\\)","\\(\\{y \\mid y > "+k+"\\}\\)","\\(\\{x \\mid x < "+k+"\\}\\)"];
   var q2=mcq("The graph of "+eq+" is shown. What is the <b>range</b> of the function?",
     corrR,disR,
-    "The power part is always positive. "+(a>0?"Multiplying by \\("+a+"\\) keeps the values positive, and adding \\("+k+"\\) moves them above \\("+k+"\\), never reaching it.":"Multiplying by \\("+a+"\\) makes the values negative, and adding \\("+k+"\\) moves them below \\("+k+"\\), never reaching it.")+" The range is <b>"+corrR+"</b>.",{ask:ask,form:form,a:a,k:k});
+    "The power part is always positive. "+(a>0?"Multiplying by \\("+a+"\\) keeps the values positive, and adding \\("+k+"\\) moves them above \\("+k+"\\), never reaching it.":"Multiplying by \\("+a+"\\) makes the values negative, and adding \\("+k+"\\) moves them below \\("+k+"\\), never reaching it.")+" The range is <b>"+corrR+"</b>.",{ask:ask,shape:ask,form:form,a:a,k:k});
   q2.figure=fig;return q2;
 });
 
@@ -6893,7 +6893,7 @@ E("u7-characteristics",7,["4.48"],1,"gen",function(){
              "The graph is "+dirF+" and its y-intercept is \\("+u7rat(c[0],c[1])+"\\)."];
     var q=mcq("Which statement is <b>true</b> for the graph of "+eq+"?",
       corr,dis,
-      "The base \\("+u7rat(c[0],c[1])+"\\) is "+(cv>1?"greater than \\(1\\), so the values grow as \\(x\\) increases: the graph is "+dir+".":"less than \\(1\\), so the values shrink as \\(x\\) increases: the graph is "+dir+".")+" At \\(x = 0\\) the value is \\("+a+" \\times 1 = "+a+"\\), so the y-intercept is \\("+a+"\\). The true statement is: <b>"+corr+"</b>",{ask:ask});
+      "The base \\("+u7rat(c[0],c[1])+"\\) is "+(cv>1?"greater than \\(1\\), so the values grow as \\(x\\) increases: the graph is "+dir+".":"less than \\(1\\), so the values shrink as \\(x\\) increases: the graph is "+dir+".")+" At \\(x = 0\\) the value is \\("+a+" \\times 1 = "+a+"\\), so the y-intercept is \\("+a+"\\). The true statement is: <b>"+corr+"</b>",{ask:ask,shape:"true statement"});
     var spT=Math.min(3,Math.max(1.5,Math.log(28/a)/Math.log(Math.max(cv,1/cv))));
     q.figure=functionPlotSVG(function(x){return a*Math.pow(cv,x);},-spT,spT,undefined,undefined,{gx:1,gy:5,labelX:true,labelY:true,points:[[0,a]]});
     return q;
@@ -6908,7 +6908,7 @@ E("u7-characteristics",7,["4.48"],1,"gen",function(){
               "The line \\(x = "+k2+"\\) is the horizontal asymptote of the graph shown."];
     var q=mcq("Which statement best describes the <b>horizontal asymptote</b> of the graph of "+eq2+"?",
       corr2,dis2,
-      "The power in "+eq2+" is always positive and can become as small as we like, so the function values approach \\("+k2+"\\) (the asymptote \\("+asy+"\\)) without ever equalling it. That is the significance of the asymptote: it is a boundary the graph approaches but never reaches, and the value \\("+k2+"\\) is excluded from the range.",{ask:ask,k:k2});
+      "The power in "+eq2+" is always positive and can become as small as we like, so the function values approach \\("+k2+"\\) (the asymptote \\("+asy+"\\)) without ever equalling it. That is the significance of the asymptote: it is a boundary the graph approaches but never reaches, and the value \\("+k2+"\\) is excluded from the range.",{ask:ask,shape:"asymptote",k:k2});
     q.figure=functionPlotSVG(function(x){return Math.pow(c2[0]/c2[1],x)+k2;},-3,3,undefined,undefined,{gx:1,gy:1,labelX:true,labelY:true,asymY:k2});
     return q;
   }
@@ -6928,7 +6928,7 @@ E("u7-characteristics",7,["4.48"],1,"gen",function(){
         "It has an x-intercept at the point where the graph meets its horizontal asymptote, far out to the right of the graph."];
     var q=mcq("Which statement about the <b>x-intercept</b> of the graph of "+eq3+" is correct?",
       corr3,dis3,
-      "The range of "+eq3+" is \\(\\{y \\mid y > "+k3+"\\}\\) because the power is positive and the graph is shifted by \\("+k3+"\\) . "+(has?"Since \\(0\\) is greater than \\("+k3+"\\), the value \\(0\\) is in the range, so the graph crosses the x-axis: it has an x-intercept. The point \\((0, "+(1+k3)+")\\) is the y-intercept, not the x-intercept.":"Since every value stays above \\("+k3+" > 0\\), the graph never reaches \\(y = 0\\), so there is no x-intercept.")+" The correct statement is: <b>"+corr3+"</b>",{ask:ask,k:k3});
+      "The range of "+eq3+" is \\(\\{y \\mid y > "+k3+"\\}\\) because the power is positive and the graph is shifted by \\("+k3+"\\) . "+(has?"Since \\(0\\) is greater than \\("+k3+"\\), the value \\(0\\) is in the range, so the graph crosses the x-axis: it has an x-intercept. The point \\((0, "+(1+k3)+")\\) is the y-intercept, not the x-intercept.":"Since every value stays above \\("+k3+" > 0\\), the graph never reaches \\(y = 0\\), so there is no x-intercept.")+" The correct statement is: <b>"+corr3+"</b>",{ask:ask,shape:"x-intercept",k:k3});
     q.figure=functionPlotSVG(function(x){return Math.pow(c3[0]/c3[1],x)+k3;},-3,3,undefined,undefined,{gx:1,gy:1,labelX:true,labelY:true});
     return q;
   }
@@ -6938,14 +6938,14 @@ E("u7-characteristics",7,["4.48"],1,"gen",function(){
     var q=mcq("What is the <b>domain</b> of the function \\(y = "+u7expStr(a4,c4,"x",k4)+"\\)?",
       "\\(\\mathbb{R}\\)",
       ["\\(\\{x \\mid x > 0\\}\\)","\\(\\{x \\mid x \\ge 0\\}\\)","\\(\\{x \\mid x \\ne 0\\}\\)"],
-      "The exponent \\(x\\) can be any real number: the power is defined for positive, negative and zero inputs alike, and the shifts do not restrict the inputs. The domain is <b>all real numbers</b>.",{ask:ask});
+      "The exponent \\(x\\) can be any real number: the power is defined for positive, negative and zero inputs alike, and the shifts do not restrict the inputs. The domain is <b>all real numbers</b>.",{ask:ask,shape:"domain"});
     q.figure=functionPlotSVG(function(x){return a4*Math.pow(c4[0]/c4[1],x)+k4;},-3,3,undefined,undefined,{gx:1,gy:1,labelX:true,labelY:true,asymY:k4,showAsymptoteEquations:true}); /* domain ask: the equation is given data; the range ask below omits it */
     return q;
   }
   var q=mcq("What is the <b>range</b> of the function \\(y = "+u7expStr(a4,c4,"x",k4)+"\\)?",
     "\\(\\{y \\mid y > "+k4+"\\}\\)",
     ["\\(\\{y \\mid y \\ge "+k4+"\\}\\)","\\(\\{y \\mid y > 0\\}\\)","the set of all real numbers"],
-    "The power is always positive, and multiplying by \\("+a4+"\\) keeps it positive, so the function values are all greater than the shift \\("+k4+"\\) and can approach it as closely as we like without reaching it. The range is <b>\\(\\{y \\mid y > "+k4+"\\}\\)</b>.",{ask:ask,k:k4});
+    "The power is always positive, and multiplying by \\("+a4+"\\) keeps it positive, so the function values are all greater than the shift \\("+k4+"\\) and can approach it as closely as we like without reaching it. The range is <b>\\(\\{y \\mid y > "+k4+"\\}\\)</b>.",{ask:ask,shape:"range",k:k4});
     q.figure=functionPlotSVG(function(x){return a4*Math.pow(c4[0]/c4[1],x)+k4;},-3,3,undefined,undefined,{gx:1,gy:1,labelX:true,labelY:true,asymY:k4});
     return q;
 });
@@ -7003,13 +7003,13 @@ E("u7-model-from-data",7,["4.30"],2,"gen",function(){
       ans5,Math.max(0.6,ans5*0.01),
       "Compare consecutive values: each count is the previous one multiplied by \\("+fStr+"\\), so the model is \\(N(t) = "+A0+" \\left("+fStr+"\\right)^{t}\\). Then:"+
       "\\[ \\begin{aligned} N("+t5+") &= "+A0+" \\left("+fStr+"\\right)^{"+t5+"} \\\\ &= "+A0+" \\times "+fmt(Math.pow(f,t5),4)+" \\\\ &= "+fmt(ans5,2)+" \\end{aligned} \\]",
-      {ask:ask,f:f,A0:A0,t:t5});
+      {ask:ask,shape:ask,f:f,A0:A0,t:t5});
   }
   if(ask==="time"){
     var kk=pick([4,5,6]),target=Math.round(A0*Math.pow(f,kk)*100)/100;
     return numq(spec.ctx+" The counts are: "+table+" Assuming the pattern continues, after how many "+spec.tu+" will the amount reach "+fmt(target,2)+" "+spec.unit+"?",
       kk,0.1,
-      "Each value is the previous one multiplied by \\("+fStr+"\\), so the model is \\(N(t) = "+A0+" \\left("+fStr+"\\right)^{t}\\). The target satisfies \\("+fmt(target,2)+" = "+A0+" \\times \\left("+fStr+"\\right)^{"+kk+"}\\), since \\(\\left("+fStr+"\\right)^{"+kk+"} = "+fmt(Math.pow(f,kk),4)+"\\) and \\("+A0+" \\times "+fmt(Math.pow(f,kk),4)+" = "+fmt(target,2)+"\\). The amount reaches the target after <b>"+kk+" "+spec.tu+"</b>.",{ask:ask,f:f,A0:A0,k:kk});
+      "Each value is the previous one multiplied by \\("+fStr+"\\), so the model is \\(N(t) = "+A0+" \\left("+fStr+"\\right)^{t}\\). The target satisfies \\("+fmt(target,2)+" = "+A0+" \\times \\left("+fStr+"\\right)^{"+kk+"}\\), since \\(\\left("+fStr+"\\right)^{"+kk+"} = "+fmt(Math.pow(f,kk),4)+"\\) and \\("+A0+" \\times "+fmt(Math.pow(f,kk),4)+" = "+fmt(target,2)+"\\). The amount reaches the target after <b>"+kk+" "+spec.tu+"</b>.",{ask:ask,shape:ask,f:f,A0:A0,k:kk});
   }
   var corrM="\\(N(t) = "+A0+" \\left("+fStr+"\\right)^{t}\\)";
   var disM=["\\(N(t) = "+A0+" \\left("+u7rat(spec.f[1],spec.f[0])+"\\right)^{t}\\)",
@@ -7017,7 +7017,7 @@ E("u7-model-from-data",7,["4.30"],2,"gen",function(){
             "\\(N(t) = "+fmt(vals[1],2)+" \\left("+fStr+"\\right)^{t}\\)"];
   return mcq(spec.ctx+" The counts are: "+table+" Which function models the amount \\(N(t)\\) after \\(t\\) "+spec.tu+"?",
     corrM,disM,
-    "The starting value is \\("+A0+"\\) (at \\(t = 0\\)), and each value is the previous one multiplied by \\("+fStr+"\\): the ratios are all \\("+fStr+"\\). A constant ratio means an exponential model, <b>"+corrM+"</b>. The option with a \\(t\\) added on is linear and fits only the first step.",{ask:ask,f:f,A0:A0});
+    "The starting value is \\("+A0+"\\) (at \\(t = 0\\)), and each value is the previous one multiplied by \\("+fStr+"\\): the ratios are all \\("+fStr+"\\). A constant ratio means an exponential model, <b>"+corrM+"</b>. The option with a \\(t\\) added on is linear and fits only the first step.",{ask:ask,shape:ask,f:f,A0:A0});
 });
 
 // LEVELBASIS: u7-traits-match-cr=taught procedure, multi-step
@@ -7195,7 +7195,7 @@ E("u8-convert-form",8,["1.1","1.2"],1,"gen",function(){
       ["\\(" + e + "\\) raised to the power \\(" + b + "\\) gives \\(" + A + "\\)",
        "\\(" + b + "\\) raised to the power \\(" + A + "\\) gives \\(" + e + "\\)",
        "\\(" + A + "\\) raised to the power \\(" + b + "\\) gives \\(" + e + "\\)"],
-      sol, {mode:mode, b:b, e:e});
+      sol, {mode:mode,shape:({toExp:"to exponential form",toLog:"to logarithmic form",meaning:"meaning"})[mode], b:b, e:e});
   }
   if (mode === "toExp"){
     var dis = neg
@@ -7205,7 +7205,7 @@ E("u8-convert-form",8,["1.1","1.2"],1,"gen",function(){
       : ["\\(" + u8pow(e, b) + " = " + Astr + "\\)",
          "\\(" + u8pow(b, A) + " = " + e + "\\)",
          "\\(" + u8pow(A, b) + " = " + e + "\\)"];
-    return mcq("Write \\(" + logEq + "\\) in exponential form.", "\\(" + expEq + "\\)", dis, sol, {mode:mode, b:b, e:e});
+    return mcq("Write \\(" + logEq + "\\) in exponential form.", "\\(" + expEq + "\\)", dis, sol, {mode:mode,shape:({toExp:"to exponential form",toLog:"to logarithmic form",meaning:"meaning"})[mode], b:b, e:e});
   }
   var dis2 = neg
     ? ["\\(" + u8L(b, Astr) + " = " + (-e) + "\\)",
@@ -7214,7 +7214,7 @@ E("u8-convert-form",8,["1.1","1.2"],1,"gen",function(){
     : ["\\(" + u8L(e, Astr) + " = " + b + "\\)",
        "\\(" + u8L(b, "" + e) + " = " + A + "\\)",
        "\\(" + u8L(A, "" + b) + " = " + e + "\\)"];
-  return mcq("Write \\(" + expEq + "\\) in logarithmic form.", "\\(" + logEq + "\\)", dis2, sol, {mode:mode, b:b, e:e});
+  return mcq("Write \\(" + expEq + "\\) in logarithmic form.", "\\(" + logEq + "\\)", dis2, sol, {mode:mode,shape:({toExp:"to exponential form",toLog:"to logarithmic form",meaning:"meaning"})[mode], b:b, e:e});
 });
 
 // LEVELBASIS: u8-exact-value=direct recall
@@ -7285,7 +7285,7 @@ E("u8-estimate-approx",8,["1.4","1.8"],1,"gen",function(){
        seg((k + 1) + " < " + expr + " < " + (k + 2)),
        seg(expr + " = " + k)],
       "Use benchmark powers of the base: \\(" + b + "^{" + k + "} = " + lo + "\\) and \\(" + b + "^{" + (k + 1) + "} = " + hi + "\\). Since \\(" + lo + " < " + A + " < " + hi + "\\), the logarithm lies between \\(" + k + "\\) and \\(" + (k + 1) + "\\).",
-      {mode:"bracket", b:b, A:A});
+      {mode:"bracket",shape:"between integers", b:b, A:A});
   }
   var bb = pick([2,10]);
   var tab = bb === 2 ? u8LOG2S : u8LOG10S;
@@ -7302,7 +7302,7 @@ E("u8-estimate-approx",8,["1.4","1.8"],1,"gen",function(){
   else { target = "\\sqrt{" + m + "}"; ans = v / 2;
     why = "A square root is the power \\(\\tfrac{1}{2}\\), so by the power law the value is \\(\\tfrac{1}{2} \\times " + vStr + " = " + fmt(ans, 3) + "\\)."; }
   return numq("Given that \\(" + u8L(bb, m) + " \\approx " + vStr + "\\), determine the approximate value of \\(" + u8L(bb, target) + "\\).",
-    ans, 0.02, "Rewrite the argument using the given value. " + why, {mode:"given", bb:bb, m:m, form:form});
+    ans, 0.02, "Rewrite the argument using the given value. " + why, {mode:"given",shape:"from a given logarithm", bb:bb, m:m, form:form});
 });
 
 // LEVELBASIS: u8-laws-illustrate=direct recall
@@ -7361,7 +7361,7 @@ E("u8-laws-equivalent",8,["1.7"],2,"gen",function(){
        "\\(" + u8L(b, X) + " + " + u8L(b, Y) + " - " + u8L(b, Z) + "\\)",
        "\\(" + E1 + u8L(b, X) + " - " + E2 + u8L(b, Y) + " - " + E3 + u8L(b, Z) + "\\)"],
       "Apply the quotient law, then the product law, then the power law: " + steps + " The quotient contributes the subtraction, and each exponent becomes a coefficient.",
-      {mode:"expand", b:b});
+      {mode:"expand",shape:"expand", b:b});
   }
   return mcq("Which single logarithm is equivalent to " + expanded + "?",
     single,
@@ -7369,7 +7369,7 @@ E("u8-laws-equivalent",8,["1.7"],2,"gen",function(){
      "\\(" + u8L(b, "\\left(" + u8frac(Z + "^{" + E3 + "}", X + "^{" + E1 + "} " + Y + "^{" + E2 + "}") + "\\right)") + "\\)",
      "\\(" + u8L(b, "\\left(" + u8frac("(" + E1 + X + ")(" + E2 + Y + ")", "(" + E3 + Z + ")") + "\\right)") + "\\)"],
     "Reverse the laws: each coefficient becomes an exponent (power law), the sum becomes a product (product law), and the subtracted term goes to the denominator (quotient law): " + steps,
-    {mode:"condense", b:b});
+    {mode:"condense",shape:"condense", b:b});
 });
 
 // LEVELBASIS: u8-solve-exp-logs=taught procedure, multi-step
@@ -7465,14 +7465,14 @@ E("u8-log-scales",8,["4.34"],1,"gen",function(){
     return numq("An earthquake near " + place + " measured \\(" + M1 + "\\) on the Richter scale. An earlier earthquake in the same region measured \\(" + M2 + "\\). How many times as intense was the stronger earthquake?",
       Math.pow(10, d), 0.01,
       "On the Richter scale, each increase of \\(1\\) means \\(10\\) times the intensity. The magnitudes differ by \\(" + d + "\\), so the intensity ratio is \\(10^{" + d + "} = " + Math.pow(10, d) + "\\).",
-      {mode:mode, d:d});
+      {mode:mode,shape:({pdiff:"pH ratio",pinv:"pH from ratio",rdiff:"Richter ratio",rinv:"Richter difference"})[mode], d:d});
   }
   if (mode === "rinv"){
     var dd = ri(1,5), times = Math.pow(10, dd);
     return numq("One earthquake is \\(" + times + "\\) times as intense as a second earthquake. How much greater is the Richter magnitude of the stronger earthquake?",
       dd, 0.01,
       "Intensity multiplies by \\(10\\) for each step of \\(1\\) on the scale. Since \\(" + times + " = 10^{" + dd + "}\\), the magnitudes differ by \\(" + dd + "\\).",
-      {mode:mode, d:dd});
+      {mode:mode,shape:({pdiff:"pH ratio",pinv:"pH from ratio",rdiff:"Richter ratio",rinv:"Richter difference"})[mode], d:dd});
   }
   if (mode === "pdiff"){
     var p1 = ri(2,6), dp = ri(1,4), p2 = p1 + dp; if (p2 > 9) p2 = 9;
@@ -7480,13 +7480,13 @@ E("u8-log-scales",8,["4.34"],1,"gen",function(){
     return numq("Solution A has a pH of \\(" + p1 + "\\) and solution B has a pH of \\(" + p2 + "\\). How many times as acidic is solution A as solution B?",
       Math.pow(10, dpp), 0.01,
       "On the pH scale, a decrease of \\(1\\) means \\(10\\) times the acidity. The pH values differ by \\(" + dpp + "\\), so solution A is \\(10^{" + dpp + "} = " + Math.pow(10, dpp) + "\\) times as acidic.",
-      {mode:mode, d:dpp});
+      {mode:mode,shape:({pdiff:"pH ratio",pinv:"pH from ratio",rdiff:"Richter ratio",rinv:"Richter difference"})[mode], d:dpp});
   }
   var pA = pick([1.5,2,2.5,3,3.5,4]), dpn = ri(1,4);
   return numq("Solution A is \\(" + Math.pow(10, dpn) + "\\) times as acidic as solution B. If solution A has a pH of \\(" + pA + "\\), what is the pH of solution B?",
     pA + dpn, 0.01,
     "Being \\(" + Math.pow(10, dpn) + "\\) times as acidic means the pH is \\(" + dpn + "\\) steps lower on the scale, since each step is a factor of \\(10\\). Solution B is less acidic, so its pH is higher: \\(" + pA + " + " + dpn + " = " + (pA + dpn) + "\\).",
-    {mode:mode, d:dpn});
+    {mode:mode,shape:({pdiff:"pH ratio",pinv:"pH from ratio",rdiff:"Richter ratio",rinv:"Richter difference"})[mode], d:dpn});
 });
 
 // LEVELBASIS: u8-transformed-log=taught procedure, multi-step
@@ -7565,28 +7565,28 @@ E("u8-transformed-log-features",8,["4.39","4.49"],1,"gen",function(){
     var ans = h + Math.pow(b, j);
     var q=numq("What is the \\(x\\)-intercept of the graph of \\(" + fn2 + "\\)?", ans, 0.01,
       "Set \\(y = 0\\): \\[ \\begin{aligned} " + (a === -1 ? "-" : "" + a) + u8L(b, argS) + u8sgn(kk2) + " &= 0 \\\\ " + u8L(b, argS) + " &= " + j + " \\\\ " + argS + " &= " + b + "^{" + j + "} = " + fmt(Math.pow(b, j), 3) + " \\\\ x &= " + fmt(ans, 3) + " \\end{aligned} \\] The intercept is \\(x = " + fmt(ans, 3) + "\\).",
-      {ask:ask, b:b});q.figure=u8tlogFig(b,a,h,kk2, ask!=="asym" && ask!=="domain");return q;
+      {ask:ask,shape:ask, b:b});q.figure=u8tlogFig(b,a,h,kk2, ask!=="asym" && ask!=="domain");return q;
   }
   if (ask === "asym"){ q=mcq("What is the vertical asymptote of the graph of \\(" + fn + "\\)?",
     "\\(x = " + h + "\\)",
     ["\\(x = " + (-h) + "\\)", "\\(x = " + k + "\\)", "\\(y = " + k + "\\)"],
     "The logarithm is defined only when its argument is positive: \\(" + argS + " > 0\\), so \\(x > " + h + "\\). The graph approaches the line \\(x = " + h + "\\) without ever touching it.",
-    {ask:ask, b:b, h:h});q.figure=u8tlogFig(b,a,h,k, ask!=="asym" && ask!=="domain");return q; }
+    {ask:ask,shape:ask, b:b, h:h});q.figure=u8tlogFig(b,a,h,k, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "domain"){ q=mcq("What is the domain of \\(" + fn + "\\)?",
     "\\(x > " + h + "\\)",
     ["\\(x < " + h + "\\)", "\\(x > " + k + "\\)", "all real numbers"],
     "The argument of the logarithm must be positive: \\(" + argS + " > 0\\) gives \\(x > " + h + "\\).",
-    {ask:ask, b:b, h:h});q.figure=u8tlogFig(b,a,h,k, ask!=="asym" && ask!=="domain");return q; }
+    {ask:ask,shape:ask, b:b, h:h});q.figure=u8tlogFig(b,a,h,k, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "range"){ q=mcq("What is the range of \\(" + fn + "\\)?",
     "all real numbers",
     ["\\(y > " + k + "\\)", "\\(y < " + k + "\\)", "positive real numbers only"],
     "As \\(" + argS + "\\) approaches \\(0\\), the logarithm falls without bound, and as \\(" + argS + "\\) grows, it rises without bound. The vertical shift and stretch do not bound the values, so every real number occurs.",
-    {ask:ask, b:b});q.figure=u8tlogFig(b,a,h,k, ask!=="asym" && ask!=="domain");return q; }
+    {ask:ask,shape:ask, b:b});q.figure=u8tlogFig(b,a,h,k, ask!=="asym" && ask!=="domain");return q; }
   var q=mcq("The graph of \\(" + fn + "\\) is",
     a > 0 ? "increasing" : "decreasing",
     [a > 0 ? "decreasing" : "increasing", "constant", "first increasing, then decreasing"],
     (a > 0 ? "The coefficient \\(" + a + "\\) is positive and the base \\(" + b + "\\) is greater than \\(1\\), so larger inputs give larger values." : "The coefficient \\(" + a + "\\) is negative, so the base graph is reflected: larger inputs give smaller values."),
-    {ask:ask, b:b});q.figure=u8tlogFig(b,a,h,k, ask!=="asym" && ask!=="domain");return q;
+    {ask:ask,shape:ask, b:b});q.figure=u8tlogFig(b,a,h,k, ask!=="asym" && ask!=="domain");return q;
 });
 
 // LEVELBASIS: u8-model-log=taught procedure, multi-step
@@ -7674,7 +7674,7 @@ E("u8-inverse-graph",8,["4.37"],1,"gen",function(){
       "\\(y = x\\)",
       ["\\(y = -x\\)", "the \\(x\\)-axis", "the \\(y\\)-axis"],
       "The two functions are inverses, so each point \\((a, b)\\) on one graph corresponds to the point \\((b, a)\\) on the other. Swapping the coordinates of every point is a reflection in the line \\(y = x\\).",
-      {mode:mode, c:c});
+      {mode:mode,shape:mode, c:c});
     q.figure = u8invSVG(c); return q;
   }
   if (mode === "swap"){
@@ -7684,13 +7684,13 @@ E("u8-inverse-graph",8,["4.37"],1,"gen",function(){
         "its range",
         ["its domain", "its \\(x\\)-intercept", "its asymptote"],
         "Inverse functions swap domain and range: \\(y = " + u8L(c2, "x") + "\\) has domain \\(x > 0\\), and \\(y = " + c2 + "^{x}\\) has range \\(y > 0\\). The domains are different: the exponential function is defined for every real \\(x\\).",
-        {mode:mode, c:c2});if(c2<=3)q.figure=u8invSVG(c2);return q;
+        {mode:mode,shape:mode, c:c2});if(c2<=3)q.figure=u8invSVG(c2);return q;
     }
     var q=mcq("The range of \\(y = " + c2 + "^{x}\\) is the same as which feature of \\(y = " + u8L(c2, "x") + "\\)?",
       "its domain",
       ["its range", "its \\(y\\)-intercept", "its asymptote"],
       "Inverse functions swap domain and range: \\(y = " + c2 + "^{x}\\) has range \\(y > 0\\), and \\(y = " + u8L(c2, "x") + "\\) has domain \\(x > 0\\).",
-      {mode:mode, c:c2});if(c2<=3)q.figure=u8invSVG(c2);return q;
+      {mode:mode,shape:mode, c:c2});if(c2<=3)q.figure=u8invSVG(c2);return q;
   }
   if (mode === "intercepts"){
     var c3 = pick([2,3,5,10]);
@@ -7700,7 +7700,7 @@ E("u8-inverse-graph",8,["4.37"],1,"gen",function(){
        "Both graphs pass through the point \\((0, 0)\\)",
        "Both graphs pass through the point \\((1, 1)\\)"],
       "The logarithm is \\(0\\) when its argument is \\(1\\), so \\((1, 0)\\) is on the logarithmic graph. The exponential function has value \\(1\\) at \\(x = 0\\), so \\((0, 1)\\) is on its graph. The two points are the image of each other under the swap \\((a, b) \\to (b, a)\\).",
-      {mode:mode, c:c3});
+      {mode:mode,shape:mode, c:c3});
   }
   var c4, p;
   if (mode === "exp2log"){
@@ -7715,7 +7715,7 @@ E("u8-inverse-graph",8,["4.37"],1,"gen",function(){
        "\\(\\left(" + vs + ", " + (-p) + "\\right)\\)",
        "\\(\\left(" + (-p) + ", " + vs + "\\right)\\)"],
       "Inverse functions swap coordinates: the point \\(\\left(" + p + ", " + vs + "\\right)\\) on \\(y = " + c4 + "^{x}\\) corresponds to \\(\\left(" + vs + ", " + p + "\\right)\\) on \\(y = " + u8L(c4, "x") + "\\), since \\(" + u8L(c4, vs) + " = " + p + "\\).",
-      {mode:mode, c:c4, p:p});if(c4<=3)q.figure=u8invSVG(c4);return q;
+      {mode:mode,shape:mode, c:c4, p:p});if(c4<=3)q.figure=u8invSVG(c4);return q;
   }
   c4 = pick([2,3,5,10]);
   var ps2 = c4 === 2 ? [-3,-2,-1,1,2,3] : (c4 === 3 ? [-2,-1,1,2,3] : (c4 === 5 ? [-1,1,2] : [-2,-1,1,2,3]));
@@ -7728,7 +7728,7 @@ E("u8-inverse-graph",8,["4.37"],1,"gen",function(){
      "\\(\\left(" + (-p) + ", " + vs2 + "\\right)\\)",
      "\\(\\left(" + vs2 + ", " + (-p) + "\\right)\\)"],
     "Inverse functions swap coordinates: the point \\(\\left(" + vs2 + ", " + p + "\\right)\\) on \\(y = " + u8L(c4, "x") + "\\) corresponds to \\(\\left(" + p + ", " + vs2 + "\\right)\\) on \\(y = " + c4 + "^{x}\\), since \\(" + c4 + "^{" + p + "} = " + vs2 + "\\).",
-    {mode:mode, c:c4, p:p});if(c4<=3)q.figure=u8invSVG(c4);return q;
+    {mode:mode,shape:mode, c:c4, p:p});if(c4<=3)q.figure=u8invSVG(c4);return q;
 });
 
 // LEVELBASIS: u8-laws-error=taught procedure, multi-step
@@ -8108,7 +8108,7 @@ E("u9-counting-organizers",9,["9.1","9.4"],1,"gen",function(){
     return numq("A list is used to count "+ctx.w+" made from "+x+" "+ctx.a.trim()+" and "+y+" "+ctx.b+". How many "+ctx.w+" are on the list?",
       x*y,0.001,
       "Each of the "+x+" "+ctx.a.trim()+" can be paired with each of the "+y+" "+ctx.b+", so the list has \\("+x+" \\times "+y+" = "+(x*y)+"\\) entries.",
-      {x:x,y:y,mode:mode});
+      {x:x,y:y,mode:mode,shape:({two:"two stages",three:"three stages",back:"options from endpoints",row:"orders in a row"})[mode]});
   }
   if(mode==="three"){
     var c3=pick([
@@ -8121,7 +8121,7 @@ E("u9-counting-organizers",9,["9.1","9.4"],1,"gen",function(){
     var q=numq("A tree diagram is used to count the "+c3.w+" that can be made from "+c3.parts+". How many endpoints does the tree diagram have?",
       tot,0.001,
       "Each stage of the tree splits every branch again: \\("+c3.v[0]+" \\times "+c3.v[1]+" \\times "+c3.v[2]+" = "+tot+"\\) endpoints.",
-      {mode:mode,tot:tot});
+      {mode:mode,shape:({two:"two stages",three:"three stages",back:"options from endpoints",row:"orders in a row"})[mode],tot:tot});
       q.figure=treeSVG(c3.v.map(function(n,i){var opts=[];for(var j=1;j<=n;j++)opts.push(""+j);return {title:c3.t[i],options:opts};}));
       return q;
   }
@@ -8134,7 +8134,7 @@ E("u9-counting-organizers",9,["9.1","9.4"],1,"gen",function(){
     var q=numq("A tree diagram is used to count the orders in which "+c4.n+" "+c4.what+" can be placed in a row. How many orders does the tree diagram show?",
       u9fact(c4.n),0.001,
       "At each stage of the tree, one fewer item remains: \\("+parts4.join(" \\times ")+" = "+u9fact(c4.n)+"\\) orders.",
-      {n:c4.n,mode:mode});
+      {n:c4.n,mode:mode,shape:({two:"two stages",three:"three stages",back:"options from endpoints",row:"orders in a row"})[mode]});
       var letters=["A","B","C","D"].slice(0,c4.n), ord=["1st","2nd","3rd","4th"], stages=[];
       for(var si=0;si<c4.n;si++){(function(idx){stages.push({title:ord[idx]+" position",options:function(path){return letters.filter(function(L){return path.indexOf(L)<0;});}});})(si);}
       q.figure=treeSVG(stages);
@@ -8144,7 +8144,7 @@ E("u9-counting-organizers",9,["9.1","9.4"],1,"gen",function(){
   return numq("A tree diagram for a two-stage choice has "+pair[0]+" endpoints. The first stage has "+pair[1]+" options. How many options are there at the second stage?",
     pair[0]/pair[1],0.001,
     "The endpoints are the first-stage options repeated for each second-stage option, so the second stage has \\("+pair[0]+" \\div "+pair[1]+" = "+(pair[0]/pair[1])+"\\) options.",
-    {mode:mode,tot:pair[0],first:pair[1]});
+    {mode:mode,shape:({two:"two stages",three:"three stages",back:"options from endpoints",row:"orders in a row"})[mode],tot:pair[0],first:pair[1]});
 });
 
 /* ---------- 9.3: the Fundamental Counting Principle (L2) ---------- */
@@ -8474,9 +8474,9 @@ E("u9-perm-constraints",9,["9.10"],2,"gen",function(){
   var stem=stems[mode].charAt(0).toUpperCase()+stems[mode].slice(1);
   if(Math.random()<0.45){
     var dis=u9opts(u9big(key),cands.map(u9big));
-    if(dis) return mcq(stem,u9big(key),dis,sol,{n:n,mode:mode});
+    if(dis) return mcq(stem,u9big(key),dis,sol,{n:n,mode:mode,shape:mode});
   }
-  return numq(stem,key,0.001,sol,{n:n,mode:mode});
+  return numq(stem,key,0.001,sol,{n:n,mode:mode,shape:mode});
 });
 
 /* ---------- 9.11: permutation or combination (L3) ---------- */
@@ -8795,7 +8795,7 @@ E("u9-pathways",9,["9.12"],2,"gen",function(){
     var qp=numq("A path travels from point A to point B along the lines of the grid in the diagram, moving only to the right or up. Point B is "+m+" moves to the right and "+n+" moves up from point A. How many different paths are there from A to B?",
       ans,0.001,
       "Every path uses "+(m+n)+" moves in total: "+m+" to the right and "+n+" up, in some order. Choosing which "+m+" of the "+(m+n)+" moves are the rightward ones fixes the whole path, so the count is a combination:\\[ \\begin{aligned} "+u9binS(m+n,m)+" &= "+u9big(ans)+" \\end{aligned} \\] The tempting wrong counts miss the structure: "+m+" \\times "+n+" = "+(m*n)+" counts the blocks of the grid, and "+(m+n)+" counts only the moves in a single path.",
-      {arm:arm,m:m,n:n});
+      {arm:arm,shape:arm,m:m,n:n});
     qp.figure=u9pathSVG(m,n,{});
     return qp;
   }
@@ -8805,7 +8805,7 @@ E("u9-pathways",9,["9.12"],2,"gen",function(){
     var qw=numq("A path travels from point A to point B along the lines of the grid in the diagram, moving only to the right or up, and the path must pass through point P. How many different paths are there from A to B through P?",
       ans2,0.001,
       "Split the journey at P. From A to P the path makes "+px+" rightward and "+py+" upward moves, in any order: \\("+u9binS(px+py,px)+" = "+leg1+"\\) paths. From P to B it makes "+(m2-px)+" rightward and "+(n2-py)+" upward moves: \\("+u9binS((m2-px)+(n2-py),m2-px)+" = "+leg2+"\\) paths. Every first leg can be followed by every second leg, so multiply: \\("+leg1+" \\times "+leg2+" = "+u9big(ans2)+"\\).",
-      {arm:arm,m:m2,n:n2,px:px,py:py});
+      {arm:arm,shape:arm,m:m2,n:n2,px:px,py:py});
     qw.figure=u9pathSVG(m2,n2,{wp:[px,py]});
     return qw;
   }
@@ -8821,7 +8821,7 @@ E("u9-pathways-context",9,["9.12"],2,"gen",function(){
     var qb=numq("A path travels from point A to point B along the lines of the grid in the diagram, moving only to the right or up. The intersection marked with a cross cannot be used. How many different paths from A to B avoid the marked intersection?",
       ans3,0.001,
       "Count all the paths, then remove the ones that use the marked intersection. In total there are \\("+u9binS(m3+n3,m3)+" = "+tot+"\\) paths. A path through the marked intersection is two legs: A to the intersection in \\("+u9binS(bx+by,bx)+"\\) ways and onward to B in \\("+u9binS((m3-bx)+(n3-by),m3-bx)+"\\) ways, giving "+thru+" paths to remove. Avoiding it: \\("+tot+" - "+thru+" = "+u9big(ans3)+"\\).",
-      {arm:arm,m:m3,n:n3,bx:bx,by:by});
+      {arm:arm,shape:arm,m:m3,n:n3,bx:bx,by:by});
     qb.figure=u9pathSVG(m3,n3,{blk:[bx,by]});
     return qb;
   }
@@ -8832,7 +8832,7 @@ E("u9-pathways-context",9,["9.12"],2,"gen",function(){
     var qs=numq("In a park, trails run along the lines of the grid in the diagram. A walker travels from the gate at point A to the lookout at point B, following trails only to the right or up, and stops at "+stp+" on the way. The stop is marked as point P in the diagram: it is "+sx+" trail sections to the right and "+sy+" sections up from the gate, and the lookout is "+m5+" sections to the right and "+n5+" sections up from the gate. How many different routes can the walker take that pass the stop?",
       ans5,0.001,
       "Pull the grid out of the story first: rightward and upward sections are the moves, and the stop splits the walk into two legs. From the gate to "+stp+" the walker makes "+sx+" rightward and "+sy+" upward sections, in any order: \\("+u9binS(sx+sy,sx)+" = "+sleg1+"\\) routes. From the stop to the lookout the walker makes "+(m5-sx)+" rightward and "+(n5-sy)+" upward sections: \\("+u9binS((m5-sx)+(n5-sy),m5-sx)+" = "+sleg2+"\\) routes. Every first leg can be followed by every second leg, so multiply: \\("+sleg1+" \\times "+sleg2+" = "+u9big(ans5)+"\\). The trail grid is a combination in disguise on each leg: the sections travelled are chosen, not arranged one by one.",
-      {arm:arm,m:m5,n:n5,px:sx,py:sy});
+      {arm:arm,shape:arm,m:m5,n:n5,px:sx,py:sy});
     qs.figure=u9pathSVG(m5,n5,{wp:[sx,sy]});
     return qs;
   }
@@ -8840,7 +8840,7 @@ E("u9-pathways-context",9,["9.12"],2,"gen",function(){
   var qc=numq("In a park, trails run along the lines of the grid in the diagram. A walker travels from the gate at point A to the lookout at point B, following trails only to the right or up. The lookout is "+m4+" trail sections to the right and "+n4+" trail sections up from the gate. How many different routes can the walker take?",
     ans4,0.001,
     "Lay the walk out as moves: every route makes "+m4+" rightward sections and "+n4+" upward sections, "+(m4+n4)+" sections in total, and the route is fixed once the positions of the "+m4+" rightward sections among the "+(m4+n4)+" are chosen:\\[ \\begin{aligned} "+u9binS(m4+n4,m4)+" &= "+u9big(ans4)+" \\end{aligned} \\] The trail grid is a combination in disguise: the sections travelled are chosen, not arranged one by one.",
-    {arm:arm,m:m4,n:n4});
+    {arm:arm,shape:arm,m:m4,n:n4});
   qc.figure=u9pathSVG(m4,n4,{});
   return qc;
 });
@@ -9339,7 +9339,7 @@ E("u1-pk-factor-trinomial",1,["3.1"],1,"gen",function(){
       "Look for two numbers with product \\("+c+"\\) and sum \\("+b+"\\): the numbers are \\("+(-r1)+"\\) and \\("+(-r2)+"\\), since \\(("+(-r1)+") \\times ("+(-r2)+") = "+c+"\\) and \\(("+(-r1)+") + ("+(-r2)+") = "+b+"\\)."+
       "\\[ "+u3QuadS(1,b,c)+" = "+key+" \\]"+
       "So the factorization is <b>\\("+key+"\\)</b>.",
-      {fam:fam});
+      {fam:fam,shape:({monic:"monic trinomial",diffsq:"difference of squares"})[fam]});
   }
   /* difference of squares. Greatest common factor first (Dec 10, 2026
      ruling): A and B can share a factor g, in which case the terms
@@ -9378,7 +9378,7 @@ E("u1-pk-factor-trinomial",1,["3.1"],1,"gen",function(){
     dsLead+
     "\\[ "+stemExpr+(G>1?" = "+G+"("+redExpr+")":"")+" = "+key3+" \\]"+
     "So the complete factorization is <b>\\("+key3+"\\)</b>.",
-    {fam:fam});
+    {fam:fam,shape:({monic:"monic trinomial",diffsq:"difference of squares"})[fam]});
 });
 // LEVELBASIS: u1-pk-factor-nonmonic=taught procedure, multi-step
 E("u1-pk-factor-nonmonic",1,["3.1"],2,"gen",function(){
@@ -9633,7 +9633,7 @@ E("u2-pk-vertex-standard",2,["4.1"],2,"var",varset([
     "To sketch the graph, first find its turning point. The vertex sits on the axis of symmetry, \\(x = \\frac{-b}{2a}\\):"+
     "\\[ \\begin{aligned} x &= \\frac{-b}{2a} = \\frac{"+(-b)+"}{"+(2*a)+"} = "+p+" \\\\ y &= "+sub+" \\\\ &= "+u2JoinSigned([a*p*p, b*p, c])+" \\\\ &= "+q+" \\end{aligned} \\]"+
     "So the vertex, the point where the graph turns, is "+u2Pair(p,q)+".",
-    {a:a, p:p, q:q, b:b, c:c});
+    {a:a, p:p, q:q, b:b, c:c,shape:"equation"});
 },
   function(){
     var a=pick([1,2,3,-1,-2]);
@@ -9651,7 +9651,7 @@ E("u2-pk-vertex-standard",2,["4.1"],2,"var",varset([
     var qfig=mcq("The graph shows a parabola with its vertex marked. What is the <b>vertex</b> of the graph?",
       u2Pair(p,q), [u2Pair(-p,q), u2Pair(p,c), u2Pair(p,fneg2)],
       "The marked point is the turning point of the graph, its vertex: "+u2Pair(p,q)+".",
-      {a:a, p:p, q:q, b:b, c:c});
+      {a:a, p:p, q:q, b:b, c:c,shape:"graph"});
     qfig.figure=parabolaSVG(a,b,c,{labels:"values",marks:[{x:p,y:q}]});
     return qfig;
   }
@@ -9921,7 +9921,7 @@ E("u4-pk-same-reference",4,["7.1"], 1, "gen", function () {
     return mcq("Which list gives all the angles between 0° and 360° that have a reference angle of " + r + "°?",
       corr, u1dist3(corr, cands),
       "An angle with reference angle " + r + "° can terminate in any quadrant. In Quadrant I the angle is " + r + "°; reflecting the terminal arm into Quadrant II gives \\(180^\\circ - " + r + "^\\circ = " + (180 - r) + "^\\circ\\); into Quadrant III gives \\(180^\\circ + " + r + "^\\circ = " + (180 + r) + "^\\circ\\); into Quadrant IV gives \\(360^\\circ - " + r + "^\\circ = " + (360 - r) + "^\\circ\\). The list is <b>" + corr + "</b>.",
-      { mode: "sets", r: r });
+      { mode: "sets",shape:"all angles", r: r });
   }
   var q = pick([2, 3, 4]);
   var deg = q === 2 ? ri(100, 170) : q === 3 ? ri(190, 260) : ri(280, 350);
@@ -9933,7 +9933,7 @@ E("u4-pk-same-reference",4,["7.1"], 1, "gen", function () {
   return mcq("An angle of " + deg + "° has a reference angle of " + ref + "°. The terminal arm of the " + deg + "° angle is the reflection of the terminal arm of its reference angle in",
     corr, dis,
     "The angle " + deg + "° terminates in Quadrant " + ["I", "II", "III", "IV"][q - 1] + ". " + how + " The reflection is in <b>" + corr + "</b>.",
-    { mode: "reflect", deg: deg });
+    { mode: "reflect",shape:"reflection", deg: deg });
 });
 // LEVELBASIS: u4-pk-point-distance=one cued step
 E("u4-pk-point-distance",4,["7.12"], 1, "gen", function () {
@@ -10246,7 +10246,7 @@ E("u7-pk-recip-features",7,["4.27"],2,"gen",function(){
       "A reciprocal function is undefined exactly where its denominator is zero, and that x-value is the vertical asymptote:"+
       "\\[ \\begin{aligned} "+u6Lin(a,b)+" &= 0 \\\\ "+(a===1?"x":a+"x")+" &= "+(-b)+" \\\\ x &= "+k+" \\end{aligned} \\]"+
       "So the graph approaches the line \\(x = "+k+"\\) without ever reaching it. The horizontal asymptote is \\(y = 0\\), which describes the end behaviour, not a vertical line.",
-      {fam:fam, a:a, b:b, va:k});
+      {fam:fam,shape:fam, a:a, b:b, va:k});
   }
   if(fam==="va-quad"){
     var r1=ri(-5,2), r2=r1+pick([2,3,4]);
@@ -10255,7 +10255,7 @@ E("u7-pk-recip-features",7,["4.27"],2,"gen",function(){
       "\\(x = "+r1+"\\) and \\(x = "+r2+"\\)",
       ["\\(x = "+(-r1)+"\\) and \\(x = "+(-r2)+"\\)", "\\(x = "+r1+"\\) only", "There are no vertical asymptotes"],
       "Factor the denominator first: \\("+u6Quad(1,-S,P)+" = (x - ("+r1+"))(x - ("+r2+"))\\). The function is undefined where either factor is zero, at \\(x = "+r1+"\\) and \\(x = "+r2+"\\). Each zero of the denominator gives a vertical asymptote, so there are two of them.",
-      {fam:fam, r1:r1, r2:r2});
+      {fam:fam,shape:fam, r1:r1, r2:r2});
   }
   if(fam==="domain-range"){
     var a2=pick([1,2,3,-2]), k2=0;
@@ -10265,7 +10265,7 @@ E("u7-pk-recip-features",7,["4.27"],2,"gen",function(){
     return mcq("What are the <b>domain and range</b> of \\(y = \\frac{1}{"+u6Lin(a2,b2)+"}\\)?",
       dr(k2, 0), [dr(-k2, 0), dr(k2, 1), "Domain: all real numbers; range: all real numbers"],
       "The denominator is zero when \\("+u6Lin(a2,b2)+" = 0\\), at \\(x = "+k2+"\\), and the function is undefined there, so \\("+k2+"\\) is excluded from the domain. Every other x-value is allowed. The reciprocal of a real number is never 0, so \\(y = 0\\) is excluded from the range, and every other y-value does occur.",
-      {fam:fam, a:a2, b:b2, va:k2});
+      {fam:fam,shape:fam, a:a2, b:b2, va:k2});
   }
   var x0=ri(-5,5), y0=pick([2,4,5,10,-2,-4,-5,-10]), rev=ri(0,1)===0;
   function ptStr(x,y){ return "\\("+u6Pt(x,y)+"\\)"; }
@@ -10277,13 +10277,13 @@ E("u7-pk-recip-features",7,["4.27"],2,"gen",function(){
       ptStr(x0,y0),
       ["\\("+ptRaw(x0,recipDisp)+"\\)", "\\("+ptRaw(recipDisp,x0)+"\\)", ptStr(x0,-y0)],
       "A point \\((a, b)\\) on \\(y = \\frac{1}{f(x)}\\) has \\(b = \\frac{1}{f(a)}\\), so \\(f(a) = \\frac{1}{b}\\). Here \\(b = "+recipDisp+"\\), so \\(f("+x0+") = "+y0+"\\), and the corresponding point on the original function is "+ptStr(x0,y0)+". The x-coordinate does not change between the two graphs.",
-      {fam:fam, x:x0, y:y0, rev:rev});
+      {fam:fam,shape:fam, x:x0, y:y0, rev:rev});
   }
   return mcq("The point "+ptStr(x0,y0)+" lies on the graph of \\(y = f(x)\\). Which point lies on the graph of the reciprocal function \\(y = \\frac{1}{f(x)}\\)?",
     "\\("+ptRaw(x0,recipDisp)+"\\)",
     [ptStr(x0,y0), "\\("+ptRaw(recipDisp,x0)+"\\)", ptStr(x0,-y0)],
     "A point \\((a, b)\\) on \\(y = f(x)\\) gives the value \\(f(a) = "+y0+"\\). On the reciprocal function the same x-value appears with the reciprocal of the y-value: \\(\\frac{1}{"+y0+"} = "+recipDisp+"\\). So the corresponding point is \\("+ptRaw(x0,recipDisp)+"\\)",
-    {fam:fam, x:x0, y:y0, rev:rev});
+    {fam:fam,shape:fam, x:x0, y:y0, rev:rev});
 });
 // LEVELBASIS: u7-pk-reciprocal-values=one cued step
 E("u7-pk-reciprocal-values",7,["4.27"],1,"gen",function(){
@@ -10341,7 +10341,7 @@ E("u8-pk-rational-exp",8,["1.1"],1,"gen",function(){
       "In a rational exponent, the denominator is the index of the root and the numerator is the power: \\["+
       "\\begin{aligned} "+b+"^{"+FR(m,n)+"} &= \\left("+u2radS(n,b)+"\\right)^"+m+" \\\\ &= "+radPow(b,m,n)+" \\end{aligned} \\]"+
       " As a radical, the expression is <b>\\("+radPow(b,m,n)+"\\)</b>.",
-      {mode:mode,b:b,m:m,n:n,keyStr:key});
+      {mode:mode,shape:["power to radical","radical to power"][mode-1],b:b,m:m,n:n,keyStr:key});
   }
   var key2="\\("+b+"^{"+FR(m,n)+"}\\)";
   var cands2=["\\("+b+"^{"+FR(n,m)+"}\\)","\\("+b+"^{"+FR(m+1,n)+"}\\)","\\("+b+"^{"+FR(m,n+1)+"}\\)","\\("+b+"^{"+(m*n)+"}\\)","\\("+b+"^{"+FR(m+2,n)+"}\\)"];
@@ -10352,7 +10352,7 @@ E("u8-pk-rational-exp",8,["1.1"],1,"gen",function(){
     "The index of the root becomes the denominator of the exponent and the power on the radicand becomes the numerator: \\["+
     "\\begin{aligned} "+radPow(b,m,n)+" &= \\left("+b+"^"+m+"\\right)^{"+FR(1,n)+"} \\\\ &= "+b+"^{"+FR(m,n)+"} \\end{aligned} \\]"+
     " As a power, the expression is <b>\\("+b+"^{"+FR(m,n)+"}\\)</b>.",
-    {mode:mode,b:b,m:m,n:n,keyStr:key2});
+    {mode:mode,shape:["power to radical","radical to power"][mode-1],b:b,m:m,n:n,keyStr:key2});
 });
 // LEVELBASIS: u8-pk-rational-pattern=recognition test
 E("u8-pk-rational-pattern",8,["1.1"],1,"var",varset([

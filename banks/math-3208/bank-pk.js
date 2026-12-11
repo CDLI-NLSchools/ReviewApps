@@ -512,7 +512,7 @@ E("u2-pk-infinite-sum",2,["2.1"], 2, "gen", function () {
     var promptA = "Find the sum of the infinite geometric series \\(" + first3.join(" + ") + " + \\ldots\\)";
     var solA = "The first term is \\(" + t1 + "\\) and the common ratio is \\(r = " + rBody + "\\). Since \\(|r| < 1\\), the series converges, and"
       + "\\[ S_\\infty = \\frac{t_1}{1 - r} = \\frac{" + t1 + "}{1 - \\left(" + rBody + "\\right)} = " + u9fr(Sn, Sd) + " \\]";
-    return mcq(promptA, key, dis, solA, { mode: "findS", t1: t1, rn: c.rn, rd: c.rd, Sn: Sn, Sd: Sd });
+    return mcq(promptA, key, dis, solA, { mode: "findS", shape:"mode-"+("findS"), t1: t1, rn: c.rn, rd: c.rd, Sn: Sn, Sd: Sd });
   }
   var S = ri(6, 40);
   var t1n = S * (c.rd - c.rn), t1d = c.rd;
@@ -527,7 +527,7 @@ E("u2-pk-infinite-sum",2,["2.1"], 2, "gen", function () {
   var promptB = "An infinite geometric series with common ratio \\(" + rBody + "\\) has a sum of \\(" + S + "\\). Find its first term.";
   var solB = "Use \\(S_\\infty = \\dfrac{t_1}{1 - r}\\) and solve for \\(t_1\\):"
     + "\\[ \\begin{aligned} " + S + " &= \\frac{t_1}{1 - \\left(" + rBody + "\\right)} \\\\ t_1 &= " + S + " \\cdot \\left(1 - \\left(" + rBody + "\\right)\\right) \\\\ &= " + u9fr(t1n, t1d) + " \\end{aligned} \\]";
-  return mcq(promptB, keyB, disB, solB, { mode: "findT1", t1n: t1n, t1d: t1d, rn: c.rn, rd: c.rd, S: S });
+  return mcq(promptB, keyB, disB, solB, { mode: "findT1", shape:"mode-"+("findT1"), t1n: t1n, t1d: t1d, rn: c.rn, rd: c.rd, S: S });
 });
 E("u3-pk-npv-quadratic",3,["1.8"],2,"gen",function(){
   var shape=pick(["trinom","trinom","dos"]);
@@ -602,7 +602,7 @@ E("u3-pk-recip-features",3,["1.8"],2,"gen",function(){
       "A reciprocal function is undefined exactly where its denominator is zero, and that x-value is the vertical asymptote:"+
       "\\[ \\begin{aligned} "+u6Lin(a,b)+" &= 0 \\\\ "+(a===1?"x":a+"x")+" &= "+(-b)+" \\\\ x &= "+k+" \\end{aligned} \\]"+
       "So the graph approaches the line \\(x = "+k+"\\) without ever reaching it. The horizontal asymptote is \\(y = 0\\), which describes the end behaviour, not a vertical line.",
-      {fam:fam, a:a, b:b, va:k});
+      {fam:fam, shape:"rf-"+(/^va/.test((fam))?"asymptote":(fam)), a:a, b:b, va:k});
   }
   if(fam==="va-quad"){
     var r1=ri(-5,2), r2=r1+pick([2,3,4]);
@@ -611,7 +611,7 @@ E("u3-pk-recip-features",3,["1.8"],2,"gen",function(){
       "\\(x = "+r1+"\\) and \\(x = "+r2+"\\)",
       ["\\(x = "+(-r1)+"\\) and \\(x = "+(-r2)+"\\)", "\\(x = "+r1+"\\) only", "There are no vertical asymptotes"],
       "Factor the denominator first: \\("+u6Quad(1,-S,P)+" = (x - ("+r1+"))(x - ("+r2+"))\\). The function is undefined where either factor is zero, at \\(x = "+r1+"\\) and \\(x = "+r2+"\\). Each zero of the denominator gives a vertical asymptote, so there are two of them.",
-      {fam:fam, r1:r1, r2:r2});
+      {fam:fam, shape:"rf-"+(/^va/.test((fam))?"asymptote":(fam)), r1:r1, r2:r2});
   }
   if(fam==="domain-range"){
     var a2=pick([1,2,3,-2]), k2=0;
@@ -621,7 +621,7 @@ E("u3-pk-recip-features",3,["1.8"],2,"gen",function(){
     return mcq("What are the <b>domain and range</b> of \\(y = \\frac{1}{"+u6Lin(a2,b2)+"}\\)?",
       dr(k2, 0), [dr(-k2, 0), dr(k2, 1), "Domain: all real numbers; range: all real numbers"],
       "The denominator is zero when \\("+u6Lin(a2,b2)+" = 0\\), at \\(x = "+k2+"\\), and the function is undefined there, so \\("+k2+"\\) is excluded from the domain. Every other x-value is allowed. The reciprocal of a real number is never 0, so \\(y = 0\\) is excluded from the range, and every other y-value does occur.",
-      {fam:fam, a:a2, b:b2, va:k2});
+      {fam:fam, shape:"rf-"+(/^va/.test((fam))?"asymptote":(fam)), a:a2, b:b2, va:k2});
   }
   var x0=ri(-5,5), y0=pick([2,4,5,10,-2,-4,-5,-10]), rev=ri(0,1)===0;
   function ptStr(x,y){ return "\\("+u6Pt(x,y)+"\\)"; }
@@ -633,13 +633,13 @@ E("u3-pk-recip-features",3,["1.8"],2,"gen",function(){
       ptStr(x0,y0),
       ["\\("+ptRaw(x0,recipDisp)+"\\)", "\\("+ptRaw(recipDisp,x0)+"\\)", ptStr(x0,-y0)],
       "A point \\((a, b)\\) on \\(y = \\frac{1}{f(x)}\\) has \\(b = \\frac{1}{f(a)}\\), so \\(f(a) = \\frac{1}{b}\\). Here \\(b = "+recipDisp+"\\), so \\(f("+x0+") = "+y0+"\\), and the corresponding point on the original function is "+ptStr(x0,y0)+". The x-coordinate does not change between the two graphs.",
-      {fam:fam, x:x0, y:y0, rev:rev});
+      {fam:fam, shape:"rf-"+(/^va/.test((fam))?"asymptote":(fam)), x:x0, y:y0, rev:rev});
   }
   return mcq("The point "+ptStr(x0,y0)+" lies on the graph of \\(y = f(x)\\). Which point lies on the graph of the reciprocal function \\(y = \\frac{1}{f(x)}\\)?",
     "\\("+ptRaw(x0,recipDisp)+"\\)",
     [ptStr(x0,y0), "\\("+ptRaw(recipDisp,x0)+"\\)", ptStr(x0,-y0)],
     "A point \\((a, b)\\) on \\(y = f(x)\\) gives the value \\(f(a) = "+y0+"\\). On the reciprocal function the same x-value appears with the reciprocal of the y-value: \\(\\frac{1}{"+y0+"} = "+recipDisp+"\\). So the corresponding point is \\("+ptRaw(x0,recipDisp)+"\\)",
-    {fam:fam, x:x0, y:y0, rev:rev});
+    {fam:fam, shape:"rf-"+(/^va/.test((fam))?"asymptote":(fam)), x:x0, y:y0, rev:rev});
 });
 E("u3-pk-solve-linear",3,["1.8"],2,"gen",function(){
   var mode=pick(["constOverLin","proportion","selfRatio"]);
@@ -1048,7 +1048,7 @@ E("u6-pk-reflection-points",6,["1.12"], 1, "gen", function () {
     return mcq("The point P(" + x + ", " + y + ") lies on the terminal arm of an angle in standard position. Which point lies on the terminal arm of the angle in Quadrant " + ["I", "II", "III", "IV"][target - 1] + " that has the same reference angle?",
       corr, dis,
       "Angles with the same reference angle have terminal arms that are reflections of one another, so their points have the same coordinate magnitudes with signs set by the quadrant. " + how + ". The point is <b>" + corr + "</b>.",
-      { mode: "points", x: x, y: y, target: target });
+      { mode: "points", shape:"mode-"+("points"), x: x, y: y, target: target });
   }
   var pats = [
     { prompt: "Which statement about the sine ratio on the interval from 0° to 360° is true?",
@@ -1083,7 +1083,7 @@ E("u6-pk-reflection-points",6,["1.12"], 1, "gen", function () {
       sol: "At 180° the terminal arm points along the negative x-axis, so \\(\\cos\\theta = -1\\). Turning toward 270° brings the x-coordinate back up to 0, so cosine increases from -1 to 0." }
   ];
   var p = pick(pats);
-  return mcq(p.prompt, p.correct, p.dis, p.sol + " The true statement is <b>" + p.correct + "</b>.", { mode: "pattern" });
+  return mcq(p.prompt, p.correct, p.dis, p.sol + " The true statement is <b>" + p.correct + "</b>.", { mode: "pattern" , shape:"mode-"+("pattern")});
 });
 E("u7-pk-product-law",7,["3.41"], 1, "gen", function () {
   var a = ri(2, 9), m = ri(2, 6), n = ri(1, 6);
@@ -1121,7 +1121,7 @@ E("u7-pk-two-laws",7,["3.41"], 1, "gen", function () {
   }
   return numq("Evaluate \\(" + expr + "\\) by first writing it as a single power.", val, 0,
     "Apply the exponent law first, then evaluate: \\[ \\begin{aligned} " + steps + " \\end{aligned} \\] So the value is <b>" + fmt(val) + "</b>.",
-    { mode: "two-laws-" + mode, a: a });
+    { mode: "two-laws-" + mode, shape:"mode-"+("two-laws-" + mode), a: a });
 }, ["Use an exponent law to write the expression as one power first.", "Combine the exponents with the matching law, then evaluate that power."]);
 E("u7-pk-evaluate-exp",7,["3.41"],1,"gen",function(){
   var mode=ri(1,4);
@@ -1135,7 +1135,7 @@ E("u7-pk-evaluate-exp",7,["3.41"],1,"gen",function(){
       "The denominator names the root and the numerator names the power: \\["+
       "\\begin{aligned} "+b+"^{"+FR(m,n)+"} &= \\left("+u2radS(n,b)+"\\right)^"+m+" \\\\ &= "+r+"^"+m+" \\\\ &= "+ans+" \\end{aligned} \\]"+
       " The value is <b>\\("+ans+"\\)</b>.",
-      {mode:mode,b:b,m:m,n:n,r:r,ans:ans});
+      {mode:mode, shape:"mode-"+(mode),b:b,m:m,n:n,r:r,ans:ans});
   }
   if(mode===2){
     var fam=pick([2,5]),n2,m2,r2;
@@ -1147,7 +1147,7 @@ E("u7-pk-evaluate-exp",7,["3.41"],1,"gen",function(){
       "Take the root first, then the power, then the reciprocal for the negative exponent: \\["+
       "\\begin{aligned} "+b2+"^{-"+FR(m2,n2)+"} &= "+FR(1,b2+"^{"+FR(m2,n2)+" }")+" \\\\ &= "+FR(1,den+"")+" \\\\ &= "+ans2+" \\end{aligned} \\]"+
       " The value is <b>\\("+ans2+"\\)</b>.",
-      {mode:mode,b:b2,m:m2,n:n2,r:r2,ans:ans2});
+      {mode:mode, shape:"mode-"+(mode),b:b2,m:m2,n:n2,r:r2,ans:ans2});
   }
   if(mode===3){
     var nA=pick([2,3]),rA=nA===2?ri(2,10):ri(2,5),mA=ri(1,3),tgA=0;
@@ -1163,7 +1163,7 @@ E("u7-pk-evaluate-exp",7,["3.41"],1,"gen",function(){
       "Evaluate each power separately, root first and then the power: \\["+
       "\\begin{aligned} "+bA+"^{"+FR(mA,nA)+"} &= "+vA+" \\\\ "+bB+"^{"+FR(mB,nB)+"} &= "+vB+" \\\\ "+vA+" + "+vB+" &= "+ans3+" \\end{aligned} \\]"+
       " The value is <b>\\("+ans3+"\\)</b>.",
-      {mode:mode,bA:bA,mA:mA,nA:nA,bB:bB,mB:mB,nB:nB,ans:ans3});
+      {mode:mode, shape:"mode-"+(mode),bA:bA,mA:mA,nA:nA,bB:bB,mB:mB,nB:nB,ans:ans3});
   }
   var a4=ri(2,6),p4=ri(1,3),q4=p4+ri(1,4),ans4=Math.pow(a4,q4-p4);
   return numq("Evaluate \\("+a4+"^{-"+p4+"} \\times "+a4+"^{"+q4+"}\\).",
@@ -1171,7 +1171,7 @@ E("u7-pk-evaluate-exp",7,["3.41"],1,"gen",function(){
     "The bases are the same, so add the exponents (the negative exponent subtracts): \\["+
     "\\begin{aligned} "+a4+"^{-"+p4+"} \\times "+a4+"^{"+q4+"} &= "+a4+"^{"+(q4-p4)+"} \\\\ &= "+ans4+" \\end{aligned} \\]"+
     " The value is <b>\\("+ans4+"\\)</b>.",
-    {mode:mode,a:a4,p:p4,q:q4,ans:ans4});
+    {mode:mode, shape:"mode-"+(mode),a:a4,p:p4,q:q4,ans:ans4});
 });
 /* Log follow-up (November 16, 2026): five entries borrowed verbatim
    from the Mathematics 3200 bank's Unit 8 (Logarithmic Functions),
@@ -1231,7 +1231,7 @@ E("u7-pk-convert-form",7,["3.41"],1,"gen",function(){
       ["\\(" + e + "\\) raised to the power \\(" + b + "\\) gives \\(" + A + "\\)",
        "\\(" + b + "\\) raised to the power \\(" + A + "\\) gives \\(" + e + "\\)",
        "\\(" + A + "\\) raised to the power \\(" + b + "\\) gives \\(" + e + "\\)"],
-      sol, {mode:mode, b:b, e:e});
+      sol, {mode:mode, shape:"mode-"+(mode), b:b, e:e});
   }
   if (mode === "toExp"){
     var dis = neg
@@ -1241,7 +1241,7 @@ E("u7-pk-convert-form",7,["3.41"],1,"gen",function(){
       : ["\\(" + u8pow(e, b) + " = " + Astr + "\\)",
          "\\(" + u8pow(b, A) + " = " + e + "\\)",
          "\\(" + u8pow(A, b) + " = " + e + "\\)"];
-    return mcq("Write \\(" + logEq + "\\) in exponential form.", "\\(" + expEq + "\\)", dis, sol, {mode:mode, b:b, e:e});
+    return mcq("Write \\(" + logEq + "\\) in exponential form.", "\\(" + expEq + "\\)", dis, sol, {mode:mode, shape:"mode-"+(mode), b:b, e:e});
   }
   var dis2 = neg
     ? ["\\(" + u8L(b, Astr) + " = " + (-e) + "\\)",
@@ -1250,7 +1250,7 @@ E("u7-pk-convert-form",7,["3.41"],1,"gen",function(){
     : ["\\(" + u8L(e, Astr) + " = " + b + "\\)",
        "\\(" + u8L(b, "" + e) + " = " + A + "\\)",
        "\\(" + u8L(A, "" + b) + " = " + e + "\\)"];
-  return mcq("Write \\(" + expEq + "\\) in logarithmic form.", "\\(" + logEq + "\\)", dis2, sol, {mode:mode, b:b, e:e});
+  return mcq("Write \\(" + expEq + "\\) in logarithmic form.", "\\(" + logEq + "\\)", dis2, sol, {mode:mode, shape:"mode-"+(mode), b:b, e:e});
 });
 E("u7-pk-exact-value",7,["3.41"],1,"gen",function(){
   var b, Astr, ans, steps;
@@ -1278,27 +1278,27 @@ E("u7-pk-sketch-log",7,["3.41"],1,"gen",function(){
   var ask = pick(["xint","asym","valc","val1","domain","range","dir"]);
   if (ask === "xint"){ q=mcq("What is the \\(x\\)-intercept of the graph of \\(" + fn + "\\)?",
     "\\(1\\)", ["\\(0\\)", "\\(" + cs + "\\)", "\\(-1\\)"],
-    "The graph crosses the \\(x\\)-axis where \\(" + u8L(cs, "x") + " = 0\\). Since \\(" + cs + "^0 = 1\\), this happens at \\(x = 1\\).", {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
+    "The graph crosses the \\(x\\)-axis where \\(" + u8L(cs, "x") + " = 0\\). Since \\(" + cs + "^0 = 1\\), this happens at \\(x = 1\\).", {ask:ask, shape:"ask-"+(ask), c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "asym"){ q=mcq("What is the vertical asymptote of the graph of \\(" + fn + "\\)?",
     "\\(x = 0\\)", ["\\(y = 0\\)", "\\(x = 1\\)", "\\(x = " + cs + "\\)"],
-    "The argument \\(x\\) must stay positive, and as \\(x\\) approaches \\(0\\) the values drop without bound, so the graph approaches the line \\(x = 0\\) but never touches it.", {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
+    "The argument \\(x\\) must stay positive, and as \\(x\\) approaches \\(0\\) the values drop without bound, so the graph approaches the line \\(x = 0\\) but never touches it.", {ask:ask, shape:"ask-"+(ask), c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "valc"){ q=mcq("What is the value of \\(" + fn + "\\) at \\(x = " + cs + "\\)?",
     "\\(1\\)", ["\\(0\\)", "\\(" + cs + "\\)", "\\(-1\\)"],
-    "A logarithm gives the exponent on its base: \\(" + u8L(cs, cs) + " = 1\\) because \\(" + cs + "^1 = " + cs + "\\).", {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
+    "A logarithm gives the exponent on its base: \\(" + u8L(cs, cs) + " = 1\\) because \\(" + cs + "^1 = " + cs + "\\).", {ask:ask, shape:"ask-"+(ask), c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "val1"){ q=mcq("What is the value of \\(" + fn + "\\) at \\(x = 1\\)?",
     "\\(0\\)", ["\\(1\\)", "\\(" + cs + "\\)", "undefined"],
-    "Since \\(" + cs + "^0 = 1\\), the exponent is \\(0\\): \\(" + u8L(cs, "1") + " = 0\\).", {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
+    "Since \\(" + cs + "^0 = 1\\), the exponent is \\(0\\): \\(" + u8L(cs, "1") + " = 0\\).", {ask:ask, shape:"ask-"+(ask), c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "domain"){ q=mcq("What is the domain of \\(" + fn + "\\)?",
     "\\(x > 0\\)", ["\\(x \\ge 0\\)", "\\(x < 0\\)", "all real numbers"],
-    "A logarithm is defined only for positive arguments, so \\(x > 0\\).", {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
+    "A logarithm is defined only for positive arguments, so \\(x > 0\\).", {ask:ask, shape:"ask-"+(ask), c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "range"){ q=mcq("What is the range of \\(" + fn + "\\)?",
     "all real numbers", ["\\(y > 0\\)", "\\(y \\ge 0\\)", "\\(y < 0\\)"],
-    "As \\(x\\) grows, the logarithm grows without bound, and as \\(x\\) approaches \\(0\\) it falls without bound, so every real value occurs.", {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
+    "As \\(x\\) grows, the logarithm grows without bound, and as \\(x\\) approaches \\(0\\) it falls without bound, so every real value occurs.", {ask:ask, shape:"ask-"+(ask), c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
   var inc = C.v > 1;
   var q=mcq("As \\(x\\) increases, the values of \\(" + fn + "\\)",
     inc ? "increase" : "decrease",
     [inc ? "decrease" : "increase", "stay the same", "increase, then decrease"],
-    (inc ? "The base \\(" + cs + "\\) is greater than \\(1\\), so larger inputs need larger exponents: the graph rises." : "The base \\(" + cs + "\\) is between \\(0\\) and \\(1\\), so larger inputs need smaller exponents: the graph falls."), {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q;
+    (inc ? "The base \\(" + cs + "\\) is greater than \\(1\\), so larger inputs need larger exponents: the graph rises." : "The base \\(" + cs + "\\) is between \\(0\\) and \\(1\\), so larger inputs need smaller exponents: the graph falls."), {ask:ask, shape:"ask-"+(ask), c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q;
 });
 E("u7-pk-laws-equivalent",7,["3.41"],2,"gen",function(){
   var b = pick([2,3,5,10]);
@@ -1315,7 +1315,7 @@ E("u7-pk-laws-equivalent",7,["3.41"],2,"gen",function(){
        "\\(" + u8L(b, X) + " + " + u8L(b, Y) + " - " + u8L(b, Z) + "\\)",
        "\\(" + E1 + u8L(b, X) + " - " + E2 + u8L(b, Y) + " - " + E3 + u8L(b, Z) + "\\)"],
       "Apply the quotient law, then the product law, then the power law: " + steps + " The quotient contributes the subtraction, and each exponent becomes a coefficient.",
-      {mode:"expand", b:b});
+      {mode:"expand", shape:"mode-"+("expand"), b:b});
   }
   return mcq("Which single logarithm is equivalent to " + expanded + "?",
     single,
@@ -1323,7 +1323,7 @@ E("u7-pk-laws-equivalent",7,["3.41"],2,"gen",function(){
      "\\(" + u8L(b, "\\left(" + u8frac(Z + "^{" + E3 + "}", X + "^{" + E1 + "} " + Y + "^{" + E2 + "}") + "\\right)") + "\\)",
      "\\(" + u8L(b, "\\left(" + u8frac("(" + E1 + X + ")(" + E2 + Y + ")", "(" + E3 + Z + ")") + "\\right)") + "\\)"],
     "Reverse the laws: each coefficient becomes an exponent (power law), the sum becomes a product (product law), and the subtracted term goes to the denominator (quotient law): " + steps,
-    {mode:"condense", b:b});
+    {mode:"condense", shape:"mode-"+("condense"), b:b});
 });
 // Level 3 audit Nov 29, 2026: retagged 3 to 1. Prior knowledge: one recalled fact about inverse pairs per deal (swap the coordinates, reflect in y = x, domain and range swap), the profile of Math 3200 u8-inverse-graph, retagged to Level 1 in that audit.
 E("u7-pk-inverse-graph",7,["3.41"],1,"gen",function(){
@@ -1334,7 +1334,7 @@ E("u7-pk-inverse-graph",7,["3.41"],1,"gen",function(){
       "\\(y = x\\)",
       ["\\(y = -x\\)", "the \\(x\\)-axis", "the \\(y\\)-axis"],
       "The two functions are inverses, so each point \\((a, b)\\) on one graph corresponds to the point \\((b, a)\\) on the other. Swapping the coordinates of every point is a reflection in the line \\(y = x\\).",
-      {mode:mode, c:c});
+      {mode:mode, shape:"ig-"+(((mode)==="log2exp"||(mode)==="exp2log")?"point":(mode)), c:c});
     q.figure = u8invSVG(c); return q;
   }
   if (mode === "swap"){
@@ -1344,13 +1344,13 @@ E("u7-pk-inverse-graph",7,["3.41"],1,"gen",function(){
         "its range",
         ["its domain", "its \\(x\\)-intercept", "its asymptote"],
         "Inverse functions swap domain and range: \\(y = " + u8L(c2, "x") + "\\) has domain \\(x > 0\\), and \\(y = " + c2 + "^{x}\\) has range \\(y > 0\\). The domains are different: the exponential function is defined for every real \\(x\\).",
-        {mode:mode, c:c2});if(c2<=3)q.figure=u8invSVG(c2);return q;
+        {mode:mode, shape:"ig-"+(((mode)==="log2exp"||(mode)==="exp2log")?"point":(mode)), c:c2});if(c2<=3)q.figure=u8invSVG(c2);return q;
     }
     var q=mcq("The range of \\(y = " + c2 + "^{x}\\) is the same as which feature of \\(y = " + u8L(c2, "x") + "\\)?",
       "its domain",
       ["its range", "its \\(y\\)-intercept", "its asymptote"],
       "Inverse functions swap domain and range: \\(y = " + c2 + "^{x}\\) has range \\(y > 0\\), and \\(y = " + u8L(c2, "x") + "\\) has domain \\(x > 0\\).",
-      {mode:mode, c:c2});if(c2<=3)q.figure=u8invSVG(c2);return q;
+      {mode:mode, shape:"ig-"+(((mode)==="log2exp"||(mode)==="exp2log")?"point":(mode)), c:c2});if(c2<=3)q.figure=u8invSVG(c2);return q;
   }
   if (mode === "intercepts"){
     var c3 = pick([2,3,5,10]);
@@ -1360,7 +1360,7 @@ E("u7-pk-inverse-graph",7,["3.41"],1,"gen",function(){
        "Both graphs pass through the point \\((0, 0)\\)",
        "Both graphs pass through the point \\((1, 1)\\)"],
       "The logarithm is \\(0\\) when its argument is \\(1\\), so \\((1, 0)\\) is on the logarithmic graph. The exponential function has value \\(1\\) at \\(x = 0\\), so \\((0, 1)\\) is on its graph. The two points are the image of each other under the swap \\((a, b) \\to (b, a)\\).",
-      {mode:mode, c:c3});
+      {mode:mode, shape:"ig-"+(((mode)==="log2exp"||(mode)==="exp2log")?"point":(mode)), c:c3});
   }
   var c4, p;
   if (mode === "exp2log"){
@@ -1375,7 +1375,7 @@ E("u7-pk-inverse-graph",7,["3.41"],1,"gen",function(){
        "\\(\\left(" + vs + ", " + (-p) + "\\right)\\)",
        "\\(\\left(" + (-p) + ", " + vs + "\\right)\\)"],
       "Inverse functions swap coordinates: the point \\(\\left(" + p + ", " + vs + "\\right)\\) on \\(y = " + c4 + "^{x}\\) corresponds to \\(\\left(" + vs + ", " + p + "\\right)\\) on \\(y = " + u8L(c4, "x") + "\\), since \\(" + u8L(c4, vs) + " = " + p + "\\).",
-      {mode:mode, c:c4, p:p});if(c4<=3)q.figure=u8invSVG(c4);return q;
+      {mode:mode, shape:"ig-"+(((mode)==="log2exp"||(mode)==="exp2log")?"point":(mode)), c:c4, p:p});if(c4<=3)q.figure=u8invSVG(c4);return q;
   }
   c4 = pick([2,3,5,10]);
   var ps2 = c4 === 2 ? [-3,-2,-1,1,2,3] : (c4 === 3 ? [-2,-1,1,2,3] : (c4 === 5 ? [-1,1,2] : [-2,-1,1,2,3]));
@@ -1388,7 +1388,7 @@ E("u7-pk-inverse-graph",7,["3.41"],1,"gen",function(){
      "\\(\\left(" + (-p) + ", " + vs2 + "\\right)\\)",
      "\\(\\left(" + vs2 + ", " + (-p) + "\\right)\\)"],
     "Inverse functions swap coordinates: the point \\(\\left(" + vs2 + ", " + p + "\\right)\\) on \\(y = " + u8L(c4, "x") + "\\) corresponds to \\(\\left(" + p + ", " + vs2 + "\\right)\\) on \\(y = " + c4 + "^{x}\\), since \\(" + c4 + "^{" + p + "} = " + vs2 + "\\).",
-    {mode:mode, c:c4, p:p});if(c4<=3)q.figure=u8invSVG(c4);return q;
+    {mode:mode, shape:"ig-"+(((mode)==="log2exp"||(mode)==="exp2log")?"point":(mode)), c:c4, p:p});if(c4<=3)q.figure=u8invSVG(c4);return q;
 });
 E("u8-pk-area-triangle",8,["4.1"], 1, "gen", function(){
   var b=ri(6,16), h=ri(4,12), A=b*h/2;

@@ -160,7 +160,7 @@ E("u9-convert-odds-prob",9,["9.4"],1,"gen",function(){
     return mcq("The odds in favour of an event are "+a+" : "+b+". What is the <b>probability</b> of the event?",
       MV(frN(a,a+b)),
       pick3Frac([a,a+b],[[a,b],[b,a+b],[a,a+b+1],[a+1,a+b]]),
-      "Odds a : b mean a favourable outcomes out of a + b total. Here the probability is \\("+frN(a,a+b)+"\\) (part to whole). The distractor \\("+frN(a,b)+"\\) just copies the odds into a fraction, which is the part-to-part mistake.",{a:a,b:b,dir:"o2p"});
+      "Odds a : b mean a favourable outcomes out of a + b total. Here the probability is \\("+frN(a,a+b)+"\\) (part to whole). The distractor \\("+frN(a,b)+"\\) just copies the odds into a fraction, which is the part-to-part mistake.",{a:a,b:b,dir:"o2p", shape:"dir-"+("o2p")});
   }
   var p=pick([1,2,3,4,5]),q=pick([6,7,8,9,10,12]);while(q<=p)q++;
   var g=gcd2(p,q);p/=g;q/=g;
@@ -168,7 +168,7 @@ E("u9-convert-odds-prob",9,["9.4"],1,"gen",function(){
   return mcq("The probability of an event is \\("+frN(p,q)+"\\) (in lowest terms). What are the <b>odds in favour</b> of the event?",
     ratioStr(p,q-p),
     [againstStr,ratioStr(p,q),(2*p)+" : "+(2*(q-p))],
-    "The probability says p favourable outcomes out of q in total, so the unfavourable count is q − p = "+(q-p)+". Odds in favour compare the parts: "+ratioStr(p,q-p)+". The second option reads the probability itself as odds, the standard confusion.",{p:p,q:q,dir:"p2o"});
+    "The probability says p favourable outcomes out of q in total, so the unfavourable count is q − p = "+(q-p)+". Odds in favour compare the parts: "+ratioStr(p,q-p)+". The second option reads the probability itself as odds, the standard confusion.",{p:p,q:q,dir:"p2o", shape:"dir-"+("p2o")});
 });
 // LEVELBASIS: u9-context-prob=one cued step
 E("u9-context-prob",9,["9.5"],1,"gen",function(){
@@ -344,7 +344,7 @@ E("u9-represent-events",9,["9.9"],2,"gen",function(){
       MV(frN(T[0],total)),
       pick3Frac([T[0],total],pool),
       "Read the matching region(s) of the Venn diagram: "+T[0]+" of the "+total+" students fall in the region for "+T[1]+", so the probability is \\("+frN(T[0],total)+"\\). The diagram is a graphic organizer for the events: each region is one combination of A and B.",
-      {ctx:c.lA,target:target});
+      {ctx:c.lA,target:target,shape:"venn-probability"});
     q.figure=fig;
     return q;
   }
@@ -354,7 +354,7 @@ E("u9-represent-events",9,["9.9"],2,"gen",function(){
   var sym=nA+nB-2*inter;
   return mcq("For two events in a sample space of "+U+" equally likely outcomes, \\(n(A) = "+nA+"\\), \\(n(B) = "+nB+"\\) and \\(n(A \\cap B) = "+inter+"\\). How many outcomes are in A or B <b>but not both</b>?",
     MV(sym),[MV(nA+nB-inter),MV(inter),MV(U-(nA+nB-inter))],
-    "\"A or B but not both\" is the union with the overlap removed twice over: \\(n(A) + n(B) - 2 \\times n(A \\cap B) = "+nA+" + "+nB+" - "+(2*inter)+" = "+sym+"\\). The first distractor is the full union (both included); the last is the complement of the union.",{nA:nA,nB:nB});
+    "\"A or B but not both\" is the union with the overlap removed twice over: \\(n(A) + n(B) - 2 \\times n(A \\cap B) = "+nA+" + "+nB+" - "+(2*inter)+" = "+sym+"\\). The first distractor is the full union (both included); the last is the complement of the union.",{nA:nA,nB:nB,shape:"notation-count"});
 });
 // LEVELBASIS: u9-me-prob=one cued step
 E("u9-me-prob",9,["9.10"],1,"gen",function(){
@@ -525,7 +525,7 @@ E("u9-create-solve-game",9,["9.15"],2,"gen",function(){
     return mcq("A game draws two "+ctx.split(" in ")[0]+" without replacement from a "+ctx.split(" in ")[1]+" that holds red and blue ones. Design the contents so that the probability of drawing <b>two red</b> ones is exactly \\("+frN(correct[0]*(correct[0]-1),correct[1]*(correct[1]-1))+"\\). Which contents work?",
       correct[0]+" red out of "+correct[1]+" in total",
       ds.map(function(p){return p[0]+" red out of "+p[1]+" in total";}),
-      "Without replacement the draws are dependent: the probability is \\(\\frac{r}{t} \\times \\frac{r - 1}{t - 1}\\). For the chosen contents: \\(\\frac{"+correct[0]+"}{"+correct[1]+"} \\times \\frac{"+(correct[0]-1)+"}{"+(correct[1]-1)+"} = "+frN(correct[0]*(correct[0]-1),correct[1]*(correct[1]-1))+"\\), exactly the target. Each other contents choice gives a different value, which checking one by one confirms. Justification for Level 3: the design runs backwards from a target probability through a dependent-events model.",{r:correct[0],t:correct[1]});
+      "Without replacement the draws are dependent: the probability is \\(\\frac{r}{t} \\times \\frac{r - 1}{t - 1}\\). For the chosen contents: \\(\\frac{"+correct[0]+"}{"+correct[1]+"} \\times \\frac{"+(correct[0]-1)+"}{"+(correct[1]-1)+"} = "+frN(correct[0]*(correct[0]-1),correct[1]*(correct[1]-1))+"\\), exactly the target. Each other contents choice gives a different value, which checking one by one confirms. Justification for Level 3: the design runs backwards from a target probability through a dependent-events model.",{r:correct[0],t:correct[1],shape:"without-replacement"});
   }
   var pairs2=[[1,2],[2,5],[3,5],[1,3],[3,4],[2,3],[1,4],[3,6]];
   var correct2=pick(pairs2),tv2=Math.pow(correct2[0]/correct2[1],2);
@@ -534,7 +534,7 @@ E("u9-create-solve-game",9,["9.15"],2,"gen",function(){
   return mcq("A game draws one "+ctx.split(" in ")[0].slice(0,-1)+" from a "+ctx.split(" in ")[1]+", replaces it, and draws again. Design the contents so that the probability of drawing <b>red both times</b> is exactly \\("+frN(correct2[0]*correct2[0],correct2[1]*correct2[1])+"\\). Which contents work?",
     correct2[0]+" red out of "+correct2[1]+" in total",
     ds2.map(function(p){return p[0]+" red out of "+p[1]+" in total";}),
-    "With replacement the draws are independent, so the probability is the square of the single-draw probability: \\(\\left(\\frac{"+correct2[0]+"}{"+correct2[1]+"}\\right)^2 = "+frN(correct2[0]*correct2[0],correct2[1]*correct2[1])+"\\), exactly the target. Justification for Level 3: the design runs backwards from a target probability, and spotting that the target must be a perfect square of the single-draw probability is the key insight.",{r:correct2[0],t:correct2[1],wr:1});
+    "With replacement the draws are independent, so the probability is the square of the single-draw probability: \\(\\left(\\frac{"+correct2[0]+"}{"+correct2[1]+"}\\right)^2 = "+frN(correct2[0]*correct2[0],correct2[1]*correct2[1])+"\\), exactly the target. Justification for Level 3: the design runs backwards from a target probability, and spotting that the target must be a perfect square of the single-draw probability is the key insight.",{r:correct2[0],t:correct2[1],wr:1,shape:"with-replacement"});
 });
 /* --- odds in context (9.5), permutations (9.28), combinations (9.32) --- */
 // LEVELBASIS: u9-odds-context=taught procedure, multi-step
@@ -802,7 +802,7 @@ E("u9-convert-both-ways",9,["9.4"],2,"gen",function(){
     return mcq("The probability that a school team wins its next game is stated as "+P+"%. Which statement gives both odds correctly?",
       key,[d1,d2,d3],
       "A probability of "+P+"% is \\("+frN(f,f+u)+"\\) in lowest terms: "+f+" favourable outcomes out of "+(f+u)+", leaving "+u+" unfavourable. Odds compare the parts directly, so the odds in favour are "+ratioStr(f,u)+", and the odds against reverse the pair, "+ratioStr(u,f)+". Together: <b>odds in favour "+ratioStr(f,u)+", odds against "+ratioStr(u,f)+"</b>.",
-      {arm:"pct",P:P});
+      {arm:"pct", shape:"arm-"+("pct"),P:P});
   }
   var f2=pick([1,2,3,4]),u2=pick([2,3,4,5]);if(f2===u2)u2=u2+1;
   var T2=f2+u2;
@@ -814,7 +814,7 @@ E("u9-convert-both-ways",9,["9.4"],2,"gen",function(){
   return mcq("The odds against an event are "+u2+" : "+f2+". Which statement gives both probabilities correctly?",
     key2,[d21,d22,d23],
     "Odds against of "+u2+" : "+f2+" mean "+u2+" unfavourable outcomes for every "+f2+" favourable ones, "+T2+" outcomes in total. The probability of the event is the favourable part of the whole, \\("+frN(f2,T2)+"\\) (initial substitution: "+f2+" over "+T2+"), and the probability that it does not happen is the other part of the whole, \\("+frN(u2,T2)+"\\) . Together: <b>the probability of the event is \\("+frN(f2,T2)+"\\) and the probability that it does not happen is \\("+frN(u2,T2)+"\\)</b>.",
-    {arm:"odds",f:f2,u:u2});
+    {arm:"odds", shape:"arm-"+("odds"),f:f2,u:u2});
 });
 /* --- recovering a count from odds (9.5) --- */
 // LEVELBASIS: u9-odds-count-back=taught procedure, multi-step
@@ -1041,7 +1041,7 @@ E("u9-binomial-prob",9,["9.13","9.32"],2,"gen",function(){
     sol=head+"At least "+(n-1)+" leaves only two cases: \\[ P(X \\ge "+(n-1)+") = P(X = "+(n-1)+") + P(X = "+n+") = "+frN(t1,den)+" + "+frN(t2,den)+" = "+frN(num,den)+" \\approx "+fmt(num/den,3)+" \\]";
   }
   return numq(cx.setup(n)+" What is the probability that "+ev+"? Give your answer as a decimal (to three decimal places).",
-    Math.round(num/den*1000)/1000,0.002,sol,{arm:arm,cx:cx.id,n:n,lo:lo,hi:hi,a:a,d:d});
+    Math.round(num/den*1000)/1000,0.002,sol,{arm:arm, shape:"arm-"+(arm),cx:cx.id,n:n,lo:lo,hi:hi,a:a,d:d});
 });
 var BIN_EXP=[
   {id:"bolts",n:40,a:1,d:8,item:"defective bolts",fail:"non-defective bolts",run:"batch of 40 bolts",

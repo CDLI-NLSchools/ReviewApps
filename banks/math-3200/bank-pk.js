@@ -491,7 +491,7 @@ E("u1-pk-factor-trinomial",1,["3.1"],1,"gen",function(){
       "Look for two numbers with product \\("+c+"\\) and sum \\("+b+"\\): the numbers are \\("+(-r1)+"\\) and \\("+(-r2)+"\\), since \\(("+(-r1)+") \\times ("+(-r2)+") = "+c+"\\) and \\(("+(-r1)+") + ("+(-r2)+") = "+b+"\\)."+
       "\\[ "+u3QuadS(1,b,c)+" = "+key+" \\]"+
       "So the factorization is <b>\\("+key+"\\)</b>.",
-      {fam:fam});
+      {fam:fam,shape:({monic:"monic trinomial",diffsq:"difference of squares"})[fam]});
   }
   /* difference of squares. Greatest common factor first (Dec 10, 2026
      ruling): A and B can share a factor g, in which case the terms
@@ -530,7 +530,7 @@ E("u1-pk-factor-trinomial",1,["3.1"],1,"gen",function(){
     dsLead+
     "\\[ "+stemExpr+(G>1?" = "+G+"("+redExpr+")":"")+" = "+key3+" \\]"+
     "So the complete factorization is <b>\\("+key3+"\\)</b>.",
-    {fam:fam});
+    {fam:fam,shape:({monic:"monic trinomial",diffsq:"difference of squares"})[fam]});
 });
 // LEVELBASIS: u1-pk-factor-nonmonic=taught procedure, multi-step
 E("u1-pk-factor-nonmonic",1,["3.1"],2,"gen",function(){
@@ -785,7 +785,7 @@ E("u2-pk-vertex-standard",2,["4.1"],2,"var",varset([
     "To sketch the graph, first find its turning point. The vertex sits on the axis of symmetry, \\(x = \\frac{-b}{2a}\\):"+
     "\\[ \\begin{aligned} x &= \\frac{-b}{2a} = \\frac{"+(-b)+"}{"+(2*a)+"} = "+p+" \\\\ y &= "+sub+" \\\\ &= "+u2JoinSigned([a*p*p, b*p, c])+" \\\\ &= "+q+" \\end{aligned} \\]"+
     "So the vertex, the point where the graph turns, is "+u2Pair(p,q)+".",
-    {a:a, p:p, q:q, b:b, c:c});
+    {a:a, p:p, q:q, b:b, c:c,shape:"equation"});
 },
   function(){
     var a=pick([1,2,3,-1,-2]);
@@ -803,7 +803,7 @@ E("u2-pk-vertex-standard",2,["4.1"],2,"var",varset([
     var qfig=mcq("The graph shows a parabola with its vertex marked. What is the <b>vertex</b> of the graph?",
       u2Pair(p,q), [u2Pair(-p,q), u2Pair(p,c), u2Pair(p,fneg2)],
       "The marked point is the turning point of the graph, its vertex: "+u2Pair(p,q)+".",
-      {a:a, p:p, q:q, b:b, c:c});
+      {a:a, p:p, q:q, b:b, c:c,shape:"graph"});
     qfig.figure=parabolaSVG(a,b,c,{labels:"values",marks:[{x:p,y:q}]});
     return qfig;
   }
@@ -1073,7 +1073,7 @@ E("u4-pk-same-reference",4,["7.1"], 1, "gen", function () {
     return mcq("Which list gives all the angles between 0° and 360° that have a reference angle of " + r + "°?",
       corr, u1dist3(corr, cands),
       "An angle with reference angle " + r + "° can terminate in any quadrant. In Quadrant I the angle is " + r + "°; reflecting the terminal arm into Quadrant II gives \\(180^\\circ - " + r + "^\\circ = " + (180 - r) + "^\\circ\\); into Quadrant III gives \\(180^\\circ + " + r + "^\\circ = " + (180 + r) + "^\\circ\\); into Quadrant IV gives \\(360^\\circ - " + r + "^\\circ = " + (360 - r) + "^\\circ\\). The list is <b>" + corr + "</b>.",
-      { mode: "sets", r: r });
+      { mode: "sets",shape:"all angles", r: r });
   }
   var q = pick([2, 3, 4]);
   var deg = q === 2 ? ri(100, 170) : q === 3 ? ri(190, 260) : ri(280, 350);
@@ -1085,7 +1085,7 @@ E("u4-pk-same-reference",4,["7.1"], 1, "gen", function () {
   return mcq("An angle of " + deg + "° has a reference angle of " + ref + "°. The terminal arm of the " + deg + "° angle is the reflection of the terminal arm of its reference angle in",
     corr, dis,
     "The angle " + deg + "° terminates in Quadrant " + ["I", "II", "III", "IV"][q - 1] + ". " + how + " The reflection is in <b>" + corr + "</b>.",
-    { mode: "reflect", deg: deg });
+    { mode: "reflect",shape:"reflection", deg: deg });
 });
 // LEVELBASIS: u4-pk-point-distance=one cued step
 E("u4-pk-point-distance",4,["7.12"], 1, "gen", function () {
@@ -1398,7 +1398,7 @@ E("u7-pk-recip-features",7,["4.27"],2,"gen",function(){
       "A reciprocal function is undefined exactly where its denominator is zero, and that x-value is the vertical asymptote:"+
       "\\[ \\begin{aligned} "+u6Lin(a,b)+" &= 0 \\\\ "+(a===1?"x":a+"x")+" &= "+(-b)+" \\\\ x &= "+k+" \\end{aligned} \\]"+
       "So the graph approaches the line \\(x = "+k+"\\) without ever reaching it. The horizontal asymptote is \\(y = 0\\), which describes the end behaviour, not a vertical line.",
-      {fam:fam, a:a, b:b, va:k});
+      {fam:fam,shape:fam, a:a, b:b, va:k});
   }
   if(fam==="va-quad"){
     var r1=ri(-5,2), r2=r1+pick([2,3,4]);
@@ -1407,7 +1407,7 @@ E("u7-pk-recip-features",7,["4.27"],2,"gen",function(){
       "\\(x = "+r1+"\\) and \\(x = "+r2+"\\)",
       ["\\(x = "+(-r1)+"\\) and \\(x = "+(-r2)+"\\)", "\\(x = "+r1+"\\) only", "There are no vertical asymptotes"],
       "Factor the denominator first: \\("+u6Quad(1,-S,P)+" = (x - ("+r1+"))(x - ("+r2+"))\\). The function is undefined where either factor is zero, at \\(x = "+r1+"\\) and \\(x = "+r2+"\\). Each zero of the denominator gives a vertical asymptote, so there are two of them.",
-      {fam:fam, r1:r1, r2:r2});
+      {fam:fam,shape:fam, r1:r1, r2:r2});
   }
   if(fam==="domain-range"){
     var a2=pick([1,2,3,-2]), k2=0;
@@ -1417,7 +1417,7 @@ E("u7-pk-recip-features",7,["4.27"],2,"gen",function(){
     return mcq("What are the <b>domain and range</b> of \\(y = \\frac{1}{"+u6Lin(a2,b2)+"}\\)?",
       dr(k2, 0), [dr(-k2, 0), dr(k2, 1), "Domain: all real numbers; range: all real numbers"],
       "The denominator is zero when \\("+u6Lin(a2,b2)+" = 0\\), at \\(x = "+k2+"\\), and the function is undefined there, so \\("+k2+"\\) is excluded from the domain. Every other x-value is allowed. The reciprocal of a real number is never 0, so \\(y = 0\\) is excluded from the range, and every other y-value does occur.",
-      {fam:fam, a:a2, b:b2, va:k2});
+      {fam:fam,shape:fam, a:a2, b:b2, va:k2});
   }
   var x0=ri(-5,5), y0=pick([2,4,5,10,-2,-4,-5,-10]), rev=ri(0,1)===0;
   function ptStr(x,y){ return "\\("+u6Pt(x,y)+"\\)"; }
@@ -1429,13 +1429,13 @@ E("u7-pk-recip-features",7,["4.27"],2,"gen",function(){
       ptStr(x0,y0),
       ["\\("+ptRaw(x0,recipDisp)+"\\)", "\\("+ptRaw(recipDisp,x0)+"\\)", ptStr(x0,-y0)],
       "A point \\((a, b)\\) on \\(y = \\frac{1}{f(x)}\\) has \\(b = \\frac{1}{f(a)}\\), so \\(f(a) = \\frac{1}{b}\\). Here \\(b = "+recipDisp+"\\), so \\(f("+x0+") = "+y0+"\\), and the corresponding point on the original function is "+ptStr(x0,y0)+". The x-coordinate does not change between the two graphs.",
-      {fam:fam, x:x0, y:y0, rev:rev});
+      {fam:fam,shape:fam, x:x0, y:y0, rev:rev});
   }
   return mcq("The point "+ptStr(x0,y0)+" lies on the graph of \\(y = f(x)\\). Which point lies on the graph of the reciprocal function \\(y = \\frac{1}{f(x)}\\)?",
     "\\("+ptRaw(x0,recipDisp)+"\\)",
     [ptStr(x0,y0), "\\("+ptRaw(recipDisp,x0)+"\\)", ptStr(x0,-y0)],
     "A point \\((a, b)\\) on \\(y = f(x)\\) gives the value \\(f(a) = "+y0+"\\). On the reciprocal function the same x-value appears with the reciprocal of the y-value: \\(\\frac{1}{"+y0+"} = "+recipDisp+"\\). So the corresponding point is \\("+ptRaw(x0,recipDisp)+"\\)",
-    {fam:fam, x:x0, y:y0, rev:rev});
+    {fam:fam,shape:fam, x:x0, y:y0, rev:rev});
 });
 // LEVELBASIS: u7-pk-reciprocal-values=one cued step
 E("u7-pk-reciprocal-values",7,["4.27"],1,"gen",function(){
@@ -1493,7 +1493,7 @@ E("u8-pk-rational-exp",8,["1.1"],1,"gen",function(){
       "In a rational exponent, the denominator is the index of the root and the numerator is the power: \\["+
       "\\begin{aligned} "+b+"^{"+FR(m,n)+"} &= \\left("+u2radS(n,b)+"\\right)^"+m+" \\\\ &= "+radPow(b,m,n)+" \\end{aligned} \\]"+
       " As a radical, the expression is <b>\\("+radPow(b,m,n)+"\\)</b>.",
-      {mode:mode,b:b,m:m,n:n,keyStr:key});
+      {mode:mode,shape:["power to radical","radical to power"][mode-1],b:b,m:m,n:n,keyStr:key});
   }
   var key2="\\("+b+"^{"+FR(m,n)+"}\\)";
   var cands2=["\\("+b+"^{"+FR(n,m)+"}\\)","\\("+b+"^{"+FR(m+1,n)+"}\\)","\\("+b+"^{"+FR(m,n+1)+"}\\)","\\("+b+"^{"+(m*n)+"}\\)","\\("+b+"^{"+FR(m+2,n)+"}\\)"];
@@ -1504,7 +1504,7 @@ E("u8-pk-rational-exp",8,["1.1"],1,"gen",function(){
     "The index of the root becomes the denominator of the exponent and the power on the radicand becomes the numerator: \\["+
     "\\begin{aligned} "+radPow(b,m,n)+" &= \\left("+b+"^"+m+"\\right)^{"+FR(1,n)+"} \\\\ &= "+b+"^{"+FR(m,n)+"} \\end{aligned} \\]"+
     " As a power, the expression is <b>\\("+b+"^{"+FR(m,n)+"}\\)</b>.",
-    {mode:mode,b:b,m:m,n:n,keyStr:key2});
+    {mode:mode,shape:["power to radical","radical to power"][mode-1],b:b,m:m,n:n,keyStr:key2});
 });
 // LEVELBASIS: u8-pk-rational-pattern=recognition test
 E("u8-pk-rational-pattern",8,["1.1"],1,"var",varset([

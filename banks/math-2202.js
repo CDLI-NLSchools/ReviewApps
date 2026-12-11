@@ -1296,7 +1296,7 @@ E("u2-round-basic", 2, ["3.3"], 1, "gen", function(){
         {t: fmt(d3) + " cm³", fb: "That value comes from the volume formula for a sphere, which gives cubic units, not surface area."}
       ],
       "Use the formula sheet form \\(SA = 4\\pi r^2\\): \\[ \\begin{aligned} SA &= 4\\pi (" + r + ")^2 \\\\ &= 4\\pi (" + (r*r) + ") \\\\ &\\approx " + SA + " \\end{aligned} \\] The surface area is <b>about " + SA + " cm²</b>.",
-      {mode: "sphere", r: r});
+      {mode: "sphere", shape:"mode-"+("sphere"), r: r});
     q1.figure = u2SphereFig(r, "cm");
     return q1;
   }
@@ -1311,7 +1311,7 @@ E("u2-round-basic", 2, ["3.3"], 1, "gen", function(){
       {t: fmt(e3) + " cm²", fb: "That counts the base twice. The cone has one base, so pi r squared appears once."}
     ],
     "Unfold the cone: its net is the circular base plus the curved side opened flat. The base is a circle of radius " + rc + ", with area \\(\\pi (" + rc + ")^2 \\approx " + fmt(Math.round(Math.PI*rc*rc)) + "\\). The curved side has area \\(\\pi (" + rc + ")(" + sl + ") \\approx " + fmt(Math.round(Math.PI*rc*sl)) + "\\). Add the two parts of the net: \\[ \\begin{aligned} SA &\\approx " + fmt(Math.round(Math.PI*rc*rc)) + " + " + fmt(Math.round(Math.PI*rc*sl)) + " \\\\ &\\approx " + SAc + " \\end{aligned} \\] The surface area is <b>about " + SAc + " cm²</b>.",
-    {mode: "cone", r: rc, s: sl});
+    {mode: "cone", shape:"mode-"+("cone"), r: rc, s: sl});
   q2.figure = u2ConeFig(rc, sl, "cm");
   return q2;
 }, ["Picture each solid opened flat where that is possible: a cone unrolls into a circle and a curved side, while a sphere cannot be unrolled, so its surface area comes from its radius relation.", "For a cone, work out the base and the slanted side separately, then add."]);
@@ -1335,7 +1335,7 @@ E("u2-unit-choice", 2, ["4.10"], 1, "gen", function(){
         {t: rate + " m² ÷ (" + area + " m² per unit)", fb: "That divides the rate by the area. The area to cover goes on top so the units cancel correctly."}
       ],
       "In unit analysis, set up the division so the unwanted unit cancels: \\[" + area + " \\text{ m}^2 \\div " + rate + " \\frac{\\text{m}^2}{\\text{unit}} = " + fmt(area / rate) + " \\text{ units} \\] The calculation is <b>" + area + " m² ÷ (" + rate + " m² per unit)</b>.",
-      {mode: "coverage", area: area, rate: rate});
+      {mode: "coverage", shape:"mode-"+("coverage"), area: area, rate: rate});
   }
   var v = pick([2.5, 3, 3.5, 4, 4.5, 5, 6]);
   return mcq(nm + " measured a surface area of " + fmt(v) + " m² and needs the value in cm². Which setup converts it correctly?",
@@ -1346,7 +1346,7 @@ E("u2-unit-choice", 2, ["4.10"], 1, "gen", function(){
       {t: fmt(v) + " ÷ 10 000", fb: "Dividing converts cm² back to m². Going from m² to the smaller cm² makes the number larger, so multiply."}
     ],
     "A square metre is a square 100 cm on a side, so \\(1 \\text{ m}^2 = 100 \\times 100 = 10\\,000 \\text{ cm}^2\\). Convert by multiplying: <b>" + fmt(v) + " × 10 000</b>.",
-    {mode: "area-convert", v: v});
+    {mode: "area-convert", shape:"mode-"+("area-convert"), v: v});
 }, ["Track the units: the setup is right when the unwanted unit cancels and only the wanted unit is left.", "For coverage, start with the total area and divide by the coverage of one unit."]);
 
 /* ---------- Level 2, multiple choice ---------- */
@@ -1368,7 +1368,7 @@ E("u2-cylinder-sa", 2, ["3.3","2.1"], 2, "gen", function(){
       {t: fmt(open ? Math.round(Math.PI*r*r + Math.PI*r*h) : Math.round(2*Math.PI*r*r + Math.PI*r*h)) + " cm²", fb: open ? "That replaces the curved side 2 pi r h with pi r h, which halves the side area." : "That keeps both circular bases but halves the curved side. The side term is 2 pi r h, not pi r h."}
     ],
     "Build the painted area from the parts of the net. The curved side unrolls into a rectangle whose length is the circumference of the base, \\(2\\pi (" + r + ")\\), and whose width is the height, " + h + ", so its area is \\(2\\pi (" + r + ")(" + h + ") \\approx " + fmtF(2*Math.PI*r*h,1) + "\\). " + (open ? "The drum has one circular base, of area \\(\\pi (" + r + ")^2 \\approx " + fmtF(Math.PI*r*r,1) + "\\)." : "Each circular base has area \\(\\pi (" + r + ")^2 \\approx " + fmtF(Math.PI*r*r,1) + "\\), and a closed container has two bases, about " + fmtF(2*Math.PI*r*r,1) + " together.") + " Add the parts: \\[ \\begin{aligned} SA &\\approx " + fmtF(2*Math.PI*r*h,1) + " + " + (open ? fmtF(Math.PI*r*r,1) : fmtF(2*Math.PI*r*r,1)) + " \\\\ &\\approx " + A + " \\end{aligned} \\] The painted area is <b>about " + A + " cm²</b>. Written as one line, this total is the formula sheet form \\(SA = 2\\pi r^2 + 2\\pi rh\\)" + (open ? ", with one base removed for the open top" : "") + ".",
-    {r: r, h: h, open: open});
+    {r: r, h: h, open: open, shape:"cyl-"+((open)?"open":"closed")});
   q.figure = u2CylFig(r, h, "cm");
   return q;
 }, ["Decide first how many circular bases the object actually has.", "Work out the curved side, 2 pi r h, then add the base or bases that are painted."]);
@@ -1425,7 +1425,7 @@ E("u2-dim-change", 2, ["3.5"], 2, "gen", function(){
         {t: fmt(base + base * k) + " cm²", fb: "That adds one scaled copy to the original. Scaling every dimension multiplies the whole area by " + (k*k) + "."}
       ],
       "When every dimension is multiplied by " + k + ", each face is multiplied by \\(" + k + "^2 = " + (k*k) + "\\), so the total surface area is multiplied by " + (k*k) + ": \\[" + base + " \\times " + (k*k) + " = " + ans + "\\] The new surface area is <b>" + ans + " cm²</b>.",
-      {mode: "all-dims", k: k, base: base});
+      {mode: "all-dims", shape:"mode-"+("all-dims"), k: k, base: base});
   }
   var l = ri(3,8), w = ri(3,8), h = ri(2,6);
   var SA0 = 2*l*w + 2*l*h + 2*w*h;
@@ -1438,7 +1438,7 @@ E("u2-dim-change", 2, ["3.5"], 2, "gen", function(){
       {t: fmt(SA0 + 2*l*w) + " cm²", fb: "That adds only the growth of the top and bottom. The front and back faces also grow when the length doubles."}
     ],
     "Work face by face. The top and bottom faces use the length, so each one doubles: together they give \\(2 \\times (2 \\times " + l + ") \\times " + w + " = " + (2*(2*l)*w) + "\\). The front and back faces also use the length: \\(2 \\times (2 \\times " + l + ") \\times " + h + " = " + (2*(2*l)*h) + "\\). The two end faces, " + w + " by " + h + ", do not change: \\(2 \\times " + w + " \\times " + h + " = " + (2*w*h) + "\\). Add the three groups: \\[ \\begin{aligned} SA &= " + (2*(2*l)*w) + " + " + (2*(2*l)*h) + " + " + (2*w*h) + " \\\\ &= " + SA1 + " \\end{aligned} \\] The new surface area is <b>" + SA1 + " cm²</b>.",
-    {mode: "one-dim", l: l, w: w, h: h});
+    {mode: "one-dim", shape:"mode-"+("one-dim"), l: l, w: w, h: h});
 }, ["Ask which dimensions changed, then decide how each face is affected.", "Scaling every dimension squares the scale factor for area; changing one dimension changes only the faces that use it."]);
 
 E("u2-trades-formula", 2, ["2.3"], 2, "var", varset([
@@ -1499,7 +1499,7 @@ E("u2-error-id", 2, ["2.5"], 2, "gen", function(){
        {t: fmt(half) + " cm²", fb: "That adds each face once. Each face size appears twice on a closed box."},
        {t: fmt(2*l*w + 2*l*h) + " cm²", fb: "That doubles two face sizes but leaves out the side faces."}],
       "The written step multiplies the three dimensions, which is the volume. Surface area adds the areas of the faces: the box has faces of " + (l*w) + ", " + (l*h) + " and " + (w*h) + ", and each size appears twice: \\[ \\begin{aligned} SA &= 2(" + (l*w) + ") + 2(" + (l*h) + ") + 2(" + (w*h) + ") \\\\ &= " + SA + " \\end{aligned} \\] The corrected surface area is <b>" + SA + " cm²</b>.",
-      {mode: "volume-error", l: l, w: w, h: h});
+      {mode: "volume-error", shape:"mode-"+("volume-error"), l: l, w: w, h: h});
   }
   if (mode === 1) {
     var d = pick([6,8,10,12,14]), hh = ri(5,14), r = d / 2;
@@ -1512,7 +1512,7 @@ E("u2-error-id", 2, ["2.5"], 2, "gen", function(){
        {t: fmt(sideOnly) + " cm²", fb: "That drops the two circular bases. A closed cylinder includes both ends."},
        {t: fmt(Math.round(Math.PI*r*r + 2*Math.PI*r*hh)) + " cm²", fb: "That fixes the radius but counts only one base. The cylinder is closed, so it has two."}],
       "First correct the radius: \\(r = " + d + " \\div 2 = " + r + "\\). Then build the surface from its parts: the two circular ends together have area \\(2\\pi (" + r + ")^2 \\approx " + fmtF(2*Math.PI*r*r,1) + "\\), and the curved side unrolls into a rectangle of area \\(2\\pi (" + r + ")(" + hh + ") \\approx " + fmtF(2*Math.PI*r*hh,1) + "\\). Add the parts: \\[ \\begin{aligned} SA &\\approx " + fmtF(2*Math.PI*r*r,1) + " + " + fmtF(2*Math.PI*r*hh,1) + " \\\\ &\\approx " + SA2 + " \\end{aligned} \\] The corrected surface area is <b>about " + SA2 + " cm²</b>.",
-      {mode: "diameter-error", d: d, h: hh});
+      {mode: "diameter-error", shape:"mode-"+("diameter-error"), d: d, h: hh});
   }
   var b, sl, t2 = 0;
   do { b = ri(4,12); sl = ri(5,14); t2++; } while (t2 < 60 && b === sl);
@@ -1523,7 +1523,7 @@ E("u2-error-id", 2, ["2.5"], 2, "gen", function(){
      {t: fmt(2*b*sl) + " cm²", fb: "That fixes the triangles but drops the square base."},
      {t: fmt(b*b + b*sl) + " cm²", fb: "That counts only two of the four triangular sides."}],
     "Each of the four sides is a triangle with area \\(\\tfrac{1}{2} b s\\): \\[ \\begin{aligned} SA &= b^2 + 4\\left(\\tfrac{1}{2} b s\\right) \\\\ &= " + (b*b) + " + " + (2*b*sl) + " \\\\ &= " + SA3 + " \\end{aligned} \\] The corrected surface area is <b>" + SA3 + " cm²</b>.",
-    {mode: "triangle-error", b: b, s: sl});
+    {mode: "triangle-error", shape:"mode-"+("triangle-error"), b: b, s: sl});
 }, ["Read the written work and name the exact step that breaks the formula.", "Common breaks: a volume product for area, the diameter used as the radius, or a triangle treated as a rectangle."]);
 
 E("u2-equiv-forms", 2, ["2.6"], 2, "gen", function(){
@@ -1722,7 +1722,7 @@ E("u2-composite-sa",2,["3.3","2.4"],2, "gen", function(){
        {t: fmt(2*l*h + 2*w*h) + " cm²", fb: "That counts the four sides but drops the bottom face, which is painted on the outside."},
        {t: fmt(l*w + l*h + w*h) + " cm²", fb: "That counts one of each face size. The side faces come in pairs."}],
       "An open-top box keeps the base and both pairs of sides, and drops the top face. The base is " + l + " by " + w + ", area " + (l*w) + "; the front and back are " + l + " by " + h + ", area " + (l*h) + " each; and the two sides are " + w + " by " + h + ", area " + (w*h) + " each: \\[ \\begin{aligned} SA &= " + (l*w) + " + 2(" + (l*h) + ") + 2(" + (w*h) + ") \\\\ &= " + SA + " \\end{aligned} \\] The painted area is <b>" + SA + " cm²</b>.",
-      {mode: "open-box", l: l, w: w, h: h});
+      {mode: "open-box", shape:"mode-"+("open-box"), l: l, w: w, h: h});
   }
   if (mode === 1) {
     var r = ri(3,9), hh = ri(5,14);
@@ -1733,7 +1733,7 @@ E("u2-composite-sa",2,["3.3","2.4"],2, "gen", function(){
        {t: fmt(Math.round(2*Math.PI*r*hh)) + " m²", fb: "That is the curved wall only. The dome roof is painted too."},
        {t: fmt(Math.round(2*Math.PI*r*hh + 2*Math.PI*r*r + Math.PI*r*r)) + " m²", fb: "That adds the circular bottom, which sits on the ground and is not painted."}],
       "Build the painted surface from its two parts. The cylinder wall unrolls into a rectangle with length the circumference and width the height: \\(2\\pi (" + r + ")(" + hh + ") \\approx " + fmtF(2*Math.PI*r*hh,1) + "\\). The dome is half of a sphere surface: \\(\\tfrac{1}{2}\\left(4\\pi (" + r + ")^2\\right) \\approx " + fmtF(2*Math.PI*r*r,1) + "\\). Add the parts: \\[ \\begin{aligned} SA &\\approx " + fmtF(2*Math.PI*r*hh,1) + " + " + fmtF(2*Math.PI*r*r,1) + " \\\\ &\\approx " + SAt + " \\end{aligned} \\] The painted area is <b>about " + SAt + " m²</b>.",
-      {mode: "tank-dome", r: r, h: hh});
+      {mode: "tank-dome", shape:"mode-"+("tank-dome"), r: r, h: hh});
   }
   var L, W, H, l2, w2, h2, ts = 0;
   do { L = ri(8,14); W = ri(6,10); H = ri(4,7); l2 = ri(3,6); w2 = ri(3,5); h2 = ri(2,5); ts++; }
@@ -1747,7 +1747,7 @@ E("u2-composite-sa",2,["3.3","2.4"],2, "gen", function(){
      {t: fmt(SA1 + SA2 - contact) + " cm²", fb: "That removes the contact area once, but it is hidden on the top of one box and the bottom of the other, so remove it twice."},
      {t: fmt(SA1 + SA2 - 2 * l2 * h2) + " cm²", fb: "That removes the wrong rectangle. The boxes touch on the smaller box's base, length by width."}],
     "Find each box from its faces first. The bottom box has face areas " + (L*W) + ", " + (L*H) + " and " + (W*H) + ", each appearing twice, for a total of " + SA1 + ". The top box has face areas " + (l2*w2) + ", " + (l2*h2) + " and " + (w2*h2) + ", each appearing twice, for a total of " + SA2 + ". The boxes touch over a " + l2 + " by " + w2 + " rectangle of area " + contact + ", which is hidden on both boxes: \\[ \\begin{aligned} SA &= " + SA1 + " + " + SA2 + " - 2(" + contact + ") \\\\ &= " + SAs + " \\end{aligned} \\] The painted area is <b>" + SAs + " cm²</b>.",
-    {mode: "stacked", L: L, W: W, H: H, l2: l2, w2: w2, h2: h2});
+    {mode: "stacked", shape:"mode-"+("stacked"), L: L, W: W, H: H, l2: l2, w2: w2, h2: h2});
 }, ["Break the object into its pieces, then adjust for faces that are missing or hidden where pieces join.", "A joined face is hidden on both pieces, so its area comes off twice."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Reverse in form only: rearranging a surface area formula for one unknown is the unit's taught manipulation routine, identical in all three modes, and the options are checkable by substitution (reverse-construction qualification).
@@ -1763,7 +1763,7 @@ E("u2-manip-advanced",2,["3.4","2.2"],2, "gen", function(){
        {t: fmt(Math.round((SA - Math.PI*r*r) / (Math.PI * 2 * r) * 10) / 10) +"", fb: "That divides by 2 pi r. The side term is pi r s, so divide by pi r."},
        {t: fmt(2 * s) +"", fb: "That doubles the slant height. Check the division step after the base is removed."}]); return mcq("A cone has radius " + r + " cm and surface area " + fmtF(SA,1) + " cm². " + nm + " rearranges the cone formula to find the slant height. What is the slant height, to the nearest tenth of a centimetre?", _bo0[0], _bo0[1],
       "Rearrange \\(SA = \\pi r^2 + \\pi r s\\): \\[ \\begin{aligned} \\pi r s &= " + fmtF(SA,1) + " - \\pi (" + r + ")^2 \\\\ s &= \\frac{" + fmtF(Math.PI*r*s,1) + "}{\\pi (" + r + ")} \\\\ &\\approx " + s + " \\end{aligned} \\] The slant height is <b>about " + s + " cm</b>.",
-      {mode: "cone-slant", r: r, s: s});
+      {mode: "cone-slant", shape:"mode-"+("cone-slant"), r: r, s: s});
   }
   if (mode === 1) {
     var side = ri(3,12), SAq = 6 * side * side;
@@ -1771,7 +1771,7 @@ E("u2-manip-advanced",2,["3.4","2.2"],2, "gen", function(){
        {t: fmt(SAq / 6) +"", fb: "That is the area of one face, in square centimetres. The edge is the square root of that area."},
        {t: fmt(side * 2) +"", fb: "That doubles the edge. After dividing by 6, the square root gives the edge directly."}]); return mcq("A cube-shaped dice vault has a surface area of " + SAq + " cm². " + nm + " needs the length of one edge to cut a liner. What is the edge length, in centimetres?", _bo1[0], _bo1[1],
       "A cube has 6 equal faces: \\[ \\begin{aligned} 6s^2 &= " + SAq + " \\\\ s^2 &= " + (side*side) + " \\\\ s &= " + side + " \\end{aligned} \\] The edge length is <b>" + side + " cm</b>.",
-      {mode: "cube-edge", side: side});
+      {mode: "cube-edge", shape:"mode-"+("cube-edge"), side: side});
   }
   var rs = ri(4,14);
   var SAs2 = 4 * Math.PI * rs * rs;
@@ -1779,7 +1779,7 @@ E("u2-manip-advanced",2,["3.4","2.2"],2, "gen", function(){
      {t: fmt(Math.round(Math.sqrt(SAs2 / (2 * Math.PI)) * 10) / 10) +"", fb: "That divides by 2 pi. The full factor in the formula is 4 pi."},
      {t: fmt(2 * rs) +"", fb: "That is the diameter. The rearranged formula gives the radius."}]); return mcq("A spherical tank has surface area " + fmtF(SAs2,1) + " cm². " + nm + " rearranges the sphere formula to find the radius. What is the radius, to the nearest tenth of a centimetre?", _bo2[0], _bo2[1],
     "Rearrange \\(SA = 4\\pi r^2\\): \\[ \\begin{aligned} r^2 &= \\frac{" + fmtF(SAs2,1) + "}{4\\pi} \\\\ &= " + fmtF(rs*rs,1) + " \\\\ r &\\approx " + rs + " \\end{aligned} \\] The radius is <b>about " + rs + " cm</b>.",
-    {mode: "sphere-radius", r: rs});
+    {mode: "sphere-radius", shape:"mode-"+("sphere-radius"), r: rs});
 }, ["Rearrange the formula in two stages: remove the added terms, then undo the coefficient and the square.", "Identify which term contains the unknown, isolate that term, then divide and take roots as needed."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. One taught relationship applied (area ratio is the square of the scale factor), or both surface areas computed and subtracted.
@@ -2376,7 +2376,7 @@ E("u3-cone-pyramid-volume", 3, ["3.12","3.15"], 2, "gen", function(){
        {t:fmt(Math.round(ds[1]))+" cm\u00B3", fb:"That takes one half; a cone takes one third, not one half."},
        {t:fmt(Math.round(ds[2]))+" cm\u00B3", fb:"That forgets to square the radius before dividing by 3."}],
       "For a cone, \\(V = \\frac{\\pi r^2 h}{3}\\). \\[ \\begin{aligned} V &= \\frac{\\pi ("+r+")^2 ("+h+")}{3} \\\\ &\\approx "+fmt(ans)+"\\ \\text{cm}^3 \\end{aligned} \\] The answer is <b>about "+fmt(Math.round(ans))+" cm\u00B3</b>.",
-      {mode:mode,r:r,h:h});
+      {mode:mode, shape:"mode-"+(mode),r:r,h:h});
     q.figure=u3vConeFig(r,h,"cm");
     return q;
   }
@@ -2388,7 +2388,7 @@ E("u3-cone-pyramid-volume", 3, ["3.12","3.15"], 2, "gen", function(){
      {t:fmt(ds2[1])+" cm\u00B3", fb:"That takes one half; a pyramid takes one third, not one half."},
      {t:fmt(ds2[2])+" cm\u00B3", fb:"That is only the base area; the height and the one third are both missing."}],
     "For a square pyramid, \\(V = \\frac{lwh}{3}\\). \\[ \\begin{aligned} V &= \\frac{"+l+" \\times "+w+" \\times "+h+"}{3} \\\\ &= "+fmt(ans2)+"\\ \\text{cm}^3 \\end{aligned} \\] The answer is <b>"+fmt(ans2)+" cm\u00B3</b>.",
-    {mode:mode,l:l,w:w,h:h});
+    {mode:mode, shape:"mode-"+(mode),l:l,w:w,h:h});
   q2.figure=u3vPyrFig(l,w,h,"cm");
   return q2;
 }, ["Cones and pyramids each take one third of the matching cylinder or prism.", "Find the full cylinder or prism volume first, then divide by 3."]);
@@ -2416,7 +2416,7 @@ E("u3-capacity-tools", 3, ["3.13","3.6"], 2, "gen", function(){
        {t:start+"", fb:"That is the starting level of the water alone."},
        {t:(fin+start)+"", fb:"Adding the two levels double counts the water; subtract to find the rise."}]); return mcq("A graduated cylinder holds "+start+" mL of water. A stone is lowered in and the level rises to "+fin+" mL. The stone is a solid, so the rise measures the space it takes up. What is the volume of the stone, in cubic centimetres?", _bo0[0], _bo0[1],
       "Displacement: subtract the starting level from the final level. \\[ \\begin{aligned} V &= "+fin+" - "+start+" \\\\ &= "+vol+"\\ \\text{mL} = "+vol+"\\ \\text{cm}^3 \\end{aligned} \\] The answer is <b>"+vol+" cm\u00B3</b>.",
-      {mode:mode,start:start,fin:fin});
+      {mode:mode, shape:"mode-"+(mode),start:start,fin:fin});
   }
   if(mode==="fill"){
     var cap=pick([400,500,600,800,1000]), frac=pick([[1,2,"one half"],[1,4,"one quarter"],[3,4,"three quarters"]]);
@@ -2425,14 +2425,14 @@ E("u3-capacity-tools", 3, ["3.13","3.6"], 2, "gen", function(){
        {t:(cap+amt)+"", fb:"That adds the full capacity to the filled amount, which double counts the jug."},
        {t:(amt/2)+"", fb:"That halves the filled amount a second time; apply the fraction once."}]); return mcq("A measuring jug has a capacity of "+cap+" mL. It is filled to the "+frac[2]+" mark. How much liquid is in the jug, in millilitres?", _bo1[0], _bo1[1],
       "Capacity is what the jug can hold in total; multiply by the filled fraction. \\[ \\begin{aligned} \\text{Amount} &= "+cap+" \\times \\frac{"+frac[0]+"}{"+frac[1]+"} \\\\ &= "+amt+"\\ \\text{mL} \\end{aligned} \\] The answer is <b>"+amt+" mL</b>.",
-      {mode:mode,cap:cap,amt:amt});
+      {mode:mode, shape:"mode-"+(mode),cap:cap,amt:amt});
   }
   var spoon=pick([5,15]), n=ri(4,12), tot=spoon*n;
   var _bo2=balOpts({t:tot+"", fb:"Yes: spoonfuls times the size of one spoon."}, [{t:(tot-spoon)+"", fb:"That is one spoonful short of the full bottle."},
      {t:spoon+"", fb:"That is one spoonful only, not the whole bottle."},
      {t:(tot*10)+"", fb:"That is ten times too large; multiply the count by the spoon size once."}]); return mcq("A cook measures syrup with a "+spoon+" mL measuring spoon. A bottle takes "+n+" level spoonfuls to empty. What is the capacity of the bottle, in millilitres?", _bo2[0], _bo2[1],
     "Multiply the number of spoonfuls by the capacity of one spoon. \\[ \\begin{aligned} \\text{Capacity} &= "+n+" \\times "+spoon+" \\\\ &= "+tot+"\\ \\text{mL} \\end{aligned} \\] The answer is <b>"+tot+" mL</b>.",
-    {mode:mode,spoon:spoon,n:n});
+    {mode:mode, shape:"mode-"+(mode),spoon:spoon,n:n});
 }, ["Capacity work uses a measuring tool: a level, a fill fraction, or a count of spoonfuls.", "For displacement subtract the two levels; for a fill fraction multiply it by the full capacity."]);
 
 E("u3-dimension-change", 3, ["3.14"], 2, "gen", function(){
@@ -2450,7 +2450,7 @@ E("u3-dimension-change", 3, ["3.14"], 2, "gen", function(){
     {t:fmt(ans)+" cm\u00B3", fb:"Yes: the volume scales by the factor for the change described."},
     ds.map(function(x,i){return {t:fmt(x)+" cm\u00B3", fb:"That scaling factor does not match the change: count how many dimensions changed and whether a radius was squared."};}),
     "Volume scales by the product of the dimension factors. Here the factor is \\("+fmt(s.f)+"\\). \\[ \\begin{aligned} V_{new} &= "+V+" \\times "+fmt(s.f)+" \\\\ &= "+fmt(ans)+"\\ \\text{cm}^3 \\end{aligned} \\] The answer is <b>"+fmt(ans)+" cm\u00B3</b>.",
-    {change:s.d, V:V});
+    {change:s.d, shape:"dc-"+(/every/.test((s.d))?"all":(/radius/.test((s.d))?"radius":"one")), V:V});
 }, ["Each changed dimension contributes its own factor, and a radius change counts twice because it is squared.", "Decide the factor for one changed dimension, then multiply the factors together."]);
 
 E("u3-one-third", 3, ["3.15"], 2, "gen", function(){
@@ -2537,7 +2537,7 @@ E("u3-error-analysis", 3, ["2.5"], 2, "gen", function(){
        {t:"There is no error; "+fmt(Math.round(wrong))+" cm\u00B3 is correct, exactly as the student worked it out", fb:"That value is the cylinder volume for the same base and height, so the one third is missing."},
        {t:"The student should have used the surface area formula in its place", fb:"The question asks for volume; the fix is the one third in the cone volume formula."}],
       "A cone is one third of the matching cylinder. \\[ \\begin{aligned} V &= \\frac{\\pi ("+r+")^2 ("+h+")}{3} \\\\ &\\approx "+fmt(right)+"\\ \\text{cm}^3 \\end{aligned} \\] The answer is <b>the student used the cylinder formula; divide by 3</b>.",
-      {mode:mode,r:r,h:h});
+      {mode:mode, shape:"mode-"+(mode),r:r,h:h});
   }
   if(mode==="cylDiameter"){
     var d=pick([8,10,12,14,16,20]), h=ri(6,16), r=d/2, wrong=Math.PI*d*d*h, right=Math.PI*r*r*h;
@@ -2547,7 +2547,7 @@ E("u3-error-analysis", 3, ["2.5"], 2, "gen", function(){
        {t:"There is no error; "+fmt(Math.round(wrong))+" cm\u00B3 is correct, exactly as the student worked it out", fb:"The diameter was squared in place of the radius, so the value is too large."},
        {t:"The student should have added the height and diameter first, before multiplying", fb:"Adding lengths is not part of the cylinder volume formula."}],
       "The radius is half the diameter: \\(r = "+r+"\\ \\text{cm}\\). \\[ \\begin{aligned} V &= \\pi ("+r+")^2 ("+h+") \\\\ &\\approx "+fmt(right)+"\\ \\text{cm}^3 \\end{aligned} \\] The answer is <b>the student used the diameter as the radius</b>.",
-      {mode:mode,d:d,h:h});
+      {mode:mode, shape:"mode-"+(mode),d:d,h:h});
   }
   if(mode==="sphereSquare"){
     var r2=ri(3,9), wrong=4*Math.PI*r2*r2/3, right=4*Math.PI*r2*r2*r2/3;
@@ -2557,7 +2557,7 @@ E("u3-error-analysis", 3, ["2.5"], 2, "gen", function(){
        {t:"There is no error; "+fmt(Math.round(wrong))+" cm\u00B3 is correct, exactly as the student worked it out", fb:"That value comes from the radius squared, so it understates the volume."},
        {t:"The student should have used the circumference formula instead of the volume formula", fb:"Circumference is a length; the question asks for volume."}],
       "Sphere volume cubes the radius. \\[ \\begin{aligned} V &= \\frac{4\\pi ("+r2+")^3}{3} \\\\ &\\approx "+fmt(right)+"\\ \\text{cm}^3 \\end{aligned} \\] The answer is <b>the student squared the radius instead of cubing it</b>.",
-      {mode:mode,r:r2});
+      {mode:mode, shape:"mode-"+(mode),r:r2});
   }
   var l=ri(4,9), w=ri(4,9), h2=ri(6,14), wrong2=l*w*h2, right2=wrong2/3;
   return mcq("A student finds the volume of a square based pyramid with base "+l+" cm by "+w+" cm and height "+h2+" cm and gets "+fmt(wrong2)+" cm\u00B3. Which statement identifies and corrects the error?",
@@ -2566,7 +2566,7 @@ E("u3-error-analysis", 3, ["2.5"], 2, "gen", function(){
      {t:"There is no error; "+fmt(wrong2)+" cm\u00B3 is correct, exactly as the student worked it out", fb:"That is the full prism volume for the same base and height."},
      {t:"The student should have found the base perimeter first, not the volume", fb:"Perimeter is not part of the pyramid volume formula."}],
     "A pyramid is one third of the matching prism. \\[ \\begin{aligned} V &= \\frac{"+l+" \\times "+w+" \\times "+h2+"}{3} \\\\ &= "+fmt(right2)+"\\ \\text{cm}^3 \\end{aligned} \\] The answer is <b>the student used the prism formula; divide by 3</b>.",
-    {mode:mode,l:l,w:w,h:h2});
+    {mode:mode, shape:"mode-"+(mode),l:l,w:w,h:h2});
 }, ["Compare the student value with the matching straight sided solid.", "Check for the classic errors: a missing one third, the diameter used as the radius, or a radius squared instead of cubed."]);
 
 E("u3-equivalent-forms", 3, ["2.6"], 2, "var", varset([
@@ -3757,7 +3757,7 @@ E("u4-pk-line-graph", 4, ["6.4"],1,"gen",function(){
     ds=u7numOpts(vals[i3],[vals[i3]+2,Math.max(vals[i3]-2,0),vals[(i3+2)%5]]).map(function(v){return {t:String(v),fb:"Find "+days[i3]+" on the horizontal axis and read the point value above it."};});
     prompt="The line graph shows the daily high temperature for five days. What was the temperature on "+days[i3]+"?";sol="The point above "+days[i3]+" sits at "+vals[i3]+" degrees. The answer is <b>"+vals[i3]+" degrees</b>.";
   }
-  var q=mcq(prompt,{t:correct,fb:"Yes, that reading matches the line graph."},ds,sol,{mode:mode});
+  var q=mcq(prompt,{t:correct,fb:"Yes, that reading matches the line graph."},ds,sol,{mode:mode, shape:"mode-"+(mode)});
   q.figure=u7lineSVG(days,vals,"Degrees");
   return q;
 },["Each point on a line graph gives the value for that day.","Start by reading the two values you need straight off the graph."]);
@@ -4368,7 +4368,7 @@ E("u5-pk-deduction-calc", 5, ["1.3"],2,"gen",function(){
  return mcq("A worker's gross pay for one pay period is "+u4M(G)+". "+stem+" What is the "+name+" deduction for this period?",
   {t:u4M(ded),fb:"Yes: apply the stated rate to the gross pay"+(mode===4?", and respect the stated maximum":"")+"."},ds,
   "A percent deduction is the rate times the gross pay. \\[ \\begin{aligned} \\text{"+name+" deduction} &= "+fmt(rate)+"\\% \\times "+fmtF(G,2)+" \\\\ &= "+fmtF(u4R(G*rate/100),2)+" \\end{aligned} \\]"+capNote+" The "+name+" deduction is <b>"+u4M(ded)+"</b>.",
-  {mode:mode,G:G,rate:rate});
+  {mode:mode, shape:"ded-"+((mode)===4?"capped":"plain"),G:G,rate:rate});
 },["Percent deduction means rate times gross pay. Watch for a stated maximum.","Start by writing the rate as a decimal or as a fraction of 100."]);
 
 E("u5-pk-cpp-ei-tax", 5, ["1.3"],2,"gen",function(){
@@ -4684,24 +4684,24 @@ E("u6-simple-interest-solve", 6, ["1.7"], 2, "gen", function(){
     return numq(who+" borrows "+u6d(P)+" for "+goal+" at a simple interest rate of "+fmt(r)+"% per year for "+t+" years. How much interest is charged, in dollars?",
       Math.round(I*100)/100, 0.05,
       "Use \\(I = Prt\\). \\[ \\begin{aligned} I &= "+fmt(P)+" \\times "+fmt(r/100,4)+" \\times "+t+" \\\\ &= "+fmt(I)+" \\end{aligned} \\] The interest charged is <b>"+u6d(I)+"</b>.",
-      {mode:"I", P:P, r:r, t:t});
+      {mode:"I", shape:"mode-"+("I"), P:P, r:r, t:t});
   }
   if(mode===1){
     return numq(who+" pays "+u6d(I)+" in simple interest on a loan at "+fmt(r)+"% per year over "+t+" years. What was the principal, in dollars?",
       P, 0.5,
       "Rearrange \\(I = Prt\\) to solve for \\(P\\). \\[ \\begin{aligned} P &= \\frac{I}{rt} \\\\ &= \\frac{"+fmt(I)+"}{"+fmt(r/100,4)+" \\times "+t+"} \\\\ &= "+fmt(P)+" \\end{aligned} \\] The principal was <b>"+u6d(P)+"</b>.",
-      {mode:"P", I:I, r:r, t:t});
+      {mode:"P", shape:"mode-"+("P"), I:I, r:r, t:t});
   }
   if(mode===2){
     return numq(who+" earns "+u6d(I)+" in simple interest on a deposit of "+u6d(P)+" over "+t+" years. What is the annual interest rate, as a percent?",
       r, 0.05,
       "Rearrange \\(I = Prt\\) to solve for \\(r\\). \\[ \\begin{aligned} r &= \\frac{I}{Pt} \\\\ &= \\frac{"+fmt(I)+"}{"+fmt(P)+" \\times "+t+"} \\\\ &= "+fmt(r/100,4)+" \\end{aligned} \\] As a percent, the rate is <b>"+fmt(r)+"%</b>.",
-      {mode:"r", I:I, P:P, t:t});
+      {mode:"r", shape:"mode-"+("r"), I:I, P:P, t:t});
   }
   return numq(who+" earns "+u6d(I)+" in simple interest on a deposit of "+u6d(P)+" at "+fmt(r)+"% per year. For how many years was the money invested?",
     t, 0.05,
     "Rearrange \\(I = Prt\\) to solve for \\(t\\). \\[ \\begin{aligned} t &= \\frac{I}{Pr} \\\\ &= \\frac{"+fmt(I)+"}{"+fmt(P)+" \\times "+fmt(r/100,4)+"} \\\\ &= "+fmt(t)+" \\end{aligned} \\] The money was invested for <b>"+t+" years</b>.",
-    {mode:"t", I:I, P:P, r:r});
+    {mode:"t", shape:"mode-"+("t"), I:I, P:P, r:r});
 }, ["Start from I = Prt and rearrange it for the value you are asked to find.", "First write the formula with the three given values substituted in."]);
 
 E("u6-compound-future-value", 6, ["1.9"], 2, "gen", function(){
@@ -4888,7 +4888,7 @@ E("u6-credit-interest-cost", 6, ["1.22"], 2, "gen", function(){
     return numq(who+" carries a credit card balance of "+u6d(B)+". The card charges "+fmt(mr)+"% interest per month, charged each month on the starting balance. No payments are made and no new purchases are added for "+m+" months. How much interest builds up, in dollars?",
       Math.round(I*100)/100, 0.05,
       "Multiply the balance by the monthly rate and the number of months. \\[ \\begin{aligned} I &= "+fmt(B)+" \\times "+fmt(mr/100,4)+" \\times "+m+" \\\\ &= "+fmtF(I,2)+" \\end{aligned} \\] The interest that builds up is <b>"+u6d(I)+"</b>.",
-      {mode:"card", B:B, mr:mr, m:m});
+      {mode:"card", shape:"ci-"+(("card")==="card"?"card":"loan"), B:B, mr:mr, m:m});
   }
   var P=pick([800,1000,1500,2000,2500,3000,4000]);
   var r=pick([5,6,7,8,9,11]);
@@ -4898,12 +4898,12 @@ E("u6-credit-interest-cost", 6, ["1.22"], 2, "gen", function(){
     return numq(who+" takes a personal loan of "+u6d(P)+" at a simple interest rate of "+fmt(r)+"% per year for "+t+" years to pay for "+u6goal()+". How much interest is paid over the loan, in dollars?",
       Math.round(I2*100)/100, 0.05,
       "Use \\(I = Prt\\). \\[ \\begin{aligned} I &= "+fmt(P)+" \\times "+fmt(r/100,4)+" \\times "+t+" \\\\ &= "+fmtF(I2,2)+" \\end{aligned} \\] The interest paid is <b>"+u6d(I2)+"</b>.",
-      {mode:"loanI", P:P, r:r, t:t});
+      {mode:"loanI", shape:"ci-"+(("loanI")==="card"?"card":"loan"), P:P, r:r, t:t});
   }
   return numq(who+" takes a personal loan of "+u6d(P)+" at a simple interest rate of "+fmt(r)+"% per year for "+t+" years to pay for "+u6goal()+". What is the total amount repaid, in dollars?",
     Math.round(tot*100)/100, 0.05,
     "Find the interest first, then add the principal. \\[ \\begin{aligned} I &= "+fmt(P)+" \\times "+fmt(r/100,4)+" \\times "+t+" = "+fmtF(I2,2)+" \\\\ \\text{Total repaid} &= "+fmt(P)+" + "+fmtF(I2,2)+" = "+fmtF(tot,2)+" \\end{aligned} \\] The total amount repaid is <b>"+u6d(tot)+"</b>.",
-    {mode:"loanTot", P:P, r:r, t:t});
+    {mode:"loanTot", shape:"ci-"+(("loanTot")==="card"?"card":"loan"), P:P, r:r, t:t});
 }, ["Pick the interest model the stem describes: a monthly rate on a card balance, or I = Prt on a loan.", "First identify the balance or principal, the rate and the time period."]);
 
 E("u6-payday-loan-cost", 6, ["1.19"], 2, "gen", function(){
@@ -5029,7 +5029,7 @@ E("u6-card-charges-choices", 6, ["1.15","1.16"], 2, "gen", function(){
        {t:u6d(otherN*otherFee), fb:"That counts only the outside fees. It leaves out the surcharges and the home bank charges."},
        {t:u6d(total+ownN*(otherFee+surcharge)), fb:"That charges the outside fee and surcharge on the home bank withdrawals as well. Home withdrawals carry only the home fee."}],
       "Price each group of withdrawals. \\[ \\begin{aligned} \\text{Outside} &= "+otherN+" \\times ("+fmtF(otherFee,2)+" + "+fmtF(surcharge,2)+") = "+fmtF(otherN*(otherFee+surcharge),2)+" \\\\ \\text{Home} &= "+ownN+" \\times "+fmtF(ownFee,2)+" = "+fmtF(ownN*ownFee,2)+" \\\\ \\text{Total} &= "+fmtF(total,2)+" \\end{aligned} \\] The total ATM charges are <b>"+u6d(total)+"</b>.",
-      {mode:"atm", otherN:otherN, ownN:ownN});
+      {mode:"atm", shape:"mode-"+("atm"), otherN:otherN, ownN:ownN});
   }
   var freeN=pick([10,15,20]);
   var extra=ri(3,15), count=freeN+extra;
@@ -5042,7 +5042,7 @@ E("u6-card-charges-choices", 6, ["1.15","1.16"], 2, "gen", function(){
      {t:u6d(feePer), fb:"That is the fee for a single extra purchase. There are "+extra+" extra purchases."},
      {t:u6d(allCharged+planFee), fb:"That charges for the free purchases as well and adds a monthly account fee. The question asks for the extra purchase fees only."}],
     "Only purchases past the free count are charged. \\[ \\begin{aligned} \\text{Extra purchases} &= "+count+" - "+freeN+" = "+extra+" \\\\ \\text{Fees} &= "+extra+" \\times "+fmtF(feePer,2)+" = "+fmtF(totalD,2)+" \\end{aligned} \\] The debit purchase fees are <b>"+u6d(totalD)+"</b>. Fees like these are one cost to weigh when paying by debit.",
-    {mode:"debit", freeN:freeN, count:count, feePer:feePer});
+    {mode:"debit", shape:"mode-"+("debit"), freeN:freeN, count:count, feePer:feePer});
 }, ["Split the transactions into the free ones and the charged ones, or into home and outside withdrawals.", "First work out how many transactions are actually charged a fee."]);
 
 E("u6-card-vs-loan-cost", 6, ["1.18","1.22"], 2, "gen", function(){
@@ -5344,7 +5344,7 @@ E("u6-pk-two-laws", 6, ["1.9"], 1, "gen", function () {
   }
   return numq("Evaluate \\(" + expr + "\\) by first writing it as a single power.", val, 0,
     "Apply the exponent law first, then evaluate: \\[ \\begin{aligned} " + steps + " \\end{aligned} \\] So the value is <b>" + fmt(val) + "</b>.",
-    { mode: "two-laws-" + mode, a: a });
+    { mode: "two-laws-" + mode, shape:"mode-"+("two-laws-" + mode), a: a });
 }, ["Use an exponent law to write the expression as one power first.", "Combine the exponents with the matching law, then evaluate that power."]);
 
 E("u6-pk-percent-change", 6, ["1.22"], 2, "gen", function(){
@@ -5371,7 +5371,7 @@ E("u6-pk-percent-change", 6, ["1.22"], 2, "gen", function(){
     var opts=ds.map(function(d){ return {t:fmt(d.v)+"%", fb:d.fb}; });
     var _bo0=balOpts({t:fmt(p)+"%", fb:"Yes: the change of "+cx.fmtC(diff)+" divided by the original "+cx.fmtC(O)+" gives "+fmt(p)+"%."}, opts); return mcq(cx.name+" changed from "+cx.fmtC(O)+" to "+cx.fmtC(N)+". What is the percent "+(inc?"increase":"decrease")+"?", _bo0[0], _bo0[1],
       "\\[ \\begin{aligned} \\text{Change} &= |"+fmtF(N,2)+" - "+fmtF(O,2)+"| = "+fmtF(diff,2)+" \\\\ \\text{Percent change} &= \\frac{"+fmtF(diff,2)+"}{"+fmtF(O,2)+"} \\times 100 = "+fmt(p)+"\\% \\end{aligned} \\] The answer is <b>"+fmt(p)+"% "+(inc?"increase":"decrease")+"</b>.",
-      {mode:1,O:O,N:N});
+      {mode:1, shape:"mode-"+(1),O:O,N:N});
   }
   var ans=N;
   var ds2=u1Pick3(ans,[
@@ -5383,7 +5383,7 @@ E("u6-pk-percent-change", 6, ["1.22"], 2, "gen", function(){
   var opts2=ds2.map(function(d){ return {t:u1Dol(d.v), fb:d.fb}; });
   var _bo1=balOpts({t:u1Dol(ans), fb:"Yes: "+fmt(p)+"% of "+cx.fmtC(O)+" is "+cx.fmtC(diff)+", and the new amount follows from it."}, opts2); return mcq(cx.name+" was "+cx.fmtC(O)+". It then had a percent "+(inc?"increase":"decrease")+" of "+fmt(p)+"%. What is the new amount?", _bo1[0], _bo1[1],
     "\\[ \\begin{aligned} \\text{Change} &= "+fmt(p)+"\\% \\text{ of } "+fmtF(O,2)+" = "+fmtF(diff,2)+" \\\\ \\text{New amount} &= "+fmtF(O,2)+" "+(inc?"+":"-")+" "+fmtF(diff,2)+" = "+fmtF(ans,2)+" \\end{aligned} \\] The answer is <b>"+u1Dol(ans)+"</b>.",
-    {mode:2,O:O,p:p,inc:inc?1:0});
+    {mode:2, shape:"mode-"+(2),O:O,p:p,inc:inc?1:0});
 }, ["Percent change is always measured against the original amount.", "Start by finding the size of the change, then compare it with the original amount."]);
 
 E("u6-pk-percent-change-cr", 6, ["1.22"], 2, "gen", function(){
@@ -6611,7 +6611,7 @@ E("u8-trig-in-trades", 8, ["2.3"], 2, "gen", function () {
             { t: "\\(\\theta = \\tan^{-1}\\left(" + FR(run, rise) + "\\right)\\)", fb: "That flips the ratio, which gives the complement of the angle instead." },
             { t: "\\(\\theta = \\cos^{-1}\\left(" + FR(rise, run) + "\\right)\\)", fb: "Cosine pairs the adjacent side with the hypotenuse, and no hypotenuse is given here." }];
     sol = "Rise and run are the opposite and adjacent sides, so their ratio is a tangent. The worker uses the inverse tangent: \\(\\theta = \\tan^{-1}\\left(" + FR(rise, run) + "\\right) \\approx " + fmt(Math.atan(rise / run) / U8R) + "^\\circ\\). The answer is <b>\\(\\theta = \\tan^{-1}\\left(" + FR(rise, run) + "\\right)\\)</b>.";
-    var q = mcq(prompt, correct, dist, sol, { mode: mode, rise: rise, run: run });
+    var q = mcq(prompt, correct, dist, sol, { mode: mode, shape:"tt-"+(((mode)===1||(mode)===2)?"side":"angle"), rise: rise, run: run });
     q.figure = u8RTFigV(["", "", ""], "?", run + " m", rise + " m", "");
     return q;
   }
@@ -6623,7 +6623,7 @@ E("u8-trig-in-trades", 8, ["2.3"], 2, "gen", function () {
             { t: "\\(h = " + d + " \\div \\tan(" + a + "^\\circ)\\)", fb: "That rearrangement finds a distance from a height, the reverse of this job." },
             { t: "\\(h = " + d + " \\times \\cos(" + a + "^\\circ)\\)", fb: "Cosine pairs the ground distance with a sloped side, not with the vertical height." }];
     sol = "The measured ground distance is adjacent to the angle and the height is opposite, so the surveyor uses tangent: \\(h = " + d + " \\times \\tan(" + a + "^\\circ) = " + fmt(d * u8tan(a)) + "\\) m. The answer is <b>\\(h = " + d + " \\times \\tan(" + a + "^\\circ)\\)</b>.";
-    var q = mcq(prompt, correct, dist, sol, { mode: mode, a: a, d: d });
+    var q = mcq(prompt, correct, dist, sol, { mode: mode, shape:"tt-"+(((mode)===1||(mode)===2)?"side":"angle"), a: a, d: d });
     q.figure = u8ElevFig(a, d + " m", "?");
     return q;
   }
@@ -6635,7 +6635,7 @@ E("u8-trig-in-trades", 8, ["2.3"], 2, "gen", function () {
             { t: "\\(h = " + L + " \\div \\sin(" + a2 + "^\\circ)\\)", fb: "Dividing would make h longer than the panel itself, but a leg cannot exceed the hypotenuse." },
             { t: "\\(h = " + L + " \\times \\tan(" + a2 + "^\\circ)\\)", fb: "Tangent needs the roof distance under the panel, which is not the given length." }];
     sol = "The panel is the hypotenuse and the raised edge is the side opposite the " + a2 + "° angle, so the installer uses sine: \\(h = " + L + " \\times \\sin(" + a2 + "^\\circ) = " + fmt(L * u8sin(a2)) + "\\) m. The answer is <b>\\(h = " + L + " \\times \\sin(" + a2 + "^\\circ)\\)</b>.";
-    var q = mcq(prompt, correct, dist, sol, { mode: mode, a: a2, L: L });
+    var q = mcq(prompt, correct, dist, sol, { mode: mode, shape:"tt-"+(((mode)===1||(mode)===2)?"side":"angle"), a: a2, L: L });
     q.figure = u8RTFigV(["", "", ""], a2 + "°", "", "?", L + " m");
     return q;
   }
@@ -6646,7 +6646,7 @@ E("u8-trig-in-trades", 8, ["2.3"], 2, "gen", function () {
           { t: "\\(\\theta = \\sin^{-1}\\left(" + FR(drop, len) + "\\right)\\)", fb: "Sine would need the sloped pipe length itself, not the horizontal run." },
           { t: "\\(\\theta = " + FR(drop, len) + " \\times 90^\\circ\\)", fb: "A ratio is not a fraction of a right angle. Angles from ratios come from an inverse trig function." }];
   sol = "Drop and run are opposite and adjacent sides, a tangent ratio. The plumber uses the inverse tangent: \\(\\theta = \\tan^{-1}\\left(" + FR(drop, len) + "\\right) \\approx " + fmt(Math.atan(drop / len) / U8R) + "^\\circ\\). The answer is <b>\\(\\theta = \\tan^{-1}\\left(" + FR(drop, len) + "\\right)\\)</b>.";
-  var q = mcq(prompt, correct, dist, sol, { mode: mode, drop: drop, len: len });
+  var q = mcq(prompt, correct, dist, sol, { mode: mode, shape:"tt-"+(((mode)===1||(mode)===2)?"side":"angle"), drop: drop, len: len });
   q.figure = u8RTFigV(["", "", ""], "?", len + " m", drop + " m", "");
   return q;
 }, ["Decide what the worker knows and what the worker needs, as sides of a right triangle.", "Match those two sides to a ratio; an angle answer needs an inverse ratio."]);
@@ -6750,7 +6750,7 @@ E("u8-cr-direct-side", 8, ["2.1"], 2, "gen", function () {
   var q = numq(m.ctx(a, g) + " Give your answer to one decimal place.",
     ans, 0.3,
     "Here " + m.rel + ", so use \\(\\" + m.fn + "\\) and solve for the unknown side. \\[ \\begin{aligned} \\text{unknown} &= " + expr + " \\\\ &= " + fmt(ans) + " \\text{ m} \\end{aligned} \\] The answer is <b>" + fmtF(ans, 1) + " m</b>.",
-    { mode: modes.indexOf(m), a: a, g: g });
+    { mode: modes.indexOf(m), shape:"mode-"+(modes.indexOf(m)), a: a, g: g });
   var mi = modes.indexOf(m);
   if (mi === 2) { q.figure = u8ElevFig(a, g + " m", "?"); }
   else if (mi === 5) { q.figure = u8ElevFig(a, "?", g + " m"); }
@@ -6795,7 +6795,7 @@ E("u8-cr-clinometer-two-readings", 8, ["5.1", "2.4"], 2, "gen", function () {
     var q0 = numq("For a clinometer activity, a student stands " + d + " m from a red maple and reads a " + a + "° angle of elevation to the top. The clinometer is " + fmtF(eye, 1) + " m above the ground. Find the height of the tree, in metres, to one decimal place.",
       ans, 0.3,
       "The clinometer reading gives the height above the instrument first. \\[ \\begin{aligned} h_{\\text{above}} &= " + d + " \\times \\tan(" + a + "^\\circ) = " + fmt(raw) + " \\text{ m} \\\\ \\text{tree} &= " + fmt(raw) + " + " + fmtF(eye, 1) + " = " + fmt(ans) + " \\text{ m} \\end{aligned} \\] The answer is <b>" + fmtF(ans, 1) + " m</b>.",
-      { mode: mode, d: d, a: a, eye: eye });
+      { mode: mode, shape:"mode-"+(mode), d: d, a: a, eye: eye });
     q0.figure = u8ElevFig(a, d + " m", "?");
     return q0;
   }
@@ -6805,7 +6805,7 @@ E("u8-cr-clinometer-two-readings", 8, ["5.1", "2.4"], 2, "gen", function () {
   var q1 = numq("For a clinometer activity, a student cannot reach the base of a tall spruce. From a first spot the angle of elevation to the top is " + aF + "°. The student walks " + s + " m straight toward the tree and reads " + aN + "°. Ignoring the small clinometer height, find the height of the tree, in metres, to one decimal place.",
     h, 0.5,
     "Let h be the tree height and x the distance from the nearer spot to the tree. Both readings form right triangles sharing h. \\[ \\begin{aligned} x &= " + FR("h", "\\tan(" + aN + "^\\circ)") + ", \\quad x + " + s + " = " + FR("h", "\\tan(" + aF + "^\\circ)") + " \\\\ " + s + " &= h\\left(" + FR(1, "\\tan(" + aF + "^\\circ)") + " - " + FR(1, "\\tan(" + aN + "^\\circ)") + "\\right) \\\\ h &= " + FR(s, "\\left(" + FR(1, "\\tan(" + aF + "^\\circ)") + " - " + FR(1, "\\tan(" + aN + "^\\circ)") + "\\right)") + " = " + fmt(h) + " \\text{ m} \\end{aligned} \\] Check: the nearer distance is " + fmt(x) + " m and the farther is " + fmt(xf) + " m, and they differ by " + s + " m. The answer is <b>" + fmtF(h, 1) + " m</b>.",
-    { mode: mode, s: s, aF: aF, aN: aN });
+    { mode: mode, shape:"mode-"+(mode), s: s, aF: aF, aN: aN });
   q1.figure = u8TwoElevFig(aF, aN, s + " m", "?");
   return q1;
 }, ["Each reading makes a right triangle with the top of the tree, and the triangles share the tree height.", "Write the ground distance from each spot using the height, then use the gap between the spots."]);

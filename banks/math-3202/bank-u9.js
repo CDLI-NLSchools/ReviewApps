@@ -381,7 +381,7 @@ E("u9-mixed-wide", 9, ["5.1","5.2","5.3"], 2, "gen", function(){
     var dists=u9mkD(cv,[[a*u9sin(A)/u9sin(B),"That swaps the two angles in the ratio."],[a*u9sin(C)/u9sin(A),"That uses the third angle for the side being found."],[a*u9sin(B)/u9sin(C),"That divides by the sine of the third angle instead of the known pair."]]);
     var q=mcq("In triangle ABC, angle A is \\("+A+"^\\circ\\), angle B is \\("+B+"^\\circ\\) and side \\(a\\) is "+a+" m. What is side \\(b\\), to one decimal place?",
       {t:fmtF(cv,1), fb:"Yes: the sine law with the known pair a and A."}, dists,
-      "Use the sine law. \\[ \\begin{aligned} \\frac{b}{\\sin "+B+"^\\circ} &= \\frac{"+a+"}{\\sin "+A+"^\\circ} \\\\ b &= "+fmtF(cv,1)+" \\end{aligned} \\] The answer is <b>"+fmtF(cv,1)+" m</b>.", {mode:"wide-sine-side", A:A, B:B, a:a});
+      "Use the sine law. \\[ \\begin{aligned} \\frac{b}{\\sin "+B+"^\\circ} &= \\frac{"+a+"}{\\sin "+A+"^\\circ} \\\\ b &= "+fmtF(cv,1)+" \\end{aligned} \\] The answer is <b>"+fmtF(cv,1)+" m</b>.", {mode:"wide-sine-side", shape:"mode-"+("wide-sine-side"), A:A, B:B, a:a});
     q.figure=triSVG(a,b,c,{side:[String(a),"?",""],ang:[""+A+"°",""+B+"°",""],L:["A","B","C"]});
     return q;
   }
@@ -391,7 +391,7 @@ E("u9-mixed-wide", 9, ["5.1","5.2","5.3"], 2, "gen", function(){
     var dists2=u9mkDeg(cv2,[[180-Bv,"That is the supplement; side b is shorter than side a, so angle B is acute here."],[u9deg(Math.asin(Math.min(0.999,b2*u9cos(A2)/a2))),"That uses the cosine of the given angle in the setup."]]);
     var q2=mcq("In triangle ABC, angle A is \\("+A2+"^\\circ\\), side \\(a\\) is "+a2+" m and side \\(b\\) is "+b2+" m. What is angle B, to the nearest degree?",
       {t:String(cv2), fb:"Yes: the sine law with the known pair a and A."}, dists2,
-      "Use the sine law. \\[ \\begin{aligned} \\frac{\\sin B}{"+b2+"} &= \\frac{\\sin "+A2+"^\\circ}{"+a2+"} \\\\ B &= "+cv2+"^\\circ \\end{aligned} \\] The answer is <b>"+cv2+" degrees</b>.", {mode:"wide-sine-angle", A:A2, a:a2, b:b2});
+      "Use the sine law. \\[ \\begin{aligned} \\frac{\\sin B}{"+b2+"} &= \\frac{\\sin "+A2+"^\\circ}{"+a2+"} \\\\ B &= "+cv2+"^\\circ \\end{aligned} \\] The answer is <b>"+cv2+" degrees</b>.", {mode:"wide-sine-angle", shape:"mode-"+("wide-sine-angle"), A:A2, a:a2, b:b2});
     q2.figure=triSVG(a2,b2,c2,{side:[String(a2),String(b2),""],ang:[""+A2+"°","?",""],L:(null)||["A","B","C"],nora:true});
     return q2;
   }
@@ -401,7 +401,7 @@ E("u9-mixed-wide", 9, ["5.1","5.2","5.3"], 2, "gen", function(){
     var dists3=u9mkD(cv3,[[Math.sqrt(b3*b3+c3*c3),"That treats the contained angle as a right angle."],[Math.sqrt(b3*b3+c3*c3+2*b3*c3*u9cos(A3)),"That adds the last term of the cosine law instead of subtracting it."]]);
     var q3=mcq("In triangle ABC, sides \\(b\\) and \\(c\\) are "+b3+" m and "+c3+" m, with angle A, between them, equal to \\("+A3+"^\\circ\\). What is side \\(a\\), to one decimal place?",
       {t:fmtF(cv3,1), fb:"Yes: two sides and the contained angle call for the cosine law."}, dists3,
-      "Use the cosine law. \\[ \\begin{aligned} a^2 &= "+b3+"^2 + "+c3+"^2 - 2("+b3+")("+c3+") \\cos "+A3+"^\\circ \\\\ a &= "+fmtF(cv3,1)+" \\end{aligned} \\] The answer is <b>"+fmtF(cv3,1)+" m</b>.", {mode:"wide-cosine-side", b:b3, c:c3, A:A3});
+      "Use the cosine law. \\[ \\begin{aligned} a^2 &= "+b3+"^2 + "+c3+"^2 - 2("+b3+")("+c3+") \\cos "+A3+"^\\circ \\\\ a &= "+fmtF(cv3,1)+" \\end{aligned} \\] The answer is <b>"+fmtF(cv3,1)+" m</b>.", {mode:"wide-cosine-side", shape:"mode-"+("wide-cosine-side"), b:b3, c:c3, A:A3});
     q3.figure=triSVG(a3,b3,c3,{side:["?",String(b3),String(c3)],ang:[""+A3+"°","",""],L:["A","B","C"]});
     return q3;
   }
@@ -414,7 +414,7 @@ E("u9-mixed-wide", 9, ["5.1","5.2","5.3"], 2, "gen", function(){
     var dists4=u9mkDeg(cv4,[[angs[1],"That is angle B, not the angle opposite side a."],[angs[2],"That is angle C, not the angle opposite side a."],[180-angs[0],"That is the supplement of angle A."]]);
     var q4=mcq("Triangle ABC has sides \\(a = "+fmtF(a4,1)+"\\) m, \\(b = "+fmtF(b4,1)+"\\) m and \\(c = "+c4+"\\) m. What is angle A, to the nearest degree?",
       {t:String(cv4), fb:"Yes: three sides call for the cosine law in angle form."}, dists4,
-      "Use the cosine law in angle form. \\[ \\begin{aligned} \\cos A &= \\frac{"+fmtF(b4,1)+"^2 + "+c4+"^2 - "+fmtF(a4,1)+"^2}{2("+fmtF(b4,1)+")("+c4+")} \\\\ A &= "+cv4+"^\\circ \\end{aligned} \\] The answer is <b>"+cv4+" degrees</b>.", {mode:"wide-cosine-angle", a:a4, b:b4, c:c4});
+      "Use the cosine law in angle form. \\[ \\begin{aligned} \\cos A &= \\frac{"+fmtF(b4,1)+"^2 + "+c4+"^2 - "+fmtF(a4,1)+"^2}{2("+fmtF(b4,1)+")("+c4+")} \\\\ A &= "+cv4+"^\\circ \\end{aligned} \\] The answer is <b>"+cv4+" degrees</b>.", {mode:"wide-cosine-angle", shape:"mode-"+("wide-cosine-angle"), a:a4, b:b4, c:c4});
     q4.figure=triSVG(a4,b4,c4,{side:[fmtF(a4,1),fmtF(b4,1),String(c4)],ang:["?","",""],L:(null)||["A","B","C"],nora:true});
     return q4;
   }
@@ -432,7 +432,7 @@ E("u9-mixed-wide", 9, ["5.1","5.2","5.3"], 2, "gen", function(){
   var q5=mcq("A triangle is to be built with angle A equal to \\("+A5+"^\\circ\\), side \\(b\\) equal to "+b5+" m, and side \\(a\\), opposite angle A, equal to "+fmtF(a5,1)+" m. The height from the far vertex to the base line works out to "+fmtF(hD,1)+" m. How many different triangles fit these givens?",
     {t:correctCount, fb:fbMap[correctCount]}, dists5,
     "Compare side a with the height and with side b. The height is \\("+fmtF(hD,1)+"\\) m and side b is "+b5+" m, while side a is "+fmtF(a5,1)+" m. "+fbMap[correctCount]+" The answer is <b>"+correctCount+"</b>.",
-    {mode:"wide-ambiguous", A:A5, b:b5, a:a5, kase:kase});
+    {mode:"wide-ambiguous", shape:"mode-"+("wide-ambiguous"), A:A5, b:b5, a:a5, kase:kase});
   q5.figure=u9AmbFig(A5, b5, a5, b5*u9sin(A5));
   return q5;
 }, ["Sort the givens first, then pick the law that matches the pattern.", "Look for a known side and opposite angle pair, two sides with the contained angle, or all three sides."]);
@@ -533,7 +533,7 @@ E("u9r-find-side", 9, ["5.3"], 1, "gen", function(){
   var q=mcq("In the right triangle shown, the right angle is at A and angle B is \\("+th+"^\\circ\\). Find the length of the side marked ?, to one decimal place.",
     {t:fmtF(ans,1), fb:"Yes: the setup "+(mode===0?"uses sine with the hypotenuse":mode===1?"uses cosine with the hypotenuse":"uses tangent with the adjacent side")+" and solves to that length."}, dists,
     "Pick the ratio built from the known side and the side being found, for angle B. \\[ \\begin{aligned} "+setup+" \\\\ x &= "+fmtF(ans,1)+" \\end{aligned} \\] The side is <b>"+fmtF(ans,1)+"</b> long.",
-    {mode:"bridge-find-side", th:th, sub:mode});
+    {mode:"bridge-find-side", th:th, sub:mode, shape:"sub-"+(mode)});
   q.figure=triSVG(a,b,c,{side:givenLab,ang:["90°",""+th+"°",""],L:["A","B","C"]});
   return q;
 }, ["For the marked angle, name the known side and the side being found: opposite, adjacent or hypotenuse.", "Choose the ratio that uses exactly those two sides, then solve it."]);
@@ -580,7 +580,7 @@ E("u9r-find-side-workplace", 9, ["5.3"], 2, "gen", function(){
   var q=mcq(story+" Give the answer to one decimal place.",
     {t:fmtF(ans,1), fb:"Yes: the ratio matches the known side and the side being found, and it solves to that value."}, dists,
     "Draw the right triangle in your work and pick the ratio using the known side and the side being found. \\[ \\begin{aligned} "+setup+" \\\\ x &= "+fmtF(ans,1)+" \\end{aligned} \\] The answer is <b>"+fmtF(ans,1)+" m</b>.",
-    {mode:"bridge-workplace", th:th, sub:mode, ctx:ctxNames[ctx]});
+    {mode:"bridge-workplace", th:th, sub:mode, shape:"sub-"+(mode), ctx:ctxNames[ctx]});
   q.figure=triSVG(a,b,c,{side:givenLab,ang:["90°",""+th+"°",""],L:["A","B","C"]});
   return q;
 }, ["Sketch the right triangle and mark the known side and the side being found for the given angle.", "Choose the ratio that uses exactly those two sides, then solve it."]);
@@ -644,7 +644,7 @@ E("u9r-elevation-depression", 9, ["5.3"], 2, "gen", function(){
   var q=mcq(story+" Give the answer to one decimal place.",
     {t:fmtF(ans,1), fb:"Yes: the height and the ground distance are the two legs, so the tangent ratio connects them with the angle."}, dists,
     "The height and the ground distance are the opposite and adjacent legs for the marked angle, so use the tangent ratio. \\[ \\begin{aligned} "+setup+" \\\\ x &= "+fmtF(ans,1)+" \\end{aligned} \\] The answer is <b>"+fmtF(ans,1)+" m</b>.",
-    {mode:"bridge-elevation", th:th, sub:mode});
+    {mode:"bridge-elevation", th:th, sub:mode, shape:"sub-"+(mode)});
   q.figure=triSVG(hyp,h,d,{side:givenLab,ang:["90°",""+th+"°",""],L:["A","B","C"]});
   return q;
 }, ["The height and the ground distance are the two legs of a right triangle. Name them opposite and adjacent for the marked angle.", "The ratio using the two legs is tangent. Set it up with the angle, then solve."]);

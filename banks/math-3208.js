@@ -83,7 +83,7 @@ E("u1-write-operation",1,["1.1"],1,"gen",function(){
   else if(op===2)sol="Subtract the second function, changing the sign of each of its terms: \\[ \\begin{aligned} (f - g)(x) &= ("+f+") - ("+g+") \\\\ &= "+res+" \\end{aligned} \\] So \\((f - g)(x) = \\) <b>"+correct+"</b>.";
   else if(op===3)sol="Multiply term by term, each term of the first function times each term of the second: \\[ \\begin{aligned} (fg)(x) &= ("+f+")("+g+") \\\\ &= "+res+" \\end{aligned} \\] So \\((fg)(x) = \\) <b>"+correct+"</b>.";
   else sol="By definition, the quotient function divides the first function by the second: \\((f/g)(x) = \\) <b>"+correct+"</b>, wherever \\(g(x) \\ne 0\\).";
-  return mcq("Let \\(f(x) = "+f+"\\) and \\(g(x) = "+g+"\\). Write \\("+opName+"\\) as a single simplified expression.",correct,ds,sol,{a1:a1,b1:b1,a2:a2,b2:b2,op:op});
+  return mcq("Let \\(f(x) = "+f+"\\) and \\(g(x) = "+g+"\\). Write \\("+opName+"\\) as a single simplified expression.",correct,ds,sol,{a1:a1,b1:b1,a2:a2,b2:b2,op:op, shape:"op-"+(op)});
 });
 E("u1-evaluate-operation",1,["1.1"],1,"gen",function(){
   var shape=ri(1,3),p=ri(-4,4);
@@ -387,7 +387,7 @@ E("u1-compound-inequality",1,["1.3"],2,"gen",function(){
           u1u2(u1ivl(t1,true,r1,true),u1ivl(r2,true,t2,true))];
       sol="Solve the two conditions separately, then keep only the values that satisfy both. The quadratic factors as "+fq+". It is positive outside its roots \\("+r1+"\\) and \\("+r2+"\\), which handles the left condition \\(0 < "+q+"\\): \\(x < "+r1+"\\) or \\(x > "+r2+"\\). For the right condition, \\("+q+" - "+M+" = \\left("+u1lin(1,-t1)+"\\right)\\left("+u1lin(1,-t2)+"\\right)\\), which is negative between its roots: \\("+t1+" < x < "+t2+"\\). A chain is an AND, so the answer is the overlap of the two sets: <b>"+key+"</b>. Every endpoint is excluded, because both inequalities are strict.";
       prompt="Solve the inequality \\(0 < "+q+" < "+M+"\\). Give the solution set in interval notation.";
-      sig={mode:mode,r1:r1,r2:r2,t1:t1,t2:t2,M:M,L:0,w1:null,w2:null,sub:"",strict:true};
+      sig={mode:mode, shape:"ineq-"+((mode)==="single"?"single":"chain"),r1:r1,r2:r2,t1:t1,t2:t2,M:M,L:0,w1:null,w2:null,sub:"",strict:true};
     }else if(mode==="chainL"){
       var w1=t1+ri(1,d1-1),w2=(r1+r2)-w1,L=(w1-r1)*(w1-r2);
       key=u1u2(u1ivl(t1,false,w1,false),u1ivl(w2,false,t2,false));
@@ -396,7 +396,7 @@ E("u1-compound-inequality",1,["1.3"],2,"gen",function(){
           u1u2(u1ivl(t1,true,w1,true),u1ivl(w2,true,t2,true))];
       sol="Solve the two conditions separately, then keep only the values that satisfy both. For the left condition, \\("+q+" - "+L+" = \\left("+u1lin(1,-w1)+"\\right)\\left("+u1lin(1,-w2)+"\\right)\\), which is positive outside its roots: \\(x < "+w1+"\\) or \\(x > "+w2+"\\). For the right condition, \\("+q+" - "+M+" = \\left("+u1lin(1,-t1)+"\\right)\\left("+u1lin(1,-t2)+"\\right)\\), which is negative between its roots: \\("+t1+" < x < "+t2+"\\). A chain is an AND, so the answer is the overlap: <b>"+key+"</b>. Every endpoint is excluded, because both inequalities are strict.";
       prompt="Solve the inequality \\("+L+" < "+q+" < "+M+"\\). Give the solution set in interval notation.";
-      sig={mode:mode,r1:r1,r2:r2,t1:t1,t2:t2,M:M,L:L,w1:w1,w2:w2,sub:"",strict:true};
+      sig={mode:mode, shape:"ineq-"+((mode)==="single"?"single":"chain"),r1:r1,r2:r2,t1:t1,t2:t2,M:M,L:L,w1:w1,w2:w2,sub:"",strict:true};
     }else{
       var sub=pick(["gtM","ltM","gt0","lt0"]),strict=ri(0,1)===0,sym;
       if(sub==="gtM"||sub==="ltM"){
@@ -410,7 +410,7 @@ E("u1-compound-inequality",1,["1.3"],2,"gen",function(){
         sym=strict?(sub==="gtM"?">":"<"):(sub==="gtM"?"\\geq":"\\leq");
         sol="The expression \\("+q+" - "+M+"\\) factors as \\(\\left("+u1lin(1,-t1)+"\\right)\\left("+u1lin(1,-t2)+"\\right)\\), an upward parabola in disguise: it is negative between its roots \\("+t1+"\\) and \\("+t2+"\\) and positive outside them. So \\("+q+"\\) is "+(sub==="gtM"?"above":"below")+" \\("+M+"\\) "+(sub==="gtM"?"outside that pair of points":"between them")+". The endpoints are "+(strict?"excluded, because the inequality is strict":"included, because the inequality allows equality")+". The solution set is <b>"+key+"</b>.";
         prompt="Solve the inequality \\("+q+" "+sym+" "+M+"\\). Give the solution set in interval notation.";
-        sig={mode:mode,r1:r1,r2:r2,t1:t1,t2:t2,M:M,L:0,w1:null,w2:null,sub:sub,strict:strict};
+        sig={mode:mode, shape:"ineq-"+((mode)==="single"?"single":"chain"),r1:r1,r2:r2,t1:t1,t2:t2,M:M,L:0,w1:null,w2:null,sub:sub,strict:strict};
       }else{
         var rays0=u1u2(u1ivl("-inf",false,r1,!strict),u1ivl(r2,!strict,"inf",false));
         var intv0="\\("+u1ivl(r1,!strict,r2,!strict)+"\\)";
@@ -422,7 +422,7 @@ E("u1-compound-inequality",1,["1.3"],2,"gen",function(){
         sym=strict?(sub==="gt0"?">":"<"):(sub==="gt0"?"\\geq":"\\leq");
         sol="The quadratic factors as "+fq+", an upward parabola with roots \\("+r1+"\\) and \\("+r2+"\\). It is positive outside its roots and negative between them. So \\("+q+" "+sym+" 0\\) holds "+(sub==="gt0"?"outside the roots":"between the roots")+". The endpoints are "+(strict?"excluded, because the inequality is strict":"included, because the inequality allows equality")+". The solution set is <b>"+key+"</b>.";
         prompt="Solve the inequality \\("+q+" "+sym+" 0\\). Give the solution set in interval notation.";
-        sig={mode:mode,r1:r1,r2:r2,t1:t1,t2:t2,M:M,L:0,w1:null,w2:null,sub:sub,strict:strict};
+        sig={mode:mode, shape:"ineq-"+((mode)==="single"?"single":"chain"),r1:r1,r2:r2,t1:t1,t2:t2,M:M,L:0,w1:null,w2:null,sub:sub,strict:strict};
       }
     }
     if(new Set([key].concat(ds)).size===4)cand=mcq(prompt,key,ds,sol,sig);
@@ -432,7 +432,7 @@ E("u1-compound-inequality",1,["1.3"],2,"gen",function(){
     cand=mcq("Solve the inequality \\(0 < x^2 - 1 < 8\\). Give the solution set in interval notation.",
       k2,["\\("+u1ivl(-3,false,3,false)+"\\)",u1u2(u1ivl("-inf",false,-1,false),u1ivl(1,false,"inf",false)),u1u2(u1ivl(-3,true,-1,true),u1ivl(1,true,3,true))],
       "The quadratic \\(x^2 - 1\\) is positive outside its roots \\(-1\\) and \\(1\\), and \\(x^2 - 1 < 8\\) means \\(x^2 < 9\\), that is \\(-3 < x < 3\\). Both conditions at once give <b>"+k2+"</b>.",
-      {mode:"chain0",r1:-1,r2:1,t1:-3,t2:3,M:8,L:0,w1:null,w2:null,sub:"",strict:true});
+      {mode:"chain0", shape:"ineq-"+(("chain0")==="single"?"single":"chain"),r1:-1,r2:1,t1:-3,t2:3,M:8,L:0,w1:null,w2:null,sub:"",strict:true});
   }
   return cand;
 });
@@ -1735,7 +1735,7 @@ E("u3-behaviour-analysis",3,["1.8","1.9"],2,"gen",function(){
       +"So \\(f(x) \\to "+(ls>0?"+\\infty":"-\\infty")+"\\) from the left and \\(f(x) \\to "+(rs>0?"+\\infty":"-\\infty")+"\\) from the right. "
       +"The behaviour near \\(x = "+a+"\\) is <b>"+"\\(f(x) \\to "+(ls>0?"+\\infty":"-\\infty")+"\\) on the left and \\(f(x) \\to "+(rs>0?"+\\infty":"-\\infty")+"\\) on the right</b>.";
   }
-  return mcq(prompt, key, dis, sol, {mode:mode, h:h, s:s, a:a});
+  return mcq(prompt, key, dis, sol, {mode:mode, shape:"mode-"+(mode), h:h, s:s, a:a});
 });
 
 /* ================= authored CR items (Nov 13, 2026) =================
@@ -1823,7 +1823,7 @@ function u3BuildFeat(mode){
       +"The function is \\(f(x) = "+built+"\\). Its numerator is zero at \\(x = "+r+"\\); the other numerator zero, \\(x = "+h+"\\), is the hole, not an intercept. "
       +"The \\(x\\)-intercept is <b>\\("+r+"\\)</b>.";
     fig=u3FeatSVG({va:a, ha:m, hole:{x:h, y:gN/gD, yLabel:givenP}});
-    var q1=textq(stem, [""+r, "x = "+r, "("+r+", 0)"], sol, {mode:mode, a:a, h:h, m:m, r:r, gN:gN, gD:gD});
+    var q1=textq(stem, [""+r, "x = "+r, "("+r+", 0)"], sol, {mode:mode, shape:"mode-"+(mode), a:a, h:h, m:m, r:r, gN:gN, gD:gD});
     q1.figure=fig;
     return q1;
   }
@@ -1835,7 +1835,7 @@ function u3BuildFeat(mode){
     +"The function is \\(f(x) = "+built+"\\). Its numerator is zero at \\(x = "+r+"\\); the other numerator zero, \\(x = "+h+"\\), is the hole, not an intercept. "
     +"The \\(x\\)-intercept is <b>\\("+r+"\\)</b>.";
   fig=u3FeatSVG({va:a, ha:m, point:{x:gX, y:gN/gD, yLabel:givenP}});
-  var q2=textq(stem, [""+r, "x = "+r, "("+r+", 0)"], sol, {mode:mode, a:a, h:h, m:m, r:r, gX:gX, gN:gN, gD:gD});
+  var q2=textq(stem, [""+r, "x = "+r, "("+r+", 0)"], sol, {mode:mode, shape:"mode-"+(mode), a:a, h:h, m:m, r:r, gX:gX, gN:gN, gD:gD});
   q2.figure=fig;
   return q2;
 }
@@ -2281,7 +2281,7 @@ E("u4-definition-point",4,["3.4"],2,"gen",function(){
       if(!parts.length)return "0";var s=parts[0].neg?"-"+parts[0].term:parts[0].term;for(var j=1;j<parts.length;j++)s+=parts[j].neg?" - "+parts[j].term:" + "+parts[j].term;return s;}
     var prompt="Use the limit definition to find \\( f'("+p+") \\) for \\( f(x) = "+P2([a,b,c0])+" \\).";
     var sol="Apply the definition of the derivative at a point and simplify before taking the limit. \\[ \\begin{aligned} f'("+p+") &= \\lim_{x \\to "+p+"} \\frac{f(x) - f("+p+")}{"+xs+"} \\\\ &= \\lim_{x \\to "+p+"} \\frac{"+a+"\\left(x^2 - "+(p*p)+"\\right) "+sgt(b)+" \\left("+xs+"\\right)}{"+xs+"} \\\\ &= \\lim_{x \\to "+p+"} \\left( "+a+"\\left("+xp+"\\right) "+sgt(b)+" \\right) \\\\ &= "+a+"\\left("+(2*p)+"\\right) "+sgt(b)+" = "+ans+" \\end{aligned} \\] The derivative at the point is <b>"+ans+"</b>.";
-    return numq(prompt, ans, 0.011, sol, {mode:"quad"});
+    return numq(prompt, ans, 0.011, sol, {mode:"quad", shape:"mode-"+("quad")});
   }
   var s=pick([2,3,4,5,6,10]), c=ri(-4,9), a0=s*s-c, guard=0;
   while((a0<1||a0>45)&&guard<40){ c=ri(-4,9); a0=s*s-c; guard++; }
@@ -2289,7 +2289,7 @@ E("u4-definition-point",4,["3.4"],2,"gen",function(){
   var ansR=1/(2*s);
   var promptR="Use the limit definition to find \\( f'("+a0+") \\) for \\( f(x) = \\sqrt{"+rad+"} \\).";
   var solR="Apply the \\( h \\) form of the definition and multiply by the conjugate to remove the square roots from the numerator. \\[ \\begin{aligned} f'("+a0+") &= \\lim_{h \\to 0} \\frac{\\sqrt{"+(s*s)+" + h} - "+s+"}{h} \\\\ &= \\lim_{h \\to 0} \\frac{h}{h\\left( \\sqrt{"+(s*s)+" + h} + "+s+" \\right)} \\\\ &= \\frac{1}{"+s+" + "+s+"} = "+fmt(ansR)+" \\end{aligned} \\] The derivative at the point is <b>"+fmt(ansR)+"</b>.";
-  return numq(promptR, ansR, 0.011, solR, {mode:"root"});
+  return numq(promptR, ansR, 0.011, solR, {mode:"root", shape:"mode-"+("root")});
 });
 
 E("u4-first-principles",4,["3.6"],2,"gen",function(){
@@ -2380,13 +2380,13 @@ E("u4-product-quotient",4,["3.13","3.14"],2,"gen",function(){
     var a=ri(1,4), b=ri(-6,6), c=ri(1,4), d=ri(-6,6);
     var prompt="Find \\( f'(x) \\) for \\( f(x) = \\left( "+L(a,b)+" \\right) \\left( "+P([c,0,d])+" \\right) \\).";
     var sol="Use the product rule: \\( (uv)' = u'v + uv' \\). Here the derivative of the first factor is \\( "+a+" \\) and the derivative of the second is \\( "+(2*c)+"x \\). \\[ \\begin{aligned} f'(x) &= "+a+" \\left( "+P([c,0,d])+" \\right) + \\left( "+L(a,b)+" \\right) \\left( "+(2*c)+"x \\right) \\\\ &= "+P([3*a*c,2*b*c,a*d])+" \\end{aligned} \\] The derivative is <b>\\( f'(x) = "+P([3*a*c,2*b*c,a*d])+" \\)</b>.";
-    return mcq(prompt, "\\( "+P([3*a*c,2*b*c,a*d])+" \\)", ["\\( "+P([2*a*c,0])+" \\)","\\( "+P([2*a*c,2*b*c,0])+" \\)","\\( "+P([a*c,0,a*d])+" \\)"], sol, {mode:"prodA"});
+    return mcq(prompt, "\\( "+P([3*a*c,2*b*c,a*d])+" \\)", ["\\( "+P([2*a*c,0])+" \\)","\\( "+P([2*a*c,2*b*c,0])+" \\)","\\( "+P([a*c,0,a*d])+" \\)"], sol, {mode:"prodA", shape:"pq-"+((("prodA")==="prodA"||("prodA")==="prodB")?"product":("prodA"))});
   }
   if(mode===1){
     var a=ri(1,4), b=ri(-6,6), c=ri(1,4), d=ri(-6,6);
     var prompt="Find \\( f'(x) \\) for \\( f(x) = \\left( "+P([a,0,b])+" \\right) \\left( "+L(c,d)+" \\right) \\).";
     var sol="Use the product rule: \\( (uv)' = u'v + uv' \\). Here the derivative of the first factor is \\( "+(2*a)+"x \\) and the derivative of the second is \\( "+c+" \\). \\[ \\begin{aligned} f'(x) &= "+(2*a)+"x \\left( "+L(c,d)+" \\right) + \\left( "+P([a,0,b])+" \\right) \\left( "+c+" \\right) \\\\ &= "+P([3*a*c,2*a*d,b*c])+" \\end{aligned} \\] The derivative is <b>\\( f'(x) = "+P([3*a*c,2*a*d,b*c])+" \\)</b>.";
-    return mcq(prompt, "\\( "+P([3*a*c,2*a*d,b*c])+" \\)", ["\\( "+P([2*a*c,0])+" \\)","\\( "+P([a*c,0,b*c])+" \\)","\\( "+P([2*a*c,2*a*d,0])+" \\)"], sol, {mode:"prodB"});
+    return mcq(prompt, "\\( "+P([3*a*c,2*a*d,b*c])+" \\)", ["\\( "+P([2*a*c,0])+" \\)","\\( "+P([a*c,0,b*c])+" \\)","\\( "+P([2*a*c,2*a*d,0])+" \\)"], sol, {mode:"prodB", shape:"pq-"+((("prodB")==="prodA"||("prodB")==="prodB")?"product":("prodB"))});
   }
   if(mode===2){
     var a=ri(1,5), b=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]), c=ri(1,5), d=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]), guard=0;
@@ -2397,7 +2397,7 @@ E("u4-product-quotient",4,["3.13","3.14"],2,"gen",function(){
       both=" This can also be written as \\( f'(x) = \\frac{"+(num/h)+"}{"+(k===1?"":k)+"("+L(c/g,d/g)+")^2} \\), and either form is acceptable as a final answer.";}
     var prompt="Find \\( f'(x) \\) for \\( f(x) = \\frac{"+L(a,b)+"}{"+L(c,d)+"} \\).";
     var sol="Use the quotient rule: the derivative of the top times the bottom, minus the top times the derivative of the bottom, over the bottom squared. \\[ \\begin{aligned} f'(x) &= \\frac{"+a+" \\left( "+L(c,d)+" \\right) - "+c+" \\left( "+L(a,b)+" \\right)}{"+den+"} \\\\ &= \\frac{"+num+"}{"+den+"} \\end{aligned} \\] The derivative is <b>\\( f'(x) = \\frac{"+num+"}{"+den+"} \\)</b>."+both;
-    return mcq(prompt, "\\( \\frac{"+num+"}{"+den+"} \\)", ["\\( \\frac{"+(-num)+"}{"+den+"} \\)","\\( \\frac{"+(a*d+b*c)+"}{"+den+"} \\)","\\( \\frac{"+a+"}{"+c+"} \\)"], sol, {mode:"quot"});
+    return mcq(prompt, "\\( \\frac{"+num+"}{"+den+"} \\)", ["\\( \\frac{"+(-num)+"}{"+den+"} \\)","\\( \\frac{"+(a*d+b*c)+"}{"+den+"} \\)","\\( \\frac{"+a+"}{"+c+"} \\)"], sol, {mode:"quot", shape:"pq-"+((("quot")==="prodA"||("quot")==="prodB")?"product":("quot"))});
   }
   var prompt="The product rule is derived from the definition \\( (fg)'(x) = \\lim_{h \\to 0} \\frac{f(x + h)g(x + h) - f(x)g(x)}{h} \\). Which step makes the derivation work?";
   var sol="The numerator involves both functions at once. Adding and subtracting the mixed term \\( f(x + h)g(x) \\) splits it into two pieces: \\( g(x) \\) times the difference quotient of \\( f \\), plus \\( f(x + h) \\) times the difference quotient of \\( g \\). Taking the limit then gives \\( (fg)' = f'g + fg' \\). The key step is <b>adding and subtracting \\( f(x + h)g(x) \\) in the numerator and regrouping into two difference quotients</b>.";
@@ -2406,7 +2406,7 @@ E("u4-product-quotient",4,["3.13","3.14"],2,"gen",function(){
     ["Replace \\( g(x + h) \\) by \\( g(x) \\) in the numerator, since \\( h \\) is close to 0 anyway",
      "Factor \\( h \\) out of the numerator, then cancel it with the \\( h \\) in the denominator",
      "Set \\( h = 0 \\) in the numerator first, then divide the result by the remaining denominator"],
-    sol, {mode:"proof"});
+    sol, {mode:"proof", shape:"pq-"+((("proof")==="prodA"||("proof")==="prodB")?"product":("proof"))});
 });
 
 E("u4-higher-derivatives",4,["3.15"],2,"gen",function(){
@@ -2505,7 +2505,7 @@ E("u4-tangent-normal",4,["3.5","3.19"],2,"gen",function(){
     var sol="Differentiate the relation implicitly: \\( 2x + 2y \\frac{dy}{dx} = 0 \\), so \\( \\frac{dy}{dx} = -\\frac{x}{y} \\). At \\( ("+x0+", "+y0+") \\) the slope is \\( -\\frac{"+x0+"}{"+y0+"} \\). Using this slope with the point gives \\[ \\begin{aligned} y - ("+y0+") &= -\\frac{"+x0+"}{"+y0+"} \\left( x - ("+x0+") \\right) \\\\ "+tv(x0,y0,r*r)+" \\end{aligned} \\] "
       +(g>1?"Dividing through by \\( "+g+" \\) puts the equation in lowest terms, which is how a line equation is usually left. The tangent line is <b>\\( "+red(x0,y0,r*r)+" \\)</b>. The unreduced equation \\( "+tv(x0,y0,r*r)+" \\) names the same line."
            :"The tangent line is <b>\\( "+red(x0,y0,r*r)+" \\)</b>.");
-    return mcq(prompt, "\\( "+red(x0,y0,r*r)+" \\)", ["\\( "+red(y0,x0,r*r)+" \\)","\\( "+red(x0,-y0,r*r)+" \\)","\\( "+red(x0,y0,r)+" \\)"], sol, {mode:"implicit"});
+    return mcq(prompt, "\\( "+red(x0,y0,r*r)+" \\)", ["\\( "+red(y0,x0,r*r)+" \\)","\\( "+red(x0,-y0,r*r)+" \\)","\\( "+red(x0,y0,r)+" \\)"], sol, {mode:"implicit", shape:"mode-"+("implicit")});
   }
   var askNormal = Math.random()<0.45, ok=false, tries=0, m, x0, a, b, c, y0, ti, ni, nnum, nden, correct, cands;
   while(!ok&&tries<80){ tries++;
@@ -2530,7 +2530,7 @@ E("u4-tangent-normal",4,["3.5","3.19"],2,"gen",function(){
   } else {
     sol="The point on the graph is \\( ("+x0+", "+y0+") \\) and \\( f'(x) = "+P([2*a,b])+" \\) gives the slope \\( f'("+x0+") = "+m+" \\). A line with this slope through \\( ("+x0+", "+y0+") \\) has equation \\( y = "+m+"x + "+ti+" \\) after rearranging. The tangent line is <b>"+correct+"</b>.";
   }
-  return mcq(prompt, correct, dists.slice(0,3), sol, {mode:askNormal?"normal":"tangent"});
+  return mcq(prompt, correct, dists.slice(0,3), sol, {mode:askNormal?"normal":"tangent", shape:"mode-"+(askNormal?"normal":"tangent")});
 });
 
 E("u4-motion",4,["3.17"],2,"gen",function(){
@@ -2542,7 +2542,7 @@ E("u4-motion",4,["3.17"],2,"gen",function(){
     var pr=pick(pairs), r1=pr[0], r2=pr[1], S=r1+r2, Pp=r1*r2;
     var prompt="A particle moves along a straight line with position \\( s(t) = "+P([1,-3*S/2,3*Pp,0])+" \\) metres after \\( t \\) seconds. The particle is momentarily at rest at two times with \\( t > 0 \\). Find the later of these two times, in seconds.";
     var sol="Velocity is the derivative of position. \\[ \\begin{aligned} v(t) = s'(t) &= "+P([3,-3*S,3*Pp])+" \\\\ &= 3 \\left( t - "+r1+" \\right) \\left( t - "+r2+" \\right) \\end{aligned} \\] The particle is at rest when \\( v(t) = 0 \\), at \\( t = "+r1+" \\) and \\( t = "+r2+" \\). The later time is <b>"+r2+" seconds</b>.";
-    return numq(prompt, r2, 0.011, sol, {mode:"rest"});
+    return numq(prompt, r2, 0.011, sol, {mode:"rest", shape:"mode-"+("rest")});
   }
   var a3=pick([-2,-1,1,2,3]), b2=ri(-6,6), c1=ri(-9,9), d0=ri(0,20), t0=ri(1,5);
   var v=P([3*a3,2*b2,c1]), acc=P([6*a3,2*b2]);
@@ -2550,12 +2550,12 @@ E("u4-motion",4,["3.17"],2,"gen",function(){
     var ansV=3*a3*t0*t0+2*b2*t0+c1;
     var prompt="A particle moves along a straight line with position \\( s(t) = "+P([a3,b2,c1,d0])+" \\) metres after \\( t \\) seconds. Find its velocity, in metres per second, at \\( t = "+t0+" \\).";
     var sol="Velocity is the derivative of position. \\[ \\begin{aligned} v(t) = s'(t) &= "+v+" \\\\ v("+t0+") &= "+ansV+" \\end{aligned} \\] The velocity is <b>"+ansV+" metres per second</b>.";
-    return numq(prompt, ansV, 0.011, sol, {mode:"vel"});
+    return numq(prompt, ansV, 0.011, sol, {mode:"vel", shape:"mode-"+("vel")});
   }
   var ansA=6*a3*t0+2*b2;
   var prompt="A particle moves along a straight line with position \\( s(t) = "+P([a3,b2,c1,d0])+" \\) metres after \\( t \\) seconds. Find its acceleration, in metres per second squared, at \\( t = "+t0+" \\).";
   var sol="Acceleration is the derivative of velocity, the second derivative of position. \\[ \\begin{aligned} v(t) &= "+v+" \\\\ a(t) &= "+acc+" \\\\ a("+t0+") &= "+ansA+" \\end{aligned} \\] The acceleration is <b>"+ansA+" metres per second squared</b>.";
-  return numq(prompt, ansA, 0.011, sol, {mode:"acc"});
+  return numq(prompt, ansA, 0.011, sol, {mode:"acc", shape:"mode-"+("acc")});
 });
 
 E("u4-differentiability-why",4,["3.8","3.9"],1,"var",varset([
@@ -2645,7 +2645,7 @@ E("u4-implicit",4,["3.18"],2,"gen",function(){
     var tr=pick(triples), x0=pick([-1,1])*tr[0], y0=pick([-1,1])*tr[1], r=tr[2], ans=-x0/y0;
     var prompt="For the circle \\( x^2 + y^2 = "+(r*r)+" \\), find \\( \\frac{dy}{dx} \\) at the point \\( ("+x0+", "+y0+") \\).";
     var sol="Differentiate both sides with respect to \\( x \\), treating \\( y \\) as a function of \\( x \\). \\[ \\begin{aligned} 2x + 2y \\frac{dy}{dx} &= 0 \\\\ \\frac{dy}{dx} &= -\\frac{x}{y} \\\\ &= \\frac{"+(-x0)+"}{"+y0+"} = "+fmt(ans)+" \\end{aligned} \\] At the point, <b>\\( \\frac{dy}{dx} = "+fmt(ans)+" \\)</b>.";
-    return numq(prompt, ans, 0.011, sol, {mode:"circle"});
+    return numq(prompt, ans, 0.011, sol, {mode:"circle", shape:"imp-"+(("circle")==="expr"?"expression":"atpoint")});
   }
   if(mode===1){
     var x0=ri(-4,4), y0=ri(-4,4), guard=0;
@@ -2653,12 +2653,12 @@ E("u4-implicit",4,["3.18"],2,"gen",function(){
     var K=x0*x0+x0*y0+y0*y0, ans=-(2*x0+y0)/(x0+2*y0);
     var prompt="For the curve \\( x^2 + xy + y^2 = "+K+" \\), find \\( \\frac{dy}{dx} \\) at the point \\( ("+x0+", "+y0+") \\).";
     var sol="Differentiate term by term, using the product rule on the \\( xy \\) term and the chain rule on terms in \\( y \\). \\[ \\begin{aligned} 2x + y + x \\frac{dy}{dx} + 2y \\frac{dy}{dx} &= 0 \\\\ \\frac{dy}{dx} \\left( x + 2y \\right) &= - \\left( 2x + y \\right) \\\\ \\frac{dy}{dx} &= -\\frac{2x + y}{x + 2y} \\\\ &= -\\frac{"+(2*x0+y0)+"}{"+(x0+2*y0)+"} = "+fmt(ans)+" \\end{aligned} \\] At the point, <b>\\( \\frac{dy}{dx} = "+fmt(ans)+" \\)</b>.";
-    return numq(prompt, ans, 0.011, sol, {mode:"curve"});
+    return numq(prompt, ans, 0.011, sol, {mode:"curve", shape:"imp-"+(("curve")==="expr"?"expression":"atpoint")});
   }
   var a=pick([2,3,4,5,9]), K=ri(10,60);
   var prompt="Find \\( \\frac{dy}{dx} \\) for the relation \\( x^2 + "+a+"y^2 = "+K+" \\).";
   var sol="Differentiate both sides with respect to \\( x \\), applying the chain rule to the term in \\( y \\), then solve for \\( \\frac{dy}{dx} \\). \\[ \\begin{aligned} 2x + "+(2*a)+"y \\frac{dy}{dx} &= 0 \\\\ \\frac{dy}{dx} &= \\frac{-2x}{"+(2*a)+"y} = \\frac{-x}{"+a+"y} \\end{aligned} \\] The derivative is <b>\\( \\frac{dy}{dx} = \\frac{-x}{"+a+"y} \\)</b>.";
-  return mcq(prompt, "\\( \\frac{-x}{"+a+"y} \\)", ["\\( \\frac{x}{"+a+"y} \\)","\\( \\frac{-"+a+"y}{x} \\)","\\( \\frac{-x}{y} \\)"], sol, {mode:"expr"});
+  return mcq(prompt, "\\( \\frac{-x}{"+a+"y} \\)", ["\\( \\frac{x}{"+a+"y} \\)","\\( \\frac{-"+a+"y}{x} \\)","\\( \\frac{-x}{y} \\)"], sol, {mode:"expr", shape:"imp-"+(("expr")==="expr"?"expression":"atpoint")});
 });
 
 // Level 3 audit Nov 29, 2026: retagged 3 to 2. Indicator 3.20 names the performance (second derivative by implicit differentiation); a longer chain, but the taught one.
@@ -2923,7 +2923,7 @@ E("u4-tangent-point-slope",4,["3.5"],2,"gen",function(){
   return numq("Find the \\(y\\)-intercept of the "+lineType+" to the graph of \\(f(x) = "+P(a,b,c,d)+"\\) at \\(x = "+x0+"\\).",
     ans,0.011,
     "First find the point on the curve: \\(f("+x0+") = "+y0+"\\), giving \\(("+x0+", "+y0+")\\). Differentiate to find the tangent slope:\\[f'(x) = "+(3*a)+"x^2"+(2*b>=0?" + "+(2*b):" - "+Math.abs(2*b))+"x"+(c>=0?" + "+c:" - "+Math.abs(c))+",\\quad f'("+x0+") = "+m+".\\]"+(isNormal?"The normal slope is the negative reciprocal, \\(m_{\\perp} = "+mStr+"\\). ":"")+"Using point-slope form \\(y - ("+y0+") = "+mStr+"(x - ("+x0+"))\\) and setting \\(x = 0\\) gives \\(y = "+y0+" - ("+mLine+")("+x0+") = "+ans+"\\). The \\(y\\)-intercept is <b>\\("+ans+"\\)</b>.",
-    {a:a,b:b,c:c,d:d,x0:x0,isNormal:isNormal});
+    {a:a,b:b,c:c,d:d,x0:x0,isNormal:isNormal, shape:"line-"+((isNormal)?"normal":"tangent")});
 });
 
 E("u4-first-principles-setup",4,["3.6"],2,"gen",function(){
@@ -3559,14 +3559,14 @@ E("u5-poly-features",5,["3.24"],1,"gen",function(){
     var d2="\\( x = "+p+" \\) and \\( x = "+q+" \\) only";
     var d3="\\( x = "+chosen[1][0]+" \\), \\( x = "+chosen[1][1]+" \\), and \\( x = "+chosen[1][2]+" \\)";
     var sol="A factor \\( (x - r) \\) makes the function zero at \\( x = r \\), and a factor \\( (x + r) \\) makes it zero at \\( x = -r \\). Reading the three factors gives zeros at \\( "+p+" \\), \\( "+q+" \\), and \\( "+w+" \\). The \\( x \\)-intercepts are <b>"+key+"</b>.";
-    return mcq(prompt, key, [d1,d2,d3], sol, {mode:"zeros"});
+    return mcq(prompt, key, [d1,d2,d3], sol, {mode:"zeros", shape:"pf-"+(("zeros")==="zeros"?"zeros":"yint")});
   }
   if(mode===1){
     var roots=[]; while(roots.length<3){ var r=ri(-6,6); if(roots.indexOf(r)<0) roots.push(r); }
     var p=roots[0], q=roots[1], w=roots[2], ans=-p*q*w;
     var prompt="What is the \\( y \\)-intercept of the graph of \\( f(x) = "+fac(p)+fac(q)+fac(w)+" \\)?";
     var sol="The \\( y \\)-intercept is the value at \\( x = 0 \\): each factor contributes its constant term. \\[ \\begin{aligned} f(0) &= ("+(-p)+")("+(-q)+")("+(-w)+") \\\\ &= "+ans+" \\end{aligned} \\] The \\( y \\)-intercept is <b>"+ans+"</b>.";
-    return numq(prompt, ans, 0.011, sol, {mode:"yint3"});
+    return numq(prompt, ans, 0.011, sol, {mode:"yint3", shape:"pf-"+(("yint3")==="zeros"?"zeros":"yint")});
   }
   var a=pick([1,2,3]), p2=pick([-5,-4,-3,-2,-1,1,2,3,4,5]), q2=pick([-5,-4,-3,-2,-1,1,2,3,4,5]);
   while(q2===p2) q2=pick([-5,-4,-3,-2,-1,1,2,3,4,5]);
@@ -3574,7 +3574,7 @@ E("u5-poly-features",5,["3.24"],1,"gen",function(){
   var prompt="What is the \\( y \\)-intercept of the graph of \\( f(x) = "+lead+fac(p2)+fac(q2)+" \\)?";
   var ans=a*p2*q2;
   var sol="The \\( y \\)-intercept is the value at \\( x = 0 \\): each factor contributes its constant term. \\[ \\begin{aligned} f(0) &= "+a+"("+(-p2)+")("+(-q2)+") \\\\ &= "+ans+" \\end{aligned} \\] The \\( y \\)-intercept is <b>"+ans+"</b>.";
-  return numq(prompt, ans, 0.011, sol, {mode:"yint2"});
+  return numq(prompt, ans, 0.011, sol, {mode:"yint2", shape:"pf-"+(("yint2")==="zeros"?"zeros":"yint")});
 });
 
 E("u5-concavity-meaning",5,["3.22"],1,"var",varset([
@@ -3615,16 +3615,16 @@ E("u5-rat-features",5,["3.28"],1,"gen",function(){
   if(mode===0){
     var prompt="The vertical asymptote of the graph of \\( f(x) = "+fstr+" \\) is the line \\( x = k \\). What is \\( k \\)?";
     var sol="The function is undefined where its denominator is zero, at \\( x = "+h+" \\), and the numerator is not zero there, so the graph shoots off to infinity on at least one side. The vertical asymptote is <b>\\( x = "+h+" \\)</b>.";
-    return numq(prompt, h, 0.011, sol, {mode:"va"});
+    return numq(prompt, h, 0.011, sol, {mode:"va", shape:"mode-"+("va")});
   }
   if(mode===1){
     var prompt="The horizontal asymptote of the graph of \\( f(x) = "+fstr+" \\) is the line \\( y = k \\). What is \\( k \\)?";
     var sol="The numerator and denominator have the same degree, so the horizontal asymptote is the ratio of the leading coefficients, \\( y = \\frac{"+a+"}{1} = "+a+" \\). The horizontal asymptote is <b>\\( y = "+a+" \\)</b>.";
-    return numq(prompt, a, 0.011, sol, {mode:"ha"});
+    return numq(prompt, a, 0.011, sol, {mode:"ha", shape:"mode-"+("ha")});
   }
   var prompt="What is the \\( x \\)-intercept of the graph of \\( f(x) = "+fstr+" \\)?";
   var sol="The \\( x \\)-intercept is where the numerator is zero: \\( "+numStr+" = 0 \\) gives \\( x = "+x0+" \\), and this value does not make the denominator zero. The \\( x \\)-intercept is <b>"+x0+"</b>.";
-  return numq(prompt, x0, 0.011, sol, {mode:"xint"});
+  return numq(prompt, x0, 0.011, sol, {mode:"xint", shape:"mode-"+("xint")});
 });
 
 E("u5-poly-critical",5,["3.21"],2,"gen",function(){
@@ -3639,16 +3639,16 @@ E("u5-poly-critical",5,["3.21"],2,"gen",function(){
     var key="\\( x = "+r1+" \\) and \\( x = "+r2+" \\)";
     var prompt="Find the critical numbers of \\( f(x) = "+fstr+" \\).";
     var sol="Differentiate and factor. \\[ \\begin{aligned} f'(x) &= 3x^2 "+( -3*s>=0?"+ ":"- ")+Math.abs(3*s)+"x "+(3*d>=0?"+ ":"- ")+Math.abs(3*d)+" \\\\ &= 3(x - ("+r1+"))(x - ("+r2+")) \\end{aligned} \\] The derivative is zero at \\( x = "+r1+" \\) and at \\( x = "+r2+" \\), and it exists everywhere. The critical numbers are <b>"+key+"</b>.";
-    return mcq(prompt, key, ["\\( x = "+r1+" \\) only","\\( x = "+r2+" \\) only","\\( x = "+(-r1)+" \\) and \\( x = "+(-r2)+" \\)"], sol, {mode:"crit"});
+    return mcq(prompt, key, ["\\( x = "+r1+" \\) only","\\( x = "+r2+" \\) only","\\( x = "+(-r1)+" \\) and \\( x = "+(-r2)+" \\)"], sol, {mode:"crit", shape:"pc-"+(("crit")==="crit"?"critical":"extremum")});
   }
   if(mode===1){
     var prompt="For \\( f(x) = "+fstr+" \\), at what value of \\( x \\) does \\( f \\) have a local maximum?";
     var sol="The derivative factors as \\( f'(x) = 3(x - ("+r1+"))(x - ("+r2+")) \\). Its sign is positive before \\( "+r1+" \\), negative between \\( "+r1+" \\) and \\( "+r2+" \\), and positive after \\( "+r2+" \\). So \\( f \\) rises, then falls, then rises: the change from increasing to decreasing happens at \\( x = "+r1+" \\). The local maximum occurs at <b>\\( x = "+r1+" \\)</b>.";
-    return numq(prompt, r1, 0.011, sol, {mode:"max"});
+    return numq(prompt, r1, 0.011, sol, {mode:"max", shape:"pc-"+(("max")==="crit"?"critical":"extremum")});
   }
   var prompt="For \\( f(x) = "+fstr+" \\), at what value of \\( x \\) does \\( f \\) have a local minimum?";
   var sol="The derivative factors as \\( f'(x) = 3(x - ("+r1+"))(x - ("+r2+")) \\). Its sign is positive before \\( "+r1+" \\), negative between \\( "+r1+" \\) and \\( "+r2+" \\), and positive after \\( "+r2+" \\). So \\( f \\) falls, then rises, starting at \\( x = "+r2+" \\): the change from decreasing to increasing happens there. The local minimum occurs at <b>\\( x = "+r2+" \\)</b>.";
-  return numq(prompt, r2, 0.011, sol, {mode:"min"});
+  return numq(prompt, r2, 0.011, sol, {mode:"min", shape:"pc-"+(("min")==="crit"?"critical":"extremum")});
 });
 
 E("u5-poly-intervals",5,["3.21"],2,"gen",function(){
@@ -3680,18 +3680,18 @@ E("u5-poly-second",5,["3.22"],2,"gen",function(){
   if(mode===0){
     var prompt="Find the \\( x \\)-coordinate of the point of inflection of \\( f(x) = "+fstr+" \\).";
     var sol="Differentiate twice. \\[ \\begin{aligned} f'(x) &= "+P([3,6*m,b])+" \\\\ f''(x) &= 6x "+(6*m>=0?"+ ":"- ")+Math.abs(6*m)+" \\end{aligned} \\] Setting \\( f''(x) = 0 \\) gives \\( x = "+infl+" \\), and \\( f'' \\) changes sign there, so the concavity reverses. The point of inflection has \\( x \\)-coordinate <b>"+infl+"</b>.";
-    return numq(prompt, infl, 0.011, sol, {mode:"inflx"});
+    return numq(prompt, infl, 0.011, sol, {mode:"inflx", shape:"ps-"+(("inflx")==="up"?"concavity":"inflection")});
   }
   if(mode===1){
     var key="\\( ("+infl+", \\infty) \\)";
     var prompt="On which interval is \\( f(x) = "+fstr+" \\) concave up?";
     var sol="The second derivative is \\( f''(x) = 6x "+(6*m>=0?"+ ":"- ")+Math.abs(6*m)+" = 6(x - ("+infl+")) \\), which is positive when \\( x > "+infl+" \\). The graph is concave up where the second derivative is positive. The function is concave up on <b>"+key+"</b>.";
-    return mcq(prompt, key, ["\\( (-\\infty, "+infl+") \\)","\\( (-\\infty, \\infty) \\)","\\( ("+(infl-2)+", "+(infl+2)+") \\)"], sol, {mode:"up"});
+    return mcq(prompt, key, ["\\( (-\\infty, "+infl+") \\)","\\( (-\\infty, \\infty) \\)","\\( ("+(infl-2)+", "+(infl+2)+") \\)"], sol, {mode:"up", shape:"ps-"+(("up")==="up"?"concavity":"inflection")});
   }
   var yv=2*m*m*m-b*m+c;
   var prompt="Find the \\( y \\)-coordinate of the point of inflection of \\( f(x) = "+fstr+" \\).";
   var sol="The second derivative \\( f''(x) = 6x "+(6*m>=0?"+ ":"- ")+Math.abs(6*m)+" \\) is zero at \\( x = "+infl+" \\), and it changes sign there, so the inflection point sits above \\( x = "+infl+" \\). \\[ \\begin{aligned} f("+infl+") &= "+yv+" \\end{aligned} \\] The point of inflection has \\( y \\)-coordinate <b>"+yv+"</b>.";
-  return numq(prompt, yv, 0.011, sol, {mode:"infly"});
+  return numq(prompt, yv, 0.011, sol, {mode:"infly", shape:"ps-"+(("infly")==="up"?"concavity":"inflection")});
 });
 
 // Level 3 audit Nov 29, 2026: retagged 3 to 2. With f' and f'' handed over in factored form, each option is settled by the taught readings (roots and leading sign, f'' root); indicators 3.21 and 3.22 name those identifications.
@@ -3723,12 +3723,12 @@ E("u5-rat-critical",5,["3.25"],2,"gen",function(){
       var key="\\( x = "+h+" \\) and \\( x = "+(h+2)+" \\)";
       var prompt="Find the critical numbers of \\( f(x) = "+fstr+" \\).";
       var sol="Substitute \\( u = x - ("+h+") \\) to see the shape, or differentiate directly: \\( f'(x) = \\frac{(x - ("+h+"))(x - ("+(h+2)+"))}{("+denS+")^2} \\). The numerator is zero at \\( x = "+h+" \\) and \\( x = "+(h+2)+" \\), and the derivative exists at both points since the denominator only fails at \\( x = "+(h+1)+" \\). The critical numbers are <b>"+key+"</b>.";
-      return mcq(prompt, key, ["\\( x = "+h+" \\) only","\\( x = "+(h+2)+" \\) only","\\( x = "+(h+1)+" \\) and \\( x = "+(h+2)+" \\)"], sol, {mode:"critA"});
+      return mcq(prompt, key, ["\\( x = "+h+" \\) only","\\( x = "+(h+2)+" \\) only","\\( x = "+(h+1)+" \\) and \\( x = "+(h+2)+" \\)"], sol, {mode:"critA", shape:"rc-"+(/^crit/.test(("critA"))?"critical":(/^class/.test(("critA"))?"classify":"value"))});
     }
     var key2="a local maximum at \\( x = "+h+" \\) and a local minimum at \\( x = "+(h+2)+" \\)";
     var prompt="For \\( f(x) = "+fstr+" \\), which statement about its extrema is correct?";
     var sol="The derivative \\( f'(x) = \\frac{(x - ("+h+"))(x - ("+(h+2)+"))}{("+denS+")^2} \\) has the sign of its numerator away from the asymptote \\( x = "+(h+1)+" \\): positive before \\( "+h+" \\), negative from \\( "+h+" \\) to \\( "+(h+2)+" \\) on both sides of the asymptote, and positive after \\( "+(h+2)+" \\). So \\( f \\) switches from increasing to decreasing at \\( x = "+h+" \\) and back at \\( x = "+(h+2)+" \\). The function has <b>"+key2+"</b>.";
-    return mcq(prompt, key2, ["a local minimum at \\( x = "+h+" \\) and a local maximum at \\( x = "+(h+2)+" \\)","a local maximum at \\( x = "+(h+1)+" \\) and a local minimum at \\( x = "+(h+2)+" \\)","a local maximum at \\( x = "+h+" \\) and a local minimum at \\( x = "+(h+1)+" \\)"], sol, {mode:"classA"});
+    return mcq(prompt, key2, ["a local minimum at \\( x = "+h+" \\) and a local maximum at \\( x = "+(h+2)+" \\)","a local maximum at \\( x = "+(h+1)+" \\) and a local minimum at \\( x = "+(h+2)+" \\)","a local maximum at \\( x = "+h+" \\) and a local minimum at \\( x = "+(h+1)+" \\)"], sol, {mode:"classA", shape:"rc-"+(/^crit/.test(("classA"))?"critical":(/^class/.test(("classA"))?"classify":"value"))});
   }
   if(fam<0.7){
   var k=pick([4,9,16,25,36]), r=Math.sqrt(k);
@@ -3738,16 +3738,16 @@ E("u5-rat-critical",5,["3.25"],2,"gen",function(){
     var key="\\( x = "+(-r)+" \\) and \\( x = "+r+" \\)";
     var prompt="Find the critical numbers of \\( f(x) = "+fstr+" \\).";
     var sol="Write \\( f(x) = x + \\frac{"+k+"}{x} \\), so \\( f'(x) = 1 - \\frac{"+k+"}{x^2} = \\frac{x^2 - "+k+"}{x^2} \\). The numerator is zero at \\( x = \\pm "+r+" \\), and the derivative exists at both points since the denominator only fails at \\( x = 0 \\). The critical numbers are <b>"+key+"</b>.";
-    return mcq(prompt, key, ["\\( x = "+r+" \\) only","\\( x = "+(-r)+" \\) only","\\( x = "+(-k)+" \\) and \\( x = "+k+" \\)"], sol, {mode:"critB"});
+    return mcq(prompt, key, ["\\( x = "+r+" \\) only","\\( x = "+(-r)+" \\) only","\\( x = "+(-k)+" \\) and \\( x = "+k+" \\)"], sol, {mode:"critB", shape:"rc-"+(/^crit/.test(("critB"))?"critical":(/^class/.test(("critB"))?"classify":"value"))});
   }
   if(bmode===1){
     var prompt="For \\( f(x) = "+fstr+" \\), find the local minimum value of \\( f \\).";
     var sol="Write \\( f(x) = x + \\frac{"+k+"}{x} \\), so \\( f'(x) = 1 - \\frac{"+k+"}{x^2} = \\frac{x^2 - "+k+"}{x^2} \\). The critical numbers are \\( x = \\pm "+r+" \\); on the right branch the derivative changes from negative to positive at \\( x = "+r+" \\), giving the local minimum. \\[ \\begin{aligned} f("+r+") &= \\frac{"+(r*r)+" + "+k+"}{"+r+"} = "+(2*r)+" \\end{aligned} \\] The local minimum value is <b>"+(2*r)+"</b>.";
-    return numq(prompt, 2*r, 0.011, sol, {mode:"minB"});
+    return numq(prompt, 2*r, 0.011, sol, {mode:"minB", shape:"rc-"+(/^crit/.test(("minB"))?"critical":(/^class/.test(("minB"))?"classify":"value"))});
   }
   var prompt="For \\( f(x) = "+fstr+" \\), find the local maximum value of \\( f \\).";
   var sol="Write \\( f(x) = x + \\frac{"+k+"}{x} \\), so \\( f'(x) = 1 - \\frac{"+k+"}{x^2} = \\frac{x^2 - "+k+"}{x^2} \\). The critical numbers are \\( x = \\pm "+r+" \\); on the left branch the derivative changes from positive to negative at \\( x = "+(-r)+" \\), giving the local maximum. \\[ \\begin{aligned} f("+(-r)+") &= \\frac{"+(r*r)+" + "+k+"}{"+(-r)+"} = "+(-2*r)+" \\end{aligned} \\] The local maximum value is <b>"+(-2*r)+"</b>.";
-  return numq(prompt, -2*r, 0.011, sol, {mode:"maxB"});
+  return numq(prompt, -2*r, 0.011, sol, {mode:"maxB", shape:"rc-"+(/^crit/.test(("maxB"))?"critical":(/^class/.test(("maxB"))?"classify":"value"))});
   }
   var h=ri(-4,4), m=ri(Math.abs(h)+1,6), a=m*m-h*h;
   var denC = h===0 ? "x" : (h>0 ? "x - "+h : "x + "+(-h));
@@ -3757,16 +3757,16 @@ E("u5-rat-critical",5,["3.25"],2,"gen",function(){
     var key="\\( x = "+(h-m)+" \\) and \\( x = "+(h+m)+" \\)";
     var prompt="Find the critical numbers of \\( f(x) = "+fstr+" \\).";
     var sol="The quotient rule gives \\( f'(x) = \\frac{(x - ("+(h-m)+"))(x - ("+(h+m)+"))}{("+denC+")^2} \\). The numerator is zero at \\( x = "+(h-m)+" \\) and \\( x = "+(h+m)+" \\), and the derivative exists at both points since the denominator only fails at \\( x = "+h+" \\). The critical numbers are <b>"+key+"</b>.";
-    return mcq(prompt, key, ["\\( x = "+(h-m)+" \\) only","\\( x = "+(h+m)+" \\) only","\\( x = "+h+" \\) and \\( x = "+(h+m)+" \\)"], sol, {mode:"critC"});
+    return mcq(prompt, key, ["\\( x = "+(h-m)+" \\) only","\\( x = "+(h+m)+" \\) only","\\( x = "+h+" \\) and \\( x = "+(h+m)+" \\)"], sol, {mode:"critC", shape:"rc-"+(/^crit/.test(("critC"))?"critical":(/^class/.test(("critC"))?"classify":"value"))});
   }
   if(cmode===1){
     var prompt="For \\( f(x) = "+fstr+" \\), find the local maximum value of \\( f \\).";
     var sol="The derivative \\( f'(x) = \\frac{(x - ("+(h-m)+"))(x - ("+(h+m)+"))}{("+denC+")^2} \\) has the sign of its numerator: positive, then negative, then positive, so the local maximum is at \\( x = "+(h-m)+" \\). \\[ \\begin{aligned} f("+(h-m)+") &= "+(2*h-2*m)+" \\end{aligned} \\] The local maximum value is <b>"+(2*h-2*m)+"</b>.";
-    return numq(prompt, 2*h-2*m, 0.011, sol, {mode:"maxCv"});
+    return numq(prompt, 2*h-2*m, 0.011, sol, {mode:"maxCv", shape:"rc-"+(/^crit/.test(("maxCv"))?"critical":(/^class/.test(("maxCv"))?"classify":"value"))});
   }
   var prompt="For \\( f(x) = "+fstr+" \\), find the local minimum value of \\( f \\).";
   var sol="The derivative \\( f'(x) = \\frac{(x - ("+(h-m)+"))(x - ("+(h+m)+"))}{("+denC+")^2} \\) has the sign of its numerator: positive, then negative, then positive, so the local minimum is at \\( x = "+(h+m)+" \\). \\[ \\begin{aligned} f("+(h+m)+") &= "+(2*h+2*m)+" \\end{aligned} \\] The local minimum value is <b>"+(2*h+2*m)+"</b>.";
-  return numq(prompt, 2*h+2*m, 0.011, sol, {mode:"minCv"});
+  return numq(prompt, 2*h+2*m, 0.011, sol, {mode:"minCv", shape:"rc-"+(/^crit/.test(("minCv"))?"critical":(/^class/.test(("minCv"))?"classify":"value"))});
 });
 
 E("u5-rat-second",5,["3.26"],2,"gen",function(){
@@ -3780,18 +3780,18 @@ E("u5-rat-second",5,["3.26"],2,"gen",function(){
       var key="\\( ("+a1+", \\infty) \\)";
       var prompt="On which interval is \\( f(x) = "+fstr+" \\) concave up?";
       var sol="The second derivative is \\( f''(x) = \\frac{2}{("+denS+")^3} \\). Its sign is the sign of \\( "+denS+" \\): negative before \\( x = "+a1+" \\) and positive after it. The graph is concave up where the second derivative is positive. The function is concave up on <b>"+key+"</b>.";
-      return mcq(prompt, key, ["\\( (-\\infty, "+a1+") \\)","\\( ("+h+", "+(h+2)+") \\)","\\( (-\\infty, \\infty) \\)"], sol, {mode:"up"});
+      return mcq(prompt, key, ["\\( (-\\infty, "+a1+") \\)","\\( ("+h+", "+(h+2)+") \\)","\\( (-\\infty, \\infty) \\)"], sol, {mode:"up", shape:"rs-"+(("up")==="infl"?"inflection":"concavity")});
     }
     if(mode===1){
       var key="\\( (-\\infty, "+a1+") \\)";
       var prompt="On which interval is \\( f(x) = "+fstr+" \\) concave down?";
       var sol="The second derivative is \\( f''(x) = \\frac{2}{("+denS+")^3} \\). Its sign is the sign of \\( "+denS+" \\): negative before \\( x = "+a1+" \\) and positive after it. The graph is concave down where the second derivative is negative. The function is concave down on <b>"+key+"</b>.";
-      return mcq(prompt, key, ["\\( ("+a1+", \\infty) \\)","\\( ("+h+", "+(h+2)+") \\)","\\( (-\\infty, \\infty) \\)"], sol, {mode:"down"});
+      return mcq(prompt, key, ["\\( ("+a1+", \\infty) \\)","\\( ("+h+", "+(h+2)+") \\)","\\( (-\\infty, \\infty) \\)"], sol, {mode:"down", shape:"rs-"+(("down")==="infl"?"inflection":"concavity")});
     }
     var key="There is no point of inflection: the concavity changes across the asymptote \\( x = "+a1+" \\), where \\( f \\) is undefined";
     var prompt="Which statement about points of inflection of \\( f(x) = "+fstr+" \\) is correct?";
     var sol="The second derivative \\( f''(x) = \\frac{2}{("+denS+")^3} \\) is never zero; it only fails to exist at \\( x = "+a1+" \\), where the function itself is undefined and the graph has its vertical asymptote. Concavity does reverse there, from down to up, but a point of inflection must be a point on the graph. The correct statement is: <b>"+key+"</b>.";
-    return mcq(prompt, key, ["There is a point of inflection at \\( x = "+a1+" \\), where the concavity changes from down to up across the vertical asymptote","There is a point of inflection at \\( x = "+h+" \\), the location of the local maximum of \\( f \\) on its graph","There is a point of inflection at \\( x = "+(h+2)+" \\), the location of the local minimum of \\( f \\) on its graph"], sol, {mode:"infl"});
+    return mcq(prompt, key, ["There is a point of inflection at \\( x = "+a1+" \\), where the concavity changes from down to up across the vertical asymptote","There is a point of inflection at \\( x = "+h+" \\), the location of the local maximum of \\( f \\) on its graph","There is a point of inflection at \\( x = "+(h+2)+" \\), the location of the local minimum of \\( f \\) on its graph"], sol, {mode:"infl", shape:"rs-"+(("infl")==="infl"?"inflection":"concavity")});
   }
   var k=pick([4,9,16,25,36]), r=Math.sqrt(k);
   var fstr="\\frac{x^2 + "+k+"}{x}";
@@ -3800,18 +3800,18 @@ E("u5-rat-second",5,["3.26"],2,"gen",function(){
     var key="\\( (0, \\infty) \\)";
     var prompt="On which interval is \\( f(x) = "+fstr+" \\) concave up?";
     var sol="Write \\( f(x) = x + \\frac{"+k+"}{x} \\); then \\( f'(x) = 1 - \\frac{"+k+"}{x^2} \\) and \\( f''(x) = \\frac{"+(2*k)+"}{x^3} \\). The sign of \\( f'' \\) is the sign of \\( x \\): positive for \\( x > 0 \\). The function is concave up on <b>"+key+"</b>.";
-    return mcq(prompt, key, ["\\( (-\\infty, 0) \\)","\\( (-"+r+", "+r+") \\)","\\( (-\\infty, \\infty) \\)"], sol, {mode:"up"});
+    return mcq(prompt, key, ["\\( (-\\infty, 0) \\)","\\( (-"+r+", "+r+") \\)","\\( (-\\infty, \\infty) \\)"], sol, {mode:"up", shape:"rs-"+(("up")==="infl"?"inflection":"concavity")});
   }
   if(mode===1){
     var key="\\( (-\\infty, 0) \\)";
     var prompt="On which interval is \\( f(x) = "+fstr+" \\) concave down?";
     var sol="Write \\( f(x) = x + \\frac{"+k+"}{x} \\); then \\( f'(x) = 1 - \\frac{"+k+"}{x^2} \\) and \\( f''(x) = \\frac{"+(2*k)+"}{x^3} \\). The sign of \\( f'' \\) is the sign of \\( x \\): negative for \\( x < 0 \\). The function is concave down on <b>"+key+"</b>.";
-    return mcq(prompt, key, ["\\( (0, \\infty) \\)","\\( (-"+r+", "+r+") \\)","\\( (-\\infty, \\infty) \\)"], sol, {mode:"down"});
+    return mcq(prompt, key, ["\\( (0, \\infty) \\)","\\( (-"+r+", "+r+") \\)","\\( (-\\infty, \\infty) \\)"], sol, {mode:"down", shape:"rs-"+(("down")==="infl"?"inflection":"concavity")});
   }
   var key="There is no point of inflection: the concavity changes across the asymptote \\( x = 0 \\), where \\( f \\) is undefined";
   var prompt="Which statement about points of inflection of \\( f(x) = "+fstr+" \\) is correct?";
   var sol="The second derivative \\( f''(x) = \\frac{"+(2*k)+"}{x^3} \\) is never zero; it only fails to exist at \\( x = 0 \\), where the function itself is undefined and the graph has its vertical asymptote. Concavity does reverse there, from down to up, but a point of inflection must be a point on the graph. The correct statement is: <b>"+key+"</b>.";
-  return mcq(prompt, key, ["There is a point of inflection at \\( x = 0 \\), where the concavity changes from down to up across the vertical asymptote","There is a point of inflection at \\( x = "+r+" \\), the location of the local minimum of \\( f \\) on its graph","There is a point of inflection at \\( x = "+(-r)+" \\), the location of the local maximum of \\( f \\) on its graph"], sol, {mode:"infl"});
+  return mcq(prompt, key, ["There is a point of inflection at \\( x = 0 \\), where the concavity changes from down to up across the vertical asymptote","There is a point of inflection at \\( x = "+r+" \\), the location of the local minimum of \\( f \\) on its graph","There is a point of inflection at \\( x = "+(-r)+" \\), the location of the local maximum of \\( f \\) on its graph"], sol, {mode:"infl", shape:"rs-"+(("infl")==="infl"?"inflection":"concavity")});
 });
 
 // Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the oblique asymptote must be produced by division and the inflection-at-the-asymptote option is a real judgement, but with f' and f'' given the rest is the taught readings of indicators 3.25 to 3.28.
@@ -3904,11 +3904,11 @@ E("u5-rr-separation",5,["3.29"],2,"gen",function(){
   if(Math.random()<0.5){
     var prompt="Two vehicles leave the same intersection at the same time, one travelling "+pair[1]+" and the other travelling "+pair[2]+" along straight roads. At a certain instant the first is \\( "+x+" \\) km from the intersection and moving at \\( "+vx+" \\) km/h, and the second is \\( "+y+" \\) km from the intersection and moving at \\( "+vy+" \\) km/h. At that instant, how fast is the distance between them increasing, in kilometres per hour?";
     var sol="Their distances \\( x \\) and \\( y \\) from the intersection and the separation \\( z \\) form a right triangle: \\( z^2 = x^2 + y^2 \\), with \\( z = "+z+" \\) km at this instant. Differentiating and solving: \\[ \\begin{aligned} 2z \\frac{dz}{dt} &= 2x \\frac{dx}{dt} + 2y \\frac{dy}{dt} \\\\ \\frac{dz}{dt} &= \\frac{"+x+" \\times "+vx+" + "+y+" \\times "+vy+"}{"+z+"} = "+dz+" \\end{aligned} \\] The distance between them is increasing at <b>"+dz+" kilometres per hour</b>.";
-    return numq(prompt, dz, 0.011, sol, {mode:"sep"});
+    return numq(prompt, dz, 0.011, sol, {mode:"sep", shape:"mode-"+("sep")});
   }
   var prompt="Two vehicles leave the same intersection at the same time, one travelling "+pair[1]+" and the other travelling "+pair[2]+" along straight roads. At a certain instant the first is \\( "+x+" \\) km from the intersection and the second is \\( "+y+" \\) km from the intersection, the second moving at \\( "+vy+" \\) km/h, and the distance between them is increasing at \\( "+dz+" \\) km/h. How fast is the first vehicle moving, in kilometres per hour?";
   var sol="With separation \\( z = "+z+" \\) km at this instant, the relation \\( z^2 = x^2 + y^2 \\) differentiates to \\( z \\frac{dz}{dt} = x \\frac{dx}{dt} + y \\frac{dy}{dt} \\). Solving for the unknown speed: \\[ \\begin{aligned} \\frac{dx}{dt} &= \\frac{"+z+" \\times "+dz+" - "+y+" \\times "+vy+"}{"+x+"} = "+vx+" \\end{aligned} \\] The first vehicle is moving at <b>"+vx+" kilometres per hour</b>.";
-  return numq(prompt, vx, 0.011, sol, {mode:"one"});
+  return numq(prompt, vx, 0.011, sol, {mode:"one", shape:"mode-"+("one")});
 });
 
 // Level 3 audit Nov 29, 2026: retagged 3 to 2. The tracking-camera setup is the unit's related-rates template (tangent relation, differentiate, solve for the unknown rate); only the direction of the unknown changes between deals.
@@ -3925,11 +3925,11 @@ E("u5-rr-tracking",5,["3.29"],2,"gen",function(){
   if(Math.random()<0.5){
     var prompt=sk.obj+". "+sk.cam+" \\( "+d+" \\) "+sk.unit+" from the launch point and tracks the object as it rises. When the object is \\( "+hh+" \\) "+sk.unit+" above the ground, it is climbing at \\( "+fmt(vh)+" \\) "+sk.tunit+". At that instant, how fast is the camera's angle of elevation changing, in radians per minute?";
     var sol="Let \\( \\theta \\) be the angle of elevation and \\( h \\) the height. The geometry gives \\( \\tan \\theta = \\frac{h}{"+d+"} \\), but the height itself is not the given rate's variable until it is substituted: the current height \\( h = "+hh+" \\) fixes both \\( \\sec^2 \\theta = 1 + \\frac{"+(hh*hh)+"}{"+(d*d)+"} \\) and the derivative. Differentiating the relation: \\[ \\begin{aligned} \\sec^2 \\theta \\, \\frac{d\\theta}{dt} &= \\frac{1}{"+d+"} \\frac{dh}{dt} \\\\ \\frac{d\\theta}{dt} &= \\frac{"+d+" \\times "+fmt(vh)+"}{"+(d*d)+" + "+(hh*hh)+"} = "+fmt(dth,3)+" \\end{aligned} \\] The angle of elevation is changing at <b>"+fmt(dth,3)+" radians per minute</b>.";
-    return numq(prompt, dth, 0.005, sol, {mode:"angle"});
+    return numq(prompt, dth, 0.005, sol, {mode:"angle", shape:"mode-"+("angle")});
   }
   var prompt=sk.obj+". "+sk.cam+" \\( "+d+" \\) "+sk.unit+" from the launch point and tracks the object as it rises. When the object is \\( "+hh+" \\) "+sk.unit+" above the ground, the camera's angle of elevation is increasing at \\( "+fmt(dth,3)+" \\) radians per minute. At that instant, how fast is the object climbing, in "+sk.tunit+"?";
   var sol="Let \\( \\theta \\) be the angle of elevation and \\( h \\) the height, so \\( \\tan \\theta = \\frac{h}{"+d+"} \\). Differentiating and using the current height \\( h = "+hh+" \\): \\[ \\begin{aligned} \\sec^2 \\theta \\, \\frac{d\\theta}{dt} &= \\frac{1}{"+d+"} \\frac{dh}{dt} \\\\ \\frac{dh}{dt} &= \\frac{"+(d*d+hh*hh)+"}{"+d+"} \\times "+fmt(dth,3)+" = "+fmt(vh)+" \\end{aligned} \\] The object is climbing at <b>"+fmt(vh)+" "+sk.tunit+"</b>.";
-  return numq(prompt, vh, 0.011, sol, {mode:"climb"});
+  return numq(prompt, vh, 0.011, sol, {mode:"climb", shape:"mode-"+("climb")});
 });
 
 E("u5-rr-interpret",5,["3.30"],1,"var",varset([
@@ -3972,28 +3972,28 @@ E("u5-opt-setup",5,["3.31","3.32"],2,"gen",function(){
     var prompt="An open-top box is made by cutting squares of side \\( x \\) from the corners of a \\( "+A+" \\) cm by \\( "+B+" \\) cm sheet of cardboard and folding up the sides. Which function gives the volume of the box in terms of \\( x \\)?";
     var key="\\( V(x) = x("+A+" - 2x)("+B+" - 2x) \\)";
     var sol="Each cut removes \\( x \\) from both ends of each side, so the base measures \\( "+A+" - 2x \\) by \\( "+B+" - 2x \\), and the height is \\( x \\). Volume is height times base area. The volume function is <b>"+key+"</b>.";
-    return mcq(prompt, key, ["\\( V(x) = x("+A+" - x)("+B+" - x) \\)","\\( V(x) = ("+A+" - 2x)("+B+" - 2x) \\)","\\( V(x) = x("+A+" - 2x)("+B+" - x) \\)"], sol, {mode:"box"});
+    return mcq(prompt, key, ["\\( V(x) = x("+A+" - x)("+B+" - x) \\)","\\( V(x) = ("+A+" - 2x)("+B+" - 2x) \\)","\\( V(x) = x("+A+" - 2x)("+B+" - x) \\)"], sol, {mode:"box", shape:"mode-"+("box")});
   }
   if(mode===1){
     var F=pick([40,48,60,80,96,100,120]);
     var prompt="A farmer uses \\( "+F+" \\) m of fencing to enclose a rectangular pen against an existing straight wall, so the fence covers three sides. With \\( x \\) the length of each side perpendicular to the wall, which function gives the area of the pen in terms of \\( x \\)?";
     var key="\\( A(x) = x("+F+" - 2x) \\)";
     var sol="The two sides of length \\( x \\) use \\( 2x \\) of the fence, leaving \\( "+F+" - 2x \\) for the side parallel to the wall. Area is the product of the two side lengths. The area function is <b>"+key+"</b>.";
-    return mcq(prompt, key, ["\\( A(x) = x("+F+" - x) \\)","\\( A(x) = x("+F+" - 4x) \\)","\\( A(x) = (x + 2)("+F+" - 2x) \\)"], sol, {mode:"fence"});
+    return mcq(prompt, key, ["\\( A(x) = x("+F+" - x) \\)","\\( A(x) = x("+F+" - 4x) \\)","\\( A(x) = (x + 2)("+F+" - 2x) \\)"], sol, {mode:"fence", shape:"mode-"+("fence")});
   }
   if(mode===2){
     var V0=pick([250,400,500,640,750,1000]);
     var prompt="A closed cylindrical can must hold \\( "+V0+" \\) cubic centimetres. Which equation expresses the height \\( h \\) of the can in terms of its radius \\( r \\)?";
     var key="\\( h = \\frac{"+V0+"}{\\pi r^2} \\)";
     var sol="The volume constraint is \\( \\pi r^2 h = "+V0+" \\). Solving the constraint for \\( h \\) gives the parameter equation. The height is <b>"+key+"</b>.";
-    return mcq(prompt, key, ["\\( h = \\frac{"+V0+"}{2\\pi r} \\)","\\( h = "+V0+"\\pi r^2 \\)","\\( h = \\frac{\\pi r^2}{"+V0+"} \\)"], sol, {mode:"canparam"});
+    return mcq(prompt, key, ["\\( h = \\frac{"+V0+"}{2\\pi r} \\)","\\( h = "+V0+"\\pi r^2 \\)","\\( h = \\frac{\\pi r^2}{"+V0+"} \\)"], sol, {mode:"canparam", shape:"mode-"+("canparam")});
   }
   if(mode===3){
     var V0=pick([250,400,500,640,750,1000]);
     var prompt="A closed cylindrical can must hold \\( "+V0+" \\) cubic centimetres. Which function gives the surface area of the can in terms of its radius \\( r \\) alone?";
     var key="\\( S(r) = 2\\pi r^2 + \\frac{"+(2*V0)+"}{r} \\)";
     var sol="The constraint gives \\( h = \\frac{"+V0+"}{\\pi r^2} \\). The surface area is two caps plus the lateral area: \\( S = 2\\pi r^2 + 2\\pi r h \\), and substituting the constraint turns the second term into \\( \\frac{"+(2*V0)+"}{r} \\). The surface area function is <b>"+key+"</b>.";
-    return mcq(prompt, key, ["\\( S(r) = 2\\pi r^2 + \\frac{"+V0+"}{r} \\)","\\( S(r) = \\pi r^2 + \\frac{"+(2*V0)+"}{r} \\)","\\( S(r) = 2\\pi r^2 + "+(2*V0)+"r \\)"], sol, {mode:"canobj"});
+    return mcq(prompt, key, ["\\( S(r) = 2\\pi r^2 + \\frac{"+V0+"}{r} \\)","\\( S(r) = \\pi r^2 + \\frac{"+(2*V0)+"}{r} \\)","\\( S(r) = 2\\pi r^2 + "+(2*V0)+"r \\)"], sol, {mode:"canobj", shape:"mode-"+("canobj")});
   }
   if(mode===5){
     /* Scenario arm added Nov 13, 2026 (build order step 9): the tiered
@@ -4002,13 +4002,13 @@ E("u5-opt-setup",5,["3.31","3.32"],2,"gen",function(){
     var key="\\( R(n) = n("+(P0+d*T)+" - "+(d===1?"n":d+"n")+") \\)";
     var prompt="A tour boat charges "+P0+" dollars per person when at most "+T+" people board. If more than "+T+" people board, the fare for every passenger drops by "+d+(d===1?" dollar":" dollars")+" for each passenger beyond "+T+". For \\( n > "+T+" \\), which function gives the total revenue \\( R(n) \\) in dollars?";
     var sol="With \\( n > "+T+" \\) passengers, each passenger beyond "+T+" lowers every fare by "+d+(d===1?" dollar":" dollars")+", so the fare per person is \\( "+P0+" - "+d+"(n - "+T+") = "+(P0+d*T)+" - "+d+"n \\) dollars. Revenue is the number of passengers times the fare each one pays. The revenue function is <b>"+key+"</b>.";
-    return mcq(prompt, key, ["\\( R(n) = n("+P0+" - "+(d===1?"n":d+"n")+") \\)","\\( R(n) = "+P0+"n - "+d+"(n - "+T+") \\)","\\( R(n) = n("+(P0+d*T)+" + "+(d===1?"n":d+"n")+") \\)"], sol, {mode:"charter",P0:P0,T:T,d:d});
+    return mcq(prompt, key, ["\\( R(n) = n("+P0+" - "+(d===1?"n":d+"n")+") \\)","\\( R(n) = "+P0+"n - "+d+"(n - "+T+") \\)","\\( R(n) = n("+(P0+d*T)+" + "+(d===1?"n":d+"n")+") \\)"], sol, {mode:"charter", shape:"mode-"+("charter"),P0:P0,T:T,d:d});
   }
   var P=pick([24,32,40,48,60,80,100]), half=P/2;
   var prompt="A rectangular garden plot is to be enclosed with \\( "+P+" \\) m of fencing on all four sides. With \\( x \\) one side length, which function gives the area in terms of \\( x \\)?";
   var key="\\( A(x) = x("+half+" - x) \\)";
   var sol="The perimeter constraint \\( 2x + 2y = "+P+" \\) gives the other side as \\( y = "+half+" - x \\). Area is the product of the sides. The area function is <b>"+key+"</b>.";
-  return mcq(prompt, key, ["\\( A(x) = x("+P+" - x) \\)","\\( A(x) = x("+half+" - 2x) \\)","\\( A(x) = (x + 1)("+half+" - x) \\)"], sol, {mode:"perim"});
+  return mcq(prompt, key, ["\\( A(x) = x("+P+" - x) \\)","\\( A(x) = x("+half+" - 2x) \\)","\\( A(x) = (x + 1)("+half+" - x) \\)"], sol, {mode:"perim", shape:"mode-"+("perim")});
 });
 
 E("u5-opt-solve-a",5,["3.33"],2,"gen",function(){
@@ -4026,16 +4026,16 @@ E("u5-opt-solve-a",5,["3.33"],2,"gen",function(){
     if(ask===0){
       var prompt="An open-top box is made by cutting squares of side \\( x \\) from the corners of a square sheet of cardboard \\( "+a+" \\) cm by \\( "+a+" \\) cm and folding up the sides. Find the value of \\( x \\), in centimetres, that maximizes the volume.";
       var sol="The volume is \\( V(x) = x("+a+" - 2x)^2 \\) for \\( 0 < x < "+(a/2)+" \\). Differentiating: \\[ \\begin{aligned} V'(x) &= "+vpS+" \\end{aligned} \\] The interior critical value is \\( x = \\frac{"+a+"}{6} = "+fmt(x)+" \\) (the other zero, \\( x = "+(a/2)+" \\), is the endpoint where the volume is zero), and \\( V' \\) changes from positive to negative there, so it gives the maximum. The maximizing cut is <b>"+fmt(x)+" centimetres</b>.";
-      return numq(prompt, x, 0.011, sol, {mode:"boxsqx"});
+      return numq(prompt, x, 0.011, sol, {mode:"boxsqx", shape:"opt-"+(/^fence/.test(("boxsqx"))?"fence":(/^perim/.test(("boxsqx"))?"perimeter":"box"))});
     }
     if(ask===1){
       var prompt="An open-top box is made by cutting squares of side \\( x \\) from the corners of a square sheet of cardboard \\( "+a+" \\) cm by \\( "+a+" \\) cm and folding up the sides. Find the maximum volume of the box, in cubic centimetres.";
       var sol="The volume is \\( V(x) = x("+a+" - 2x)^2 \\), with \\( V'(x) = "+vpS+" \\). The maximum occurs at \\( x = "+fmt(x)+" \\), where the base side is \\( "+a+" - 2x = "+fmt(base)+" \\) cm. \\[ \\begin{aligned} V("+fmt(x)+") &= "+fmt(x)+" \\times "+fmt(base)+"^2 = "+V+" \\end{aligned} \\] The maximum volume is <b>"+V+" cubic centimetres</b>.";
-      return numq(prompt, V, 0.011, sol, {mode:"boxsqV"});
+      return numq(prompt, V, 0.011, sol, {mode:"boxsqV", shape:"opt-"+(/^fence/.test(("boxsqV"))?"fence":(/^perim/.test(("boxsqV"))?"perimeter":"box"))});
     }
     var prompt="An open-top box is made by cutting squares of side \\( x \\) from the corners of a square sheet of cardboard \\( "+a+" \\) cm by \\( "+a+" \\) cm and folding up the sides. When the volume is maximized, what is the side length of the square base, in centimetres?";
     var sol="The volume is \\( V(x) = x("+a+" - 2x)^2 \\), maximized at \\( x = "+fmt(x)+" \\) from \\( V'(x) = "+vpS+" = 0 \\). The base side is \\( "+a+" - 2x \\). \\[ \\begin{aligned} "+a+" - 2 \\times "+fmt(x)+" &= "+fmt(base)+" \\end{aligned} \\] The base side at the maximum is <b>"+fmt(base)+" centimetres</b>.";
-    return numq(prompt, base, 0.011, sol, {mode:"boxsqbase"});
+    return numq(prompt, base, 0.011, sol, {mode:"boxsqbase", shape:"opt-"+(/^fence/.test(("boxsqbase"))?"fence":(/^perim/.test(("boxsqbase"))?"perimeter":"box"))});
   }
   if(mode===1){
     var rects=[[10,16,2,144],[15,24,3,486],[25,40,5,2250],[30,48,6,3888]];
@@ -4043,11 +4043,11 @@ E("u5-opt-solve-a",5,["3.33"],2,"gen",function(){
     if(Math.random()<0.5){
       var prompt="An open-top box is made by cutting squares of side \\( x \\) from the corners of a \\( "+A+" \\) cm by \\( "+B+" \\) cm sheet of cardboard and folding up the sides. Find the value of \\( x \\), in centimetres, that maximizes the volume.";
       var sol="The volume is \\( V(x) = x("+A+" - 2x)("+B+" - 2x) \\). Its derivative \\( V'(x) = "+(A*B)+" - "+(4*(A+B))+"x + 12x^2 \\) factors with zeros at \\( x = "+xx+" \\) and at a value beyond the feasible range \\( 0 < x < "+(A/2)+" \\); the sign change of \\( V' \\) at \\( x = "+xx+" \\) is from positive to negative. The maximizing cut is <b>"+xx+" centimetres</b>.";
-      return numq(prompt, xx, 0.011, sol, {mode:"boxrect"});
+      return numq(prompt, xx, 0.011, sol, {mode:"boxrect", shape:"opt-"+(/^fence/.test(("boxrect"))?"fence":(/^perim/.test(("boxrect"))?"perimeter":"box"))});
     }
     var prompt="An open-top box is made by cutting squares of side \\( x \\) from the corners of a \\( "+A+" \\) cm by \\( "+B+" \\) cm sheet of cardboard and folding up the sides. Find the maximum volume of the box, in cubic centimetres.";
     var sol="The volume is \\( V(x) = x("+A+" - 2x)("+B+" - 2x) \\), and \\( V'(x) = "+(A*B)+" - "+(4*(A+B))+"x + 12x^2 \\) is zero in the feasible range at \\( x = "+xx+" \\), where the base measures \\( "+(A-2*xx)+" \\) cm by \\( "+(B-2*xx)+" \\) cm. \\[ \\begin{aligned} V("+xx+") &= "+xx+" \\times "+(A-2*xx)+" \\times "+(B-2*xx)+" = "+VV+" \\end{aligned} \\] The maximum volume is <b>"+VV+" cubic centimetres</b>.";
-    return numq(prompt, VV, 0.011, sol, {mode:"boxrectV"});
+    return numq(prompt, VV, 0.011, sol, {mode:"boxrectV", shape:"opt-"+(/^fence/.test(("boxrectV"))?"fence":(/^perim/.test(("boxrectV"))?"perimeter":"box"))});
   }
   if(mode===2){
     var F=pick([24,32,40,48,60,80,100,120,160,200]), ask=ri(0,2);
@@ -4055,26 +4055,26 @@ E("u5-opt-solve-a",5,["3.33"],2,"gen",function(){
     if(ask===0){
       var prompt="A farmer uses \\( "+F+" \\) m of fencing to enclose a rectangular pen against an existing straight wall, the fence covering three sides. Find the length, in metres, of each side perpendicular to the wall that maximizes the area.";
       var sol="With \\( x \\) the perpendicular side, the area is \\( A(x) = x("+F+" - 2x) \\). \\[ \\begin{aligned} A'(x) &= "+F+" - 4x \\\\ x &= \\frac{"+F+"}{4} = "+xs+" \\end{aligned} \\] The derivative changes from positive to negative there, so this is the maximum. The perpendicular sides should be <b>"+xs+" metres</b>.";
-      return numq(prompt, xs, 0.011, sol, {mode:"fencex"});
+      return numq(prompt, xs, 0.011, sol, {mode:"fencex", shape:"opt-"+(/^fence/.test(("fencex"))?"fence":(/^perim/.test(("fencex"))?"perimeter":"box"))});
     }
     if(ask===1){
       var prompt="A farmer uses \\( "+F+" \\) m of fencing to enclose a rectangular pen against an existing straight wall, the fence covering three sides. Find the maximum area of the pen, in square metres.";
       var sol="With \\( x \\) the perpendicular side, \\( A(x) = x("+F+" - 2x) \\) and \\( A'(x) = "+F+" - 4x \\), so the maximum is at \\( x = "+xs+" \\), where the parallel side is \\( "+F+" - 2 \\times "+xs+" = "+par+" \\) m. \\[ \\begin{aligned} A("+xs+") &= "+xs+" \\times "+par+" = "+Amax+" \\end{aligned} \\] The maximum area is <b>"+Amax+" square metres</b>.";
-      return numq(prompt, Amax, 0.011, sol, {mode:"fenceA"});
+      return numq(prompt, Amax, 0.011, sol, {mode:"fenceA", shape:"opt-"+(/^fence/.test(("fenceA"))?"fence":(/^perim/.test(("fenceA"))?"perimeter":"box"))});
     }
     var prompt="A farmer uses \\( "+F+" \\) m of fencing to enclose a rectangular pen against an existing straight wall, the fence covering three sides. When the area is maximized, how long is the side parallel to the wall, in metres?";
     var sol="With \\( x \\) the perpendicular side, \\( A(x) = x("+F+" - 2x) \\) is maximized at \\( x = "+xs+" \\) (where \\( A'(x) = "+F+" - 4x = 0 \\)). The parallel side is what remains of the fence: \\[ \\begin{aligned} "+F+" - 2 \\times "+xs+" &= "+par+" \\end{aligned} \\] The parallel side is <b>"+par+" metres</b>.";
-    return numq(prompt, par, 0.011, sol, {mode:"fencepar"});
+    return numq(prompt, par, 0.011, sol, {mode:"fencepar", shape:"opt-"+(/^fence/.test(("fencepar"))?"fence":(/^perim/.test(("fencepar"))?"perimeter":"box"))});
   }
   var P=pick([16,20,24,28,32,36,40,48,56,60,80,100]);
   if(Math.random()<0.5){
     var prompt="A rectangular plot is enclosed with \\( "+P+" \\) m of fencing on all four sides. Find the side length, in metres, of the plot of maximum area.";
     var sol="With side \\( x \\), the other side is \\( "+(P/2)+" - x \\) and \\( A(x) = x("+ (P/2) +" - x) \\). Then \\( A'(x) = "+(P/2)+" - 2x = 0 \\) gives \\( x = "+(P/4)+" \\), a maximum by the sign change of \\( A' \\). The maximum-area plot is a square with side <b>"+(P/4)+" metres</b>.";
-    return numq(prompt, P/4, 0.011, sol, {mode:"perimx"});
+    return numq(prompt, P/4, 0.011, sol, {mode:"perimx", shape:"opt-"+(/^fence/.test(("perimx"))?"fence":(/^perim/.test(("perimx"))?"perimeter":"box"))});
   }
   var prompt="A rectangular plot is enclosed with \\( "+P+" \\) m of fencing on all four sides. Find the maximum area, in square metres.";
   var sol="With side \\( x \\), \\( A(x) = x("+(P/2)+" - x) \\), maximized at \\( x = "+(P/4)+" \\) where \\( A'(x) = "+(P/2)+" - 2x = 0 \\). Both sides are then \\( "+(P/4)+" \\) m. \\[ \\begin{aligned} A &= "+(P/4)+" \\times "+(P/4)+" = "+(P*P/16)+" \\end{aligned} \\] The maximum area is <b>"+(P*P/16)+" square metres</b>.";
-  return numq(prompt, P*P/16, 0.011, sol, {mode:"perimA"});
+  return numq(prompt, P*P/16, 0.011, sol, {mode:"perimA", shape:"opt-"+(/^fence/.test(("perimA"))?"fence":(/^perim/.test(("perimA"))?"perimeter":"box"))});
 });
 
 E("u5-opt-solve-b",5,["3.33"],2,"gen",function(){
@@ -4084,22 +4084,22 @@ E("u5-opt-solve-b",5,["3.33"],2,"gen",function(){
     if(Math.random()<0.5){
       var prompt="A closed cylindrical can must hold \\( "+V0+"\\pi \\) cubic centimetres and use the least possible material. Find the radius of the can, in centimetres.";
       var sol="With \\( h = \\frac{"+V0+"}{r^2} \\) from the volume constraint (the \\( \\pi \\) cancels), the surface area is \\( S(r) = 2\\pi r^2 + \\frac{"+(2*V0)+"\\pi}{r} \\). \\[ \\begin{aligned} S'(r) &= 4\\pi r - \\frac{"+(2*V0)+"\\pi}{r^2} = 0 \\\\ r^3 &= \\frac{"+V0+"}{2} = "+(m*m*m)+" \\\\ r &= "+m+" \\end{aligned} \\] The derivative changes from negative to positive there, so the material is minimized. The radius is <b>"+m+" centimetres</b>.";
-      return numq(prompt, m, 0.011, sol, {mode:"canr"});
+      return numq(prompt, m, 0.011, sol, {mode:"canr", shape:"opt-"+(/^post/.test(("canr"))?"poster":(/^num/.test(("canr"))?"numbers":(/^can/.test(("canr"))?"closedcan":(/^ocan/.test(("canr"))?"opencan":(/^box/.test(("canr"))?"box":"enclosure")))))});
     }
     var prompt="A closed cylindrical can must hold \\( "+V0+"\\pi \\) cubic centimetres and use the least possible material. Find the height of the can, in centimetres.";
     var sol="Minimizing \\( S(r) = 2\\pi r^2 + \\frac{"+(2*V0)+"\\pi}{r} \\) gives \\( r^3 = "+(m*m*m)+" \\), so \\( r = "+m+" \\) cm. The constraint \\( \\pi r^2 h = "+V0+"\\pi \\) then gives the height. \\[ \\begin{aligned} h &= \\frac{"+V0+"}{"+(m*m)+"} = "+(2*m)+" \\end{aligned} \\] The height is <b>"+(2*m)+" centimetres</b>, twice the radius.";
-    return numq(prompt, 2*m, 0.011, sol, {mode:"canh"});
+    return numq(prompt, 2*m, 0.011, sol, {mode:"canh", shape:"opt-"+(/^post/.test(("canh"))?"poster":(/^num/.test(("canh"))?"numbers":(/^can/.test(("canh"))?"closedcan":(/^ocan/.test(("canh"))?"opencan":(/^box/.test(("canh"))?"box":"enclosure")))))});
   }
   if(mode===1){
     var m=pick([1,2,3,4,5,6]), V0=m*m*m;
     if(Math.random()<0.5){
       var prompt="An open-top cylindrical can must hold \\( "+V0+"\\pi \\) cubic centimetres and use the least possible material. Find the radius of the can, in centimetres.";
       var sol="With \\( h = \\frac{"+V0+"}{r^2} \\) from the volume constraint, the material is one base plus the lateral area: \\( S(r) = \\pi r^2 + \\frac{"+(2*V0)+"\\pi}{r} \\). \\[ \\begin{aligned} S'(r) &= 2\\pi r - \\frac{"+(2*V0)+"\\pi}{r^2} = 0 \\\\ r^3 &= "+V0+" \\\\ r &= "+m+" \\end{aligned} \\] The derivative changes from negative to positive there, so the material is minimized. The radius is <b>"+m+" centimetres</b>.";
-      return numq(prompt, m, 0.011, sol, {mode:"ocanr"});
+      return numq(prompt, m, 0.011, sol, {mode:"ocanr", shape:"opt-"+(/^post/.test(("ocanr"))?"poster":(/^num/.test(("ocanr"))?"numbers":(/^can/.test(("ocanr"))?"closedcan":(/^ocan/.test(("ocanr"))?"opencan":(/^box/.test(("ocanr"))?"box":"enclosure")))))});
     }
     var prompt="An open-top cylindrical can must hold \\( "+V0+"\\pi \\) cubic centimetres and use the least possible material. Find the height of the can, in centimetres.";
     var sol="Minimizing \\( S(r) = \\pi r^2 + \\frac{"+(2*V0)+"\\pi}{r} \\) gives \\( r^3 = "+V0+" \\), so \\( r = "+m+" \\) cm. The constraint \\( \\pi r^2 h = "+V0+"\\pi \\) then gives \\[ \\begin{aligned} h &= \\frac{"+V0+"}{"+(m*m)+"} = "+m+" \\end{aligned} \\] The height is <b>"+m+" centimetres</b>, equal to the radius.";
-    return numq(prompt, m, 0.011, sol, {mode:"ocanh"});
+    return numq(prompt, m, 0.011, sol, {mode:"ocanh", shape:"opt-"+(/^post/.test(("ocanh"))?"poster":(/^num/.test(("ocanh"))?"numbers":(/^can/.test(("ocanh"))?"closedcan":(/^ocan/.test(("ocanh"))?"opencan":(/^box/.test(("ocanh"))?"box":"enclosure")))))});
   }
   if(mode===2){
     var m=pick([2,3,4,5,6]), V0=m*m*m/2;
@@ -4107,16 +4107,16 @@ E("u5-opt-solve-b",5,["3.33"],2,"gen",function(){
     if(ask===0){
       var prompt="An open-top box with a square base must hold \\( "+fmt(V0)+" \\) cubic metres and use the least possible material. Find the side length of the base, in metres.";
       var sol="With base side \\( x \\), the height is \\( h = \\frac{"+fmt(V0)+"}{x^2} \\) and the material is \\( S(x) = x^2 + \\frac{"+(4*V0)+"}{x} \\). \\[ \\begin{aligned} S'(x) &= 2x - \\frac{"+(4*V0)+"}{x^2} = 0 \\\\ x^3 &= "+(2*V0)+" \\\\ x &= "+m+" \\end{aligned} \\] The derivative changes from negative to positive there. The base side is <b>"+m+" metres</b>.";
-      return numq(prompt, m, 0.011, sol, {mode:"boxx"});
+      return numq(prompt, m, 0.011, sol, {mode:"boxx", shape:"opt-"+(/^post/.test(("boxx"))?"poster":(/^num/.test(("boxx"))?"numbers":(/^can/.test(("boxx"))?"closedcan":(/^ocan/.test(("boxx"))?"opencan":(/^box/.test(("boxx"))?"box":"enclosure")))))});
     }
     if(ask===1){
       var prompt="An open-top box with a square base must hold \\( "+fmt(V0)+" \\) cubic metres and use the least possible material. Find the height of the box, in metres.";
       var sol="Minimizing \\( S(x) = x^2 + \\frac{"+(4*V0)+"}{x} \\) gives \\( x^3 = "+(2*V0)+" \\), so the base side is \\( x = "+m+" \\) m. The height follows from the volume: \\[ \\begin{aligned} h &= \\frac{"+fmt(V0)+"}{"+(m*m)+"} = "+fmt(hh)+" \\end{aligned} \\] The height is <b>"+fmt(hh)+" metres</b>.";
-      return numq(prompt, hh, 0.011, sol, {mode:"boxh"});
+      return numq(prompt, hh, 0.011, sol, {mode:"boxh", shape:"opt-"+(/^post/.test(("boxh"))?"poster":(/^num/.test(("boxh"))?"numbers":(/^can/.test(("boxh"))?"closedcan":(/^ocan/.test(("boxh"))?"opencan":(/^box/.test(("boxh"))?"box":"enclosure")))))});
     }
     var prompt="An open-top box with a square base must hold \\( "+fmt(V0)+" \\) cubic metres. Find the least possible amount of material, in square metres.";
     var sol="Minimizing \\( S(x) = x^2 + \\frac{"+(4*V0)+"}{x} \\) gives the base side \\( x = "+m+" \\) m and height \\( h = "+fmt(hh)+" \\) m. The material is the base plus four sides: \\[ \\begin{aligned} S &= "+(m*m)+" + 4 \\times "+m+" \\times "+fmt(hh)+" = "+Smin+" \\end{aligned} \\] The least possible material is <b>"+Smin+" square metres</b>.";
-    return numq(prompt, Smin, 0.011, sol, {mode:"boxS"});
+    return numq(prompt, Smin, 0.011, sol, {mode:"boxS", shape:"opt-"+(/^post/.test(("boxS"))?"poster":(/^num/.test(("boxS"))?"numbers":(/^can/.test(("boxS"))?"closedcan":(/^ocan/.test(("boxS"))?"opencan":(/^box/.test(("boxS"))?"box":"enclosure")))))});
   }
   if(mode===3){
     var mg=pick([[3,2,96,12,8,24],[1,2,72,6,12,32],[2,1,50,10,5,18],[5,2,90,15,6,10],[2,3,96,8,12,24],[4,2,72,12,6,8]]);
@@ -4125,16 +4125,16 @@ E("u5-opt-solve-b",5,["3.33"],2,"gen",function(){
     if(ask===0){
       var prompt=setup+" Find the width of the poster, in centimetres.";
       var sol="With width \\( w \\), the height is \\( \\frac{"+A0+"}{w} \\) and the printed area is \\( P(w) = (w - "+(2*sm)+") \\left( \\frac{"+A0+"}{w} - "+(2*tm)+" \\right) = "+A0+" - "+(2*tm)+"w - \\frac{"+(2*sm*A0)+"}{w} + "+(4*sm*tm)+" \\). \\[ \\begin{aligned} P'(w) &= -"+(2*tm)+" + \\frac{"+(2*sm*A0)+"}{w^2} = 0 \\\\ w^2 &= "+(w*w)+" \\\\ w &= "+w+" \\end{aligned} \\] The poster width is <b>"+w+" centimetres</b>.";
-      return numq(prompt, w, 0.011, sol, {mode:"postw"});
+      return numq(prompt, w, 0.011, sol, {mode:"postw", shape:"opt-"+(/^post/.test(("postw"))?"poster":(/^num/.test(("postw"))?"numbers":(/^can/.test(("postw"))?"closedcan":(/^ocan/.test(("postw"))?"opencan":(/^box/.test(("postw"))?"box":"enclosure")))))});
     }
     if(ask===1){
       var prompt=setup+" Find the height of the poster, in centimetres.";
       var sol="Maximizing the printed area \\( P(w) = "+A0+" - "+(2*tm)+"w - \\frac{"+(2*sm*A0)+"}{w} + "+(4*sm*tm)+" \\) gives the width \\( w = "+w+" \\) cm (from \\( P'(w) = 0 \\)). The height is \\( \\frac{"+A0+"}{"+w+"} = "+hg+" \\) cm. The poster height is <b>"+hg+" centimetres</b>.";
-      return numq(prompt, hg, 0.011, sol, {mode:"posth"});
+      return numq(prompt, hg, 0.011, sol, {mode:"posth", shape:"opt-"+(/^post/.test(("posth"))?"poster":(/^num/.test(("posth"))?"numbers":(/^can/.test(("posth"))?"closedcan":(/^ocan/.test(("posth"))?"opencan":(/^box/.test(("posth"))?"box":"enclosure")))))});
     }
     var prompt=setup+" Find the maximum printed area, in square centimetres.";
     var sol="The printed area is maximized at poster width \\( w = "+w+" \\) cm and height \\( "+hg+" \\) cm. Removing the margins leaves a printed region of \\( "+w+" - "+(2*sm)+" = "+(w-2*sm)+" \\) cm by \\( "+hg+" - "+(2*tm)+" = "+(hg-2*tm)+" \\) cm. \\[ \\begin{aligned} P &= "+(w-2*sm)+" \\times "+(hg-2*tm)+" = "+pr+" \\end{aligned} \\] The maximum printed area is <b>"+pr+" square centimetres</b>.";
-    return numq(prompt, pr, 0.011, sol, {mode:"postP"});
+    return numq(prompt, pr, 0.011, sol, {mode:"postP", shape:"opt-"+(/^post/.test(("postP"))?"poster":(/^num/.test(("postP"))?"numbers":(/^can/.test(("postP"))?"closedcan":(/^ocan/.test(("postP"))?"opencan":(/^box/.test(("postP"))?"box":"enclosure")))))});
   }
   if(mode===5){
     /* Scenario arm added Nov 13, 2026 (build order step 9): the
@@ -4145,31 +4145,31 @@ E("u5-opt-solve-b",5,["3.33"],2,"gen",function(){
       if(askN===0){
         var prompt="Two positive numbers add to "+S+". Find the minimum possible value of the sum of their squares.";
         var sol="Let one number be \\( x \\); the other is \\( "+S+" - x \\). The sum of the squares is \\( Q(x) = x^2 + ("+S+" - x)^2 = 2x^2 - "+(2*S)+"x + "+(S*S)+" \\). \\[ \\begin{aligned} Q'(x) &= 4x - "+(2*S)+" = 0 \\\\ x &= "+half2+" \\end{aligned} \\] The second derivative is positive, so this is the minimum, reached when both numbers equal \\( "+half2+" \\). \\[ \\begin{aligned} Q("+half2+") &= "+half2+"^2 + "+half2+"^2 = "+minV+" \\end{aligned} \\] The minimum sum of squares is <b>"+minV+"</b>.";
-        return numq(prompt, minV, 0.011, sol, {mode:"numsumsq",S:S,ask:"value",ans:minV});
+        return numq(prompt, minV, 0.011, sol, {mode:"numsumsq", shape:"opt-"+(/^post/.test(("numsumsq"))?"poster":(/^num/.test(("numsumsq"))?"numbers":(/^can/.test(("numsumsq"))?"closedcan":(/^ocan/.test(("numsumsq"))?"opencan":(/^box/.test(("numsumsq"))?"box":"enclosure"))))),S:S,ask:"value",ans:minV});
       }
       var prompt="Two positive numbers add to "+S+". The sum of their squares is as small as possible. What is the value of each number?";
       var sol="With the numbers \\( x \\) and \\( "+S+" - x \\), the sum of the squares is \\( Q(x) = 2x^2 - "+(2*S)+"x + "+(S*S)+" \\), and \\( Q'(x) = 4x - "+(2*S)+" = 0 \\) gives \\( x = "+half2+" \\). The other number is \\( "+S+" - "+half2+" = "+half2+" \\) as well: the sum of squares is least when the total is split evenly. Each number is <b>"+half2+"</b>.";
-      return numq(prompt, half2, 0.011, sol, {mode:"numsumsq",S:S,ask:"each",ans:half2});
+      return numq(prompt, half2, 0.011, sol, {mode:"numsumsq", shape:"opt-"+(/^post/.test(("numsumsq"))?"poster":(/^num/.test(("numsumsq"))?"numbers":(/^can/.test(("numsumsq"))?"closedcan":(/^ocan/.test(("numsumsq"))?"opencan":(/^box/.test(("numsumsq"))?"box":"enclosure"))))),S:S,ask:"each",ans:half2});
     }
     var maxV=half2*half2;
     if(askN===0){
       var prompt="Two positive numbers add to "+S+". Find the maximum possible value of their product.";
       var sol="Let one number be \\( x \\); the other is \\( "+S+" - x \\). The product is \\( P(x) = x("+S+" - x) = "+S+"x - x^2 \\). \\[ \\begin{aligned} P'(x) &= "+S+" - 2x = 0 \\\\ x &= "+half2+" \\end{aligned} \\] The second derivative is negative, so this is the maximum, reached when both numbers equal \\( "+half2+" \\). \\[ \\begin{aligned} P("+half2+") &= "+half2+" \\times "+half2+" = "+maxV+" \\end{aligned} \\] The maximum product is <b>"+maxV+"</b>.";
-      return numq(prompt, maxV, 0.011, sol, {mode:"numprod",S:S,ask:"value",ans:maxV});
+      return numq(prompt, maxV, 0.011, sol, {mode:"numprod", shape:"opt-"+(/^post/.test(("numprod"))?"poster":(/^num/.test(("numprod"))?"numbers":(/^can/.test(("numprod"))?"closedcan":(/^ocan/.test(("numprod"))?"opencan":(/^box/.test(("numprod"))?"box":"enclosure"))))),S:S,ask:"value",ans:maxV});
     }
     var prompt="Two positive numbers add to "+S+". Their product is as large as possible. What is the value of each number?";
     var sol="With the numbers \\( x \\) and \\( "+S+" - x \\), the product is \\( P(x) = "+S+"x - x^2 \\), and \\( P'(x) = "+S+" - 2x = 0 \\) gives \\( x = "+half2+" \\). The other number is \\( "+S+" - "+half2+" = "+half2+" \\) as well: the product is greatest when the total is split evenly. Each number is <b>"+half2+"</b>.";
-    return numq(prompt, half2, 0.011, sol, {mode:"numprod",S:S,ask:"each",ans:half2});
+    return numq(prompt, half2, 0.011, sol, {mode:"numprod", shape:"opt-"+(/^post/.test(("numprod"))?"poster":(/^num/.test(("numprod"))?"numbers":(/^can/.test(("numprod"))?"closedcan":(/^ocan/.test(("numprod"))?"opencan":(/^box/.test(("numprod"))?"box":"enclosure"))))),S:S,ask:"each",ans:half2});
   }
   var A0=pick([36,64,100,144,225,400,900]), sd=Math.sqrt(A0);
   if(Math.random()<0.5){
     var prompt="A rectangular enclosure must have area \\( "+A0+" \\) square metres and use the least possible fencing on all four sides. Find the side length, in metres, of the enclosure.";
     var sol="With sides \\( x \\) and \\( \\frac{"+A0+"}{x} \\), the fencing is \\( P(x) = 2x + \\frac{"+(2*A0)+"}{x} \\). \\[ \\begin{aligned} P'(x) &= 2 - \\frac{"+(2*A0)+"}{x^2} = 0 \\\\ x^2 &= "+A0+" \\\\ x &= "+sd+" \\end{aligned} \\] The derivative changes from negative to positive there. The enclosure is a square with side <b>"+sd+" metres</b>.";
-    return numq(prompt, sd, 0.011, sol, {mode:"minside"});
+    return numq(prompt, sd, 0.011, sol, {mode:"minside", shape:"opt-"+(/^post/.test(("minside"))?"poster":(/^num/.test(("minside"))?"numbers":(/^can/.test(("minside"))?"closedcan":(/^ocan/.test(("minside"))?"opencan":(/^box/.test(("minside"))?"box":"enclosure")))))});
   }
   var prompt="A rectangular enclosure must have area \\( "+A0+" \\) square metres. Find the least possible amount of fencing, in metres, needed on all four sides.";
   var sol="Minimizing \\( P(x) = 2x + \\frac{"+(2*A0)+"}{x} \\) gives \\( x = "+sd+" \\) m, and the other side is also \\( \\frac{"+A0+"}{"+sd+"} = "+sd+" \\) m. \\[ \\begin{aligned} P &= 4 \\times "+sd+" = "+(4*sd)+" \\end{aligned} \\] The least possible fencing is <b>"+(4*sd)+" metres</b>.";
-  return numq(prompt, 4*sd, 0.011, sol, {mode:"minper"});
+  return numq(prompt, 4*sd, 0.011, sol, {mode:"minper", shape:"opt-"+(/^post/.test(("minper"))?"poster":(/^num/.test(("minper"))?"numbers":(/^can/.test(("minper"))?"closedcan":(/^ocan/.test(("minper"))?"opencan":(/^box/.test(("minper"))?"box":"enclosure")))))});
 });
 
 E("u5-opt-endpoint",5,["3.33","3.34"],3,"gen",function(){
@@ -4752,7 +4752,7 @@ E("u6-deriv-proof",6,["3.35"],1,"var",varset([
 ]));
 
 E("u6-trig-deriv",6,["3.36"],2,"gen",function(){
-  var mode=ri(0,6), chkX=0.9, chkVal, prompt, key, ds, sol, prm={mode:mode, chkX:chkX};
+  var mode=ri(0,6), chkX=0.9, chkVal, prompt, key, ds, sol, prm={mode:mode, shape:"td-"+((mode)===2?"product":((mode)===5?"quotient":"chain")), chkX:chkX};
   if(mode===0){
     var a=ri(2,5), b=ri(2,6); prm.a=a; prm.b=b;
     chkVal=a*b*Math.cos(b*chkX);
@@ -5207,7 +5207,7 @@ E("u7-deriv-exponential",7,["3.42"],2,"gen",function(){
       {t:"\\( "+(-a)+"e^{"+u+"} \\)",f:function(x){return -a*Math.exp(a*x+b);}},
       {t:"\\( \\left( "+u+" \\right) e^{"+u+"} \\)",f:function(x){return (a*x+b)*Math.exp(a*x+b);}}];
     var sol="The derivative of \\( e^{u} \\) is \\( e^{u} \\) times the derivative of the exponent. Here the exponent is \\( "+u+" \\), whose derivative is \\( "+a+" \\). \\[ \\begin{aligned} f(x) &= e^{"+u+"} \\\\ f'(x) &= "+a+"e^{"+u+"} \\end{aligned} \\] The derivative is <b>\\( "+a+"e^{"+u+"} \\)</b>.";
-    return mcq("Find the derivative of \\( f(x) = e^{"+u+"} \\).",key.t,ds.map(function(d){return d.t;}),sol,{mode:1,a:a,b:b,x0:X0});
+    return mcq("Find the derivative of \\( f(x) = e^{"+u+"} \\).",key.t,ds.map(function(d){return d.t;}),sol,{mode:1, shape:"de-"+((1)===3?"product":"chain"),a:a,b:b,x0:X0});
   }
   if(mode===2){
     var A=pick([2,3,4,5,10]), b2=pick([-3,-2,-1,2,3]);
@@ -5218,7 +5218,7 @@ E("u7-deriv-exponential",7,["3.42"],2,"gen",function(){
       {t:"\\( "+b2+" \\cdot "+A+"^{"+exp+"} \\)",f:function(x){return b2*Math.pow(A,b2*x);}},
       {t:"\\( "+b2+"x \\cdot "+A+"^{"+expM1+"} \\)",f:function(x){return b2*x*Math.pow(A,b2*x-1);}}];
     var sol2="Write \\( "+A+"^{"+exp+"} \\) as \\( e^{"+exp+" \\ln "+A+"} \\) and use the chain rule: the result is the function itself times \\( \\ln "+A+" \\) times the derivative of the exponent, which is \\( "+b2+" \\). \\[ \\begin{aligned} f(x) &= "+A+"^{"+exp+"} \\\\ f'(x) &= "+b2+" \\ln "+A+" \\cdot "+A+"^{"+exp+"} \\end{aligned} \\] The derivative is <b>\\( "+b2+" \\ln "+A+" \\cdot "+A+"^{"+exp+"} \\)</b>.";
-    return mcq("Find the derivative of \\( f(x) = "+A+"^{"+exp+"} \\).",key2.t,ds2.map(function(d){return d.t;}),sol2,{mode:2,A:A,b:b2,x0:X0});
+    return mcq("Find the derivative of \\( f(x) = "+A+"^{"+exp+"} \\).",key2.t,ds2.map(function(d){return d.t;}),sol2,{mode:2, shape:"de-"+((2)===3?"product":"chain"),A:A,b:b2,x0:X0});
   }
   if(mode===3){
     var n=pick([2,3]), a3=pick([-3,-2,-1,1,2,3]);
@@ -5235,7 +5235,7 @@ E("u7-deriv-exponential",7,["3.42"],2,"gen",function(){
        keys and options are untouched. */
     var g3=u7gcd(a3,n), both3=" This can also be written as \\( f'(x) = "+(g3===1?"":g3)+(n===2?"x":"x^"+(n-1))+" e^{"+ax+"} \\left( "+u7lin(a3/g3,n/g3)+" \\right) \\), and either form is acceptable as a final answer.";
     var sol3="Use the product rule: differentiate each factor in turn and add. The derivative of \\( x^{"+n+"} \\) is \\( "+n+"x^{"+(n-1)+"} \\), and the derivative of \\( e^{"+ax+"} \\) is \\( "+a3+"e^{"+ax+"} \\). \\[ \\begin{aligned} f'(x) &= "+n+"x^{"+(n-1)+"} e^{"+ax+"} + x^{"+n+"} \\cdot "+a3+"e^{"+ax+"} \\\\ &= e^{"+ax+"} \\left( "+keyP+" \\right) \\end{aligned} \\] The derivative is <b>\\( e^{"+ax+"} \\left( "+keyP+" \\right) \\)</b>."+both3;
-    return mcq("Find the derivative of \\( f(x) = x^{"+n+"} e^{"+ax+"} \\).",key3.t,ds3.map(function(d){return d.t;}),sol3,{mode:3,n:n,a:a3,x0:X0});
+    return mcq("Find the derivative of \\( f(x) = x^{"+n+"} e^{"+ax+"} \\).",key3.t,ds3.map(function(d){return d.t;}),sol3,{mode:3, shape:"de-"+((3)===3?"product":"chain"),n:n,a:a3,x0:X0});
   }
   var b4=pick([-4,-3,-2,-1,1,2,3,4]);
   var quad=u7poly([[1,2],[b4,1]]), du=u7lin(2,b4);
@@ -5246,7 +5246,7 @@ E("u7-deriv-exponential",7,["3.42"],2,"gen",function(){
     {t:"\\( \\left( "+du+" \\right) e^{"+du+"} \\)",f:function(x){return (2*x+b4)*Math.exp(2*x+b4);}}];
   var both4=b4%2===0?" This can also be written as \\( f'(x) = 2 \\left( "+u7lin(1,b4/2)+" \\right) e^{"+quad+"} \\), and either form is acceptable as a final answer.":"";
   var sol4="The exponent is the quadratic \\( "+quad+" \\), whose derivative is \\( "+du+" \\). The chain rule multiplies the exponential by that derivative. \\[ \\begin{aligned} f(x) &= e^{"+quad+"} \\\\ f'(x) &= \\left( "+du+" \\right) e^{"+quad+"} \\end{aligned} \\] The derivative is <b>\\( \\left( "+du+" \\right) e^{"+quad+"} \\)</b>."+both4;
-  return mcq("Find the derivative of \\( f(x) = e^{"+quad+"} \\).",key4.t,ds4.map(function(d){return d.t;}),sol4,{mode:4,b:b4,x0:X0});
+  return mcq("Find the derivative of \\( f(x) = e^{"+quad+"} \\).",key4.t,ds4.map(function(d){return d.t;}),sol4,{mode:4, shape:"de-"+((4)===3?"product":"chain"),b:b4,x0:X0});
 });
 
 E("u7-deriv-log",7,["3.44"],2,"gen",function(){
@@ -5302,7 +5302,7 @@ E("u7-tangent-extremum",7,["3.43"],2,"gen",function(){
     var key="\\( y = "+u7lin(a*c,c)+" \\)";
     var ds=["\\( y = "+u7lin(a,c)+" \\)","\\( y = "+u7lin(a*c,-c)+" \\)","\\( y = "+u7lin(c,a*c)+" \\)"];
     var sol="At \\( x = 0 \\) the point on the curve is \\( (0, "+c+") \\) because \\( e^0 = 1 \\). The derivative is \\( y' = "+(a*c)+"e^{"+ex+"} \\), so the slope there is \\( "+(a*c)+" \\). \\[ \\begin{aligned} y &= "+u7lin(a*c,c)+" \\end{aligned} \\] The tangent line is <b>\\( y = "+u7lin(a*c,c)+" \\)</b>.";
-    return mcq("Find the equation of the tangent line to \\( y = "+c+"e^{"+ex+"} \\) at \\( x = 0 \\).",key,ds,sol,{mode:1,c:c,a:a});
+    return mcq("Find the equation of the tangent line to \\( y = "+c+"e^{"+ex+"} \\) at \\( x = 0 \\).",key,ds,sol,{mode:1, shape:"te-"+((1)===3?"extremum":"tangent"),c:c,a:a});
   }
   if(mode===2){
     var a2=pick([2,3,4,5]), d=pick([-2,-1,1,2]);
@@ -5310,7 +5310,7 @@ E("u7-tangent-extremum",7,["3.43"],2,"gen",function(){
     var key2="\\( y = "+u7lin(a2,d-a2)+" \\)";
     var ds2=["\\( y = "+u7lin(1,d-1)+" \\)","\\( y = "+u7lin(a2,d)+" \\)","\\( y = "+u7lin(a2+1,d-a2)+" \\)"];
     var sol2="At \\( x = 1 \\) the point on the curve is \\( (1, "+d+") \\) because \\( \\ln 1 = 0 \\). The derivative is \\( y' = \\frac{"+a2+"}{x} \\), so the slope at \\( x = 1 \\) is \\( "+a2+" \\). \\[ \\begin{aligned} y - "+d+" &= "+a2+"(x - 1) \\\\ y &= "+u7lin(a2,d-a2)+" \\end{aligned} \\] The tangent line is <b>\\( y = "+u7lin(a2,d-a2)+" \\)</b>.";
-    return mcq("Find the equation of the tangent line to \\( y = "+a2+" \\ln x"+dstr+" \\) at \\( x = 1 \\).",key2,ds2,sol2,{mode:2,a:a2,d:d});
+    return mcq("Find the equation of the tangent line to \\( y = "+a2+" \\ln x"+dstr+" \\) at \\( x = 1 \\).",key2,ds2,sol2,{mode:2, shape:"te-"+((2)===3?"extremum":"tangent"),a:a2,d:d});
   }
   var b=ri(-4,4), c3=pick([1,2,-1]);
   var ex3=(c3===1?"x":c3===-1?"-x":c3+"x");
@@ -5318,7 +5318,7 @@ E("u7-tangent-extremum",7,["3.43"],2,"gen",function(){
   var fs="\\left( "+u7lin(1,b)+" \\right) e^{"+ex3+"}";
   var dInner=u7poly([[c3,1],[c3*b+1,0]]);
   var sol3="Differentiate with the product rule. \\[ \\begin{aligned} f'(x) &= e^{"+ex3+"} + "+c3+" \\left( "+u7lin(1,b)+" \\right) e^{"+ex3+"} \\\\ &= e^{"+ex3+"} \\left( "+dInner+" \\right) \\end{aligned} \\] The exponential factor is always positive, so \\( f'(x) = 0 \\) where \\( "+dInner+" = 0 \\), giving \\( x = "+fmt(xs)+" \\). The sign of \\( f' \\) changes from "+(c3>0?"negative to positive":"positive to negative")+" there, so this is the "+kind+" point. The \\( x \\)-coordinate is <b>"+fmt(xs)+"</b>.";
-  return numq("Find the \\( x \\)-coordinate of the "+kind+" point on the graph of \\( f(x) = "+fs+" \\).",xs,0.011,sol3,{mode:3,b:b,c:c3});
+  return numq("Find the \\( x \\)-coordinate of the "+kind+" point on the graph of \\( f(x) = "+fs+" \\).",xs,0.011,sol3,{mode:3, shape:"te-"+((3)===3?"extremum":"tangent"),b:b,c:c3});
 });
 
 E("u7-growth-decay",7,["3.43"],2,"gen",function(){
@@ -5361,7 +5361,7 @@ E("u7-log-diff-compute",7,["3.45"],2,"gen",function(){
       solBody="\\( \\ln y = "+(n>1?n+"x \\ln "+baseIn:"x \\ln "+baseIn)+" \\), and differentiating gives \\( \\frac{y'}{y} = "+(n>1?n+" \\ln "+baseIn+" + "+n:"\\ln "+baseIn+" + 1")+" \\) by the product rule.";
     }
     var sol="Take the natural logarithm of both sides and differentiate. "+solBody+" Multiplying both sides by \\( y \\) gives the derivative. The derivative is <b>"+key+"</b>.";
-    return mcq("Use logarithmic differentiation to find the derivative of \\( y = "+fstr+" \\).",key,ds,sol,{mode:1,m:m,n:n,x0:2});
+    return mcq("Use logarithmic differentiation to find the derivative of \\( y = "+fstr+" \\).",key,ds,sol,{mode:1, shape:"mode-"+(1),m:m,n:n,x0:2});
   }
   var a=pick([2,3,4]), c=pick([1,2,3]), d=pick([1,2,3]), pt=pick([1,2]);
   var ans=(function(){var y=Math.pow(pt,a-1)*Math.pow(pt+c,d-1)*(a*(pt+c)+d*pt);return y;})();
@@ -5369,7 +5369,7 @@ E("u7-log-diff-compute",7,["3.45"],2,"gen",function(){
   var ratio=FR(a*(pt+c)+d*pt,""+(pt*(pt+c)));
   var fac=(d===1?"\\left( x + "+c+" \\right)":"\\left( x + "+c+" \\right)^{"+d+"}");
   var sol2="Take the natural logarithm of both sides, then differentiate. \\[ \\begin{aligned} \\ln y &= "+a+" \\ln x + "+d+" \\ln(x + "+c+") \\\\ \\frac{y'}{y} &= \\frac{"+a+"}{x} + \\frac{"+d+"}{x + "+c+"} \\end{aligned} \\] At \\( x = "+pt+" \\), \\( \\frac{y'}{y} = "+ratio+" \\) and \\( y = "+yv+" \\), so \\( y' = "+yv+" \\cdot "+ratio+" = "+ans+" \\). The value is <b>"+ans+"</b>.";
-  return numq("Let \\( y = x^{"+a+"} "+fac+" \\). Use logarithmic differentiation to find \\( y'("+pt+") \\).",ans,0.011,sol2,{mode:2,a:a,c:c,d:d,pt:pt});
+  return numq("Let \\( y = x^{"+a+"} "+fac+" \\). Use logarithmic differentiation to find \\( y'("+pt+") \\).",ans,0.011,sol2,{mode:2, shape:"mode-"+(2),a:a,c:c,d:d,pt:pt});
 });
 
 E("u7-hyperbolic-values",7,["3.46","3.47","3.48"],2,"gen",function(){
@@ -5389,7 +5389,7 @@ E("u7-hyperbolic-values",7,["3.46","3.47","3.48"],2,"gen",function(){
     var ds=[], usedV={}; usedV[kf[0]/kf[1]]=1;
     for(var i=0;i<sibs.length&&ds.length<3;i++){var sf=fracFor(sibs[i]);var v=sf[0]/sf[1];if(usedV[v])continue;usedV[v]=1;ds.push("\\( "+u7fracR(sf[0],sf[1])+" \\)");}
     var sol="Use the exponential definitions with \\( e^{\\ln "+n+"} = "+n+" \\) and \\( e^{-\\ln "+n+"} = \\frac{1}{"+n+"} \\). For \\( "+fnTex(fn)+"(\\ln "+n+") \\), substituting those values and simplifying the fraction gives \\( "+u7fracR(kf[0],kf[1])+" \\). The exact value is <b>\\( "+u7fracR(kf[0],kf[1])+" \\)</b>.";
-    return mcq("What is the exact value of \\( "+fnTex(fn)+"(\\ln "+n+") \\)?",key,ds,sol,{mode:"val",fn:fn,n:n});
+    return mcq("What is the exact value of \\( "+fnTex(fn)+"(\\ln "+n+") \\)?",key,ds,sol,{mode:"val", shape:"mode-"+("val"),fn:fn,n:n});
   }
   var fn2=pick(["sinh","cosh","tanh"]), a=pick([2,3,4,5]), arg=a+"x";
   var key2, ds2;
@@ -5404,7 +5404,7 @@ E("u7-hyperbolic-values",7,["3.46","3.47","3.48"],2,"gen",function(){
     ds2=["\\( \\operatorname{sech}^2("+arg+") \\)","\\( -"+a+" \\operatorname{sech}^2("+arg+") \\)","\\( "+a+" \\operatorname{sech}^2(x) \\)"];
   }
   var sol2="The derivatives of the hyperbolic functions mirror the circular ones, with \\( \\sinh \\) and \\( \\cosh \\) trading places and \\( \\tanh \\) giving \\( \\operatorname{sech}^2 \\). The chain rule then multiplies by the derivative of the inside, which is \\( "+a+" \\). The derivative is <b>"+key2+"</b>.";
-  return mcq("Find the derivative of \\( y = \\"+fn2+"("+arg+") \\).",key2,ds2,sol2,{mode:"der",fn:fn2,a:a,x0:0.7});
+  return mcq("Find the derivative of \\( y = \\"+fn2+"("+arg+") \\).",key2,ds2,sol2,{mode:"der", shape:"mode-"+("der"),fn:fn2,a:a,x0:0.7});
 });
 
 E("u7-log-diff-error",7,["3.45"],3,"var",varset([
@@ -5474,19 +5474,19 @@ E("u7-hyperbolic-solve",7,["3.46"],2,"gen",function(){
     var ds=["\\( \\ln "+d1arg+" \\)","\\( \\ln "+(p*p)+" \\)","\\( \\ln "+(p+q)+" \\)"];
     var twoF=u7fracR(p*p-q*q,p*q);
     var sol="Write \\( \\sinh x \\) with exponentials and multiply through by \\( 2e^x \\) to clear the negative power. \\[ \\begin{aligned} \\frac{e^x - e^{-x}}{2} &= "+u7fracR(F[0],F[1])+" \\\\ e^{2x} - "+twoF+" e^x - 1 &= 0 \\\\ e^x &= "+u7fracR(F[0],F[1])+" + \\sqrt{\\left( "+u7fracR(F[0],F[1])+" \\right)^2 + 1} = "+u7fracR(F[0],F[1])+" + "+u7fracR(C[0],C[1])+" = "+lnArg+" \\end{aligned} \\] The other root is negative and \\( e^x \\) is always positive, so it is rejected. Taking logarithms gives \\( x = \\ln "+lnArg+" \\). The solution is <b>\\( \\ln "+lnArg+" \\)</b>.";
-    return mcq("Solve the equation \\( \\sinh x = "+u7fracR(F[0],F[1])+" \\) for \\( x \\).",key,ds,sol,{mode:1,p:p,q:q});
+    return mcq("Solve the equation \\( \\sinh x = "+u7fracR(F[0],F[1])+" \\) for \\( x \\).",key,ds,sol,{mode:1, shape:"hs-"+((1)===1?"solve":"identity"),p:p,q:q});
   }
   if(mode===2){
     var pos=Math.random()<0.5, sgn=pos?1:-1;
     var key2="\\( "+u7fracR(sgn*F[0],F[1])+" \\)";
     var ds2=["\\( "+u7fracR(-sgn*F[0],F[1])+" \\)","\\( "+u7fracR(Tv[0],Tv[1])+" \\)","\\( "+u7fracR(C[0],C[1])+" \\)"];
     var sol2="Use the identity \\( \\cosh^2 x - \\sinh^2 x = 1 \\). Then \\( \\sinh^2 x = \\cosh^2 x - 1 = \\left( "+u7fracR(C[0],C[1])+" \\right)^2 - 1 = \\left( "+u7fracR(F[0],F[1])+" \\right)^2 \\), so \\( \\sinh x = \\pm "+u7fracR(F[0],F[1])+" \\). Since \\( x "+(pos?">":"<")+" 0 \\) and \\( \\sinh \\) has the same sign as its input, the "+(pos?"positive":"negative")+" value is the one that fits. The value is <b>\\( "+u7fracR(sgn*F[0],F[1])+" \\)</b>.";
-    return mcq("If \\( \\cosh x = "+u7fracR(C[0],C[1])+" \\) and \\( x "+(pos?">":"<")+" 0 \\), what is the exact value of \\( \\sinh x \\)?",key2,ds2,sol2,{mode:2,p:p,q:q,sgn:sgn});
+    return mcq("If \\( \\cosh x = "+u7fracR(C[0],C[1])+" \\) and \\( x "+(pos?">":"<")+" 0 \\), what is the exact value of \\( \\sinh x \\)?",key2,ds2,sol2,{mode:2, shape:"hs-"+((2)===1?"solve":"identity"),p:p,q:q,sgn:sgn});
   }
   var key3="\\( "+u7fracR(C[0],C[1])+" \\)";
   var ds3=["\\( "+u7fracR(F[0],F[1])+" \\)","\\( "+u7fracR(C[0],F[0])+" \\)","\\( "+u7fracR(2*p*q,C[0])+" \\)"];
   var sol3="Use \\( \\operatorname{sech}^2 x = 1 - \\tanh^2 x \\), the reciprocal form of the main identity. Then \\( \\cosh^2 x = \\frac{1}{1 - \\tanh^2 x} = \\frac{1}{1 - \\left( "+u7fracR(Tv[0],Tv[1])+" \\right)^2} = \\left( "+u7fracR(C[0],C[1])+" \\right)^2 \\). Since \\( \\cosh x \\) is always positive, the positive root is taken. The value is <b>\\( "+u7fracR(C[0],C[1])+" \\)</b>.";
-  return mcq("If \\( \\tanh x = "+u7fracR(Tv[0],Tv[1])+" \\), what is the exact value of \\( \\cosh x \\)?",key3,ds3,sol3,{mode:3,p:p,q:q});
+  return mcq("If \\( \\tanh x = "+u7fracR(Tv[0],Tv[1])+" \\), what is the exact value of \\( \\cosh x \\)?",key3,ds3,sol3,{mode:3, shape:"hs-"+((3)===1?"solve":"identity"),p:p,q:q});
 });
 
 /* Bimodal build additions (Nov 19, 2026): one written-form entry for Unit 7 on indicator 3.48, which carries only one written entry, and one selected-response entry on indicator 3.47, which carries only one entry in total. SME-flagged for the specialist pass. */
@@ -5822,7 +5822,7 @@ E("u8-general-antiderivative",8,["4.2"],2,"gen",function(){
   var sol="Antidifferentiate term by term: raise each power by 1 and divide by the new power, divide by the coefficient of \\( x \\) inside each sine, cosine, or exponential, and give \\( \\frac{1}{x} \\) a logarithm. \\[ \\begin{aligned} \\int \\left( "+fStr+" \\right) \\, dx &= "+A.ks+" + C \\end{aligned} \\] Differentiating the result term by term returns the integrand, which confirms it. The general antiderivative is <b>\\( "+A.ks+" + C \\)</b>.";
   return mcq(prompt, "\\( "+A.ks+" + C \\)",
     ["\\( "+A.d1+" + C \\)", "\\( "+A.d2+" + C \\)", "\\( "+A.d3+" + C \\)"],
-    sol, {mode:A.mode, terms:A.terms, keyT:A.keyT, d1T:A.derT, d2T:A.flipT, d3T:A.errT});
+    sol, {mode:A.mode, shape:"mode-"+(A.mode), terms:A.terms, keyT:A.keyT, d1T:A.derT, d2T:A.flipT, d3T:A.errT});
 });
 
 /* ---------- 4.5: particular solution (L2, gen, numq) ---------- */
@@ -5863,7 +5863,7 @@ E("u8-motion-velocity",8,["4.6"],2,"gen",function(){
     ans=disp;
     sol="Displacement is the definite integral of velocity over the interval. \\[ \\begin{aligned} \\int_{0}^{"+T+"} \\left( "+vStr+" \\right) \\, dt &= \\left[ "+u8PFr([a/3,b/2,c,0],"t")+" \\right]_{0}^{"+T+"} \\\\ &= "+disp+" \\end{aligned} \\] The displacement is <b>"+disp+" metres</b>.";
   }
-  return numq(prompt, ans, 0.011, sol, {coeffs:[a,b,c], s0:s0, T:T, askPos:askPos});
+  return numq(prompt, ans, 0.011, sol, {coeffs:[a,b,c], s0:s0, T:T, askPos:askPos, shape:"mv-"+((askPos)?"position":"displacement")});
 });
 
 /* ---------- 4.6: motion from acceleration (L2, gen, numq) ---------- */
@@ -5877,7 +5877,7 @@ E("u8-motion-acceleration",8,["4.6"],2,"gen",function(){
   var aStr=u8P([p,q],"t");
   var prompt="A particle moves along a line with acceleration \\( a(t) = "+aStr+" \\) metres per second squared, where \\( t \\) is in seconds. Its initial velocity is \\( v(0) = "+v0+" \\) metres per second and its initial position is \\( s(0) = "+s0+" \\) metres. Find its "+(askV?"velocity, in metres per second,":"position, in metres,")+" at \\( t = "+T+" \\).";
   var sol="Antidifferentiate twice, using the initial velocity after the first step and the initial position after the second. \\[ \\begin{aligned} v(t) &= "+u8PFr([p/2,q,v0],"t")+" \\\\ s(t) &= "+u8PFr([p/6,q/2,v0,s0],"t")+" \\\\ "+(askV?"v("+T+")":"s("+T+")")+" &= "+ans+" \\end{aligned} \\] The "+(askV?"velocity":"position")+" at \\( t = "+T+" \\) is <b>"+ans+(askV?" metres per second":" metres")+"</b>.";
-  return numq(prompt, ans, 0.011, sol, {pq:[p,q], v0:v0, s0:s0, T:T, askV:askV});
+  return numq(prompt, ans, 0.011, sol, {pq:[p,q], v0:v0, s0:s0, T:T, askV:askV, shape:"ma-"+((askV)?"velocity":"position")});
 });
 
 /* ---------- 4.7: finite-sum area estimate (L2, gen, numq) ---------- */
@@ -5905,7 +5905,7 @@ E("u8-area-estimate",8,["4.7"],1,"gen",function(){
   else if(method==="right") sumStr=fmt(h)+" \\left( "+vs.slice(1,5).map(fmt).join(" + ")+" \\right)";
   else sumStr=fmt(h)+" \\left( "+fmt((vs[0]+vs[4])/2)+" + "+vs.slice(1,4).map(fmt).join(" + ")+" \\right)";
   var sol="Each subinterval has width \\( \\Delta x = "+fmt(h)+" \\). The "+mName+" sum multiplies the width by the chosen function values and adds. \\[ \\begin{aligned} A &\\approx "+sumStr+" \\\\ &= "+fmt(ans)+" \\end{aligned} \\] The estimated area is <b>"+fmt(ans)+" square units</b>.";
-  return numq(prompt, ans, 0.011, sol, {vals:vs, h:h, method:method, coeffs:[al,be,ga]});
+  return numq(prompt, ans, 0.011, sol, {vals:vs, h:h, method:method, shape:"method-"+(method), coeffs:[al,be,ga]});
 });
 
 /* ---------- 4.8, 4.9: Riemann sum to definite integral (L3, gen) ---------- */
@@ -5950,7 +5950,7 @@ E("u8-definite-eval",8,["4.11"],2,"gen",function(){
     var FCs=cs.map(function(c,i){ return c/(cs.length-i); }).concat([0]); // trailing constant: u8PFr reads degree from length, and the antiderivative is one degree higher
     var prompt="Evaluate \\( \\int_{"+a+"}^{"+b+"} \\left( "+u8P(cs)+" \\right) \\, dx \\). Give your answer to two decimal places.";
     var sol="Apply the Fundamental Theorem of Calculus: antidifferentiate, then subtract the values at the limits. \\[ \\begin{aligned} \\int_{"+a+"}^{"+b+"} \\left( "+u8P(cs)+" \\right) \\, dx &= \\left[ "+u8PFr(FCs)+" \\right]_{"+a+"}^{"+b+"} \\\\ &= "+fmt(F(b))+" - \\left( "+fmt(F(a))+" \\right) \\\\ &= "+fmt(ans)+" \\end{aligned} \\] The value of the integral is <b>"+fmt(ans)+"</b>.";
-    return numq(prompt, ans, 0.011, sol, {kind:"poly", coeffs:cs, a:a, b:b});
+    return numq(prompt, ans, 0.011, sol, {kind:"poly", shape:"kind-"+("poly"), coeffs:cs, a:a, b:b});
   }
   if(roll<0.78){ // property mode on a quadratic with clean values
     var A=3*pick([-2,-1,1,2]), B=2*ri(-3,3);
@@ -5969,7 +5969,7 @@ E("u8-definite-eval",8,["4.11"],2,"gen",function(){
       ansP=-V;
       solP="Reversing the limits of a definite integral negates its value, since the antiderivative is then subtracted in the opposite order. \\[ \\begin{aligned} \\int_{"+hi+"}^{"+lo+"} f(x) \\, dx &= -\\int_{"+lo+"}^{"+hi+"} f(x) \\, dx \\\\ &= -\\left( "+V+" \\right) = "+(-V)+" \\end{aligned} \\] The value is <b>"+(-V)+"</b>.";
     }
-    return numq(promptP, ansP, 0.011, solP, {kind:"prop", coeffs:[A,B,0], lo:lo, mid:mid, hi:hi, which:which});
+    return numq(promptP, ansP, 0.011, solP, {kind:"prop", shape:"kind-"+("prop"), coeffs:[A,B,0], lo:lo, mid:mid, hi:hi, which:which});
   }
   // curated trig / exponential / reciprocal cases
   var cases=[
@@ -5987,7 +5987,7 @@ E("u8-definite-eval",8,["4.11"],2,"gen",function(){
   var antiStr={sin:"-\\cos x", cos:"\\sin x", sec2:"\\tan x", exp:"e^{x}", rec:"\\ln|x|"}[C.fid];
   var prompt2="Evaluate \\( \\int_{"+C.as+"}^{"+C.bs+"} "+C.s+" \\, dx \\). Give your answer to two decimal places.";
   var sol2="Antidifferentiate and apply the Fundamental Theorem of Calculus. \\[ \\begin{aligned} \\int_{"+C.as+"}^{"+C.bs+"} "+C.s+" \\, dx &= \\left[ "+antiStr+" \\right]_{"+C.as+"}^{"+C.bs+"} \\\\ &= "+fmt(C.val)+" \\end{aligned} \\] The value of the integral is <b>"+fmt(C.val)+"</b>.";
-  return numq(prompt2, C.val, 0.011, sol2, {kind:"cur", fid:C.fid, a:C.a, b:C.b});
+  return numq(prompt2, C.val, 0.011, sol2, {kind:"cur", shape:"kind-"+("cur"), fid:C.fid, a:C.a, b:C.b});
 });
 
 /* ---------- 4.10, 4.11: area under a polynomial (L2, gen, numq) ---------- */
@@ -6123,7 +6123,7 @@ E("u8-add-estimate-expression",8,["4.7"],2,"gen",function(){
   var mName=(method==="left"?"left-endpoint":(method==="right"?"right-endpoint":"trapezoidal"));
   var table=vs.map(function(val,j){return "\\(f("+fmt(j*h)+") = "+val+"\\)";}).join(", ");
   var sol="Each subinterval has width \\(\\Delta x = "+h+"\\). The "+mName+" sum uses the stated function values with that width: \\[ \\begin{aligned} \\Delta x &= "+h+" \\\\ A &\\approx "+exprs[method]+" \\\\ &= "+fmt(ans)+" \\end{aligned} \\] The correct statement is <b>"+key+"</b>.";
-  return mcq("Values of a continuous function \\(f\\) at equally spaced points are given by "+table+". Which statement gives the "+mName+" estimate, using four subintervals, of the area under the graph of \\(f\\) from \\(x = 0\\) to \\(x = "+fmt(4*h)+"\\)?",key,ds,sol,{h:h,m:m,q:q,method:method,vs:vs});
+  return mcq("Values of a continuous function \\(f\\) at equally spaced points are given by "+table+". Which statement gives the "+mName+" estimate, using four subintervals, of the area under the graph of \\(f\\) from \\(x = 0\\) to \\(x = "+fmt(4*h)+"\\)?",key,ds,sol,{h:h,m:m,q:q,method:method, shape:"method-"+(method),vs:vs});
 });
 
 /* ----- bank-fix.js ----- */
@@ -6173,7 +6173,7 @@ E("u1-compose-justify",1,["1.5","1.6"],2,"gen",function(){
     return mcq("Let \\(f(x) = "+FR(1,"x "+u1sgnT(-c))+"\\) and \\(g(x) = x "+u1sgnT(d)+"\\). Which statement about the composite function is correct?",
       key,ds,
       "Compose in the stated order: \\((f \\circ g)(x) = f(g(x)) = "+FR(1,"\\left(x "+u1sgnT(d)+"\\right) "+u1sgnT(-c))+" = "+FR(1,"x "+u1sgnT(-ex))+"\\). The denominator is zero when \\(x = "+ex+"\\), so that value is excluded. The correct statement is <b>"+key+"</b>.",
-      {mode:mode,c:c,d:d,ex:ex});
+      {mode:mode, shape:"mode-"+(mode),c:c,d:d,ex:ex});
   }
   var p=ri(2,9),dd=u1nz(-5,5);
   var key2="\\(x^2 "+u1sgnT(-p)+" "+u1sgnT(dd)+"\\)";
@@ -6183,7 +6183,7 @@ E("u1-compose-justify",1,["1.5","1.6"],2,"gen",function(){
   return mcq("Let \\(f(x) = x^2 "+u1sgnT(-p)+"\\) and \\(g(x) = x "+u1sgnT(dd)+"\\). What is \\((g \\circ f)(x)\\)?",
     key2,ds2,
     "In \\((g \\circ f)(x)\\) the outer function is \\(g\\), which adds "+dd+" to its input: \\((g \\circ f)(x) = f(x) "+u1sgnT(dd)+" = x^2 "+u1sgnT(-p)+" "+u1sgnT(dd)+"\\). The squared expansion belongs to \\((f \\circ g)(x)\\), the other order. The composite is <b>"+key2+"</b>.",
-    {mode:mode,p:p,dd:dd});
+    {mode:mode, shape:"mode-"+(mode),p:p,dd:dd});
 });
 
 /* U1 CR3. Solve for the input of a composite (1.5, L3, CR 3) */
@@ -6206,13 +6206,13 @@ E("u1-domain-count-cr",1,["1.3","1.6"],2,"gen",function(){
     return numq("Let \\(f(t) = "+FR(1,"t - "+(s*s))+"\\) and \\(g(x) = x^2\\). How many real numbers are excluded from the domain of \\((f \\circ g)(x)\\)?",
       2,0.01,
       "The composite is \\((f \\circ g)(x) = "+FR(1,"x^2 - "+(s*s))+"\\). It fails where the denominator is zero: \\(x^2 = "+(s*s)+"\\), which happens at \\(x = "+s+"\\) and \\(x = "+(-s)+"\\). That is <b>2</b> excluded numbers.",
-      {mode:mode,s:s,ans:2});
+      {mode:mode, shape:"mode-"+(mode),s:s,ans:2});
   }
   var c=ri(3,9),d=ri(-3,5),ans=c-d;
   return numq("Let \\(f(t) = \\sqrt{t "+u1sgnT(-c)+"}\\) and \\(g(x) = x "+u1sgnT(d)+"\\). What is the smallest integer in the domain of \\((f \\circ g)(x)\\)?",
     ans,0.01,
     "The composite is \\((f \\circ g)(x) = \\sqrt{x "+u1sgnT(d)+" "+u1sgnT(-c)+"}\\). A square root needs its radicand to be at least zero: \\(x "+u1sgnT(d-c)+" \\geq 0\\), so \\(x \\geq "+ans+"\\). The smallest integer in the domain is <b>"+ans+"</b>.",
-    {mode:mode,c:c,d:d,ans:ans});
+    {mode:mode, shape:"mode-"+(mode),c:c,d:d,ans:ans});
 });
 
 /* U1 CR2b. Recover the outer function of a decomposition (1.7, L3, CR 2) */
@@ -6323,14 +6323,14 @@ E("u3-asymptote-value-cr",3,["1.10"],1,"gen",function(){
     return numq("The graph of \\(f(x) = "+FR(u1quad(p,b,c),u1quad(q,d,e))+"\\) has a horizontal asymptote \\(y = k\\). What is the value of \\(k\\)?",
       mult,0.01,
       "The numerator and denominator have the same degree, so the horizontal asymptote comes from the ratio of the leading coefficients: \\[ k = \\frac{"+p+"}{"+q+"} = "+mult+" \\] The value is <b>"+mult+"</b>.",
-      {mode:mode,ans:mult});
+      {mode:mode, shape:"mode-"+(mode),ans:mult});
   }
   var p2=pick([2,3,-2]),b2=ri(-6,6),c2=ri(-6,6),d2=ri(-5,5),e2=ri(-6,6);
   var numS2=""+p2+"x^3"+(b2!==0?u1sgnT(b2)+"x^2":"")+(c2!==0?u1sgnT(c2)+"x":"");
   return numq("The graph of \\(f(x) = "+FR(numS2,u1quad(1,d2,e2))+"\\) has an oblique asymptote with slope \\(m\\). What is the value of \\(m\\)?",
     p2,0.01,
     "The numerator has degree one more than the denominator, so the oblique asymptote comes from the ratio of the leading terms: \\[ m = \\frac{"+p2+"x^3}{x^2} \\text{ gives slope } "+p2+" \\] More precisely, dividing the leading coefficients, \\(m = "+p2+"\\). The slope is <b>"+p2+"</b>.",
-    {mode:mode,ans:p2});
+    {mode:mode, shape:"mode-"+(mode),ans:p2});
 });
 
 /* U3 CR2b. Solve a rational equation, checking the non-permissible value (1.8, 1.9, L3, CR 2) */
@@ -6344,7 +6344,7 @@ E("u3-rational-equation-cr",3,["1.8","1.9"],2,"gen",function(){
     return numq("Solve the equation \\("+FR("x + "+p,"x "+u1sgnT(-a))+" = "+kk+"\\). What is the solution?",
       x,0.01,
       "The non-permissible value is \\(x = "+a+"\\). Multiply both sides by the denominator: \\(x + "+p+" = "+kk+"\\left(x "+u1sgnT(-a)+"\\right)\\), so \\(x + "+p+" = "+kk+"x "+u1sgnT(-kk*a)+"\\). Collecting terms: \\("+(p+kk*a)+" = "+(kk-1)+"x\\), giving \\(x = "+x+"\\), which is not the non-permissible value, so it stands. The solution is <b>"+x+"</b>.",
-      {mode:mode,a:a,p:p,kk:kk,ans:x});
+      {mode:mode, shape:"mode-"+(mode),a:a,p:p,kk:kk,ans:x});
   }
   var vs=u3Distinct(2,-5,5,false),aa=vs[0],bb2=vs[1];
   var extra=pick([true,false]);
@@ -6353,7 +6353,7 @@ E("u3-rational-equation-cr",3,["1.8","1.9"],2,"gen",function(){
   return numq("How many solutions does the equation \\("+FR(u3FacS(aa)+u3FacS(bb2),u3FacS(aa))+" = "+v+"\\) have?",
     cnt,0.01,
     "The non-permissible value is \\(x = "+aa+"\\). Cancelling the common factor "+u3FacS(aa)+", the equation reduces to \\(x "+(bb2<0?"+ "+(-bb2):"- "+bb2)+" = "+v+"\\), giving \\(x = "+(v+bb2)+"\\). "+(extra?"That value is exactly the non-permissible value, so it must be rejected, and no solution remains. The equation has <b>0</b> solutions.":"That value is permitted, so the equation has <b>1</b> solution."),
-    {mode:mode,aa:aa,bb2:bb2,ans:cnt});
+    {mode:mode, shape:"mode-"+(mode),aa:aa,bb2:bb2,ans:cnt});
 });
 
 /* ----- bank-pk.js ----- */
@@ -6871,7 +6871,7 @@ E("u2-pk-infinite-sum",2,["2.1"], 2, "gen", function () {
     var promptA = "Find the sum of the infinite geometric series \\(" + first3.join(" + ") + " + \\ldots\\)";
     var solA = "The first term is \\(" + t1 + "\\) and the common ratio is \\(r = " + rBody + "\\). Since \\(|r| < 1\\), the series converges, and"
       + "\\[ S_\\infty = \\frac{t_1}{1 - r} = \\frac{" + t1 + "}{1 - \\left(" + rBody + "\\right)} = " + u9fr(Sn, Sd) + " \\]";
-    return mcq(promptA, key, dis, solA, { mode: "findS", t1: t1, rn: c.rn, rd: c.rd, Sn: Sn, Sd: Sd });
+    return mcq(promptA, key, dis, solA, { mode: "findS", shape:"mode-"+("findS"), t1: t1, rn: c.rn, rd: c.rd, Sn: Sn, Sd: Sd });
   }
   var S = ri(6, 40);
   var t1n = S * (c.rd - c.rn), t1d = c.rd;
@@ -6886,7 +6886,7 @@ E("u2-pk-infinite-sum",2,["2.1"], 2, "gen", function () {
   var promptB = "An infinite geometric series with common ratio \\(" + rBody + "\\) has a sum of \\(" + S + "\\). Find its first term.";
   var solB = "Use \\(S_\\infty = \\dfrac{t_1}{1 - r}\\) and solve for \\(t_1\\):"
     + "\\[ \\begin{aligned} " + S + " &= \\frac{t_1}{1 - \\left(" + rBody + "\\right)} \\\\ t_1 &= " + S + " \\cdot \\left(1 - \\left(" + rBody + "\\right)\\right) \\\\ &= " + u9fr(t1n, t1d) + " \\end{aligned} \\]";
-  return mcq(promptB, keyB, disB, solB, { mode: "findT1", t1n: t1n, t1d: t1d, rn: c.rn, rd: c.rd, S: S });
+  return mcq(promptB, keyB, disB, solB, { mode: "findT1", shape:"mode-"+("findT1"), t1n: t1n, t1d: t1d, rn: c.rn, rd: c.rd, S: S });
 });
 E("u3-pk-npv-quadratic",3,["1.8"],2,"gen",function(){
   var shape=pick(["trinom","trinom","dos"]);
@@ -6961,7 +6961,7 @@ E("u3-pk-recip-features",3,["1.8"],2,"gen",function(){
       "A reciprocal function is undefined exactly where its denominator is zero, and that x-value is the vertical asymptote:"+
       "\\[ \\begin{aligned} "+u6Lin(a,b)+" &= 0 \\\\ "+(a===1?"x":a+"x")+" &= "+(-b)+" \\\\ x &= "+k+" \\end{aligned} \\]"+
       "So the graph approaches the line \\(x = "+k+"\\) without ever reaching it. The horizontal asymptote is \\(y = 0\\), which describes the end behaviour, not a vertical line.",
-      {fam:fam, a:a, b:b, va:k});
+      {fam:fam, shape:"rf-"+(/^va/.test((fam))?"asymptote":(fam)), a:a, b:b, va:k});
   }
   if(fam==="va-quad"){
     var r1=ri(-5,2), r2=r1+pick([2,3,4]);
@@ -6970,7 +6970,7 @@ E("u3-pk-recip-features",3,["1.8"],2,"gen",function(){
       "\\(x = "+r1+"\\) and \\(x = "+r2+"\\)",
       ["\\(x = "+(-r1)+"\\) and \\(x = "+(-r2)+"\\)", "\\(x = "+r1+"\\) only", "There are no vertical asymptotes"],
       "Factor the denominator first: \\("+u6Quad(1,-S,P)+" = (x - ("+r1+"))(x - ("+r2+"))\\). The function is undefined where either factor is zero, at \\(x = "+r1+"\\) and \\(x = "+r2+"\\). Each zero of the denominator gives a vertical asymptote, so there are two of them.",
-      {fam:fam, r1:r1, r2:r2});
+      {fam:fam, shape:"rf-"+(/^va/.test((fam))?"asymptote":(fam)), r1:r1, r2:r2});
   }
   if(fam==="domain-range"){
     var a2=pick([1,2,3,-2]), k2=0;
@@ -6980,7 +6980,7 @@ E("u3-pk-recip-features",3,["1.8"],2,"gen",function(){
     return mcq("What are the <b>domain and range</b> of \\(y = \\frac{1}{"+u6Lin(a2,b2)+"}\\)?",
       dr(k2, 0), [dr(-k2, 0), dr(k2, 1), "Domain: all real numbers; range: all real numbers"],
       "The denominator is zero when \\("+u6Lin(a2,b2)+" = 0\\), at \\(x = "+k2+"\\), and the function is undefined there, so \\("+k2+"\\) is excluded from the domain. Every other x-value is allowed. The reciprocal of a real number is never 0, so \\(y = 0\\) is excluded from the range, and every other y-value does occur.",
-      {fam:fam, a:a2, b:b2, va:k2});
+      {fam:fam, shape:"rf-"+(/^va/.test((fam))?"asymptote":(fam)), a:a2, b:b2, va:k2});
   }
   var x0=ri(-5,5), y0=pick([2,4,5,10,-2,-4,-5,-10]), rev=ri(0,1)===0;
   function ptStr(x,y){ return "\\("+u6Pt(x,y)+"\\)"; }
@@ -6992,13 +6992,13 @@ E("u3-pk-recip-features",3,["1.8"],2,"gen",function(){
       ptStr(x0,y0),
       ["\\("+ptRaw(x0,recipDisp)+"\\)", "\\("+ptRaw(recipDisp,x0)+"\\)", ptStr(x0,-y0)],
       "A point \\((a, b)\\) on \\(y = \\frac{1}{f(x)}\\) has \\(b = \\frac{1}{f(a)}\\), so \\(f(a) = \\frac{1}{b}\\). Here \\(b = "+recipDisp+"\\), so \\(f("+x0+") = "+y0+"\\), and the corresponding point on the original function is "+ptStr(x0,y0)+". The x-coordinate does not change between the two graphs.",
-      {fam:fam, x:x0, y:y0, rev:rev});
+      {fam:fam, shape:"rf-"+(/^va/.test((fam))?"asymptote":(fam)), x:x0, y:y0, rev:rev});
   }
   return mcq("The point "+ptStr(x0,y0)+" lies on the graph of \\(y = f(x)\\). Which point lies on the graph of the reciprocal function \\(y = \\frac{1}{f(x)}\\)?",
     "\\("+ptRaw(x0,recipDisp)+"\\)",
     [ptStr(x0,y0), "\\("+ptRaw(recipDisp,x0)+"\\)", ptStr(x0,-y0)],
     "A point \\((a, b)\\) on \\(y = f(x)\\) gives the value \\(f(a) = "+y0+"\\). On the reciprocal function the same x-value appears with the reciprocal of the y-value: \\(\\frac{1}{"+y0+"} = "+recipDisp+"\\). So the corresponding point is \\("+ptRaw(x0,recipDisp)+"\\)",
-    {fam:fam, x:x0, y:y0, rev:rev});
+    {fam:fam, shape:"rf-"+(/^va/.test((fam))?"asymptote":(fam)), x:x0, y:y0, rev:rev});
 });
 E("u3-pk-solve-linear",3,["1.8"],2,"gen",function(){
   var mode=pick(["constOverLin","proportion","selfRatio"]);
@@ -7407,7 +7407,7 @@ E("u6-pk-reflection-points",6,["1.12"], 1, "gen", function () {
     return mcq("The point P(" + x + ", " + y + ") lies on the terminal arm of an angle in standard position. Which point lies on the terminal arm of the angle in Quadrant " + ["I", "II", "III", "IV"][target - 1] + " that has the same reference angle?",
       corr, dis,
       "Angles with the same reference angle have terminal arms that are reflections of one another, so their points have the same coordinate magnitudes with signs set by the quadrant. " + how + ". The point is <b>" + corr + "</b>.",
-      { mode: "points", x: x, y: y, target: target });
+      { mode: "points", shape:"mode-"+("points"), x: x, y: y, target: target });
   }
   var pats = [
     { prompt: "Which statement about the sine ratio on the interval from 0° to 360° is true?",
@@ -7442,7 +7442,7 @@ E("u6-pk-reflection-points",6,["1.12"], 1, "gen", function () {
       sol: "At 180° the terminal arm points along the negative x-axis, so \\(\\cos\\theta = -1\\). Turning toward 270° brings the x-coordinate back up to 0, so cosine increases from -1 to 0." }
   ];
   var p = pick(pats);
-  return mcq(p.prompt, p.correct, p.dis, p.sol + " The true statement is <b>" + p.correct + "</b>.", { mode: "pattern" });
+  return mcq(p.prompt, p.correct, p.dis, p.sol + " The true statement is <b>" + p.correct + "</b>.", { mode: "pattern" , shape:"mode-"+("pattern")});
 });
 E("u7-pk-product-law",7,["3.41"], 1, "gen", function () {
   var a = ri(2, 9), m = ri(2, 6), n = ri(1, 6);
@@ -7480,7 +7480,7 @@ E("u7-pk-two-laws",7,["3.41"], 1, "gen", function () {
   }
   return numq("Evaluate \\(" + expr + "\\) by first writing it as a single power.", val, 0,
     "Apply the exponent law first, then evaluate: \\[ \\begin{aligned} " + steps + " \\end{aligned} \\] So the value is <b>" + fmt(val) + "</b>.",
-    { mode: "two-laws-" + mode, a: a });
+    { mode: "two-laws-" + mode, shape:"mode-"+("two-laws-" + mode), a: a });
 }, ["Use an exponent law to write the expression as one power first.", "Combine the exponents with the matching law, then evaluate that power."]);
 E("u7-pk-evaluate-exp",7,["3.41"],1,"gen",function(){
   var mode=ri(1,4);
@@ -7494,7 +7494,7 @@ E("u7-pk-evaluate-exp",7,["3.41"],1,"gen",function(){
       "The denominator names the root and the numerator names the power: \\["+
       "\\begin{aligned} "+b+"^{"+FR(m,n)+"} &= \\left("+u2radS(n,b)+"\\right)^"+m+" \\\\ &= "+r+"^"+m+" \\\\ &= "+ans+" \\end{aligned} \\]"+
       " The value is <b>\\("+ans+"\\)</b>.",
-      {mode:mode,b:b,m:m,n:n,r:r,ans:ans});
+      {mode:mode, shape:"mode-"+(mode),b:b,m:m,n:n,r:r,ans:ans});
   }
   if(mode===2){
     var fam=pick([2,5]),n2,m2,r2;
@@ -7506,7 +7506,7 @@ E("u7-pk-evaluate-exp",7,["3.41"],1,"gen",function(){
       "Take the root first, then the power, then the reciprocal for the negative exponent: \\["+
       "\\begin{aligned} "+b2+"^{-"+FR(m2,n2)+"} &= "+FR(1,b2+"^{"+FR(m2,n2)+" }")+" \\\\ &= "+FR(1,den+"")+" \\\\ &= "+ans2+" \\end{aligned} \\]"+
       " The value is <b>\\("+ans2+"\\)</b>.",
-      {mode:mode,b:b2,m:m2,n:n2,r:r2,ans:ans2});
+      {mode:mode, shape:"mode-"+(mode),b:b2,m:m2,n:n2,r:r2,ans:ans2});
   }
   if(mode===3){
     var nA=pick([2,3]),rA=nA===2?ri(2,10):ri(2,5),mA=ri(1,3),tgA=0;
@@ -7522,7 +7522,7 @@ E("u7-pk-evaluate-exp",7,["3.41"],1,"gen",function(){
       "Evaluate each power separately, root first and then the power: \\["+
       "\\begin{aligned} "+bA+"^{"+FR(mA,nA)+"} &= "+vA+" \\\\ "+bB+"^{"+FR(mB,nB)+"} &= "+vB+" \\\\ "+vA+" + "+vB+" &= "+ans3+" \\end{aligned} \\]"+
       " The value is <b>\\("+ans3+"\\)</b>.",
-      {mode:mode,bA:bA,mA:mA,nA:nA,bB:bB,mB:mB,nB:nB,ans:ans3});
+      {mode:mode, shape:"mode-"+(mode),bA:bA,mA:mA,nA:nA,bB:bB,mB:mB,nB:nB,ans:ans3});
   }
   var a4=ri(2,6),p4=ri(1,3),q4=p4+ri(1,4),ans4=Math.pow(a4,q4-p4);
   return numq("Evaluate \\("+a4+"^{-"+p4+"} \\times "+a4+"^{"+q4+"}\\).",
@@ -7530,7 +7530,7 @@ E("u7-pk-evaluate-exp",7,["3.41"],1,"gen",function(){
     "The bases are the same, so add the exponents (the negative exponent subtracts): \\["+
     "\\begin{aligned} "+a4+"^{-"+p4+"} \\times "+a4+"^{"+q4+"} &= "+a4+"^{"+(q4-p4)+"} \\\\ &= "+ans4+" \\end{aligned} \\]"+
     " The value is <b>\\("+ans4+"\\)</b>.",
-    {mode:mode,a:a4,p:p4,q:q4,ans:ans4});
+    {mode:mode, shape:"mode-"+(mode),a:a4,p:p4,q:q4,ans:ans4});
 });
 /* Log follow-up (November 16, 2026): five entries borrowed verbatim
    from the Mathematics 3200 bank's Unit 8 (Logarithmic Functions),
@@ -7590,7 +7590,7 @@ E("u7-pk-convert-form",7,["3.41"],1,"gen",function(){
       ["\\(" + e + "\\) raised to the power \\(" + b + "\\) gives \\(" + A + "\\)",
        "\\(" + b + "\\) raised to the power \\(" + A + "\\) gives \\(" + e + "\\)",
        "\\(" + A + "\\) raised to the power \\(" + b + "\\) gives \\(" + e + "\\)"],
-      sol, {mode:mode, b:b, e:e});
+      sol, {mode:mode, shape:"mode-"+(mode), b:b, e:e});
   }
   if (mode === "toExp"){
     var dis = neg
@@ -7600,7 +7600,7 @@ E("u7-pk-convert-form",7,["3.41"],1,"gen",function(){
       : ["\\(" + u8pow(e, b) + " = " + Astr + "\\)",
          "\\(" + u8pow(b, A) + " = " + e + "\\)",
          "\\(" + u8pow(A, b) + " = " + e + "\\)"];
-    return mcq("Write \\(" + logEq + "\\) in exponential form.", "\\(" + expEq + "\\)", dis, sol, {mode:mode, b:b, e:e});
+    return mcq("Write \\(" + logEq + "\\) in exponential form.", "\\(" + expEq + "\\)", dis, sol, {mode:mode, shape:"mode-"+(mode), b:b, e:e});
   }
   var dis2 = neg
     ? ["\\(" + u8L(b, Astr) + " = " + (-e) + "\\)",
@@ -7609,7 +7609,7 @@ E("u7-pk-convert-form",7,["3.41"],1,"gen",function(){
     : ["\\(" + u8L(e, Astr) + " = " + b + "\\)",
        "\\(" + u8L(b, "" + e) + " = " + A + "\\)",
        "\\(" + u8L(A, "" + b) + " = " + e + "\\)"];
-  return mcq("Write \\(" + expEq + "\\) in logarithmic form.", "\\(" + logEq + "\\)", dis2, sol, {mode:mode, b:b, e:e});
+  return mcq("Write \\(" + expEq + "\\) in logarithmic form.", "\\(" + logEq + "\\)", dis2, sol, {mode:mode, shape:"mode-"+(mode), b:b, e:e});
 });
 E("u7-pk-exact-value",7,["3.41"],1,"gen",function(){
   var b, Astr, ans, steps;
@@ -7637,27 +7637,27 @@ E("u7-pk-sketch-log",7,["3.41"],1,"gen",function(){
   var ask = pick(["xint","asym","valc","val1","domain","range","dir"]);
   if (ask === "xint"){ q=mcq("What is the \\(x\\)-intercept of the graph of \\(" + fn + "\\)?",
     "\\(1\\)", ["\\(0\\)", "\\(" + cs + "\\)", "\\(-1\\)"],
-    "The graph crosses the \\(x\\)-axis where \\(" + u8L(cs, "x") + " = 0\\). Since \\(" + cs + "^0 = 1\\), this happens at \\(x = 1\\).", {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
+    "The graph crosses the \\(x\\)-axis where \\(" + u8L(cs, "x") + " = 0\\). Since \\(" + cs + "^0 = 1\\), this happens at \\(x = 1\\).", {ask:ask, shape:"ask-"+(ask), c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "asym"){ q=mcq("What is the vertical asymptote of the graph of \\(" + fn + "\\)?",
     "\\(x = 0\\)", ["\\(y = 0\\)", "\\(x = 1\\)", "\\(x = " + cs + "\\)"],
-    "The argument \\(x\\) must stay positive, and as \\(x\\) approaches \\(0\\) the values drop without bound, so the graph approaches the line \\(x = 0\\) but never touches it.", {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
+    "The argument \\(x\\) must stay positive, and as \\(x\\) approaches \\(0\\) the values drop without bound, so the graph approaches the line \\(x = 0\\) but never touches it.", {ask:ask, shape:"ask-"+(ask), c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "valc"){ q=mcq("What is the value of \\(" + fn + "\\) at \\(x = " + cs + "\\)?",
     "\\(1\\)", ["\\(0\\)", "\\(" + cs + "\\)", "\\(-1\\)"],
-    "A logarithm gives the exponent on its base: \\(" + u8L(cs, cs) + " = 1\\) because \\(" + cs + "^1 = " + cs + "\\).", {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
+    "A logarithm gives the exponent on its base: \\(" + u8L(cs, cs) + " = 1\\) because \\(" + cs + "^1 = " + cs + "\\).", {ask:ask, shape:"ask-"+(ask), c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "val1"){ q=mcq("What is the value of \\(" + fn + "\\) at \\(x = 1\\)?",
     "\\(0\\)", ["\\(1\\)", "\\(" + cs + "\\)", "undefined"],
-    "Since \\(" + cs + "^0 = 1\\), the exponent is \\(0\\): \\(" + u8L(cs, "1") + " = 0\\).", {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
+    "Since \\(" + cs + "^0 = 1\\), the exponent is \\(0\\): \\(" + u8L(cs, "1") + " = 0\\).", {ask:ask, shape:"ask-"+(ask), c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "domain"){ q=mcq("What is the domain of \\(" + fn + "\\)?",
     "\\(x > 0\\)", ["\\(x \\ge 0\\)", "\\(x < 0\\)", "all real numbers"],
-    "A logarithm is defined only for positive arguments, so \\(x > 0\\).", {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
+    "A logarithm is defined only for positive arguments, so \\(x > 0\\).", {ask:ask, shape:"ask-"+(ask), c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "range"){ q=mcq("What is the range of \\(" + fn + "\\)?",
     "all real numbers", ["\\(y > 0\\)", "\\(y \\ge 0\\)", "\\(y < 0\\)"],
-    "As \\(x\\) grows, the logarithm grows without bound, and as \\(x\\) approaches \\(0\\) it falls without bound, so every real value occurs.", {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
+    "As \\(x\\) grows, the logarithm grows without bound, and as \\(x\\) approaches \\(0\\) it falls without bound, so every real value occurs.", {ask:ask, shape:"ask-"+(ask), c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
   var inc = C.v > 1;
   var q=mcq("As \\(x\\) increases, the values of \\(" + fn + "\\)",
     inc ? "increase" : "decrease",
     [inc ? "decrease" : "increase", "stay the same", "increase, then decrease"],
-    (inc ? "The base \\(" + cs + "\\) is greater than \\(1\\), so larger inputs need larger exponents: the graph rises." : "The base \\(" + cs + "\\) is between \\(0\\) and \\(1\\), so larger inputs need smaller exponents: the graph falls."), {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q;
+    (inc ? "The base \\(" + cs + "\\) is greater than \\(1\\), so larger inputs need larger exponents: the graph rises." : "The base \\(" + cs + "\\) is between \\(0\\) and \\(1\\), so larger inputs need smaller exponents: the graph falls."), {ask:ask, shape:"ask-"+(ask), c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q;
 });
 E("u7-pk-laws-equivalent",7,["3.41"],2,"gen",function(){
   var b = pick([2,3,5,10]);
@@ -7674,7 +7674,7 @@ E("u7-pk-laws-equivalent",7,["3.41"],2,"gen",function(){
        "\\(" + u8L(b, X) + " + " + u8L(b, Y) + " - " + u8L(b, Z) + "\\)",
        "\\(" + E1 + u8L(b, X) + " - " + E2 + u8L(b, Y) + " - " + E3 + u8L(b, Z) + "\\)"],
       "Apply the quotient law, then the product law, then the power law: " + steps + " The quotient contributes the subtraction, and each exponent becomes a coefficient.",
-      {mode:"expand", b:b});
+      {mode:"expand", shape:"mode-"+("expand"), b:b});
   }
   return mcq("Which single logarithm is equivalent to " + expanded + "?",
     single,
@@ -7682,7 +7682,7 @@ E("u7-pk-laws-equivalent",7,["3.41"],2,"gen",function(){
      "\\(" + u8L(b, "\\left(" + u8frac(Z + "^{" + E3 + "}", X + "^{" + E1 + "} " + Y + "^{" + E2 + "}") + "\\right)") + "\\)",
      "\\(" + u8L(b, "\\left(" + u8frac("(" + E1 + X + ")(" + E2 + Y + ")", "(" + E3 + Z + ")") + "\\right)") + "\\)"],
     "Reverse the laws: each coefficient becomes an exponent (power law), the sum becomes a product (product law), and the subtracted term goes to the denominator (quotient law): " + steps,
-    {mode:"condense", b:b});
+    {mode:"condense", shape:"mode-"+("condense"), b:b});
 });
 // Level 3 audit Nov 29, 2026: retagged 3 to 1. Prior knowledge: one recalled fact about inverse pairs per deal (swap the coordinates, reflect in y = x, domain and range swap), the profile of Math 3200 u8-inverse-graph, retagged to Level 1 in that audit.
 E("u7-pk-inverse-graph",7,["3.41"],1,"gen",function(){
@@ -7693,7 +7693,7 @@ E("u7-pk-inverse-graph",7,["3.41"],1,"gen",function(){
       "\\(y = x\\)",
       ["\\(y = -x\\)", "the \\(x\\)-axis", "the \\(y\\)-axis"],
       "The two functions are inverses, so each point \\((a, b)\\) on one graph corresponds to the point \\((b, a)\\) on the other. Swapping the coordinates of every point is a reflection in the line \\(y = x\\).",
-      {mode:mode, c:c});
+      {mode:mode, shape:"ig-"+(((mode)==="log2exp"||(mode)==="exp2log")?"point":(mode)), c:c});
     q.figure = u8invSVG(c); return q;
   }
   if (mode === "swap"){
@@ -7703,13 +7703,13 @@ E("u7-pk-inverse-graph",7,["3.41"],1,"gen",function(){
         "its range",
         ["its domain", "its \\(x\\)-intercept", "its asymptote"],
         "Inverse functions swap domain and range: \\(y = " + u8L(c2, "x") + "\\) has domain \\(x > 0\\), and \\(y = " + c2 + "^{x}\\) has range \\(y > 0\\). The domains are different: the exponential function is defined for every real \\(x\\).",
-        {mode:mode, c:c2});if(c2<=3)q.figure=u8invSVG(c2);return q;
+        {mode:mode, shape:"ig-"+(((mode)==="log2exp"||(mode)==="exp2log")?"point":(mode)), c:c2});if(c2<=3)q.figure=u8invSVG(c2);return q;
     }
     var q=mcq("The range of \\(y = " + c2 + "^{x}\\) is the same as which feature of \\(y = " + u8L(c2, "x") + "\\)?",
       "its domain",
       ["its range", "its \\(y\\)-intercept", "its asymptote"],
       "Inverse functions swap domain and range: \\(y = " + c2 + "^{x}\\) has range \\(y > 0\\), and \\(y = " + u8L(c2, "x") + "\\) has domain \\(x > 0\\).",
-      {mode:mode, c:c2});if(c2<=3)q.figure=u8invSVG(c2);return q;
+      {mode:mode, shape:"ig-"+(((mode)==="log2exp"||(mode)==="exp2log")?"point":(mode)), c:c2});if(c2<=3)q.figure=u8invSVG(c2);return q;
   }
   if (mode === "intercepts"){
     var c3 = pick([2,3,5,10]);
@@ -7719,7 +7719,7 @@ E("u7-pk-inverse-graph",7,["3.41"],1,"gen",function(){
        "Both graphs pass through the point \\((0, 0)\\)",
        "Both graphs pass through the point \\((1, 1)\\)"],
       "The logarithm is \\(0\\) when its argument is \\(1\\), so \\((1, 0)\\) is on the logarithmic graph. The exponential function has value \\(1\\) at \\(x = 0\\), so \\((0, 1)\\) is on its graph. The two points are the image of each other under the swap \\((a, b) \\to (b, a)\\).",
-      {mode:mode, c:c3});
+      {mode:mode, shape:"ig-"+(((mode)==="log2exp"||(mode)==="exp2log")?"point":(mode)), c:c3});
   }
   var c4, p;
   if (mode === "exp2log"){
@@ -7734,7 +7734,7 @@ E("u7-pk-inverse-graph",7,["3.41"],1,"gen",function(){
        "\\(\\left(" + vs + ", " + (-p) + "\\right)\\)",
        "\\(\\left(" + (-p) + ", " + vs + "\\right)\\)"],
       "Inverse functions swap coordinates: the point \\(\\left(" + p + ", " + vs + "\\right)\\) on \\(y = " + c4 + "^{x}\\) corresponds to \\(\\left(" + vs + ", " + p + "\\right)\\) on \\(y = " + u8L(c4, "x") + "\\), since \\(" + u8L(c4, vs) + " = " + p + "\\).",
-      {mode:mode, c:c4, p:p});if(c4<=3)q.figure=u8invSVG(c4);return q;
+      {mode:mode, shape:"ig-"+(((mode)==="log2exp"||(mode)==="exp2log")?"point":(mode)), c:c4, p:p});if(c4<=3)q.figure=u8invSVG(c4);return q;
   }
   c4 = pick([2,3,5,10]);
   var ps2 = c4 === 2 ? [-3,-2,-1,1,2,3] : (c4 === 3 ? [-2,-1,1,2,3] : (c4 === 5 ? [-1,1,2] : [-2,-1,1,2,3]));
@@ -7747,7 +7747,7 @@ E("u7-pk-inverse-graph",7,["3.41"],1,"gen",function(){
      "\\(\\left(" + (-p) + ", " + vs2 + "\\right)\\)",
      "\\(\\left(" + vs2 + ", " + (-p) + "\\right)\\)"],
     "Inverse functions swap coordinates: the point \\(\\left(" + vs2 + ", " + p + "\\right)\\) on \\(y = " + u8L(c4, "x") + "\\) corresponds to \\(\\left(" + p + ", " + vs2 + "\\right)\\) on \\(y = " + c4 + "^{x}\\), since \\(" + c4 + "^{" + p + "} = " + vs2 + "\\).",
-    {mode:mode, c:c4, p:p});if(c4<=3)q.figure=u8invSVG(c4);return q;
+    {mode:mode, shape:"ig-"+(((mode)==="log2exp"||(mode)==="exp2log")?"point":(mode)), c:c4, p:p});if(c4<=3)q.figure=u8invSVG(c4);return q;
 });
 E("u8-pk-area-triangle",8,["4.1"], 1, "gen", function(){
   var b=ri(6,16), h=ri(4,12), A=b*h/2;

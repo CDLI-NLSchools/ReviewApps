@@ -603,7 +603,7 @@ E("u3-pk-find-side",3,["7.1"],1,"gen",function(){
   var q=numq("A right triangle ABC has the right angle at C and angle "+V+" is \\("+theta+"^\\circ\\). In the triangle, "+givenText+". Find the length of side "+targetName+", in centimetres, to the nearest tenth.",
     ans,0.06,
     "Let \\(x\\) be the length of side "+targetName+". The known and unknown sides give this ratio at angle "+V+": \\[ \\begin{aligned} "+steps+" \\end{aligned} \\] The length of side "+targetName+" is <b>\\("+u7f1(ans)+"\\) cm</b>.",
-    {mode:mode,V:V,theta:theta,given:given,ans:ans});
+    {mode:mode, shape:"mode-"+(mode),V:V,theta:theta,given:given,ans:ans});
   var oppV,adjV,hypV;
   if(mode===1){hypV=given;oppV=given*u7sinD(theta);adjV=given*u7cosD(theta);}
   else if(mode===2){hypV=given;adjV=given*u7cosD(theta);oppV=given*u7sinD(theta);}
@@ -620,7 +620,7 @@ E("u3-pk-find-side",3,["7.1"],1,"gen",function(){
 // LEVELBASIS: u3-pk-solve-triangle=taught procedure, multi-step
 E("u3-pk-solve-triangle",3,["7.1"],2,"gen",function(){
   var fam=ri(1,4),facts,tasks=[];
-  var P={fam:fam};
+  var P={fam:fam, shape:"fam-"+(fam)};
   if(fam===1){
     var H=ri(14,50),theta=pick(U7_ANGLES);P.H=H;P.theta=theta;
     facts="the hypotenuse AB is \\("+H+"\\) cm and angle A is \\("+theta+"^\\circ\\)";
@@ -814,7 +814,7 @@ E("u3-pk-params-characteristics",3,["7.1"],1,"gen",function(){
     pool.forEach(function(d){if(d!==c&&ds.indexOf(d)<0)ds.push(d);});
     var off=4;while(ds.length<3){var cand=c+off;if(cand!==c&&ds.indexOf(cand)<0)ds.push(cand);off=off>0?-off-1:-off+1;}
     var q=mcq("For "+eq+", what is the y-intercept of the graph?","\\("+c+"\\)",ds.slice(0,3).map(function(d){return "\\("+d+"\\)";}),
-      "The y-intercept is the constant term, \\(c = "+c+"\\): it is where \\(x = 0\\), so \\(y = "+c+"\\)"+".",{mode:mode,a:a,b:b,c:c});
+      "The y-intercept is the constant term, \\(c = "+c+"\\): it is where \\(x = 0\\), so \\(y = "+c+"\\)"+".",{mode:mode, shape:"mode-"+(mode),a:a,b:b,c:c});
     q.figure=parabolaSVG(a,b,c,{});
     return q;
   }
@@ -823,7 +823,7 @@ E("u3-pk-params-characteristics",3,["7.1"],1,"gen",function(){
     var good=up?"Opens upward; the vertex is a minimum":"Opens downward; the vertex is a maximum";
     var all=["Opens upward; the vertex is a minimum","Opens upward; the vertex is a maximum","Opens downward; the vertex is a minimum","Opens downward; the vertex is a maximum"];
     var q=mcq("For "+eq+", which statement describes the graph?",good,all.filter(function(x){return x!==good;}),
-      "The sign of \\(a\\) decides the opening: \\(a = "+a+"\\)"+(up?" is positive, so the parabola opens upward and its vertex is the lowest point — a minimum.":" is negative, so the parabola opens downward and its vertex is the highest point — a maximum."),{mode:mode,a:a,b:b,c:c});
+      "The sign of \\(a\\) decides the opening: \\(a = "+a+"\\)"+(up?" is positive, so the parabola opens upward and its vertex is the lowest point — a minimum.":" is negative, so the parabola opens downward and its vertex is the highest point — a maximum."),{mode:mode, shape:"mode-"+(mode),a:a,b:b,c:c});
     q.figure=parabolaSVG(a,b,c,{});
     return q;
   }
@@ -832,7 +832,7 @@ E("u3-pk-params-characteristics",3,["7.1"],1,"gen",function(){
   var ans=-k,pool2=[k,-2*k,b,-b,2*k],ds2=[];
   pool2.forEach(function(d){if(d!==ans&&ds2.indexOf(d)<0)ds2.push(d);});
   var q=mcq("For "+eq+", what is the axis of symmetry?","\\(x = "+ans+"\\)",ds2.slice(0,3).map(function(d){return "\\(x = "+d+"\\)";}),
-    "The axis of symmetry is \\(x = \\frac{-b}{2a} = \\frac{-("+b+")}{"+(2*a)+"} = "+ans+"\\)"+".",{mode:mode,a:a,b:b,c:c,k:k});
+    "The axis of symmetry is \\(x = \\frac{-b}{2a} = \\frac{-("+b+")}{"+(2*a)+"} = "+ans+"\\)"+".",{mode:mode, shape:"mode-"+(mode),a:a,b:b,c:c,k:k});
   q.figure=parabolaSVG(a,b,c,{});
   return q;
 });
@@ -876,7 +876,7 @@ E("u4-pk-two-laws",4,["4.1"], 1, "gen", function () {
   }
   return numq("Evaluate \\(" + expr + "\\) by first writing it as a single power.", val, 0,
     "Apply the exponent law first, then evaluate: \\[ \\begin{aligned} " + steps + " \\end{aligned} \\] So the value is <b>" + fmt(val) + "</b>.",
-    { mode: "two-laws-" + mode, a: a });
+    { mode: "two-laws-" + mode, shape:"mode-"+("two-laws-" + mode), a: a });
 }, ["Use an exponent law to write the expression as one power first.", "Combine the exponents with the matching law, then evaluate that power."]);
 // Level audit Nov 25, 2026: retagged 2 to 1. Each deal is one exponent law application (product, quotient, power, or power of a product), the Level 1 boundary test; compare u4-pk-two-laws at Level 1.
 // LEVELBASIS: u4-pk-laws-integral=one cued step
@@ -892,7 +892,7 @@ E("u4-pk-laws-integral",4,["4.1"],1,"gen",function(){
       "When multiplying powers with the same base, add the exponents: \\["+
       "\\begin{aligned} x^{"+a+"} \\times x^{"+b+"} &= x^{"+a+" + "+b+"} \\\\ &= x^{"+(a+b)+"} \\end{aligned} \\]"+
       " The simplified form is <b>\\(x^{"+(a+b)+"}\\)</b>.",
-      {mode:mode,a:a,b:b,keyStr:key});
+      {mode:mode, shape:"mode-"+(mode),a:a,b:b,keyStr:key});
   }
   if(mode===2){
     var a2=ri(5,12),b2=ri(2,10),t2=0;
@@ -904,7 +904,7 @@ E("u4-pk-laws-integral",4,["4.1"],1,"gen",function(){
       "When dividing powers with the same base, subtract the exponents: \\["+
       "\\begin{aligned} "+FR("x^{"+a2+"}","x^{"+b2+"}")+" &= x^{"+a2+" - "+b2+"} \\\\ &= x^{"+(a2-b2)+"} \\end{aligned} \\]"+
       " The simplified form is <b>\\(x^{"+(a2-b2)+"}\\)</b>.",
-      {mode:mode,a:a2,b:b2,keyStr:key2});
+      {mode:mode, shape:"mode-"+(mode),a:a2,b:b2,keyStr:key2});
   }
   if(mode===3){
     var a3=ri(2,4),b3=ri(2,4);
@@ -916,7 +916,7 @@ E("u4-pk-laws-integral",4,["4.1"],1,"gen",function(){
       "When a power is raised to a power, multiply the exponents: \\["+
       "\\begin{aligned} \\left(x^{"+a3+"}\\right)^{"+b3+"} &= x^{"+a3+" \\times "+b3+"} \\\\ &= x^{"+(a3*b3)+"} \\end{aligned} \\]"+
       " The simplified form is <b>\\(x^{"+(a3*b3)+"}\\)</b>.",
-      {mode:mode,a:a3,b:b3,keyStr:key3});
+      {mode:mode, shape:"mode-"+(mode),a:a3,b:b3,keyStr:key3});
   }
   if(mode===4){
     var a4=ri(2,6);
@@ -927,7 +927,7 @@ E("u4-pk-laws-integral",4,["4.1"],1,"gen",function(){
       "A power of a product applies the exponent to each factor: \\["+
       "\\begin{aligned} (xy)^{"+a4+"} &= x^{"+a4+"}y^{"+a4+"} \\end{aligned} \\]"+
       " The simplified form is <b>\\(x^{"+a4+"}y^{"+a4+"}\\)</b>.",
-      {mode:mode,a:a4,keyStr:key4});
+      {mode:mode, shape:"mode-"+(mode),a:a4,keyStr:key4});
   }
   if(mode===5){
     var a5=ri(3,8),b5=ri(3,8),c5=ri(3,8),d5=ri(3,8);
@@ -938,7 +938,7 @@ E("u4-pk-laws-integral",4,["4.1"],1,"gen",function(){
       "Group the powers base by base and add exponents for each base: \\["+
       "\\begin{aligned} x^{"+a5+"}y^{"+b5+"} \\times x^{"+c5+"}y^{"+d5+"} &= x^{"+a5+" + "+c5+"}y^{"+b5+" + "+d5+"} \\\\ &= x^{"+(a5+c5)+"}y^{"+(b5+d5)+"} \\end{aligned} \\]"+
       " The simplified form is <b>\\(x^{"+(a5+c5)+"}y^{"+(b5+d5)+"}\\)</b>.",
-      {mode:mode,a:a5,b:b5,c:c5,d:d5,keyStr:key5});
+      {mode:mode, shape:"mode-"+(mode),a:a5,b:b5,c:c5,d:d5,keyStr:key5});
   }
   var b6=ri(2,8),c6=pick([3,4,5,6,7]);
   var key6="\\("+c6+"y^{"+b6+"}\\)";
@@ -948,7 +948,7 @@ E("u4-pk-laws-integral",4,["4.1"],1,"gen",function(){
     "Any nonzero base to the exponent \\(0\\) equals \\(1\\), so \\(x^0 = 1\\) and the factor \\(x\\) drops out without changing the coefficient: \\["+
     "\\begin{aligned} "+c6+"x^0y^{"+b6+"} &= "+c6+"(1)y^{"+b6+"} \\\\ &= "+c6+"y^{"+b6+"} \\end{aligned} \\]"+
     " The simplified form is <b>\\("+c6+"y^{"+b6+"}\\)</b>.",
-    {mode:mode,b:b6,c:c6,keyStr:key6});
+    {mode:mode, shape:"mode-"+(mode),b:b6,c:c6,keyStr:key6});
 });
 // LEVELBASIS: u4-pk-rational-pattern=recognition test
 E("u4-pk-rational-pattern",4,["4.1"],1,"var",varset([
@@ -1018,7 +1018,7 @@ E("u5-pk-laws-rational",5,["1.1"],2,"gen",function(){
     key,ds,
     lawText+": \\[ \\begin{aligned} "+exprStr+" &= "+(key.slice(2,-2))+" \\end{aligned} \\]"+
     " The simplified form is <b>"+key+"</b>.",
-    {mode:mode,base:base,p:p,q:q,r:r,s:s,eN:eN,eD:eD,keyStr:key});
+    {mode:mode, shape:"mode-"+(mode),base:base,p:p,q:q,r:r,s:s,eN:eN,eD:eD,keyStr:key});
 });
 // LEVELBASIS: u5-pk-negative-exp=one cued step
 E("u5-pk-negative-exp",5,["1.1"],1,"gen",function(){
@@ -1070,7 +1070,7 @@ E("u5-pk-evaluate-exp",5,["1.1"],1,"gen",function(){
       "The denominator names the root and the numerator names the power: \\["+
       "\\begin{aligned} "+b+"^{"+FR(m,n)+"} &= \\left("+u2radS(n,b)+"\\right)^"+m+" \\\\ &= "+r+"^"+m+" \\\\ &= "+ans+" \\end{aligned} \\]"+
       " The value is <b>\\("+ans+"\\)</b>.",
-      {mode:mode,b:b,m:m,n:n,r:r,ans:ans});
+      {mode:mode, shape:"mode-"+(mode),b:b,m:m,n:n,r:r,ans:ans});
   }
   if(mode===2){
     var fam=pick([2,5]),n2,m2,r2;
@@ -1082,7 +1082,7 @@ E("u5-pk-evaluate-exp",5,["1.1"],1,"gen",function(){
       "Take the root first, then the power, then the reciprocal for the negative exponent: \\["+
       "\\begin{aligned} "+b2+"^{-"+FR(m2,n2)+"} &= "+FR(1,b2+"^{"+FR(m2,n2)+" }")+" \\\\ &= "+FR(1,den+"")+" \\\\ &= "+ans2+" \\end{aligned} \\]"+
       " The value is <b>\\("+ans2+"\\)</b>.",
-      {mode:mode,b:b2,m:m2,n:n2,r:r2,ans:ans2});
+      {mode:mode, shape:"mode-"+(mode),b:b2,m:m2,n:n2,r:r2,ans:ans2});
   }
   if(mode===3){
     var nA=pick([2,3]),rA=nA===2?ri(2,10):ri(2,5),mA=ri(1,3),tgA=0;
@@ -1098,7 +1098,7 @@ E("u5-pk-evaluate-exp",5,["1.1"],1,"gen",function(){
       "Evaluate each power separately, root first and then the power: \\["+
       "\\begin{aligned} "+bA+"^{"+FR(mA,nA)+"} &= "+vA+" \\\\ "+bB+"^{"+FR(mB,nB)+"} &= "+vB+" \\\\ "+vA+" + "+vB+" &= "+ans3+" \\end{aligned} \\]"+
       " The value is <b>\\("+ans3+"\\)</b>.",
-      {mode:mode,bA:bA,mA:mA,nA:nA,bB:bB,mB:mB,nB:nB,ans:ans3});
+      {mode:mode, shape:"mode-"+(mode),bA:bA,mA:mA,nA:nA,bB:bB,mB:mB,nB:nB,ans:ans3});
   }
   var a4=ri(2,6),p4=ri(1,3),q4=p4+ri(1,4),ans4=Math.pow(a4,q4-p4);
   return numq("Evaluate \\("+a4+"^{-"+p4+"} \\times "+a4+"^{"+q4+"}\\).",
@@ -1106,7 +1106,7 @@ E("u5-pk-evaluate-exp",5,["1.1"],1,"gen",function(){
     "The bases are the same, so add the exponents (the negative exponent subtracts): \\["+
     "\\begin{aligned} "+a4+"^{-"+p4+"} \\times "+a4+"^{"+q4+"} &= "+a4+"^{"+(q4-p4)+"} \\\\ &= "+ans4+" \\end{aligned} \\]"+
     " The value is <b>\\("+ans4+"\\)</b>.",
-    {mode:mode,a:a4,p:p4,q:q4,ans:ans4});
+    {mode:mode, shape:"mode-"+(mode),a:a4,p:p4,q:q4,ans:ans4});
 });
 // LEVELBASIS: u5-pk-rational-exp=one cued step
 E("u5-pk-rational-exp",5,["1.1"],1,"gen",function(){
@@ -1133,7 +1133,7 @@ E("u5-pk-rational-exp",5,["1.1"],1,"gen",function(){
       "In a rational exponent, the denominator is the index of the root and the numerator is the power: \\["+
       "\\begin{aligned} "+b+"^{"+FR(m,n)+"} &= \\left("+u2radS(n,b)+"\\right)^"+m+" \\\\ &= "+radPow(b,m,n)+" \\end{aligned} \\]"+
       " As a radical, the expression is <b>\\("+radPow(b,m,n)+"\\)</b>.",
-      {mode:mode,b:b,m:m,n:n,keyStr:key});
+      {mode:mode, shape:"mode-"+(mode),b:b,m:m,n:n,keyStr:key});
   }
   var key2="\\("+b+"^{"+FR(m,n)+"}\\)";
   var cands2=["\\("+b+"^{"+FR(n,m)+"}\\)","\\("+b+"^{"+FR(m+1,n)+"}\\)","\\("+b+"^{"+FR(m,n+1)+"}\\)","\\("+b+"^{"+(m*n)+"}\\)","\\("+b+"^{"+FR(m+2,n)+"}\\)"];
@@ -1144,7 +1144,7 @@ E("u5-pk-rational-exp",5,["1.1"],1,"gen",function(){
     "The index of the root becomes the denominator of the exponent and the power on the radicand becomes the numerator: \\["+
     "\\begin{aligned} "+radPow(b,m,n)+" &= \\left("+b+"^"+m+"\\right)^{"+FR(1,n)+"} \\\\ &= "+b+"^{"+FR(m,n)+"} \\end{aligned} \\]"+
     " As a power, the expression is <b>\\("+b+"^{"+FR(m,n)+"}\\)</b>.",
-    {mode:mode,b:b,m:m,n:n,keyStr:key2});
+    {mode:mode, shape:"mode-"+(mode),b:b,m:m,n:n,keyStr:key2});
 });
 // LEVELBASIS: u6-pk-percent-of=one cued step
 E("u6-pk-percent-of",6,["1.6"], 1, "gen", function () {
@@ -1356,7 +1356,7 @@ E("u8-pk-sample-space",8,["9.16"],1,"gen",function(){
       var dsT=u7numOpts(total,[total+ncols,total-d,d+ncols]).map(function(v){return {t:String(v),fb:"Multiply the outcomes of one event by the outcomes of the other, or count every cell in the table."};});
       var qT=mcq("The table shows all outcomes when a "+(useSpin?"three-section spinner is spun":"coin is tossed")+" and a "+d+"-sided die is rolled. How many outcomes are in the sample space?",
         {t:String(total),fb:"Yes: "+d+" die results times "+ncols+" results from the other event gives "+total+"."},dsT,
-        "Multiply the outcomes of each event: \\("+d+" \\times "+ncols+" = "+total+"\\). The sample space has <b>"+total+"</b> outcomes.",{mode:"table"});
+        "Multiply the outcomes of each event: \\("+d+" \\times "+ncols+" = "+total+"\\). The sample space has <b>"+total+"</b> outcomes.",{mode:"table", shape:"mode-"+("table")});
       qT.figure=u7tableSVG("Die",colHead,rows);return qT;
     }
     if(ask==="dienum"){var target=ri(1,d);
@@ -1365,7 +1365,7 @@ E("u8-pk-sample-space",8,["9.16"],1,"gen",function(){
       var dsD=u7numOpts(cnc,[cnc+1,ctot,d]).map(function(v){return {t:String(v),fb:"Find the row for that die number and count its cells, one for each result of the other event."};});
       var qD=mcq("The table shows all outcomes when a coin is tossed and a "+d+"-sided die is rolled. How many outcomes have die number "+target+"?",
         {t:String(cnc),fb:"Yes: die number "+target+" appears once with heads and once with tails."},dsD,
-        "The row for die number "+target+" holds one cell for heads and one for tails. The answer is <b>"+cnc+"</b> outcomes.",{mode:"table"});
+        "The row for die number "+target+" holds one cell for heads and one for tails. The answer is <b>"+cnc+"</b> outcomes.",{mode:"table", shape:"mode-"+("table")});
       qD.figure=u7tableSVG("Die",chead,crows);return qD;
     }
     var k=ri(1,d);var face=pick(["H","T"]);
@@ -1374,7 +1374,7 @@ E("u8-pk-sample-space",8,["9.16"],1,"gen",function(){
     var dsS=u7numOpts(1,[2,d,ctot]).map(function(v){return {t:String(v),fb:"A single exact combination appears exactly once in a complete outcome table."};});
     var qS=mcq("The table shows all outcomes when a coin is tossed and a "+d+"-sided die is rolled. How many outcomes are exactly "+face+k+" (coin result "+face+", die number "+k+")?",
       {t:"1",fb:"Yes: that exact combination fills exactly one cell of the table."},dsS,
-      "Each cell of the table is one exact combination, and "+face+k+" fills one cell. The answer is <b>1</b>.",{mode:"table"});
+      "Each cell of the table is one exact combination, and "+face+k+" fills one cell. The answer is <b>1</b>.",{mode:"table", shape:"mode-"+("table")});
     qS.figure=u7tableSVG("Die",chead,crows);return qS;
   }
   var devA=[["coin",2],["three-section spinner",3],["four-section spinner",4],["five-section spinner",5],["six-sided die",6],["eight-sided die",8]];
@@ -1386,12 +1386,12 @@ E("u8-pk-sample-space",8,["9.16"],1,"gen",function(){
     var dsF=u7numOpts(A[1],[B[1],tot,A[1]+B[1]]).map(function(v){return {t:String(v),fb:"Fix the named result for the second event; the first event can still show any of its outcomes."};});
     return mcq("A "+A[0]+" is used together with a "+B[0]+". In the combined sample space, how many outcomes show one specified result on the "+B[0]+" (with any result on the "+A[0]+")?",
       {t:String(A[1]),fb:"Yes: the second event is fixed, and the "+A[0]+" can show any of its "+A[1]+" outcomes."},dsF,
-      "With the second event fixed at one result, the first event still has "+A[1]+" possible results. The answer is <b>"+A[1]+"</b> outcomes.",{mode:"favcount"});
+      "With the second event fixed at one result, the first event still has "+A[1]+" possible results. The answer is <b>"+A[1]+"</b> outcomes.",{mode:"favcount", shape:"mode-"+("favcount")});
   }
   var ds3=u7numOpts(tot,[A[1]+B[1],tot+4,Math.max(tot-2,2),tot*2]).map(function(v){return {t:String(v),fb:"For independent events, multiply the number of outcomes of each event."};});
   return mcq("A "+A[0]+" is used together with a "+B[0]+". How many outcomes are in the combined sample space?",
     {t:String(tot),fb:"Yes: "+A[1]+" outcomes times "+B[1]+" outcomes gives "+tot+"."},ds3,
-    "The events are independent, so multiply: \\("+A[1]+" \\times "+B[1]+" = "+tot+"\\). The sample space has <b>"+tot+"</b> outcomes.",{mode:"count"});
+    "The events are independent, so multiply: \\("+A[1]+" \\times "+B[1]+" = "+tot+"\\). The sample space has <b>"+tot+"</b> outcomes.",{mode:"count", shape:"mode-"+("count")});
 },["For two independent events, multiply the outcome counts to size the sample space.","Start by counting the outcomes of each event on its own."]);
 // LEVELBASIS: u9-pk-product-rule=one cued step
 E("u9-pk-product-rule",9,["9.1"], 1, "gen", function () {
@@ -1496,7 +1496,7 @@ E("u9-pk-exp-vs-theor-b",9,["9.1"],1,"gen",function(){
     return mcq("In "+trials+" trials of "+theo[0]+", the outcome occurred "+obs+" times. Which statement compares the probabilities correctly?",
       {t:larger,fb:"Yes: the experimental value is "+u7fracStr(obs,trials)+" and the theoretical value is "+u7fracStr(theo[1],theo[2])+", and comparing them gives this result."},
       [{t:other,fb:"Compare the two values directly: experimental is "+obs+"/"+trials+", theoretical is "+theo[1]+"/"+theo[2]+"."},{t:"The two probabilities are exactly equal",fb:"The counts do not match the theoretical share exactly, so the probabilities differ."},{t:"The two cannot be compared directly",fb:"Both are fractions between 0 and 1, so they can be compared directly."}],
-      "Experimental probability: \\("+FR(obs,trials)+"\\). Theoretical probability: \\("+FR(theo[1],theo[2])+"\\). Comparing the two, <b>"+larger.toLowerCase()+"</b>.",{mode:"compare"});
+      "Experimental probability: \\("+FR(obs,trials)+"\\). Theoretical probability: \\("+FR(theo[1],theo[2])+"\\). Comparing the two, <b>"+larger.toLowerCase()+"</b>.",{mode:"compare", shape:"mode-"+("compare")});
   }
   var cs=u7fracStr(obs,trials);
   var seen={};seen[_vk(cs)]=1;var ds=[];
@@ -1504,7 +1504,7 @@ E("u9-pk-exp-vs-theor-b",9,["9.1"],1,"gen",function(){
   var e=2;while(ds.length<3){var a2=u7fracStr(e,trials);if(!seen[_vk(a2)]){seen[_vk(a2)]=1;ds.push({t:"\\("+a2+"\\)",fb:"Experimental probability uses the observed count over the number of trials, then simplifies."});}e++;}
   return mcq("In "+trials+" trials of "+theo[0]+", the outcome occurred "+obs+" times. What is the experimental probability of the outcome?",
     {t:"\\("+cs+"\\)",fb:"Yes: "+obs+" successes out of "+trials+" trials simplifies to "+cs+"."},ds,
-    "Experimental probability is successes over trials. \\(P = "+FR(obs,trials)+" = "+cs+"\\). The experimental probability is <b>\\("+cs+"\\)</b>.",{mode:"expfrac"});
+    "Experimental probability is successes over trials. \\(P = "+FR(obs,trials)+" = "+cs+"\\). The experimental probability is <b>\\("+cs+"\\)</b>.",{mode:"expfrac", shape:"mode-"+("expfrac")});
 },["Experimental probability comes from results: successes divided by trials.","Start by writing the observed count over the total number of trials."]);
 // LEVELBASIS: u9-pk-combined-decision=recognition test
 E("u9-pk-combined-decision",9,["9.1"], 1, "var", varset([

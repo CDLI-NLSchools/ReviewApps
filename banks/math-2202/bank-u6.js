@@ -210,24 +210,24 @@ E("u6-simple-interest-solve", 6, ["1.7"], 2, "gen", function(){
     return numq(who+" borrows "+u6d(P)+" for "+goal+" at a simple interest rate of "+fmt(r)+"% per year for "+t+" years. How much interest is charged, in dollars?",
       Math.round(I*100)/100, 0.05,
       "Use \\(I = Prt\\). \\[ \\begin{aligned} I &= "+fmt(P)+" \\times "+fmt(r/100,4)+" \\times "+t+" \\\\ &= "+fmt(I)+" \\end{aligned} \\] The interest charged is <b>"+u6d(I)+"</b>.",
-      {mode:"I", P:P, r:r, t:t});
+      {mode:"I", shape:"mode-"+("I"), P:P, r:r, t:t});
   }
   if(mode===1){
     return numq(who+" pays "+u6d(I)+" in simple interest on a loan at "+fmt(r)+"% per year over "+t+" years. What was the principal, in dollars?",
       P, 0.5,
       "Rearrange \\(I = Prt\\) to solve for \\(P\\). \\[ \\begin{aligned} P &= \\frac{I}{rt} \\\\ &= \\frac{"+fmt(I)+"}{"+fmt(r/100,4)+" \\times "+t+"} \\\\ &= "+fmt(P)+" \\end{aligned} \\] The principal was <b>"+u6d(P)+"</b>.",
-      {mode:"P", I:I, r:r, t:t});
+      {mode:"P", shape:"mode-"+("P"), I:I, r:r, t:t});
   }
   if(mode===2){
     return numq(who+" earns "+u6d(I)+" in simple interest on a deposit of "+u6d(P)+" over "+t+" years. What is the annual interest rate, as a percent?",
       r, 0.05,
       "Rearrange \\(I = Prt\\) to solve for \\(r\\). \\[ \\begin{aligned} r &= \\frac{I}{Pt} \\\\ &= \\frac{"+fmt(I)+"}{"+fmt(P)+" \\times "+t+"} \\\\ &= "+fmt(r/100,4)+" \\end{aligned} \\] As a percent, the rate is <b>"+fmt(r)+"%</b>.",
-      {mode:"r", I:I, P:P, t:t});
+      {mode:"r", shape:"mode-"+("r"), I:I, P:P, t:t});
   }
   return numq(who+" earns "+u6d(I)+" in simple interest on a deposit of "+u6d(P)+" at "+fmt(r)+"% per year. For how many years was the money invested?",
     t, 0.05,
     "Rearrange \\(I = Prt\\) to solve for \\(t\\). \\[ \\begin{aligned} t &= \\frac{I}{Pr} \\\\ &= \\frac{"+fmt(I)+"}{"+fmt(P)+" \\times "+fmt(r/100,4)+"} \\\\ &= "+fmt(t)+" \\end{aligned} \\] The money was invested for <b>"+t+" years</b>.",
-    {mode:"t", I:I, P:P, r:r});
+    {mode:"t", shape:"mode-"+("t"), I:I, P:P, r:r});
 }, ["Start from I = Prt and rearrange it for the value you are asked to find.", "First write the formula with the three given values substituted in."]);
 
 E("u6-compound-future-value", 6, ["1.9"], 2, "gen", function(){
@@ -414,7 +414,7 @@ E("u6-credit-interest-cost", 6, ["1.22"], 2, "gen", function(){
     return numq(who+" carries a credit card balance of "+u6d(B)+". The card charges "+fmt(mr)+"% interest per month, charged each month on the starting balance. No payments are made and no new purchases are added for "+m+" months. How much interest builds up, in dollars?",
       Math.round(I*100)/100, 0.05,
       "Multiply the balance by the monthly rate and the number of months. \\[ \\begin{aligned} I &= "+fmt(B)+" \\times "+fmt(mr/100,4)+" \\times "+m+" \\\\ &= "+fmtF(I,2)+" \\end{aligned} \\] The interest that builds up is <b>"+u6d(I)+"</b>.",
-      {mode:"card", B:B, mr:mr, m:m});
+      {mode:"card", shape:"ci-"+(("card")==="card"?"card":"loan"), B:B, mr:mr, m:m});
   }
   var P=pick([800,1000,1500,2000,2500,3000,4000]);
   var r=pick([5,6,7,8,9,11]);
@@ -424,12 +424,12 @@ E("u6-credit-interest-cost", 6, ["1.22"], 2, "gen", function(){
     return numq(who+" takes a personal loan of "+u6d(P)+" at a simple interest rate of "+fmt(r)+"% per year for "+t+" years to pay for "+u6goal()+". How much interest is paid over the loan, in dollars?",
       Math.round(I2*100)/100, 0.05,
       "Use \\(I = Prt\\). \\[ \\begin{aligned} I &= "+fmt(P)+" \\times "+fmt(r/100,4)+" \\times "+t+" \\\\ &= "+fmtF(I2,2)+" \\end{aligned} \\] The interest paid is <b>"+u6d(I2)+"</b>.",
-      {mode:"loanI", P:P, r:r, t:t});
+      {mode:"loanI", shape:"ci-"+(("loanI")==="card"?"card":"loan"), P:P, r:r, t:t});
   }
   return numq(who+" takes a personal loan of "+u6d(P)+" at a simple interest rate of "+fmt(r)+"% per year for "+t+" years to pay for "+u6goal()+". What is the total amount repaid, in dollars?",
     Math.round(tot*100)/100, 0.05,
     "Find the interest first, then add the principal. \\[ \\begin{aligned} I &= "+fmt(P)+" \\times "+fmt(r/100,4)+" \\times "+t+" = "+fmtF(I2,2)+" \\\\ \\text{Total repaid} &= "+fmt(P)+" + "+fmtF(I2,2)+" = "+fmtF(tot,2)+" \\end{aligned} \\] The total amount repaid is <b>"+u6d(tot)+"</b>.",
-    {mode:"loanTot", P:P, r:r, t:t});
+    {mode:"loanTot", shape:"ci-"+(("loanTot")==="card"?"card":"loan"), P:P, r:r, t:t});
 }, ["Pick the interest model the stem describes: a monthly rate on a card balance, or I = Prt on a loan.", "First identify the balance or principal, the rate and the time period."]);
 
 E("u6-payday-loan-cost", 6, ["1.19"], 2, "gen", function(){
@@ -555,7 +555,7 @@ E("u6-card-charges-choices", 6, ["1.15","1.16"], 2, "gen", function(){
        {t:u6d(otherN*otherFee), fb:"That counts only the outside fees. It leaves out the surcharges and the home bank charges."},
        {t:u6d(total+ownN*(otherFee+surcharge)), fb:"That charges the outside fee and surcharge on the home bank withdrawals as well. Home withdrawals carry only the home fee."}],
       "Price each group of withdrawals. \\[ \\begin{aligned} \\text{Outside} &= "+otherN+" \\times ("+fmtF(otherFee,2)+" + "+fmtF(surcharge,2)+") = "+fmtF(otherN*(otherFee+surcharge),2)+" \\\\ \\text{Home} &= "+ownN+" \\times "+fmtF(ownFee,2)+" = "+fmtF(ownN*ownFee,2)+" \\\\ \\text{Total} &= "+fmtF(total,2)+" \\end{aligned} \\] The total ATM charges are <b>"+u6d(total)+"</b>.",
-      {mode:"atm", otherN:otherN, ownN:ownN});
+      {mode:"atm", shape:"mode-"+("atm"), otherN:otherN, ownN:ownN});
   }
   var freeN=pick([10,15,20]);
   var extra=ri(3,15), count=freeN+extra;
@@ -568,7 +568,7 @@ E("u6-card-charges-choices", 6, ["1.15","1.16"], 2, "gen", function(){
      {t:u6d(feePer), fb:"That is the fee for a single extra purchase. There are "+extra+" extra purchases."},
      {t:u6d(allCharged+planFee), fb:"That charges for the free purchases as well and adds a monthly account fee. The question asks for the extra purchase fees only."}],
     "Only purchases past the free count are charged. \\[ \\begin{aligned} \\text{Extra purchases} &= "+count+" - "+freeN+" = "+extra+" \\\\ \\text{Fees} &= "+extra+" \\times "+fmtF(feePer,2)+" = "+fmtF(totalD,2)+" \\end{aligned} \\] The debit purchase fees are <b>"+u6d(totalD)+"</b>. Fees like these are one cost to weigh when paying by debit.",
-    {mode:"debit", freeN:freeN, count:count, feePer:feePer});
+    {mode:"debit", shape:"mode-"+("debit"), freeN:freeN, count:count, feePer:feePer});
 }, ["Split the transactions into the free ones and the charged ones, or into home and outside withdrawals.", "First work out how many transactions are actually charged a fee."]);
 
 E("u6-card-vs-loan-cost", 6, ["1.18","1.22"], 2, "gen", function(){
@@ -870,7 +870,7 @@ E("u6-pk-two-laws", 6, ["1.9"], 1, "gen", function () {
   }
   return numq("Evaluate \\(" + expr + "\\) by first writing it as a single power.", val, 0,
     "Apply the exponent law first, then evaluate: \\[ \\begin{aligned} " + steps + " \\end{aligned} \\] So the value is <b>" + fmt(val) + "</b>.",
-    { mode: "two-laws-" + mode, a: a });
+    { mode: "two-laws-" + mode, shape:"mode-"+("two-laws-" + mode), a: a });
 }, ["Use an exponent law to write the expression as one power first.", "Combine the exponents with the matching law, then evaluate that power."]);
 
 E("u6-pk-percent-change", 6, ["1.22"], 2, "gen", function(){
@@ -897,7 +897,7 @@ E("u6-pk-percent-change", 6, ["1.22"], 2, "gen", function(){
     var opts=ds.map(function(d){ return {t:fmt(d.v)+"%", fb:d.fb}; });
     var _bo0=balOpts({t:fmt(p)+"%", fb:"Yes: the change of "+cx.fmtC(diff)+" divided by the original "+cx.fmtC(O)+" gives "+fmt(p)+"%."}, opts); return mcq(cx.name+" changed from "+cx.fmtC(O)+" to "+cx.fmtC(N)+". What is the percent "+(inc?"increase":"decrease")+"?", _bo0[0], _bo0[1],
       "\\[ \\begin{aligned} \\text{Change} &= |"+fmtF(N,2)+" - "+fmtF(O,2)+"| = "+fmtF(diff,2)+" \\\\ \\text{Percent change} &= \\frac{"+fmtF(diff,2)+"}{"+fmtF(O,2)+"} \\times 100 = "+fmt(p)+"\\% \\end{aligned} \\] The answer is <b>"+fmt(p)+"% "+(inc?"increase":"decrease")+"</b>.",
-      {mode:1,O:O,N:N});
+      {mode:1, shape:"mode-"+(1),O:O,N:N});
   }
   var ans=N;
   var ds2=u1Pick3(ans,[
@@ -909,7 +909,7 @@ E("u6-pk-percent-change", 6, ["1.22"], 2, "gen", function(){
   var opts2=ds2.map(function(d){ return {t:u1Dol(d.v), fb:d.fb}; });
   var _bo1=balOpts({t:u1Dol(ans), fb:"Yes: "+fmt(p)+"% of "+cx.fmtC(O)+" is "+cx.fmtC(diff)+", and the new amount follows from it."}, opts2); return mcq(cx.name+" was "+cx.fmtC(O)+". It then had a percent "+(inc?"increase":"decrease")+" of "+fmt(p)+"%. What is the new amount?", _bo1[0], _bo1[1],
     "\\[ \\begin{aligned} \\text{Change} &= "+fmt(p)+"\\% \\text{ of } "+fmtF(O,2)+" = "+fmtF(diff,2)+" \\\\ \\text{New amount} &= "+fmtF(O,2)+" "+(inc?"+":"-")+" "+fmtF(diff,2)+" = "+fmtF(ans,2)+" \\end{aligned} \\] The answer is <b>"+u1Dol(ans)+"</b>.",
-    {mode:2,O:O,p:p,inc:inc?1:0});
+    {mode:2, shape:"mode-"+(2),O:O,p:p,inc:inc?1:0});
 }, ["Percent change is always measured against the original amount.", "Start by finding the size of the change, then compare it with the original amount."]);
 
 E("u6-pk-percent-change-cr", 6, ["1.22"], 2, "gen", function(){

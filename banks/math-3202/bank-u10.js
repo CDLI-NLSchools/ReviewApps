@@ -336,33 +336,33 @@ E("u10-wide-mixed", 10, ["7.1","7.2","7.4","7.7"], 1, "gen", function(){
     var cats=["red","blue","green","gold"];
     var dists=u10mkPct(cv,[[100-pct,"That is the percent for the other colours combined."],[100*counts[(fav+1)%4]/total,"That uses another colour's count."],[counts[fav],"That is the raw count with a percent sign."]]).map(function(d){return {t:d.t+"%", fb:d.fb};});
     var _bo0=balOpts({t:fmtF(cv,1)+"%", fb:"Yes: the tally for that colour over the total spins, as a percent."}, dists); return mcq("A spinner was spun "+total+" times with these tallies: red "+counts[0]+", blue "+counts[1]+", green "+counts[2]+", gold "+counts[3]+". Based on the data, what is the probability of "+cats[fav]+" as a percent, to one decimal place?", _bo0[0], _bo0[1],
-      "Use the data. \\[ \\begin{aligned} P &= \\frac{"+counts[fav]+"}{"+total+"} \\\\ &= "+fmtF(cv,1)+"\\% \\end{aligned} \\] The answer is <b>"+fmtF(cv,1)+"%</b>.", {mode:"wide-data-pct", fav:fav});
+      "Use the data. \\[ \\begin{aligned} P &= \\frac{"+counts[fav]+"}{"+total+"} \\\\ &= "+fmtF(cv,1)+"\\% \\end{aligned} \\] The answer is <b>"+fmtF(cv,1)+"%</b>.", {mode:"wide-data-pct", shape:"mode-"+("wide-data-pct"), fav:fav});
   }
   if(mode===1){
     var a=ri(2,11), b=ri(2,11); if(a===b) b+=2;
     var pct2=100*b/(a+b), cv2=Math.round(pct2*10)/10;
     var dists2=u10mkPct(cv2,[[100*a/(a+b),"That treats the first odds number as favourable. Odds against put the unfavourable parts first."],[100*a/b,"That is the odds against written as a percent, not a probability."],[100*b/a,"That flips the odds parts and gives a value that is not this probability."]]).map(function(d){return {t:d.t+"%", fb:d.fb};});
     var _bo1=balOpts({t:fmtF(cv2,1)+"%", fb:"Yes: odds against a : b leave b favourable parts out of a plus b in total."}, dists2); return mcq("The odds against an event are "+a+" : "+b+". What is the probability of the event, as a percent, to one decimal place?", _bo1[0], _bo1[1],
-      "Odds against "+a+" : "+b+" mean "+a+" unfavourable parts and "+b+" favourable parts. \\[ \\begin{aligned} P &= \\frac{"+b+"}{"+a+" + "+b+"} \\\\ &= "+fmtF(cv2,1)+"\\% \\end{aligned} \\] The answer is <b>"+fmtF(cv2,1)+"%</b>.", {mode:"wide-odds-against", a:a, b:b});
+      "Odds against "+a+" : "+b+" mean "+a+" unfavourable parts and "+b+" favourable parts. \\[ \\begin{aligned} P &= \\frac{"+b+"}{"+a+" + "+b+"} \\\\ &= "+fmtF(cv2,1)+"\\% \\end{aligned} \\] The answer is <b>"+fmtF(cv2,1)+"%</b>.", {mode:"wide-odds-against", shape:"mode-"+("wide-odds-against"), a:a, b:b});
   }
   if(mode===2){
     var pair=pick(u10PAIRS), f=pair[0], t=pair[1], dec=f/t, pct3=100*f/t;
     var dists3=u10mkNum(dec,[[pct3,"That is the percent value. A decimal probability stays between 0 and 1."],[1-dec,"That is the decimal for the event not happening."],[dec*10,"That shifts the decimal one place too far."]],2).map(function(d){return {t:d.t, fb:d.fb};});
     var _bo2=balOpts({t:fmt(dec), fb:"Yes: divide the numerator by the denominator."}, dists3); return mcq("A probability is given as "+u10fr(f,t)+". Express it as a decimal, to two decimal places where needed.", _bo2[0], _bo2[1],
-      "\\[ \\begin{aligned} \\frac{"+f+"}{"+t+"} &= "+fmt(dec)+" \\end{aligned} \\] The answer is <b>"+fmt(dec)+"</b>.", {mode:"wide-express-dec", f:f, t:t});
+      "\\[ \\begin{aligned} \\frac{"+f+"}{"+t+"} &= "+fmt(dec)+" \\end{aligned} \\] The answer is <b>"+fmt(dec)+"</b>.", {mode:"wide-express-dec", shape:"mode-"+("wide-express-dec"), f:f, t:t});
   }
   if(mode===3){
     var pair3=pick(u10PAIRS), f3=pair3[0], t3=pair3[1], mult3=ri(6,30), N3=t3*mult3, exp3=f3*mult3;
     var dists4=u10mkNum(exp3,[ [(t3-f3)*mult3,"That counts the trials where the event does not happen."],[N3,"That says the event happens every trial. The probability is below 1."],[f3*mult3*2,"That doubles the expected count. Multiply the probability by the number of trials once."]],0).map(function(d){return {t:d.t, fb:d.fb};});
     var _bo3=balOpts({t:String(exp3), fb:"Yes: expected count is the probability times the number of trials."}, dists4); return mcq("An event has probability "+u10fr(f3,t3)+". In "+N3+" trials, about how many times should the event be expected to happen?", _bo3[0], _bo3[1],
-      "\\[ \\begin{aligned} \\text{Expected} &= "+N3+" \\times \\frac{"+f3+"}{"+t3+"} \\\\ &= "+exp3+" \\end{aligned} \\] The answer is <b>"+exp3+"</b>.", {mode:"wide-expected", f:f3, t:t3, N:N3});
+      "\\[ \\begin{aligned} \\text{Expected} &= "+N3+" \\times \\frac{"+f3+"}{"+t3+"} \\\\ &= "+exp3+" \\end{aligned} \\] The answer is <b>"+exp3+"</b>.", {mode:"wide-expected", shape:"mode-"+("wide-expected"), f:f3, t:t3, N:N3});
   }
   if(mode===4){
     var pair4=pick(u10PAIRS), f4=pair4[0], t4=pair4[1], prize=pick([10,15,20,25,30,40,50]);
     var payout=prize*f4/t4;
     var dists5=u10mkNum(payout,[ [prize*(t4-f4)/t4,"That is the expected payout tied to not winning. A win pays the prize."],[prize,"That pays the full prize every game. Winning has a probability below 1."],[prize*f4,"That forgets to divide by the total in the probability."]],2).map(function(d){return {t:"$"+d.t, fb:d.fb};});
     var _bo4=balOpts({t:"$"+fmtF(payout,2), fb:"Yes: expected payout is the prize times the probability of winning."}, dists5); return mcq("A fairground game pays a prize of $"+prize+" when a player wins, and the probability of winning is "+u10fr(f4,t4)+". What is the expected payout per game, in dollars?", _bo4[0], _bo4[1],
-      "\\[ \\begin{aligned} \\text{Expected payout} &= "+prize+" \\times \\frac{"+f4+"}{"+t4+"} \\\\ &= "+fmtF(payout,2)+" \\end{aligned} \\] The answer is <b>$"+fmtF(payout,2)+"</b>.", {mode:"wide-payout", f:f4, t:t4, prize:prize});
+      "\\[ \\begin{aligned} \\text{Expected payout} &= "+prize+" \\times \\frac{"+f4+"}{"+t4+"} \\\\ &= "+fmtF(payout,2)+" \\end{aligned} \\] The answer is <b>$"+fmtF(payout,2)+"</b>.", {mode:"wide-payout", shape:"mode-"+("wide-payout"), f:f4, t:t4, prize:prize});
   }
   var pA=pick(u10PAIRS), pB=pick(u10PAIRS), guard=0;
   while(pA[0]/pA[1]===pB[0]/pB[1] && guard++<40){ pB=pick(u10PAIRS); }
@@ -373,7 +373,7 @@ E("u10-wide-mixed", 10, ["7.1","7.2","7.4","7.7"], 1, "gen", function(){
   });
   var _bo5=balOpts({t:correctTxt, fb:"Yes: comparing the two fractions shows that game has the larger value."}, dists6); return mcq("Game A is won with probability "+u10fr(pA[0],pA[1])+" and Game B is won with probability "+u10fr(pB[0],pB[1])+". Which game gives the greater probability of winning?", _bo5[0], _bo5[1],
     "Write both probabilities as decimals: Game A is "+fmt(pA[0]/pA[1])+" and Game B is "+fmt(pB[0]/pB[1])+". The larger value belongs to "+correctTxt+". The answer is <b>"+correctTxt+"</b>.",
-    {mode:"wide-compare", fa:pA[0], ta:pA[1], fb:pB[0], tb:pB[1]});
+    {mode:"wide-compare", shape:"mode-"+("wide-compare"), fa:pA[0], ta:pA[1], fb:pB[0], tb:pB[1]});
 }, ["Sort out which form each part of the question uses before calculating.", "Convert odds or fractions into a probability first, then answer the question asked."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Three taught steps chained: odds to probability, trials to probability, subtract in percent form.

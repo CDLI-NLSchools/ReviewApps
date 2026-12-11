@@ -44,7 +44,7 @@ E("u1-compose-justify",1,["1.5","1.6"],2,"gen",function(){
     return mcq("Let \\(f(x) = "+FR(1,"x "+u1sgnT(-c))+"\\) and \\(g(x) = x "+u1sgnT(d)+"\\). Which statement about the composite function is correct?",
       key,ds,
       "Compose in the stated order: \\((f \\circ g)(x) = f(g(x)) = "+FR(1,"\\left(x "+u1sgnT(d)+"\\right) "+u1sgnT(-c))+" = "+FR(1,"x "+u1sgnT(-ex))+"\\). The denominator is zero when \\(x = "+ex+"\\), so that value is excluded. The correct statement is <b>"+key+"</b>.",
-      {mode:mode,c:c,d:d,ex:ex});
+      {mode:mode, shape:"mode-"+(mode),c:c,d:d,ex:ex});
   }
   var p=ri(2,9),dd=u1nz(-5,5);
   var key2="\\(x^2 "+u1sgnT(-p)+" "+u1sgnT(dd)+"\\)";
@@ -54,7 +54,7 @@ E("u1-compose-justify",1,["1.5","1.6"],2,"gen",function(){
   return mcq("Let \\(f(x) = x^2 "+u1sgnT(-p)+"\\) and \\(g(x) = x "+u1sgnT(dd)+"\\). What is \\((g \\circ f)(x)\\)?",
     key2,ds2,
     "In \\((g \\circ f)(x)\\) the outer function is \\(g\\), which adds "+dd+" to its input: \\((g \\circ f)(x) = f(x) "+u1sgnT(dd)+" = x^2 "+u1sgnT(-p)+" "+u1sgnT(dd)+"\\). The squared expansion belongs to \\((f \\circ g)(x)\\), the other order. The composite is <b>"+key2+"</b>.",
-    {mode:mode,p:p,dd:dd});
+    {mode:mode, shape:"mode-"+(mode),p:p,dd:dd});
 });
 
 /* U1 CR3. Solve for the input of a composite (1.5, L3, CR 3) */
@@ -77,13 +77,13 @@ E("u1-domain-count-cr",1,["1.3","1.6"],2,"gen",function(){
     return numq("Let \\(f(t) = "+FR(1,"t - "+(s*s))+"\\) and \\(g(x) = x^2\\). How many real numbers are excluded from the domain of \\((f \\circ g)(x)\\)?",
       2,0.01,
       "The composite is \\((f \\circ g)(x) = "+FR(1,"x^2 - "+(s*s))+"\\). It fails where the denominator is zero: \\(x^2 = "+(s*s)+"\\), which happens at \\(x = "+s+"\\) and \\(x = "+(-s)+"\\). That is <b>2</b> excluded numbers.",
-      {mode:mode,s:s,ans:2});
+      {mode:mode, shape:"mode-"+(mode),s:s,ans:2});
   }
   var c=ri(3,9),d=ri(-3,5),ans=c-d;
   return numq("Let \\(f(t) = \\sqrt{t "+u1sgnT(-c)+"}\\) and \\(g(x) = x "+u1sgnT(d)+"\\). What is the smallest integer in the domain of \\((f \\circ g)(x)\\)?",
     ans,0.01,
     "The composite is \\((f \\circ g)(x) = \\sqrt{x "+u1sgnT(d)+" "+u1sgnT(-c)+"}\\). A square root needs its radicand to be at least zero: \\(x "+u1sgnT(d-c)+" \\geq 0\\), so \\(x \\geq "+ans+"\\). The smallest integer in the domain is <b>"+ans+"</b>.",
-    {mode:mode,c:c,d:d,ans:ans});
+    {mode:mode, shape:"mode-"+(mode),c:c,d:d,ans:ans});
 });
 
 /* U1 CR2b. Recover the outer function of a decomposition (1.7, L3, CR 2) */
@@ -194,14 +194,14 @@ E("u3-asymptote-value-cr",3,["1.10"],1,"gen",function(){
     return numq("The graph of \\(f(x) = "+FR(u1quad(p,b,c),u1quad(q,d,e))+"\\) has a horizontal asymptote \\(y = k\\). What is the value of \\(k\\)?",
       mult,0.01,
       "The numerator and denominator have the same degree, so the horizontal asymptote comes from the ratio of the leading coefficients: \\[ k = \\frac{"+p+"}{"+q+"} = "+mult+" \\] The value is <b>"+mult+"</b>.",
-      {mode:mode,ans:mult});
+      {mode:mode, shape:"mode-"+(mode),ans:mult});
   }
   var p2=pick([2,3,-2]),b2=ri(-6,6),c2=ri(-6,6),d2=ri(-5,5),e2=ri(-6,6);
   var numS2=""+p2+"x^3"+(b2!==0?u1sgnT(b2)+"x^2":"")+(c2!==0?u1sgnT(c2)+"x":"");
   return numq("The graph of \\(f(x) = "+FR(numS2,u1quad(1,d2,e2))+"\\) has an oblique asymptote with slope \\(m\\). What is the value of \\(m\\)?",
     p2,0.01,
     "The numerator has degree one more than the denominator, so the oblique asymptote comes from the ratio of the leading terms: \\[ m = \\frac{"+p2+"x^3}{x^2} \\text{ gives slope } "+p2+" \\] More precisely, dividing the leading coefficients, \\(m = "+p2+"\\). The slope is <b>"+p2+"</b>.",
-    {mode:mode,ans:p2});
+    {mode:mode, shape:"mode-"+(mode),ans:p2});
 });
 
 /* U3 CR2b. Solve a rational equation, checking the non-permissible value (1.8, 1.9, L3, CR 2) */
@@ -215,7 +215,7 @@ E("u3-rational-equation-cr",3,["1.8","1.9"],2,"gen",function(){
     return numq("Solve the equation \\("+FR("x + "+p,"x "+u1sgnT(-a))+" = "+kk+"\\). What is the solution?",
       x,0.01,
       "The non-permissible value is \\(x = "+a+"\\). Multiply both sides by the denominator: \\(x + "+p+" = "+kk+"\\left(x "+u1sgnT(-a)+"\\right)\\), so \\(x + "+p+" = "+kk+"x "+u1sgnT(-kk*a)+"\\). Collecting terms: \\("+(p+kk*a)+" = "+(kk-1)+"x\\), giving \\(x = "+x+"\\), which is not the non-permissible value, so it stands. The solution is <b>"+x+"</b>.",
-      {mode:mode,a:a,p:p,kk:kk,ans:x});
+      {mode:mode, shape:"mode-"+(mode),a:a,p:p,kk:kk,ans:x});
   }
   var vs=u3Distinct(2,-5,5,false),aa=vs[0],bb2=vs[1];
   var extra=pick([true,false]);
@@ -224,5 +224,5 @@ E("u3-rational-equation-cr",3,["1.8","1.9"],2,"gen",function(){
   return numq("How many solutions does the equation \\("+FR(u3FacS(aa)+u3FacS(bb2),u3FacS(aa))+" = "+v+"\\) have?",
     cnt,0.01,
     "The non-permissible value is \\(x = "+aa+"\\). Cancelling the common factor "+u3FacS(aa)+", the equation reduces to \\(x "+(bb2<0?"+ "+(-bb2):"- "+bb2)+" = "+v+"\\), giving \\(x = "+(v+bb2)+"\\). "+(extra?"That value is exactly the non-permissible value, so it must be rejected, and no solution remains. The equation has <b>0</b> solutions.":"That value is permitted, so the equation has <b>1</b> solution."),
-    {mode:mode,aa:aa,bb2:bb2,ans:cnt});
+    {mode:mode, shape:"mode-"+(mode),aa:aa,bb2:bb2,ans:cnt});
 });
