@@ -16,7 +16,7 @@ var MS_KINDS=["online","sheet","test","exam","prerequisite"];
 var msRescued=false,msWriteError=false,msSelected={},msPanelState=null,msPolled={};
 function msT(en,fr){return (typeof T9==="function")?T9(en,fr):en;}
 function msStr(v,cap){return (typeof v==="string")?v.slice(0,cap||1000):"";}
-function msNum(v,lo,hi){v=+v;return (isFinite(v)&&v>=lo&&v<=hi)?v:null;}
+function msNum(v,lo,hi){if(v===null||v===undefined||v==="")return null;v=+v;return (isFinite(v)&&v>=lo&&v<=hi)?v:null;}
 function msCode(v){var c=String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"");return MS_CODE.test(c)?c:"";}
 function msNow(){return new Date().toISOString();}
 function msCourse(id){return (window.COURSES&&window.COURSES[id])||null;}
