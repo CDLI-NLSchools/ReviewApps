@@ -41,7 +41,7 @@ E("u2-sqrt-perfect", 2, ["6.9"], 1, "gen", function(){
     var opts=ds.map(function(d){return {t:String(d), fb:fmtD(d)+" au carré donne "+fmtD(d*d)+", pas "+n+" : essaie une autre valeur."};});
     var q = mcq("Que vaut \\(\\sqrt{"+n+"}\\) ?", {t:String(r), fb:"Oui : "+r+" fois "+r+" égale "+n+"."}, opts,
       "\\("+r+" \\times "+r+" = "+n+"\\), donc \\(\\sqrt{"+n+"} = "+r+"\\). La racine carrée est <b>"+r+"</b>.",
-      {mode:"whole", n:n});
+      {mode:"whole",shape:"whole", n:n});
     q.figure = solSquare(String(n), "?", "Carré avec l'aire étiquetée et le côté inconnu");
     return q;
   }
@@ -51,7 +51,7 @@ E("u2-sqrt-perfect", 2, ["6.9"], 1, "gen", function(){
     var dopts=dc.map(function(d){return {t:fmtD(d), fb:fmtD(d)+" au carré donne "+fmtD(u2r2(d*d))+", pas "+fmtD(nd)+"."};});
     var q = mcq("Que vaut \\(\\sqrt{"+fmtD(nd)+"}\\) ?", {t:fmtD(rd), fb:"Oui : "+fmtD(rd)+" fois "+fmtD(rd)+" égale "+fmtD(nd)+"."}, dopts,
       "\\("+fmtD(rd)+" \\times "+fmtD(rd)+" = "+fmtD(nd)+"\\), donc \\(\\sqrt{"+fmtD(nd)+"} = "+fmtD(rd)+"\\). La racine carrée est <b>"+fmtD(rd)+"</b>.",
-      {mode:"decimal", n:nd});
+      {mode:"decimal",shape:"decimal", n:nd});
     q.figure = solSquare(fmtD(nd), "?", "Carré avec l'aire étiquetée et le côté inconnu");
     return q;
   }
@@ -62,7 +62,7 @@ E("u2-sqrt-perfect", 2, ["6.9"], 1, "gen", function(){
   for(var fi=0;fi<fcands.length&&fopts.length<3;fi++){var fa=fcands[fi][0],fb2=fcands[fi][1],fg=u2gcd(fa,fb2),fk=(fa/fg)+"/"+(fb2/fg);if(fa<1||fb2<2||fseen[fk])continue;fseen[fk]=1;fopts.push({t:"\\("+FR(fa,fb2)+"\\)", fb:fcands[fi][2]});}
   var qq = mcq("Que vaut \\(\\sqrt{"+FR(p*p,q*q)+"}\\) ?", {t:"\\("+FR(p,q)+"\\)", fb:"Oui : les deux parties au carré donnent les parties montrées."}, fopts,
     "Le numérateur "+(p*p)+" est "+p+" au carré, et le dénominateur "+(q*q)+" est "+q+" au carré. \\[ \\sqrt{"+FR(p*p,q*q)+"} = "+FR(p,q)+" \\] La racine carrée est <b>\\("+FR(p,q)+"\\)</b>.",
-    {mode:"fraction", p:p, q:q});
+    {mode:"fraction",shape:"fraction", p:p, q:q});
   qq.figure = solSquare((p*p)+"/"+(q*q), "?", "Carré avec l'aire étiquetée et le côté inconnu");
   return qq;
 }, ["Pense au nombre qui, multiplié par lui-même, donne la valeur sous le signe de racine.", "Essaie les petits carrés dans l'ordre jusqu'à ce qu'un d'eux donne exactement le nombre montré."]);
@@ -75,7 +75,7 @@ E("u2-square-from-root", 2, ["6.11"], 1, "gen", function(){
     var opts=ds.map(function(d){return {t:String(d), fb:"Cette valeur ne vient pas de "+r+" au carré : essaie "+r+" fois "+r+"."};});
     var q = mcq("Un nombre positif a pour racine carrée "+r+". Quel est ce nombre ?", {t:String(n), fb:"Oui : mettre la racine au carré redonne le nombre."}, opts,
       "Mettre au carré défait une racine carrée : \\[ "+r+"^{2} = "+r+" \\times "+r+" = "+n+" \\] Le nombre est <b>"+n+"</b>.",
-      {mode:"whole", r:r});
+      {mode:"whole",shape:"whole", r:r});
     q.figure = solSquare("?", String(r), "Carré avec le côté étiqueté et l'aire inconnue");
     return q;
   }
@@ -85,7 +85,7 @@ E("u2-square-from-root", 2, ["6.11"], 1, "gen", function(){
     var dopts=fmtPairDsD(fmtD(nd), dc.map(function(d){return {v:d, fb:"Ce n'est pas "+fmtD(rd)+" fois "+fmtD(rd)+" : mets la racine elle-même au carré."};}));
     var q = mcq("Un nombre positif a pour racine carrée "+fmtD(rd)+". Quel est ce nombre ?", {t:fmtD(nd), fb:"Oui : "+fmtD(rd)+" au carré égale "+fmtD(nd)+"."}, dopts,
       "Mettre au carré défait une racine carrée : \\[ "+fmtD(rd)+"^{2} = "+fmtD(rd)+" \\times "+fmtD(rd)+" = "+fmtD(nd)+" \\] Le nombre est <b>"+fmtD(nd)+"</b>.",
-      {mode:"decimal", r:rd});
+      {mode:"decimal",shape:"decimal", r:rd});
     q.figure = solSquare("?", fmtD(rd), "Carré avec le côté étiqueté et l'aire inconnue");
     return q;
   }
@@ -96,7 +96,7 @@ E("u2-square-from-root", 2, ["6.11"], 1, "gen", function(){
              {t:"\\("+FR(p*p,q*q+q)+"\\)", fb:"Mets la partie du bas au carré : ne l'additionne pas à elle-même."}];
   var qq = mcq("Un nombre positif a pour racine carrée \\("+FR(p,q)+"\\) . Quel est ce nombre ?", {t:"\\("+FR(p*p,q*q)+"\\)", fb:"Oui : mets le haut et le bas au carré séparément."}, fopts,
     "Mets le haut et le bas au carré : \\[ \\left("+FR(p,q)+"\\right)^{2} = "+FR(p*p,q*q)+" \\] Le nombre est <b>\\("+FR(p*p,q*q)+"\\)</b>.",
-    {mode:"fraction", p:p, q:q});
+    {mode:"fraction",shape:"fraction", p:p, q:q});
   qq.figure = solSquare("?", p+"/"+q, "Carré avec le côté étiqueté et l'aire inconnue");
   return qq;
 }, ["Mettre au carré et prendre la racine carrée se défont l'un l'autre, donc mets la racine donnée au carré.", "Multiplie la racine par elle-même, en mettant le haut et le bas au carré séparément pour une fraction."]);
@@ -138,14 +138,14 @@ E("u2-estimate-between", 2, ["6.5"], 1, "gen", function(){
     var opts=pairs.slice(1).map(function(pr){return {t:pr[0]+" et "+pr[1], fb:"Mets les deux nombres au carré : "+n+" ne se trouve pas entre leurs carrés."};});
     return mcq("Entre quels deux nombres entiers se trouve la racine carrée de "+n+" ?", {t:k+" et "+(k+1), fb:"Oui : "+n+" se trouve entre "+(k*k)+" et "+((k+1)*(k+1))+"."}, opts,
       "\\("+k+"^{2} = "+(k*k)+"\\) et \\("+(k+1)+"^{2} = "+((k+1)*(k+1))+"\\), et "+n+" se trouve entre eux. Donc \\(\\sqrt{"+n+"}\\) se trouve entre <b>"+k+" et "+(k+1)+"</b>.",
-      {mode:"between", n:n});
+      {mode:"between",shape:"between", n:n});
   }
   var c=((n-k*k)<((k+1)*(k+1)-n))?k:k+1;
   var ds=u2d3(c,[c+1,c-1,c+2,c-2]);
   var opts2=ds.map(function(d){return {t:String(d), fb:"Mets-le au carré : "+(d*d)+" est plus loin de "+n+" que le meilleur choix."};});
   return mcq("Quel nombre entier est le plus proche de \\(\\sqrt{"+n+"}\\) ?", {t:String(c), fb:"Oui : "+(c*c)+" est le carré le plus proche de "+n+"."}, opts2,
     "\\("+k+"^{2} = "+(k*k)+"\\) et \\("+(k+1)+"^{2} = "+((k+1)*(k+1))+"\\). Le nombre "+n+" est plus proche de "+(c*c)+", donc le nombre entier le plus proche est <b>"+c+"</b>.",
-    {mode:"closest", n:n});
+    {mode:"closest",shape:"closest", n:n});
 }, ["Trouve les carrés parfaits juste en dessous et juste au-dessus du nombre.", "Mets au carré les nombres entiers près de la racine et vois quels carrés encadrent le nombre."]);
 
 E("u2-calc-root", 2, ["6.6"], 1, "gen", function(){
@@ -251,7 +251,7 @@ E("u2-sa-tri-context", 2, ["9.2"], 2, "gen", function(){
     var sat=a*b+(a+c)*L;
     var q = numq("Une tente adossée a la forme d'un prisme droit à base triangulaire. Chaque extrémité triangulaire a un côté vertical de "+a+" cm, une base de "+b+" cm et un côté incliné de "+c+" cm, et la tente mesure "+L+" cm de long. La face rectangulaire au sol, "+b+" cm sur "+L+" cm, n'a pas de matériau. Trouve l'aire de matériau nécessaire, en centimètres carrés.", sat, 0.01,
       "Compte deux extrémités triangulaires et les deux rectangles couverts, sans la face au sol. Chaque extrémité triangulaire a une aire de "+fmtD(a*b/2)+", et les rectangles couverts ont des aires de "+fmtD(a*L)+" et "+fmtD(c*L)+" : \\[ \\begin{aligned} SA &= 2("+fmtD(a*b/2)+") + "+fmtD(a*L)+" + "+fmtD(c*L)+" \\\\ &= "+fmtD(sat)+" \\end{aligned} \\] L'aire de matériau nécessaire est <b>"+fmtD(sat)+" cm\\(^{2}\\)</b>.",
-      {mode:"tent-no-floor", a:a, b:b, c:c, L:L});
+      {mode:"tent-no-floor",shape:"tent no floor", a:a, b:b, c:c, L:L});
     q.figure = solTriPrism(a, b, c, L, fmtD(a) + " cm", fmtD(b) + " cm", fmtD(c) + " cm", fmtD(L) + " cm", "Tente en prisme triangulaire avec des dimensions étiquetées");
     return q;
   }
@@ -259,13 +259,13 @@ E("u2-sa-tri-context", 2, ["9.2"], 2, "gen", function(){
   if(mode==="ramp"){
     var q = numq("Une rampe d'exposition a la forme d'un prisme droit à base triangulaire et est couverte sur toutes ses faces. Chaque extrémité triangulaire a des côtés de "+a+" cm, "+b+" cm et "+c+" cm, qui forment un triangle rectangle, et la rampe mesure "+L+" cm de long. Trouve l'aire de la surface de la rampe, en centimètres carrés.", sa, 0.01,
       "Deux extrémités triangulaires plus trois rectangles le long de la longueur. Chaque extrémité triangulaire a une aire de "+fmtD(a*b/2)+", et les trois rectangles ont des aires de "+fmtD(a*L)+", "+fmtD(b*L)+" et "+fmtD(c*L)+" : \\[ \\begin{aligned} SA &= 2("+fmtD(a*b/2)+") + "+fmtD(a*L)+" + "+fmtD(b*L)+" + "+fmtD(c*L)+" \\\\ &= "+fmtD(sa)+" \\end{aligned} \\] L'aire de la surface est <b>"+fmtD(sa)+" cm\\(^{2}\\)</b>.",
-      {mode:"ramp", a:a, b:b, c:c, L:L});
+      {mode:"ramp",shape:"closed prism", a:a, b:b, c:c, L:L});
     q.figure = solTriPrism(a, b, c, L, fmtD(a) + " cm", fmtD(b) + " cm", fmtD(c) + " cm", fmtD(L) + " cm", "Rampe en prisme triangulaire avec des dimensions étiquetées");
     return q;
   }
   var q = numq("Une boîte de barre de chocolat a la forme d'un prisme droit à base triangulaire, fermée sur toutes ses faces. Chaque extrémité triangulaire a des côtés de "+a+" cm, "+b+" cm et "+c+" cm, qui forment un triangle rectangle, et la boîte mesure "+L+" cm de long. Trouve l'aire de la surface de la boîte, en centimètres carrés.", sa, 0.01,
     "Deux extrémités triangulaires plus trois rectangles le long de la longueur. Chaque extrémité triangulaire a une aire de "+fmtD(a*b/2)+", et les trois rectangles ont des aires de "+fmtD(a*L)+", "+fmtD(b*L)+" et "+fmtD(c*L)+" : \\[ \\begin{aligned} SA &= 2("+fmtD(a*b/2)+") + "+fmtD(a*L)+" + "+fmtD(b*L)+" + "+fmtD(c*L)+" \\\\ &= "+fmtD(sa)+" \\end{aligned} \\] L'aire de la surface est <b>"+fmtD(sa)+" cm\\(^{2}\\)</b>.",
-    {mode:"bar-box", a:a, b:b, c:c, L:L});
+    {mode:"bar-box",shape:"closed prism", a:a, b:b, c:c, L:L});
     q.figure = solTriPrism(a, b, c, L, fmtD(a) + " cm", fmtD(b) + " cm", fmtD(c) + " cm", fmtD(L) + " cm", "Boîte en prisme triangulaire avec des dimensions étiquetées");
     return q;
 }, ["Dessine le prisme et étiquette chaque face avant de calculer.", "Trouve d'abord les deux extrémités triangulaires, puis additionne les rectangles le long de la longueur."]);
@@ -310,7 +310,7 @@ E("u2-sa-problem", 2, ["9.3"], 2, "gen", function(){
     var cans=Math.ceil(sa/cover-0.0000001);
     var q = numq("Un réservoir en forme de prisme droit à base rectangulaire mesure "+fmtD(l)+" m de long, "+fmtD(w)+" m de large et "+fmtD(h)+" m de haut. On le peint à l'extérieur, sur toutes ses faces. Un pot de peinture couvre "+cover+" mètres carrés. Combien de pots de peinture faut-il ?", cans, 0.01,
       "Trouve d'abord l'aire de la surface : les trois faces du réservoir ont des aires de "+fmtD(l*w)+", "+fmtD(l*h)+" et "+fmtD(w*h)+", et chaque face a une face opposée identique : \\[ \\begin{aligned} SA &= 2("+fmtD(l*w)+") + 2("+fmtD(l*h)+") + 2("+fmtD(w*h)+") \\\\ &= "+fmtD(sa)+" \\end{aligned} \\] Alors \\("+fmtD(sa)+" \\div "+cover+" \\approx "+fmtD(u2r2(sa/cover))+"\\), donc un pot partiel ne suffit pas. Le nombre de pots nécessaire est <b>"+cans+"</b>.",
-      {mode:"paint-cans", l:l, w:w, h:h, cover:cover});
+      {mode:"paint-cans",shape:"paint-cans", l:l, w:w, h:h, cover:cover});
     q.figure = solRectPrism(l, w, h, fmtD(l) + " m", fmtD(w) + " m", fmtD(h) + " m", "Réservoir en prisme rectangulaire avec des dimensions étiquetées");
     return q;
   }
@@ -320,7 +320,7 @@ E("u2-sa-problem", 2, ["9.3"], 2, "gen", function(){
   var cost=u2r2(sa2*price);
   var q = numq("Une boîte-cadeau en forme de prisme droit à base rectangulaire mesure "+fmtD(l2)+" m de long, "+fmtD(w2)+" m de large et "+fmtD(h2)+" m de haut. Elle est couverte sur toutes ses faces d'un tissu qui coûte "+price+" $ par mètre carré. Quel est le coût total du tissu, en dollars, au cent près ?", cost, 0.05,
     "Trouve d'abord l'aire de la surface : les trois faces de la boîte ont des aires de "+fmtD(u2r2(l2*w2))+", "+fmtD(u2r2(l2*h2))+" et "+fmtD(u2r2(w2*h2))+", et chaque face a une face opposée identique : \\[ \\begin{aligned} SA &= 2("+fmtD(u2r2(l2*w2))+") + 2("+fmtD(u2r2(l2*h2))+") + 2("+fmtD(u2r2(w2*h2))+") \\\\ &= "+fmtD(u2r2(sa2))+" \\end{aligned} \\] Alors \\("+fmtD(u2r2(sa2))+" \\times "+price+" = "+fmtDF(cost, 2)+"\\). Le coût total est <b>"+fmtDF(cost, 2)+" $</b>.",
-    {mode:"fabric-cost", l:l2, w:w2, h:h2, price:price});
+    {mode:"fabric-cost",shape:"fabric-cost", l:l2, w:w2, h:h2, price:price});
     q.figure = solRectPrism(l2, w2, h2, fmtD(l2) + " m", fmtD(w2) + " m", fmtD(h2) + " m", "Boîte en prisme rectangulaire avec des dimensions étiquetées");
     return q;
 }, ["Calcule l'aire de la surface avant d'utiliser la couverture ou le prix.", "Divise l'aire de la surface par la couverture par pot, ou multiplie-la par le prix par mètre carré."]);

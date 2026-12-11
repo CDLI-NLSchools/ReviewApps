@@ -272,7 +272,7 @@ E("u6-point-on-graph", 6, ["7.7"], 1, "gen", function () {
       var ds = u6pick3(corr, cands);
       if (!ds) continue;
       var sol = "Points on the line follow its pattern, starting at " + fmt(b) + " and rising by " + fmt(m) + " per step: \\[ \\begin{aligned} y(" + x0 + ") &= " + b + " + " + fmt(m) + "(" + x0 + ") \\\\ &= " + fmt(y0) + " \\end{aligned} \\] So a point on the graph is <b>" + corr + "</b>.";
-      var q = mcq("Which point lies on the graph shown?", { t: corr, fb: "Correct. That point sits exactly on the line." }, ds, sol, { mode: "point-slope", b: b, m: m, x0: x0 });
+      var q = mcq("Which point lies on the graph shown?", { t: corr, fb: "Correct. That point sits exactly on the line." }, ds, sol, { mode: "point-slope",shape:"point-slope", b: b, m: m, x0: x0 });
       q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: "x", ylab: "y", lines: [{ pts: [[0, b], [xmax, ymax]] }] });
       return q;
     }
@@ -288,7 +288,7 @@ E("u6-point-on-graph", 6, ["7.7"], 1, "gen", function () {
     var dsH = u6pick3(corrH, candsH);
     if (dsH) {
       var solH = "The graph is a horizontal line: \\[ \\begin{aligned} y &= " + fmt(c) + " \\end{aligned} \\] Every point on it has \\(y = " + fmt(c) + "\\), whatever its \\(x\\) value is. So a point on the graph is <b>" + corrH + "</b>.";
-      var qH = mcq("Which point lies on the graph shown?", { t: corrH, fb: "Correct. Its y value is " + fmt(c) + ", like every point on the line." }, dsH, solH, { mode: "point-horiz", c: c, x0: x0 });
+      var qH = mcq("Which point lies on the graph shown?", { t: corrH, fb: "Correct. Its y value is " + fmt(c) + ", like every point on the line." }, dsH, solH, { mode: "point-horiz",shape:"point-horiz", c: c, x0: x0 });
       qH.figure = relationGraphSVG({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[0, c], [6, c]] }] });
       return qH;
     }
@@ -304,7 +304,7 @@ E("u6-point-on-graph", 6, ["7.7"], 1, "gen", function () {
     var dsV = u6pick3(corrV, candsV);
     if (dsV) {
       var solV = "The graph is a vertical line: \\[ \\begin{aligned} x &= " + fmt(cv) + " \\end{aligned} \\] Every point on it has \\(x = " + fmt(cv) + "\\), whatever its \\(y\\) value is. So a point on the graph is <b>" + corrV + "</b>.";
-      var qV = mcq("Which point lies on the graph shown?", { t: corrV, fb: "Correct. Its x value is " + fmt(cv) + ", like every point on the line." }, dsV, solV, { mode: "point-vert", c: cv, y0: y0v });
+      var qV = mcq("Which point lies on the graph shown?", { t: corrV, fb: "Correct. Its x value is " + fmt(cv) + ", like every point on the line." }, dsV, solV, { mode: "point-vert",shape:"point-vert", c: cv, y0: y0v });
       qV.figure = relationGraphSVG({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[cv, 0], [cv, 12]] }] });
       return qV;
     }
@@ -316,7 +316,7 @@ E("u6-point-on-graph", 6, ["7.7"], 1, "gen", function () {
       { t: "(4, 7)", fb: "At x = 4, the line has y = 9." }
     ],
     "The line starts at 1 and rises by 2 per step, so at x = 3, y = 7. A point on the graph is <b>(3, 7)</b>.",
-    { mode: "point-slope", b: 1, m: 2, x0: 3 });
+    { mode: "point-slope",shape:"point-slope", b: 1, m: 2, x0: 3 });
   qf.figure = relationGraphSVG({ xmax: 6, ymax: 13, xlab: "x", ylab: "y", lines: [{ pts: [[0, 1], [6, 13]] }] });
   return qf;
 }, ["For a sloped line, use its start and step to find the y value for a given x. For a flat or upright line, check which coordinate stays the same.", "First decide what kind of line it is: sloped, horizontal or vertical."]);
@@ -401,7 +401,7 @@ E("u6-two-plans-graph", 6, ["7.10"], 2, "gen", function () {
     ans = cA - cB;
     sol = "Work out each plan's cost at " + u + " " + ctx.xu + ", then subtract: \\[ \\begin{aligned} \\text{Plan A} &= " + bA + " + " + fmt(mA) + "(" + u + ") = " + fmt(cA) + " \\\\ \\text{Plan B} &= " + bB + " + " + fmt(mB) + "(" + u + ") = " + fmt(cB) + " \\\\ \\text{difference} &= " + fmt(cA) + " - " + fmt(cB) + " = " + fmt(ans) + " \\end{aligned} \\] So Plan B is cheaper by <b>$" + fmt(ans) + "</b>.";
   }
-  var q = numq(prompt, ans, 0.01, sol, { mode: "two-plans-" + mode, d: d, xs: xs, bA: bA, mA: mA, bB: bB, mB: mB, ctx: ctx.thing });
+  var q = numq(prompt, ans, 0.01, sol, { mode: "two-plans-" + mode,shape:("two-plans-" + mode), d: d, xs: xs, bA: bA, mA: mA, bB: bB, mB: mB, ctx: ctx.thing });
   q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [
     { pts: [[0, bA], [xmax, bA + mA * xmax]], col: FIG_INK, lab: "Plan A" },
     { pts: [[0, bB], [xmax, bB + mB * xmax]], col: FIG_ALT, dash: true, lab: "Plan B" }
@@ -438,12 +438,12 @@ E("u6-pattern-large", 6, ["8.23"], 2, "gen", function () {
     var nT = ri(15, 36), T = (Fh + sh * (nT - 1)) / 2;
     var promptA = ctx + " In which week does the value reach exactly " + fmt(T) + " " + unit + "?";
     var solA = "Let \\(n\\) be the week number. The first value is " + fmt(F) + " and the step is " + fmt(step) + ": \\[ \\begin{aligned} " + fmt(F) + " + " + fmt(step) + "(n - 1) &= " + fmt(T) + " \\\\ " + fmt(step) + "(n - 1) &= " + fmt(T) + " - " + fmt(F) + " = " + fmt(T - F) + " \\\\ n - 1 &= " + fmt((T - F) / step) + " \\\\ n &= " + fmt(nT) + " \\end{aligned} \\] So the value reaches " + fmt(T) + " " + unit + " in <b>Week " + fmt(nT) + "</b>.";
-    return numq(promptA, nT, 0.01, solA, { mode: "pattern-large-solve", Fh: Fh, sh: sh, nT: nT, unit: unit });
+    return numq(promptA, nT, 0.01, solA, { mode: "pattern-large-solve",shape:"pattern-large-solve", Fh: Fh, sh: sh, nT: nT, unit: unit });
   }
   var N = ri(24, 60), ans = (Fh + sh * (N - 1)) / 2;
   var promptB = ctx + " What is the value in Week " + N + ", in " + unit + "?";
   var solB = "The first value is " + fmt(F) + " and the step is " + fmt(step) + ", so Week \\(n\\) has value " + fmt(F) + " plus the step taken \\(n - 1\\) times: \\[ \\begin{aligned} \\text{value} &= " + fmt(F) + " + " + fmt(step) + "(" + N + " - 1) \\\\ &= " + fmt(F) + " + " + fmt(step) + "(" + (N - 1) + ") \\\\ &= " + fmt(F) + " + " + fmt(step * (N - 1)) + " \\\\ &= " + fmt(ans) + " \\end{aligned} \\] So the value in Week " + N + " is <b>" + fmt(ans) + " " + unit + "</b>.";
-  return numq(promptB, ans, 0.01, solB, { mode: "pattern-large-total", Fh: Fh, sh: sh, N: N, unit: unit });
+  return numq(promptB, ans, 0.01, solB, { mode: "pattern-large-total",shape:"pattern-large-total", Fh: Fh, sh: sh, N: N, unit: unit });
 }, ["Write the pattern as a first value plus a step taken once for each move to the next week.", "When solving for the week, undo the steps in reverse: subtract the first value, divide by the step, then add 1."]);
 
 // Unit 7: Similarity and Transformations (Math 9, NL). Entries only; helpers prefixed u7.

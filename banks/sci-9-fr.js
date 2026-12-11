@@ -1963,7 +1963,7 @@ E("s9f-u3-circuits-comportement", 3, ["SC9.7.5"], 2, "gen", function () {
       [V + " V : chaque ampoule branchée en série reçoit à elle seule la pleine tension totale de la source du circuit",
        fV(V * n) + " V : la tension totale s'additionne à chaque ampoule ajoutée dans le circuit en série par l'élève",
        fV(Math.max(V - n, 1)) + " V : chaque ampoule ajoutée fait perdre exactement un volt à la tension de la source du circuit"],
-      "En série, la tension se partage également : " + V + " V ÷ " + n + " ampoules = <b>" + fV(V / n) + " V</b> par ampoule.", { V: V, n: n });
+      "En série, la tension se partage également : " + V + " V ÷ " + n + " ampoules = <b>" + fV(V / n) + " V</b> par ampoule.", { V: V, n: n, shape: "series voltage" });
   }
   if (mode === 1) {
     return mcq(n + " ampoules identiques sont branchées en parallèle sur une source de " + V + " V. Quelle est la tension aux bornes de chaque ampoule?",
@@ -1971,7 +1971,7 @@ E("s9f-u3-circuits-comportement", 3, ["SC9.7.5"], 2, "gen", function () {
       [fV(V / n) + " V : la tension de la source se partage également entre toutes les branches du circuit en parallèle",
        fV(V * n) + " V : chaque branche du circuit ajoute la pleine tension de la source à celle de toutes les autres branches",
        fV(Math.max(V - n, 1)) + " V : chaque branche ajoutée fait perdre exactement un volt à la tension disponible dans le circuit"],
-      "En parallèle, chaque branche reçoit la pleine tension de la source : <b>" + V + " V</b> par ampoule, quel que soit leur nombre.", { V: V, n: n });
+      "En parallèle, chaque branche reçoit la pleine tension de la source : <b>" + V + " V</b> par ampoule, quel que soit leur nombre.", { V: V, n: n, shape: "parallel voltage" });
   }
   var series = Math.random() < 0.5;
   if (mode === 2) {
@@ -1981,14 +1981,14 @@ E("s9f-u3-circuits-comportement", 3, ["SC9.7.5"], 2, "gen", function () {
         ["Les autres ampoules brillent plus fort qu'avant, car elles se partagent maintenant toute la tension de la source entre elles seulement",
          "Les autres ampoules restent exactement aussi brillantes qu'avant, car chacune d'elles possède son propre trajet complet et indépendant",
          "Seule l'ampoule voisine de l'ampoule grillée s'éteint avec elle, et toutes les autres ampoules du circuit continuent de briller normalement"],
-        "En série, il n'y a qu'un seul trajet : une seule coupure interrompt le courant partout. <b>Elles s'éteignent toutes</b>.", { n: n });
+        "En série, il n'y a qu'un seul trajet : une seule coupure interrompt le courant partout. <b>Elles s'éteignent toutes</b>.", { n: n, shape: "series burnout" });
     }
     return mcq(n + " ampoules identiques sont branchées en parallèle et brillent normalement. L'une d'elles grille. Que se passe-t-il?",
       "Les autres restent aussi brillantes : chacune a son propre trajet complet jusqu'à la source et garde la pleine tension",
       ["Elles s'éteignent toutes en même temps, car le trajet unique du courant dans le circuit est complètement coupé par l'ampoule grillée",
        "Elles brillent nettement plus faiblement qu'avant, car la tension de la source se partage maintenant entre un plus petit nombre de branches",
        "Elles brillent nettement plus fort qu'avant, car tout le courant fourni par la source passe maintenant dans les deux branches restantes du circuit"],
-      "En parallèle, chaque branche est indépendante : les autres gardent la pleine tension et la même brillance. <b>Les autres restent aussi brillantes</b>.", { n: n });
+      "En parallèle, chaque branche est indépendante : les autres gardent la pleine tension et la même brillance. <b>Les autres restent aussi brillantes</b>.", { n: n, shape: "parallel burnout" });
   }
   if (series) {
     return mcq("Un circuit en série alimenté par une source de " + V + " V contient " + n + " ampoules identiques. On ajoute une ampoule identique en série. Que devient la brillance de chaque ampoule?",
@@ -1996,14 +1996,14 @@ E("s9f-u3-circuits-comportement", 3, ["SC9.7.5"], 2, "gen", function () {
       ["Chaque ampoule brille exactement autant qu'avant l'ajout : la source du circuit fournit automatiquement plus de tension totale dès qu'on ajoute des ampoules en série",
        "Chaque ampoule du circuit brille nettement plus fort qu'avant : le courant total qui traverse le circuit augmente automatiquement à chaque ampoule ajoutée en série",
        "La brillance des ampoules ne dépend que de la source d'alimentation : le nombre d'ampoules branchées en série dans le circuit ne change jamais rien du tout à leur éclat"],
-      "À tension totale fixe, plus d'ampoules en série signifie moins de volts par ampoule : " + V + " V partagés entre " + (n + 1) + " ampoules au lieu de " + n + ". <b>Chaque ampoule brille moins</b>.", { V: V, n: n });
+      "À tension totale fixe, plus d'ampoules en série signifie moins de volts par ampoule : " + V + " V partagés entre " + (n + 1) + " ampoules au lieu de " + n + ". <b>Chaque ampoule brille moins</b>.", { V: V, n: n, shape: "series add a bulb" });
   }
   return mcq("Un circuit en parallèle alimenté par une source de " + V + " V contient " + n + " ampoules identiques. On ajoute une ampoule identique en parallèle. Que devient la brillance de chaque ampoule?",
     "Chaque ampoule brille autant qu'avant : chaque branche reçoit toujours la pleine tension de la source de " + V + " V",
     ["Chaque ampoule brille moins : la tension de la source se partage maintenant entre un plus grand nombre de branches",
      "Chaque ampoule brille plus fort : la source fournit plus de courant total, donc chaque branche en reçoit davantage",
      "Les ampoules d'origine s'éteignent : toute la tension de la source passe dans la nouvelle branche ajoutée"],
-    "En parallèle, ajouter une branche ne change pas la tension des autres : chacune garde les " + V + " V de la source. <b>Chaque ampoule brille autant qu'avant</b>.", { V: V, n: n });
+    "En parallèle, ajouter une branche ne change pas la tension des autres : chacune garde les " + V + " V de la source. <b>Chaque ampoule brille autant qu'avant</b>.", { V: V, n: n, shape: "parallel add a bulb" });
 }, ["En série, la tension se partage; en parallèle, chaque branche reçoit la pleine tension.", "Une coupure arrête tout en série, mais seulement sa branche en parallèle."]);
 
 BANK.forEach(function (e) { if (e.id === "s9f-u3-circuits-comportement") { e.topic = "circuits"; } });

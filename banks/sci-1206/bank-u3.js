@@ -218,7 +218,7 @@ E("sci-u3-convert", 3, ["SC10.8.7", "SC10.8.8"], 2, "gen", function () {
     return mcq("Convert " + kmh + " km/h to metres per second.",
       key, ds,
       "Divide by 3.6 (because 1 m/s = 3.6 km/h): " + kmh + " / 3.6 = " + s6sf(ms, 2) + " m/s. Multiplying by 3.6 converts the other direction and is the classic slip; sanity check: the m/s value is always the smaller number.",
-      { kmh: kmh, key: key });
+      { kmh: kmh, key: key, shape: "kmh-to-ms" });
   }
   var v = s6pick([5.0, 8.0, 12.5, 15.0, 20.0, 25.0]);
   var k2 = v * 3.6;
@@ -227,7 +227,7 @@ E("sci-u3-convert", 3, ["SC10.8.7", "SC10.8.8"], 2, "gen", function () {
   return mcq("Convert " + v.toFixed(1) + " m/s to kilometres per hour.",
     key2, [s6sf(v / 3.6, sf) + " km/h", s6sf(k2, sf + 1) + " km/h", s6sf(v * 36, sf) + " km/h"],
     "Multiply by 3.6: " + v.toFixed(1) + " x 3.6 = " + key2 + ". The km/h value is always the larger number, a quick check on the direction of the conversion.",
-    { v: v, key: key2 });
+    { v: v, key: key2, shape: "ms-to-kmh" });
 }, ["km/h to m/s: divide by 3.6. m/s to km/h: multiply by 3.6. The m/s number is always smaller."]);
 
 E("sci-u3-scalar-vector", 3, ["SC10.8.8"], 1, "var", varset([
@@ -262,13 +262,13 @@ E("sci-u3-dist-disp", 3, ["SC10.8.8"], 2, "gen", function () {
     if (ask === "distance") {
       var q1 = mcq("A dog runs " + out + " m east along a beach, then turns and runs " + back + " m back west. What total distance did the dog travel?",
         dist + " m", [disp + " m", out + " m", (dist + 20) + " m"],
-        "Distance adds every leg, direction ignored: " + out + " + " + back + " = " + dist + " m. The " + disp + " m option is the displacement, a different quantity.", { mode: mode, ask: ask });
+        "Distance adds every leg, direction ignored: " + out + " + " + back + " = " + dist + " m. The " + disp + " m option is the displacement, a different quantity.", { mode: mode, ask: ask, shape: "line-" + ask });
       q1.figure = figD;
       return q1;
     }
     var q2 = mcq("A dog runs " + out + " m east along a beach, then turns and runs " + back + " m back west. What is the dog's displacement?",
       disp + " m [east]", [dist + " m [east]", back + " m [west]", disp + " m"],
-      "Displacement is finish minus start, with direction: " + out + " east - " + back + " west = " + disp + " m [east]. Total path length (" + dist + " m) is the distance, and a displacement answer without a direction is incomplete.", { mode: mode, ask: ask });
+      "Displacement is finish minus start, with direction: " + out + " east - " + back + " west = " + disp + " m [east]. Total path length (" + dist + " m) is the distance, and a displacement answer without a direction is incomplete.", { mode: mode, ask: ask, shape: "line-" + ask });
     q2.figure = figD;
     return q2;
   }
@@ -277,7 +277,7 @@ E("sci-u3-dist-disp", 3, ["SC10.8.8"], 2, "gen", function () {
   var a = tri[0] * k, b = tri[1] * k, c = tri[2] * k;
   var q3 = mcq("A hiker walks " + a + " m north, then " + b + " m east. What is the magnitude of the hiker's displacement from the start?",
     c + " m", [(a + b) + " m", Math.abs(a - b) + " m", (c + k) + " m"],
-    "The two legs are perpendicular, so the displacement is the hypotenuse: sqrt(" + a + "² + " + b + "²) = sqrt(" + (a * a + b * b) + ") = " + c + " m. Adding the legs (" + (a + b) + " m) gives the distance walked, not the straight-line displacement.", { a: a, b: b, c: c });
+    "The two legs are perpendicular, so the displacement is the hypotenuse: sqrt(" + a + "² + " + b + "²) = sqrt(" + (a * a + b * b) + ") = " + c + " m. Adding the legs (" + (a + b) + " m) gives the distance walked, not the straight-line displacement.", { a: a, b: b, c: c, shape: "perpendicular" });
   q3.figure = s6PathPerpSVG(a, b, a + " m north", b + " m east");
   return q3;
 }, ["Distance counts the path; displacement measures the gap between start and finish, direction included."]);
@@ -902,14 +902,14 @@ E("sci-u3-vt-segments-calc", 3, ["SC10.8.11"], 2, "gen", function () {
     var pad0 = 1; while (wrongs.length < 3) { var cand = s6sf(acc + pad0, 3) + " m/s\u00B2"; pad0++; if (cand !== s6sf(acc, 3) + " m/s\u00B2" && wrongs.indexOf(cand) < 0) wrongs.push(cand); }
     return mcq("On a velocity-time graph, the velocity of " + who + " rises in a straight line from " + v1 + " m/s to " + v2 + " m/s over " + dur + " s. What is its acceleration?",
       s6sf(acc, 3) + " m/s\u00B2", wrongs.slice(0, 3),
-      "Acceleration is the slope of a velocity-time graph: a = (v\u2082 \u2212 v\u2081) / t = (" + v2 + " \u2212 " + v1 + ") m/s / " + dur + " s = <b>" + s6sf(acc, 3) + " m/s\u00B2</b>.", { v1: v1, v2: v2, dur: dur });
+      "Acceleration is the slope of a velocity-time graph: a = (v\u2082 \u2212 v\u2081) / t = (" + v2 + " \u2212 " + v1 + ") m/s / " + dur + " s = <b>" + s6sf(acc, 3) + " m/s\u00B2</b>.", { v1: v1, v2: v2, dur: dur, shape: "graph-slope" });
   }
   var disp = (v1 + v2) / 2 * dur;
   var wrongs2 = [s6sf(v2 * dur, 3) + " m", s6sf((v2 - v1) * dur, 3) + " m", s6sf(disp * 2, 3) + " m"].filter(function (w, i, arr) { return w !== s6sf(disp, 3) + " m" && arr.indexOf(w) === i; });
   var pad1 = 1; while (wrongs2.length < 3) { var cand2 = s6sf(disp + pad1 * 5, 3) + " m"; pad1++; if (cand2 !== s6sf(disp, 3) + " m" && wrongs2.indexOf(cand2) < 0) wrongs2.push(cand2); }
   return mcq("On a velocity-time graph, the velocity of " + who + " rises in a straight line from " + v1 + " m/s to " + v2 + " m/s over " + dur + " s. What is its displacement during those " + dur + " s?",
     s6sf(disp, 3) + " m", wrongs2.slice(0, 3),
-    "Displacement is the area under a velocity-time graph. The shape is a trapezoid with average height (v\u2081 + v\u2082) / 2 = (" + v1 + " + " + v2 + ") / 2 = " + s6sf((v1 + v2) / 2, 3) + " m/s, over " + dur + " s: displacement = " + s6sf((v1 + v2) / 2, 3) + " \u00D7 " + dur + " = <b>" + s6sf(disp, 3) + " m</b>. Using the final velocity alone overcounts, because the object spent the interval below " + v2 + " m/s.", { v1: v1, v2: v2, dur: dur });
+    "Displacement is the area under a velocity-time graph. The shape is a trapezoid with average height (v\u2081 + v\u2082) / 2 = (" + v1 + " + " + v2 + ") / 2 = " + s6sf((v1 + v2) / 2, 3) + " m/s, over " + dur + " s: displacement = " + s6sf((v1 + v2) / 2, 3) + " \u00D7 " + dur + " = <b>" + s6sf(disp, 3) + " m</b>. Using the final velocity alone overcounts, because the object spent the interval below " + v2 + " m/s.", { v1: v1, v2: v2, dur: dur, shape: "graph-area" });
 }, ["On a velocity-time graph, the slope of a segment is the acceleration on that segment.", "Pick the segment asked about and divide its velocity change by its time change."]);
 
 E("sci-u3-cr-delivery-trip", 3, ["SC10.8.11", "SC10.8.12"], 2, "var", varset([

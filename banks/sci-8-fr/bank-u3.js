@@ -363,17 +363,17 @@ E("s8f-u3-angle-calc", 3, ["SC8.7.3"], 2, "gen", function () {
     key = ang + " degrés";
     dis = dis3(ang, [90 - ang, ang + 15, ang - 15, ang + 5, 2 * ang, 90 - ang + 5]);
     sol = "Selon la loi de la réflexion, l'angle de réflexion est égal à l'angle d'incidence : " + ang + " degrés, les deux mesurés à partir de la normale.";
-    q = mcq("Le diagramme montre un rayon qui frappe un miroir plan avec un angle d'incidence de " + ang + " degrés. Quel est l'angle de réflexion?", key, dis, sol, {});
+    q = mcq("Le diagramme montre un rayon qui frappe un miroir plan avec un angle d'incidence de " + ang + " degrés. Quel est l'angle de réflexion?", key, dis, sol, { shape: mode === "reflect" ? "angle of reflection" : mode === "surface" ? "from surface to incidence" : "between the rays" });
   } else if (mode === "surface") {
     key = (90 - ang) + " degrés";
     dis = dis3(90 - ang, [ang, 90 - ang + 10, 90 - ang - 10, 90 - ang + 15, ang + 5]);
     sol = "Les " + ang + " degrés du diagramme sont mesurés à partir de la surface du miroir. Les angles d'incidence se mesurent à partir de la normale, et la normale est à 90 degrés de la surface, donc l'angle d'incidence est 90 - " + ang + " = " + (90 - ang) + " degrés.";
-    q = mcq("Un rayon frappe un miroir plan de sorte que le rayon fait un angle de " + ang + " degrés avec la surface du miroir, comme montré. Quel est l'angle d'incidence?", key, dis, sol, {});
+    q = mcq("Un rayon frappe un miroir plan de sorte que le rayon fait un angle de " + ang + " degrés avec la surface du miroir, comme montré. Quel est l'angle d'incidence?", key, dis, sol, { shape: mode === "reflect" ? "angle of reflection" : mode === "surface" ? "from surface to incidence" : "between the rays" });
   } else {
     key = (180 - 2 * ang) + " degrés";
     dis = dis3(180 - 2 * ang, [2 * ang, 90 - ang, 180 - ang, 180 - 2 * ang + 10, 180 - 2 * ang - 10]);
     sol = "L'angle de réflexion est égal à l'angle d'incidence, " + ang + " degrés. Sur la ligne droite du côté de la normale, l'angle entre le rayon incident et le rayon réfléchi est 180 - " + ang + " - " + ang + " = " + (180 - 2 * ang) + " degrés.";
-    q = mcq("Un rayon se réfléchit sur un miroir plan avec un angle d'incidence de " + ang + " degrés, comme montré. Quel est l'angle entre le rayon incident et le rayon réfléchi?", key, dis, sol, {});
+    q = mcq("Un rayon se réfléchit sur un miroir plan avec un angle d'incidence de " + ang + " degrés, comme montré. Quel est l'angle entre le rayon incident et le rayon réfléchi?", key, dis, sol, { shape: mode === "reflect" ? "angle of reflection" : mode === "surface" ? "from surface to incidence" : "between the rays" });
   }
   q.figure = s8fReflectSVG(ang, false);
   return q;
@@ -1455,7 +1455,7 @@ E("s8f-u3-angle-mesure", 3, ["SC8.7.3"], 2, "gen", function () {
     if (cand[i] !== ans && cand[i] > 0 && cand[i] < 90 && dis.indexOf(cand[i]) < 0) dis.push(cand[i]);
   }
   dis.sort(function (a, b) { return a - b; });
-  return mcq(q, ans + " degrés", dis.map(function (d) { return d + " degrés"; }), sol, {});
+  return mcq(q, ans + " degrés", dis.map(function (d) { return d + " degrés"; }), sol, { shape: mode === "refl" ? "angle of reflection" : mode === "surf-inc" ? "from surface to incidence" : mode === "surf-refl" ? "from surface to reflection" : "reflected ray to surface" });
 }, ["Repère d'abord à partir de quoi l'angle donné est mesuré : la normale ou la surface.", "Un angle pris à partir de la surface se convertit en soustrayant de 90 degrés."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. The law of reflection (equal angles on the other side of the normal) is recognized at work in described mirror devices (dentist's mirror, garage mirror, hallway mirror), the French counterpart family of the English reflection-design entry. Recognition test.

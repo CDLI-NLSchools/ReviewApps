@@ -294,7 +294,7 @@ E("u2-gap-number-from-root-mc", 2, ["6.11"], 2, "gen", function () {
                  { t: "\\(" + FR(2 * p, q) + "\\)", fb: "That doubles the root: squaring means multiplying the root by itself." }];
     return mcq("A positive number has square root \\(" + FR(p, q) + "\\). What is the number?", { t: ans, fb: "Yes: square the top and the bottom separately." }, fopts,
       "Squaring undoes a square root, and a fraction is squared top and bottom: \\[ \\left(" + FR(p, q) + "\\right)^{2} = " + FR(p * p, q * q) + " \\] The number is <b>" + ans + "</b>.",
-      { mode: "gap-from-root-fraction", p: p, q: q });
+      { mode: "gap-from-root-fraction",shape:"gap-from-root-fraction", p: p, q: q });
   }
   var k = ri(11, 49); if (k % 10 === 0) k++;
   var rd = k / 10, nd = u2r2(rd * rd);
@@ -304,7 +304,7 @@ E("u2-gap-number-from-root-mc", 2, ["6.11"], 2, "gen", function () {
   });
   return mcq("A positive number has square root " + fmt(rd) + ". What is the number?", { t: fmt(nd), fb: "Yes: " + fmt(rd) + " squared equals " + fmt(nd) + "." }, fmtPairDs(fmt(nd), dcands.slice(0, 3)),
     "Squaring undoes a square root: \\[ " + fmt(rd) + "^{2} = " + fmt(rd) + " \\times " + fmt(rd) + " = " + fmt(nd) + " \\] The number is <b>" + fmt(nd) + "</b>.",
-    { mode: "gap-from-root-decimal", r: rd });
+    { mode: "gap-from-root-decimal",shape:"gap-from-root-decimal", r: rd });
 }, ["Squaring and square roots undo each other, so square the given root.", "For a fraction, square the top and the bottom separately; for a decimal, multiply it by itself."]);
 
 // PG. L2, 3.3, SR: judge perfect squares in decimal and fraction form

@@ -159,11 +159,11 @@ E("br-b3-unit-convert",5,["B.3"],1,"gen",function(){
     var veh=pick(["A ferry","A school bus","A snowmobile","A delivery van","A train","A tour boat"]);
     return numq(veh+" travels at "+gF(kmh)+" km/h. Convert this speed to metres per second. Give your answer in m/s.",
       ans,Math.max(0.02*Math.abs(ans),0.05),
-      "To change km/h into m/s, divide by 3.6: "+iF(kmh)+" / "+iF(3.6)+" = "+iF(ms)+" m/s. The speed is <b>"+F3(ans)+" m/s</b>.",{kmh:kmh});
+      "To change km/h into m/s, divide by 3.6: "+iF(kmh)+" / "+iF(3.6)+" = "+iF(ms)+" m/s. The speed is <b>"+F3(ans)+" m/s</b>.",{kmh:kmh,shape:"kmh-to-ms"});
   }
   var ms2=pick([5,10,15,20,25,30]),kmh2=sfR(ms2*3.6,4),ans2=sfR(kmh2,3);
   var veh2=pick(["A cyclist","A runner","A kayaker","A skater","A hiker","A swimmer"]);
   return numq(veh2+" moves at "+gF(ms2)+" m/s. Convert this speed to kilometres per hour. Give your answer in km/h.",
     ans2,Math.max(0.02*Math.abs(ans2),0.05),
-    "To change m/s into km/h, multiply by 3.6: "+iF(ms2)+" × "+iF(3.6)+" = "+iF(kmh2)+" km/h. The speed is <b>"+F3(ans2)+" km/h</b>.",{ms2:ms2});
+    "To change m/s into km/h, multiply by 3.6: "+iF(ms2)+" × "+iF(3.6)+" = "+iF(kmh2)+" km/h. The speed is <b>"+F3(ans2)+" km/h</b>.",{ms2:ms2,shape:"ms-to-kmh"});
 });

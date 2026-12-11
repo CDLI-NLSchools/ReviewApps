@@ -94,19 +94,19 @@ E("u5-solve-two-step", 5, ["8.18"], 2, "gen", function () {
     var b = ri(-12, 12); if (b === 0) b = 5;
     var c = a * x0 + b;
     var sol = "Undo the constant first, then undo the multiplication: \\[ \\begin{aligned} " + u5lin(a, b) + " &= " + fmt(c) + " \\\\ " + fmt(a) + "x &= " + fmt(c - b) + " \\\\ x &= " + fmt(x0) + " \\end{aligned} \\] So the solution is <b>\\(x = " + fmt(x0) + "\\)</b>.";
-    return numq("Solve the equation \\(" + u5lin(a, b) + " = " + fmt(c) + "\\). What is the value of \\(x\\)?", x0, 0.01, sol, { mode: "ax+b", a: a, b: b, c: c });
+    return numq("Solve the equation \\(" + u5lin(a, b) + " = " + fmt(c) + "\\). What is the value of \\(x\\)?", x0, 0.01, sol, { mode: "ax+b",shape:"ax+b", a: a, b: b, c: c });
   }
   if (form === 1) {
     var a2 = ri(2, 6), k = ri(-6, 6); if (k === 0) k = 3;
     var x1 = a2 * k, b2 = ri(-9, 9); if (b2 === 0) b2 = -4;
     var c2 = k + b2;
     var sol2 = "Undo the constant first, then undo the division: \\[ \\begin{aligned} " + FR("x", a2) + (b2 >= 0 ? "+" + fmt(b2) : "-" + fmt(-b2)) + " &= " + fmt(c2) + " \\\\ " + FR("x", a2) + " &= " + fmt(k) + " \\\\ x &= " + fmt(x1) + " \\end{aligned} \\] So the solution is <b>\\(x = " + fmt(x1) + "\\)</b>.";
-    return numq("Solve the equation \\(" + FR("x", a2) + (b2 >= 0 ? " + " + fmt(b2) : " - " + fmt(-b2)) + " = " + fmt(c2) + "\\). What is the value of \\(x\\)?", x1, 0.01, sol2, { mode: "x/a+b", a: a2, b: b2, c: c2 });
+    return numq("Solve the equation \\(" + FR("x", a2) + (b2 >= 0 ? " + " + fmt(b2) : " - " + fmt(-b2)) + " = " + fmt(c2) + "\\). What is the value of \\(x\\)?", x1, 0.01, sol2, { mode: "x/a+b",shape:"x/a+b", a: a2, b: b2, c: c2 });
   }
   var x2 = ri(-8, 8); if (x2 === 0) x2 = 5;
   var a3 = ri(3, 9), c3 = ri(2, a3 - 1), b3 = (a3 - c3) * x2;
   var sol3 = "Collect the x terms on one side first: \\[ \\begin{aligned} " + fmt(a3) + "x &= " + u5lin(c3, b3) + " \\\\ " + fmt(a3 - c3) + "x &= " + fmt(b3) + " \\\\ x &= " + fmt(x2) + " \\end{aligned} \\] So the solution is <b>\\(x = " + fmt(x2) + "\\)</b>.";
-  return numq("Solve the equation \\(" + fmt(a3) + "x = " + u5lin(c3, b3) + "\\). What is the value of \\(x\\)?", x2, 0.01, sol3, { mode: "ax=cx+b", a: a3, b: b3, c: c3 });
+  return numq("Solve the equation \\(" + fmt(a3) + "x = " + u5lin(c3, b3) + "\\). What is the value of \\(x\\)?", x2, 0.01, sol3, { mode: "ax=cx+b",shape:"ax=cx+b", a: a3, b: b3, c: c3 });
 }, ["Undo the operations in reverse order: deal with the constant term before the term attached to x.", "First isolate the x term on one side, using the same operation on both sides."]);
 
 // 3. L2, 8.18, CR 3: brackets and variables on both sides.
@@ -121,7 +121,7 @@ E("u5-solve-brackets-both", 5, ["8.18"], 2, "gen", function () {
       var x0 = num / den;
       if (x0 === 0 || Math.abs(x0) > 9) continue;
       var sol = "Expand both brackets, then collect terms: \\[ \\begin{aligned} " + a + "(" + u5lin(b, c) + ") &= " + d + "(" + u5lin(e, f) + ") \\\\ " + u5lin(a * b, a * c) + " &= " + u5lin(d * e, d * f) + " \\\\ " + fmt(den) + "x &= " + fmt(num) + " \\\\ x &= " + fmt(x0) + " \\end{aligned} \\] So the solution is <b>\\(x = " + fmt(x0) + "\\)</b>.";
-      return numq("Solve the equation \\(" + a + "(" + u5lin(b, c) + ") = " + d + "(" + u5lin(e, f) + ")\\). What is the value of \\(x\\)?", x0, 0.01, sol, { mode: "brackets", a: a, b: b, c: c, d: d, e: e, f: f });
+      return numq("Solve the equation \\(" + a + "(" + u5lin(b, c) + ") = " + d + "(" + u5lin(e, f) + ")\\). What is the value of \\(x\\)?", x0, 0.01, sol, { mode: "brackets",shape:"brackets", a: a, b: b, c: c, d: d, e: e, f: f });
     }
     var a1 = ri(2, 9), c1 = ri(2, 9), b1 = ri(-12, 12), d1 = ri(-12, 12);
     if (a1 === c1) continue;
@@ -130,9 +130,9 @@ E("u5-solve-brackets-both", 5, ["8.18"], 2, "gen", function () {
     var x1 = num1 / den1;
     if (x1 === 0 || Math.abs(x1) > 9) continue;
     var sol1 = "Collect the x terms on one side and the constants on the other: \\[ \\begin{aligned} " + u5lin(a1, b1) + " &= " + u5lin(c1, d1) + " \\\\ " + fmt(den1) + "x &= " + fmt(num1) + " \\\\ x &= " + fmt(x1) + " \\end{aligned} \\] So the solution is <b>\\(x = " + fmt(x1) + "\\)</b>.";
-    return numq("Solve the equation \\(" + u5lin(a1, b1) + " = " + u5lin(c1, d1) + "\\). What is the value of \\(x\\)?", x1, 0.01, sol1, { mode: "both-sides", a: a1, b: b1, c: c1, d: d1 });
+    return numq("Solve the equation \\(" + u5lin(a1, b1) + " = " + u5lin(c1, d1) + "\\). What is the value of \\(x\\)?", x1, 0.01, sol1, { mode: "both-sides",shape:"both-sides", a: a1, b: b1, c: c1, d: d1 });
   }
-  return numq("Solve the equation \\(5x + 3 = 2x + 12\\). What is the value of \\(x\\)?", 3, 0.01, "Collect terms: \\[ \\begin{aligned} 5x+3 &= 2x+12 \\\\ 3x &= 9 \\\\ x &= 3 \\end{aligned} \\] So the solution is <b>\\(x = 3\\)</b>.", { mode: "both-sides", a: 5, b: 3, c: 2, d: 12 });
+  return numq("Solve the equation \\(5x + 3 = 2x + 12\\). What is the value of \\(x\\)?", 3, 0.01, "Collect terms: \\[ \\begin{aligned} 5x+3 &= 2x+12 \\\\ 3x &= 9 \\\\ x &= 3 \\end{aligned} \\] So the solution is <b>\\(x = 3\\)</b>.", { mode: "both-sides",shape:"both-sides", a: 5, b: 3, c: 2, d: 12 });
 }, ["Expand any brackets first, then gather all the x terms on one side.", "First expand the brackets so every term is visible, then collect x terms and constants separately."]);
 
 // 4. L1, 8.19: solve by inspection.
@@ -149,7 +149,7 @@ E("u5-inspection-basic", 5, ["8.19"], 1, "gen", function () {
     ];
     var ds = u5pick3(fmt(x0), cands);
     var sol = "Ask what number multiplied by \\(" + fmt(a) + "\\) gives \\(" + fmt(b) + "\\): \\[ \\begin{aligned} " + fmt(a) + " \\times " + fmt(x0) + " &= " + fmt(b) + " \\end{aligned} \\] So the solution is <b>\\(x = " + fmt(x0) + "\\)</b>.";
-    return mcq("Solve \\(" + fmt(a) + "x = " + fmt(b) + "\\) by inspection. Inspection means spotting the value that works, without written steps.", { t: fmt(x0), fb: "Correct: " + fmt(a) + " times that value equals " + fmt(b) + "." }, ds, sol, { mode: "ax=b", a: a, b: b });
+    return mcq("Solve \\(" + fmt(a) + "x = " + fmt(b) + "\\) by inspection. Inspection means spotting the value that works, without written steps.", { t: fmt(x0), fb: "Correct: " + fmt(a) + " times that value equals " + fmt(b) + "." }, ds, sol, { mode: "ax=b",shape:"ax=b", a: a, b: b });
   }
   var a2 = ri(2, 6), b2 = ri(-8, 8); if (b2 === 0) b2 = 5;
   var x1 = a2 * b2;
@@ -161,7 +161,7 @@ E("u5-inspection-basic", 5, ["8.19"], 1, "gen", function () {
   ];
   var ds2 = u5pick3(fmt(x1), cands2);
   var sol2 = "Ask what number divided by \\(" + fmt(a2) + "\\) gives \\(" + fmt(b2) + "\\): \\[ \\begin{aligned} " + fmt(x1) + " \\div " + fmt(a2) + " &= " + fmt(b2) + " \\end{aligned} \\] So the solution is <b>\\(x = " + fmt(x1) + "\\)</b>.";
-  return mcq("Solve \\(" + FR("x", a2) + " = " + fmt(b2) + "\\) by inspection. Inspection means spotting the value that works, without written steps.", { t: fmt(x1), fb: "Correct: that value divided by " + fmt(a2) + " equals " + fmt(b2) + "." }, ds2, sol2, { mode: "x/a=b", a: a2, b: b2 });
+  return mcq("Solve \\(" + FR("x", a2) + " = " + fmt(b2) + "\\) by inspection. Inspection means spotting the value that works, without written steps.", { t: fmt(x1), fb: "Correct: that value divided by " + fmt(a2) + " equals " + fmt(b2) + "." }, ds2, sol2, { mode: "x/a=b",shape:"x/a=b", a: a2, b: b2 });
 }, ["Think of the multiplication or division fact hiding in the equation.", "First ask: what number, times the coefficient (or divided by it), gives the right side?"]);
 
 // 5. L2, 8.19: systematic trial with tried values shown.
@@ -278,16 +278,16 @@ E("u5-word-two-step", 5, ["8.22"], 2, "gen", function () {
   if (form === 0) {
     var a = ri(3, 9), n = ri(3, 14), b = ri(2, 12), c = a * n + b;
     var sol = "Let n be the number of tickets. The cost gives the equation and its solution: \\[ \\begin{aligned} " + fmt(a) + "n+" + fmt(b) + " &= " + fmt(c) + " \\\\ " + fmt(a) + "n &= " + fmt(c - b) + " \\\\ n &= " + fmt(n) + " \\end{aligned} \\] So the group bought <b>" + fmt(n) + " tickets</b>.";
-    return numq("A group buys tickets that cost $" + fmt(a) + " each, plus a $" + fmt(b) + " booking fee paid once. The total cost is $" + fmt(c) + ". How many tickets did the group buy?", n, 0.01, sol, { mode: "word-tickets", a: a, b: b, c: c });
+    return numq("A group buys tickets that cost $" + fmt(a) + " each, plus a $" + fmt(b) + " booking fee paid once. The total cost is $" + fmt(c) + ". How many tickets did the group buy?", n, 0.01, sol, { mode: "word-tickets",shape:"fee plus rate", a: a, b: b, c: c });
   }
   if (form === 1) {
     var L = ri(4, 15), w = ri(3, 14), P = 2 * w + 2 * L;
     var sol2 = "Let w be the width. The perimeter gives the equation and its solution: \\[ \\begin{aligned} 2w+" + fmt(2 * L) + " &= " + fmt(P) + " \\\\ 2w &= " + fmt(P - 2 * L) + " \\\\ w &= " + fmt(w) + " \\end{aligned} \\] So the width is <b>" + fmt(w) + " cm</b>.";
-    return numq("A rectangle has length " + fmt(L) + " cm and perimeter " + fmt(P) + " cm. What is its width, in centimetres?", w, 0.01, sol2, { mode: "word-perimeter", a: L, b: P });
+    return numq("A rectangle has length " + fmt(L) + " cm and perimeter " + fmt(P) + " cm. What is its width, in centimetres?", w, 0.01, sol2, { mode: "word-perimeter",shape:"perimeter", a: L, b: P });
   }
   var a3 = ri(2, 8), n3 = ri(4, 16), b3 = ri(3, 15), c3 = a3 * n3 + b3;
   var sol3 = "Let n be the number of notebooks. The cost gives the equation and its solution: \\[ \\begin{aligned} " + fmt(a3) + "n+" + fmt(b3) + " &= " + fmt(c3) + " \\\\ " + fmt(a3) + "n &= " + fmt(c3 - b3) + " \\\\ n &= " + fmt(n3) + " \\end{aligned} \\] So Sara bought <b>" + fmt(n3) + " notebooks</b>.";
-  return numq("Sara buys notebooks that cost $" + fmt(a3) + " each, plus one pen for $" + fmt(b3) + ". She spends $" + fmt(c3) + " in total. How many notebooks did she buy?", n3, 0.01, sol3, { mode: "word-notebooks", a: a3, b: b3, c: c3 });
+  return numq("Sara buys notebooks that cost $" + fmt(a3) + " each, plus one pen for $" + fmt(b3) + ". She spends $" + fmt(c3) + " in total. How many notebooks did she buy?", n3, 0.01, sol3, { mode: "word-notebooks",shape:"fee plus rate", a: a3, b: b3, c: c3 });
 }, ["Write an equation for the story first: a rate times the unknown, plus a fixed amount, equals the total.", "First decide what the variable counts, then build the equation from the story."]);
 
 // 10. L2, 8.22, CR 2: word problem, brackets or both sides.
@@ -297,11 +297,11 @@ E("u5-word-brackets", 5, ["8.22"], 2, "gen", function () {
   if (Math.random() < 0.5) {
     var x0 = ri(3, 12), a = ri(3, 8), c = ri(1, a - 1), b = ri(5, 30), d = b + (a - c) * x0;
     var sol = "Let g be the gigabytes used. Setting the two plan costs equal gives: \\[ \\begin{aligned} " + fmt(a) + "g+" + fmt(b) + " &= " + fmt(c) + "g+" + fmt(d) + " \\\\ " + fmt(a - c) + "g &= " + fmt(d - b) + " \\\\ g &= " + fmt(x0) + " \\end{aligned} \\] So the plans cost the same at <b>" + fmt(x0) + " GB</b>.";
-    return numq("Plan A costs $" + fmt(b) + " a month plus $" + fmt(a) + " for each gigabyte (GB) of data. Plan B costs $" + fmt(d) + " a month plus $" + fmt(c) + " for each GB. For how many GB do the two plans cost the same, in dollars?", x0, 0.01, sol, { mode: "word-plans", a: a, b: b, c: c, d: d });
+    return numq("Plan A costs $" + fmt(b) + " a month plus $" + fmt(a) + " for each gigabyte (GB) of data. Plan B costs $" + fmt(d) + " a month plus $" + fmt(c) + " for each GB. For how many GB do the two plans cost the same, in dollars?", x0, 0.01, sol, { mode: "word-plans",shape:"word-plans", a: a, b: b, c: c, d: d });
   }
   var a2 = ri(2, 6), c2 = ri(2, 9), x1 = ri(3, 15), T = a2 * (x1 + c2);
   var sol2 = "Let s be the seats in the short part of each row. The total gives the equation and its solution: \\[ \\begin{aligned} " + fmt(a2) + "(s+" + fmt(c2) + ") &= " + fmt(T) + " \\\\ s+" + fmt(c2) + " &= " + fmt(T / a2) + " \\\\ s &= " + fmt(x1) + " \\end{aligned} \\] So the short part of each row has <b>" + fmt(x1) + " seats</b>.";
-  return numq("A theatre has " + fmt(a2) + " identical rows. Each row has a short part with s seats and a long part with " + fmt(c2) + " more seats than the short part, so each row has s + " + fmt(c2) + " seats in all. The theatre has " + fmt(T) + " seats in total. How many seats are in the short part of each row?", x1, 0.01, sol2, { mode: "word-rows", a: a2, b: c2, c: T });
+  return numq("A theatre has " + fmt(a2) + " identical rows. Each row has a short part with s seats and a long part with " + fmt(c2) + " more seats than the short part, so each row has s + " + fmt(c2) + " seats in all. The theatre has " + fmt(T) + " seats in total. How many seats are in the short part of each row?", x1, 0.01, sol2, { mode: "word-rows",shape:"word-rows", a: a2, b: c2, c: T });
 }, ["Set up the equation the story describes, brackets or both sides included, before solving.", "First write the cost or total for each side of the story as an expression in the unknown."]);
 
 // 11. L1, 8.1: translate a word statement into an inequality.
@@ -449,11 +449,11 @@ E("u5-solve-ineq-multistep-neg", 5, ["8.27"], 2, "gen", function () {
   if (Math.random() < 0.5) {
     var a = ri(2, 6), k = ri(-6, 7), b = ri(-10, 15), c = b - a * k;
     var sol = "Treat the term as a negative coefficient and reverse the sign at the division step: \\[ \\begin{aligned} " + fmt(b) + "-" + fmt(a) + "x &" + (r === "lt" || r === "le" ? "<" : ">") + " " + fmt(c) + " \\\\ " + fmt(-a) + "x &" + (r === "lt" || r === "le" ? "<" : ">") + " " + fmt(c - b) + " \\\\ x &" + fsym + " " + fmt(k) + " \\end{aligned} \\] So the boundary value is <b>" + fmt(k) + "</b>.";
-    return numq("Solve the inequality \\(" + fmt(b) + " - " + fmt(a) + "x " + u5sym(r) + " " + fmt(c) + "\\). The solution has the form \\(x " + u5sym(fr) + " k\\). What is \\(k\\)?", k, 0.01, sol, { mode: "b-ax", a: a, b: b, c: c, r: r });
+    return numq("Solve the inequality \\(" + fmt(b) + " - " + fmt(a) + "x " + u5sym(r) + " " + fmt(c) + "\\). The solution has the form \\(x " + u5sym(fr) + " k\\). What is \\(k\\)?", k, 0.01, sol, { mode: "b-ax",shape:"b-ax", a: a, b: b, c: c, r: r });
   }
   var a2 = ri(2, 5), c0 = ri(2, 8), k2 = ri(-5, 7), d = a2 * (c0 - k2);
   var sol2 = "Expand the bracket first, then reverse the sign when dividing by the negative coefficient: \\[ \\begin{aligned} " + fmt(a2) + "(" + fmt(c0) + "-x) &" + (r === "lt" || r === "le" ? "<" : ">") + " " + fmt(d) + " \\\\ " + fmt(a2 * c0) + "-" + fmt(a2) + "x &" + (r === "lt" || r === "le" ? "<" : ">") + " " + fmt(d) + " \\\\ " + fmt(-a2) + "x &" + (r === "lt" || r === "le" ? "<" : ">") + " " + fmt(d - a2 * c0) + " \\\\ x &" + fsym + " " + fmt(k2) + " \\end{aligned} \\] So the boundary value is <b>" + fmt(k2) + "</b>.";
-  return numq("Solve the inequality \\(" + fmt(a2) + "(" + fmt(c0) + " - x) " + u5sym(r) + " " + fmt(d) + "\\). The solution has the form \\(x " + u5sym(fr) + " k\\). What is \\(k\\)?", k2, 0.01, sol2, { mode: "a(c-x)", a: a2, b: c0, c: d, r: r });
+  return numq("Solve the inequality \\(" + fmt(a2) + "(" + fmt(c0) + " - x) " + u5sym(r) + " " + fmt(d) + "\\). The solution has the form \\(x " + u5sym(fr) + " k\\). What is \\(k\\)?", k2, 0.01, sol2, { mode: "a(c-x)",shape:"a(c-x)", a: a2, b: c0, c: d, r: r });
 }, ["Expand brackets and collect the x term first; the sign flip happens at the final division by a negative.", "First expand or simplify the left side until the x term stands with a negative coefficient."]);
 
 // 20. L2, 8.27: choose the fully correct two-step solution.
@@ -675,10 +675,10 @@ E("u5-count-satisfying", 5, ["8.3"], 1, "gen", function () {
     var listStr = vals.map(fmt).join(", ");
     var lines = vals.map(function (v, i) { return fmt(tests[i]) + " &" + u5sym(r) + " " + fmt(k) + " \\quad \\text{" + (u5holds(tests[i], r, k) ? "true" : "false") + "}"; }).join(" \\\\ ");
     var sol = "Substitute each listed value" + (form === 1 ? " into \\(x + " + fmt(b) + "\\), giving " + tests.map(fmt).join(", ") + " in order," : "") + " and check each result against " + fmt(k) + ": \\[ \\begin{aligned} " + lines + " \\end{aligned} \\] Counting the true statements gives <b>" + fmt(cnt) + "</b> of the listed values satisfying the inequality.";
-    return numq("How many of the values " + listStr + " satisfy the inequality \\(" + lhs + " " + u5sym(r) + " " + fmt(k) + "\\)?", cnt, 0.01, sol, { mode: form === 0 ? "count-x" : "count-x+b", r: r, k: k, b: b, n: n });
+    return numq("How many of the values " + listStr + " satisfy the inequality \\(" + lhs + " " + u5sym(r) + " " + fmt(k) + "\\)?", cnt, 0.01, sol, { mode: form === 0 ? "count-x" : "count-x+b",shape:(form === 0 ? "count-x" : "count-x+b"), r: r, k: k, b: b, n: n });
   }
   var solF = "Substitute each listed value and check the statement: \\[ \\begin{aligned} -1 &\\le 3 \\quad \\text{true} \\\\ 2 &\\le 3 \\quad \\text{true} \\\\ 3 &\\le 3 \\quad \\text{true} \\\\ 5 &\\le 3 \\quad \\text{false} \\end{aligned} \\] Counting the true statements gives <b>3</b> of the listed values satisfying the inequality.";
-  return numq("How many of the values -1, 2, 3, 5 satisfy the inequality \\(x \\le 3\\)?", 3, 0.01, solF, { mode: "count-x", r: "le", k: 3, b: 0, n: 4 });
+  return numq("How many of the values -1, 2, 3, 5 satisfy the inequality \\(x \\le 3\\)?", 3, 0.01, solF, { mode: "count-x",shape:"count-x", r: "le", k: 3, b: 0, n: 4 });
 }, ["Test each listed value in the inequality one at a time and keep a running count.", "First test the boundary value itself, since the equals part of the sign decides whether it counts."]);
 
 // 28. L2, 8.25: choose the correct solution of an inequality that needs only addition or subtraction.

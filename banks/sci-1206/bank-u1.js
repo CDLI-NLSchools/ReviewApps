@@ -509,12 +509,12 @@ E("sci-u1-windbelts-id", 1, ["SC10.6.3"], 1, "gen", function () {
     q = mcq("On the wind belt diagram, which belt is labelled " + b.letter + "?",
       b.name, others.map(function (x) { return x.name; }),
       "Belt " + b.letter + " sits between the latitude lines shown on the diagram. From the poles to the equator the pattern in each hemisphere is polar easterlies, westerlies, then trade winds, and the arrows show the surface flow: " + b.name.toLowerCase() + " blow " + b.dir + ".",
-      { belt: b.letter, mode: mode });
+      { belt: b.letter, mode: mode, shape: mode });
   } else {
     q = mcq("In belt " + b.letter + " on the wind belt diagram, surface winds blow mainly",
       b.dir, ["toward the northeast", "toward the northwest", "toward the southeast", "toward the southwest"].filter(function (d) { return d !== b.dir; }),
       "Belt " + b.letter + " is the " + b.name.toLowerCase() + ". Air moving toward the equator is deflected westward, and air moving toward the poles is deflected eastward, which sets the arrow directions drawn on the diagram.",
-      { belt: b.letter, mode: mode });
+      { belt: b.letter, mode: mode, shape: mode });
   }
   q.figure = s6WindBeltSVG("zones");
   return q;
@@ -855,14 +855,14 @@ E("sci-u1-wxdata-read", 1, ["SC10.6.5"], 1, "gen", function () {
     q = mcq(head + "<br>On which day was the temperature highest?",
       "Day " + (bi + 1), others.map(function (i) { return "Day " + (i + 1); }),
       "Read the Temp value on each line: the readings are " + S.days.map(function (d) { return d.T + " °C"; }).join(", ") + ". The largest is Day " + (bi + 1) + " at " + S.days[bi].T + " °C.",
-      { kind: kind, bi: bi });
+      { kind: kind, shape: kind, bi: bi });
   } else if (kind === "windiest") {
     var wi = 0; S.days.forEach(function (d, i) { if (d.W > S.days[wi].W) wi = i; });
     var others2 = s6shuf([0, 1, 2, 3, 4].filter(function (i) { return i !== wi; })).slice(0, 3);
     q = mcq(head + "<br>On which day was the wind strongest?",
       "Day " + (wi + 1), others2.map(function (i) { return "Day " + (i + 1); }),
       "The wind speeds recorded are " + S.days.map(function (d) { return d.W + " km/h"; }).join(", ") + ". The strongest is Day " + (wi + 1) + " at " + S.days[wi].W + " km/h.",
-      { kind: kind, bi: wi });
+      { kind: kind, shape: kind, bi: wi });
   } else if (kind === "totalrain") {
     var tot = Math.round(S.days.reduce(function (a, d) { return a + d.R; }, 0) * 10) / 10;
     var cands = [tot + 2.5, tot + 5.1, tot * 1.5 + 1, tot + 0.7];
@@ -872,7 +872,7 @@ E("sci-u1-wxdata-read", 1, ["SC10.6.5"], 1, "gen", function () {
     q = mcq(head + "<br>What was the total precipitation over the five days?",
       tot.toFixed(1) + " mm", disT,
       "Add the Precip values: " + S.days.map(function (d) { return d.R.toFixed(1); }).join(" + ") + " = " + tot.toFixed(1) + " mm.",
-      { kind: kind, tot: tot });
+      { kind: kind, shape: kind, tot: tot });
   } else {
     var chg = Math.round((S.days[4].P - S.days[0].P) * 10) / 10;
     var ans = Math.abs(chg) <= 0.5 ? "It stayed about the same" : ("It has " + (chg > 0 ? "risen" : "fallen") + " by about " + Math.abs(chg).toFixed(1) + " hPa");
@@ -880,7 +880,7 @@ E("sci-u1-wxdata-read", 1, ["SC10.6.5"], 1, "gen", function () {
     q = mcq(head + "<br>How did the pressure change from Day 1 to Day 5?",
       ans, fixed.filter(function (o) { return o !== ans; }).concat(["It cannot be determined from the data"]).slice(0, 3),
       "Day 1 pressure is " + S.days[0].P.toFixed(1) + " hPa and Day 5 is " + S.days[4].P.toFixed(1) + " hPa, a change of " + (chg >= 0 ? "+" : "") + chg.toFixed(1) + " hPa over the period.",
-      { kind: kind, chg: chg });
+      { kind: kind, shape: kind, chg: chg });
   }
   return q;
 }, ["Use the recorded lines one at a time and keep the units attached to each column."]);

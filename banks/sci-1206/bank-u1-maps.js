@@ -265,16 +265,16 @@ function s6mMakeQ(sc, type){
     var field=s6mpick(["dewpoint","temperature","wind direction","pressure"]);
     if(field==="dewpoint") return s6mQ("What is the dewpoint at "+st.name+"?", String(st.d.Td)+" °C",
       s6mnumDist(st.d.Td, [st.d.T, st.d.Td+4, st.d.Td-5, st.d.Td+2, st.d.Td-3], " °C"),
-      "The dewpoint is plotted at the lower left of the station circle. "+st.name+" shows "+st.d.Td+" °C there; its temperature, "+st.d.T+" °C, sits at the upper left.", [st.name]);
+      "The dewpoint is plotted at the lower left of the station circle. "+st.name+" shows "+st.d.Td+" °C there; its temperature, "+st.d.T+" °C, sits at the upper left.", [st.name], field);
     if(field==="temperature") return s6mQ("What is the temperature at "+st.name+"?", String(st.d.T)+" °C",
       s6mnumDist(st.d.T, [st.d.Td, st.d.T+5, st.d.T-6, st.d.T+3, st.d.T-4], " °C"),
-      "The temperature is plotted at the upper left of the station circle: "+st.d.T+" °C at "+st.name+".", [st.name]);
+      "The temperature is plotted at the upper left of the station circle: "+st.d.T+" °C at "+st.name+".", [st.name], field);
     if(field==="wind direction") return s6mQ("From which direction is the wind blowing at "+st.name+"?", st.d.windFrom,
       S6M_COMPASS.filter(function(c){return c!==st.d.windFrom;}).slice(0,3),
-      "The wind shaft at "+st.name+" points out along the direction the wind comes FROM, and its barbs total "+st.d.kt+" knots from the "+st.d.windFrom+".", [st.name]);
+      "The wind shaft at "+st.name+" points out along the direction the wind comes FROM, and its barbs total "+st.d.kt+" knots from the "+st.d.windFrom+".", [st.name], field);
     return s6mQ("The coded pressure plotted at "+st.name+" reads "+s6mpcode(st.d.P)+". What is the actual pressure there?", String(st.d.P.toFixed(1))+" hPa",
       [String((st.d.P+10).toFixed(1))+" hPa", String((st.d.P-10).toFixed(1))+" hPa", String((st.d.P+100).toFixed(1))+" hPa"],
-      "Codes of 500 and above take a leading 9 and codes below 500 take a leading 10, with the decimal before the last digit: "+s6mpcode(st.d.P)+" decodes to "+st.d.P.toFixed(1)+" hPa.", [st.name]);
+      "Codes of 500 and above take a leading 9 and codes below 500 take a leading 10, with the decimal before the last digit: "+s6mpcode(st.d.P)+" decodes to "+st.d.P.toFixed(1)+" hPa.", [st.name], field);
   }
   if(type==="front"){
     if(!sc.low) return s6mMakeQ(sc, "sector");
@@ -376,7 +376,7 @@ function s6mri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
 function s6mrf(a, b) { return a + Math.random() * (b - a); }
 function s6mpick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 function s6mshuf(arr) { var a = arr.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-function s6mQ(prompt, correct, distractors, why, towns) { return { prompt: prompt, correct: correct, distractors: distractors, why: why, towns: towns || [] }; }
+function s6mQ(prompt, correct, distractors, why, towns, shape) { return { prompt: prompt, correct: correct, distractors: distractors, why: why, towns: towns || [], shape: shape || null }; }
 function s6mShowNames(sc, named) {
   var show = named.slice();
   var fill = s6mshuf(sc.towns.map(function (t) { return t.name; }).filter(function (n) { return show.indexOf(n) < 0; }));
@@ -384,7 +384,7 @@ function s6mShowNames(sc, named) {
   return show;
 }
 function s6mBuildQ(sc, spec) {
-  var q = mcq(spec.prompt, spec.correct, spec.distractors, spec.why, {});
+  var q = mcq(spec.prompt, spec.correct, spec.distractors, spec.why, spec.shape ? { shape: spec.shape } : {});
   q.figure = s6mMapSVG(sc, s6mShowNames(sc, spec.towns));
   return q;
 }

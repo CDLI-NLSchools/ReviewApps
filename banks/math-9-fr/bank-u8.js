@@ -87,7 +87,7 @@ E("u8-tangent-length", 8, ["9.4"], 1, "gen", function () {
     sol = "Le triangle OTP est rectangle en T, car le rayon qui va au point de tangence est perpendiculaire à la tangente. Utilise le théorème de Pythagore : \\[ \\begin{aligned} OT^{2} &= OP^{2} - PT^{2} \\\\ &= " + fmtD(OP) + "^{2} - " + fmtD(PT) + "^{2} = " + fmtD(OP * OP - PT * PT) + " \\\\ OT &= \\sqrt{" + fmtD(OP * OP - PT * PT) + "} = " + fmtD(OT) + " \\end{aligned} \\] Donc le rayon est <b>" + fmtD(OT) + " cm</b>.";
   }
   var prompt = "Dans le diagramme, P est un point à l'extérieur du cercle de centre O. La droite qui passe par P et T est une tangente (elle touche le cercle en un seul point, T), et " + given + ". Trouve la longueur de " + ask + ", en centimètres.";
-  var q = numq(prompt, vals[mode], 0.01, sol, { mode: "tangent-" + mode, OT: OT, PT: PT, OP: OP, tAng: tAng });
+  var q = numq(prompt, vals[mode], 0.01, sol, { mode: "tangent-" + mode,shape:({"tangent-OP":"hypotenuse","tangent-OT":"leg","tangent-PT":"leg"})[("tangent-" + mode)], OT: OT, PT: PT, OP: OP, tAng: tAng });
   q.figure = fig;
   return q;
 }, ["Le rayon qui va au point de tangence est perpendiculaire à la tangente, donc le triangle OTP est rectangle en T.", "Marque l'angle droit en T, puis utilise la relation de Pythagore dans le triangle OTP."]);
@@ -151,7 +151,7 @@ E("u8-central-inscribed", 8, ["9.7"], 1, "gen", function () {
     solution = "L'angle au centre sur un arc vaut le double de l'angle inscrit sur le même arc : \\[ \\begin{aligned} \\angle AOB &= 2 \\times " + fmtD(th) + "^{\\circ} \\\\ &= " + fmtD(cen) + "^{\\circ} \\end{aligned} \\] Donc l'angle AOB mesure <b>\\(" + fmtD(cen) + "^{\\circ}\\)</b>.";
     ans = cen;
   }
-  var q = numq(prompt, ans, 0.01, solution, { mode: dbl ? "inscribed-to-central" : "central-to-inscribed", th: th, rot: rot });
+  var q = numq(prompt, ans, 0.01, solution, { mode: dbl ? "inscribed-to-central" : "central-to-inscribed",shape:(dbl ? "inscribed-to-central" : "central-to-inscribed"), th: th, rot: rot });
   q.figure = fig;
   return q;
 }, ["L'angle au centre qui intercepte un arc vaut le double de l'angle inscrit qui intercepte le même arc.", "Décide si l'angle demandé est le double ou la moitié, puis calcule."]);
@@ -182,7 +182,7 @@ E("u8-inscribed-reflex", 8, ["9.7"], 2, "gen", function () {
     solution = "L'angle ACB intercepte l'arc majeur, donc trouve d'abord l'angle au centre réflexe sur cet arc, puis prends sa moitié : \\[ \\begin{aligned} \\text{réflexe } \\angle AOB &= 360^{\\circ} - " + fmtD(minor) + "^{\\circ} = " + fmtD(reflex) + "^{\\circ} \\\\ \\angle ACB &= " + fmtD(reflex) + "^{\\circ} \\div 2 = " + fmtD(ans) + "^{\\circ} \\end{aligned} \\] Donc l'angle ACB mesure <b>\\(" + fmtD(ans) + "^{\\circ}\\)</b>.";
   }
   var fig = circleGeomSVG({ pts: { A: A, B: B, C: C }, segs: [["O", "A"], ["O", "B"], ["C", "A"], ["C", "B"]], angles: angs });
-  var q = numq(prompt, ans, 0.01, solution, { mode: "reflex-" + mode, th: th, rot: rot });
+  var q = numq(prompt, ans, 0.01, solution, { mode: "reflex-" + mode,shape:("reflex-" + mode), th: th, rot: rot });
   q.figure = fig;
   return q;
 }, ["Un angle inscrit vaut la moitié de l'angle au centre sur le même arc, et l'arc qu'il intercepte décide quel angle au centre utiliser.", "Vérifie sur quel arc C se trouve : l'angle inscrit utilise l'angle au centre sur l'arc opposé, l'angle réflexe au besoin."]);

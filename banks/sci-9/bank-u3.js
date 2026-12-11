@@ -945,7 +945,7 @@ E("s9-u3-gen-cells-voltage", 3, ["SC9.8.6"], 1, "gen", function () {
   var sol = (mode === "series")
     ? "Cells in series add their voltages: " + n + " x 1.5 V = " + eff + " V. The trade-off is that the combination's life is no longer than one cell's, because the same current drains every cell in the chain."
     : "Cells in parallel keep the effective voltage at one cell's value: " + eff + " V, however many cells are added. The trade-off runs the other way: the voltage does not rise, but the battery life is lengthened because the cells share the load.";
-  return mcq(qtext, eff + " V", dis3(eff, [other, each * 2, n * each * 2, eff + 3, 0.75, eff * 3]), sol, {});
+  return mcq(qtext, eff + " V", dis3(eff, [other, each * 2, n * each * 2, eff + 3, 0.75, eff * 3]), sol, { shape: mode === "series" ? "cells in series" : "cells in parallel" });
 }, ["Ask what the connection does to voltage before counting cells.", "Series adds voltages; parallel holds the voltage and extends life."]);
 
 E("s9-u3-cells-tradeoff", 3, ["SC9.8.6"], 2, "var", varset([
@@ -1510,25 +1510,25 @@ E("s9-u3-circuits-behaviour", 3, ["SC9.7.5"], 2, "gen", function () {
     return mcq(n + " " + who + " are connected in SERIES across a " + V + " V source. What is the voltage across each one?",
       (V / n) + " V",
       [V + " V", (V * n) + " V", (V - n) + " V"],
-      "In series, the source voltage is shared equally among identical components: " + V + " V / " + n + " = <b>" + (V / n) + " V</b> across each.", { V: V, n: n });
+      "In series, the source voltage is shared equally among identical components: " + V + " V / " + n + " = <b>" + (V / n) + " V</b> across each.", { V: V, n: n, shape: "series voltage" });
   }
   if (mode === 1) {
     return mcq(n + " " + who + " are connected in PARALLEL across a " + V + " V source. What is the voltage across each branch?",
       V + " V",
       [(V / n) + " V", (V * n) + " V", (V - n) + " V"],
-      "In parallel, every branch is connected directly across the source, so each branch gets the full source voltage: <b>" + V + " V</b>.", { V: V, n: n });
+      "In parallel, every branch is connected directly across the source, so each branch gets the full source voltage: <b>" + V + " V</b>.", { V: V, n: n, shape: "parallel voltage" });
   }
   var series = ri(0, 1) === 0;
   if (series) {
     return mcq("One bulb in a SERIES string of " + n + " bulbs (on a " + V + " V source) burns out, leaving an open gap. What happens to the other bulbs?",
       "They all go out, because the single path for charge is broken",
       ["They glow more brightly than before, because the remaining bulbs now share the full source voltage between them", "They stay exactly as bright as they were, because each bulb is said to have its own separate path", "Only the bulb immediately next to the burnt-out one goes out along with it, and the rest stay lit"],
-      "A series circuit has only one path; a break anywhere stops the charge flow everywhere. <b>They all go out, because the single path for charge is broken</b>.", { V: V, n: n });
+      "A series circuit has only one path; a break anywhere stops the charge flow everywhere. <b>They all go out, because the single path for charge is broken</b>.", { V: V, n: n, shape: "series burnout" });
   }
   return mcq("One bulb in a PARALLEL set of " + n + " bulbs (on a " + V + " V source) burns out. What happens to the other bulbs?",
     "They stay lit at the same brightness, because each branch has its own complete path",
     ["They all go out at the same moment, because the whole circuit is treated as broken everywhere at once", "They glow noticeably more dimly than before, because the source voltage is now shared among the remaining bulbs", "They each glow brighter than before, because the full current from the source now passes through each remaining one"],
-    "Each parallel branch is its own complete circuit across the source, so the other branches are unaffected. <b>They stay lit at the same brightness, because each branch has its own complete path</b>.", { V: V, n: n });
+    "Each parallel branch is its own complete circuit across the source, so the other branches are unaffected. <b>They stay lit at the same brightness, because each branch has its own complete path</b>.", { V: V, n: n, shape: "parallel burnout" });
 }, ["Series shares voltage; parallel gives every branch the full voltage.", "A break stops a series circuit everywhere but only its own branch in parallel."]);
 BANK.forEach(function (e) { if (e.id === "s9-u3-circuits-behaviour") { e.topic = "circuits"; } });
 

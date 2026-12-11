@@ -294,21 +294,21 @@ E("s9-u2-counts-gen", 2, ["SC9.4.2"], 2, "gen", function () {
     while (ndis.length < 3) { ndis.push(neu + ndis.length + 4); }
     return mcq("An atom of " + e.n + " has an atomic number of " + e.z + " and a mass number of " + e.a + ". How many neutrons does it contain?",
       String(neu), ndis.map(String),
-      "Neutrons = mass number - atomic number = " + e.a + " - " + e.z + " = " + neu + ". The atomic number counts protons, and protons plus neutrons make up the mass number.", {});
+      "Neutrons = mass number - atomic number = " + e.a + " - " + e.z + " = " + neu + ". The atomic number counts protons, and protons plus neutrons make up the mass number.", { shape: "neutrons" });
   } else if (mode === "p") {
     var pdis = [e.a, e.a - e.z + 3, e.z + e.a].filter(function (x) { return x !== e.z; });
     var pseen = []; pdis = pdis.filter(function (x) { if (pseen.indexOf(x) >= 0) return false; pseen.push(x); return true; });
     while (pdis.length < 3) { pdis.push(e.z + pdis.length + 4); }
     return mcq("An atom of " + e.n + " has an atomic number of " + e.z + " and a mass number of " + e.a + ". How many protons does it contain?",
       String(e.z), pdis.map(String),
-      "The atomic number is the number of protons, so this atom has " + e.z + " protons. The mass number is not needed for this count; it would be used to find the neutrons.", {});
+      "The atomic number is the number of protons, so this atom has " + e.z + " protons. The mass number is not needed for this count; it would be used to find the neutrons.", { shape: "protons" });
   }
   var edis = [e.a, e.a - e.z + 3, e.z + 2].filter(function (x) { return x !== e.z; });
   var eseen = []; edis = edis.filter(function (x) { if (eseen.indexOf(x) >= 0) return false; eseen.push(x); return true; });
   while (edis.length < 3) { edis.push(e.z + edis.length + 4); }
   return mcq("A neutral atom of " + e.n + " has an atomic number of " + e.z + " and a mass number of " + e.a + ". How many electrons does it contain?",
     String(e.z), edis.map(String),
-    "In a neutral atom the electrons balance the protons, and the atomic number gives the proton count, so there are " + e.z + " electrons. The mass number plays no part in the electron count of a neutral atom.", {});
+    "In a neutral atom the electrons balance the protons, and the atomic number gives the proton count, so there are " + e.z + " electrons. The mass number plays no part in the electron count of a neutral atom.", { shape: "electrons" });
 }, ["Atomic number is the proton count; mass number is protons plus neutrons.", "A neutral atom has equal protons and electrons."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 1. One recalled fact (almost all mass sits in the nucleus) plus locating the central cluster in the canonical atom diagram finishes the item; the stem names the property and the figure is the standard drawing. Level 1 boundary.
@@ -1451,25 +1451,25 @@ E("s9-u2-formula-match", 2, ["SC9.4.6"], 2, "gen", function () {
   if (r < 0.30) {
     return mcq("What is the chemical formula of the common compound " + c.n + "?",
       c.f, take3(c.wf),
-      "The chemical formula for " + c.n + " is " + c.f + ": the symbols give the elements and each subscript gives the number of atoms of the element written just before it, so one unit contains " + c.a + ". Each wrong formula changes a subscript, swaps the elements or changes one element.", {});
+      "The chemical formula for " + c.n + " is " + c.f + ": the symbols give the elements and each subscript gives the number of atoms of the element written just before it, so one unit contains " + c.a + ". Each wrong formula changes a subscript, swaps the elements or changes one element.", { shape: "name to formula" });
   }
   if (r < 0.52 && c.wn) {
     var capName = c.n.charAt(0).toUpperCase() + c.n.slice(1);
     return mcq("What is the common name of the compound with the chemical formula " + c.f + "?",
       capName, take3(c.wn),
-      c.f + " is the formula for " + c.n + ". One unit of it contains " + c.a + ". The other names belong to different compounds, with different elements or different numbers of atoms in their formulas.", {});
+      c.f + " is the formula for " + c.n + ". One unit of it contains " + c.a + ". The other names belong to different compounds, with different elements or different numbers of atoms in their formulas.", { shape: "formula to name" });
   }
   if (r < 0.68) {
     return mcq("A unit of a common compound contains " + c.a + ". What is its chemical formula?",
       c.f, take3(c.wf),
-      "The unit described contains " + c.a + ", which is the makeup of " + c.n + ", formula " + c.f + ". Each wrong formula gives a different set of elements or different atom counts.", {});
+      "The unit described contains " + c.a + ", which is the makeup of " + c.n + ", formula " + c.f + ". Each wrong formula gives a different set of elements or different atom counts.", { shape: "composition to formula" });
   }
   if (r < 0.84) {
     return mcq("One unit of the compound " + c.f + " contains",
       c.a, near3(allA.filter(function (x) { return x !== c.a; }), c.a),
-      c.f + " is " + c.n + ": reading the subscripts in order, one unit contains " + c.a + ". Each other description counts different elements or different numbers of atoms.", {});
+      c.f + " is " + c.n + ": reading the subscripts in order, one unit contains " + c.a + ". Each other description counts different elements or different numbers of atoms.", { shape: "formula to composition" });
   }
   return mcq("One unit of " + c.n + " contains",
     c.a, near3(allA.filter(function (x) { return x !== c.a; }), c.a),
-    c.n.charAt(0).toUpperCase() + c.n.slice(1) + " has the formula " + c.f + ", and reading its subscripts in order, one unit contains " + c.a + ". Each other description counts different elements or different numbers of atoms.", {});
+    c.n.charAt(0).toUpperCase() + c.n.slice(1) + " has the formula " + c.f + ", and reading its subscripts in order, one unit contains " + c.a + ". Each other description counts different elements or different numbers of atoms.", { shape: "name to composition" });
 }, ["Read the subscripts: each one counts the element written just before it.", "A formula must give the right elements in the right numbers."]);

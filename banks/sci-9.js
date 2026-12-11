@@ -1538,21 +1538,21 @@ E("s9-u2-counts-gen", 2, ["SC9.4.2"], 2, "gen", function () {
     while (ndis.length < 3) { ndis.push(neu + ndis.length + 4); }
     return mcq("An atom of " + e.n + " has an atomic number of " + e.z + " and a mass number of " + e.a + ". How many neutrons does it contain?",
       String(neu), ndis.map(String),
-      "Neutrons = mass number - atomic number = " + e.a + " - " + e.z + " = " + neu + ". The atomic number counts protons, and protons plus neutrons make up the mass number.", {});
+      "Neutrons = mass number - atomic number = " + e.a + " - " + e.z + " = " + neu + ". The atomic number counts protons, and protons plus neutrons make up the mass number.", { shape: "neutrons" });
   } else if (mode === "p") {
     var pdis = [e.a, e.a - e.z + 3, e.z + e.a].filter(function (x) { return x !== e.z; });
     var pseen = []; pdis = pdis.filter(function (x) { if (pseen.indexOf(x) >= 0) return false; pseen.push(x); return true; });
     while (pdis.length < 3) { pdis.push(e.z + pdis.length + 4); }
     return mcq("An atom of " + e.n + " has an atomic number of " + e.z + " and a mass number of " + e.a + ". How many protons does it contain?",
       String(e.z), pdis.map(String),
-      "The atomic number is the number of protons, so this atom has " + e.z + " protons. The mass number is not needed for this count; it would be used to find the neutrons.", {});
+      "The atomic number is the number of protons, so this atom has " + e.z + " protons. The mass number is not needed for this count; it would be used to find the neutrons.", { shape: "protons" });
   }
   var edis = [e.a, e.a - e.z + 3, e.z + 2].filter(function (x) { return x !== e.z; });
   var eseen = []; edis = edis.filter(function (x) { if (eseen.indexOf(x) >= 0) return false; eseen.push(x); return true; });
   while (edis.length < 3) { edis.push(e.z + edis.length + 4); }
   return mcq("A neutral atom of " + e.n + " has an atomic number of " + e.z + " and a mass number of " + e.a + ". How many electrons does it contain?",
     String(e.z), edis.map(String),
-    "In a neutral atom the electrons balance the protons, and the atomic number gives the proton count, so there are " + e.z + " electrons. The mass number plays no part in the electron count of a neutral atom.", {});
+    "In a neutral atom the electrons balance the protons, and the atomic number gives the proton count, so there are " + e.z + " electrons. The mass number plays no part in the electron count of a neutral atom.", { shape: "electrons" });
 }, ["Atomic number is the proton count; mass number is protons plus neutrons.", "A neutral atom has equal protons and electrons."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 1. One recalled fact (almost all mass sits in the nucleus) plus locating the central cluster in the canonical atom diagram finishes the item; the stem names the property and the figure is the standard drawing. Level 1 boundary.
@@ -2695,27 +2695,27 @@ E("s9-u2-formula-match", 2, ["SC9.4.6"], 2, "gen", function () {
   if (r < 0.30) {
     return mcq("What is the chemical formula of the common compound " + c.n + "?",
       c.f, take3(c.wf),
-      "The chemical formula for " + c.n + " is " + c.f + ": the symbols give the elements and each subscript gives the number of atoms of the element written just before it, so one unit contains " + c.a + ". Each wrong formula changes a subscript, swaps the elements or changes one element.", {});
+      "The chemical formula for " + c.n + " is " + c.f + ": the symbols give the elements and each subscript gives the number of atoms of the element written just before it, so one unit contains " + c.a + ". Each wrong formula changes a subscript, swaps the elements or changes one element.", { shape: "name to formula" });
   }
   if (r < 0.52 && c.wn) {
     var capName = c.n.charAt(0).toUpperCase() + c.n.slice(1);
     return mcq("What is the common name of the compound with the chemical formula " + c.f + "?",
       capName, take3(c.wn),
-      c.f + " is the formula for " + c.n + ". One unit of it contains " + c.a + ". The other names belong to different compounds, with different elements or different numbers of atoms in their formulas.", {});
+      c.f + " is the formula for " + c.n + ". One unit of it contains " + c.a + ". The other names belong to different compounds, with different elements or different numbers of atoms in their formulas.", { shape: "formula to name" });
   }
   if (r < 0.68) {
     return mcq("A unit of a common compound contains " + c.a + ". What is its chemical formula?",
       c.f, take3(c.wf),
-      "The unit described contains " + c.a + ", which is the makeup of " + c.n + ", formula " + c.f + ". Each wrong formula gives a different set of elements or different atom counts.", {});
+      "The unit described contains " + c.a + ", which is the makeup of " + c.n + ", formula " + c.f + ". Each wrong formula gives a different set of elements or different atom counts.", { shape: "composition to formula" });
   }
   if (r < 0.84) {
     return mcq("One unit of the compound " + c.f + " contains",
       c.a, near3(allA.filter(function (x) { return x !== c.a; }), c.a),
-      c.f + " is " + c.n + ": reading the subscripts in order, one unit contains " + c.a + ". Each other description counts different elements or different numbers of atoms.", {});
+      c.f + " is " + c.n + ": reading the subscripts in order, one unit contains " + c.a + ". Each other description counts different elements or different numbers of atoms.", { shape: "formula to composition" });
   }
   return mcq("One unit of " + c.n + " contains",
     c.a, near3(allA.filter(function (x) { return x !== c.a; }), c.a),
-    c.n.charAt(0).toUpperCase() + c.n.slice(1) + " has the formula " + c.f + ", and reading its subscripts in order, one unit contains " + c.a + ". Each other description counts different elements or different numbers of atoms.", {});
+    c.n.charAt(0).toUpperCase() + c.n.slice(1) + " has the formula " + c.f + ", and reading its subscripts in order, one unit contains " + c.a + ". Each other description counts different elements or different numbers of atoms.", { shape: "name to composition" });
 }, ["Read the subscripts: each one counts the element written just before it.", "A formula must give the right elements in the right numbers."]);
 
 /* ----- bank-u3.js ----- */
@@ -3666,7 +3666,7 @@ E("s9-u3-gen-cells-voltage", 3, ["SC9.8.6"], 1, "gen", function () {
   var sol = (mode === "series")
     ? "Cells in series add their voltages: " + n + " x 1.5 V = " + eff + " V. The trade-off is that the combination's life is no longer than one cell's, because the same current drains every cell in the chain."
     : "Cells in parallel keep the effective voltage at one cell's value: " + eff + " V, however many cells are added. The trade-off runs the other way: the voltage does not rise, but the battery life is lengthened because the cells share the load.";
-  return mcq(qtext, eff + " V", dis3(eff, [other, each * 2, n * each * 2, eff + 3, 0.75, eff * 3]), sol, {});
+  return mcq(qtext, eff + " V", dis3(eff, [other, each * 2, n * each * 2, eff + 3, 0.75, eff * 3]), sol, { shape: mode === "series" ? "cells in series" : "cells in parallel" });
 }, ["Ask what the connection does to voltage before counting cells.", "Series adds voltages; parallel holds the voltage and extends life."]);
 
 E("s9-u3-cells-tradeoff", 3, ["SC9.8.6"], 2, "var", varset([
@@ -4231,25 +4231,25 @@ E("s9-u3-circuits-behaviour", 3, ["SC9.7.5"], 2, "gen", function () {
     return mcq(n + " " + who + " are connected in SERIES across a " + V + " V source. What is the voltage across each one?",
       (V / n) + " V",
       [V + " V", (V * n) + " V", (V - n) + " V"],
-      "In series, the source voltage is shared equally among identical components: " + V + " V / " + n + " = <b>" + (V / n) + " V</b> across each.", { V: V, n: n });
+      "In series, the source voltage is shared equally among identical components: " + V + " V / " + n + " = <b>" + (V / n) + " V</b> across each.", { V: V, n: n, shape: "series voltage" });
   }
   if (mode === 1) {
     return mcq(n + " " + who + " are connected in PARALLEL across a " + V + " V source. What is the voltage across each branch?",
       V + " V",
       [(V / n) + " V", (V * n) + " V", (V - n) + " V"],
-      "In parallel, every branch is connected directly across the source, so each branch gets the full source voltage: <b>" + V + " V</b>.", { V: V, n: n });
+      "In parallel, every branch is connected directly across the source, so each branch gets the full source voltage: <b>" + V + " V</b>.", { V: V, n: n, shape: "parallel voltage" });
   }
   var series = ri(0, 1) === 0;
   if (series) {
     return mcq("One bulb in a SERIES string of " + n + " bulbs (on a " + V + " V source) burns out, leaving an open gap. What happens to the other bulbs?",
       "They all go out, because the single path for charge is broken",
       ["They glow more brightly than before, because the remaining bulbs now share the full source voltage between them", "They stay exactly as bright as they were, because each bulb is said to have its own separate path", "Only the bulb immediately next to the burnt-out one goes out along with it, and the rest stay lit"],
-      "A series circuit has only one path; a break anywhere stops the charge flow everywhere. <b>They all go out, because the single path for charge is broken</b>.", { V: V, n: n });
+      "A series circuit has only one path; a break anywhere stops the charge flow everywhere. <b>They all go out, because the single path for charge is broken</b>.", { V: V, n: n, shape: "series burnout" });
   }
   return mcq("One bulb in a PARALLEL set of " + n + " bulbs (on a " + V + " V source) burns out. What happens to the other bulbs?",
     "They stay lit at the same brightness, because each branch has its own complete path",
     ["They all go out at the same moment, because the whole circuit is treated as broken everywhere at once", "They glow noticeably more dimly than before, because the source voltage is now shared among the remaining bulbs", "They each glow brighter than before, because the full current from the source now passes through each remaining one"],
-    "Each parallel branch is its own complete circuit across the source, so the other branches are unaffected. <b>They stay lit at the same brightness, because each branch has its own complete path</b>.", { V: V, n: n });
+    "Each parallel branch is its own complete circuit across the source, so the other branches are unaffected. <b>They stay lit at the same brightness, because each branch has its own complete path</b>.", { V: V, n: n, shape: "parallel burnout" });
 }, ["Series shares voltage; parallel gives every branch the full voltage.", "A break stops a series circuit everywhere but only its own branch in parallel."]);
 BANK.forEach(function (e) { if (e.id === "s9-u3-circuits-behaviour") { e.topic = "circuits"; } });
 

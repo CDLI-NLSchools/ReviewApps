@@ -602,7 +602,7 @@ E("u1-pk-add-sub-decimals", 1, ["6.1"], 1, "gen", function(){
     : "\\[ \\begin{aligned} "+fmtF(A,2)+" - "+fmtF(B,2)+" &= "+fmtF(ans,2)+" \\end{aligned} \\] The answer is <b>"+corT+"</b>.";
   return mcq(prompt,
     {t:corT, fb:"Yes: lining up the decimal points and working column by column gives this value."},
-    ds, sol, {mode:c.add?"add":"sub", A:A, B:B});
+    ds, sol, {mode:c.add?"add":"sub",shape:(c.add?"add":"sub"), A:A, B:B});
 }, ["Line up the decimal points before adding or subtracting.", "Start by rewriting the numbers with the decimal points in one column."]);
 E("u1-pk-mult-decimals", 1, ["6.1"], 1, "gen", function(){
   var mode=ri(0,1), ans, prompt, work;
@@ -745,13 +745,13 @@ E("u2-pk-sa-problem", 2, ["9.2"], 2, "gen", function(){
     var cans=Math.ceil(sa/cover-0.0000001);
     var q=numq("A storage box shaped like a right rectangular prism measures "+l+" m long, "+w+" m wide and "+h+" m high. It is painted on all outside faces. One can of paint covers "+cover+" square metres. How many cans of paint are needed?", cans, 0.01,
       "Find the surface area first: the box's three face areas are "+fmt(l*w)+", "+fmt(l*h)+" and "+fmt(w*h)+", and each face has a matching opposite face: \\[ \\begin{aligned} SA &= 2("+fmt(l*w)+") + 2("+fmt(l*h)+") + 2("+fmt(w*h)+") \\\\ &= "+sa+" \\end{aligned} \\] Then \\("+sa+" \\div "+cover+" \\approx "+fmt(u4r2(sa/cover))+"\\), and a part can cannot be bought. The number of cans needed is <b>"+cans+"</b>.",
-      {mode:"paint-cans", l:l, w:w, h:h, cover:cover}); q.figure=m8BoxLabSVG(l+" m",w+" m",h+" m",false); return q;
+      {mode:"paint-cans",shape:"paint-cans", l:l, w:w, h:h, cover:cover}); q.figure=m8BoxLabSVG(l+" m",w+" m",h+" m",false); return q;
   }
   var l2=ri(20,60)/2, w2=ri(16,44)/2, h2=ri(12,36)/2;
   var sa2=2*(l2*w2+l2*h2+w2*h2);
   var q=numq("A gift box shaped like a right rectangular prism measures "+fmt(l2)+" cm long, "+fmt(w2)+" cm wide and "+fmt(h2)+" cm high. Wrapping paper covers all faces with no overlap. How many square centimetres of paper are needed?", sa2, 0.01,
     "The paper must cover the whole surface of the box: its three face areas are "+fmt(l2*w2)+", "+fmt(l2*h2)+" and "+fmt(w2*h2)+", and each face has a matching opposite face: \\[ \\begin{aligned} SA &= 2("+fmt(l2*w2)+") + 2("+fmt(l2*h2)+") + 2("+fmt(w2*h2)+") \\\\ &= "+fmt(sa2)+" \\end{aligned} \\] The paper needed is <b>"+fmt(sa2)+" cm\\(^{2}\\)</b>.",
-    {mode:"wrap-paper", l:l2, w:w2, h:h2}); q.figure=m8BoxLabSVG(fmt(l2)+" cm",fmt(w2)+" cm",fmt(h2)+" cm",false); return q;
+    {mode:"wrap-paper",shape:"wrap-paper", l:l2, w:w2, h:h2}); q.figure=m8BoxLabSVG(fmt(l2)+" cm",fmt(w2)+" cm",fmt(h2)+" cm",false); return q;
 }, ["Work out the total surface area before using the coverage or finishing the problem.", "Divide the surface area by the coverage per can and round up, since part cans cannot be bought."]);
 E("u3-pk-product-sign", 3, ["3.8"], 1, "gen", function () {
   var a = 0, b = 0;
@@ -900,7 +900,7 @@ E("u4-pk-solve-one-step", 4, ["8.8"], 1, "gen", function () {
     var sol = "Use the inverse operation on both sides: \\[ " + steps + " \\] So the solution is <b>\\(x = " + fmt(solX) + "\\)</b>.";
     return mcq("Solve the equation \\(" + eq + "\\). What is the value of \\(x\\)?",
       { t: corr, fb: "Correct. The inverse operation isolates x." }, ds, sol,
-      { mode: "solve-one-step", form: form, a: a, b: b });
+      { mode: "solve-one-step", form: form,shape:(form), a: a, b: b });
   }
   return mcq("Solve the equation \\(3x = 12\\). What is the value of \\(x\\)?",
     { t: "4", fb: "Correct. Divide both sides by 3." },
@@ -1035,7 +1035,7 @@ E("u5-pk-between", 5, ["8.24"], 1, "gen", function(){
       [{t:fmtF(a-0.02,2), fb:"That number is smaller than "+fmtF(a,2)+", so it is outside the pair."},
        {t:fmtF(b+0.02,2), fb:"That number is larger than "+fmtF(b,2)+", so it is outside the pair."},
        {t:fmtF(b+0.07,2), fb:"That number is larger than "+fmtF(b,2)+", so it is outside the pair."}],
-      sol, {mode:"dec", a:a, b:b});
+      sol, {mode:"dec",shape:"dec", a:a, b:b});
   }
   var dens=[4,5,6,8,10], d=pick(dens), n=ri(1,d-2);
   var lo=[n,d], hi=[n+1,d], mid=u3simp(2*n+1,2*d);
@@ -1046,7 +1046,7 @@ E("u5-pk-between", 5, ["8.24"], 1, "gen", function(){
     [{t:u3fr(below[0],below[1]), fb:"That fraction is smaller than the first given fraction."},
      {t:u3fr(above[0],above[1]), fb:"That fraction is larger than the second given fraction."},
      {t:u3fr(lo[0],lo[1]), fb:"That is the endpoint itself, not a number between the pair."}],
-    sol2, {mode:"frac", n:n, d:d});
+    sol2, {mode:"frac",shape:"frac", n:n, d:d});
 }, ["A number between two numbers is larger than the smaller one and smaller than the larger one.", "Start by comparing each choice with both given numbers."]);
 E("u5-pk-numberline-place", 5, ["8.24"], 1, "gen", function(){
   var dens=[3,4,5,6,7,8,9,10,11,12];
@@ -1282,7 +1282,7 @@ E("u7-pk-ratio-problem", 7, ["10.16"], 2, "gen", function () {
     ];
     var prompt = pick(ctxs);
     var sol = "Each ratio part stands for the same scale amount: \\[ \\begin{aligned} \\text{scale} &= " + given + " \\div " + a + " = " + s + " \\\\ \\text{second amount} &= " + b + " \\times " + s + " = " + ans + " \\end{aligned} \\] So the second amount is <b>" + ans + "</b>.";
-    return numq(prompt, ans, 0.01, sol, { mode: "ratio-scale", a: a, b: b });
+    return numq(prompt, ans, 0.01, sol, { mode: "ratio-scale",shape:"ratio-scale", a: a, b: b });
   }
   var pairs2 = [[3, 2], [5, 3], [4, 3], [7, 5], [3, 5], [5, 2]];
   var pr2 = pick(pairs2), a2 = pr2[0], b2 = pr2[1], s2 = ri(2, 8), tot = (a2 + b2) * s2, ans2 = a2 * s2;
@@ -1293,7 +1293,7 @@ E("u7-pk-ratio-problem", 7, ["10.16"], 2, "gen", function () {
   ];
   var prompt2 = pick(ctxs2);
   var sol2 = "Add the ratio parts to find the value of one part, then take the first share: \\[ \\begin{aligned} \\text{one part} &= " + tot + " \\div " + (a2 + b2) + " = " + s2 + " \\\\ \\text{first share} &= " + a2 + " \\times " + s2 + " = " + ans2 + " \\end{aligned} \\] So the first share is <b>" + ans2 + "</b>.";
-  return numq(prompt2, ans2, 0.01, sol2, { mode: "ratio-share", a: a2, b: b2 });
+  return numq(prompt2, ans2, 0.01, sol2, { mode: "ratio-share",shape:"ratio-share", a: a2, b: b2 });
 }, ["Work out the value of one ratio part first; every part in the ratio has that same value.", "First find the scale or the value of one part from the amount you are given."]);
 E("u7-pk-rate-problem", 7, ["10.16"], 2, "gen", function () {
   var mode = ri(0, 2);
@@ -1301,17 +1301,17 @@ E("u7-pk-rate-problem", 7, ["10.16"], 2, "gen", function () {
     var u = ri(12, 28), h1 = ri(3, 9), h2 = ri(10, 20); if (h2 === h1) h2 += 3;
     var earned = u * h1, ans = u * h2;
     var sol = "Find the unit rate first, then use it for the new time: \\[ \\begin{aligned} \\text{unit rate} &= " + earned + " \\div " + h1 + " = " + u + " \\text{ dollars per hour} \\\\ \\text{new earnings} &= " + u + " \\times " + h2 + " = " + ans + " \\end{aligned} \\] So the earnings are <b>$" + ans + "</b>.";
-    return numq("Sam earned $" + earned + " for " + h1 + " h of work at a steady rate. At the same rate, how much will Sam earn for " + h2 + " h of work, in dollars?", ans, 0.01, sol, { mode: "rate-earn", u: u });
+    return numq("Sam earned $" + earned + " for " + h1 + " h of work at a steady rate. At the same rate, how much will Sam earn for " + h2 + " h of work, in dollars?", ans, 0.01, sol, { mode: "rate-earn",shape:"amount from rate", u: u });
   }
   if (mode === 1) {
     var sp = pick([40, 50, 60, 70, 80, 90, 100]), t1 = ri(2, 5), D = sp * ri(3, 7), ansT = D / sp;
     var dist1 = sp * t1;
     var sol2 = "The speed is the unit rate, and time is distance divided by that rate: \\[ \\begin{aligned} \\text{time} &= " + D + " \\div " + sp + " = " + ansT + " \\text{ h} \\end{aligned} \\] So the trip takes <b>" + ansT + " h</b>.";
-    return numq("A bus travels at a steady speed. It covers " + dist1 + " km in " + t1 + " h. At the same speed, how many hours will it take to travel " + D + " km?", ansT, 0.01, sol2, { mode: "rate-speed", sp: sp });
+    return numq("A bus travels at a steady speed. It covers " + dist1 + " km in " + t1 + " h. At the same speed, how many hours will it take to travel " + D + " km?", ansT, 0.01, sol2, { mode: "rate-speed",shape:"time from rate", sp: sp });
   }
   var u3 = ri(3, 12), m1 = ri(2, 8), m2 = ri(9, 20), vol = u3 * m1, ans3 = u3 * m2;
   var sol3 = "Find the flow per minute first, then multiply by the new time: \\[ \\begin{aligned} \\text{unit rate} &= " + vol + " \\div " + m1 + " = " + u3 + " \\text{ L per min} \\\\ \\text{new volume} &= " + u3 + " \\times " + m2 + " = " + ans3 + " \\end{aligned} \\] So the volume is <b>" + ans3 + " L</b>.";
-  return numq("A hose delivers " + vol + " L of water in " + m1 + " min at a steady rate. At the same rate, how many litres will it deliver in " + m2 + " min?", ans3, 0.01, sol3, { mode: "rate-flow", u: u3 });
+  return numq("A hose delivers " + vol + " L of water in " + m1 + " min at a steady rate. At the same rate, how many litres will it deliver in " + m2 + " min?", ans3, 0.01, sol3, { mode: "rate-flow",shape:"amount from rate", u: u3 });
 }, ["Every rate problem starts from the unit rate: the amount for one unit of the second quantity.", "First divide to get the amount per single hour, kilometre or minute in the problem."]);
 E("u7-pk-translate", 7, ["10.12"],1,"gen",function(){
   var x=ri(-6,4),y=ri(-6,4);var dx=pick([-4,-3,-2,-1,1,2,3,4]);var dy=pick([-4,-3,-2,-1,1,2,3,4]);
@@ -1330,7 +1330,7 @@ E("u7-pk-reflect-point", 7, ["10.12"],1,"gen",function(){
   var ds=raw.map(function(t,i){return {t:t,fb:i===0?"That is the original point; a reflection moves it across the axis.":(i===1?"That is a reflection across the other axis; check which axis the question names.":"That flips both coordinates, which is a half-turn, not a single-axis reflection.")};});
   var q=mcq("Point P "+u8pair(x,y)+" is reflected across the "+axis+". What are the coordinates of the image?",
     {t:correct,fb:"Yes: reflection across the "+axis+" flips the sign of the "+(overX?"y":"x")+"-coordinate only."},ds,
-    "Reflecting across the "+axis+" changes the sign of the "+(overX?"y":"x")+"-coordinate and leaves the other alone: "+u8pair(x,y)+" becomes <b>"+correct+"</b>.",{mode:overX?"rx":"ry"});
+    "Reflecting across the "+axis+" changes the sign of the "+(overX?"y":"x")+"-coordinate and leaves the other alone: "+u8pair(x,y)+" becomes <b>"+correct+"</b>.",{mode:overX?"rx":"ry",shape:(overX?"rx":"ry")});
   q.figure=u8gridSVG([{x:x,y:y,label:"P"}],null,null);
   return q;
 },["Reflection across the x-axis flips the y sign; across the y-axis flips the x sign.","Start by deciding which coordinate changes sign for the named axis."]);
@@ -1432,7 +1432,7 @@ E("u8-pk-radius-diameter", 8, ["9.4"], 1, "gen", function(){
       {t:String(d), fb:"Yes: the diameter is twice the radius."},
       dsR,
       "The diameter passes through the centre and is made of two radii: \\(d = 2 \\times "+r+" = "+d+"\\) cm. The answer is <b>"+d+" cm</b>.",
-      {mode:"r", r:r});
+      {mode:"r",shape:"r", r:r});
     q.figure=circleSVG("r = "+r+" cm","r");
     return q;
   }
@@ -1446,7 +1446,7 @@ E("u8-pk-radius-diameter", 8, ["9.4"], 1, "gen", function(){
     {t:String(r2), fb:"Yes: the radius is half the diameter."},
     dsD,
     "The radius is half the diameter: \\(r = "+d2+" \\div 2 = "+r2+"\\) cm. The answer is <b>"+r2+" cm</b>.",
-    {mode:"d", d:d2});
+    {mode:"d",shape:"d", d:d2});
   q2.figure=circleSVG("d = "+d2+" cm","d");
   return q2;
 }, ["The diameter is two radii end to end.", "Start by picturing the radius from the centre to the edge, then double or halve."]);
@@ -1491,7 +1491,7 @@ E("u8-pk-circumference", 8, ["9.5"], 1, "gen", function(){
       {t:fmtF(C,2), fb:"Yes: C = 3.14 x "+d+" = "+fmtF(C,2)+" cm."},
       ds,
       "\\[ \\begin{aligned} C &= \\pi d \\\\ &= 3.14 \\times "+d+" \\\\ &= "+fmtF(C,2)+" \\text{ cm} \\end{aligned} \\] The answer is <b>"+fmtF(C,2)+" cm</b>.",
-      {mode:"d", d:d});
+      {mode:"d",shape:"d", d:d});
     q.figure=circleSVG("d = "+d+" cm","d");
     return q;
   }
@@ -1507,7 +1507,7 @@ E("u8-pk-circumference", 8, ["9.5"], 1, "gen", function(){
     {t:fmtF(C2,2), fb:"Yes: C = 2 x 3.14 x "+r+" = "+fmtF(C2,2)+" cm."},
     ds2,
     "\\[ \\begin{aligned} C &= 2\\pi r \\\\ &= 2 \\times 3.14 \\times "+r+" \\\\ &= "+fmtF(C2,2)+" \\text{ cm} \\end{aligned} \\] The answer is <b>"+fmtF(C2,2)+" cm</b>.",
-    {mode:"r", r:r});
+    {mode:"r",shape:"r", r:r});
   q2.figure=circleSVG("r = "+r+" cm","r");
   return q2;
 }, ["Circumference is pi times the diameter, or two times pi times the radius.", "Start by deciding whether the diagram gives you the radius or the diameter."]);
@@ -1566,7 +1566,7 @@ E("u9-pk-median-mode", 9, [],1,"gen",function(){
     var ds=cand.filter(function(v){return v!==correct;}).slice(0,3).map(function(v){return {t:v,fb:"Count how often each value appears. The mode is the value that appears most often."};});
     while(ds.length<3){var v=String(modeV+ds.length+3);ds.push({t:v,fb:"Count how often each value appears."});}
     return mcq("Data set: "+vals.join(", ")+". What is the mode?",{t:correct,fb:"Yes: "+modeV+" appears three times, more often than any other value."},ds,
-      "Count the frequency of each value. The value "+modeV+" appears 3 times, more than any other value. The mode is <b>"+modeV+"</b>.",{mode:"mode"});
+      "Count the frequency of each value. The value "+modeV+" appears 3 times, more than any other value. The mode is <b>"+modeV+"</b>.",{mode:"mode",shape:"mode"});
   }
   var n=pick([5,7]);vals=[];for(var i=0;i<n;i++)vals.push(ri(1,16));
   var med=u7median(vals);var srt=vals.slice().sort(function(a,b){return a-b;});
@@ -1575,7 +1575,7 @@ E("u9-pk-median-mode", 9, [],1,"gen",function(){
   while(ds2.length<3){var w=fmt(med+ds2.length+2);ds2.push({t:w,fb:"Order the values first, then take the middle one."});}
   ds2=precPair(fmt(med),ds2);
   return mcq("Data set: "+vals.join(", ")+". What is the median?",{t:fmt(med),fb:"Yes: ordered, the list is "+srt.join(", ")+", and the middle value is "+fmt(med)+"."},ds2,
-    "Order the values: "+srt.join(", ")+". With "+n+" values, the middle position holds <b>"+fmt(med)+"</b>.",{mode:"median"});
+    "Order the values: "+srt.join(", ")+". With "+n+" values, the middle position holds <b>"+fmt(med)+"</b>.",{mode:"median",shape:"median"});
 },["Order the values first for the median; count frequencies for the mode.","Start by rewriting the data set in increasing order."]);
 E("u9-pk-two-graphs", 9, ["11.1"], 1, "var", varset([
   function(){
@@ -1826,7 +1826,7 @@ E("u9-pk-exp-vs-theor", 9, ["12.4"],1,"gen",function(){
     return mcq("In "+trials+" trials of "+theo[0]+", the outcome occurred "+obs+" times. Which statement compares the probabilities correctly?",
       {t:larger,fb:"Yes: the experimental value is "+u7fracStr(obs,trials)+" and the theoretical value is "+u7fracStr(theo[1],theo[2])+", and comparing them gives this result."},
       [{t:other,fb:"Compare the two values directly: experimental is "+obs+"/"+trials+", theoretical is "+theo[1]+"/"+theo[2]+"."},{t:"The two probabilities are exactly equal",fb:"The counts do not match the theoretical share exactly, so the probabilities differ."},{t:"The two cannot be compared directly",fb:"Both are fractions between 0 and 1, so they can be compared directly."}],
-      "Experimental probability: \\("+FR(obs,trials)+"\\). Theoretical probability: \\("+FR(theo[1],theo[2])+"\\). Comparing the two, <b>"+larger.toLowerCase()+"</b>.",{mode:"compare"});
+      "Experimental probability: \\("+FR(obs,trials)+"\\). Theoretical probability: \\("+FR(theo[1],theo[2])+"\\). Comparing the two, <b>"+larger.toLowerCase()+"</b>.",{mode:"compare",shape:"compare"});
   }
   var cs=u7fracStr(obs,trials);
   var seen={};seen[_vk(cs)]=1;var ds=[];
@@ -1834,7 +1834,7 @@ E("u9-pk-exp-vs-theor", 9, ["12.4"],1,"gen",function(){
   var e=2;while(ds.length<3){var a2=u7fracStr(e,trials);if(!seen[_vk(a2)]){seen[_vk(a2)]=1;ds.push({t:"\\("+a2+"\\)",fb:"Experimental probability uses the observed count over the number of trials, then simplifies."});}e++;}
   return mcq("In "+trials+" trials of "+theo[0]+", the outcome occurred "+obs+" times. What is the experimental probability of the outcome?",
     {t:"\\("+cs+"\\)",fb:"Yes: "+obs+" successes out of "+trials+" trials simplifies to "+cs+"."},ds,
-    "Experimental probability is successes over trials. \\(P = "+FR(obs,trials)+" = "+cs+"\\). The experimental probability is <b>\\("+cs+"\\)</b>.",{mode:"expfrac"});
+    "Experimental probability is successes over trials. \\(P = "+FR(obs,trials)+" = "+cs+"\\). The experimental probability is <b>\\("+cs+"\\)</b>.",{mode:"expfrac",shape:"expfrac"});
 },["Experimental probability comes from results: successes divided by trials.","Start by writing the observed count over the total number of trials."]);
 /* Authored for this tranche, cluster 9-C4 skill 1 (repeated multiplication
    fluency). Provenance: Mathematics 5 indicators MA5.5.19 (recall of
@@ -1905,7 +1905,7 @@ E("u3-pk-doubling-step", 3, ["3.10"], 2, "gen", function () {
         { t: String(known * 2), fb: "That doubles the known fact, which gives " + (2 * a) + " × " + b + ". Only one more group is needed here." },
         { t: String(ans + b), fb: "That adds two extra groups of " + b + ". " + (a + 1) + " × " + b + " is just one group past " + a + " × " + b + "." } ],
       "Skip count up by one group of " + b + ": " + known + " + " + b + " = " + ans + ". So " + (a + 1) + " × " + b + " = <b>" + ans + "</b>.",
-      { mode: "skip-up", a: a, b: b });
+      { mode: "skip-up",shape:"skip-up", a: a, b: b });
   }
   var c = ri(3, 9), base = 2 * c, once = 4 * c, ans2 = 8 * c;
   return mcq("You know that 2 × " + c + " = " + base + ". Use repeated doubling to find 8 × " + c + ".",
@@ -1914,7 +1914,7 @@ E("u3-pk-doubling-step", 3, ["3.10"], 2, "gen", function () {
       { t: String(base + c), fb: "That adds a single group of " + c + ". Doubling multiplies the whole fact by 2 each time." },
       { t: String(ans2 * 2), fb: "That is one doubling too many: it gives 16 × " + c + ". Stop at 8 × " + c + "." } ],
     "Double the known fact: 2 × " + c + " = " + base + ", so 4 × " + c + " = " + once + ". Double once more: 8 × " + c + " = " + ans2 + ". So 8 × " + c + " = <b>" + ans2 + "</b>.",
-    { mode: "repeated-doubling", c: c });
+    { mode: "repeated-doubling",shape:"repeated-doubling", c: c });
 }, ["Start from the fact you are given.", "Skip counting adds one group; doubling multiplies the whole fact by 2."]);
 E("u3-pk-annex-zeros", 3, ["3.10"], 1, "gen", function () {
   var a = ri(2, 9), b = ri(2, 9), k = pick([1, 2]);
@@ -2248,7 +2248,7 @@ E("u1-pkf-mult-model-chips", 1, ["3.1"], 1, "gen", function () {
         { v: g - m, fb: "That subtracts the group size from the number of groups instead of multiplying." },
         { v: -(g + m), fb: "That adds the two numbers instead of multiplying them." }
       ]),
-      solution, { mode: "chips-groups", g: g, m: m });
+      solution, { mode: "chips-groups",shape:"chips-groups", g: g, m: m });
   }
   var val2 = g * m;
   var prompt2 = "Starting from zero pairs, a student takes away " + g + " groups of " + m + " red chips, where each red chip stands for \\(-1\\). Taking away red chips is recorded as multiplying by \\(-" + g + "\\). What is the value of the model?";
@@ -2260,7 +2260,7 @@ E("u1-pkf-mult-model-chips", 1, ["3.1"], 1, "gen", function () {
       { v: m - g, fb: "That subtracts the numbers of groups instead of multiplying." },
       { v: g + m, fb: "That adds the two numbers instead of multiplying them." }
     ]),
-    solution2, { mode: "chips-removal", g: g, m: m });
+    solution2, { mode: "chips-removal",shape:"chips-removal", g: g, m: m });
 }, ["Count the groups first, then the value in each group.","Red chips stand for negatives, and taking groups away is also a negative action."]);
 
 E("u1-pkf-product-sign-apply", 1, ["3.1"], 1, "gen", function () {
@@ -2552,7 +2552,7 @@ E("u1-pkf-frontend-sum", 1, ["3.1"], 2, "gen", function(){
     {t:corStr, fb:"Yes: "+fe+", which matches this placement."},
     ds,
     "Front-end estimation: "+fe+", so the answer is in the "+(val>=100?"hundreds":val>=10?"tens":"ones")+" range. Placing the decimal point to give "+corStr+" matches. The answer is <b>"+corStr+"</b>.",
-    {mode:isSum?"sum":"diff"});
+    {mode:isSum?"sum":"diff",shape:(isSum?"sum":"diff")});
 }, ["Front-end estimation uses the leading digits to judge the size of the answer.","Start by adding or subtracting just the whole-number front ends."]);
 
 E("u1-pkf-frontend-prod-quot", 1, ["3.1"], 2, "gen", function(){
@@ -2589,7 +2589,7 @@ E("u1-pkf-frontend-prod-quot", 1, ["3.1"], 2, "gen", function(){
     {t:corStr, fb:"Yes: "+feText+", which matches this placement."},
     ds,
     "Front-end estimation: "+feText+", so the answer must be that size. Only "+corStr+" fits. The answer is <b>"+corStr+"</b>.",
-    {mode:isProd?"prod":"quot"});
+    {mode:isProd?"prod":"quot",shape:(isProd?"prod":"quot")});
 }, ["Front-end estimation uses the leading digits to judge the size of the answer.","Start by multiplying or dividing just the front-end whole numbers."]);
 
 E("u1-pkf-reasonableness", 1, ["3.1"], 1, "gen", function(){
@@ -2602,7 +2602,7 @@ E("u1-pkf-reasonableness", 1, ["3.1"], 1, "gen", function(){
        {t:"Estimate "+Math.round(a/10)*10+" x "+b+" = "+est+"; since "+fmt(given,1)+" is a whole number it must be right", fb:"The estimate says the product should be near "+est+", far from the given value."},
        {t:"Add "+a+" + "+b+" = "+(a+b)+" to check the multiplication, using the same two numbers", fb:"Adding does not check a product: use a rounded multiplication estimate."}],
       "Estimate with rounded numbers: "+Math.round(a/10)*10+" x "+b+" = "+est+". The true product is "+cor+", so "+fmt(given,1)+" is far too small. The answer is <b>the estimate check</b>.",
-      {mode:"mult"});
+      {mode:"mult",shape:"mult"});
   }
   if(mode===1){
     var x=ri(210,480)+ri(1,99)/100, y=ri(110,290)+ri(1,99)/100, s=x+y, giv=Math.round(s)+100;
@@ -2613,7 +2613,7 @@ E("u1-pkf-reasonableness", 1, ["3.1"], 1, "gen", function(){
        {t:"Estimate "+Math.round(x)+" + "+Math.round(y)+" = "+est2+"; since the given answer ends in .00 it must be right", fb:"The estimate says the sum should be near "+est2+", far from the given value."},
        {t:"Multiply the two numbers to check the addition, with the same two numbers", fb:"Multiplication does not check an addition: use a rounded addition estimate."}],
       "Estimate with rounded numbers: "+Math.round(x)+" + "+Math.round(y)+" = "+est2+". The true sum is "+fmt(s,2)+", so "+fmt(giv,2)+" is too large. The answer is <b>the estimate check</b>.",
-      {mode:"add"});
+      {mode:"add",shape:"add"});
   }
   var T=ri(120,360), n=ri(4,8), per=T/n, giv2=per*10, est3=Math.round(T/10)*10/n;
   return mcq("Ravi calculates "+T+" / "+n+" = "+fmt(giv2,1)+". Which check shows whether his answer is reasonable?",
@@ -2622,7 +2622,7 @@ E("u1-pkf-reasonableness", 1, ["3.1"], 1, "gen", function(){
      {t:"Estimate "+Math.round(T/10)*10+" / "+n+" = "+fmt(est3,1)+"; since "+fmt(giv2,1)+" beats a tenth of "+T+" it must be right", fb:"The estimate says the quotient should be near "+fmt(est3,1)+", far from the given value."},
      {t:"Subtract "+n+" from "+T+" to check the division, rather than estimating the quotient", fb:"Subtraction does not check a quotient: use a rounded division estimate."}],
     "Estimate with rounded numbers: "+Math.round(T/10)*10+" / "+n+" = "+fmt(est3,1)+". The true quotient is "+fmt(per,2)+", so "+fmt(giv2,1)+" is too large. The answer is <b>the estimate check</b>.",
-    {mode:"div"});
+    {mode:"div",shape:"div"});
 }, ["A quick estimate with rounded numbers tells you the size the answer should be.","Start by rounding each number to a friendly value and redoing the operation."]);
 
 E("u5-pkf-solve-one-step", 5, ["8.17"], 1, "gen", function () {
@@ -2646,7 +2646,7 @@ E("u5-pkf-solve-one-step", 5, ["8.17"], 1, "gen", function () {
     var sol = "Use the inverse operation on both sides: \\[ " + steps + " \\] So the solution is <b>\\(x = " + fmt(solX) + "\\)</b>.";
     return mcq("Solve the equation \\(" + eq + "\\). What is the value of \\(x\\)?",
       { t: corr, fb: "Correct. The inverse operation isolates x." }, ds, sol,
-      { mode: "solve-one-step", form: form, a: a, b: b });
+      { mode: "solve-one-step", form: form,shape:(form), a: a, b: b });
   }
   return mcq("Solve the equation \\(3x = 12\\). What is the value of \\(x\\)?",
     { t: "4", fb: "Correct. Divide both sides by 3." },
@@ -2669,7 +2669,7 @@ E("u5-pkf-visual-step", 5, ["8.17"], 1, "gen", function () {
       var sol = "Removing " + fmt(b) + " unit tiles from both sides keeps the balance level: \\[ \\begin{aligned} " + fmt(a) + "x + " + fmt(b) + " &= " + fmt(c) + " \\\\ " + fmt(a) + "x &= " + fmt(c) + " - " + fmt(b) + " \\\\ " + fmt(a) + "x &= " + fmt(c - b) + " \\end{aligned} \\] So the picture after this step shows <b>" + corr + "</b>.";
       return mcq("A balance model shows " + fmt(a) + " closed bags (each holding x counters) and " + fmt(b) + " loose counters on the left pan, balanced by " + fmt(c) + " counters on the right pan. The next picture removes " + fmt(b) + " loose counters from each pan. Which equation does the next picture show?",
         { t: corr, fb: "Correct. The same removal on both sides gives " + fmt(a) + "x = " + fmt(c - b) + "." }, ds, sol,
-        { mode: "visual-remove", a: a, b: b });
+        { mode: "visual-remove",shape:"visual-remove", a: a, b: b });
     }
     var tot = a * x, per = x;
     var corrS = "\\(x = " + fmt(x) + "\\)";
@@ -2682,12 +2682,12 @@ E("u5-pkf-visual-step", 5, ["8.17"], 1, "gen", function () {
     var solS = "The model splits " + fmt(tot) + " counters into " + fmt(a) + " equal groups, one group for each bag: \\[ \\begin{aligned} x &= " + fmt(tot) + " \\div " + fmt(a) + " \\\\ x &= " + fmt(x) + " \\end{aligned} \\] So the final picture shows <b>" + corrS + "</b>.";
     return mcq("A balance model shows " + fmt(a) + " closed bags (each holding x counters) balanced by " + fmt(tot) + " counters. The final picture splits the counters into " + fmt(a) + " equal groups and matches one group with one bag. Which equation does the final picture show?",
       { t: corrS, fb: "Correct. Each bag matches one equal group of " + fmt(per) + " counters." }, dsS, solS,
-      { mode: "visual-split", a: a, c: tot });
+      { mode: "visual-split",shape:"visual-split", a: a, c: tot });
   }
   return mcq("A balance model shows 3 closed bags (each holding x counters) and 4 loose counters on the left pan, balanced by 19 counters on the right pan. The next picture removes 4 loose counters from each pan. Which equation does the next picture show?",
     { t: "\\(3x = 15\\)", fb: "Correct. The same removal on both sides gives 3x = 15." },
     [{ t: "\\(3x + 4 = 15\\)", fb: "That removes counters from one side only." }, { t: "\\(3x = 23\\)", fb: "That adds counters instead of removing them." }, { t: "\\(x = 15\\)", fb: "The bags are still closed, so the left side is still 3x." }],
-    "Removing 4 from both sides: \\[ \\begin{aligned} 3x + 4 &= 19 \\\\ 3x &= 15 \\end{aligned} \\] So the picture shows <b>\\(3x = 15\\)</b>.", { mode: "visual-remove-fallback" });
+    "Removing 4 from both sides: \\[ \\begin{aligned} 3x + 4 &= 19 \\\\ 3x &= 15 \\end{aligned} \\] So the picture shows <b>\\(3x = 15\\)</b>.", { mode: "visual-remove-fallback" ,shape:"visual-remove"});
 }, ["A balance picture changes the equation only when the same change is made on both sides.","Match each part of the picture to a term: bags are x terms, loose counters are numbers."]);
 
 E("u5-pkf-solve-distributive", 5, ["8.17"], 2, "gen", function () {
@@ -2739,7 +2739,7 @@ E("u9-pkf-median-mode", 9, [], 1, "gen", function(){
     var ds=cand.filter(function(v){return v!==correct;}).slice(0,3).map(function(v){return {t:v,fb:"Count how often each value appears. The mode is the value that appears most often."};});
     while(ds.length<3){var v=String(modeV+ds.length+3);ds.push({t:v,fb:"Count how often each value appears."});}
     return mcq("Data set: "+vals.join(", ")+". What is the mode?",{t:correct,fb:"Yes: "+modeV+" appears three times, more often than any other value."},ds,
-      "Count the frequency of each value. The value "+modeV+" appears 3 times, more than any other value. The mode is <b>"+modeV+"</b>.",{mode:"mode"});
+      "Count the frequency of each value. The value "+modeV+" appears 3 times, more than any other value. The mode is <b>"+modeV+"</b>.",{mode:"mode",shape:"mode"});
   }
   var n=pick([5,7]);vals=[];for(var i=0;i<n;i++)vals.push(ri(1,16));
   var med=u7median(vals);var srt=vals.slice().sort(function(a,b){return a-b;});
@@ -2748,7 +2748,7 @@ E("u9-pkf-median-mode", 9, [], 1, "gen", function(){
   while(ds2.length<3){var w=fmt(med+ds2.length+2);ds2.push({t:w,fb:"Order the values first, then take the middle one."});}
   ds2=precPair(fmt(med),ds2);
   return mcq("Data set: "+vals.join(", ")+". What is the median?",{t:fmt(med),fb:"Yes: ordered, the list is "+srt.join(", ")+", and the middle value is "+fmt(med)+"."},ds2,
-    "Order the values: "+srt.join(", ")+". With "+n+" values, the middle position holds <b>"+fmt(med)+"</b>.",{mode:"median"});
+    "Order the values: "+srt.join(", ")+". With "+n+" values, the middle position holds <b>"+fmt(med)+"</b>.",{mode:"median",shape:"median"});
 }, ["Order the values first for the median; count frequencies for the mode.","Start by rewriting the data set in increasing order."]);
 
 E("u9-pkf-range-basic", 9, [], 1, "gen", function(){

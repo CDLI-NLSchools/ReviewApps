@@ -73,7 +73,7 @@ E("u1-between-two", 1, ["3.2"], 1, "gen", function () {
         { v: high, fb: "That number is larger than the right endpoint." },
         { v: a, fb: "That is the left endpoint itself, not a number between them." }
       ]),
-      solD, { mode: "between-dec", a: a, b: b });
+      solD, { mode: "between-dec",shape:"between-dec", a: a, b: b });
   }
   var den = pick([6, 8, 10, 12]);
   var an = ri(-12, 12);
@@ -91,7 +91,7 @@ E("u1-between-two", 1, ["3.2"], 1, "gen", function () {
       { t: u1frac(highN, den), fb: "That number is larger than the right endpoint." },
       { t: u1frac(an, den), fb: "That is the left endpoint itself, not a number between them." }
     ],
-    solF, { mode: "between-frac", a: an, b: bn, d: den });
+    solF, { mode: "between-frac",shape:"between-frac", a: an, b: bn, d: den });
 }, ["A number between two others is bigger than the smaller one and smaller than the bigger one.", "Compare each choice with both endpoints, one at a time."]);
 
 // 3. L2, 6.1, CR 3: add or subtract fractions in context, answer as a decimal.
@@ -114,7 +114,7 @@ E("u1-frac-context", 1, ["6.1"], 1, "gen", function () {
     ? "A project starts with " + u1frac(n1, d1) + " " + thing + ". Then " + u1frac(n2, d2) + " " + thing + " is used. How much is left? Give your answer as a decimal."
     : "A project uses " + u1frac(n1, d1) + " " + thing + " in the morning and " + u1frac(n2, d2) + " " + thing + " in the afternoon. How much is used in total? Give your answer as a decimal.";
   var solution = "Use the common denominator \\(" + lcm + "\\): \\[ \\begin{aligned} " + FR(n1, d1) + (sub ? " - " : " + ") + FR(n2, d2) + " &= " + FR(e1, lcm) + (sub ? " - " : " + ") + FR(e2, lcm) + " \\\\ &= " + FR(resN, lcm) + " = " + fmt(ans, 3) + " \\end{aligned} \\] So the answer is <b>" + fmt(ans, 3) + "</b>.";
-  return numq(prompt, ans, 0.01, solution, { mode: sub ? "sub-frac-ctx" : "add-frac-ctx", a: n1, b: d1, c: n2, d: d2 });
+  return numq(prompt, ans, 0.01, solution, { mode: sub ? "sub-frac-ctx" : "add-frac-ctx",shape:(sub ? "sub-frac-ctx" : "add-frac-ctx"), a: n1, b: d1, c: n2, d: d2 });
 }, ["Fractions with different denominators need a common denominator first.", "Rewrite both fractions with the least common denominator, then combine the numerators."]);
 
 // 4. L2, 6.1, CR 3: money with decimals, total cost or change.
@@ -126,14 +126,14 @@ E("u1-money-decimals", 1, ["6.1"], 1, "gen", function () {
     var tot = (p1 + p2 + p3) / 100;
     var promptT = "Sam buys a " + set[0] + " for $" + (p1 / 100).toFixed(2) + ", a " + set[1] + " for $" + (p2 / 100).toFixed(2) + ", and a " + set[2] + " for $" + (p3 / 100).toFixed(2) + ". What is the total cost, in dollars?";
     var solT = "Add the three prices: \\[ \\begin{aligned} " + (p1 / 100).toFixed(2) + " + " + (p2 / 100).toFixed(2) + " + " + (p3 / 100).toFixed(2) + " &= " + tot.toFixed(2) + " \\end{aligned} \\] So the total cost is <b>$" + tot.toFixed(2) + "</b>.";
-    return numq(promptT, u1round(tot, 2), 0.005, solT, { mode: "money-total", p1: p1, p2: p2, p3: p3 });
+    return numq(promptT, u1round(tot, 2), 0.005, solT, { mode: "money-total",shape:"money-total", p1: p1, p2: p2, p3: p3 });
   }
   var bill = pick([20, 50, 100]);
   var cost = ri(350, bill * 100 - 250);
   var change = (bill * 100 - cost) / 100;
   var promptC = "A school hoodie costs $" + (cost / 100).toFixed(2) + ". Priya pays with a $" + bill + " bill. How much change does she get, in dollars?";
   var solC = "Subtract the cost from the amount paid: \\[ \\begin{aligned} " + bill.toFixed(2) + " - " + (cost / 100).toFixed(2) + " &= " + change.toFixed(2) + " \\end{aligned} \\] So the change is <b>$" + change.toFixed(2) + "</b>.";
-  return numq(promptC, u1round(change, 2), 0.005, solC, { mode: "money-change", bill: bill, cost: cost });
+  return numq(promptC, u1round(change, 2), 0.005, solC, { mode: "money-change",shape:"money-change", bill: bill, cost: cost });
 }, ["Line up the decimal points before you add or subtract money amounts.", "Work in dollars and cents, keeping two decimal places for cents."]);
 
 // 5. L2, 6.2, CR 3: order of operations without technology, MC with complete-instruction prompt.
@@ -300,14 +300,14 @@ E("u1-multistep-rational", 1, ["6.1"], 2, "gen", function () {
     var ans = u1round(start + r1 - f1 + r2, 4);
     var promptT = "At 6 a.m. the temperature in St. John's is " + fmt(start) + " degrees. By noon it rises by " + fmt(r1) + " degrees, by 6 p.m. it falls by " + fmt(f1) + " degrees, and by midnight it rises by " + fmt(r2) + " degrees. Determine the temperature at midnight, in degrees.";
     var solT = "Apply each change in order: \\[ \\begin{aligned} " + fmt(start) + " + " + fmt(r1) + " - " + fmt(f1) + " + " + fmt(r2) + " &= " + fmt(u1round(start + r1, 4)) + " - " + fmt(f1) + " + " + fmt(r2) + " \\\\ &= " + fmt(ans) + " \\end{aligned} \\] So the temperature at midnight is <b>" + fmt(ans) + " degrees</b>.";
-    return numq(promptT, ans, 0.01, solT, { mode: "temp-change", start: start });
+    return numq(promptT, ans, 0.01, solT, { mode: "temp-change",shape:"temp-change", start: start });
   }
   if (mode === 1) {
     var startC = ri(2000, 20000), depC = ri(500, 8000), w1C = ri(400, 6000), w2C = ri(300, 5000);
     var ansB = u1round((startC + depC - w1C - w2C) / 100, 2);
     var promptB = "A bank account starts with $" + (startC / 100).toFixed(2) + ". A deposit of $" + (depC / 100).toFixed(2) + " is made, then withdrawals of $" + (w1C / 100).toFixed(2) + " and $" + (w2C / 100).toFixed(2) + " are made. Determine the final balance, in dollars.";
     var solB = "Add the deposit and subtract both withdrawals: \\[ \\begin{aligned} " + (startC / 100).toFixed(2) + " + " + (depC / 100).toFixed(2) + " - " + (w1C / 100).toFixed(2) + " - " + (w2C / 100).toFixed(2) + " &= " + ((startC + depC) / 100).toFixed(2) + " - " + (w1C / 100).toFixed(2) + " - " + (w2C / 100).toFixed(2) + " \\\\ &= " + ansB.toFixed(2) + " \\end{aligned} \\] So the final balance is <b>$" + ansB.toFixed(2) + "</b>.";
-    return numq(promptB, ansB, 0.01, solB, { mode: "bank-balance", start: startC });
+    return numq(promptB, ansB, 0.01, solB, { mode: "bank-balance",shape:"bank-balance", start: startC });
   }
   var dens = [2, 4, 5, 8, 10];
   var dA = pick(dens), dB = pick(dens), dC = pick(dens);
@@ -315,6 +315,6 @@ E("u1-multistep-rational", 1, ["6.1"], 2, "gen", function () {
   var ansD = u1round(nA / dA + nB / dB + nC / dC, 4);
   var promptD = "On a three day hike, a group walks " + u1frac(nA, dA) + " km on day 1, " + u1frac(nB, dB) + " km on day 2, and " + u1frac(nC, dC) + " km on day 3. Determine the total distance walked, in kilometres, as a decimal.";
   var solD = "Add the three distances as decimals: \\[ \\begin{aligned} " + FR(nA, dA) + " + " + FR(nB, dB) + " + " + FR(nC, dC) + " &= " + fmt(u1round(nA / dA, 4), 3) + " + " + fmt(u1round(nB / dB, 4), 3) + " + " + fmt(u1round(nC / dC, 4), 3) + " \\\\ &= " + fmt(ansD, 3) + " \\end{aligned} \\] So the total distance is <b>" + fmt(ansD, 3) + " km</b>.";
-  return numq(promptD, ansD, 0.01, solD, { mode: "distance-3day", a: nA, b: nB, c: nC });
+  return numq(promptD, ansD, 0.01, solD, { mode: "distance-3day",shape:"distance-3day", a: nA, b: nB, c: nC });
 }, ["Break the problem into one change or part at a time, in order.", "Start from the opening value and apply each step before moving to the next."]);
 

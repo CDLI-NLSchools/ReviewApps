@@ -1310,12 +1310,12 @@ E("s8-u2-mass-weight-places", 2, ["SC8.4.8"], 2, "gen", function () {
     while (wrongs.length < 3) wrongs.push(sf(w + wrongs.length * 3 + 1));
     return mcq("An astronaut's tool kit has a mass of " + sf(m) + " kg. What is its weight on " + pl[0] + ", where the gravitational field strength is " + pl[1] + " N/kg?",
       sf(w) + " N", wrongs.slice(0, 3).map(function (x) { return x + " N"; }),
-      "Weight = mass \u00D7 gravitational field strength = " + sf(m) + " kg \u00D7 " + pl[1] + " N/kg = <b>" + sf(w) + " N</b>. The mass stays " + sf(m) + " kg everywhere; only the weight changes with the place.", { m: m, place: pl[0] });
+      "Weight = mass \u00D7 gravitational field strength = " + sf(m) + " kg \u00D7 " + pl[1] + " N/kg = <b>" + sf(w) + " N</b>. The mass stays " + sf(m) + " kg everywhere; only the weight changes with the place.", { m: m, place: pl[0], shape: "calculate weight" });
   }
   return mcq("An astronaut travels from Earth to " + pl[0] + " (gravitational field strength " + pl[1] + " N/kg) with a " + sf(m) + " kg sample case. Which statement is correct?",
     "Its mass stays " + sf(m) + " kg, but its weight changes because gravity differs there",
     ["Its mass changes to match the new gravity, but its weight stays exactly the same", "Both its mass and its weight stay exactly the same as they were on Earth", "Its mass becomes zero in space, so the case has no weight anywhere at all"],
-    "Mass is the amount of matter and does not change with location; weight is the gravitational force on that mass and does change. <b>Its mass stays " + sf(m) + " kg, but its weight changes because gravity differs there</b>.", { m: m, place: pl[0] });
+    "Mass is the amount of matter and does not change with location; weight is the gravitational force on that mass and does change. <b>Its mass stays " + sf(m) + " kg, but its weight changes because gravity differs there</b>.", { m: m, place: pl[0], shape: "mass stays, weight changes" });
 }, ["Mass is the amount of matter and never changes with place.", "Weight is mass times the local gravity; recompute it for the new place."]);
 
 E("s8-u2-cr-viscosity-test", 2, ["SC8.4.2"], 2, "var", varset([

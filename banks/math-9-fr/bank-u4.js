@@ -162,7 +162,7 @@ E("u4-addsub-xy", 4, ["8.11"], 2, "gen", function(){
       var sol="Combine chaque sorte de terme séparément : le résultat est <b>"+corr+"</b>.";
       if(sub){sol="Change chaque signe dans le deuxième polynôme, puis combine chaque sorte de terme séparément : \\[ \\begin{aligned} ("+u4pxy(x1,y1,k1)+")-("+u4pxy(x2,y2,k2)+") &= ("+u4pxy(x1,y1,k1)+")+("+u4pxy(-x2,-y2,-k2)+") \\\\ &= "+u4pxy(sx,sy,sk)+" \\end{aligned} \\] La différence est donc <b>"+corr+"</b>.";}
       else{sol="Regroupe les termes semblables : \\[ \\begin{aligned} ("+u4pxy(x1,y1,k1)+")+("+u4pxy(x2,y2,k2)+") &= ("+u4expr([[x1,"x"],[x2,"x"]])+")+("+u4expr([[y1,"y"],[y2,"y"]])+")+("+u4expr([[k1,""],[k2,""]])+") \\\\ &= "+u4pxy(sx,sy,sk)+" \\end{aligned} \\] La somme est donc <b>"+corr+"</b>.";}
-      return mcq((sub?"Soustrais : \\((":"Additionne : \\((")+u4pxy(x1,y1,k1)+")"+op+"("+u4pxy(x2,y2,k2)+")\\)",{t:corr,fb:"Exact : les termes en x, les termes en y et les constantes sont traités séparément."},ds,sol,{mode:sub?"xy-sub":"xy-add",x1:x1,y1:y1,k1:k1,x2:x2,y2:y2,k2:k2});
+      return mcq((sub?"Soustrais : \\((":"Additionne : \\((")+u4pxy(x1,y1,k1)+")"+op+"("+u4pxy(x2,y2,k2)+")\\)",{t:corr,fb:"Exact : les termes en x, les termes en y et les constantes sont traités séparément."},ds,sol,{mode:sub?"xy-sub":"xy-add",shape:(sub?"xy-sub":"xy-add"),x1:x1,y1:y1,k1:k1,x2:x2,y2:y2,k2:k2});
     }else{
       var a=u4nz(-5,5),b=u4nz(-8,8),c=u4nz(-8,8);
       var d=ri(-5,5),e=-u4nz(2,8),f=-u4nz(2,8);
@@ -171,10 +171,10 @@ E("u4-addsub-xy", 4, ["8.11"], 2, "gen", function(){
       var ds2=[{t:u4m(sa,b+e,sc),fb:"Soustraire un terme en x négatif ajoute sa valeur ; l'étape du changement de signe a été manquée."},{t:u4m(sa,sb,c+f),fb:"Soustraire une constante négative ajoute sa valeur ; l'étape du changement de signe a été manquée."},{t:u4m(a+d,sb,sc),fb:"Les termes en x carré ont été additionnés ; c'est une soustraction."}];
       if(!u4ok(corr2,ds2))continue;
       var sol2="Change chaque signe dans le deuxième polynôme, puis additionne : \\[ \\begin{aligned} ("+u4p(a,b,c)+")-("+u4p(d,e,f)+") &= ("+u4p(a,b,c)+")+("+u4p(-d,-e,-f)+") \\\\ &= "+u4p(sa,sb,sc)+" \\end{aligned} \\] La différence est donc <b>"+corr2+"</b>.";
-      return mcq("Soustrais : \\(("+u4p(a,b,c)+")-("+u4p(d,e,f)+")\\)",{t:corr2,fb:"Exact : soustraire un terme négatif ajoute sa valeur."},ds2,sol2,{mode:"sub-neg",a:a,b:b,c:c,d:d,e:e,f:f});
+      return mcq("Soustrais : \\(("+u4p(a,b,c)+")-("+u4p(d,e,f)+")\\)",{t:corr2,fb:"Exact : soustraire un terme négatif ajoute sa valeur."},ds2,sol2,{mode:"sub-neg",shape:"sub-neg",a:a,b:b,c:c,d:d,e:e,f:f});
     }
   }
-  return mcq("Additionne : \\((2x+3y)+(x-2y)\\)",{t:u4mxy(3,1,0),fb:"Exact : les termes en x, les termes en y et les constantes sont traités séparément."},[{t:u4mxy(3,5,0),fb:"Les coefficients de y ont été traités avec le mauvais signe."},{t:u4mxy(4,1,0),fb:"Cela combine les termes en x et en y, qui sont non semblables."},{t:u4mxy(2,1,0),fb:"Les coefficients de x n'ont pas été additionnés."}],"La combinaison des termes semblables donne <b>"+u4mxy(3,1,0)+"</b>.",{mode:"xy-add"});
+  return mcq("Additionne : \\((2x+3y)+(x-2y)\\)",{t:u4mxy(3,1,0),fb:"Exact : les termes en x, les termes en y et les constantes sont traités séparément."},[{t:u4mxy(3,5,0),fb:"Les coefficients de y ont été traités avec le mauvais signe."},{t:u4mxy(4,1,0),fb:"Cela combine les termes en x et en y, qui sont non semblables."},{t:u4mxy(2,1,0),fb:"Les coefficients de x n'ont pas été additionnés."}],"La combinaison des termes semblables donne <b>"+u4mxy(3,1,0)+"</b>.",{mode:"xy-add",shape:"xy-add"});
 }, ["Garde les termes en x, les termes en y et les constantes dans des groupes séparés ; les termes non semblables restent séparés.", "Combine d'abord les coefficients de x, puis fais la même chose pour les coefficients de y."]);
 
 E("u4-multiply-monomial", 4, ["8.8"], 1, "gen", function(){
@@ -187,7 +187,7 @@ E("u4-multiply-monomial", 4, ["8.8"], 1, "gen", function(){
       if(!u4ok(corr,ds))continue;
       ds=ds.slice(0,3);
       var sol="Multiplie chaque terme par \\(x\\): \\[ \\begin{aligned} x("+u4p(0,b,c)+") &= x \\cdot "+u4expr([[b,"x"]])+" + x \\cdot ("+fmtD(c)+") \\\\ &= "+u4p(b,c,0)+" \\end{aligned} \\] Le produit est donc <b>"+corr+"</b>.";
-      return mcq("Multiplie : \\(x("+u4p(0,b,c)+")\\)",{t:corr,fb:"Exact : x multiplie chaque terme et chaque puissance augmente de un."},ds,sol,{mode:"x-times-bi",b:b,c:c,cr:3});
+      return mcq("Multiplie : \\(x("+u4p(0,b,c)+")\\)",{t:corr,fb:"Exact : x multiplie chaque terme et chaque puissance augmente de un."},ds,sol,{mode:"x-times-bi",shape:"x times binomial",b:b,c:c,cr:3});
     }
     var k=pick([-5,-4,-3,-2,2,3,4,5]);
     var tri=mode===1;
@@ -198,9 +198,9 @@ E("u4-multiply-monomial", 4, ["8.8"], 1, "gen", function(){
     ds2=ds2.slice(0,3);
     var prts=[];if(a!==0)prts.push("("+u4expr([[k*a,"x^{2}"]])+")");prts.push("("+u4expr([[k*b2,"x"]])+")");prts.push("("+fmtD(k*c2)+")");
     var sol2="Multiplie chaque terme par \\("+fmtD(k)+"\\): \\[ \\begin{aligned} "+fmtD(k)+"("+u4p(a,b2,c2)+") &= "+prts.join("+")+" \\\\ &= "+u4p(k*a,k*b2,k*c2)+" \\end{aligned} \\] Le produit est donc <b>"+corr2+"</b>.";
-    return mcq("Multiplie : \\("+fmtD(k)+"("+u4p(a,b2,c2)+")\\)",{t:corr2,fb:"Exact : le monôme multiplie chaque terme."},ds2,sol2,{mode:tri?"const-times-tri":"const-times-bi",k:k,a:a,b:b2,c:c2,cr:3});
+    return mcq("Multiplie : \\("+fmtD(k)+"("+u4p(a,b2,c2)+")\\)",{t:corr2,fb:"Exact : le monôme multiplie chaque terme."},ds2,sol2,{mode:tri?"const-times-tri":"const-times-bi",shape:({"const-times-bi":"constant times polynomial","const-times-tri":"constant times polynomial","x-times-bi":"x times binomial"})[(tri?"const-times-tri":"const-times-bi")],k:k,a:a,b:b2,c:c2,cr:3});
   }
-  return mcq("Multiplie : \\(3(2x+5)\\)",{t:u4m(0,6,15),fb:"Exact : le monôme multiplie chaque terme."},[{t:u4m(0,6,5),fb:"La constante n'a pas été multipliée."},{t:u4m(0,5,15),fb:"Le terme en x n'a pas été multiplié."},{t:u4m(0,6,-15),fb:"Le produit de la constante a le mauvais signe."}],"La multiplication de chaque terme donne <b>"+u4m(0,6,15)+"</b>.",{mode:"const-times-bi",cr:3});
+  return mcq("Multiplie : \\(3(2x+5)\\)",{t:u4m(0,6,15),fb:"Exact : le monôme multiplie chaque terme."},[{t:u4m(0,6,5),fb:"La constante n'a pas été multipliée."},{t:u4m(0,5,15),fb:"Le terme en x n'a pas été multiplié."},{t:u4m(0,6,-15),fb:"Le produit de la constante a le mauvais signe."}],"La multiplication de chaque terme donne <b>"+u4m(0,6,15)+"</b>.",{mode:"const-times-bi",shape:"constant times polynomial",cr:3});
 }, ["Le monôme multiplie chaque terme dans les parenthèses, pas seulement le premier.", "Multiplie d'abord le monôme par le premier terme, puis par chaque terme restant."]);
 
 E("u4-divide-monomial", 4, ["8.9"], 1, "gen", function(){
@@ -212,7 +212,7 @@ E("u4-divide-monomial", 4, ["8.9"], 1, "gen", function(){
       if(!u4ok(corr,ds))continue;
       ds=ds.slice(0,3);
       var sol="Divise chaque terme par \\(x\\): \\[ \\begin{aligned} ("+u4p(a,b,0)+") \\div x &= "+u4expr([[a,"x^{2}"]])+" \\div x + "+u4expr([[b,"x"]])+" \\div x \\\\ &= "+u4p(0,a,b)+" \\end{aligned} \\] Le quotient est donc <b>"+corr+"</b>.";
-      return mcq("Divise : \\(("+u4p(a,b,0)+") \\div x\\)",{t:corr,fb:"Exact : chaque terme est divisé et chaque puissance baisse de un."},ds,sol,{mode:"div-x",a:a,b:b,cr:2});
+      return mcq("Divise : \\(("+u4p(a,b,0)+") \\div x\\)",{t:corr,fb:"Exact : chaque terme est divisé et chaque puissance baisse de un."},ds,sol,{mode:"div-x",shape:"div-x",a:a,b:b,cr:2});
     }
     var d=pick([-4,-3,-2,2,3,4,5]);
     var q1=ri(0,1)===1?u4nz(-5,5):0,q2=u4nz(-6,6),q3=u4nz(-6,6);
@@ -223,9 +223,9 @@ E("u4-divide-monomial", 4, ["8.9"], 1, "gen", function(){
     ds2=ds2.slice(0,3);
     var dparts=[];if(A!==0)dparts.push("("+u4expr([[A,"x^{2}"]])+") \\div ("+fmtD(d)+")");dparts.push("("+u4expr([[B,"x"]])+") \\div ("+fmtD(d)+")");dparts.push("("+fmtD(C)+") \\div ("+fmtD(d)+")");
     var sol2="Divise chaque terme par \\("+fmtD(d)+"\\): \\[ \\begin{aligned} ("+u4p(A,B,C)+") \\div ("+fmtD(d)+") &= "+dparts.join(" + ")+" \\\\ &= "+u4p(q1,q2,q3)+" \\end{aligned} \\] Le quotient est donc <b>"+corr2+"</b>.";
-    return mcq("Divise : \\(("+u4p(A,B,C)+") \\div ("+fmtD(d)+")\\)",{t:corr2,fb:"Exact : chaque terme est divisé par le monôme."},ds2,sol2,{mode:"div-const",d:d,q1:q1,q2:q2,q3:q3,cr:2});
+    return mcq("Divise : \\(("+u4p(A,B,C)+") \\div ("+fmtD(d)+")\\)",{t:corr2,fb:"Exact : chaque terme est divisé par le monôme."},ds2,sol2,{mode:"div-const",shape:"div-const",d:d,q1:q1,q2:q2,q3:q3,cr:2});
   }
-  return mcq("Divise : \\((6x+9) \\div 3\\)",{t:u4m(0,2,3),fb:"Exact : chaque terme est divisé par le monôme."},[{t:u4m(0,2,9),fb:"La constante n'a pas été divisée."},{t:u4m(0,3,6),fb:"Cela soustrait le diviseur de chaque coefficient."},{t:u4m(0,2,-3),fb:"Le quotient de la constante a le mauvais signe."}],"La division de chaque terme donne <b>"+u4m(0,2,3)+"</b>.",{mode:"div-const",cr:2});
+  return mcq("Divise : \\((6x+9) \\div 3\\)",{t:u4m(0,2,3),fb:"Exact : chaque terme est divisé par le monôme."},[{t:u4m(0,2,9),fb:"La constante n'a pas été divisée."},{t:u4m(0,3,6),fb:"Cela soustrait le diviseur de chaque coefficient."},{t:u4m(0,2,-3),fb:"Le quotient de la constante a le mauvais signe."}],"La division de chaque terme donne <b>"+u4m(0,2,3)+"</b>.",{mode:"div-const",shape:"div-const",cr:2});
 }, ["Chaque terme du polynôme est divisé par le monôme, un terme à la fois.", "Divise d'abord le premier terme, puis divise chaque terme restant par le même monôme."]);
 
 E("u4-mult-div-mixed", 4, ["8.12"], 1, "gen", function(){
@@ -237,7 +237,7 @@ E("u4-mult-div-mixed", 4, ["8.12"], 1, "gen", function(){
       var ds=[{t:u4m(0,k*b,c),fb:"La constante n'a pas été multipliée ; le monôme multiplie chaque terme."},{t:u4m(0,b,k*c),fb:"Le terme en x n'a pas été multiplié ; le monôme multiplie chaque terme."},{t:u4m(0,k*b,-k*c),fb:"Le produit de la constante a le mauvais signe."}];
       if(!u4ok(corr,ds))continue;
       var sol="Multiplie chaque terme par \\("+fmtD(k)+"\\): le produit est <b>"+corr+"</b>.";
-      return mcq("Multiplie : \\("+fmtD(k)+"("+u4p(0,b,c)+")\\)",{t:corr,fb:"Exact : le monôme multiplie chaque terme."},ds,sol,{mode:"multiply",k:k,b:b,c:c,cr:2});
+      return mcq("Multiplie : \\("+fmtD(k)+"("+u4p(0,b,c)+")\\)",{t:corr,fb:"Exact : le monôme multiplie chaque terme."},ds,sol,{mode:"multiply",shape:"multiply",k:k,b:b,c:c,cr:2});
     }else{
       var d=pick([-4,-3,-2,2,3,4,5]);
       var q2=u4nz(-6,6),q3=u4nz(-6,6);
@@ -245,10 +245,10 @@ E("u4-mult-div-mixed", 4, ["8.12"], 1, "gen", function(){
       var ds2=[{t:u4m(0,q2,d*q3),fb:"La constante n'a pas été divisée ; chaque terme est divisé."},{t:u4m(0,d*q2-d,q3),fb:"Une partie soustrait le diviseur ; chaque terme est divisé à la place."},{t:u4m(0,-q2,q3),fb:"Le premier terme du quotient a le mauvais signe."}];
       if(!u4ok(corr2,ds2))continue;
       var sol2="Divise chaque terme par \\("+fmtD(d)+"\\): le quotient est <b>"+corr2+"</b>.";
-      return mcq("Divise : \\(("+u4p(0,d*q2,d*q3)+") \\div ("+fmtD(d)+")\\)",{t:corr2,fb:"Exact : chaque terme est divisé par le monôme."},ds2,sol2,{mode:"divide",d:d,q2:q2,q3:q3,cr:2});
+      return mcq("Divise : \\(("+u4p(0,d*q2,d*q3)+") \\div ("+fmtD(d)+")\\)",{t:corr2,fb:"Exact : chaque terme est divisé par le monôme."},ds2,sol2,{mode:"divide",shape:"divide",d:d,q2:q2,q3:q3,cr:2});
     }
   }
-  return mcq("Multiplie : \\(2(3x+4)\\)",{t:u4m(0,6,8),fb:"Exact : le monôme multiplie chaque terme."},[{t:u4m(0,6,4),fb:"La constante n'a pas été multipliée."},{t:u4m(0,3,8),fb:"Le terme en x n'a pas été multiplié."},{t:u4m(0,6,-8),fb:"Le produit de la constante a le mauvais signe."}],"La multiplication de chaque terme donne <b>"+u4m(0,6,8)+"</b>.",{mode:"multiply",cr:2});
+  return mcq("Multiplie : \\(2(3x+4)\\)",{t:u4m(0,6,8),fb:"Exact : le monôme multiplie chaque terme."},[{t:u4m(0,6,4),fb:"La constante n'a pas été multipliée."},{t:u4m(0,3,8),fb:"Le terme en x n'a pas été multiplié."},{t:u4m(0,6,-8),fb:"Le produit de la constante a le mauvais signe."}],"La multiplication de chaque terme donne <b>"+u4m(0,6,8)+"</b>.",{mode:"multiply",shape:"multiply",cr:2});
 }, ["Décide d'abord si le monôme multiplie ou divise, puis applique-le à chaque terme.", "Applique d'abord l'opération au premier terme, puis à chaque terme restant."]);
 
 E("u4-error-step", 4, ["8.13"], 2, "gen", function(){
@@ -314,9 +314,9 @@ E("u4-tiles-addsub", 4, ["8.6","8.7"], 1, "gen", function(){
     if(!u4ok(corr,ds))continue;
     var prompt=sub?("Un modèle de tuiles montre "+u4tiles(a1,b1,c1)+". On enlève ensuite les tuiles de "+u4m(a2,b2,c2)+". Quelle expression montre le résultat ?"):("Un modèle de tuiles montre "+u4tiles(a1,b1,c1)+". On ajoute un deuxième groupe de tuiles, "+u4tiles(a2,b2,c2)+". Quelle expression montre le résultat ?");
     var sol=(sub?"Enlever des tuiles soustrait chaque nombre : ":"Combiner les groupes additionne chaque nombre : ")+"le résultat est <b>"+corr+"</b>.";
-    return mcq(prompt,{t:corr,fb:sub?"Exact : chaque nombre de tuiles est soustrait.":"Exact : chaque nombre de tuiles est additionné."},ds,sol,{mode:sub?"tiles-sub":"tiles-add",a1:a1,b1:b1,c1:c1,a2:a2,b2:b2,c2:c2});
+    return mcq(prompt,{t:corr,fb:sub?"Exact : chaque nombre de tuiles est soustrait.":"Exact : chaque nombre de tuiles est additionné."},ds,sol,{mode:sub?"tiles-sub":"tiles-add",shape:(sub?"tiles-sub":"tiles-add"),a1:a1,b1:b1,c1:c1,a2:a2,b2:b2,c2:c2});
   }
-  return mcq("Un modèle de tuiles montre 3 tuiles positives de x, 2 tuiles positives d'unité. On ajoute un deuxième groupe, 1 tuile positive de x et 1 tuile positive d'unité. Quelle expression montre le résultat ?",{t:u4m(0,4,3),fb:"Exact : chaque nombre de tuiles est additionné."},[{t:u4m(0,2,1),fb:"Cela soustrait le deuxième groupe."},{t:u4m(0,4,1),fb:"Les tuiles d'unité ont été soustraites au lieu d'être additionnées."},{t:u4m(0,2,3),fb:"Les tuiles de x ont été soustraites au lieu d'être additionnées."}],"L'addition des nombres donne <b>"+u4m(0,4,3)+"</b>.",{mode:"tiles-add"});
+  return mcq("Un modèle de tuiles montre 3 tuiles positives de x, 2 tuiles positives d'unité. On ajoute un deuxième groupe, 1 tuile positive de x et 1 tuile positive d'unité. Quelle expression montre le résultat ?",{t:u4m(0,4,3),fb:"Exact : chaque nombre de tuiles est additionné."},[{t:u4m(0,2,1),fb:"Cela soustrait le deuxième groupe."},{t:u4m(0,4,1),fb:"Les tuiles d'unité ont été soustraites au lieu d'être additionnées."},{t:u4m(0,2,3),fb:"Les tuiles de x ont été soustraites au lieu d'être additionnées."}],"L'addition des nombres donne <b>"+u4m(0,4,3)+"</b>.",{mode:"tiles-add",shape:"tiles-add"});
 }, ["Travaille une sorte de tuile à la fois : combine ou enlève d'abord ces nombres.", "Traite d'abord les tuiles de x carré, en additionnant les nombres si les groupes se combinent et en soustrayant si on enlève des tuiles."]);
 
 E("u4-equiv-var", 4, ["8.5"], 2, "var", varset([
@@ -376,7 +376,7 @@ E("u4-area-monomial", 4, ["8.12"], 1, "gen", function(){
         var ds=[{t:u4m(0,b+c,0),fb:"Multiplier par x augmente chaque puissance ; les termes restent séparés."},{t:u4m(b,0,0),fb:"Cela utilise seulement le premier terme ; la longueur multiplie chaque terme de la largeur."},{t:u4m(-b,c,0),fb:"Le premier produit a le mauvais signe."}];
         if(!u4ok(corr,ds))continue;
         var sol="L'aire est la longueur fois la largeur : \\[ \\begin{aligned} A &= x("+u4p(0,b,c)+") \\\\ &= "+u4p(b,c,0)+" \\end{aligned} \\] L'aire est donc <b>"+corr+"</b>.";
-        return mcq("Un rectangle a une longueur de \\(x\\) et une largeur de "+u4m(0,b,c)+". Quelle expression donne son aire ?",{t:corr,fb:"Exact : la longueur multiplie chaque terme de la largeur."},ds,sol,{mode:"area-mult-x",cr:2});
+        return mcq("Un rectangle a une longueur de \\(x\\) et une largeur de "+u4m(0,b,c)+". Quelle expression donne son aire ?",{t:corr,fb:"Exact : la longueur multiplie chaque terme de la largeur."},ds,sol,{mode:"area-mult-x",shape:"area-mult-x",cr:2});
       }
       var k=pick([2,3,4]);
       var b2=u4nz(-6,6),c2=u4nz(-7,7);
@@ -384,7 +384,7 @@ E("u4-area-monomial", 4, ["8.12"], 1, "gen", function(){
       var ds2=[{t:u4m(0,k*b2,c2),fb:"Le deuxième terme de la largeur n'a pas été multiplié ; la longueur multiplie chaque terme."},{t:u4m(0,b2+k,c2+k),fb:"Cela additionne la longueur à chaque terme ; l'aire multiplie."},{t:u4m(0,k*b2,-k*c2),fb:"Le deuxième produit a le mauvais signe."}];
       if(!u4ok(corr2,ds2))continue;
       var sol2="L'aire est la longueur fois la largeur : \\[ \\begin{aligned} A &= "+fmtD(k)+"("+u4p(0,b2,c2)+") \\\\ &= "+u4p(0,k*b2,k*c2)+" \\end{aligned} \\] L'aire est donc <b>"+corr2+"</b>.";
-      return mcq("Un rectangle a une longueur de \\("+fmtD(k)+"\\) et une largeur de "+u4m(0,b2,c2)+". Quelle expression donne son aire ?",{t:corr2,fb:"Exact : la longueur multiplie chaque terme de la largeur."},ds2,sol2,{mode:"area-mult-const",k:k,cr:2});
+      return mcq("Un rectangle a une longueur de \\("+fmtD(k)+"\\) et une largeur de "+u4m(0,b2,c2)+". Quelle expression donne son aire ?",{t:corr2,fb:"Exact : la longueur multiplie chaque terme de la largeur."},ds2,sol2,{mode:"area-mult-const",shape:"area-mult-const",k:k,cr:2});
     }else{
       var d=pick([2,3,4,5]);
       var q2=u4nz(-6,6),q3=u4nz(-6,6);
@@ -392,10 +392,10 @@ E("u4-area-monomial", 4, ["8.12"], 1, "gen", function(){
       var ds3=[{t:u4m(0,q2,d*q3),fb:"Le deuxième terme n'a pas été divisé ; chaque terme de l'aire est divisé."},{t:u4m(0,d*q2-d,q3),fb:"Une partie soustrait la longueur du côté ; pour trouver un côté, on divise."},{t:u4m(0,-q2,q3),fb:"Le premier terme du côté a le mauvais signe."}];
       if(!u4ok(corr3,ds3))continue;
       var sol3="Divise l'aire par le côté connu : \\[ \\begin{aligned} \\text{autre côté} &= ("+u4p(0,d*q2,d*q3)+") \\div ("+fmtD(d)+") \\\\ &= "+u4p(0,q2,q3)+" \\end{aligned} \\] L'autre côté est donc <b>"+corr3+"</b>.";
-      return mcq("Un rectangle a une aire de "+u4m(0,d*q2,d*q3)+" et un côté de longueur \\("+fmtD(d)+"\\) . Quelle expression donne l'autre côté ?",{t:corr3,fb:"Exact : l'aire divisée par le côté connu donne l'autre côté."},ds3,sol3,{mode:"area-div",d:d,cr:2});
+      return mcq("Un rectangle a une aire de "+u4m(0,d*q2,d*q3)+" et un côté de longueur \\("+fmtD(d)+"\\) . Quelle expression donne l'autre côté ?",{t:corr3,fb:"Exact : l'aire divisée par le côté connu donne l'autre côté."},ds3,sol3,{mode:"area-div",shape:"area-div",d:d,cr:2});
     }
   }
-  return mcq("Un rectangle a une longueur de \\(3\\) et une largeur de "+u4m(0,2,5)+". Quelle expression donne son aire ?",{t:u4m(0,6,15),fb:"Exact : la longueur multiplie chaque terme de la largeur."},[{t:u4m(0,6,5),fb:"Le deuxième terme de la largeur n'a pas été multiplié."},{t:u4m(0,5,8),fb:"Cela additionne la longueur à chaque terme ; l'aire multiplie."},{t:u4m(0,6,-15),fb:"Le deuxième produit a le mauvais signe."}],"La longueur fois la largeur donne <b>"+u4m(0,6,15)+"</b>.",{mode:"area-mult-const",cr:2});
+  return mcq("Un rectangle a une longueur de \\(3\\) et une largeur de "+u4m(0,2,5)+". Quelle expression donne son aire ?",{t:u4m(0,6,15),fb:"Exact : la longueur multiplie chaque terme de la largeur."},[{t:u4m(0,6,5),fb:"Le deuxième terme de la largeur n'a pas été multiplié."},{t:u4m(0,5,8),fb:"Cela additionne la longueur à chaque terme ; l'aire multiplie."},{t:u4m(0,6,-15),fb:"Le deuxième produit a le mauvais signe."}],"La longueur fois la largeur donne <b>"+u4m(0,6,15)+"</b>.",{mode:"area-mult-const",shape:"area-mult-const",cr:2});
 }, ["L'aire d'un rectangle est la longueur fois la largeur ; un côté manquant est l'aire divisée par le côté connu.", "Multiplie ou divise d'abord le premier terme, puis fais la même chose à chaque terme restant."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. The equivalence variant is 8.10's named performance; the error variants never ask for the error to be identified, only for the correct simplification, so as delivered each is one taught simplification (error-framing principle).

@@ -515,7 +515,7 @@ E("u7-similar-two-step-num", 7, ["10.15"], 2, "gen", function () {
     var ans = Math.round(P * k * 100) / 100;
     var prompt = "Deux rectangles sont semblables. Dans le plus petit rectangle, un côté mesure " + fmtD(so) + " cm et le périmètre est de " + fmtD(P) + " cm. Le côté correspondant dans le plus grand rectangle mesure " + fmtD(si) + " cm. Quel est le périmètre du plus grand rectangle, en centimètres ?";
     var sol = "Trouve d'abord le facteur d'échelle à partir des côtés correspondants, puis applique-le au périmètre : \\[ \\begin{aligned} \\text{facteur d'échelle} &= " + fmtD(si) + " \\div " + fmtD(so) + " = " + fmtD(k) + " \\\\ \\text{grand périmètre} &= " + fmtD(P) + " \\times " + fmtD(k) + " \\\\ &= " + fmtD(ans) + " \\end{aligned} \\] Donc le périmètre du plus grand rectangle est <b>" + fmtD(ans) + " cm</b>.";
-    var q = numq(prompt, ans, 0.01, sol, { mode: "perimeter-scale", so: so, si: si, P: P });
+    var q = numq(prompt, ans, 0.01, sol, { mode: "perimeter-scale",shape:"perimeter-scale", so: so, si: si, P: P });
     q.figure = solRectPair({ w1: so, h1: P / 2 - so, wLab1: fmtD(so) + " cm", hLab1: fmtD(P / 2 - so) + " cm", cap1: "Plus petit", w2: si, h2: (P / 2 - so) * k, wLab2: fmtD(si) + " cm", hLab2: fmtD((P / 2 - so) * k) + " cm", cap2: "Plus grand", aria: "Deux rectangles semblables avec des côtés étiquetés" });
     return q;
   }
@@ -526,7 +526,7 @@ E("u7-similar-two-step-num", 7, ["10.15"], 2, "gen", function () {
     var ans2 = Math.round(2 * (W + H) * 100) / 100;
     var prompt2 = "Un rectangle mesure " + fmtD(w) + " cm sur " + fmtD(h) + " cm. Un rectangle semblable a une largeur de " + fmtD(W) + " cm. Quel est le périmètre du rectangle semblable, en centimètres ?";
     var sol2 = "Trouve le facteur d'échelle, puis la nouvelle hauteur, puis le périmètre : \\[ \\begin{aligned} \\text{facteur d'échelle} &= " + fmtD(W) + " \\div " + fmtD(w) + " = " + fmtD(k2) + " \\\\ \\text{nouvelle hauteur} &= " + fmtD(h) + " \\times " + fmtD(k2) + " = " + fmtD(H) + " \\\\ \\text{périmètre} &= 2 \\times (" + fmtD(W) + " + " + fmtD(H) + ") \\\\ &= " + fmtD(ans2) + " \\end{aligned} \\] Donc le périmètre est <b>" + fmtD(ans2) + " cm</b>.";
-    var q = numq(prompt2, ans2, 0.01, sol2, { mode: "rect-perimeter", w: w, h: h, k: k2 });
+    var q = numq(prompt2, ans2, 0.01, sol2, { mode: "rect-perimeter",shape:"rect-perimeter", w: w, h: h, k: k2 });
     q.figure = solRectPair({ w1: w, h1: h, wLab1: fmtD(w) + " cm", hLab1: fmtD(h) + " cm", cap1: "Figure d'origine", w2: W, h2: H, wLab2: fmtD(W) + " cm", hLab2: "?", cap2: "Semblable", aria: "Un rectangle et un rectangle semblable avec des côtés étiquetés" });
     return q;
   }
@@ -534,7 +534,7 @@ E("u7-similar-two-step-num", 7, ["10.15"], 2, "gen", function () {
   var sB = sA * kA, ans3 = Math.round(sB * kB * 100) / 100;
   var prompt3 = "Les figures A, B et C sont toutes semblables. Un côté de la figure A mesure " + fmtD(sA) + " cm, et le côté correspondant de la figure B mesure " + fmtD(sB) + " cm. La figure C est tracée à partir de la figure B avec un facteur d'échelle de " + fmtD(kB) + ". Quelle est la longueur, en centimètres, du côté de la figure C qui correspond au côté de " + fmtD(sA) + " cm de la figure A ?";
   var sol3 = "Passe d'abord par la figure B, puis applique le deuxième facteur d'échelle : \\[ \\begin{aligned} \\text{côté dans B} &= " + fmtD(sB) + " \\\\ \\text{côté dans C} &= " + fmtD(sB) + " \\times " + fmtD(kB) + " \\\\ &= " + fmtD(ans3) + " \\end{aligned} \\] Donc le côté correspondant de la figure C mesure <b>" + fmtD(ans3) + " cm</b>.";
-  var q = numq(prompt3, ans3, 0.01, sol3, { mode: "chain-scale", sA: sA, sB: sB, kB: kB });
+  var q = numq(prompt3, ans3, 0.01, sol3, { mode: "chain-scale",shape:"chain-scale", sA: sA, sB: sB, kB: kB });
     q.figure = solBarsFig([{ name: "Figure A", len: sA, lab: fmtD(sA) + " cm" }, { name: "Figure B", len: sB, lab: fmtD(sB) + " cm" }, { name: "Figure C", len: ans3, lab: "?" }], "Côtés correspondants de trois figures semblables en barres");
     return q;
 }, ["Divise le problème en étapes : trouve d'abord un facteur d'échelle, puis utilise-le.", "Utilise la paire de longueurs correspondantes qu'on te donne pour obtenir le facteur d'échelle avant de chercher autre chose."]);
@@ -550,7 +550,7 @@ E("u7-indirect-measure-num", 7, ["10.19"], 2, "gen", function () {
     var sTree = Math.round(ss * mult * 10) / 10, ans = Math.round(hs * mult * 100) / 100;
     var prompt = "Un bâton de " + fmtD(hs) + " m projette une ombre de " + fmtD(ss) + " m. Au même moment, un arbre projette une ombre de " + fmtD(sTree) + " m. Les triangles de l'arbre et du bâton sont semblables. Quelle est la hauteur de l'arbre, en mètres ?";
     var sol = "L'ombre de l'arbre est un multiple de l'ombre du bâton : \\[ \\begin{aligned} " + fmtD(sTree) + " \\div " + fmtD(ss) + " &= " + fmtD(mult) + " \\\\ \\text{hauteur de l'arbre} &= " + fmtD(hs) + " \\times " + fmtD(mult) + " \\\\ &= " + fmtD(ans) + " \\end{aligned} \\] Donc l'arbre mesure <b>" + fmtD(ans) + " m</b> de hauteur.";
-    var q = numq(prompt, ans, 0.01, sol, { mode: "tree-shadow", hs: hs, ss: ss, mult: mult });
+    var q = numq(prompt, ans, 0.01, sol, { mode: "tree-shadow",shape:"shadow triangles", hs: hs, ss: ss, mult: mult });
     q.figure = solShadowFig([{ name: "Bâton", h: hs, s: ss, hLab: fmtD(hs) + " m", sLab: fmtD(ss) + " m" }, { name: "Arbre", h: ans, s: sTree, hLab: "?", sLab: fmtD(sTree) + " m" }], "Un bâton et un arbre avec leurs ombres");
     return q;
   }
@@ -560,7 +560,7 @@ E("u7-indirect-measure-num", 7, ["10.19"], 2, "gen", function () {
     var sB = Math.round(sp * mult2 * 10) / 10, ans2 = Math.round(hp * mult2 * 100) / 100;
     var prompt2 = "Pour mesurer un bâtiment, une élève de " + fmtD(hp) + " m se place de façon que son ombre mesure " + fmtD(sp) + " m. L'ombre du bâtiment au même moment mesure " + fmtD(sB) + " m. À l'aide de triangles semblables, quelle est la hauteur du bâtiment, en mètres ?";
     var sol2 = "Compare d'abord les ombres, puis multiplie la hauteur par le même facteur : \\[ \\begin{aligned} " + fmtD(sB) + " \\div " + fmtD(sp) + " &= " + fmtD(mult2) + " \\\\ \\text{hauteur du bâtiment} &= " + fmtD(hp) + " \\times " + fmtD(mult2) + " \\\\ &= " + fmtD(ans2) + " \\end{aligned} \\] Donc le bâtiment mesure <b>" + fmtD(ans2) + " m</b> de hauteur.";
-    var q = numq(prompt2, ans2, 0.01, sol2, { mode: "building-shadow", hp: hp, sp: sp, mult: mult2 });
+    var q = numq(prompt2, ans2, 0.01, sol2, { mode: "building-shadow",shape:"shadow triangles", hp: hp, sp: sp, mult: mult2 });
     q.figure = solShadowFig([{ name: "Élève", h: hp, s: sp, hLab: fmtD(hp) + " m", sLab: fmtD(sp) + " m" }, { name: "Bâtiment", h: ans2, s: sB, hLab: "?", sLab: fmtD(sB) + " m" }], "Un élève et un bâtiment avec leurs ombres");
     return q;
   }
@@ -568,7 +568,7 @@ E("u7-indirect-measure-num", 7, ["10.19"], 2, "gen", function () {
   var ans3 = Math.round(d * per * 100) / 100;
   var prompt3 = "Sur un diagramme à l'échelle d'un étang, la distance à travers l'étang mesure " + fmtD(d) + " cm. L'échelle du diagramme est : 1 cm représente " + fmtD(per) + " m. Quelle est la distance réelle à travers l'étang, en mètres ?";
   var sol3 = "Multiplie la distance du diagramme par la longueur réelle que représente chaque centimètre : \\[ \\begin{aligned} \\text{distance réelle} &= " + fmtD(d) + " \\times " + fmtD(per) + " \\\\ &= " + fmtD(ans3) + " \\end{aligned} \\] Donc la distance réelle à travers l'étang est <b>" + fmtD(ans3) + " m</b>.";
-  var q = numq(prompt3, ans3, 0.01, sol3, { mode: "pond-scale", d: d, per: per });
+  var q = numq(prompt3, ans3, 0.01, sol3, { mode: "pond-scale",shape:"scale diagram", d: d, per: per });
     var figB = '<ellipse cx="170" cy="98" rx="118" ry="52" fill="#ffffff" stroke="' + FIG_INK + '" stroke-width="2"/>';
     figB += figLine(52,98,288,98,{dash:true,w:1.6});
     figB += solT(170, 72, fmtD(d) + " cm", 12, false);
@@ -638,14 +638,14 @@ E("u7-complete-half", 7, ["10.9"], 1, "gen", function () {
         { t: u7Coord(cand[1]), fb: "C'est P lui-même; l'image miroir doit être de l'autre côté de la droite." },
         { t: u7Coord(cand[2]), fb: "La distance à la droite est bonne, mais le point est déplacé d'une unité le long de la droite." },
         { t: u7Coord(cand[3]), fb: vert ? "Cela déplace P latéralement à travers la droite, mais pas de la bonne distance." : "Cela déplace P à travers la droite, mais pas de la bonne distance." }
-      ], sol, { mode: vert ? "complete-vert" : "complete-horiz", P: P.join(","), Pp: Pp.join(","), m: m });
+      ], sol, { mode: vert ? "complete-vert" : "complete-horiz",shape:(vert ? "complete-vert" : "complete-horiz"), P: P.join(","), Pp: Pp.join(","), m: m });
     q.figure = grid;
     return q;
   }
   var qf = mcq("Le diagramme montre la moitié d'une forme sur une grille, avec un axe de symétrie en tirets. Le sommet P est à (-2, 1). Quel point est l'image miroir de P qui complète la forme ?",
     { t: "(2, 1)", fb: "Exact." },
     [{ t: "(-2, 1)", fb: "C'est P lui-même." }, { t: "(2, 2)", fb: "Le point est déplacé d'une unité le long de la droite." }, { t: "(1, -2)", fb: "Cela échange les coordonnées." }],
-    "P est à 2 unités à gauche de l'axe des ordonnées, donc son image miroir est à 2 unités à droite, à la même hauteur : <b>(2, 1)</b>.", { mode: "complete-vert", P: "-2,1", Pp: "2,1", m: 0 });
+    "P est à 2 unités à gauche de l'axe des ordonnées, donc son image miroir est à 2 unités à droite, à la même hauteur : <b>(2, 1)</b>.", { mode: "complete-vert",shape:"complete-vert", P: "-2,1", Pp: "2,1", m: 0 });
   qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, lines: [{ a: [0, -6], b: [0, 6], dash: true, w: 2 }], shapes: [{ pts: [[0, 3], [-1, 2], [-2, 1], [0, -1]], fill: FIG_SHADE }], marks: [{ p: [-2, 1], label: "P", dx: -12, dy: 0 }], aria: "La moitié d'une forme sur une grille avec un axe de symétrie en tirets" });
   return qf;
 }, ["Compte la distance entre P et la droite en tirets; le point miroir est à la même distance de l'autre côté.", "Le point miroir garde la coordonnée le long de la droite et inverse la distance à travers elle."]);
@@ -760,14 +760,14 @@ E("u7-rotate-vertex", 7, ["10.10"], 2, "gen", function () {
         { t: u7Coord(wrong), fb: "Cela tourne le déplacement dans l'autre sens; vérifie la direction donnée." },
         { t: u7Coord(aboutOrigin), fb: "Cela fait une rotation autour de l'origine; cette rotation se fait autour du sommet " + names[pivotIdx] + "." },
         { t: u7Coord(P), fb: "C'est le point de départ du sommet " + names[askIdx] + "; seul le pivot reste en place." }
-      ], sol, { mode: cw ? "rot-cw" : "rot-ccw", V: V.join(","), P: P.join(","), img: img.join(",") });
+      ], sol, { mode: cw ? "rot-cw" : "rot-ccw",shape:(cw ? "rot-cw" : "rot-ccw"), V: V.join(","), P: P.join(","), img: img.join(",") });
     q.figure = grid;
     return q;
   }
   var qf = mcq("Le triangle ABC a pour sommets A(0, 0), B(3, 0) et C(0, 2). Le triangle subit une rotation de 90° dans le sens horaire autour du sommet A. Quelles sont les coordonnées de l'image du sommet B ?",
     { t: "(0, -3)", fb: "Exact." },
     [{ t: "(0, 3)", fb: "Cela tourne le déplacement dans l'autre sens." }, { t: "(3, 0)", fb: "C'est le point de départ de B." }, { t: "(-3, 0)", fb: "C'est un demi-tour, pas un quart de tour." }],
-    "Le déplacement de A à B est (3, 0); une rotation de 90° dans le sens horaire le transforme en (0, -3), donc l'image de B est <b>(0, -3)</b>.", { mode: "rot-cw", V: "0,0", P: "3,0", img: "0,-3" });
+    "Le déplacement de A à B est (3, 0); une rotation de 90° dans le sens horaire le transforme en (0, -3), donc l'image de B est <b>(0, -3)</b>.", { mode: "rot-cw",shape:"rot-cw", V: "0,0", P: "3,0", img: "0,-3" });
   qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[0, 0], [3, 0], [0, 2]], fill: FIG_SHADE }], marks: [{ p: [0, 0], label: "A", dx: -11, dy: -11 }, { p: [3, 0], label: "B", dx: 11, dy: -11 }, { p: [0, 2], label: "C", dx: -11, dy: -11 }], aria: "Un triangle sur une grille" });
   return qf;
 }, ["Le sommet pivot reste fixe; chaque autre sommet tourne autour de lui.", "Trouve le déplacement du pivot au sommet nommé, tourne ce déplacement de 90 degrés, puis ajoute-le au pivot."]);
@@ -1046,14 +1046,14 @@ E("u7-complete-transformation", 7, ["10.12"], 2, "gen", function () {
         { t: d1, fb: "La partie symétrie est bonne, mais ce point utilise la mauvaise règle pour B." },
         { t: d2, fb: "Le point pour B est bon, mais l'ensemble n'a pas cette symétrie." },
         { t: d3, fb: "Les deux parties sont fausses : le point utilise la mauvaise règle, et la symétrie ne correspond pas." }
-      ], sol, { mode: "complete-" + mode, A: A.join(","), B: B.join(","), Bp: Bp.join(",") });
+      ], sol, { mode: "complete-" + mode,shape:("complete-" + mode), A: A.join(","), B: B.join(","), Bp: Bp.join(",") });
     q.figure = grid;
     return q;
   }
   var qf = mcq("Le triangle ABC a pour sommets A(1, 1), B(4, 2) et C(2, 4). Il est reflété par rapport à l'axe des ordonnées. L'image de A est A' à (-1, 1), comme montré. Quel énoncé complète correctement la transformation et décrit la symétrie de l'ensemble ?",
     { t: "B' est à (-4, 2), et l'ensemble a une symétrie linéaire par rapport à l'axe des ordonnées.", fb: "Exact." },
     [{ t: "B' est à (4, -2), et l'ensemble a une symétrie linéaire par rapport à l'axe des ordonnées.", fb: "Ce point utilise la mauvaise règle pour B." }, { t: "B' est à (-4, 2), et l'ensemble a une symétrie de rotation d'ordre 2 autour de l'origine.", fb: "Le point est bon, mais la symétrie est fausse." }, { t: "B' est à (4, -2), et l'ensemble a une symétrie de rotation d'ordre 2 autour de l'origine.", fb: "Les deux parties sont fausses." }],
-    "La règle est \\((x, y) \\to (-x, y)\\), donc B aboutit à (-4, 2), et la paire se plie le long de l'axe des ordonnées.", { mode: "complete-reflY", A: "1,1", B: "4,2", Bp: "-4,2" });
+    "La règle est \\((x, y) \\to (-x, y)\\), donc B aboutit à (-4, 2), et la paire se plie le long de l'axe des ordonnées.", { mode: "complete-reflY",shape:"complete-reflY", A: "1,1", B: "4,2", Bp: "-4,2" });
   qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[1, 1], [4, 2], [2, 4]], fill: FIG_SHADE }], marks: [{ p: [1, 1], label: "A", dx: 11, dy: -11 }, { p: [4, 2], label: "B", dx: 11, dy: -11 }, { p: [2, 4], label: "C", dx: 11, dy: -11 }, { p: [-1, 1], label: "A'", dx: -13, dy: -11 }], aria: "Un triangle et un sommet image sur une grille" });
   return qf;
 }, ["Applique au sommet nommé la même règle que montre le sommet image donné.", "Trouve d'abord où B aboutit avec la règle, puis nomme la symétrie de la forme et de l'image ensemble."]);
@@ -1473,14 +1473,14 @@ E("u7-complete-pair", 7, ["10.9"], 2, "gen", function () {
         { t: swapT, fb: "Ce sont les deux bons points, mais ils sont attribués aux mauvais sommets; P' va avec P." },
         { t: shiftT, fb: "P' est décalé d'une unité le long de la droite; sa distance à travers la droite est bonne, mais sa hauteur doit correspondre à P." },
         { t: axisT, fb: m === 0 ? "Q' est décalé d'une unité le long de la droite; sa distance à travers la droite est bonne, mais sa position doit correspondre à Q." : "P' y est reflété par rapport à l'axe au lieu de la droite en tirets; utilise la position de la droite en tirets." }
-      ], sol, { mode: vert ? "complete-pair-vert" : "complete-pair-horiz", P: P.join(","), Q: Q.join(","), Pp: Pp.join(","), Qp: Qp.join(","), m: m });
+      ], sol, { mode: vert ? "complete-pair-vert" : "complete-pair-horiz",shape:(vert ? "complete-pair-vert" : "complete-pair-horiz"), P: P.join(","), Q: Q.join(","), Pp: Pp.join(","), Qp: Qp.join(","), m: m });
     q.figure = grid;
     return q;
   }
   var qf = mcq("Le diagramme montre la moitié d'une forme sur une grille, avec un axe de symétrie en tirets. Les sommets P et Q de la moitié sont marqués. Quel énoncé donne les images miroirs P' et Q' qui complètent la forme ?",
     { t: "P' est à (2, 1) et Q' est à (3, -2).", fb: "Exact." },
     [{ t: "P' est à (3, -2) et Q' est à (2, 1).", fb: "Les points sont attribués aux mauvais sommets." }, { t: "P' est à (2, 2) et Q' est à (3, -2).", fb: "P' est décalé d'une unité le long de la droite." }, { t: "P' est à (2, 1) et Q' est à (3, -1).", fb: "Q' est décalé d'une unité le long de la droite." }],
-    "P est à 2 unités à gauche de l'axe des ordonnées, donc P' est (2, 1); Q est à 3 unités à gauche, donc Q' est (3, -2). Les images miroirs sont donc : <b>P' est à (2, 1) et Q' est à (3, -2).</b>", { mode: "complete-pair-vert", P: "-2,1", Q: "-3,-2", Pp: "2,1", Qp: "3,-2", m: 0 });
+    "P est à 2 unités à gauche de l'axe des ordonnées, donc P' est (2, 1); Q est à 3 unités à gauche, donc Q' est (3, -2). Les images miroirs sont donc : <b>P' est à (2, 1) et Q' est à (3, -2).</b>", { mode: "complete-pair-vert",shape:"complete-pair-vert", P: "-2,1", Q: "-3,-2", Pp: "2,1", Qp: "3,-2", m: 0 });
   qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, lines: [{ a: [0, -6], b: [0, 6], dash: true, w: 2 }], shapes: [{ pts: [[0, 3], [-2, 1], [-3, -2], [0, -4]], fill: FIG_SHADE }], marks: [{ p: [-2, 1], label: "P", dx: -12, dy: 0 }, { p: [-3, -2], label: "Q", dx: -12, dy: 0 }], aria: "La moitié d'une forme sur une grille avec un axe de symétrie en tirets" });
   return qf;
 }, ["Compte la distance de chaque sommet marqué à la droite en tirets; chaque point miroir est à la même distance de l'autre côté.", "Reflète les deux sommets un à la fois, en gardant la position de chacun le long de la droite."]);
@@ -1546,14 +1546,14 @@ E("u7-rotate-pair", 7, ["10.10"], 2, "gen", function () {
         { t: dBoth, fb: "Les deux sommets y sont tournés dans le mauvais sens; un tour " + dirW + " échange le pas horizontal et le pas vertical et inverse un signe." },
         { t: dMix1, fb: NAMES[iX] + "' est correct, mais " + NAMES[iY] + "' est tourné dans le mauvais sens; utilise le même sens de tour pour les deux." },
         { t: dMix2, fb: NAMES[iY] + "' est correct, mais " + NAMES[iX] + "' est tourné dans le mauvais sens; utilise le même sens de tour pour les deux." }
-      ], sol, { mode: "rotate-pair", cw: cw, pivot: NAMES[pts.indexOf(V)], pts: pts.join(";"), imgs: imgs.join(";") });
+      ], sol, { mode: "rotate-pair", shape: cw ? "clockwise" : "counterclockwise", cw: cw, pivot: NAMES[pts.indexOf(V)], pts: pts.join(";"), imgs: imgs.join(";") });
     q.figure = grid;
     return q;
   }
   var qf = mcq("Le triangle ABC a pour sommets A(-2, 1), B(1, 1) et C(1, 3). Le triangle est tourné de 90° dans le sens horaire autour du sommet B. Quel énoncé donne les images des sommets A et C ?",
     { t: "A' est à (1, 4) et C' est à (3, 1).", fb: "Exact." },
     [{ t: "A' est à (1, -2) et C' est à (-1, 1).", fb: "Les deux sommets sont tournés dans le mauvais sens." }, { t: "A' est à (1, 4) et C' est à (-1, 1).", fb: "C' est tourné dans le mauvais sens." }, { t: "A' est à (1, -2) et C' est à (3, 1).", fb: "A' est tourné dans le mauvais sens." }],
-    "A est à 3 à gauche de B; un quart de tour dans le sens horaire autour de B envoie ce pas à 3 vers le haut, donc A' est (1, 4). C est à 2 vers le haut de B, ce qui devient 2 à droite, donc C' est (3, 1). Les images sont donc : <b>A' est à (1, 4) et C' est à (3, 1).</b>", { mode: "rotate-pair", cw: true, pivot: "B", pts: "-2,1;1,1;1,3", imgs: "1,4;1,1;3,1" });
+    "A est à 3 à gauche de B; un quart de tour dans le sens horaire autour de B envoie ce pas à 3 vers le haut, donc A' est (1, 4). C est à 2 vers le haut de B, ce qui devient 2 à droite, donc C' est (3, 1). Les images sont donc : <b>A' est à (1, 4) et C' est à (3, 1).</b>", { mode: "rotate-pair", shape: "clockwise", cw: true, pivot: "B", pts: "-2,1;1,1;1,3", imgs: "1,4;1,1;3,1" });
   qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[-2, 1], [1, 1], [1, 3]], fill: FIG_SHADE }], marks: [{ p: [-2, 1], label: "A" }, { p: [1, 1], label: "B" }, { p: [1, 3], label: "C" }], aria: "Un triangle ABC sur une grille" });
   return qf;
 }, ["Le sommet pivot reste fixe; trouve le pas de chaque autre sommet à partir du pivot et tourne ce pas d'un quart de tour.", "Un quart de tour dans le sens horaire envoie un pas (à droite a, vers le haut b) à (à droite b, vers le bas a); dans le sens antihoraire, il l'envoie à (à gauche b, vers le haut a)."]);

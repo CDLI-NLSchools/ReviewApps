@@ -99,19 +99,19 @@ E("u5-solve-two-step", 5, ["8.18"], 2, "gen", function () {
     var b = ri(-12, 12); if (b === 0) b = 5;
     var c = a * x0 + b;
     var sol = "Défais d'abord la constante, puis défais la multiplication : \\[ \\begin{aligned} " + u5lin(a, b) + " &= " + fmtD(c) + " \\\\ " + fmtD(a) + "x &= " + fmtD(c - b) + " \\\\ x &= " + fmtD(x0) + " \\end{aligned} \\] Donc la solution est <b>\\(x = " + fmtD(x0) + "\\)</b>.";
-    return numq("Résous l'équation \\(" + u5lin(a, b) + " = " + fmtD(c) + "\\). Quelle est la valeur de \\(x\\) ?", x0, 0.01, sol, { mode: "ax+b", a: a, b: b, c: c });
+    return numq("Résous l'équation \\(" + u5lin(a, b) + " = " + fmtD(c) + "\\). Quelle est la valeur de \\(x\\) ?", x0, 0.01, sol, { mode: "ax+b",shape:"ax+b", a: a, b: b, c: c });
   }
   if (form === 1) {
     var a2 = ri(2, 6), k = ri(-6, 6); if (k === 0) k = 3;
     var x1 = a2 * k, b2 = ri(-9, 9); if (b2 === 0) b2 = -4;
     var c2 = k + b2;
     var sol2 = "Défais d'abord la constante, puis défais la division : \\[ \\begin{aligned} " + FR("x", a2) + (b2 >= 0 ? "+" + fmtD(b2) : "-" + fmtD(-b2)) + " &= " + fmtD(c2) + " \\\\ " + FR("x", a2) + " &= " + fmtD(k) + " \\\\ x &= " + fmtD(x1) + " \\end{aligned} \\] Donc la solution est <b>\\(x = " + fmtD(x1) + "\\)</b>.";
-    return numq("Résous l'équation \\(" + FR("x", a2) + (b2 >= 0 ? " + " + fmtD(b2) : " - " + fmtD(-b2)) + " = " + fmtD(c2) + "\\). Quelle est la valeur de \\(x\\) ?", x1, 0.01, sol2, { mode: "x/a+b", a: a2, b: b2, c: c2 });
+    return numq("Résous l'équation \\(" + FR("x", a2) + (b2 >= 0 ? " + " + fmtD(b2) : " - " + fmtD(-b2)) + " = " + fmtD(c2) + "\\). Quelle est la valeur de \\(x\\) ?", x1, 0.01, sol2, { mode: "x/a+b",shape:"x/a+b", a: a2, b: b2, c: c2 });
   }
   var x2 = ri(-8, 8); if (x2 === 0) x2 = 5;
   var a3 = ri(3, 9), c3 = ri(2, a3 - 1), b3 = (a3 - c3) * x2;
   var sol3 = "Regroupe d'abord les termes en x d'un même côté : \\[ \\begin{aligned} " + fmtD(a3) + "x &= " + u5lin(c3, b3) + " \\\\ " + fmtD(a3 - c3) + "x &= " + fmtD(b3) + " \\\\ x &= " + fmtD(x2) + " \\end{aligned} \\] Donc la solution est <b>\\(x = " + fmtD(x2) + "\\)</b>.";
-  return numq("Résous l'équation \\(" + fmtD(a3) + "x = " + u5lin(c3, b3) + "\\). Quelle est la valeur de \\(x\\) ?", x2, 0.01, sol3, { mode: "ax=cx+b", a: a3, b: b3, c: c3 });
+  return numq("Résous l'équation \\(" + fmtD(a3) + "x = " + u5lin(c3, b3) + "\\). Quelle est la valeur de \\(x\\) ?", x2, 0.01, sol3, { mode: "ax=cx+b",shape:"ax=cx+b", a: a3, b: b3, c: c3 });
 }, ["Défais les opérations dans l'ordre inverse : occupe-toi du terme constant avant le terme lié à x.", "Isole d'abord le terme en x d'un côté, avec la même opération des deux côtés."]);
 
 // 3. L2, 8.18, CR 3: brackets and variables on both sides.
@@ -126,7 +126,7 @@ E("u5-solve-brackets-both", 5, ["8.18"], 2, "gen", function () {
       var x0 = num / den;
       if (x0 === 0 || Math.abs(x0) > 9) continue;
       var sol = "Développe les deux parenthèses, puis regroupe les termes : \\[ \\begin{aligned} " + a + "(" + u5lin(b, c) + ") &= " + d + "(" + u5lin(e, f) + ") \\\\ " + u5lin(a * b, a * c) + " &= " + u5lin(d * e, d * f) + " \\\\ " + fmtD(den) + "x &= " + fmtD(num) + " \\\\ x &= " + fmtD(x0) + " \\end{aligned} \\] Donc la solution est <b>\\(x = " + fmtD(x0) + "\\)</b>.";
-      return numq("Résous l'équation \\(" + a + "(" + u5lin(b, c) + ") = " + d + "(" + u5lin(e, f) + ")\\). Quelle est la valeur de \\(x\\) ?", x0, 0.01, sol, { mode: "brackets", a: a, b: b, c: c, d: d, e: e, f: f });
+      return numq("Résous l'équation \\(" + a + "(" + u5lin(b, c) + ") = " + d + "(" + u5lin(e, f) + ")\\). Quelle est la valeur de \\(x\\) ?", x0, 0.01, sol, { mode: "brackets",shape:"brackets", a: a, b: b, c: c, d: d, e: e, f: f });
     }
     var a1 = ri(2, 9), c1 = ri(2, 9), b1 = ri(-12, 12), d1 = ri(-12, 12);
     if (a1 === c1) continue;
@@ -135,9 +135,9 @@ E("u5-solve-brackets-both", 5, ["8.18"], 2, "gen", function () {
     var x1 = num1 / den1;
     if (x1 === 0 || Math.abs(x1) > 9) continue;
     var sol1 = "Regroupe les termes en x d'un côté et les constantes de l'autre : \\[ \\begin{aligned} " + u5lin(a1, b1) + " &= " + u5lin(c1, d1) + " \\\\ " + fmtD(den1) + "x &= " + fmtD(num1) + " \\\\ x &= " + fmtD(x1) + " \\end{aligned} \\] Donc la solution est <b>\\(x = " + fmtD(x1) + "\\)</b>.";
-    return numq("Résous l'équation \\(" + u5lin(a1, b1) + " = " + u5lin(c1, d1) + "\\). Quelle est la valeur de \\(x\\) ?", x1, 0.01, sol1, { mode: "both-sides", a: a1, b: b1, c: c1, d: d1 });
+    return numq("Résous l'équation \\(" + u5lin(a1, b1) + " = " + u5lin(c1, d1) + "\\). Quelle est la valeur de \\(x\\) ?", x1, 0.01, sol1, { mode: "both-sides",shape:"both-sides", a: a1, b: b1, c: c1, d: d1 });
   }
-  return numq("Résous l'équation \\(5x + 3 = 2x + 12\\). Quelle est la valeur de \\(x\\) ?", 3, 0.01, "Regroupe les termes : \\[ \\begin{aligned} 5x+3 &= 2x+12 \\\\ 3x &= 9 \\\\ x &= 3 \\end{aligned} \\] Donc la solution est <b>\\(x = 3\\)</b>.", { mode: "both-sides", a: 5, b: 3, c: 2, d: 12 });
+  return numq("Résous l'équation \\(5x + 3 = 2x + 12\\). Quelle est la valeur de \\(x\\) ?", 3, 0.01, "Regroupe les termes : \\[ \\begin{aligned} 5x+3 &= 2x+12 \\\\ 3x &= 9 \\\\ x &= 3 \\end{aligned} \\] Donc la solution est <b>\\(x = 3\\)</b>.", { mode: "both-sides",shape:"both-sides", a: 5, b: 3, c: 2, d: 12 });
 }, ["Développe d'abord les parenthèses, puis rassemble tous les termes en x d'un même côté.", "Développe d'abord les parenthèses pour que chaque terme soit visible, puis regroupe séparément les termes en x et les constantes."]);
 
 // 4. L1, 8.19: solve by inspection.
@@ -154,7 +154,7 @@ E("u5-inspection-basic", 5, ["8.19"], 1, "gen", function () {
     ];
     var ds = u5pick3(fmtD(x0), cands);
     var sol = "Demande-toi quel nombre multiplié par \\(" + fmtD(a) + "\\) donne \\(" + fmtD(b) + "\\) : \\[ \\begin{aligned} " + fmtD(a) + " \\times " + fmtD(x0) + " &= " + fmtD(b) + " \\end{aligned} \\] Donc la solution est <b>\\(x = " + fmtD(x0) + "\\)</b>.";
-    return mcq("Résous \\(" + fmtD(a) + "x = " + fmtD(b) + "\\) par inspection. Par inspection veut dire repérer la valeur qui fonctionne, sans étapes écrites.", { t: fmtD(x0), fb: "Exact : " + fmtD(a) + " fois cette valeur donne " + fmtD(b) + "." }, ds, sol, { mode: "ax=b", a: a, b: b });
+    return mcq("Résous \\(" + fmtD(a) + "x = " + fmtD(b) + "\\) par inspection. Par inspection veut dire repérer la valeur qui fonctionne, sans étapes écrites.", { t: fmtD(x0), fb: "Exact : " + fmtD(a) + " fois cette valeur donne " + fmtD(b) + "." }, ds, sol, { mode: "ax=b",shape:"ax=b", a: a, b: b });
   }
   var a2 = ri(2, 6), b2 = ri(-8, 8); if (b2 === 0) b2 = 5;
   var x1 = a2 * b2;
@@ -166,7 +166,7 @@ E("u5-inspection-basic", 5, ["8.19"], 1, "gen", function () {
   ];
   var ds2 = u5pick3(fmtD(x1), cands2);
   var sol2 = "Demande-toi quel nombre divisé par \\(" + fmtD(a2) + "\\) donne \\(" + fmtD(b2) + "\\) : \\[ \\begin{aligned} " + fmtD(x1) + " \\div " + fmtD(a2) + " &= " + fmtD(b2) + " \\end{aligned} \\] Donc la solution est <b>\\(x = " + fmtD(x1) + "\\)</b>.";
-  return mcq("Résous \\(" + FR("x", a2) + " = " + fmtD(b2) + "\\) par inspection. Par inspection veut dire repérer la valeur qui fonctionne, sans étapes écrites.", { t: fmtD(x1), fb: "Exact : cette valeur divisée par " + fmtD(a2) + " donne " + fmtD(b2) + "." }, ds2, sol2, { mode: "x/a=b", a: a2, b: b2 });
+  return mcq("Résous \\(" + FR("x", a2) + " = " + fmtD(b2) + "\\) par inspection. Par inspection veut dire repérer la valeur qui fonctionne, sans étapes écrites.", { t: fmtD(x1), fb: "Exact : cette valeur divisée par " + fmtD(a2) + " donne " + fmtD(b2) + "." }, ds2, sol2, { mode: "x/a=b",shape:"x/a=b", a: a2, b: b2 });
 }, ["Pense au fait de multiplication ou de division caché dans l'équation.", "Demande-toi d'abord : quel nombre, multiplié par le coefficient (ou divisé par lui), donne le côté droit ?"]);
 
 // 5. L2, 8.19: systematic trial with tried values shown.
@@ -283,16 +283,16 @@ E("u5-word-two-step", 5, ["8.22"], 2, "gen", function () {
   if (form === 0) {
     var a = ri(3, 9), n = ri(3, 14), b = ri(2, 12), c = a * n + b;
     var sol = "Soit n le nombre de billets. Le coût donne l'équation et sa solution : \\[ \\begin{aligned} " + fmtD(a) + "n+" + fmtD(b) + " &= " + fmtD(c) + " \\\\ " + fmtD(a) + "n &= " + fmtD(c - b) + " \\\\ n &= " + fmtD(n) + " \\end{aligned} \\] Donc le groupe a acheté <b>" + fmtD(n) + " billets</b>.";
-    return numq("Un groupe achète des billets qui coûtent " + fmtDF(a, 2) + " $ chacun, plus des frais de réservation de " + fmtDF(b, 2) + " $ payés une fois. Le coût total est de " + fmtDF(c, 2) + " $. Combien de billets le groupe a-t-il achetés ?", n, 0.01, sol, { mode: "word-tickets", a: a, b: b, c: c });
+    return numq("Un groupe achète des billets qui coûtent " + fmtDF(a, 2) + " $ chacun, plus des frais de réservation de " + fmtDF(b, 2) + " $ payés une fois. Le coût total est de " + fmtDF(c, 2) + " $. Combien de billets le groupe a-t-il achetés ?", n, 0.01, sol, { mode: "word-tickets",shape:"fee plus rate", a: a, b: b, c: c });
   }
   if (form === 1) {
     var L = ri(4, 15), w = ri(3, 14), P = 2 * w + 2 * L;
     var sol2 = "Soit w la largeur. Le périmètre donne l'équation et sa solution : \\[ \\begin{aligned} 2w+" + fmtD(2 * L) + " &= " + fmtD(P) + " \\\\ 2w &= " + fmtD(P - 2 * L) + " \\\\ w &= " + fmtD(w) + " \\end{aligned} \\] Donc la largeur est de <b>" + fmtD(w) + " cm</b>.";
-    return numq("Un rectangle a une longueur de " + fmtD(L) + " cm et un périmètre de " + fmtD(P) + " cm. Quelle est sa largeur, en centimètres ?", w, 0.01, sol2, { mode: "word-perimeter", a: L, b: P });
+    return numq("Un rectangle a une longueur de " + fmtD(L) + " cm et un périmètre de " + fmtD(P) + " cm. Quelle est sa largeur, en centimètres ?", w, 0.01, sol2, { mode: "word-perimeter",shape:"perimeter", a: L, b: P });
   }
   var a3 = ri(2, 8), n3 = ri(4, 16), b3 = ri(3, 15), c3 = a3 * n3 + b3;
   var sol3 = "Soit n le nombre de cahiers. Le coût donne l'équation et sa solution : \\[ \\begin{aligned} " + fmtD(a3) + "n+" + fmtD(b3) + " &= " + fmtD(c3) + " \\\\ " + fmtD(a3) + "n &= " + fmtD(c3 - b3) + " \\\\ n &= " + fmtD(n3) + " \\end{aligned} \\] Donc Sara a acheté <b>" + fmtD(n3) + " cahiers</b>.";
-  return numq("Sara achète des cahiers qui coûtent " + fmtDF(a3, 2) + " $ chacun, plus un stylo pour " + fmtDF(b3, 2) + " $. Elle dépense " + fmtDF(c3, 2) + " $ en tout. Combien de cahiers a-t-elle achetés ?", n3, 0.01, sol3, { mode: "word-notebooks", a: a3, b: b3, c: c3 });
+  return numq("Sara achète des cahiers qui coûtent " + fmtDF(a3, 2) + " $ chacun, plus un stylo pour " + fmtDF(b3, 2) + " $. Elle dépense " + fmtDF(c3, 2) + " $ en tout. Combien de cahiers a-t-elle achetés ?", n3, 0.01, sol3, { mode: "word-notebooks",shape:"fee plus rate", a: a3, b: b3, c: c3 });
 }, ["Écris d'abord une équation pour l'histoire : un taux fois l'inconnue, plus un montant fixe, égale le total.", "Décide d'abord ce que la variable compte, puis construis l'équation à partir de l'histoire."]);
 
 // 10. L2, 8.22, CR 2: word problem, brackets or both sides.
@@ -302,11 +302,11 @@ E("u5-word-brackets", 5, ["8.22"], 2, "gen", function () {
   if (Math.random() < 0.5) {
     var x0 = ri(3, 12), a = ri(3, 8), c = ri(1, a - 1), b = ri(5, 30), d = b + (a - c) * x0;
     var sol = "Soit g les gigaoctets utilisés. Égaler les coûts des deux forfaits donne : \\[ \\begin{aligned} " + fmtD(a) + "g+" + fmtD(b) + " &= " + fmtD(c) + "g+" + fmtD(d) + " \\\\ " + fmtD(a - c) + "g &= " + fmtD(d - b) + " \\\\ g &= " + fmtD(x0) + " \\end{aligned} \\] Donc les forfaits coûtent le même prix à <b>" + fmtD(x0) + " Go</b>.";
-    return numq("Le forfait A coûte " + fmtDF(b, 2) + " $ par mois plus " + fmtDF(a, 2) + " $ pour chaque gigaoctet (Go) de données. Le forfait B coûte " + fmtDF(d, 2) + " $ par mois plus " + fmtDF(c, 2) + " $ pour chaque Go. Pour combien de Go les deux forfaits coûtent-ils le même prix, en dollars ?", x0, 0.01, sol, { mode: "word-plans", a: a, b: b, c: c, d: d });
+    return numq("Le forfait A coûte " + fmtDF(b, 2) + " $ par mois plus " + fmtDF(a, 2) + " $ pour chaque gigaoctet (Go) de données. Le forfait B coûte " + fmtDF(d, 2) + " $ par mois plus " + fmtDF(c, 2) + " $ pour chaque Go. Pour combien de Go les deux forfaits coûtent-ils le même prix, en dollars ?", x0, 0.01, sol, { mode: "word-plans",shape:"word-plans", a: a, b: b, c: c, d: d });
   }
   var a2 = ri(2, 6), c2 = ri(2, 9), x1 = ri(3, 15), T = a2 * (x1 + c2);
   var sol2 = "Soit s les sièges dans la partie courte de chaque rangée. Le total donne l'équation et sa solution : \\[ \\begin{aligned} " + fmtD(a2) + "(s+" + fmtD(c2) + ") &= " + fmtD(T) + " \\\\ s+" + fmtD(c2) + " &= " + fmtD(T / a2) + " \\\\ s &= " + fmtD(x1) + " \\end{aligned} \\] Donc la partie courte de chaque rangée a <b>" + fmtD(x1) + " sièges</b>.";
-  return numq("Un théâtre a " + fmtD(a2) + " rangées identiques. Chaque rangée a une partie courte avec s sièges et une partie longue avec " + fmtD(c2) + " sièges de plus que la partie courte, donc chaque rangée a s + " + fmtD(c2) + " sièges en tout. Le théâtre a " + fmtD(T) + " sièges en tout. Combien de sièges y a-t-il dans la partie courte de chaque rangée ?", x1, 0.01, sol2, { mode: "word-rows", a: a2, b: c2, c: T });
+  return numq("Un théâtre a " + fmtD(a2) + " rangées identiques. Chaque rangée a une partie courte avec s sièges et une partie longue avec " + fmtD(c2) + " sièges de plus que la partie courte, donc chaque rangée a s + " + fmtD(c2) + " sièges en tout. Le théâtre a " + fmtD(T) + " sièges en tout. Combien de sièges y a-t-il dans la partie courte de chaque rangée ?", x1, 0.01, sol2, { mode: "word-rows",shape:"word-rows", a: a2, b: c2, c: T });
 }, ["Mets en place l'équation décrite par l'histoire, parenthèses ou deux côtés inclus, avant de résoudre.", "Écris d'abord le coût ou le total de chaque côté de l'histoire comme une expression en l'inconnue."]);
 
 // 11. L1, 8.1: translate a word statement into an inequality.
@@ -454,11 +454,11 @@ E("u5-solve-ineq-multistep-neg", 5, ["8.27"], 2, "gen", function () {
   if (Math.random() < 0.5) {
     var a = ri(2, 6), k = ri(-6, 7), b = ri(-10, 15), c = b - a * k;
     var sol = "Traite le terme comme un coefficient négatif et inverse le signe à l'étape de la division : \\[ \\begin{aligned} " + fmtD(b) + "-" + fmtD(a) + "x &" + (r === "lt" || r === "le" ? "<" : ">") + " " + fmtD(c) + " \\\\ " + fmtD(-a) + "x &" + (r === "lt" || r === "le" ? "<" : ">") + " " + fmtD(c - b) + " \\\\ x &" + fsym + " " + fmtD(k) + " \\end{aligned} \\] Donc la valeur limite est <b>" + fmtD(k) + "</b>.";
-    return numq("Résous l'inéquation \\(" + fmtD(b) + " - " + fmtD(a) + "x " + u5sym(r) + " " + fmtD(c) + "\\). La solution a la forme \\(x " + u5sym(fr) + " k\\). Que vaut \\(k\\) ?", k, 0.01, sol, { mode: "b-ax", a: a, b: b, c: c, r: r });
+    return numq("Résous l'inéquation \\(" + fmtD(b) + " - " + fmtD(a) + "x " + u5sym(r) + " " + fmtD(c) + "\\). La solution a la forme \\(x " + u5sym(fr) + " k\\). Que vaut \\(k\\) ?", k, 0.01, sol, { mode: "b-ax",shape:"b-ax", a: a, b: b, c: c, r: r });
   }
   var a2 = ri(2, 5), c0 = ri(2, 8), k2 = ri(-5, 7), d = a2 * (c0 - k2);
   var sol2 = "Développe d'abord la parenthèse, puis inverse le signe quand tu divises par le coefficient négatif : \\[ \\begin{aligned} " + fmtD(a2) + "(" + fmtD(c0) + "-x) &" + (r === "lt" || r === "le" ? "<" : ">") + " " + fmtD(d) + " \\\\ " + fmtD(a2 * c0) + "-" + fmtD(a2) + "x &" + (r === "lt" || r === "le" ? "<" : ">") + " " + fmtD(d) + " \\\\ " + fmtD(-a2) + "x &" + (r === "lt" || r === "le" ? "<" : ">") + " " + fmtD(d - a2 * c0) + " \\\\ x &" + fsym + " " + fmtD(k2) + " \\end{aligned} \\] Donc la valeur limite est <b>" + fmtD(k2) + "</b>.";
-  return numq("Résous l'inéquation \\(" + fmtD(a2) + "(" + fmtD(c0) + " - x) " + u5sym(r) + " " + fmtD(d) + "\\). La solution a la forme \\(x " + u5sym(fr) + " k\\). Que vaut \\(k\\) ?", k2, 0.01, sol2, { mode: "a(c-x)", a: a2, b: c0, c: d, r: r });
+  return numq("Résous l'inéquation \\(" + fmtD(a2) + "(" + fmtD(c0) + " - x) " + u5sym(r) + " " + fmtD(d) + "\\). La solution a la forme \\(x " + u5sym(fr) + " k\\). Que vaut \\(k\\) ?", k2, 0.01, sol2, { mode: "a(c-x)",shape:"a(c-x)", a: a2, b: c0, c: d, r: r });
 }, ["Développe les parenthèses et regroupe d'abord le terme en x ; l'inversion du signe se fait à la division finale par un nombre négatif.", "Développe ou simplifie d'abord le côté gauche jusqu'à ce que le terme en x ait un coefficient négatif."]);
 
 // 20. L2, 8.27: choose the fully correct two-step solution.
@@ -681,10 +681,10 @@ E("u5-count-satisfying", 5, ["8.3"], 1, "gen", function () {
     var listStr = vals.map(fmtD).join(", ");
     var lines = vals.map(function (v, i) { return fmtD(tests[i]) + " &" + u5sym(r) + " " + fmtD(k) + " \\quad \\text{" + (u5holds(tests[i], r, k) ? "vrai" : "faux") + "}"; }).join(" \\\\ ");
     var sol = "Substitue chaque valeur listée" + (form === 1 ? " dans \\(x + " + fmtD(b) + "\\), ce qui donne " + tests.map(fmtD).join(", ") + " dans l'ordre," : "") + " et vérifie chaque résultat contre " + fmtD(k) + " : \\[ \\begin{aligned} " + lines + " \\end{aligned} \\] Compter les énoncés vrais donne <b>" + fmtD(cnt) + "</b> des valeurs listées qui satisfont l'inéquation.";
-    return numq("Combien des valeurs " + listStr + " satisfont l'inéquation \\(" + lhs + " " + u5sym(r) + " " + fmtD(k) + "\\) ?", cnt, 0.01, sol, { mode: form === 0 ? "count-x" : "count-x+b", r: r, k: k, b: b, n: n });
+    return numq("Combien des valeurs " + listStr + " satisfont l'inéquation \\(" + lhs + " " + u5sym(r) + " " + fmtD(k) + "\\) ?", cnt, 0.01, sol, { mode: form === 0 ? "count-x" : "count-x+b",shape:(form === 0 ? "count-x" : "count-x+b"), r: r, k: k, b: b, n: n });
   }
   var solF = "Substitue chaque valeur listée et vérifie l'énoncé : \\[ \\begin{aligned} -1 &\\le 3 \\quad \\text{vrai} \\\\ 2 &\\le 3 \\quad \\text{vrai} \\\\ 3 &\\le 3 \\quad \\text{vrai} \\\\ 5 &\\le 3 \\quad \\text{faux} \\end{aligned} \\] Compter les énoncés vrais donne <b>3</b> des valeurs listées qui satisfont l'inéquation.";
-  return numq("Combien des valeurs -1, 2, 3, 5 satisfont l'inéquation \\(x \\le 3\\) ?", 3, 0.01, solF, { mode: "count-x", r: "le", k: 3, b: 0, n: 4 });
+  return numq("Combien des valeurs -1, 2, 3, 5 satisfont l'inéquation \\(x \\le 3\\) ?", 3, 0.01, solF, { mode: "count-x",shape:"count-x", r: "le", k: 3, b: 0, n: 4 });
 }, ["Teste chaque valeur listée dans l'inéquation, une à la fois, et garde un compte courant.", "Teste d'abord la valeur limite elle-même, car la partie « égal » du signe décide si elle compte."]);
 
 // 28. L2, 8.25: choose the correct solution of an inequality that needs only addition or subtraction.

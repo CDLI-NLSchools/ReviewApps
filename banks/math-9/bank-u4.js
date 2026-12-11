@@ -158,7 +158,7 @@ E("u4-addsub-xy", 4, ["8.11"], 2, "gen", function(){
       var sol="Combine each kind of term on its own: the result is <b>"+corr+"</b>.";
       if(sub){sol="Change every sign in the second polynomial, then combine each kind of term on its own: \\[ \\begin{aligned} ("+u4pxy(x1,y1,k1)+")-("+u4pxy(x2,y2,k2)+") &= ("+u4pxy(x1,y1,k1)+")+("+u4pxy(-x2,-y2,-k2)+") \\\\ &= "+u4pxy(sx,sy,sk)+" \\end{aligned} \\] So the difference is <b>"+corr+"</b>.";}
       else{sol="Group the like terms: \\[ \\begin{aligned} ("+u4pxy(x1,y1,k1)+")+("+u4pxy(x2,y2,k2)+") &= ("+u4expr([[x1,"x"],[x2,"x"]])+")+("+u4expr([[y1,"y"],[y2,"y"]])+")+("+u4expr([[k1,""],[k2,""]])+") \\\\ &= "+u4pxy(sx,sy,sk)+" \\end{aligned} \\] So the sum is <b>"+corr+"</b>.";}
-      return mcq((sub?"Subtract: \\((":"Add: \\((")+u4pxy(x1,y1,k1)+")"+op+"("+u4pxy(x2,y2,k2)+")\\)",{t:corr,fb:"Correct: x terms, y terms and constants are handled separately."},ds,sol,{mode:sub?"xy-sub":"xy-add",x1:x1,y1:y1,k1:k1,x2:x2,y2:y2,k2:k2});
+      return mcq((sub?"Subtract: \\((":"Add: \\((")+u4pxy(x1,y1,k1)+")"+op+"("+u4pxy(x2,y2,k2)+")\\)",{t:corr,fb:"Correct: x terms, y terms and constants are handled separately."},ds,sol,{mode:sub?"xy-sub":"xy-add",shape:(sub?"xy-sub":"xy-add"),x1:x1,y1:y1,k1:k1,x2:x2,y2:y2,k2:k2});
     }else{
       var a=u4nz(-5,5),b=u4nz(-8,8),c=u4nz(-8,8);
       var d=ri(-5,5),e=-u4nz(2,8),f=-u4nz(2,8);
@@ -167,10 +167,10 @@ E("u4-addsub-xy", 4, ["8.11"], 2, "gen", function(){
       var ds2=[{t:u4m(sa,b+e,sc),fb:"Subtracting a negative x term adds its value; the sign change step was missed."},{t:u4m(sa,sb,c+f),fb:"Subtracting a negative constant adds its value; the sign change step was missed."},{t:u4m(a+d,sb,sc),fb:"The x squared terms were added; this is a subtraction."}];
       if(!u4ok(corr2,ds2))continue;
       var sol2="Change every sign in the second polynomial, then add: \\[ \\begin{aligned} ("+u4p(a,b,c)+")-("+u4p(d,e,f)+") &= ("+u4p(a,b,c)+")+("+u4p(-d,-e,-f)+") \\\\ &= "+u4p(sa,sb,sc)+" \\end{aligned} \\] So the difference is <b>"+corr2+"</b>.";
-      return mcq("Subtract: \\(("+u4p(a,b,c)+")-("+u4p(d,e,f)+")\\)",{t:corr2,fb:"Correct: subtracting a negative term adds its value."},ds2,sol2,{mode:"sub-neg",a:a,b:b,c:c,d:d,e:e,f:f});
+      return mcq("Subtract: \\(("+u4p(a,b,c)+")-("+u4p(d,e,f)+")\\)",{t:corr2,fb:"Correct: subtracting a negative term adds its value."},ds2,sol2,{mode:"sub-neg",shape:"sub-neg",a:a,b:b,c:c,d:d,e:e,f:f});
     }
   }
-  return mcq("Add: \\((2x+3y)+(x-2y)\\)",{t:u4mxy(3,1,0),fb:"Correct: x terms, y terms and constants are handled separately."},[{t:u4mxy(3,5,0),fb:"The y coefficients were handled with the wrong sign."},{t:u4mxy(4,1,0),fb:"That combines x and y terms, which are unlike."},{t:u4mxy(2,1,0),fb:"The x coefficients were not added."}],"Combining like terms gives <b>"+u4mxy(3,1,0)+"</b>.",{mode:"xy-add"});
+  return mcq("Add: \\((2x+3y)+(x-2y)\\)",{t:u4mxy(3,1,0),fb:"Correct: x terms, y terms and constants are handled separately."},[{t:u4mxy(3,5,0),fb:"The y coefficients were handled with the wrong sign."},{t:u4mxy(4,1,0),fb:"That combines x and y terms, which are unlike."},{t:u4mxy(2,1,0),fb:"The x coefficients were not added."}],"Combining like terms gives <b>"+u4mxy(3,1,0)+"</b>.",{mode:"xy-add",shape:"xy-add"});
 }, ["Keep x terms, y terms and constants in separate groups; unlike terms stay separate.", "First combine the x coefficients, then do the same for the y coefficients."]);
 
 E("u4-multiply-monomial", 4, ["8.8"], 1, "gen", function(){
@@ -183,7 +183,7 @@ E("u4-multiply-monomial", 4, ["8.8"], 1, "gen", function(){
       if(!u4ok(corr,ds))continue;
       ds=ds.slice(0,3);
       var sol="Multiply every term by \\(x\\): \\[ \\begin{aligned} x("+u4p(0,b,c)+") &= x \\cdot "+u4expr([[b,"x"]])+" + x \\cdot ("+fmt(c)+") \\\\ &= "+u4p(b,c,0)+" \\end{aligned} \\] So the product is <b>"+corr+"</b>.";
-      return mcq("Multiply: \\(x("+u4p(0,b,c)+")\\)",{t:corr,fb:"Correct: x multiplies every term and each power rises by one."},ds,sol,{mode:"x-times-bi",b:b,c:c,cr:3});
+      return mcq("Multiply: \\(x("+u4p(0,b,c)+")\\)",{t:corr,fb:"Correct: x multiplies every term and each power rises by one."},ds,sol,{mode:"x-times-bi",shape:"x times binomial",b:b,c:c,cr:3});
     }
     var k=pick([-5,-4,-3,-2,2,3,4,5]);
     var tri=mode===1;
@@ -194,9 +194,9 @@ E("u4-multiply-monomial", 4, ["8.8"], 1, "gen", function(){
     ds2=ds2.slice(0,3);
     var prts=[];if(a!==0)prts.push("("+u4expr([[k*a,"x^{2}"]])+")");prts.push("("+u4expr([[k*b2,"x"]])+")");prts.push("("+fmt(k*c2)+")");
     var sol2="Multiply every term by \\("+fmt(k)+"\\): \\[ \\begin{aligned} "+fmt(k)+"("+u4p(a,b2,c2)+") &= "+prts.join("+")+" \\\\ &= "+u4p(k*a,k*b2,k*c2)+" \\end{aligned} \\] So the product is <b>"+corr2+"</b>.";
-    return mcq("Multiply: \\("+fmt(k)+"("+u4p(a,b2,c2)+")\\)",{t:corr2,fb:"Correct: the monomial multiplies every term."},ds2,sol2,{mode:tri?"const-times-tri":"const-times-bi",k:k,a:a,b:b2,c:c2,cr:3});
+    return mcq("Multiply: \\("+fmt(k)+"("+u4p(a,b2,c2)+")\\)",{t:corr2,fb:"Correct: the monomial multiplies every term."},ds2,sol2,{mode:tri?"const-times-tri":"const-times-bi",shape:({"const-times-bi":"constant times polynomial","const-times-tri":"constant times polynomial","x-times-bi":"x times binomial"})[(tri?"const-times-tri":"const-times-bi")],k:k,a:a,b:b2,c:c2,cr:3});
   }
-  return mcq("Multiply: \\(3(2x+5)\\)",{t:u4m(0,6,15),fb:"Correct: the monomial multiplies every term."},[{t:u4m(0,6,5),fb:"The constant was left unmultiplied."},{t:u4m(0,5,15),fb:"The x term was left unmultiplied."},{t:u4m(0,6,-15),fb:"The constant product has the wrong sign."}],"Multiplying every term gives <b>"+u4m(0,6,15)+"</b>.",{mode:"const-times-bi",cr:3});
+  return mcq("Multiply: \\(3(2x+5)\\)",{t:u4m(0,6,15),fb:"Correct: the monomial multiplies every term."},[{t:u4m(0,6,5),fb:"The constant was left unmultiplied."},{t:u4m(0,5,15),fb:"The x term was left unmultiplied."},{t:u4m(0,6,-15),fb:"The constant product has the wrong sign."}],"Multiplying every term gives <b>"+u4m(0,6,15)+"</b>.",{mode:"const-times-bi",shape:"constant times polynomial",cr:3});
 }, ["The monomial multiplies every term inside the brackets, not just the first one.", "First multiply the monomial by the first term, then by each remaining term."]);
 
 E("u4-divide-monomial", 4, ["8.9"], 1, "gen", function(){
@@ -208,7 +208,7 @@ E("u4-divide-monomial", 4, ["8.9"], 1, "gen", function(){
       if(!u4ok(corr,ds))continue;
       ds=ds.slice(0,3);
       var sol="Divide every term by \\(x\\): \\[ \\begin{aligned} ("+u4p(a,b,0)+") \\div x &= "+u4expr([[a,"x^{2}"]])+" \\div x + "+u4expr([[b,"x"]])+" \\div x \\\\ &= "+u4p(0,a,b)+" \\end{aligned} \\] So the quotient is <b>"+corr+"</b>.";
-      return mcq("Divide: \\(("+u4p(a,b,0)+") \\div x\\)",{t:corr,fb:"Correct: every term is divided and each power drops by one."},ds,sol,{mode:"div-x",a:a,b:b,cr:2});
+      return mcq("Divide: \\(("+u4p(a,b,0)+") \\div x\\)",{t:corr,fb:"Correct: every term is divided and each power drops by one."},ds,sol,{mode:"div-x",shape:"div-x",a:a,b:b,cr:2});
     }
     var d=pick([-4,-3,-2,2,3,4,5]);
     var q1=ri(0,1)===1?u4nz(-5,5):0,q2=u4nz(-6,6),q3=u4nz(-6,6);
@@ -219,9 +219,9 @@ E("u4-divide-monomial", 4, ["8.9"], 1, "gen", function(){
     ds2=ds2.slice(0,3);
     var dparts=[];if(A!==0)dparts.push("("+u4expr([[A,"x^{2}"]])+") \\div ("+fmt(d)+")");dparts.push("("+u4expr([[B,"x"]])+") \\div ("+fmt(d)+")");dparts.push("("+fmt(C)+") \\div ("+fmt(d)+")");
     var sol2="Divide every term by \\("+fmt(d)+"\\): \\[ \\begin{aligned} ("+u4p(A,B,C)+") \\div ("+fmt(d)+") &= "+dparts.join(" + ")+" \\\\ &= "+u4p(q1,q2,q3)+" \\end{aligned} \\] So the quotient is <b>"+corr2+"</b>.";
-    return mcq("Divide: \\(("+u4p(A,B,C)+") \\div ("+fmt(d)+")\\)",{t:corr2,fb:"Correct: every term is divided by the monomial."},ds2,sol2,{mode:"div-const",d:d,q1:q1,q2:q2,q3:q3,cr:2});
+    return mcq("Divide: \\(("+u4p(A,B,C)+") \\div ("+fmt(d)+")\\)",{t:corr2,fb:"Correct: every term is divided by the monomial."},ds2,sol2,{mode:"div-const",shape:"div-const",d:d,q1:q1,q2:q2,q3:q3,cr:2});
   }
-  return mcq("Divide: \\((6x+9) \\div 3\\)",{t:u4m(0,2,3),fb:"Correct: every term is divided by the monomial."},[{t:u4m(0,2,9),fb:"The constant was left undivided."},{t:u4m(0,3,6),fb:"That subtracts the divisor from each coefficient."},{t:u4m(0,2,-3),fb:"The constant quotient has the wrong sign."}],"Dividing every term gives <b>"+u4m(0,2,3)+"</b>.",{mode:"div-const",cr:2});
+  return mcq("Divide: \\((6x+9) \\div 3\\)",{t:u4m(0,2,3),fb:"Correct: every term is divided by the monomial."},[{t:u4m(0,2,9),fb:"The constant was left undivided."},{t:u4m(0,3,6),fb:"That subtracts the divisor from each coefficient."},{t:u4m(0,2,-3),fb:"The constant quotient has the wrong sign."}],"Dividing every term gives <b>"+u4m(0,2,3)+"</b>.",{mode:"div-const",shape:"div-const",cr:2});
 }, ["Every term of the polynomial is divided by the monomial, one term at a time.", "First divide the first term, then divide each remaining term by the same monomial."]);
 
 E("u4-mult-div-mixed", 4, ["8.12"], 1, "gen", function(){
@@ -233,7 +233,7 @@ E("u4-mult-div-mixed", 4, ["8.12"], 1, "gen", function(){
       var ds=[{t:u4m(0,k*b,c),fb:"The constant was left unmultiplied; the monomial multiplies every term."},{t:u4m(0,b,k*c),fb:"The x term was left unmultiplied; the monomial multiplies every term."},{t:u4m(0,k*b,-k*c),fb:"The constant product has the wrong sign."}];
       if(!u4ok(corr,ds))continue;
       var sol="Multiply every term by \\("+fmt(k)+"\\): the product is <b>"+corr+"</b>.";
-      return mcq("Multiply: \\("+fmt(k)+"("+u4p(0,b,c)+")\\)",{t:corr,fb:"Correct: the monomial multiplies every term."},ds,sol,{mode:"multiply",k:k,b:b,c:c,cr:2});
+      return mcq("Multiply: \\("+fmt(k)+"("+u4p(0,b,c)+")\\)",{t:corr,fb:"Correct: the monomial multiplies every term."},ds,sol,{mode:"multiply",shape:"multiply",k:k,b:b,c:c,cr:2});
     }else{
       var d=pick([-4,-3,-2,2,3,4,5]);
       var q2=u4nz(-6,6),q3=u4nz(-6,6);
@@ -241,10 +241,10 @@ E("u4-mult-div-mixed", 4, ["8.12"], 1, "gen", function(){
       var ds2=[{t:u4m(0,q2,d*q3),fb:"The constant was left undivided; every term is divided."},{t:u4m(0,d*q2-d,q3),fb:"One part subtracts the divisor; every term is divided instead."},{t:u4m(0,-q2,q3),fb:"The first quotient term has the wrong sign."}];
       if(!u4ok(corr2,ds2))continue;
       var sol2="Divide every term by \\("+fmt(d)+"\\): the quotient is <b>"+corr2+"</b>.";
-      return mcq("Divide: \\(("+u4p(0,d*q2,d*q3)+") \\div ("+fmt(d)+")\\)",{t:corr2,fb:"Correct: every term is divided by the monomial."},ds2,sol2,{mode:"divide",d:d,q2:q2,q3:q3,cr:2});
+      return mcq("Divide: \\(("+u4p(0,d*q2,d*q3)+") \\div ("+fmt(d)+")\\)",{t:corr2,fb:"Correct: every term is divided by the monomial."},ds2,sol2,{mode:"divide",shape:"divide",d:d,q2:q2,q3:q3,cr:2});
     }
   }
-  return mcq("Multiply: \\(2(3x+4)\\)",{t:u4m(0,6,8),fb:"Correct: the monomial multiplies every term."},[{t:u4m(0,6,4),fb:"The constant was left unmultiplied."},{t:u4m(0,3,8),fb:"The x term was left unmultiplied."},{t:u4m(0,6,-8),fb:"The constant product has the wrong sign."}],"Multiplying every term gives <b>"+u4m(0,6,8)+"</b>.",{mode:"multiply",cr:2});
+  return mcq("Multiply: \\(2(3x+4)\\)",{t:u4m(0,6,8),fb:"Correct: the monomial multiplies every term."},[{t:u4m(0,6,4),fb:"The constant was left unmultiplied."},{t:u4m(0,3,8),fb:"The x term was left unmultiplied."},{t:u4m(0,6,-8),fb:"The constant product has the wrong sign."}],"Multiplying every term gives <b>"+u4m(0,6,8)+"</b>.",{mode:"multiply",shape:"multiply",cr:2});
 }, ["Decide first whether the monomial multiplies or divides, then apply it to every term.", "First apply the operation to the first term, then to each remaining term."]);
 
 E("u4-error-step", 4, ["8.13"], 2, "gen", function(){
@@ -310,9 +310,9 @@ E("u4-tiles-addsub", 4, ["8.6","8.7"], 1, "gen", function(){
     if(!u4ok(corr,ds))continue;
     var prompt=sub?("A tile model shows "+u4tiles(a1,b1,c1)+". Then the tiles for "+u4m(a2,b2,c2)+" are taken away. Which expression shows the result?"):("A tile model shows "+u4tiles(a1,b1,c1)+". A second group of tiles, "+u4tiles(a2,b2,c2)+", is added. Which expression shows the result?");
     var sol=(sub?"Taking tiles away subtracts each count: ":"Combining the groups adds each count: ")+"the result is <b>"+corr+"</b>.";
-    return mcq(prompt,{t:corr,fb:sub?"Correct: each tile count is subtracted.":"Correct: each tile count is added."},ds,sol,{mode:sub?"tiles-sub":"tiles-add",a1:a1,b1:b1,c1:c1,a2:a2,b2:b2,c2:c2});
+    return mcq(prompt,{t:corr,fb:sub?"Correct: each tile count is subtracted.":"Correct: each tile count is added."},ds,sol,{mode:sub?"tiles-sub":"tiles-add",shape:(sub?"tiles-sub":"tiles-add"),a1:a1,b1:b1,c1:c1,a2:a2,b2:b2,c2:c2});
   }
-  return mcq("A tile model shows 3 positive x tiles, 2 positive unit tiles. A second group, 1 positive x tile and 1 positive unit tile, is added. Which expression shows the result?",{t:u4m(0,4,3),fb:"Correct: each tile count is added."},[{t:u4m(0,2,1),fb:"That subtracts the second group."},{t:u4m(0,4,1),fb:"The unit tiles were subtracted instead of added."},{t:u4m(0,2,3),fb:"The x tiles were subtracted instead of added."}],"Adding the counts gives <b>"+u4m(0,4,3)+"</b>.",{mode:"tiles-add"});
+  return mcq("A tile model shows 3 positive x tiles, 2 positive unit tiles. A second group, 1 positive x tile and 1 positive unit tile, is added. Which expression shows the result?",{t:u4m(0,4,3),fb:"Correct: each tile count is added."},[{t:u4m(0,2,1),fb:"That subtracts the second group."},{t:u4m(0,4,1),fb:"The unit tiles were subtracted instead of added."},{t:u4m(0,2,3),fb:"The x tiles were subtracted instead of added."}],"Adding the counts gives <b>"+u4m(0,4,3)+"</b>.",{mode:"tiles-add",shape:"tiles-add"});
 }, ["Work one tile kind at a time: combine or remove those counts first.", "First handle the x squared tiles, adding the counts if groups combine and subtracting if tiles are taken away."]);
 
 E("u4-equiv-var", 4, ["8.5"], 2, "var", varset([
@@ -372,7 +372,7 @@ E("u4-area-monomial", 4, ["8.12"], 1, "gen", function(){
         var ds=[{t:u4m(0,b+c,0),fb:"Multiplying by x raises each power; the terms stay separate."},{t:u4m(b,0,0),fb:"That uses only the first term; the length multiplies every term of the width."},{t:u4m(-b,c,0),fb:"The first product has the wrong sign."}];
         if(!u4ok(corr,ds))continue;
         var sol="Area is length times width: \\[ \\begin{aligned} A &= x("+u4p(0,b,c)+") \\\\ &= "+u4p(b,c,0)+" \\end{aligned} \\] So the area is <b>"+corr+"</b>.";
-        return mcq("A rectangle has length \\(x\\) and width "+u4m(0,b,c)+". Which expression gives its area?",{t:corr,fb:"Correct: the length multiplies every term of the width."},ds,sol,{mode:"area-mult-x",cr:2});
+        return mcq("A rectangle has length \\(x\\) and width "+u4m(0,b,c)+". Which expression gives its area?",{t:corr,fb:"Correct: the length multiplies every term of the width."},ds,sol,{mode:"area-mult-x",shape:"area-mult-x",cr:2});
       }
       var k=pick([2,3,4]);
       var b2=u4nz(-6,6),c2=u4nz(-7,7);
@@ -380,7 +380,7 @@ E("u4-area-monomial", 4, ["8.12"], 1, "gen", function(){
       var ds2=[{t:u4m(0,k*b2,c2),fb:"The second width term was left unmultiplied; the length multiplies every term."},{t:u4m(0,b2+k,c2+k),fb:"That adds the length to each term; area multiplies."},{t:u4m(0,k*b2,-k*c2),fb:"The second product has the wrong sign."}];
       if(!u4ok(corr2,ds2))continue;
       var sol2="Area is length times width: \\[ \\begin{aligned} A &= "+fmt(k)+"("+u4p(0,b2,c2)+") \\\\ &= "+u4p(0,k*b2,k*c2)+" \\end{aligned} \\] So the area is <b>"+corr2+"</b>.";
-      return mcq("A rectangle has length \\("+fmt(k)+"\\) and width "+u4m(0,b2,c2)+". Which expression gives its area?",{t:corr2,fb:"Correct: the length multiplies every term of the width."},ds2,sol2,{mode:"area-mult-const",k:k,cr:2});
+      return mcq("A rectangle has length \\("+fmt(k)+"\\) and width "+u4m(0,b2,c2)+". Which expression gives its area?",{t:corr2,fb:"Correct: the length multiplies every term of the width."},ds2,sol2,{mode:"area-mult-const",shape:"area-mult-const",k:k,cr:2});
     }else{
       var d=pick([2,3,4,5]);
       var q2=u4nz(-6,6),q3=u4nz(-6,6);
@@ -388,10 +388,10 @@ E("u4-area-monomial", 4, ["8.12"], 1, "gen", function(){
       var ds3=[{t:u4m(0,q2,d*q3),fb:"The second term was left undivided; every term of the area is divided."},{t:u4m(0,d*q2-d,q3),fb:"One part subtracts the side length; finding a side divides."},{t:u4m(0,-q2,q3),fb:"The first term of the side has the wrong sign."}];
       if(!u4ok(corr3,ds3))continue;
       var sol3="Divide the area by the known side: \\[ \\begin{aligned} \\text{other side} &= ("+u4p(0,d*q2,d*q3)+") \\div ("+fmt(d)+") \\\\ &= "+u4p(0,q2,q3)+" \\end{aligned} \\] So the other side is <b>"+corr3+"</b>.";
-      return mcq("A rectangle has area "+u4m(0,d*q2,d*q3)+" and one side of length \\("+fmt(d)+"\\) . Which expression gives the other side?",{t:corr3,fb:"Correct: the area divided by the known side gives the other side."},ds3,sol3,{mode:"area-div",d:d,cr:2});
+      return mcq("A rectangle has area "+u4m(0,d*q2,d*q3)+" and one side of length \\("+fmt(d)+"\\) . Which expression gives the other side?",{t:corr3,fb:"Correct: the area divided by the known side gives the other side."},ds3,sol3,{mode:"area-div",shape:"area-div",d:d,cr:2});
     }
   }
-  return mcq("A rectangle has length \\(3\\) and width "+u4m(0,2,5)+". Which expression gives its area?",{t:u4m(0,6,15),fb:"Correct: the length multiplies every term of the width."},[{t:u4m(0,6,5),fb:"The second width term was left unmultiplied."},{t:u4m(0,5,8),fb:"That adds the length to each term; area multiplies."},{t:u4m(0,6,-15),fb:"The second product has the wrong sign."}],"Length times width gives <b>"+u4m(0,6,15)+"</b>.",{mode:"area-mult-const",cr:2});
+  return mcq("A rectangle has length \\(3\\) and width "+u4m(0,2,5)+". Which expression gives its area?",{t:u4m(0,6,15),fb:"Correct: the length multiplies every term of the width."},[{t:u4m(0,6,5),fb:"The second width term was left unmultiplied."},{t:u4m(0,5,8),fb:"That adds the length to each term; area multiplies."},{t:u4m(0,6,-15),fb:"The second product has the wrong sign."}],"Length times width gives <b>"+u4m(0,6,15)+"</b>.",{mode:"area-mult-const",shape:"area-mult-const",cr:2});
 }, ["Area of a rectangle is length times width; a missing side is the area divided by the known side.", "First multiply or divide the first term, then do the same to every remaining term."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. The equivalence variant is 8.10's named performance; the two error variants ask only for the correct simplified expression, never for the error to be identified (error-framing principle, November 26, 2026), so as delivered each variant is one taught simplification.

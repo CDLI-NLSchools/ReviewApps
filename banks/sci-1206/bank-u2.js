@@ -214,12 +214,12 @@ E("sci-u2-name-molecular", 2, ["SC10.8.1"], 2, "gen", function () {
     return mcq("What is the name of the molecular compound " + s6fsub(item.f) + "?",
       item.n, others.map(function (x) { return x.n; }),
       "Molecular compounds are named with prefixes that state the atom counts (mono, di, tri, tetra, penta, hexa), the first element keeps its name (mono is dropped for it), and the second element's name ends in -ide: " + item.n + ".",
-      { f: item.f, n: item.n });
+      { f: item.f, n: item.n, shape: "formula-to-name" });
   }
   return mcq("What is the formula for " + item.n + "?",
     s6fsub(item.f), others.map(function (x) { return s6fsub(x.f); }),
     "The prefixes give the atom counts directly: " + item.n + " is " + s6fsub(item.f) + ". No charge balancing is used for molecular compounds; the prefixes are the subscripts.",
-    { f: item.f, n: item.n });
+    { f: item.f, n: item.n, shape: "name-to-formula" });
 }, ["Two nonmetals means prefixes, not charges. The second element always ends in -ide."]);
 
 E("sci-u2-naming-rules", 2, ["SC10.8.1"], 1, "var", varset([
@@ -429,21 +429,21 @@ E("sci-u2-mass-basic", 2, ["SC10.8.2"], 2, "gen", function () {
     return mcq("In a sealed container, " + dec(a) + " g of reactant A reacts completely with " + dec(b) + " g of reactant B. No other substances are involved. What mass of products forms?",
       dec(tot) + " g", s6numDist(tot, [tot - a / 2, tot + b, Math.abs(a - b)], " g").map(function (s) { return dec(parseFloat(s)) + " g"; }),
       "Conservation of mass: in a closed system the total mass of the products equals the total mass of the reactants, " + dec(a) + " + " + dec(b) + " = " + dec(tot) + " g. Atoms are rearranged, never created or destroyed.",
-      { mode: mode, tot: tot });
+      { mode: mode, shape: mode, tot: tot });
   }
   if (mode === "findreactant") {
     var tot2 = a + b;
     return mcq("A reaction in a sealed flask produces " + dec(tot2) + " g of products in total. One reactant had a mass of " + dec(a) + " g. What was the mass of the other reactant?",
       dec(b) + " g", s6numDist(b, [tot2, a, b + 10], " g").map(function (s) { return dec(parseFloat(s)) + " g"; }),
       "Mass is conserved: reactants total " + dec(tot2) + " g, so the second reactant is " + dec(tot2) + " - " + dec(a) + " = " + dec(b) + " g.",
-      { mode: mode, tot: tot2 });
+      { mode: mode, shape: mode, tot: tot2 });
   }
   var before = a + b, esc = s6ri(3, 18), after = before - esc;
   return mcq("A student reacts " + dec(a) + " g of a carbonate with " + dec(b) + " g of acid in an open beaker. When the fizzing stops, the beaker's contents have a mass " + dec(esc) + " g less than the starting total. The missing mass",
     "escaped into the air as carbon dioxide gas; counted with the gas, the mass is still conserved",
     ["was destroyed by the reaction", "turned into heat and no longer exists as matter", "is an error: mass can never change in any container"],
     "The reaction produced a gas that left the open beaker. Conservation of mass applies to everything, including the escaped gas: " + dec(before) + " g of reactants gave " + dec(after) + " g in the beaker plus " + dec(esc) + " g of carbon dioxide in the air.",
-    { mode: mode, esc: esc });
+    { mode: mode, shape: mode, esc: esc });
 }, ["Sealed system: totals must match exactly. Open system: ask what left or entered before doubting conservation."]);
 
 E("sci-u2-conservation-why", 2, ["SC10.8.2"], 2, "var", varset([
@@ -746,12 +746,12 @@ E("sci-u2-neut-equation", 2, ["SC10.8.5"], 2, "gen", function () {
     return mcq("An acid and a base react: " + s6fsub(it.acid) + " + " + s6fsub(it.base) + " → ? + ? What salt is formed (along with water)?",
       it.saltName + " (" + s6fsub(it.salt) + ")", others.map(function (x) { return x.saltName + " (" + s6fsub(x.salt) + ")"; }),
       "Neutralization swaps the partners: the base's cation joins the acid's anion. " + it.note,
-      { ask: ask, salt: it.salt });
+      { ask: ask, shape: ask, salt: it.salt });
   }
   return mcq("An acid and a base react: " + s6fsub(it.acid) + " + " + s6fsub(it.base) + " → salt + water. When the equation is balanced, the coefficient of water is",
     String(it.water), s6numDist(it.water, [1, 2, 3].filter(function (x) { return x !== it.water; }).concat([4]), ""),
     "Count the hydrogens the acid supplies and the hydroxides the base supplies: each H with an OH makes one H2O. " + it.note,
-    { ask: ask, water: it.water });
+    { ask: ask, shape: ask, water: it.water });
 }, ["Build the salt from the base's cation and the acid's anion; the waters come from matching H with OH."]);
 
 E("sci-u2-neut-apps", 2, ["SC10.8.5"], 2, "var", varset([

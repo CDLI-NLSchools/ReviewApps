@@ -446,7 +446,7 @@ E("u7-similar-two-step-num", 7, ["10.15"], 2, "gen", function () {
     var ans = Math.round(P * k * 100) / 100;
     var prompt = "Two rectangles are similar. In the smaller rectangle, one side is " + fmt(so) + " cm and the perimeter is " + fmt(P) + " cm. The matching side in the larger rectangle is " + fmt(si) + " cm. What is the perimeter of the larger rectangle, in centimetres?";
     var sol = "First get the scale factor from the matching sides, then apply it to the perimeter: \\[ \\begin{aligned} \\text{scale factor} &= " + fmt(si) + " \\div " + fmt(so) + " = " + fmt(k) + " \\\\ \\text{larger perimeter} &= " + fmt(P) + " \\times " + fmt(k) + " \\\\ &= " + fmt(ans) + " \\end{aligned} \\] So the perimeter of the larger rectangle is <b>" + fmt(ans) + " cm</b>.";
-    var q = numq(prompt, ans, 0.01, sol, { mode: "perimeter-scale", so: so, si: si, P: P });
+    var q = numq(prompt, ans, 0.01, sol, { mode: "perimeter-scale",shape:"perimeter-scale", so: so, si: si, P: P });
     q.figure = solRectPair({ w1: so, h1: P / 2 - so, wLab1: fmt(so) + " cm", hLab1: fmt(P / 2 - so) + " cm", cap1: "Smaller", w2: si, h2: (P / 2 - so) * k, wLab2: fmt(si) + " cm", hLab2: fmt((P / 2 - so) * k) + " cm", cap2: "Larger", aria: "Two similar rectangles with labelled sides" });
     return q;
   }
@@ -457,7 +457,7 @@ E("u7-similar-two-step-num", 7, ["10.15"], 2, "gen", function () {
     var ans2 = Math.round(2 * (W + H) * 100) / 100;
     var prompt2 = "A rectangle is " + fmt(w) + " cm by " + fmt(h) + " cm. A similar rectangle has width " + fmt(W) + " cm. What is the perimeter of the similar rectangle, in centimetres?";
     var sol2 = "Find the scale factor, then the new height, then the perimeter: \\[ \\begin{aligned} \\text{scale factor} &= " + fmt(W) + " \\div " + fmt(w) + " = " + fmt(k2) + " \\\\ \\text{new height} &= " + fmt(h) + " \\times " + fmt(k2) + " = " + fmt(H) + " \\\\ \\text{perimeter} &= 2 \\times (" + fmt(W) + " + " + fmt(H) + ") \\\\ &= " + fmt(ans2) + " \\end{aligned} \\] So the perimeter is <b>" + fmt(ans2) + " cm</b>.";
-    var q = numq(prompt2, ans2, 0.01, sol2, { mode: "rect-perimeter", w: w, h: h, k: k2 });
+    var q = numq(prompt2, ans2, 0.01, sol2, { mode: "rect-perimeter",shape:"rect-perimeter", w: w, h: h, k: k2 });
     q.figure = solRectPair({ w1: w, h1: h, wLab1: fmt(w) + " cm", hLab1: fmt(h) + " cm", cap1: "Original", w2: W, h2: H, wLab2: fmt(W) + " cm", hLab2: "?", cap2: "Similar", aria: "A rectangle and a similar rectangle with labelled sides" });
     return q;
   }
@@ -465,7 +465,7 @@ E("u7-similar-two-step-num", 7, ["10.15"], 2, "gen", function () {
   var sB = sA * kA, ans3 = Math.round(sB * kB * 100) / 100;
   var prompt3 = "Figure A, figure B and figure C are all similar. A side of figure A is " + fmt(sA) + " cm, and the matching side of figure B is " + fmt(sB) + " cm. Figure C is drawn from figure B with scale factor " + fmt(kB) + ". How long is the side of figure C that matches the " + fmt(sA) + " cm side of figure A, in centimetres?";
   var sol3 = "Work through figure B first, then apply the second scale factor: \\[ \\begin{aligned} \\text{side in B} &= " + fmt(sB) + " \\\\ \\text{side in C} &= " + fmt(sB) + " \\times " + fmt(kB) + " \\\\ &= " + fmt(ans3) + " \\end{aligned} \\] So the matching side of figure C is <b>" + fmt(ans3) + " cm</b>.";
-  var q = numq(prompt3, ans3, 0.01, sol3, { mode: "chain-scale", sA: sA, sB: sB, kB: kB });
+  var q = numq(prompt3, ans3, 0.01, sol3, { mode: "chain-scale",shape:"chain-scale", sA: sA, sB: sB, kB: kB });
     q.figure = solBarsFig([{ name: "Figure A", len: sA, lab: fmt(sA) + " cm" }, { name: "Figure B", len: sB, lab: fmt(sB) + " cm" }, { name: "Figure C", len: ans3, lab: "?" }], "Matching side lengths of three similar figures as bars");
     return q;
 }, ["Split the problem into steps: find a scale factor first, then use it.", "Use the pair of matching lengths you are given to get the scale factor before finding anything else."]);
@@ -481,7 +481,7 @@ E("u7-indirect-measure-num", 7, ["10.19"], 2, "gen", function () {
     var sTree = Math.round(ss * mult * 10) / 10, ans = Math.round(hs * mult * 100) / 100;
     var prompt = "A stick " + fmt(hs) + " m tall casts a shadow " + fmt(ss) + " m long. At the same time, a tree casts a shadow " + fmt(sTree) + " m long. The tree and stick triangles are similar. How tall is the tree, in metres?";
     var sol = "The tree shadow is a multiple of the stick shadow: \\[ \\begin{aligned} " + fmt(sTree) + " \\div " + fmt(ss) + " &= " + fmt(mult) + " \\\\ \\text{tree height} &= " + fmt(hs) + " \\times " + fmt(mult) + " \\\\ &= " + fmt(ans) + " \\end{aligned} \\] So the tree is <b>" + fmt(ans) + " m</b> tall.";
-    var q = numq(prompt, ans, 0.01, sol, { mode: "tree-shadow", hs: hs, ss: ss, mult: mult });
+    var q = numq(prompt, ans, 0.01, sol, { mode: "tree-shadow",shape:"shadow triangles", hs: hs, ss: ss, mult: mult });
     q.figure = solShadowFig([{ name: "Stick", h: hs, s: ss, hLab: fmt(hs) + " m", sLab: fmt(ss) + " m" }, { name: "Tree", h: ans, s: sTree, hLab: "?", sLab: fmt(sTree) + " m" }], "A stick and a tree with their shadows");
     return q;
   }
@@ -491,7 +491,7 @@ E("u7-indirect-measure-num", 7, ["10.19"], 2, "gen", function () {
     var sB = Math.round(sp * mult2 * 10) / 10, ans2 = Math.round(hp * mult2 * 100) / 100;
     var prompt2 = "To measure a building, a student " + fmt(hp) + " m tall stands so her shadow is " + fmt(sp) + " m long. The building shadow at the same time is " + fmt(sB) + " m long. Using similar triangles, how tall is the building, in metres?";
     var sol2 = "Compare the shadows first, then scale the height by the same factor: \\[ \\begin{aligned} " + fmt(sB) + " \\div " + fmt(sp) + " &= " + fmt(mult2) + " \\\\ \\text{building height} &= " + fmt(hp) + " \\times " + fmt(mult2) + " \\\\ &= " + fmt(ans2) + " \\end{aligned} \\] So the building is <b>" + fmt(ans2) + " m</b> tall.";
-    var q = numq(prompt2, ans2, 0.01, sol2, { mode: "building-shadow", hp: hp, sp: sp, mult: mult2 });
+    var q = numq(prompt2, ans2, 0.01, sol2, { mode: "building-shadow",shape:"shadow triangles", hp: hp, sp: sp, mult: mult2 });
     q.figure = solShadowFig([{ name: "Student", h: hp, s: sp, hLab: fmt(hp) + " m", sLab: fmt(sp) + " m" }, { name: "Building", h: ans2, s: sB, hLab: "?", sLab: fmt(sB) + " m" }], "A student and a building with their shadows");
     return q;
   }
@@ -499,7 +499,7 @@ E("u7-indirect-measure-num", 7, ["10.19"], 2, "gen", function () {
   var ans3 = Math.round(d * per * 100) / 100;
   var prompt3 = "On a scale diagram of a pond, the distance across the pond measures " + fmt(d) + " cm. The diagram scale is 1 cm represents " + fmt(per) + " m. What is the real distance across the pond, in metres?";
   var sol3 = "Multiply the diagram distance by the real length each centimetre stands for: \\[ \\begin{aligned} \\text{real distance} &= " + fmt(d) + " \\times " + fmt(per) + " \\\\ &= " + fmt(ans3) + " \\end{aligned} \\] So the real distance across the pond is <b>" + fmt(ans3) + " m</b>.";
-  var q = numq(prompt3, ans3, 0.01, sol3, { mode: "pond-scale", d: d, per: per });
+  var q = numq(prompt3, ans3, 0.01, sol3, { mode: "pond-scale",shape:"scale diagram", d: d, per: per });
     var figB = '<ellipse cx="170" cy="98" rx="118" ry="52" fill="#ffffff" stroke="' + FIG_INK + '" stroke-width="2"/>';
     figB += figLine(52,98,288,98,{dash:true,w:1.6});
     figB += solT(170, 72, fmt(d) + " cm", 12, false);
@@ -569,14 +569,14 @@ E("u7-complete-half", 7, ["10.9"], 1, "gen", function () {
         { t: u7Coord(cand[1]), fb: "That is P itself; the mirror image must be on the other side of the line." },
         { t: u7Coord(cand[2]), fb: "The distance from the line is right, but the point is shifted one unit along the line." },
         { t: u7Coord(cand[3]), fb: vert ? "That moves P sideways across the line by the wrong amount." : "That moves P across the line by the wrong amount." }
-      ], sol, { mode: vert ? "complete-vert" : "complete-horiz", P: P.join(","), Pp: Pp.join(","), m: m });
+      ], sol, { mode: vert ? "complete-vert" : "complete-horiz",shape:(vert ? "complete-vert" : "complete-horiz"), P: P.join(","), Pp: Pp.join(","), m: m });
     q.figure = grid;
     return q;
   }
   var qf = mcq("The diagram shows half of a shape on a grid, with a dashed line of symmetry. Vertex P is at (-2, 1). Which point is the mirror image of P that completes the shape?",
     { t: "(2, 1)", fb: "Correct." },
     [{ t: "(-2, 1)", fb: "That is P itself." }, { t: "(2, 2)", fb: "That is shifted one unit along the line." }, { t: "(1, -2)", fb: "That swaps the coordinates." }],
-    "P is 2 units left of the y-axis, so its mirror image is 2 units right at the same height: <b>(2, 1)</b>.", { mode: "complete-vert", P: "-2,1", Pp: "2,1", m: 0 });
+    "P is 2 units left of the y-axis, so its mirror image is 2 units right at the same height: <b>(2, 1)</b>.", { mode: "complete-vert",shape:"complete-vert", P: "-2,1", Pp: "2,1", m: 0 });
   qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, lines: [{ a: [0, -6], b: [0, 6], dash: true, w: 2 }], shapes: [{ pts: [[0, 3], [-1, 2], [-2, 1], [0, -1]], fill: FIG_SHADE }], marks: [{ p: [-2, 1], label: "P", dx: -12, dy: 0 }], aria: "Half of a shape on a grid with a dashed line of symmetry" });
   return qf;
 }, ["Count how far P is from the dashed line; the mirror point is the same distance on the other side.", "The mirror point keeps the coordinate along the line and flips the distance across it."]);
@@ -691,14 +691,14 @@ E("u7-rotate-vertex", 7, ["10.10"], 2, "gen", function () {
         { t: u7Coord(wrong), fb: "That turns the step the other way; check the stated direction." },
         { t: u7Coord(aboutOrigin), fb: "That rotates about the origin; this turn is about vertex " + names[pivotIdx] + "." },
         { t: u7Coord(P), fb: "That is the starting point of vertex " + names[askIdx] + "; only the pivot stays in place." }
-      ], sol, { mode: cw ? "rot-cw" : "rot-ccw", V: V.join(","), P: P.join(","), img: img.join(",") });
+      ], sol, { mode: cw ? "rot-cw" : "rot-ccw",shape:(cw ? "rot-cw" : "rot-ccw"), V: V.join(","), P: P.join(","), img: img.join(",") });
     q.figure = grid;
     return q;
   }
   var qf = mcq("Triangle ABC has vertices A(0, 0), B(3, 0) and C(0, 2). The triangle is rotated 90° clockwise about vertex A. What are the coordinates of the image of vertex B?",
     { t: "(0, -3)", fb: "Correct." },
     [{ t: "(0, 3)", fb: "That turns the step the other way." }, { t: "(3, 0)", fb: "That is the starting point of B." }, { t: "(-3, 0)", fb: "That is a half turn, not a quarter turn." }],
-    "The step from A to B is (3, 0); a 90° clockwise turn makes it (0, -3), so the image of B is <b>(0, -3)</b>.", { mode: "rot-cw", V: "0,0", P: "3,0", img: "0,-3" });
+    "The step from A to B is (3, 0); a 90° clockwise turn makes it (0, -3), so the image of B is <b>(0, -3)</b>.", { mode: "rot-cw",shape:"rot-cw", V: "0,0", P: "3,0", img: "0,-3" });
   qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[0, 0], [3, 0], [0, 2]], fill: FIG_SHADE }], marks: [{ p: [0, 0], label: "A", dx: -11, dy: -11 }, { p: [3, 0], label: "B", dx: 11, dy: -11 }, { p: [0, 2], label: "C", dx: -11, dy: -11 }], aria: "A triangle on a grid" });
   return qf;
 }, ["The pivot vertex stays fixed; every other vertex swings around it.", "Find the step from the pivot to the named vertex, turn that step 90 degrees, then add it back to the pivot."]);
@@ -977,14 +977,14 @@ E("u7-complete-transformation", 7, ["10.12"], 2, "gen", function () {
         { t: d1, fb: "The symmetry part is right, but that point uses the wrong rule for B." },
         { t: d2, fb: "The point for B is right, but the combined picture does not have that symmetry." },
         { t: d3, fb: "Both parts are wrong: the point uses the wrong rule, and the symmetry does not match." }
-      ], sol, { mode: "complete-" + mode, A: A.join(","), B: B.join(","), Bp: Bp.join(",") });
+      ], sol, { mode: "complete-" + mode,shape:("complete-" + mode), A: A.join(","), B: B.join(","), Bp: Bp.join(",") });
     q.figure = grid;
     return q;
   }
   var qf = mcq("Triangle ABC has vertices A(1, 1), B(4, 2) and C(2, 4). It is reflected across the y-axis. The image of A is A' at (-1, 1), as shown. Which statement correctly completes the transformation and describes the symmetry of the combined picture?",
     { t: "B' is at (-4, 2), and the combined picture has line symmetry across the y-axis.", fb: "Correct." },
     [{ t: "B' is at (4, -2), and the combined picture has line symmetry across the y-axis.", fb: "That point uses the wrong rule for B." }, { t: "B' is at (-4, 2), and the combined picture has rotation symmetry of order 2 about the origin.", fb: "The point is right, but the symmetry is wrong." }, { t: "B' is at (4, -2), and the combined picture has rotation symmetry of order 2 about the origin.", fb: "Both parts are wrong." }],
-    "The rule is \\((x, y) \\to (-x, y)\\), so B lands at (-4, 2), and the pair folds along the y-axis.", { mode: "complete-reflY", A: "1,1", B: "4,2", Bp: "-4,2" });
+    "The rule is \\((x, y) \\to (-x, y)\\), so B lands at (-4, 2), and the pair folds along the y-axis.", { mode: "complete-reflY",shape:"complete-reflY", A: "1,1", B: "4,2", Bp: "-4,2" });
   qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[1, 1], [4, 2], [2, 4]], fill: FIG_SHADE }], marks: [{ p: [1, 1], label: "A", dx: 11, dy: -11 }, { p: [4, 2], label: "B", dx: 11, dy: -11 }, { p: [2, 4], label: "C", dx: 11, dy: -11 }, { p: [-1, 1], label: "A'", dx: -13, dy: -11 }], aria: "A triangle and one image vertex on a grid" });
   return qf;
 }, ["Apply the same rule to the named vertex that the given image vertex shows.", "First find where B lands using the rule, then name the symmetry of the shape and image together."]);
@@ -1405,14 +1405,14 @@ E("u7-complete-pair", 7, ["10.9"], 2, "gen", function () {
         { t: swapT, fb: "Those are the right two points, but they are assigned to the wrong vertices; P' belongs with P." },
         { t: shiftT, fb: "P' is shifted one unit along the line; its distance across the line is right but its height must match P." },
         { t: axisT, fb: m === 0 ? "Q' is shifted one unit along the line; its distance across the line is right but its position must match Q." : "P' there is mirrored across the axis instead of across the dashed line; use the dashed line's position." }
-      ], sol, { mode: vert ? "complete-pair-vert" : "complete-pair-horiz", P: P.join(","), Q: Q.join(","), Pp: Pp.join(","), Qp: Qp.join(","), m: m });
+      ], sol, { mode: vert ? "complete-pair-vert" : "complete-pair-horiz",shape:(vert ? "complete-pair-vert" : "complete-pair-horiz"), P: P.join(","), Q: Q.join(","), Pp: Pp.join(","), Qp: Qp.join(","), m: m });
     q.figure = grid;
     return q;
   }
   var qf = mcq("The diagram shows half of a shape on a grid, with a dashed line of symmetry. Vertices P and Q of the half shape are marked. Which statement gives the mirror images P' and Q' that complete the shape?",
     { t: "P' is at (2, 1) and Q' is at (3, -2).", fb: "Correct." },
     [{ t: "P' is at (3, -2) and Q' is at (2, 1).", fb: "The points are assigned to the wrong vertices." }, { t: "P' is at (2, 2) and Q' is at (3, -2).", fb: "P' is shifted one unit along the line." }, { t: "P' is at (2, 1) and Q' is at (3, -1).", fb: "Q' is shifted one unit along the line." }],
-    "P is 2 units left of the y-axis, so P' is (2, 1); Q is 3 units left, so Q' is (3, -2). So the mirror images are: <b>P' is at (2, 1) and Q' is at (3, -2).</b>", { mode: "complete-pair-vert", P: "-2,1", Q: "-3,-2", Pp: "2,1", Qp: "3,-2", m: 0 });
+    "P is 2 units left of the y-axis, so P' is (2, 1); Q is 3 units left, so Q' is (3, -2). So the mirror images are: <b>P' is at (2, 1) and Q' is at (3, -2).</b>", { mode: "complete-pair-vert",shape:"complete-pair-vert", P: "-2,1", Q: "-3,-2", Pp: "2,1", Qp: "3,-2", m: 0 });
   qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, lines: [{ a: [0, -6], b: [0, 6], dash: true, w: 2 }], shapes: [{ pts: [[0, 3], [-2, 1], [-3, -2], [0, -4]], fill: FIG_SHADE }], marks: [{ p: [-2, 1], label: "P", dx: -12, dy: 0 }, { p: [-3, -2], label: "Q", dx: -12, dy: 0 }], aria: "Half of a shape on a grid with a dashed line of symmetry" });
   return qf;
 }, ["Count how far each marked vertex is from the dashed line; each mirror point is the same distance on the other side.", "Mirror the two vertices one at a time, keeping each one's position along the line."]);
@@ -1478,14 +1478,14 @@ E("u7-rotate-pair", 7, ["10.10"], 2, "gen", function () {
         { t: dBoth, fb: "Both vertices there are turned the wrong way; a " + dirW + " turn swaps the run and the rise and flips one sign." },
         { t: dMix1, fb: NAMES[iX] + "' is right, but " + NAMES[iY] + "' is turned the wrong way; use the same turning direction for both." },
         { t: dMix2, fb: NAMES[iY] + "' is right, but " + NAMES[iX] + "' is turned the wrong way; use the same turning direction for both." }
-      ], sol, { mode: "rotate-pair", cw: cw, pivot: NAMES[pts.indexOf(V)], pts: pts.join(";"), imgs: imgs.join(";") });
+      ], sol, { mode: "rotate-pair", shape: cw ? "clockwise" : "counterclockwise", cw: cw, pivot: NAMES[pts.indexOf(V)], pts: pts.join(";"), imgs: imgs.join(";") });
     q.figure = grid;
     return q;
   }
   var qf = mcq("Triangle ABC has vertices A(-2, 1), B(1, 1) and C(1, 3). The triangle is rotated 90° clockwise about vertex B. Which statement gives the images of vertices A and C?",
     { t: "A' is at (1, 4) and C' is at (3, 1).", fb: "Correct." },
     [{ t: "A' is at (1, -2) and C' is at (-1, 1).", fb: "Both vertices are turned the wrong way." }, { t: "A' is at (1, 4) and C' is at (-1, 1).", fb: "C' is turned the wrong way." }, { t: "A' is at (1, -2) and C' is at (3, 1).", fb: "A' is turned the wrong way." }],
-    "A is 3 left of B; a clockwise quarter turn about B sends that step to 3 up, so A' is (1, 4). C is 2 up from B, which becomes 2 right, so C' is (3, 1). So the images are: <b>A' is at (1, 4) and C' is at (3, 1).</b>", { mode: "rotate-pair", cw: true, pivot: "B", pts: "-2,1;1,1;1,3", imgs: "1,4;1,1;3,1" });
+    "A is 3 left of B; a clockwise quarter turn about B sends that step to 3 up, so A' is (1, 4). C is 2 up from B, which becomes 2 right, so C' is (3, 1). So the images are: <b>A' is at (1, 4) and C' is at (3, 1).</b>", { mode: "rotate-pair", shape: "clockwise", cw: true, pivot: "B", pts: "-2,1;1,1;1,3", imgs: "1,4;1,1;3,1" });
   qf.figure = gridSVG({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[-2, 1], [1, 1], [1, 3]], fill: FIG_SHADE }], marks: [{ p: [-2, 1], label: "A" }, { p: [1, 1], label: "B" }, { p: [1, 3], label: "C" }], aria: "A triangle ABC on a grid" });
   return qf;
 }, ["The pivot vertex stays fixed; work out each other vertex's step from the pivot and turn that step a quarter turn.", "A clockwise quarter turn sends a step (right a, up b) to (right b, down a); counterclockwise sends it to (left b, up a)."]);

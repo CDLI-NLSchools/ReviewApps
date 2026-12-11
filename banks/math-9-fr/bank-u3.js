@@ -144,7 +144,7 @@ E("u3-interchanged-base-exponent", 3, ["3.4", "3.5"], 1, "gen", function () {
         { t: "\\(" + b + "^{" + b + "}\\)", fb: "Cela change l'exposant pour qu'il égale la base." }
       ],
       "Développe chaque puissance : \\[ \\begin{aligned} " + a + "^{" + b + "} &= " + fmtD(va) + " \\\\ " + b + "^{" + a + "} &= " + fmtD(vb) + " \\end{aligned} \\] En comparant les valeurs, la plus grande puissance est <b>" + greater + "</b>.",
-      { mode: "which-greater", a: a, b: b });
+      { mode: "which-greater",shape:"which-greater", a: a, b: b });
   }
   if (mode === "difference") {
     var diff = Math.abs(va - vb);
@@ -158,7 +158,7 @@ E("u3-interchanged-base-exponent", 3, ["3.4", "3.5"], 1, "gen", function () {
     return mcq("Quelle est la différence entre \\(" + a + "^{" + b + "}\\) et \\(" + b + "^{" + a + "}\\) ?",
       { t: fmtD(diff), fb: "Exact. Tu as trouvé les deux valeurs et tu les as soustraites." }, ds,
       "Trouve d'abord chaque valeur : \\[ \\begin{aligned} " + a + "^{" + b + "} &= " + fmtD(va) + " \\\\ " + b + "^{" + a + "} &= " + fmtD(vb) + " \\end{aligned} \\] La différence est \\(" + fmtD(Math.max(va, vb)) + "-" + fmtD(Math.min(va, vb)) + "=" + fmtD(diff) + "\\). Donc la différence est <b>" + fmtD(diff) + "</b>.",
-      { mode: "difference-interchanged", a: a, b: b });
+      { mode: "difference-interchanged",shape:"difference-interchanged", a: a, b: b });
   }
   var isA = (mode === "evalA");
   var base = isA ? a : b, exp = isA ? b : a, val = isA ? va : vb;
@@ -172,7 +172,7 @@ E("u3-interchanged-base-exponent", 3, ["3.4", "3.5"], 1, "gen", function () {
   return mcq("Quelle est la valeur de \\(" + base + "^{" + exp + "}\\) ?",
     { t: fmtD(val), fb: "Exact. La base se répète autant de fois que l'exposant l'indique." }, ds2,
     "La base \\(" + base + "\\) se répète \\(" + exp + "\\) fois : \\[ \\begin{aligned} " + base + "^{" + exp + "} &= " + fmtD(val) + " \\end{aligned} \\] Donc la valeur est <b>" + fmtD(val) + "</b>.",
-    { mode: "evaluate-interchanged", base: base, exp: exp });
+    { mode: "evaluate-interchanged",shape:"evaluate-interchanged", base: base, exp: exp });
 }, ["Développe les deux puissances en multiplication répétée avant de comparer ou de soustraire.", "Écris la première puissance au complet, en multipliant la base par elle-même."]);
 
 E("u3-parentheses-sign", 3, ["3.8"], 1, "gen", function () {
@@ -195,7 +195,7 @@ E("u3-parentheses-sign", 3, ["3.8"], 1, "gen", function () {
   return mcq("Calcule \\(" + shown + "\\).",
     { t: fmtD(val), fb: "Exact. Tu as bien tenu compte des parenthèses et du signe." }, ds,
     explain + " \\[ \\begin{aligned} " + shown + " &= " + fmtD(val) + " \\end{aligned} \\] Donc la valeur est <b>" + fmtD(val) + "</b>.",
-    { mode: "parentheses-" + form, b: b, e: e });
+    { mode: "parentheses-" + form,shape:("parentheses-" + form), b: b, e: e });
 }, ["Regarde ce que les parenthèses couvrent. Cela te dit quelle est la base.", "Calcule d'abord la partie avec la puissance, puis applique le signe donné par les parenthèses."]);
 
 E("u3-zero-exponent", 3, ["3.9"], 1, "gen", function () {
@@ -210,7 +210,7 @@ E("u3-zero-exponent", 3, ["3.9"], 1, "gen", function () {
     return mcq("Une régularité montre \\(" + a + "^{3}=" + fmtD(Math.pow(a, 3)) + "\\), \\(" + a + "^{2}=" + fmtD(Math.pow(a, 2)) + "\\) et \\(" + a + "^{1}=" + fmtD(a) + "\\). Chaque étape divise par \\(" + a + "\\). Que vaut \\(" + a + "^{0}\\) ?",
       { t: "1", fb: "Exact. Diviser une fois de plus par la base donne un." }, ds,
       "Chaque étape vers le bas divise par \\(" + a + "\\) : \\[ \\begin{aligned} " + a + "^{1}\\div " + a + " &= " + fmtD(a) + "\\div " + a + " \\\\ &= 1 \\end{aligned} \\] Donc la valeur est <b>1</b>.",
-      { mode: "zero-pattern", a: a });
+      { mode: "zero-pattern",shape:"zero-pattern", a: a });
   }
   var aList = [];
   for (var ai = -20; ai <= 20; ai++) { if (ai !== 0 && ai !== 1 && ai !== -1) aList.push(ai); }
@@ -226,7 +226,7 @@ E("u3-zero-exponent", 3, ["3.9"], 1, "gen", function () {
   return mcq("Calcule \\(" + shownA + "\\).",
     { t: "1", fb: "Exact. Toute base non nulle à la puissance zéro égale un." }, ds2,
     "Une puissance d'exposant \\(0\\) avec une base non nulle égale \\(1\\) : \\[ \\begin{aligned} " + shownA + " &= 1 \\end{aligned} \\] Donc la valeur est <b>1</b>.",
-    { mode: "zero-direct", a: a2 });
+    { mode: "zero-direct",shape:"zero-direct", a: a2 });
 }, ["Pense à la régularité quand l'exposant diminue de un chaque fois.", "Divise la valeur de la puissance d'exposant 1 par la base pour arriver à la puissance d'exposant 0."]);
 
 E("u3-product-law", 3, ["3.11"], 1, "gen", function () {
@@ -296,7 +296,7 @@ E("u3-two-laws-evaluate", 3, ["3.12"], 1, "gen", function () {
   }
   return numq("Calcule \\(" + expr + "\\) en l'écrivant d'abord comme une seule puissance.", val, 0,
     "Applique d'abord la loi des exposants, puis calcule : \\[ \\begin{aligned} " + steps + " \\end{aligned} \\] Donc la valeur est <b>" + fmtD(val) + "</b>.",
-    { mode: "two-laws-" + mode, a: a });
+    { mode: "two-laws-" + mode,shape:("two-laws-" + mode), a: a });
 }, ["Utilise une loi des exposants pour écrire d'abord l'expression comme une seule puissance.", "Combine les exposants avec la loi qui correspond, puis calcule cette puissance."]);
 
 // Solution display fix Nov 29, 2026 (quotDec mode only): the squared value printed with fmtD's default 2 decimals, so exact values showed rounded (1,75^2 = 3,0625 shown as 3,06 against the key 3,0625). dval now prints at 4 decimals; every dealt dv has at most 2 decimals, so its square has at most 4 and the display is exact on every deal. Key unchanged. (Mirror of the math-9 fix.)
@@ -307,7 +307,7 @@ E("u3-power-of-product-quotient", 3, ["3.12"], 1, "gen", function () {
     var val = Math.pow(a * b, n);
     return numq("Calcule \\((" + a + "\\times " + b + ")^{" + n + "}\\).", val, 0,
       "Calcule d'abord la valeur entre parenthèses, puis applique la puissance : \\[ \\begin{aligned} (" + a + "\\times " + b + ")^{" + n + "} &= " + fmtD(a * b) + "^{" + n + "} \\\\ &= " + fmtD(val) + " \\end{aligned} \\] Donc la valeur est <b>" + fmtD(val) + "</b>.",
-      { mode: "power-of-product", a: a, b: b, n: n });
+      { mode: "power-of-product",shape:"power of product", a: a, b: b, n: n });
   }
   if (mode === "quotInt") {
     var pairs = [[6, 2], [6, 3], [8, 2], [8, 4], [9, 3], [10, 2], [10, 5], [12, 3], [12, 4], [15, 3], [15, 5], [20, 4]];
@@ -315,13 +315,13 @@ E("u3-power-of-product-quotient", 3, ["3.12"], 1, "gen", function () {
     var val2 = Math.pow(q, n2);
     return numq("Calcule \\((" + pr[0] + "\\div " + pr[1] + ")^{" + n2 + "}\\).", val2, 0,
       "Calcule d'abord la valeur entre parenthèses, puis applique la puissance : \\[ \\begin{aligned} (" + pr[0] + "\\div " + pr[1] + ")^{" + n2 + "} &= " + fmtD(q) + "^{" + n2 + "} \\\\ &= " + fmtD(val2) + " \\end{aligned} \\] Donc la valeur est <b>" + fmtD(val2) + "</b>.",
-      { mode: "power-of-quotient-int", a: pr[0], b: pr[1], n: n2 });
+      { mode: "power-of-quotient-int",shape:"power of quotient", a: pr[0], b: pr[1], n: n2 });
   }
   var dpairs = [[3, 2], [5, 2], [7, 2], [9, 2], [5, 4], [3, 4], [7, 4], [9, 4], [6, 4], [10, 4]];
   var dp = pick(dpairs), dv = dp[0] / dp[1], dval = dv * dv;
   return numq("Calcule \\((" + dp[0] + "\\div " + dp[1] + ")^{2}\\). Donne ta réponse comme nombre décimal.", dval, 0.01,
     "Calcule d'abord la valeur entre parenthèses, puis mets-la au carré : \\[ \\begin{aligned} (" + dp[0] + "\\div " + dp[1] + ")^{2} &= " + fmtD(dv) + "^{2} \\\\ &= " + fmtD(dval, 4) + " \\end{aligned} \\] Donc la valeur est <b>" + fmtD(dval, 4) + "</b>.",
-    { mode: "power-of-quotient-dec", a: dp[0], b: dp[1], n: 2 });
+    { mode: "power-of-quotient-dec",shape:"power of quotient", a: dp[0], b: dp[1], n: 2 });
 }, ["Commence par la valeur entre parenthèses.", "Calcule entre les parenthèses, puis applique la puissance extérieure à cette valeur."]);
 
 E("u3-sum-of-powers", 3, ["3.13"], 1, "gen", function () {
@@ -409,7 +409,7 @@ E("u3-three-laws-evaluate", 3, ["3.12"], 2, "gen", function () {
     if (Math.abs(val) > 90000) { f = 1; v2 = b; val = v1 * v2; }
     return numq("Calcule \\((-" + b + ")^{" + e + "}\\times " + b + "^{" + f + "}\\).", val, 0,
       "Calcule d'abord chaque puissance, en surveillant les parenthèses pour le signe : \\[ \\begin{aligned} (-" + b + ")^{" + e + "}\\times " + b + "^{" + f + "} &= " + fmtD(v1) + "\\times " + fmtD(v2) + " \\\\ &= " + fmtD(val) + " \\end{aligned} \\] Donc la valeur est <b>" + fmtD(val) + "</b>.",
-      { mode: "three-laws-negbase", b: b, e: e, f: f });
+      { mode: "three-laws-negbase",shape:"three-laws-negbase", b: b, e: e, f: f });
   }
   var tuples = [];
   for (var a = 2; a <= 5; a++) for (var m = 2; m <= 3; m++) for (var n = 2; n <= 3; n++) for (var p = 1; p <= 3; p++) {
@@ -421,7 +421,7 @@ E("u3-three-laws-evaluate", 3, ["3.12"], 2, "gen", function () {
   var val2 = Math.pow(a2, tot2);
   return numq("Calcule \\(((" + a2 + "^{" + m2 + "})^{" + n2 + "}\\times " + a2 + "^{" + p2 + "})\\div " + a2 + "\\).", val2, 0,
     "Applique les lois une à la fois : \\[ \\begin{aligned} ((" + a2 + "^{" + m2 + "})^{" + n2 + "}\\times " + a2 + "^{" + p2 + "})\\div " + a2 + " &= " + a2 + "^{" + tot2 + "} \\\\ &= " + fmtD(val2) + " \\end{aligned} \\] Donc la valeur est <b>" + fmtD(val2) + "</b>.",
-    { mode: "three-laws-chain", a: a2, m: m2, n: n2, p: p2 });
+    { mode: "three-laws-chain",shape:"three-laws-chain", a: a2, m: m2, n: n2, p: p2 });
 }, ["Travaille avec les lois dans un ordre logique, une loi à la fois.", "Commence par la puissance d'une puissance entre parenthèses."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. 3.13 and 3.14 name determining the sum and the difference of two powers and recording the process; the stem also names the first step outright.

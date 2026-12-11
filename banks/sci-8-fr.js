@@ -3215,14 +3215,14 @@ E("s8f-u2-masse-poids-lieux", 2, ["SC8.4.8"], 2, "gen", function () {
       ["Sa masse devient nulle elle aussi, en même temps que son poids, parce qu'il n'y a plus aucune gravité pour retenir la matière de la trousse en orbite",
        "Son poids mesuré reste exactement le même que celui qu'elle avait sur la Terre, parce que le poids d'un objet ne dépend que de sa masse et de rien d'autre",
        "Sa masse augmente légèrement pendant le voyage, parce que tous les objets gonflent toujours un peu quand ils se trouvent dans le vide de l'espace"],
-      "La masse (la quantité de matière) ne change pas de lieu; le poids dépend de la gravité, et en chute libre orbitale le poids apparent est nul. <b>Sa masse reste " + m + " kg, mais son poids devient pratiquement nul</b>.", { m: m, lieu: lieu.n });
+      "La masse (la quantité de matière) ne change pas de lieu; le poids dépend de la gravité, et en chute libre orbitale le poids apparent est nul. <b>Sa masse reste " + m + " kg, mais son poids devient pratiquement nul</b>.", { m: m, lieu: lieu.n, shape: "mass stays, weight changes" });
   }
   return mcq("Une trousse d'outils de " + m + " kg pèse environ " + wT + " N sur la Terre. On l'apporte sur " + lieu.n + ", où la gravité vaut " + String(lieu.g).replace(".", ",") + " N/kg (" + lieu.f + "). Quels sont sa masse et son poids là-bas?",
     "Sa masse reste " + m + " kg et son poids devient environ " + wL + " N",
     ["Sa masse devient environ " + Math.round(m * lieu.g / 9.8) + " kg et son poids reste " + wT + " N",
      "Sa masse et son poids deviennent tous les deux environ " + wL + " dans leurs unités respectives",
      "Sa masse reste " + m + " kg et son poids reste exactement " + wT + " N, comme sur la Terre"],
-    "La masse ne change pas de lieu : " + m + " kg partout. Le poids se calcule par masse × gravité du lieu : " + m + " × " + String(lieu.g).replace(".", ",") + " \u2248 <b>" + wL + " N</b>.", { m: m, lieu: lieu.n });
+    "La masse ne change pas de lieu : " + m + " kg partout. Le poids se calcule par masse × gravité du lieu : " + m + " × " + String(lieu.g).replace(".", ",") + " \u2248 <b>" + wL + " N</b>.", { m: m, lieu: lieu.n, shape: "calculate weight" });
 }, ["La masse est la quantité de matière : elle ne change pas de lieu.", "Le poids vaut masse × gravité du lieu; recalcule-le sur place."]);
 
 
@@ -3661,17 +3661,17 @@ E("s8f-u3-angle-calc", 3, ["SC8.7.3"], 2, "gen", function () {
     key = ang + " degrés";
     dis = dis3(ang, [90 - ang, ang + 15, ang - 15, ang + 5, 2 * ang, 90 - ang + 5]);
     sol = "Selon la loi de la réflexion, l'angle de réflexion est égal à l'angle d'incidence : " + ang + " degrés, les deux mesurés à partir de la normale.";
-    q = mcq("Le diagramme montre un rayon qui frappe un miroir plan avec un angle d'incidence de " + ang + " degrés. Quel est l'angle de réflexion?", key, dis, sol, {});
+    q = mcq("Le diagramme montre un rayon qui frappe un miroir plan avec un angle d'incidence de " + ang + " degrés. Quel est l'angle de réflexion?", key, dis, sol, { shape: mode === "reflect" ? "angle of reflection" : mode === "surface" ? "from surface to incidence" : "between the rays" });
   } else if (mode === "surface") {
     key = (90 - ang) + " degrés";
     dis = dis3(90 - ang, [ang, 90 - ang + 10, 90 - ang - 10, 90 - ang + 15, ang + 5]);
     sol = "Les " + ang + " degrés du diagramme sont mesurés à partir de la surface du miroir. Les angles d'incidence se mesurent à partir de la normale, et la normale est à 90 degrés de la surface, donc l'angle d'incidence est 90 - " + ang + " = " + (90 - ang) + " degrés.";
-    q = mcq("Un rayon frappe un miroir plan de sorte que le rayon fait un angle de " + ang + " degrés avec la surface du miroir, comme montré. Quel est l'angle d'incidence?", key, dis, sol, {});
+    q = mcq("Un rayon frappe un miroir plan de sorte que le rayon fait un angle de " + ang + " degrés avec la surface du miroir, comme montré. Quel est l'angle d'incidence?", key, dis, sol, { shape: mode === "reflect" ? "angle of reflection" : mode === "surface" ? "from surface to incidence" : "between the rays" });
   } else {
     key = (180 - 2 * ang) + " degrés";
     dis = dis3(180 - 2 * ang, [2 * ang, 90 - ang, 180 - ang, 180 - 2 * ang + 10, 180 - 2 * ang - 10]);
     sol = "L'angle de réflexion est égal à l'angle d'incidence, " + ang + " degrés. Sur la ligne droite du côté de la normale, l'angle entre le rayon incident et le rayon réfléchi est 180 - " + ang + " - " + ang + " = " + (180 - 2 * ang) + " degrés.";
-    q = mcq("Un rayon se réfléchit sur un miroir plan avec un angle d'incidence de " + ang + " degrés, comme montré. Quel est l'angle entre le rayon incident et le rayon réfléchi?", key, dis, sol, {});
+    q = mcq("Un rayon se réfléchit sur un miroir plan avec un angle d'incidence de " + ang + " degrés, comme montré. Quel est l'angle entre le rayon incident et le rayon réfléchi?", key, dis, sol, { shape: mode === "reflect" ? "angle of reflection" : mode === "surface" ? "from surface to incidence" : "between the rays" });
   }
   q.figure = s8fReflectSVG(ang, false);
   return q;
@@ -4753,7 +4753,7 @@ E("s8f-u3-angle-mesure", 3, ["SC8.7.3"], 2, "gen", function () {
     if (cand[i] !== ans && cand[i] > 0 && cand[i] < 90 && dis.indexOf(cand[i]) < 0) dis.push(cand[i]);
   }
   dis.sort(function (a, b) { return a - b; });
-  return mcq(q, ans + " degrés", dis.map(function (d) { return d + " degrés"; }), sol, {});
+  return mcq(q, ans + " degrés", dis.map(function (d) { return d + " degrés"; }), sol, { shape: mode === "refl" ? "angle of reflection" : mode === "surf-inc" ? "from surface to incidence" : mode === "surf-refl" ? "from surface to reflection" : "reflected ray to surface" });
 }, ["Repère d'abord à partir de quoi l'angle donné est mesuré : la normale ou la surface.", "Un angle pris à partir de la surface se convertit en soustrayant de 90 degrés."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. The law of reflection (equal angles on the other side of the normal) is recognized at work in described mirror devices (dentist's mirror, garage mirror, hallway mirror), the French counterpart family of the English reflection-design entry. Recognition test.

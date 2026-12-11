@@ -3240,12 +3240,12 @@ E("s8-u2-mass-weight-places", 2, ["SC8.4.8"], 2, "gen", function () {
     while (wrongs.length < 3) wrongs.push(sf(w + wrongs.length * 3 + 1));
     return mcq("An astronaut's tool kit has a mass of " + sf(m) + " kg. What is its weight on " + pl[0] + ", where the gravitational field strength is " + pl[1] + " N/kg?",
       sf(w) + " N", wrongs.slice(0, 3).map(function (x) { return x + " N"; }),
-      "Weight = mass \u00D7 gravitational field strength = " + sf(m) + " kg \u00D7 " + pl[1] + " N/kg = <b>" + sf(w) + " N</b>. The mass stays " + sf(m) + " kg everywhere; only the weight changes with the place.", { m: m, place: pl[0] });
+      "Weight = mass \u00D7 gravitational field strength = " + sf(m) + " kg \u00D7 " + pl[1] + " N/kg = <b>" + sf(w) + " N</b>. The mass stays " + sf(m) + " kg everywhere; only the weight changes with the place.", { m: m, place: pl[0], shape: "calculate weight" });
   }
   return mcq("An astronaut travels from Earth to " + pl[0] + " (gravitational field strength " + pl[1] + " N/kg) with a " + sf(m) + " kg sample case. Which statement is correct?",
     "Its mass stays " + sf(m) + " kg, but its weight changes because gravity differs there",
     ["Its mass changes to match the new gravity, but its weight stays exactly the same", "Both its mass and its weight stay exactly the same as they were on Earth", "Its mass becomes zero in space, so the case has no weight anywhere at all"],
-    "Mass is the amount of matter and does not change with location; weight is the gravitational force on that mass and does change. <b>Its mass stays " + sf(m) + " kg, but its weight changes because gravity differs there</b>.", { m: m, place: pl[0] });
+    "Mass is the amount of matter and does not change with location; weight is the gravitational force on that mass and does change. <b>Its mass stays " + sf(m) + " kg, but its weight changes because gravity differs there</b>.", { m: m, place: pl[0], shape: "mass stays, weight changes" });
 }, ["Mass is the amount of matter and never changes with place.", "Weight is mass times the local gravity; recompute it for the new place."]);
 
 E("s8-u2-cr-viscosity-test", 2, ["SC8.4.2"], 2, "var", varset([
@@ -3681,17 +3681,17 @@ E("s8-u3-angle-calc", 3, ["SC8.7.3"], 2, "gen", function () {
     key = ang + " degrees";
     dis = dis3(ang, [90 - ang, ang + 15, ang - 15, ang + 5, 2 * ang, 90 - ang + 5]);
     sol = "By the law of reflection, the angle of reflection equals the angle of incidence: " + ang + " degrees, both measured from the normal.";
-    q = mcq("The diagram shows a ray striking a plane mirror with an angle of incidence of " + ang + " degrees. What is the angle of reflection?", key, dis, sol, {});
+    q = mcq("The diagram shows a ray striking a plane mirror with an angle of incidence of " + ang + " degrees. What is the angle of reflection?", key, dis, sol, { shape: mode === "reflect" ? "angle of reflection" : mode === "surface" ? "from surface to incidence" : "between the rays" });
   } else if (mode === "surface") {
     key = (90 - ang) + " degrees";
     dis = dis3(90 - ang, [ang, 90 - ang + 10, 90 - ang - 10, 90 - ang + 15, ang + 5]);
     sol = "The diagram's " + ang + " degrees is measured from the mirror's surface. Angles of incidence are measured from the normal, and the normal is 90 degrees to the surface, so the angle of incidence is 90 - " + ang + " = " + (90 - ang) + " degrees.";
-    q = mcq("A ray strikes a plane mirror so that the ray makes an angle of " + ang + " degrees with the mirror's surface, as shown. What is the angle of incidence?", key, dis, sol, {});
+    q = mcq("A ray strikes a plane mirror so that the ray makes an angle of " + ang + " degrees with the mirror's surface, as shown. What is the angle of incidence?", key, dis, sol, { shape: mode === "reflect" ? "angle of reflection" : mode === "surface" ? "from surface to incidence" : "between the rays" });
   } else {
     key = (180 - 2 * ang) + " degrees";
     dis = dis3(180 - 2 * ang, [2 * ang, 90 - ang, 180 - ang, 180 - 2 * ang + 10, 180 - 2 * ang - 10]);
     sol = "The angle of reflection equals the angle of incidence, " + ang + " degrees. On the straight line along the normal's side, the angle between the incoming and outgoing rays is 180 - " + ang + " - " + ang + " = " + (180 - 2 * ang) + " degrees.";
-    q = mcq("A ray reflects off a plane mirror with an angle of incidence of " + ang + " degrees, as shown. What is the angle between the incident ray and the reflected ray?", key, dis, sol, {});
+    q = mcq("A ray reflects off a plane mirror with an angle of incidence of " + ang + " degrees, as shown. What is the angle between the incident ray and the reflected ray?", key, dis, sol, { shape: mode === "reflect" ? "angle of reflection" : mode === "surface" ? "from surface to incidence" : "between the rays" });
   }
   q.figure = s8ReflectSVG(ang, false);
   return q;
@@ -4783,7 +4783,7 @@ E("s8-u3-angle-measure", 3, ["SC8.7.3"], 2, "gen", function () {
     prompt = "A ray reflects off a plane mirror with an angle of incidence of " + inc + " degrees, measured from the normal. What angle does the reflected ray make with the mirror surface?";
     sol = "The angle of reflection is " + inc + " degrees from the normal. The normal is 90 degrees to the surface, so the reflected ray makes 90 - " + inc + " = " + (90 - inc) + " degrees with the mirror surface.";
   }
-  return mcq(prompt, key + " degrees", dis, sol, {});
+  return mcq(prompt, key + " degrees", dis, sol, { shape: mode === "reflect" ? "angle of reflection" : mode === "fromSurface" ? "from surface to reflection" : mode === "between" ? "between the rays" : "reflected ray to surface" });
 }, ["Decide first whether the given angle is measured from the normal or from the surface.", "The law makes the two angles from the normal equal; a surface angle needs a 90 degree conversion."]);
 
 E("s8-u3-mirror-uses", 3, ["SC8.7.3"], 2, "var", varset([
@@ -5027,7 +5027,7 @@ E("s8-u3-bend-predict", 3, ["SC8.7.4"], 2, "gen", function () {
   }
   return mcq(prompt, key, dis,
     p.reason + " The rule is the same at every boundary: entering a denser medium, light slows and bends toward the normal; entering a less dense medium, it speeds up and bends away from the normal.",
-    {});
+    { shape: ask === "bend" ? "bend direction" : ask === "speed" ? "speed change" : "angle comparison" });
 }, ["Entering a denser medium: slows down, bends toward the normal. Entering a less dense medium: speeds up, bends away.", "Decide the density change first; the speed and the bending both follow from it."]);
 
 E("s8-u3-apparent-depth", 3, ["SC8.7.4"], 2, "var", varset([

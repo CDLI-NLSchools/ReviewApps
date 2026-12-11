@@ -677,7 +677,7 @@ E("u2-63-ft-graph-mc",2,["PH11.6.3"],2,"gen",function(){
       F3(ans)+" N·s",
       [F3(sfR(rect,3))+" N·s", F3(sfR(F/(2*t),3))+" N·s", F3(sfR(F*t*2,3))+" N·s"],
       "Impulse is the area under a force-time graph. First find the area of the surrounding rectangle: "+gF(F)+" × "+gF(t)+" = "+iF(rect)+" N·s. A triangle covers half of that rectangle: "+iF(rect)+" / 2 = "+F3(ans)+" N·s. The impulse delivered is "+F3(ans)+" N·s.",
-      {tri:tri,F:F,t:t});
+      {tri:tri,F:F,t:t,shape:"triangle-graph"});
     q.figure=physicsPlotSVG({series:[{pts:[[0,0],[t*0.5,F],[t,0]],shade:true}],xt:[[0,"0"],[t,gF(t)]],yt:[[F,gF(F)]],xmax:t*1.1,ymax:F*1.2,xl:"time (s)",yl:"force (N)"});return q;
   }
   var ans2=sfR(rect,3);
@@ -685,7 +685,7 @@ E("u2-63-ft-graph-mc",2,["PH11.6.3"],2,"gen",function(){
     F3(ans2)+" N·s",
     [F3(sfR(rect/2,3))+" N·s", F3(sfR(F/t,3))+" N·s", F3(sfR(F+t,3))+" N·s"],
     "Impulse is the area under a force-time graph, and the area of this rectangle is force times time: "+gF(F)+" × "+gF(t)+" = "+iF(rect)+" N·s. The impulse delivered is "+F3(ans2)+" N·s. There is no halving, because the graph is a rectangle, not a triangle.",
-    {tri:tri,F:F,t:t});
+    {tri:tri,F:F,t:t,shape:"rectangle-graph"});
     q.figure=physicsPlotSVG({series:[{pts:[[0,F],[t,F]],shade:true}],xt:[[0,"0"],[t,gF(t)]],yt:[[F,gF(F)]],xmax:t*1.1,ymax:F*1.25,xl:"time (s)",yl:"force (N)"});return q;
 });
 
@@ -1046,7 +1046,7 @@ E("u2-65-unknown-quantity",2,["PH11.6.5"],2,"gen",function(){
     return numq("A moving cart collides with a stationary cart and the two stick together, moving afterward at "+gF(vf)+" m/s. The moving cart has a mass of "+gF(m1)+" kg and the stationary cart has a mass of "+gF(m2)+" kg. What was the velocity of the moving cart before the collision? Give your answer in m/s.",
       ans, Math.max(0.02*Math.abs(ans),1e-9),
       "The total momentum after the collision equals the total momentum before it. The combined mass is "+gF(m1)+" + "+gF(m2)+" = "+iF(tot)+" kg. The momentum after the collision is "+iF(tot)+" × "+gF(vf)+" = "+iF(num)+" kg·m/s. All of that momentum came from the moving cart, so its initial velocity was "+iF(num)+" / "+gF(m1)+" = "+F3(ans)+" m/s. The velocity before the collision was "+F3(ans)+" m/s.",
-      {mode:mode,m1:m1,m2:m2,vf:vf});
+      {mode:mode,m1:m1,m2:m2,vf:vf,shape:"before-sticking"});
   }
   if(mode===2){
     var mA=sfR(rf(0.500,3.00),3), vA=sfR(rf(3.0,9.0),3), vB=sfR(rf(1.0,5.0),3);
@@ -1054,7 +1054,7 @@ E("u2-65-unknown-quantity",2,["PH11.6.5"],2,"gen",function(){
     return numq("A device at rest on level ice splits into two pieces. One piece, of mass "+gF(mA)+" kg, moves east at "+gF(vA)+" m/s. The other piece moves west at "+gF(vB)+" m/s. What is the mass of the second piece? Give your answer in kg.",
       ans, Math.max(0.02*Math.abs(ans),1e-9),
       "The device starts at rest, so the total momentum is zero and stays zero: the two pieces carry equal sizes of momentum in opposite directions. The first piece carries "+gF(mA)+" × "+gF(vA)+" = "+iF(p)+" kg·m/s. The second piece carries the same size, so its mass is "+iF(p)+" / "+gF(vB)+" = "+F3(ans)+" kg. The mass of the second piece is "+F3(ans)+" kg.",
-      {mode:mode,mA:mA,vA:vA,vB:vB});
+      {mode:mode,mA:mA,vA:vA,vB:vB,shape:"split-mass"});
   }
   var m1=sfR(rf(1.0,5.0),3), v1i=sfR(rf(4.0,10.0),3), m2=sfR(rf(1.0,5.0),3), v2i=sfR(rf(1.0,4.0),3), v1f=sfR(rf(0.500,2.50),3);
   var p1=sfR(m1*v1i,4), p2=sfR(m2*v2i,4), ptot=sfR(p1-p2,4); while(ptot<=sfR(m1*v1f,4)+2){v1i=sfR(v1i+3.0,3); p1=sfR(m1*v1i,4); ptot=sfR(p1-p2,4);}
@@ -1062,7 +1062,7 @@ E("u2-65-unknown-quantity",2,["PH11.6.5"],2,"gen",function(){
   return numq("Take east as positive. A cart of mass "+gF(m1)+" kg moving east at "+gF(v1i)+" m/s meets a cart of mass "+gF(m2)+" kg moving west at "+gF(v2i)+" m/s. After the collision the first cart moves east at "+gF(v1f)+" m/s. What is the velocity of the second cart after the collision? Give your answer in m/s.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
     "Total momentum is conserved, with west momenta negative. The first cart starts with "+gF(m1)+" × "+gF(v1i)+" = "+iF(p1)+" kg·m/s. The second cart starts with a momentum of magnitude "+gF(m2)+" × "+gF(v2i)+" = "+iF(p2)+" kg·m/s pointing west. The total initial momentum is "+iF(p1)+" - "+iF(p2)+" = "+iF(ptot)+" kg·m/s. After the collision the first cart has "+gF(m1)+" × "+gF(v1f)+" = "+iF(p1f)+" kg·m/s. The second cart carries the rest: "+iF(ptot)+" - "+iF(p1f)+" = "+iF(rem)+" kg·m/s. Its velocity is "+iF(rem)+" / "+gF(m2)+" = "+F3(ans)+" m/s. The velocity of the second cart is "+F3(ans)+" m/s, east.",
-    {mode:mode,m1:m1,v1i:v1i,m2:m2,v2i:v2i,v1f:v1f});
+    {mode:mode,m1:m1,v1i:v1i,m2:m2,v2i:v2i,v1f:v1f,shape:"signed-two-cart"});
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. The report is wrong on every deal and the key is the recomputed common velocity: the student recomputes rather than diagnoses, and the verdict never varies.

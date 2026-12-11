@@ -881,12 +881,12 @@ E("sci-u1-windbelts-id", 1, ["SC10.6.3"], 1, "gen", function () {
     q = mcq("On the wind belt diagram, which belt is labelled " + b.letter + "?",
       b.name, others.map(function (x) { return x.name; }),
       "Belt " + b.letter + " sits between the latitude lines shown on the diagram. From the poles to the equator the pattern in each hemisphere is polar easterlies, westerlies, then trade winds, and the arrows show the surface flow: " + b.name.toLowerCase() + " blow " + b.dir + ".",
-      { belt: b.letter, mode: mode });
+      { belt: b.letter, mode: mode, shape: mode });
   } else {
     q = mcq("In belt " + b.letter + " on the wind belt diagram, surface winds blow mainly",
       b.dir, ["toward the northeast", "toward the northwest", "toward the southeast", "toward the southwest"].filter(function (d) { return d !== b.dir; }),
       "Belt " + b.letter + " is the " + b.name.toLowerCase() + ". Air moving toward the equator is deflected westward, and air moving toward the poles is deflected eastward, which sets the arrow directions drawn on the diagram.",
-      { belt: b.letter, mode: mode });
+      { belt: b.letter, mode: mode, shape: mode });
   }
   q.figure = s6WindBeltSVG("zones");
   return q;
@@ -1227,14 +1227,14 @@ E("sci-u1-wxdata-read", 1, ["SC10.6.5"], 1, "gen", function () {
     q = mcq(head + "<br>On which day was the temperature highest?",
       "Day " + (bi + 1), others.map(function (i) { return "Day " + (i + 1); }),
       "Read the Temp value on each line: the readings are " + S.days.map(function (d) { return d.T + " °C"; }).join(", ") + ". The largest is Day " + (bi + 1) + " at " + S.days[bi].T + " °C.",
-      { kind: kind, bi: bi });
+      { kind: kind, shape: kind, bi: bi });
   } else if (kind === "windiest") {
     var wi = 0; S.days.forEach(function (d, i) { if (d.W > S.days[wi].W) wi = i; });
     var others2 = s6shuf([0, 1, 2, 3, 4].filter(function (i) { return i !== wi; })).slice(0, 3);
     q = mcq(head + "<br>On which day was the wind strongest?",
       "Day " + (wi + 1), others2.map(function (i) { return "Day " + (i + 1); }),
       "The wind speeds recorded are " + S.days.map(function (d) { return d.W + " km/h"; }).join(", ") + ". The strongest is Day " + (wi + 1) + " at " + S.days[wi].W + " km/h.",
-      { kind: kind, bi: wi });
+      { kind: kind, shape: kind, bi: wi });
   } else if (kind === "totalrain") {
     var tot = Math.round(S.days.reduce(function (a, d) { return a + d.R; }, 0) * 10) / 10;
     var cands = [tot + 2.5, tot + 5.1, tot * 1.5 + 1, tot + 0.7];
@@ -1244,7 +1244,7 @@ E("sci-u1-wxdata-read", 1, ["SC10.6.5"], 1, "gen", function () {
     q = mcq(head + "<br>What was the total precipitation over the five days?",
       tot.toFixed(1) + " mm", disT,
       "Add the Precip values: " + S.days.map(function (d) { return d.R.toFixed(1); }).join(" + ") + " = " + tot.toFixed(1) + " mm.",
-      { kind: kind, tot: tot });
+      { kind: kind, shape: kind, tot: tot });
   } else {
     var chg = Math.round((S.days[4].P - S.days[0].P) * 10) / 10;
     var ans = Math.abs(chg) <= 0.5 ? "It stayed about the same" : ("It has " + (chg > 0 ? "risen" : "fallen") + " by about " + Math.abs(chg).toFixed(1) + " hPa");
@@ -1252,7 +1252,7 @@ E("sci-u1-wxdata-read", 1, ["SC10.6.5"], 1, "gen", function () {
     q = mcq(head + "<br>How did the pressure change from Day 1 to Day 5?",
       ans, fixed.filter(function (o) { return o !== ans; }).concat(["It cannot be determined from the data"]).slice(0, 3),
       "Day 1 pressure is " + S.days[0].P.toFixed(1) + " hPa and Day 5 is " + S.days[4].P.toFixed(1) + " hPa, a change of " + (chg >= 0 ? "+" : "") + chg.toFixed(1) + " hPa over the period.",
-      { kind: kind, chg: chg });
+      { kind: kind, shape: kind, chg: chg });
   }
   return q;
 }, ["Use the recorded lines one at a time and keep the units attached to each column."]);
@@ -2482,16 +2482,16 @@ function s6mMakeQ(sc, type){
     var field=s6mpick(["dewpoint","temperature","wind direction","pressure"]);
     if(field==="dewpoint") return s6mQ("What is the dewpoint at "+st.name+"?", String(st.d.Td)+" °C",
       s6mnumDist(st.d.Td, [st.d.T, st.d.Td+4, st.d.Td-5, st.d.Td+2, st.d.Td-3], " °C"),
-      "The dewpoint is plotted at the lower left of the station circle. "+st.name+" shows "+st.d.Td+" °C there; its temperature, "+st.d.T+" °C, sits at the upper left.", [st.name]);
+      "The dewpoint is plotted at the lower left of the station circle. "+st.name+" shows "+st.d.Td+" °C there; its temperature, "+st.d.T+" °C, sits at the upper left.", [st.name], field);
     if(field==="temperature") return s6mQ("What is the temperature at "+st.name+"?", String(st.d.T)+" °C",
       s6mnumDist(st.d.T, [st.d.Td, st.d.T+5, st.d.T-6, st.d.T+3, st.d.T-4], " °C"),
-      "The temperature is plotted at the upper left of the station circle: "+st.d.T+" °C at "+st.name+".", [st.name]);
+      "The temperature is plotted at the upper left of the station circle: "+st.d.T+" °C at "+st.name+".", [st.name], field);
     if(field==="wind direction") return s6mQ("From which direction is the wind blowing at "+st.name+"?", st.d.windFrom,
       S6M_COMPASS.filter(function(c){return c!==st.d.windFrom;}).slice(0,3),
-      "The wind shaft at "+st.name+" points out along the direction the wind comes FROM, and its barbs total "+st.d.kt+" knots from the "+st.d.windFrom+".", [st.name]);
+      "The wind shaft at "+st.name+" points out along the direction the wind comes FROM, and its barbs total "+st.d.kt+" knots from the "+st.d.windFrom+".", [st.name], field);
     return s6mQ("The coded pressure plotted at "+st.name+" reads "+s6mpcode(st.d.P)+". What is the actual pressure there?", String(st.d.P.toFixed(1))+" hPa",
       [String((st.d.P+10).toFixed(1))+" hPa", String((st.d.P-10).toFixed(1))+" hPa", String((st.d.P+100).toFixed(1))+" hPa"],
-      "Codes of 500 and above take a leading 9 and codes below 500 take a leading 10, with the decimal before the last digit: "+s6mpcode(st.d.P)+" decodes to "+st.d.P.toFixed(1)+" hPa.", [st.name]);
+      "Codes of 500 and above take a leading 9 and codes below 500 take a leading 10, with the decimal before the last digit: "+s6mpcode(st.d.P)+" decodes to "+st.d.P.toFixed(1)+" hPa.", [st.name], field);
   }
   if(type==="front"){
     if(!sc.low) return s6mMakeQ(sc, "sector");
@@ -2593,7 +2593,7 @@ function s6mri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
 function s6mrf(a, b) { return a + Math.random() * (b - a); }
 function s6mpick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 function s6mshuf(arr) { var a = arr.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-function s6mQ(prompt, correct, distractors, why, towns) { return { prompt: prompt, correct: correct, distractors: distractors, why: why, towns: towns || [] }; }
+function s6mQ(prompt, correct, distractors, why, towns, shape) { return { prompt: prompt, correct: correct, distractors: distractors, why: why, towns: towns || [], shape: shape || null }; }
 function s6mShowNames(sc, named) {
   var show = named.slice();
   var fill = s6mshuf(sc.towns.map(function (t) { return t.name; }).filter(function (n) { return show.indexOf(n) < 0; }));
@@ -2601,7 +2601,7 @@ function s6mShowNames(sc, named) {
   return show;
 }
 function s6mBuildQ(sc, spec) {
-  var q = mcq(spec.prompt, spec.correct, spec.distractors, spec.why, {});
+  var q = mcq(spec.prompt, spec.correct, spec.distractors, spec.why, spec.shape ? { shape: spec.shape } : {});
   q.figure = s6mMapSVG(sc, s6mShowNames(sc, spec.towns));
   return q;
 }
@@ -2931,12 +2931,12 @@ E("sci-u2-name-molecular", 2, ["SC10.8.1"], 2, "gen", function () {
     return mcq("What is the name of the molecular compound " + s6fsub(item.f) + "?",
       item.n, others.map(function (x) { return x.n; }),
       "Molecular compounds are named with prefixes that state the atom counts (mono, di, tri, tetra, penta, hexa), the first element keeps its name (mono is dropped for it), and the second element's name ends in -ide: " + item.n + ".",
-      { f: item.f, n: item.n });
+      { f: item.f, n: item.n, shape: "formula-to-name" });
   }
   return mcq("What is the formula for " + item.n + "?",
     s6fsub(item.f), others.map(function (x) { return s6fsub(x.f); }),
     "The prefixes give the atom counts directly: " + item.n + " is " + s6fsub(item.f) + ". No charge balancing is used for molecular compounds; the prefixes are the subscripts.",
-    { f: item.f, n: item.n });
+    { f: item.f, n: item.n, shape: "name-to-formula" });
 }, ["Two nonmetals means prefixes, not charges. The second element always ends in -ide."]);
 
 E("sci-u2-naming-rules", 2, ["SC10.8.1"], 1, "var", varset([
@@ -3146,21 +3146,21 @@ E("sci-u2-mass-basic", 2, ["SC10.8.2"], 2, "gen", function () {
     return mcq("In a sealed container, " + dec(a) + " g of reactant A reacts completely with " + dec(b) + " g of reactant B. No other substances are involved. What mass of products forms?",
       dec(tot) + " g", s6numDist(tot, [tot - a / 2, tot + b, Math.abs(a - b)], " g").map(function (s) { return dec(parseFloat(s)) + " g"; }),
       "Conservation of mass: in a closed system the total mass of the products equals the total mass of the reactants, " + dec(a) + " + " + dec(b) + " = " + dec(tot) + " g. Atoms are rearranged, never created or destroyed.",
-      { mode: mode, tot: tot });
+      { mode: mode, shape: mode, tot: tot });
   }
   if (mode === "findreactant") {
     var tot2 = a + b;
     return mcq("A reaction in a sealed flask produces " + dec(tot2) + " g of products in total. One reactant had a mass of " + dec(a) + " g. What was the mass of the other reactant?",
       dec(b) + " g", s6numDist(b, [tot2, a, b + 10], " g").map(function (s) { return dec(parseFloat(s)) + " g"; }),
       "Mass is conserved: reactants total " + dec(tot2) + " g, so the second reactant is " + dec(tot2) + " - " + dec(a) + " = " + dec(b) + " g.",
-      { mode: mode, tot: tot2 });
+      { mode: mode, shape: mode, tot: tot2 });
   }
   var before = a + b, esc = s6ri(3, 18), after = before - esc;
   return mcq("A student reacts " + dec(a) + " g of a carbonate with " + dec(b) + " g of acid in an open beaker. When the fizzing stops, the beaker's contents have a mass " + dec(esc) + " g less than the starting total. The missing mass",
     "escaped into the air as carbon dioxide gas; counted with the gas, the mass is still conserved",
     ["was destroyed by the reaction", "turned into heat and no longer exists as matter", "is an error: mass can never change in any container"],
     "The reaction produced a gas that left the open beaker. Conservation of mass applies to everything, including the escaped gas: " + dec(before) + " g of reactants gave " + dec(after) + " g in the beaker plus " + dec(esc) + " g of carbon dioxide in the air.",
-    { mode: mode, esc: esc });
+    { mode: mode, shape: mode, esc: esc });
 }, ["Sealed system: totals must match exactly. Open system: ask what left or entered before doubting conservation."]);
 
 E("sci-u2-conservation-why", 2, ["SC10.8.2"], 2, "var", varset([
@@ -3463,12 +3463,12 @@ E("sci-u2-neut-equation", 2, ["SC10.8.5"], 2, "gen", function () {
     return mcq("An acid and a base react: " + s6fsub(it.acid) + " + " + s6fsub(it.base) + " → ? + ? What salt is formed (along with water)?",
       it.saltName + " (" + s6fsub(it.salt) + ")", others.map(function (x) { return x.saltName + " (" + s6fsub(x.salt) + ")"; }),
       "Neutralization swaps the partners: the base's cation joins the acid's anion. " + it.note,
-      { ask: ask, salt: it.salt });
+      { ask: ask, shape: ask, salt: it.salt });
   }
   return mcq("An acid and a base react: " + s6fsub(it.acid) + " + " + s6fsub(it.base) + " → salt + water. When the equation is balanced, the coefficient of water is",
     String(it.water), s6numDist(it.water, [1, 2, 3].filter(function (x) { return x !== it.water; }).concat([4]), ""),
     "Count the hydrogens the acid supplies and the hydroxides the base supplies: each H with an OH makes one H2O. " + it.note,
-    { ask: ask, water: it.water });
+    { ask: ask, shape: ask, water: it.water });
 }, ["Build the salt from the base's cation and the acid's anion; the waters come from matching H with OH."]);
 
 E("sci-u2-neut-apps", 2, ["SC10.8.5"], 2, "var", varset([
@@ -4618,7 +4618,7 @@ E("sci-u3-convert", 3, ["SC10.8.7", "SC10.8.8"], 2, "gen", function () {
     return mcq("Convert " + kmh + " km/h to metres per second.",
       key, ds,
       "Divide by 3.6 (because 1 m/s = 3.6 km/h): " + kmh + " / 3.6 = " + s6sf(ms, 2) + " m/s. Multiplying by 3.6 converts the other direction and is the classic slip; sanity check: the m/s value is always the smaller number.",
-      { kmh: kmh, key: key });
+      { kmh: kmh, key: key, shape: "kmh-to-ms" });
   }
   var v = s6pick([5.0, 8.0, 12.5, 15.0, 20.0, 25.0]);
   var k2 = v * 3.6;
@@ -4627,7 +4627,7 @@ E("sci-u3-convert", 3, ["SC10.8.7", "SC10.8.8"], 2, "gen", function () {
   return mcq("Convert " + v.toFixed(1) + " m/s to kilometres per hour.",
     key2, [s6sf(v / 3.6, sf) + " km/h", s6sf(k2, sf + 1) + " km/h", s6sf(v * 36, sf) + " km/h"],
     "Multiply by 3.6: " + v.toFixed(1) + " x 3.6 = " + key2 + ". The km/h value is always the larger number, a quick check on the direction of the conversion.",
-    { v: v, key: key2 });
+    { v: v, key: key2, shape: "ms-to-kmh" });
 }, ["km/h to m/s: divide by 3.6. m/s to km/h: multiply by 3.6. The m/s number is always smaller."]);
 
 E("sci-u3-scalar-vector", 3, ["SC10.8.8"], 1, "var", varset([
@@ -4662,13 +4662,13 @@ E("sci-u3-dist-disp", 3, ["SC10.8.8"], 2, "gen", function () {
     if (ask === "distance") {
       var q1 = mcq("A dog runs " + out + " m east along a beach, then turns and runs " + back + " m back west. What total distance did the dog travel?",
         dist + " m", [disp + " m", out + " m", (dist + 20) + " m"],
-        "Distance adds every leg, direction ignored: " + out + " + " + back + " = " + dist + " m. The " + disp + " m option is the displacement, a different quantity.", { mode: mode, ask: ask });
+        "Distance adds every leg, direction ignored: " + out + " + " + back + " = " + dist + " m. The " + disp + " m option is the displacement, a different quantity.", { mode: mode, ask: ask, shape: "line-" + ask });
       q1.figure = figD;
       return q1;
     }
     var q2 = mcq("A dog runs " + out + " m east along a beach, then turns and runs " + back + " m back west. What is the dog's displacement?",
       disp + " m [east]", [dist + " m [east]", back + " m [west]", disp + " m"],
-      "Displacement is finish minus start, with direction: " + out + " east - " + back + " west = " + disp + " m [east]. Total path length (" + dist + " m) is the distance, and a displacement answer without a direction is incomplete.", { mode: mode, ask: ask });
+      "Displacement is finish minus start, with direction: " + out + " east - " + back + " west = " + disp + " m [east]. Total path length (" + dist + " m) is the distance, and a displacement answer without a direction is incomplete.", { mode: mode, ask: ask, shape: "line-" + ask });
     q2.figure = figD;
     return q2;
   }
@@ -4677,7 +4677,7 @@ E("sci-u3-dist-disp", 3, ["SC10.8.8"], 2, "gen", function () {
   var a = tri[0] * k, b = tri[1] * k, c = tri[2] * k;
   var q3 = mcq("A hiker walks " + a + " m north, then " + b + " m east. What is the magnitude of the hiker's displacement from the start?",
     c + " m", [(a + b) + " m", Math.abs(a - b) + " m", (c + k) + " m"],
-    "The two legs are perpendicular, so the displacement is the hypotenuse: sqrt(" + a + "² + " + b + "²) = sqrt(" + (a * a + b * b) + ") = " + c + " m. Adding the legs (" + (a + b) + " m) gives the distance walked, not the straight-line displacement.", { a: a, b: b, c: c });
+    "The two legs are perpendicular, so the displacement is the hypotenuse: sqrt(" + a + "² + " + b + "²) = sqrt(" + (a * a + b * b) + ") = " + c + " m. Adding the legs (" + (a + b) + " m) gives the distance walked, not the straight-line displacement.", { a: a, b: b, c: c, shape: "perpendicular" });
   q3.figure = s6PathPerpSVG(a, b, a + " m north", b + " m east");
   return q3;
 }, ["Distance counts the path; displacement measures the gap between start and finish, direction included."]);
@@ -5302,14 +5302,14 @@ E("sci-u3-vt-segments-calc", 3, ["SC10.8.11"], 2, "gen", function () {
     var pad0 = 1; while (wrongs.length < 3) { var cand = s6sf(acc + pad0, 3) + " m/s\u00B2"; pad0++; if (cand !== s6sf(acc, 3) + " m/s\u00B2" && wrongs.indexOf(cand) < 0) wrongs.push(cand); }
     return mcq("On a velocity-time graph, the velocity of " + who + " rises in a straight line from " + v1 + " m/s to " + v2 + " m/s over " + dur + " s. What is its acceleration?",
       s6sf(acc, 3) + " m/s\u00B2", wrongs.slice(0, 3),
-      "Acceleration is the slope of a velocity-time graph: a = (v\u2082 \u2212 v\u2081) / t = (" + v2 + " \u2212 " + v1 + ") m/s / " + dur + " s = <b>" + s6sf(acc, 3) + " m/s\u00B2</b>.", { v1: v1, v2: v2, dur: dur });
+      "Acceleration is the slope of a velocity-time graph: a = (v\u2082 \u2212 v\u2081) / t = (" + v2 + " \u2212 " + v1 + ") m/s / " + dur + " s = <b>" + s6sf(acc, 3) + " m/s\u00B2</b>.", { v1: v1, v2: v2, dur: dur, shape: "graph-slope" });
   }
   var disp = (v1 + v2) / 2 * dur;
   var wrongs2 = [s6sf(v2 * dur, 3) + " m", s6sf((v2 - v1) * dur, 3) + " m", s6sf(disp * 2, 3) + " m"].filter(function (w, i, arr) { return w !== s6sf(disp, 3) + " m" && arr.indexOf(w) === i; });
   var pad1 = 1; while (wrongs2.length < 3) { var cand2 = s6sf(disp + pad1 * 5, 3) + " m"; pad1++; if (cand2 !== s6sf(disp, 3) + " m" && wrongs2.indexOf(cand2) < 0) wrongs2.push(cand2); }
   return mcq("On a velocity-time graph, the velocity of " + who + " rises in a straight line from " + v1 + " m/s to " + v2 + " m/s over " + dur + " s. What is its displacement during those " + dur + " s?",
     s6sf(disp, 3) + " m", wrongs2.slice(0, 3),
-    "Displacement is the area under a velocity-time graph. The shape is a trapezoid with average height (v\u2081 + v\u2082) / 2 = (" + v1 + " + " + v2 + ") / 2 = " + s6sf((v1 + v2) / 2, 3) + " m/s, over " + dur + " s: displacement = " + s6sf((v1 + v2) / 2, 3) + " \u00D7 " + dur + " = <b>" + s6sf(disp, 3) + " m</b>. Using the final velocity alone overcounts, because the object spent the interval below " + v2 + " m/s.", { v1: v1, v2: v2, dur: dur });
+    "Displacement is the area under a velocity-time graph. The shape is a trapezoid with average height (v\u2081 + v\u2082) / 2 = (" + v1 + " + " + v2 + ") / 2 = " + s6sf((v1 + v2) / 2, 3) + " m/s, over " + dur + " s: displacement = " + s6sf((v1 + v2) / 2, 3) + " \u00D7 " + dur + " = <b>" + s6sf(disp, 3) + " m</b>. Using the final velocity alone overcounts, because the object spent the interval below " + v2 + " m/s.", { v1: v1, v2: v2, dur: dur, shape: "graph-area" });
 }, ["On a velocity-time graph, the slope of a segment is the acceleration on that segment.", "Pick the segment asked about and divide its velocity change by its time change."]);
 
 E("sci-u3-cr-delivery-trip", 3, ["SC10.8.11", "SC10.8.12"], 2, "var", varset([

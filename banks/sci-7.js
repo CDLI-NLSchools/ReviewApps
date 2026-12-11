@@ -3927,12 +3927,12 @@ E("s7-u2-temp-compare-samples", 2, ["SC7.4.2"], 2, "gen", function () {
     return mcq("Two samples of " + s + " are at " + t1 + " \u00B0C and " + t2 + " \u00B0C. According to the particle theory, how do their particles compare?",
       "The particles of the " + t2 + " \u00B0C sample have a greater average kinetic energy and move faster on average",
       ["The particles of the " + t2 + " \u00B0C sample are larger in size than the particles of the other, cooler sample", "The particles of the " + t1 + " \u00B0C sample move faster on average than those of the warmer sample", "Both samples' particles have exactly the same average kinetic energy at the two temperatures"],
-      "Temperature measures the average kinetic energy of the particles. The warmer sample's particles move faster on average; the particles themselves do not change size. <b>The particles of the " + t2 + " \u00B0C sample have a greater average kinetic energy and move faster on average</b>.", { t1: t1, t2: t2 });
+      "Temperature measures the average kinetic energy of the particles. The warmer sample's particles move faster on average; the particles themselves do not change size. <b>The particles of the " + t2 + " \u00B0C sample have a greater average kinetic energy and move faster on average</b>.", { t1: t1, t2: t2, shape: "compare two samples" });
   }
   return mcq("A sample of " + s + " is cooled from " + t2 + " \u00B0C to " + t1 + " \u00B0C. What happens to its particles, according to the particle theory?",
     "Their average kinetic energy decreases, so they move more slowly on average than before",
     ["Their average kinetic energy increases, so they move faster on average than before", "The particles shrink in size until they stop moving completely at the lower temperature", "The particles themselves get steadily smaller and lighter as the sample loses more and more of its heat"],
-    "Cooling lowers the temperature, and temperature is the average kinetic energy of the particles: they move more slowly on average, but they do not shrink or stop. <b>Their average kinetic energy decreases, so they move more slowly on average than before</b>.", { t1: t1, t2: t2 });
+    "Cooling lowers the temperature, and temperature is the average kinetic energy of the particles: they move more slowly on average, but they do not shrink or stop. <b>Their average kinetic energy decreases, so they move more slowly on average than before</b>.", { t1: t1, t2: t2, shape: "sample cooled" });
 }, ["Temperature compares average particle energy; subtract to find the difference.", "The bigger reading is the warmer sample, and the gap is the second minus the first."]);
 
 E("s7-u2-absorb-predict", 2, ["SC7.4.6"], 2, "var", varset([
@@ -7371,13 +7371,13 @@ E("s7-u4-event-order", 4, ["SC7.10.7"], 2, "gen", function () {
     return mcq("On the geological time scale, which of these events happened FIRST: \"" + A[0] + "\" or \"" + B[0] + "\"?",
       A[0],
       [B[0], "They happened at exactly the same time", "Neither: both happened before the Earth formed"],
-      "The geological time scale orders the major events of Earth's history. Of the two, the earlier event is <b>" + A[0].toLowerCase() + "</b>, which came before \"" + B[0].toLowerCase() + "\".", { a: A[0], b: B[0] });
+      "The geological time scale orders the major events of Earth's history. Of the two, the earlier event is <b>" + A[0].toLowerCase() + "</b>, which came before \"" + B[0].toLowerCase() + "\".", { a: A[0], b: B[0], shape: "which came first" });
   }
   var mid = events[ri(i, j)];
   return mcq("Three events from Earth's history are listed. Which list puts them in the correct chronological order, earliest first?",
     A[0] + " \u2192 " + mid[0] + " \u2192 " + B[0],
     [B[0] + " \u2192 " + mid[0] + " \u2192 " + A[0], A[0] + " \u2192 " + B[0] + " \u2192 " + mid[0], mid[0] + " \u2192 " + A[0] + " \u2192 " + B[0]].filter(function (w) { return w !== A[0] + " \u2192 " + mid[0] + " \u2192 " + B[0]; }).concat(["All three happened in the same year"]).slice(0, 3),
-    "Chronological order follows the geological time scale: the earliest of the three is \"" + A[0].toLowerCase() + "\", then \"" + mid[0].toLowerCase() + "\", then \"" + B[0].toLowerCase() + "\". The correct order is <b>" + A[0] + " \u2192 " + mid[0] + " \u2192 " + B[0] + "</b>.", { a: A[0], b: B[0] });
+    "Chronological order follows the geological time scale: the earliest of the three is \"" + A[0].toLowerCase() + "\", then \"" + mid[0].toLowerCase() + "\", then \"" + B[0].toLowerCase() + "\". The correct order is <b>" + A[0] + " \u2192 " + mid[0] + " \u2192 " + B[0] + "</b>.", { a: A[0], b: B[0], shape: "order three events" });
 }, ["Find the event that must come first: nothing else can happen before it.", "Then chain the rest: each step makes the next one possible."]);
 
 E("s7-u4-soil-feel-test", 4, ["SC7.10.9"], 2, "var", varset([

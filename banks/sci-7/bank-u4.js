@@ -1725,13 +1725,13 @@ E("s7-u4-event-order", 4, ["SC7.10.7"], 2, "gen", function () {
     return mcq("On the geological time scale, which of these events happened FIRST: \"" + A[0] + "\" or \"" + B[0] + "\"?",
       A[0],
       [B[0], "They happened at exactly the same time", "Neither: both happened before the Earth formed"],
-      "The geological time scale orders the major events of Earth's history. Of the two, the earlier event is <b>" + A[0].toLowerCase() + "</b>, which came before \"" + B[0].toLowerCase() + "\".", { a: A[0], b: B[0] });
+      "The geological time scale orders the major events of Earth's history. Of the two, the earlier event is <b>" + A[0].toLowerCase() + "</b>, which came before \"" + B[0].toLowerCase() + "\".", { a: A[0], b: B[0], shape: "which came first" });
   }
   var mid = events[ri(i, j)];
   return mcq("Three events from Earth's history are listed. Which list puts them in the correct chronological order, earliest first?",
     A[0] + " \u2192 " + mid[0] + " \u2192 " + B[0],
     [B[0] + " \u2192 " + mid[0] + " \u2192 " + A[0], A[0] + " \u2192 " + B[0] + " \u2192 " + mid[0], mid[0] + " \u2192 " + A[0] + " \u2192 " + B[0]].filter(function (w) { return w !== A[0] + " \u2192 " + mid[0] + " \u2192 " + B[0]; }).concat(["All three happened in the same year"]).slice(0, 3),
-    "Chronological order follows the geological time scale: the earliest of the three is \"" + A[0].toLowerCase() + "\", then \"" + mid[0].toLowerCase() + "\", then \"" + B[0].toLowerCase() + "\". The correct order is <b>" + A[0] + " \u2192 " + mid[0] + " \u2192 " + B[0] + "</b>.", { a: A[0], b: B[0] });
+    "Chronological order follows the geological time scale: the earliest of the three is \"" + A[0].toLowerCase() + "\", then \"" + mid[0].toLowerCase() + "\", then \"" + B[0].toLowerCase() + "\". The correct order is <b>" + A[0] + " \u2192 " + mid[0] + " \u2192 " + B[0] + "</b>.", { a: A[0], b: B[0], shape: "order three events" });
 }, ["Find the event that must come first: nothing else can happen before it.", "Then chain the rest: each step makes the next one possible."]);
 
 E("s7-u4-soil-feel-test", 4, ["SC7.10.9"], 2, "var", varset([

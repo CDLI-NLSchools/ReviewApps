@@ -7,6 +7,12 @@
 // CRMARKS: u3-difference-of-powers=2
 // CRMARKS: u3-three-laws-evaluate=3
 // CRMARKS: u3-law-then-sum-difference=2
+// CRMARKS: u3-combined-laws-evaluate=3
+// Bimodal twin, December 8, 2026 (Jason's direction: the common errors
+// become the distractors): the generator deals the selected-response
+// form, and the shell strips it to the numeric form for
+// constructed-response papers, keeping the 3 CR marks above.
+// BIMODAL: u3-combined-laws-evaluate=a
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // CRMARKS: u3-repeated-multiplication=2
 // CRMARKS: u3-power-from-repeated=2
@@ -144,7 +150,7 @@ E("u3-interchanged-base-exponent", 3, ["3.4", "3.5"], 1, "gen", function () {
         { t: "\\(" + b + "^{" + b + "}\\)", fb: "That changes the exponent to match the base." }
       ],
       "Expand each power: \\[ \\begin{aligned} " + a + "^{" + b + "} &= " + fmt(va) + " \\\\ " + b + "^{" + a + "} &= " + fmt(vb) + " \\end{aligned} \\] Comparing the values, the greater power is <b>" + greater + "</b>.",
-      { mode: "which-greater", a: a, b: b });
+      { mode: "which-greater",shape:"which-greater", a: a, b: b });
   }
   if (mode === "difference") {
     var diff = Math.abs(va - vb);
@@ -158,7 +164,7 @@ E("u3-interchanged-base-exponent", 3, ["3.4", "3.5"], 1, "gen", function () {
     return mcq("What is the difference between \\(" + a + "^{" + b + "}\\) and \\(" + b + "^{" + a + "}\\)?",
       { t: fmt(diff), fb: "Correct. You found both values and subtracted." }, ds,
       "Find each value first: \\[ \\begin{aligned} " + a + "^{" + b + "} &= " + fmt(va) + " \\\\ " + b + "^{" + a + "} &= " + fmt(vb) + " \\end{aligned} \\] The difference is \\(" + fmt(Math.max(va, vb)) + "-" + fmt(Math.min(va, vb)) + "=" + fmt(diff) + "\\). So the difference is <b>" + fmt(diff) + "</b>.",
-      { mode: "difference-interchanged", a: a, b: b });
+      { mode: "difference-interchanged",shape:"difference-interchanged", a: a, b: b });
   }
   var isA = (mode === "evalA");
   var base = isA ? a : b, exp = isA ? b : a, val = isA ? va : vb;
@@ -172,7 +178,7 @@ E("u3-interchanged-base-exponent", 3, ["3.4", "3.5"], 1, "gen", function () {
   return mcq("What is the value of \\(" + base + "^{" + exp + "}\\)?",
     { t: fmt(val), fb: "Correct. The base repeats as many times as the exponent says." }, ds2,
     "The base \\(" + base + "\\) repeats \\(" + exp + "\\) times: \\[ \\begin{aligned} " + base + "^{" + exp + "} &= " + fmt(val) + " \\end{aligned} \\] So the value is <b>" + fmt(val) + "</b>.",
-    { mode: "evaluate-interchanged", base: base, exp: exp });
+    { mode: "evaluate-interchanged",shape:"evaluate-interchanged", base: base, exp: exp });
 }, ["Expand both powers as repeated multiplication before you compare or subtract.", "Write out the first power in full, multiplying the base by itself."]);
 
 E("u3-parentheses-sign", 3, ["3.8"], 1, "gen", function () {
@@ -195,7 +201,7 @@ E("u3-parentheses-sign", 3, ["3.8"], 1, "gen", function () {
   return mcq("Evaluate \\(" + shown + "\\).",
     { t: fmt(val), fb: "Correct. You handled the brackets and the sign correctly." }, ds,
     explain + " \\[ \\begin{aligned} " + shown + " &= " + fmt(val) + " \\end{aligned} \\] So the value is <b>" + fmt(val) + "</b>.",
-    { mode: "parentheses-" + form, b: b, e: e });
+    { mode: "parentheses-" + form,shape:("parentheses-" + form), b: b, e: e });
 }, ["Look at what the brackets cover. That tells you what the base is.", "Work out the power part first, then apply the sign the brackets give you."]);
 
 E("u3-zero-exponent", 3, ["3.9"], 1, "gen", function () {
@@ -210,7 +216,7 @@ E("u3-zero-exponent", 3, ["3.9"], 1, "gen", function () {
     return mcq("A pattern shows \\(" + a + "^{3}=" + fmt(Math.pow(a, 3)) + "\\), \\(" + a + "^{2}=" + fmt(Math.pow(a, 2)) + "\\) and \\(" + a + "^{1}=" + fmt(a) + "\\). Each step divides by \\(" + a + "\\). What is \\(" + a + "^{0}\\)?",
       { t: "1", fb: "Correct. Dividing once more by the base gives one." }, ds,
       "Each step down divides by \\(" + a + "\\): \\[ \\begin{aligned} " + a + "^{1}\\div " + a + " &= " + fmt(a) + "\\div " + a + " \\\\ &= 1 \\end{aligned} \\] So the value is <b>1</b>.",
-      { mode: "zero-pattern", a: a });
+      { mode: "zero-pattern",shape:"zero-pattern", a: a });
   }
   var aList = [];
   for (var ai = -20; ai <= 20; ai++) { if (ai !== 0 && ai !== 1 && ai !== -1) aList.push(ai); }
@@ -226,7 +232,7 @@ E("u3-zero-exponent", 3, ["3.9"], 1, "gen", function () {
   return mcq("Evaluate \\(" + shownA + "\\).",
     { t: "1", fb: "Correct. Any nonzero base to the power zero equals one." }, ds2,
     "A power with exponent \\(0\\) and a nonzero base equals \\(1\\): \\[ \\begin{aligned} " + shownA + " &= 1 \\end{aligned} \\] So the value is <b>1</b>.",
-    { mode: "zero-direct", a: a2 });
+    { mode: "zero-direct",shape:"zero-direct", a: a2 });
 }, ["Think about the pattern as the exponent drops by one each time.", "Divide the value of the first power by the base to reach the zero power."]);
 
 E("u3-product-law", 3, ["3.11"], 1, "gen", function () {
@@ -296,7 +302,7 @@ E("u3-two-laws-evaluate", 3, ["3.12"], 1, "gen", function () {
   }
   return numq("Evaluate \\(" + expr + "\\) by first writing it as a single power.", val, 0,
     "Apply the exponent law first, then evaluate: \\[ \\begin{aligned} " + steps + " \\end{aligned} \\] So the value is <b>" + fmt(val) + "</b>.",
-    { mode: "two-laws-" + mode, a: a });
+    { mode: "two-laws-" + mode,shape:("two-laws-" + mode), a: a });
 }, ["Use an exponent law to write the expression as one power first.", "Combine the exponents with the matching law, then evaluate that power."]);
 
 // Solution display fix Nov 29, 2026 (quotDec mode only): the squared value printed with fmt's default 2 decimals, so exact values showed rounded (1.75^2 = 3.0625 shown as 3.06 against the key 3.0625). dval now prints at 4 decimals; every dealt dv has at most 2 decimals, so its square has at most 4 and the display is exact on every deal. Key unchanged.
@@ -307,7 +313,7 @@ E("u3-power-of-product-quotient", 3, ["3.12"], 1, "gen", function () {
     var val = Math.pow(a * b, n);
     return numq("Evaluate \\((" + a + "\\times " + b + ")^{" + n + "}\\).", val, 0,
       "Work out the value inside the brackets first, then apply the power: \\[ \\begin{aligned} (" + a + "\\times " + b + ")^{" + n + "} &= " + fmt(a * b) + "^{" + n + "} \\\\ &= " + fmt(val) + " \\end{aligned} \\] So the value is <b>" + fmt(val) + "</b>.",
-      { mode: "power-of-product", a: a, b: b, n: n });
+      { mode: "power-of-product",shape:"power of product", a: a, b: b, n: n });
   }
   if (mode === "quotInt") {
     var pairs = [[6, 2], [6, 3], [8, 2], [8, 4], [9, 3], [10, 2], [10, 5], [12, 3], [12, 4], [15, 3], [15, 5], [20, 4]];
@@ -315,13 +321,13 @@ E("u3-power-of-product-quotient", 3, ["3.12"], 1, "gen", function () {
     var val2 = Math.pow(q, n2);
     return numq("Evaluate \\((" + pr[0] + "\\div " + pr[1] + ")^{" + n2 + "}\\).", val2, 0,
       "Work out the value inside the brackets first, then apply the power: \\[ \\begin{aligned} (" + pr[0] + "\\div " + pr[1] + ")^{" + n2 + "} &= " + fmt(q) + "^{" + n2 + "} \\\\ &= " + fmt(val2) + " \\end{aligned} \\] So the value is <b>" + fmt(val2) + "</b>.",
-      { mode: "power-of-quotient-int", a: pr[0], b: pr[1], n: n2 });
+      { mode: "power-of-quotient-int",shape:"power of quotient", a: pr[0], b: pr[1], n: n2 });
   }
   var dpairs = [[3, 2], [5, 2], [7, 2], [9, 2], [5, 4], [3, 4], [7, 4], [9, 4], [6, 4], [10, 4]];
   var dp = pick(dpairs), dv = dp[0] / dp[1], dval = dv * dv;
   return numq("Evaluate \\((" + dp[0] + "\\div " + dp[1] + ")^{2}\\). Give your answer as a decimal.", dval, 0.01,
     "Work out the value inside the brackets first, then square it: \\[ \\begin{aligned} (" + dp[0] + "\\div " + dp[1] + ")^{2} &= " + fmt(dv) + "^{2} \\\\ &= " + fmt(dval, 4) + " \\end{aligned} \\] So the value is <b>" + fmt(dval, 4) + "</b>.",
-    { mode: "power-of-quotient-dec", a: dp[0], b: dp[1], n: 2 });
+    { mode: "power-of-quotient-dec",shape:"power of quotient", a: dp[0], b: dp[1], n: 2 });
 }, ["Start with the value inside the brackets.", "Calculate inside the brackets, then apply the outside power to that value."]);
 
 E("u3-sum-of-powers", 3, ["3.13"], 1, "gen", function () {
@@ -409,7 +415,7 @@ E("u3-three-laws-evaluate", 3, ["3.12"], 2, "gen", function () {
     if (Math.abs(val) > 90000) { f = 1; v2 = b; val = v1 * v2; }
     return numq("Evaluate \\((-" + b + ")^{" + e + "}\\times " + b + "^{" + f + "}\\).", val, 0,
       "Evaluate each power first, watching the brackets for the sign: \\[ \\begin{aligned} (-" + b + ")^{" + e + "}\\times " + b + "^{" + f + "} &= " + fmt(v1) + "\\times " + fmt(v2) + " \\\\ &= " + fmt(val) + " \\end{aligned} \\] So the value is <b>" + fmt(val) + "</b>.",
-      { mode: "three-laws-negbase", b: b, e: e, f: f });
+      { mode: "three-laws-negbase",shape:"three-laws-negbase", b: b, e: e, f: f });
   }
   var tuples = [];
   for (var a = 2; a <= 5; a++) for (var m = 2; m <= 3; m++) for (var n = 2; n <= 3; n++) for (var p = 1; p <= 3; p++) {
@@ -421,7 +427,7 @@ E("u3-three-laws-evaluate", 3, ["3.12"], 2, "gen", function () {
   var val2 = Math.pow(a2, tot2);
   return numq("Evaluate \\(((" + a2 + "^{" + m2 + "})^{" + n2 + "}\\times " + a2 + "^{" + p2 + "})\\div " + a2 + "\\).", val2, 0,
     "Apply the laws one at a time: \\[ \\begin{aligned} ((" + a2 + "^{" + m2 + "})^{" + n2 + "}\\times " + a2 + "^{" + p2 + "})\\div " + a2 + " &= " + a2 + "^{" + tot2 + "} \\\\ &= " + fmt(val2) + " \\end{aligned} \\] So the value is <b>" + fmt(val2) + "</b>.",
-    { mode: "three-laws-chain", a: a2, m: m2, n: n2, p: p2 });
+    { mode: "three-laws-chain",shape:"three-laws-chain", a: a2, m: m2, n: n2, p: p2 });
 }, ["Work through the laws in a sensible order, one law at a time.", "Start with the power of a power inside the brackets."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. 3.13 and 3.14 name determining the sum and the difference of two powers; the stem names the first step (simplify the power of a power first) and the rest is evaluation.
@@ -449,6 +455,195 @@ E("u3-law-then-sum-difference", 3, ["3.13", "3.14"], 2, "gen", function () {
     "Simplify the power of a power, evaluate each part, then combine: \\[ \\begin{aligned} " + stepLine + " \\end{aligned} \\] So the " + word + " is <b>" + fmt(val) + "</b>.",
     { mode: "law-then-" + word, a: a, m: m, n: n, p: p });
 }, ["Simplify any power that needs a law before you combine values.", "Start with the power of a power, then evaluate each part."]);
+
+// Combined-laws build, December 8, 2026 (Jason's commission, modelled on
+// Example 5 of the Math Makes Sense 9 workbook): two compound groups are
+// each simplified with the exponent laws, then combined by addition or
+// subtraction. The bank's other evaluate entries simplify a single group
+// or combine plain powers; none combined two law-groups, carried a
+// zero-exponent group as one term of a combined expression, or nested
+// brackets on base -1. Bimodal twin added the same evening (Jason's
+// direction): the generator deals the selected-response form with
+// distractors built from named common errors, and the shell strips
+// it to the numeric form for constructed-response papers.
+// LEVELBASIS: u3-combined-laws-evaluate=simplify two compound groups with the exponent laws, evaluate each group, then add or subtract the two values (3.12, 3.13, 3.14)
+E("u3-combined-laws-evaluate", 3, ["3.12", "3.13", "3.14"], 2, "gen", function () {
+  var mode = pick(["prodQuot", "zeroTerm", "negOne"]);
+  if (mode === "prodQuot") {
+    var list1 = [];
+    for (var a = 2; a <= 5; a++) for (var b = 2; b <= 5; b++) {
+      if (a === b) continue;
+      for (var m = 1; m <= 3; m++) for (var n = 1; n <= 3; n++) for (var p = 2; p <= 3; p++) {
+        var g1 = Math.pow(Math.pow(a, m) * Math.pow(b, n), p);
+        if (g1 <= 390000) list1.push({ kind: "prod", a: a, b: b, m: m, n: n, p: p, v: g1 });
+      }
+    }
+    var list2 = [];
+    for (var c = 2; c <= 7; c++) for (var r = 2; r <= 6; r++) for (var s = 1; s < r; s++) for (var q = 2; q <= 3; q++) {
+      var g2 = Math.pow(c, (r - s) * q);
+      if (g2 <= 390000) list2.push({ kind: "quot", c: c, r: r, s: s, q: q, v: g2 });
+    }
+    function stages(t) {
+      if (t.kind === "prod") return {
+        orig: "(" + t.a + "^{" + t.m + "}\\times " + t.b + "^{" + t.n + "})^{" + t.p + "}",
+        s1: "(" + t.a + "^{" + (t.m * t.p) + "}\\times " + t.b + "^{" + (t.n * t.p) + "})",
+        s2: "(" + fmt(Math.pow(t.a, t.m * t.p)) + "\\times " + fmt(Math.pow(t.b, t.n * t.p)) + ")"
+      };
+      return {
+        orig: "(" + t.c + "^{" + t.r + "}\\div " + t.c + "^{" + t.s + "})^{" + t.q + "}",
+        s1: "(" + t.c + "^{" + (t.r - t.s) + "})^{" + t.q + "}",
+        s2: t.c + "^{" + ((t.r - t.s) * t.q) + "}"
+      };
+    }
+    var t1, t2, isSum, valA, tries = 0;
+    do {
+      t1 = pick(list1); t2 = pick(list2); isSum = pick([true, false]);
+      valA = isSum ? t1.v + t2.v : Math.abs(t1.v - t2.v);
+      tries++;
+    } while (valA > 400000 && tries < 30);
+    if (valA > 400000) { isSum = false; valA = Math.abs(t1.v - t2.v); }
+    var F = t1, S = t2;
+    if (!isSum && t2.v > t1.v) { F = t2; S = t1; }
+    var opA = isSum ? "+" : "-";
+    var fS = stages(F), sS = stages(S);
+    var exprA = fS.orig + opA + sS.orig;
+    var stepsA = exprA + " &= " + fS.s1 + opA + sS.s1 + " \\\\ &= " + fS.s2 + opA + sS.s2 + " \\\\ &= " + fmt(F.v) + opA + fmt(S.v) + " \\\\ &= " + fmt(valA);
+    /* Bimodal twin distractors (December 8, 2026): each one applies a
+       named error rule to one group (or to the combining step) and
+       leaves the rest of the work correct. */
+    function gErrVal(t, rule) {
+      var v;
+      if (t.kind === "prod") {
+        if (rule === "powAdd") v = Math.pow(t.a, t.m + t.p) * Math.pow(t.b, t.n + t.p);
+        else if (rule === "outerOne") v = Math.pow(t.a, t.m * t.p) * Math.pow(t.b, t.n);
+        else if (rule === "outerDrop") v = Math.pow(t.a, t.m) * Math.pow(t.b, t.n);
+        else v = Math.pow(t.a * t.b, t.m * t.n * t.p);
+      } else {
+        if (rule === "powAdd") v = Math.pow(t.c, (t.r - t.s) + t.q);
+        else if (rule === "outerOne") { if (t.r % t.s !== 0) return null; v = Math.pow(t.c, (t.r / t.s) * t.q); }
+        else if (rule === "outerDrop") v = Math.pow(t.c, t.r - t.s);
+        else v = Math.pow(t.c, t.r * t.s * t.q);
+      }
+      if (!isFinite(v) || Math.abs(v) > 5000000 || v !== Math.round(v)) return null;
+      return v;
+    }
+    function combA(x, y) { return isSum ? x + y : x - y; }
+    var candsA = [];
+    function pushA(v, fb) { if (v !== null && v !== undefined) candsA.push({ v: v, fb: fb }); }
+    var paF = gErrVal(F, "powAdd"), paS = gErrVal(S, "powAdd");
+    pushA(paF === null ? null : combA(paF, S.v), "That adds the exponents for a power of a power in the first group. A power of a power multiplies the exponents.");
+    pushA(paS === null ? null : combA(F.v, paS), "That adds the exponents for a power of a power in the second group. A power of a power multiplies the exponents.");
+    var ooF = gErrVal(F, "outerOne"), ooS = gErrVal(S, "outerOne");
+    pushA(ooF === null ? null : combA(ooF, S.v), F.kind === "prod" ? "That applies the outer power to only the first factor of the first group. The outer power applies to every factor inside the brackets." : "That divides the exponents in the first group. Dividing powers subtracts the exponents.");
+    pushA(ooS === null ? null : combA(F.v, ooS), S.kind === "prod" ? "That applies the outer power to only the first factor of the second group. The outer power applies to every factor inside the brackets." : "That divides the exponents in the second group. Dividing powers subtracts the exponents.");
+    pushA(isSum ? F.v - S.v : S.v - F.v, isSum ? "That subtracts the two group values. The expression adds them." : "That reverses the subtraction. Subtract the second group from the first, in the order written.");
+    var prodT = F.kind === "prod" ? F : S, imV = gErrVal(prodT, "innerMult");
+    pushA(imV === null ? null : (prodT === F ? combA(imV, S.v) : combA(F.v, imV)), "That merges the two factors of the product group into one base and multiplies the exponents. Keep the two bases separate and apply the outer power to each exponent.");
+    var odF = gErrVal(F, "outerDrop"), odS = gErrVal(S, "outerDrop");
+    pushA(odF === null ? null : combA(odF, S.v), "That leaves the outer power off the first group.");
+    pushA(odS === null ? null : combA(F.v, odS), "That leaves the outer power off the second group.");
+    pushA((paF === null || paS === null) ? null : combA(paF, paS), "That adds the exponents for a power of a power in both groups. A power of a power multiplies the exponents.");
+    var dsA = u3Pick3(valA, candsA);
+    return mcq("Evaluate \\(" + exprA + "\\). Simplify each bracketed group with the exponent laws first, then combine.",
+      { t: fmt(valA), fb: "Correct. Simplify each group with the laws, evaluate each group, then combine." }, dsA,
+      "Simplify each bracketed group with the exponent laws first, then evaluate each group, then combine: \\[ \\begin{aligned} " + stepsA + " \\end{aligned} \\] So the value is <b>" + fmt(valA) + "</b>.",
+      { mode: "combined-prod-quot", first: F.kind, second: S.kind, sum: isSum });
+  }
+  if (mode === "zeroTerm") {
+    var tuples = [];
+    for (var a2 = 2; a2 <= 6; a2++) for (var p2 = 2; p2 <= 3; p2++) {
+      for (var r2 = 2; r2 <= 6; r2++) for (var s2 = 1; s2 < r2; s2++) {
+        var vq = Math.pow(a2, (r2 - s2) * p2);
+        if (vq >= 4 && vq <= 20000) tuples.push({ kind: "quot", a: a2, x: r2, y: s2, e: r2 - s2, p: p2, v: vq });
+      }
+      for (var m2 = 1; m2 <= 3; m2++) for (var n2 = 1; n2 <= 3; n2++) {
+        var vp = Math.pow(a2, (m2 + n2) * p2);
+        if (vp >= 4 && vp <= 20000) tuples.push({ kind: "prod", a: a2, x: m2, y: n2, e: m2 + n2, p: p2, v: vp });
+      }
+    }
+    var g = pick(tuples);
+    var g1orig = g.kind === "quot"
+      ? "(" + g.a + "^{" + g.x + "}\\div " + g.a + "^{" + g.y + "})^{" + g.p + "}"
+      : "(" + g.a + "^{" + g.x + "}\\times " + g.a + "^{" + g.y + "})^{" + g.p + "}";
+    var g1simp = "(" + g.a + "^{" + g.e + "})^{" + g.p + "}";
+    var d = ri(2, 9), zkind = pick(["prod", "quot"]), zu, zv, g2orig;
+    if (zkind === "prod") {
+      zu = ri(1, 4); zv = ri(1, 4);
+      g2orig = "(" + d + "^{" + zu + "}\\times " + d + "^{" + zv + "})^{0}";
+    } else {
+      zu = ri(2, 5); zv = ri(1, zu - 1);
+      g2orig = "(" + d + "^{" + zu + "}\\div " + d + "^{" + zv + "})^{0}";
+    }
+    var isSumB = pick([true, false]);
+    var opB = isSumB ? "+" : "-";
+    var valB = isSumB ? g.v + 1 : g.v - 1;
+    var exprB = g1orig + opB + g2orig;
+    var stepsB = exprB + " &= " + g1simp + opB + g2orig + " \\\\ &= " + g.a + "^{" + (g.e * g.p) + "}" + opB + "1 \\\\ &= " + fmt(g.v) + opB + "1 \\\\ &= " + fmt(valB);
+    /* Bimodal twin distractors (December 8, 2026): the zero group read
+       as 0, the zero group read as its inside value, and the main
+       group's laws misapplied. */
+    function combB(x, y) { return isSumB ? x + y : x - y; }
+    var zBase = zkind === "prod" ? Math.pow(d, zu + zv) : Math.pow(d, zu - zv);
+    var paB = Math.pow(g.a, g.e + g.p), odB = Math.pow(g.a, g.e), lmB = Math.pow(g.a, g.x * g.y * g.p);
+    var candsB = [
+      { v: g.v, fb: "That treats the group with the power of 0 as giving 0. A nonzero base to the power 0 equals 1." },
+      { v: combB(g.v, zBase), fb: "That uses the value inside the second group and ignores its power of 0. The whole second group equals 1." },
+      { v: combB(paB, 1), fb: "That adds the exponents for the power of a power in the first group. A power of a power multiplies the exponents." },
+      { v: combB(odB, 1), fb: "That leaves the outer power off the first group." },
+      { v: isSumB ? g.v - 1 : g.v + 1, fb: isSumB ? "That subtracts the second group. The expression adds the two groups." : "That adds the second group. The expression subtracts it." }
+    ];
+    if (isFinite(lmB) && Math.abs(lmB) <= 5000000) candsB.splice(3, 0, { v: combB(lmB, 1), fb: g.kind === "quot" ? "That multiplies the exponents when dividing powers in the first group. Dividing powers subtracts the exponents." : "That multiplies the exponents when multiplying powers in the first group. Multiplying powers adds the exponents." });
+    var dsB = u3Pick3(valB, candsB);
+    return mcq("Evaluate \\(" + exprB + "\\). Simplify each bracketed group with the exponent laws first, then combine.",
+      { t: fmt(valB), fb: "Correct. The second group is a nonzero value to the power 0, so it equals 1." }, dsB,
+      "Simplify the first group with the exponent laws. The second group is a nonzero value raised to the power 0, so it equals 1: \\[ \\begin{aligned} " + stepsB + " \\end{aligned} \\] So the value is <b>" + fmt(valB) + "</b>.",
+      { mode: "combined-zero-term", first: g.kind, zero: zkind, sum: isSumB, a: g.a, e: g.e, p: g.p });
+  }
+  var mC = ri(2, 5), nC = ri(2, 4);
+  var e1 = mC * nC, v1 = (e1 % 2 === 0) ? 1 : -1;
+  var kind2 = pick(["quot", "prod"]), rC, sC, pC = ri(2, 3), e2, g2mid;
+  if (kind2 === "quot") {
+    rC = ri(2, 5); sC = ri(1, rC - 1);
+    e2 = (rC - sC) * pC;
+    g2mid = "[(-1)^{" + (rC - sC) + "}]^{" + pC + "}";
+  } else {
+    rC = ri(1, 4); sC = ri(1, 4);
+    e2 = (rC + sC) * pC;
+    g2mid = "[(-1)^{" + (rC + sC) + "}]^{" + pC + "}";
+  }
+  var v2 = (Math.abs(e2) % 2 === 0) ? 1 : -1;
+  var isSumC = pick([true, false]);
+  var opC = isSumC ? "+" : "-";
+  var valC = isSumC ? v1 + v2 : v1 - v2;
+  var g1origC = "[(-1)^{" + mC + "}]^{" + nC + "}";
+  var g2origC = kind2 === "quot"
+    ? "[(-1)^{" + rC + "}\\div (-1)^{" + sC + "}]^{" + pC + "}"
+    : "[(-1)^{" + rC + "}\\times (-1)^{" + sC + "}]^{" + pC + "}";
+  var exprC = g1origC + opC + g2origC;
+  var v2str = v2 < 0 ? "(" + v2 + ")" : String(v2);
+  var stepsC = exprC + " &= (-1)^{" + e1 + "}" + opC + g2mid + " \\\\ &= (-1)^{" + e1 + "}" + opC + "(-1)^{" + e2 + "} \\\\ &= " + v1 + opC + v2str + " \\\\ &= " + fmt(valC);
+  /* Bimodal twin distractors (December 8, 2026): sign slips on either
+     group or both, and the inside exponents multiplied where the law
+     combines them first. Any value of -2, -1, 0, 1 or 2 left over is
+     itself a sign-error outcome in this mode, so the remaining values
+     fill any gaps. */
+  function combC(x, y) { return isSumC ? x + y : x - y; }
+  var e2b = rC * sC * pC, v2b = (e2b % 2 === 0) ? 1 : -1;
+  var e1b = mC + nC, v1b = (e1b % 2 === 0) ? 1 : -1;
+  var candsC = [
+    { v: combC(-v1, v2), fb: "That gets the sign of the first group wrong. Check whether its final exponent is odd or even." },
+    { v: combC(v1, -v2), fb: "That gets the sign of the second group wrong. Check whether its final exponent is odd or even." },
+    { v: combC(-v1, -v2), fb: "That gets the sign of both groups wrong. A power of -1 is -1 only when the final exponent is odd." },
+    { v: combC(v1, v2b), fb: kind2 === "quot" ? "That multiplies the inside exponents in the second group instead of subtracting them first. Combine the inside exponents with the quotient law, then apply the outer power." : "That multiplies the inside exponents in the second group instead of adding them first. Combine the inside exponents with the product law, then apply the outer power." },
+    { v: combC(v1b, v2), fb: "That adds the exponents for the power of a power in the first group. A power of a power multiplies the exponents, and the sign follows the parity of the result." }
+  ];
+  [2, 1, 0, -1, -2].forEach(function (fv) { candsC.push({ v: fv, fb: "That is a sign slip with a power of -1. Check each final exponent: odd gives -1, even gives 1." }); });
+  var dsC = u3Pick3(valC, candsC);
+  return mcq("Evaluate \\(" + exprC + "\\). Simplify each bracketed group with the exponent laws first, then combine.",
+    { t: fmt(valC), fb: "Correct. A power of -1 is 1 when the final exponent is even and -1 when it is odd." }, dsC,
+    "A power of -1 is 1 when the exponent is even and -1 when the exponent is odd. Here \\((-1)^{" + e1 + "}\\) has an " + (e1 % 2 === 0 ? "even" : "odd") + " exponent, so it equals " + v1 + ", and \\((-1)^{" + e2 + "}\\) has an " + (Math.abs(e2) % 2 === 0 ? "even" : "odd") + " exponent, so it equals " + v2 + ". Simplify each bracketed group with the laws first: \\[ \\begin{aligned} " + stepsC + " \\end{aligned} \\] So the value is <b>" + fmt(valC) + "</b>.",
+    { mode: "combined-neg-one", second: kind2, sum: isSumC, m: mC, n: nC, r: rC, s: sC, p: pC });
+}, ["Work on one bracketed group at a time.", "Simplify each group with the exponent laws, evaluate it, then combine the two values."]);
 
 /* Level retagged 3 to 2, Nov 26, 2026 (Jason's ruling on a dealt
    instance: "this is level 2, at best"): each variant asks the

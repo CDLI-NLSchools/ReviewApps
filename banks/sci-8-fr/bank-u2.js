@@ -1296,14 +1296,14 @@ E("s8f-u2-masse-poids-lieux", 2, ["SC8.4.8"], 2, "gen", function () {
       ["Sa masse devient nulle elle aussi, en même temps que son poids, parce qu'il n'y a plus aucune gravité pour retenir la matière de la trousse en orbite",
        "Son poids mesuré reste exactement le même que celui qu'elle avait sur la Terre, parce que le poids d'un objet ne dépend que de sa masse et de rien d'autre",
        "Sa masse augmente légèrement pendant le voyage, parce que tous les objets gonflent toujours un peu quand ils se trouvent dans le vide de l'espace"],
-      "La masse (la quantité de matière) ne change pas de lieu; le poids dépend de la gravité, et en chute libre orbitale le poids apparent est nul. <b>Sa masse reste " + m + " kg, mais son poids devient pratiquement nul</b>.", { m: m, lieu: lieu.n });
+      "La masse (la quantité de matière) ne change pas de lieu; le poids dépend de la gravité, et en chute libre orbitale le poids apparent est nul. <b>Sa masse reste " + m + " kg, mais son poids devient pratiquement nul</b>.", { m: m, lieu: lieu.n, shape: "mass stays, weight changes" });
   }
   return mcq("Une trousse d'outils de " + m + " kg pèse environ " + wT + " N sur la Terre. On l'apporte sur " + lieu.n + ", où la gravité vaut " + String(lieu.g).replace(".", ",") + " N/kg (" + lieu.f + "). Quels sont sa masse et son poids là-bas?",
     "Sa masse reste " + m + " kg et son poids devient environ " + wL + " N",
     ["Sa masse devient environ " + Math.round(m * lieu.g / 9.8) + " kg et son poids reste " + wT + " N",
      "Sa masse et son poids deviennent tous les deux environ " + wL + " dans leurs unités respectives",
      "Sa masse reste " + m + " kg et son poids reste exactement " + wT + " N, comme sur la Terre"],
-    "La masse ne change pas de lieu : " + m + " kg partout. Le poids se calcule par masse × gravité du lieu : " + m + " × " + String(lieu.g).replace(".", ",") + " \u2248 <b>" + wL + " N</b>.", { m: m, lieu: lieu.n });
+    "La masse ne change pas de lieu : " + m + " kg partout. Le poids se calcule par masse × gravité du lieu : " + m + " × " + String(lieu.g).replace(".", ",") + " \u2248 <b>" + wL + " N</b>.", { m: m, lieu: lieu.n, shape: "calculate weight" });
 }, ["La masse est la quantité de matière : elle ne change pas de lieu.", "Le poids vaut masse × gravité du lieu; recalcule-le sur place."]);
 
 

@@ -317,7 +317,7 @@ E("u6-point-on-graph", 6, ["7.7"], 1, "gen", function () {
       var ds = u6pick3(corr, cands);
       if (!ds) continue;
       var sol = "Les points de la droite suivent sa régularité, en commençant à " + fmtD(b) + " et en montant de " + fmtD(m) + " par pas : \\[ \\begin{aligned} y(" + x0 + ") &= " + b + " + " + fmtD(m) + "(" + x0 + ") \\\\ &= " + fmtD(y0) + " \\end{aligned} \\] Donc un point du graphique est <b>" + corr + "</b>.";
-      var q = mcq("Quel point se trouve sur le graphique montré ?", { t: corr, fb: "Exact. Ce point est exactement sur la droite." }, ds, sol, { mode: "point-slope", b: b, m: m, x0: x0 });
+      var q = mcq("Quel point se trouve sur le graphique montré ?", { t: corr, fb: "Exact. Ce point est exactement sur la droite." }, ds, sol, { mode: "point-slope",shape:"point-slope", b: b, m: m, x0: x0 });
       q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: "x", ylab: "y", lines: [{ pts: [[0, b], [xmax, ymax]] }] });
       return q;
     }
@@ -333,7 +333,7 @@ E("u6-point-on-graph", 6, ["7.7"], 1, "gen", function () {
     var dsH = u6pick3(corrH, candsH);
     if (dsH) {
       var solH = "Le graphique est une droite horizontale : \\[ \\begin{aligned} y &= " + fmtD(c) + " \\end{aligned} \\] Chaque point de cette droite a \\(y = " + fmtD(c) + "\\), peu importe sa valeur de \\(x\\). Donc un point du graphique est <b>" + corrH + "</b>.";
-      var qH = mcq("Quel point se trouve sur le graphique montré ?", { t: corrH, fb: "Exact. Sa valeur de y est " + fmtD(c) + ", comme chaque point de la droite." }, dsH, solH, { mode: "point-horiz", c: c, x0: x0 });
+      var qH = mcq("Quel point se trouve sur le graphique montré ?", { t: corrH, fb: "Exact. Sa valeur de y est " + fmtD(c) + ", comme chaque point de la droite." }, dsH, solH, { mode: "point-horiz",shape:"point-horiz", c: c, x0: x0 });
       qH.figure = relationGraphSVG({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[0, c], [6, c]] }] });
       return qH;
     }
@@ -349,7 +349,7 @@ E("u6-point-on-graph", 6, ["7.7"], 1, "gen", function () {
     var dsV = u6pick3(corrV, candsV);
     if (dsV) {
       var solV = "Le graphique est une droite verticale : \\[ \\begin{aligned} x &= " + fmtD(cv) + " \\end{aligned} \\] Chaque point de cette droite a \\(x = " + fmtD(cv) + "\\), peu importe sa valeur de \\(y\\). Donc un point du graphique est <b>" + corrV + "</b>.";
-      var qV = mcq("Quel point se trouve sur le graphique montré ?", { t: corrV, fb: "Exact. Sa valeur de x est " + fmtD(cv) + ", comme chaque point de la droite." }, dsV, solV, { mode: "point-vert", c: cv, y0: y0v });
+      var qV = mcq("Quel point se trouve sur le graphique montré ?", { t: corrV, fb: "Exact. Sa valeur de x est " + fmtD(cv) + ", comme chaque point de la droite." }, dsV, solV, { mode: "point-vert",shape:"point-vert", c: cv, y0: y0v });
       qV.figure = relationGraphSVG({ xmax: 6, ymax: 12, xlab: "x", ylab: "y", lines: [{ pts: [[cv, 0], [cv, 12]] }] });
       return qV;
     }
@@ -361,7 +361,7 @@ E("u6-point-on-graph", 6, ["7.7"], 1, "gen", function () {
       { t: "(4, 7)", fb: "À x = 4, la droite a y = 9." }
     ],
     "La droite commence à 1 et monte de 2 par pas, donc à x = 3, y = 7. Un point du graphique est <b>(3, 7)</b>.",
-    { mode: "point-slope", b: 1, m: 2, x0: 3 });
+    { mode: "point-slope",shape:"point-slope", b: 1, m: 2, x0: 3 });
   qf.figure = relationGraphSVG({ xmax: 6, ymax: 13, xlab: "x", ylab: "y", lines: [{ pts: [[0, 1], [6, 13]] }] });
   return qf;
 }, ["Pour une droite inclinée, utilise son départ et son pas pour trouver la valeur de y pour un x donné. Pour une droite horizontale ou verticale, vérifie quelle coordonnée reste la même.", "Décide d'abord quel type de droite c'est : inclinée, horizontale ou verticale."]);
@@ -446,7 +446,7 @@ E("u6-two-plans-graph", 6, ["7.10"], 2, "gen", function () {
     ans = cA - cB;
     sol = "Calcule le coût de chaque forfait à " + u + " " + ctx.xu + ", puis soustrais : \\[ \\begin{aligned} \\text{Plan A} &= " + bA + " + " + fmtD(mA) + "(" + u + ") = " + fmtD(cA) + " \\\\ \\text{Plan B} &= " + bB + " + " + fmtD(mB) + "(" + u + ") = " + fmtD(cB) + " \\\\ \\text{difference} &= " + fmtD(cA) + " - " + fmtD(cB) + " = " + fmtD(ans) + " \\end{aligned} \\] Donc le forfait B est moins cher de <b>" + fmtDF(ans, 2) + " $</b>.";
   }
-  var q = numq(prompt, ans, 0.01, sol, { mode: "two-plans-" + mode, d: d, xs: xs, bA: bA, mA: mA, bB: bB, mB: mB, ctx: ctx.thing });
+  var q = numq(prompt, ans, 0.01, sol, { mode: "two-plans-" + mode,shape:("two-plans-" + mode), d: d, xs: xs, bA: bA, mA: mA, bB: bB, mB: mB, ctx: ctx.thing });
   q.figure = relationGraphSVG({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [
     { pts: [[0, bA], [xmax, bA + mA * xmax]], col: FIG_INK, lab: "Forfait A" },
     { pts: [[0, bB], [xmax, bB + mB * xmax]], col: FIG_ALT, dash: true, lab: "Forfait B" }
@@ -483,12 +483,12 @@ E("u6-pattern-large", 6, ["8.23"], 2, "gen", function () {
     var nT = ri(15, 36), T = (Fh + sh * (nT - 1)) / 2;
     var promptA = ctx + " Dans quelle semaine la valeur atteint-elle exactement " + fmtD(T) + " " + unit + " ?";
     var solA = "Soit \\(n\\) le numéro de semaine. La première valeur est " + fmtD(F) + " et le pas est " + fmtD(step) + " : \\[ \\begin{aligned} " + fmtD(F) + " + " + fmtD(step) + "(n - 1) &= " + fmtD(T) + " \\\\ " + fmtD(step) + "(n - 1) &= " + fmtD(T) + " - " + fmtD(F) + " = " + fmtD(T - F) + " \\\\ n - 1 &= " + fmtD((T - F) / step) + " \\\\ n &= " + fmtD(nT) + " \\end{aligned} \\] Donc la valeur atteint " + fmtD(T) + " " + unit + " à <b>la semaine " + fmtD(nT) + "</b>.";
-    return numq(promptA, nT, 0.01, solA, { mode: "pattern-large-solve", Fh: Fh, sh: sh, nT: nT, unit: unit });
+    return numq(promptA, nT, 0.01, solA, { mode: "pattern-large-solve",shape:"pattern-large-solve", Fh: Fh, sh: sh, nT: nT, unit: unit });
   }
   var N = ri(24, 60), ans = (Fh + sh * (N - 1)) / 2;
   var promptB = ctx + " Quelle est la valeur à la semaine " + N + ", en " + unit + " ?";
   var solB = "La première valeur est " + fmtD(F) + " et le pas est " + fmtD(step) + ", donc la semaine \\(n\\) a la valeur " + fmtD(F) + " plus le pas pris \\(n - 1\\) fois : \\[ \\begin{aligned} \\text{valeur} &= " + fmtD(F) + " + " + fmtD(step) + "(" + N + " - 1) \\\\ &= " + fmtD(F) + " + " + fmtD(step) + "(" + (N - 1) + ") \\\\ &= " + fmtD(F) + " + " + fmtD(step * (N - 1)) + " \\\\ &= " + fmtD(ans) + " \\end{aligned} \\] Donc la valeur à la semaine " + N + " est <b>" + fmtD(ans) + " " + unit + "</b>.";
-  return numq(promptB, ans, 0.01, solB, { mode: "pattern-large-total", Fh: Fh, sh: sh, N: N, unit: unit });
+  return numq(promptB, ans, 0.01, solB, { mode: "pattern-large-total",shape:"pattern-large-total", Fh: Fh, sh: sh, N: N, unit: unit });
 }, ["Écris la régularité comme une première valeur plus un pas pris une fois pour chaque passage à la semaine suivante.", "Pour trouver la semaine, défais les étapes en sens inverse : soustrais la première valeur, divise par le pas, puis ajoute 1."]);
 /* Bimodal build additions (Nov 19, 2026): selected-response entries for the Unit 6 indicators with no SR entry (7.8 and 7.10). SME-flagged for the specialist pass. */
 

@@ -71,7 +71,7 @@ E("u8-tangent-length", 8, ["9.4"], 1, "gen", function () {
     sol = "Triangle OTP is right-angled at T, because the radius to a point of tangency is perpendicular to the tangent. Use Pythagoras: \\[ \\begin{aligned} OT^{2} &= OP^{2} - PT^{2} \\\\ &= " + fmt(OP) + "^{2} - " + fmt(PT) + "^{2} = " + fmt(OP * OP - PT * PT) + " \\\\ OT &= \\sqrt{" + fmt(OP * OP - PT * PT) + "} = " + fmt(OT) + " \\end{aligned} \\] So the radius is <b>" + fmt(OT) + " cm</b>.";
   }
   var prompt = "In the diagram, P is a point outside the circle with centre O. The line through P and T is a tangent (it touches the circle at exactly one point, T), and " + given + ". Find the length of " + ask + ", in centimetres.";
-  var q = numq(prompt, vals[mode], 0.01, sol, { mode: "tangent-" + mode, OT: OT, PT: PT, OP: OP, tAng: tAng });
+  var q = numq(prompt, vals[mode], 0.01, sol, { mode: "tangent-" + mode,shape:({"tangent-OP":"hypotenuse","tangent-OT":"leg","tangent-PT":"leg"})[("tangent-" + mode)], OT: OT, PT: PT, OP: OP, tAng: tAng });
   q.figure = fig;
   return q;
 }, ["The radius to a point of tangency is perpendicular to the tangent, so triangle OTP is right-angled at T.", "Mark the right angle at T, then use the Pythagorean relationship on triangle OTP."]);
@@ -135,7 +135,7 @@ E("u8-central-inscribed", 8, ["9.7"], 1, "gen", function () {
     solution = "The central angle on an arc is twice the inscribed angle on the same arc: \\[ \\begin{aligned} \\angle AOB &= 2 \\times " + fmt(th) + "^{\\circ} \\\\ &= " + fmt(cen) + "^{\\circ} \\end{aligned} \\] So angle AOB is <b>\\(" + fmt(cen) + "^{\\circ}\\)</b>.";
     ans = cen;
   }
-  var q = numq(prompt, ans, 0.01, solution, { mode: dbl ? "inscribed-to-central" : "central-to-inscribed", th: th, rot: rot });
+  var q = numq(prompt, ans, 0.01, solution, { mode: dbl ? "inscribed-to-central" : "central-to-inscribed",shape:(dbl ? "inscribed-to-central" : "central-to-inscribed"), th: th, rot: rot });
   q.figure = fig;
   return q;
 }, ["The central angle subtending an arc is twice the inscribed angle subtending the same arc.", "Decide whether the asked angle is the double or the half, then calculate."]);
@@ -166,7 +166,7 @@ E("u8-inscribed-reflex", 8, ["9.7"], 2, "gen", function () {
     solution = "Angle ACB stands on the major arc, so first find the reflex central angle on that arc, then halve it: \\[ \\begin{aligned} \\text{reflex } \\angle AOB &= 360^{\\circ} - " + fmt(minor) + "^{\\circ} = " + fmt(reflex) + "^{\\circ} \\\\ \\angle ACB &= " + fmt(reflex) + "^{\\circ} \\div 2 = " + fmt(ans) + "^{\\circ} \\end{aligned} \\] So angle ACB is <b>\\(" + fmt(ans) + "^{\\circ}\\)</b>.";
   }
   var fig = circleGeomSVG({ pts: { A: A, B: B, C: C }, segs: [["O", "A"], ["O", "B"], ["C", "A"], ["C", "B"]], angles: angs });
-  var q = numq(prompt, ans, 0.01, solution, { mode: "reflex-" + mode, th: th, rot: rot });
+  var q = numq(prompt, ans, 0.01, solution, { mode: "reflex-" + mode,shape:("reflex-" + mode), th: th, rot: rot });
   q.figure = fig;
   return q;
 }, ["An inscribed angle is half the central angle on the same arc, and the arc it stands on decides which central angle to use.", "Check which arc C sits on: the inscribed angle uses the central angle on the opposite arc, reflex if needed."]);
@@ -369,7 +369,7 @@ E("u8-add-chord-length-mc", 8, ["9.6"], 2, "gen", function () {
   var q = mcq(prompt,
     { t: keyT, fb: keyFb },
     ds,
-    solution, { mode: askAB ? "chord-length-mc" : "half-chord-mc", r: r, d: d, half: half, tilt: tilt });
+    solution, { mode: askAB ? "chord-length-mc" : "half-chord-mc",shape:(askAB ? "chord-length-mc" : "half-chord-mc"), r: r, d: d, half: half, tilt: tilt });
   q.figure = fig;
   return q;
 }, ["The perpendicular from the centre to a chord bisects the chord, and it makes a right triangle with a radius.", "Find AM with Pythagoras in triangle OMA, and check whether the question asks for AM or for the whole chord."]);
