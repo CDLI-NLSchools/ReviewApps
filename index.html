@@ -14728,5 +14728,661 @@ if(window.__NOCOURSE){(function(){
   });
 })();
 </script>
+<script>
+/* ============ My Sets BEGIN (hosted only, Dec 11, 2026) ============ */
+/* A browser-local drawer for hosted practice set codes, plus
+   teacher-to-teacher share files. Codes and descriptions only:
+   never questions, set tokens, full set addresses, accounts, or
+   uploads. build-shell.py strips this whole marked block from
+   local.html and asserts that it did, so assessment codes keep
+   their own folder registry and never enter here. Capture hooks
+   sit at the edges of the existing code machinery, after its
+   no-mint and local-course guards have had their say. */
+(function(){
+"use strict";
+if(window.__LOCAL_COURSE)return;
+var MS_KEY="ra-my-sets-v1";
+var MS_CODE=/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/;
+var MS_KINDS=["online","sheet","test","exam","prerequisite"];
+var msRescued=false,msWriteError=false,msSelected={},msPanelState=null,msPolled={};
+function msT(en,fr){return (typeof T9==="function")?T9(en,fr):en;}
+function msStr(v,cap){return (typeof v==="string")?v.slice(0,cap||1000):"";}
+function msNum(v,lo,hi){v=+v;return (isFinite(v)&&v>=lo&&v<=hi)?v:null;}
+function msCode(v){var c=String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"");return MS_CODE.test(c)?c:"";}
+function msNow(){return new Date().toISOString();}
+function msCourse(id){return (window.COURSES&&window.COURSES[id])||null;}
+function msNormalize(x){
+  if(!x||typeof x!=="object")return null;
+  var code=msCode(x.code),course=msStr(x.course,80);
+  if(!code||!msCourse(course))return null;
+  var units=Array.isArray(x.units)?x.units.map(function(u){return msNum(u,0,30);}).filter(function(u){return u!==null&&Math.floor(u)===u;}).slice(0,20):[];
+  units=units.filter(function(u,i){return units.indexOf(u)===i;});
+  var inds=Array.isArray(x.indicators)?x.indicators.map(function(s){return msStr(s,40);}).filter(Boolean).slice(0,100):[];
+  var ts=null;
+  if(x.testSel&&typeof x.testSel==="object"){
+    var tu=msNum(x.testSel.unit,0,30),tt=msNum(x.testSel.test,0,30);
+    if(tu!==null&&tt!==null)ts={unit:tu,test:tt};
+  }
+  var shared=Array.isArray(x.sharedBy)?x.sharedBy.map(function(s){return msStr(s,120);}).filter(Boolean).slice(0,20):[];
+  shared=shared.filter(function(s,i){return shared.indexOf(s)===i;});
+  return {
+    code:code,course:course,
+    kind:MS_KINDS.indexOf(x.kind)>=0?x.kind:"online",
+    units:units,indicators:inds,
+    preset:(x.preset==="mid"||x.preset==="final")?x.preset:null,
+    testSel:ts,
+    count:msNum(x.count,0,500),
+    marks:msNum(x.marks,0,500),
+    seeded:!!x.seeded,teacherCode:!!x.teacherCode,
+    origin:["made","opened","saved","imported"].indexOf(x.origin)>=0?x.origin:"saved",
+    name:msStr(x.name,160),description:msStr(x.description,1000),notes:msStr(x.notes,1000),
+    sharedBy:shared,
+    firstSeen:msStr(x.firstSeen,60)||msNow(),
+    lastUsed:msStr(x.lastUsed,60)||msNow(),
+    failedOpen:msStr(x.failedOpen,60)||null
+  };
+}
+function msEmpty(){return {v:1,sets:[],shareName:"",nudgeDismissed:false};}
+function msLoad(){
+  var raw=null;
+  try{raw=window.localStorage.getItem(MS_KEY);}catch(e){return msEmpty();}
+  if(!raw)return msEmpty();
+  try{
+    var o=JSON.parse(raw);
+    if(!o||o.v!==1||!Array.isArray(o.sets))throw new Error("shape");
+    var seen={},sets=[];
+    o.sets.forEach(function(x){var n=msNormalize(x);if(n&&!seen[n.code]){seen[n.code]=1;sets.push(n);}});
+    return {v:1,sets:sets,shareName:msStr(o.shareName,120),nudgeDismissed:!!o.nudgeDismissed};
+  }catch(e){
+    /* A teacher's collection is not a seven-day answer save:
+       damaged text is kept under a dated rescue key, the drawer
+       starts empty, and the panel says so. */
+    try{
+      var d=new Date(),p=function(n){return String(n).padStart(2,"0");};
+      var key=MS_KEY+"-rescue-"+d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds());
+      window.localStorage.setItem(key,raw);
+      window.localStorage.removeItem(MS_KEY);
+      msRescued=true;
+    }catch(e2){}
+    return msEmpty();
+  }
+}
+function msSave(store){
+  try{window.localStorage.setItem(MS_KEY,JSON.stringify(store));msWriteError=false;return true;}
+  catch(e){msWriteError=true;return false;}
+}
+function msRecord(code,meta,origin){
+  code=msCode(code);meta=meta||{};
+  if(!code||window.__LOCAL_COURSE)return null;
+  if(typeof tNoMint==="function"&&tNoMint())return null;
+  var course=meta.course||(window.__COURSE&&window.__COURSE.id);
+  if(!msCourse(course))return null;
+  var store=msLoad(),now=msNow(),old=null;
+  store.sets.forEach(function(x){if(x.code===code)old=x;});
+  var fresh=msNormalize({
+    code:code,course:course,kind:meta.kind,units:meta.units,indicators:meta.indicators,
+    preset:meta.preset,testSel:meta.testSel,count:meta.count,marks:meta.marks,seeded:meta.seeded,teacherCode:meta.teacherCode,
+    origin:origin||"made",firstSeen:now,lastUsed:now
+  });
+  if(!fresh)return null;
+  if(old){
+    /* Refresh what the set is; never touch the teacher's words,
+       provenance, or first date. */
+    ["course","kind","units","indicators","preset","testSel","count","marks","seeded","teacherCode"].forEach(function(k){
+      if(fresh[k]!==null&&fresh[k]!==undefined&&!(Array.isArray(fresh[k])&&!fresh[k].length&&old[k]&&old[k].length))old[k]=fresh[k];
+    });
+    old.lastUsed=now;old.failedOpen=null;
+  }else store.sets.push(fresh);
+  msSave(store);
+  return old||fresh;
+}
+function msSettings(){
+  try{if(typeof lastSettings!=="undefined"&&lastSettings)return lastSettings;}catch(e){}
+  try{if(typeof settings==="function"&&window.__COURSE)return settings();}catch(e){}
+  return {};
+}
+function msMeta(kindHint,url){
+  var s=msSettings(),p=null;
+  try{p=new URLSearchParams(String(url||"").split("?")[1]||"");}catch(e){}
+  var view=kindHint||((typeof T!=="undefined"&&T&&T.view)?T.view:"online");
+  if(p&&p.get("set")){
+    var c=String(p.get("set")).charAt(0);
+    if(c==="s")view="sheet";else if(c==="e")view="exam";else if(c==="p")view="online";
+  }
+  try{
+    if(view==="exam"&&typeof examState!=="undefined"&&examState&&examState.s)s=examState.s;
+    else if(view==="sheet"&&typeof sheetState!=="undefined"&&sheetState&&sheetState.s)s=sheetState.s;
+  }catch(e){}
+  var kind=view;
+  if(s.pkOnly)kind="prerequisite";
+  else if(view==="exam"&&typeof examState!=="undefined"&&examState&&examState.single)kind="test";
+  var count=null,marks=null;
+  try{
+    if((view==="exam"||kind==="test")&&typeof examState!=="undefined"&&examState&&examState.ex){
+      count=examState.ex.srItems.length+examState.ex.crItems.length;
+      marks=(typeof examLive==="function")?examLive(examState.ex).total:examState.ex.srItems.length+examState.ex.crItems.reduce(function(a,it){return a+(+it.marks||0);},0);
+    }else if(view==="sheet"&&typeof sheetState!=="undefined"&&sheetState&&sheetState.items)count=sheetState.items.length;
+    else if(typeof current!=="undefined"&&current)count=current.length;
+  }catch(e){}
+  var preset=(p&&(p.get("preset")==="mid"||p.get("preset")==="final"))?p.get("preset"):(s.midCap?"mid":(s.finalCap?"final":null));
+  return {
+    course:(p&&p.get("course"))||(window.__COURSE&&window.__COURSE.id),
+    kind:kind,units:(s.units||[]).slice(),indicators:(s.inds||[]).slice(),
+    preset:preset,testSel:s.testSel||null,count:count,marks:marks,
+    seeded:!!((p&&p.get("seed"))||s.seed||(typeof sessionSeed!=="undefined"&&sessionSeed)),
+    teacherCode:!!(p&&p.get("teacher")==="1")
+  };
+}
+function msOpenedCode(){
+  try{
+    if(typeof _openedSet!=="undefined"&&_openedSet&&_openedSet.code){
+      /* A new deal leaves the opened fingerprint behind. Its code
+         must never be saved as though it named the new questions. */
+      return tSetFingerprint()===_openedSet.fp?_openedSet.code:"";
+    }
+  }catch(e){}
+  try{if(typeof tOpenedCodeHere==="function")return tOpenedCodeHere()||"";}catch(e){}
+  return "";
+}
+/* ---- capture hooks, at the edges ---- */
+if(typeof tResolveLinkCode==="function"){
+  var msOrigResolve=tResolveLinkCode;
+  tResolveLinkCode=function(url,cb){
+    return msOrigResolve(url,function(code){
+      if(code){try{msRecord(code,msMeta(null,url),code===msOpenedCode()?"opened":"made");}catch(e){}}
+      cb(code);
+    });
+  };
+}
+if(typeof shareCurrentSet==="function"){
+  var msOrigShare=shareCurrentSet;
+  shareCurrentSet=function(){
+    /* Opened-code reuse bypasses the resolver on purpose. The
+       teacher still clicked Share, so the set is recorded here;
+       a changed set falls through to the resolver and records
+       its new code beside the old. */
+    try{
+      if(!(typeof tNoMint==="function"&&tNoMint())&&typeof _openedSet!=="undefined"&&_openedSet&&_openedSet.code&&tSetFingerprint()===_openedSet.fp)
+        msRecord(_openedSet.code,msMeta("online"),"opened");
+    }catch(e){}
+    return msOrigShare.apply(this,arguments);
+  };
+}
+/* The first online render can bind Share before this block runs,
+   so a capture-phase listener covers that button too. It records
+   only opened-code reuse; fresh codes still arrive through the
+   resolver above. */
+document.addEventListener("click",function(ev){
+  var id=ev.target&&ev.target.id;
+  if(id!=="shareSetBtn"&&id!=="shareSetBtnTop")return;
+  try{
+    if(!(typeof tNoMint==="function"&&tNoMint())&&typeof _openedSet!=="undefined"&&_openedSet&&_openedSet.code&&tSetFingerprint()===_openedSet.fp)
+      msRecord(_openedSet.code,msMeta("online"),"opened");
+  }catch(e){}
+},true);
+if(typeof tPrintCodeBlock==="function"){
+  var msOrigPrint=tPrintCodeBlock;
+  tPrintCodeBlock=function(view){
+    var html=msOrigPrint.apply(this,arguments);
+    try{
+      if(html&&typeof _printCode!=="undefined"&&_printCode&&_printCode.code){
+        var ocode="";
+        try{ocode=String(new URLSearchParams(window.__QPAYLOAD||location.search).get("ocode")||"").toUpperCase();}catch(e){}
+        msRecord(_printCode.code,msMeta(_printCode.view||view,_printCode.url),_printCode.code===ocode?"opened":"made");
+      }
+    }catch(e){}
+    return html;
+  };
+}
+function msExistingPrint(){
+  /* A sheet or exam landing may mint its printed code during boot,
+     before this block wraps tPrintCodeBlock. */
+  try{
+    if(typeof _printCode==="undefined"||!_printCode||!_printCode.code)return;
+    var ocode="";
+    try{ocode=String(new URLSearchParams(window.__QPAYLOAD||location.search).get("ocode")||"").toUpperCase();}catch(e){}
+    if(msPolled["p"+_printCode.code])return;msPolled["p"+_printCode.code]=1;
+    msRecord(_printCode.code,msMeta(_printCode.view,_printCode.url),_printCode.code===ocode?"opened":"made");
+  }catch(e){}
+}
+function msTeacherLanding(){
+  try{
+    if(typeof TEACHER==="undefined"||!TEACHER)return false;
+    var p=new URLSearchParams(window.__QPAYLOAD||location.search);
+    var code=msCode(p.get("ocode"));
+    if(!code)return false;
+    var landed=false;
+    try{landed=!!((typeof current!=="undefined"&&current&&current.length)||(typeof sheetState!=="undefined"&&sheetState&&sheetState.items&&sheetState.items.length)||(typeof examState!=="undefined"&&examState&&examState.ex&&(examState.ex.srItems.length+examState.ex.crItems.length)));}catch(e){}
+    if(!landed||msPolled["t"+code])return false;msPolled["t"+code]=1;
+    msRecord(code,msMeta(p.get("mode")||null),"opened");
+    return true;
+  }catch(e){return false;}
+}
+function msEl(tag,cls,text){
+  var e=document.createElement(tag);
+  if(cls)e.className=cls;
+  if(text!==undefined&&text!==null)e.textContent=text;
+  return e;
+}
+function msButton(text,fn,cls){
+  var b=msEl("button",cls||"alt",text);b.type="button";
+  b.addEventListener("click",fn);return b;
+}
+function msScope(x){
+  var c=msCourse(x.course),parts=[];
+  if(x.testSel){
+    var un=(c&&c.units&&c.units[x.testSel.unit])||(msT("Unit ","Unité ")+x.testSel.unit);
+    parts.push(un+" · "+msT("Test ","Test ")+x.testSel.test);
+  }else if(x.preset&&c&&c.presets&&c.presets[x.preset]){
+    parts.push(String(c.presets[x.preset].label||"").split("(")[0].trim());
+  }else if(x.units&&x.units.length){
+    var u=x.units.slice().sort(function(a,b){return a-b;});
+    if(u.length===1)parts.push(msT("Unit ","Unité ")+u[0]);
+    else if(u.every(function(v,i){return i===0||v===u[i-1]+1;}))parts.push(msT("Units ","Unités ")+u[0]+"-"+u[u.length-1]);
+    else parts.push(msT("Units ","Unités ")+u.join("+"));
+  }
+  if(x.indicators&&x.indicators.length){
+    if(x.indicators.length<=4)parts.push(x.indicators.join(", "));
+    else parts.push(x.indicators.length+" "+msT("indicators","indicateurs")+(x.units&&x.units.length===1?(msT(" in Unit "," dans l'unité ")+x.units[0]):""));
+  }
+  return parts.join(" · ")||msT("Practice set","Ensemble de pratique");
+}
+function msKindLabel(k){
+  return {online:msT("Online practice","Pratique en ligne"),sheet:msT("Practice sheet","Feuille de pratique"),
+    test:msT("Practice test","Test de pratique"),exam:msT("Practice exam","Examen de pratique"),
+    prerequisite:msT("Prerequisite check","Vérification des préalables")}[k]||k;
+}
+function msDate(v){
+  try{var d=new Date(v);if(isNaN(d))return "";return d.toLocaleDateString(window.__UIFR?"fr-CA":"en-CA",{year:"numeric",month:"short",day:"numeric"});}catch(e){return "";}
+}
+function msOpenURL(x,edit){
+  return location.pathname+"?course="+encodeURIComponent(x.course)+"&codeopen="+encodeURIComponent(x.code)+(edit?"&msedit=1":"");
+}
+function msTouch(code){
+  var s=msLoad();s.sets.forEach(function(x){if(x.code===code)x.lastUsed=msNow();});msSave(s);
+}
+/* ============ My Sets share file ============ */
+function msExportData(codes,opts){
+  opts=opts||{};
+  var store=msLoad(),want=null;
+  if(codes){want={};codes.forEach(function(c){want[c]=1;});}
+  var sets=store.sets.filter(function(x){return !want||want[x.code];}).map(function(x){
+    var o={code:x.code,course:x.course,kind:x.kind,units:x.units,indicators:x.indicators,
+      preset:x.preset,testSel:x.testSel,count:x.count,marks:x.marks,seeded:x.seeded,teacherCode:x.teacherCode,
+      name:x.name,description:x.description};
+    if(opts.includeNotes)o.notes=x.notes;
+    return o;
+  });
+  return {
+    reviewAppsSets:1,
+    howToUse:"Open Review Apps, go to My Sets on the home page, and choose Import. / Ouvrez les Review Apps, allez à Mes ensembles sur la page d'accueil, puis choisissez Importer.",
+    sharedBy:msStr(opts.sharedBy,120),
+    sharedOn:new Date().toISOString().slice(0,10),
+    note:msStr(opts.note,1000),
+    sets:sets
+  };
+}
+function msImportData(o){
+  if(!o||typeof o!=="object"||o.reviewAppsSets!==1||!Array.isArray(o.sets))
+    return {error:msT("That is not a Review Apps sets file. Export one from My Sets and try that file.","Ce n'est pas un fichier d'ensembles des Review Apps. Exportez-en un depuis Mes ensembles et essayez ce fichier.")};
+  var store=msLoad(),by={};
+  store.sets.forEach(function(x){by[x.code]=x;});
+  var sharer=msStr(o.sharedBy,120),res={added:[],already:[],skipped:0,unknownCourses:[],filled:0,note:msStr(o.note,1000),sharedBy:sharer};
+  o.sets.slice(0,2000).forEach(function(raw){
+    if(raw&&typeof raw==="object"&&raw.course&&!msCourse(msStr(raw.course,80))){
+      res.skipped++;
+      var uc=msStr(raw.course,80);if(res.unknownCourses.indexOf(uc)<0)res.unknownCourses.push(uc);
+      return;
+    }
+    var now=msNow();
+    var x=msNormalize(Object.assign({},raw,{origin:"imported",firstSeen:now,lastUsed:now,sharedBy:sharer?[sharer]:[]}));
+    if(!x){res.skipped++;return;}
+    var old=by[x.code];
+    if(old){
+      /* Merge, never overwrite: local words stay, provenance
+         grows, empty fields may be filled and the summary says so. */
+      if(sharer&&old.sharedBy.indexOf(sharer)<0)old.sharedBy.push(sharer);
+      ["name","description","notes"].forEach(function(k){if(!old[k]&&x[k]){old[k]=x[k];res.filled++;}});
+      res.already.push(old.code);
+    }else{
+      store.sets.push(x);by[x.code]=x;res.added.push(x.code);
+    }
+  });
+  if(o.sets.length>2000)res.skipped+=o.sets.length-2000;
+  res.saved=msSave(store);
+  return res;
+}
+/* ============ My Sets panel ============ */
+function msStyle(){
+  if(document.getElementById("msStyle"))return;
+  var st=document.createElement("style");st.id="msStyle";
+  st.textContent="#mySets .mscontrols{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}"
+    +"#mySets .mscontrols input[type=search]{flex:1 1 190px;padding:7px 10px;font:inherit}"
+    +"#mySets select,#mySets .msdialog input,#mySets .msdialog textarea,#mySets .msedit input,#mySets .msedit textarea{font:inherit;padding:6px 8px;max-width:100%}"
+    +"#mySets .msrow{border-top:1px solid rgba(128,128,128,.35);padding:12px 0}"
+    +"#mySets .mshead{display:flex;gap:10px;align-items:flex-start}#mySets .mshead>div{flex:1;min-width:0}"
+    +"#mySets .mstitle{font-weight:700}#mySets .msmeta{opacity:.82;font-size:.9rem;margin:3px 0}"
+    +"#mySets .mscode{font-weight:700;letter-spacing:.08em;white-space:nowrap}"
+    +"#mySets .msactions{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0 28px}"
+    +"#mySets .msedit,#mySets .msdialog,#mySets .mssummary{margin:10px 0 0 28px;padding:12px;border:1px solid rgba(128,128,128,.4);border-radius:8px}"
+    +"#mySets .msdialog,#mySets .mssummary{margin-left:0}"
+    +"#mySets label.msfield{display:block;margin:8px 0}#mySets label.msfield input,#mySets label.msfield textarea{display:block;width:100%;box-sizing:border-box;margin-top:3px}"
+    +"#mySets .mswarn{font-weight:600}@media(max-width:560px){#mySets .msactions,#mySets .msedit{margin-left:0}}";
+  document.head.appendChild(st);
+}
+function msField(label,value,area){
+  var l=msEl("label","msfield",label);
+  var i=document.createElement(area?"textarea":"input");
+  if(!area)i.type="text";else i.rows=3;
+  i.value=value||"";l.appendChild(i);l._input=i;return l;
+}
+function msCopy(text,status,done){
+  function fail(){status.textContent=msT("Automatic copy was blocked. Copy it by hand: ","La copie automatique a été bloquée. Copiez-le à la main : ")+text;}
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(function(){status.textContent=done;},fail);
+    else fail();
+  }catch(e){fail();}
+}
+function msRenderPanel(){
+  var panel=document.getElementById("mySets");if(!panel)return;
+  msStyle();
+  var keep=msPanelState||{q:"",course:"",kind:"",sort:"used"};
+  panel.textContent="";
+  var store=msLoad();
+  var h=msEl("h2","",msT("My Sets","Mes ensembles"));h.style.marginTop="0";panel.appendChild(h);
+  panel.appendChild(msEl("p","sub",msT("Practice sets you share, print, or save collect here, so a code is never lost in a clipboard. Share chosen sets with colleagues as one small file, by email or through a department shared drive.",
+    "Les ensembles de pratique que vous partagez, imprimez ou enregistrez se rassemblent ici, pour qu'un code ne se perde jamais dans un presse-papiers. Partagez les ensembles choisis avec vos collègues dans un petit fichier, par courriel ou dans un disque partagé du département.")));
+  panel.appendChild(msEl("p","sub",msT("My Sets lives in this browser on this computer. It is not an account and nothing is uploaded. Clearing site data erases it, and a different browser or computer starts empty. Export a file to back it up or carry it between school and home.",
+    "Mes ensembles vit dans ce navigateur, sur cet ordinateur. Ce n'est pas un compte et rien n'est téléversé. Effacer les données du site l'efface aussi, et un autre navigateur ou ordinateur commence à vide. Exportez un fichier pour en garder une copie ou le transporter entre l'école et la maison.")));
+  var status=msEl("p","sub","");status.id="msStatus";status.setAttribute("role","status");panel.appendChild(status);
+  if(msRescued)status.textContent=msT("Your saved list could not be read, so My Sets started empty and kept a dated rescue copy in this browser. Import an exported file to restore your sets.",
+    "Votre liste enregistrée était illisible, alors Mes ensembles a commencé à vide et a gardé une copie de secours datée dans ce navigateur. Importez un fichier exporté pour restaurer vos ensembles.");
+  if(msWriteError)status.textContent=msT("This browser would not save the list, perhaps because its storage is full or this is a private window. Export your sets before leaving.","Ce navigateur n'a pas pu enregistrer la liste, peut-être parce que son stockage est plein ou que cette fenêtre est privée. Exportez vos ensembles avant de partir.");
+  if(store.sets.length>=25&&!store.nudgeDismissed){
+    var nudge=msEl("p","sub",msT("You have a real collection here. Exporting a file now and then is the backup. ","Vous avez une vraie collection ici. Exporter un fichier de temps en temps, c'est la copie de sécurité. "));
+    nudge.appendChild(msButton(msT("Got it","Compris"),function(){var s=msLoad();s.nudgeDismissed=true;msSave(s);msRenderPanel();}));
+    panel.appendChild(nudge);
+  }
+  var controls=msEl("div","mscontrols");
+  var search=document.createElement("input");search.type="search";search.id="msSearch";
+  search.placeholder=msT("Search name, course, code, unit, or indicator","Chercher un nom, un cours, un code, une unité ou un indicateur");
+  search.setAttribute("aria-label",search.placeholder);search.value=keep.q;
+  var courseSel=document.createElement("select");courseSel.id="msCourse";courseSel.setAttribute("aria-label",msT("Course","Cours"));
+  var all=document.createElement("option");all.value="";all.textContent=msT("All courses","Tous les cours");courseSel.appendChild(all);
+  Object.keys(window.COURSES||{}).sort(function(a,b){return String(window.COURSES[a].shortName).localeCompare(String(window.COURSES[b].shortName));}).forEach(function(id){
+    if(!store.sets.some(function(x){return x.course===id;})&&keep.course!==id)return;
+    var o=document.createElement("option");o.value=id;o.textContent=window.COURSES[id].shortName||id;courseSel.appendChild(o);
+  });
+  courseSel.value=keep.course;
+  var kindSel=document.createElement("select");kindSel.id="msKind";kindSel.setAttribute("aria-label",msT("Kind of set","Type d'ensemble"));
+  var ka=document.createElement("option");ka.value="";ka.textContent=msT("All kinds","Tous les types");kindSel.appendChild(ka);
+  MS_KINDS.forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=msKindLabel(k);kindSel.appendChild(o);});
+  kindSel.value=keep.kind;
+  var sortSel=document.createElement("select");sortSel.id="msSort";sortSel.setAttribute("aria-label",msT("Sort","Trier"));
+  [["used",msT("Last used","Utilisés récemment")],["added",msT("Date added","Date d'ajout")],["name",msT("Name","Nom")]].forEach(function(a){
+    var o=document.createElement("option");o.value=a[0];o.textContent=a[1];sortSel.appendChild(o);
+  });
+  sortSel.value=keep.sort;
+  controls.appendChild(search);controls.appendChild(courseSel);controls.appendChild(kindSel);controls.appendChild(sortSel);
+  panel.appendChild(controls);
+  var tools=msEl("div","mscontrols");
+  var listBox=msEl("div","");listBox.id="msList";
+  var dialogBox=msEl("div","");dialogBox.id="msDialog";
+  function state(){msPanelState={q:search.value,course:courseSel.value,kind:kindSel.value,sort:sortSel.value};return msPanelState;}
+  function visible(){
+    var st=state(),q=st.q.trim().toLowerCase();
+    var rows=msLoad().sets.filter(function(x){
+      if(st.course&&x.course!==st.course)return false;
+      if(st.kind&&x.kind!==st.kind)return false;
+      if(!q)return true;
+      var c=msCourse(x.course);
+      var hay=[x.name,x.description,x.notes,x.code,x.code.slice(0,3)+" "+x.code.slice(3),x.course,c&&c.shortName,c&&c.longName,msScope(x),msKindLabel(x.kind),
+        (x.units||[]).join(" "),(x.units||[]).map(function(u){return "unit "+u+" unité "+u;}).join(" "),(x.indicators||[]).join(" "),(x.sharedBy||[]).join(" ")].join(" ").toLowerCase();
+      return q.split(/\s+/).every(function(w){return hay.indexOf(w)>=0;});
+    });
+    rows.sort(function(a,b){
+      if(st.sort==="name")return String(a.name||msScope(a)).localeCompare(String(b.name||msScope(b)));
+      if(st.sort==="added")return String(b.firstSeen).localeCompare(String(a.firstSeen));
+      return String(b.lastUsed).localeCompare(String(a.lastUsed));
+    });
+    return rows;
+  }
+  function selectedCodes(){return Object.keys(msSelected).filter(function(c){return msSelected[c];});}
+  function renderList(){
+    listBox.textContent="";
+    var rows=visible(),allSets=msLoad().sets;
+    if(!allSets.length){
+      listBox.appendChild(msEl("p","",msT("Sets you share, print, or save will collect here, in this browser. Share a set from any course to start, or import a file a colleague sent you.",
+        "Les ensembles que vous partagez, imprimez ou enregistrez se rassembleront ici, dans ce navigateur. Partagez un ensemble d'un cours pour commencer, ou importez un fichier envoyé par un collègue.")));
+      return;
+    }
+    if(!rows.length){listBox.appendChild(msEl("p","",msT("No saved sets match that search.","Aucun ensemble enregistré ne correspond à cette recherche.")));return;}
+    rows.forEach(function(x){
+      var c=msCourse(x.course),row=msEl("div","msrow");row.dataset.code=x.code;
+      var head=msEl("div","mshead");
+      var tick=document.createElement("input");tick.type="checkbox";tick.className="msTick";tick.checked=!!msSelected[x.code];
+      tick.setAttribute("aria-label",msT("Choose ","Choisir ")+(x.name||msScope(x)));
+      tick.addEventListener("change",function(){msSelected[x.code]=tick.checked;});
+      head.appendChild(tick);
+      var main=msEl("div","");
+      main.appendChild(msEl("div","mstitle",x.name||msScope(x)));
+      var meta=[c?c.shortName:x.course,msScope(x),msKindLabel(x.kind)];
+      if(x.count)meta.push(x.count+" "+msT("questions","questions"));
+      if(x.marks)meta.push(x.marks+" "+msT("marks","points"));
+      if(x.teacherCode)meta.push(msT("Teacher link, editing controls on","Lien enseignant, contrôles de modification activés"));
+      if(msDate(x.lastUsed))meta.push(msDate(x.lastUsed));
+      main.appendChild(msEl("p","msmeta",meta.join(" · ")));
+      var origin=x.origin==="made"?msT("You made this","Vous l'avez créé"):x.origin==="imported"?msT("Imported","Importé"):x.origin==="opened"?msT("You opened this","Vous l'avez ouvert"):msT("You saved this","Vous l'avez enregistré");
+      if(x.sharedBy&&x.sharedBy.length)origin+=" · "+msT("Shared by ","Partagé par ")+x.sharedBy.join(", ");
+      main.appendChild(msEl("p","msmeta",origin));
+      if(x.description)main.appendChild(msEl("p","",x.description));
+      if(x.notes)main.appendChild(msEl("p","msmeta",msT("Private note: ","Note privée : ")+x.notes));
+      if(x.failedOpen)main.appendChild(msEl("p","mswarn",msT("This code did not open last time. It may be wrong, or the set may still be registering.","Ce code ne s'est pas ouvert la dernière fois. Il est peut-être erroné, ou l'ensemble est peut-être encore en cours d'enregistrement.")));
+      head.appendChild(main);
+      head.appendChild(msEl("span","mscode",x.code.slice(0,3)+" "+x.code.slice(3)));
+      row.appendChild(head);
+      var actions=msEl("div","msactions");
+      var open=msEl("a","",msT("Open","Ouvrir"));open.href=msOpenURL(x,false);
+      open.addEventListener("click",function(){msTouch(x.code);});actions.appendChild(open);
+      var edit=msEl("a","",msT("Print or edit","Imprimer ou modifier"));edit.href=msOpenURL(x,true);
+      edit.addEventListener("click",function(){msTouch(x.code);});actions.appendChild(edit);
+      actions.appendChild(msButton(msT("Copy link","Copier le lien"),function(){
+        msTouch(x.code);msCopy(location.origin+msOpenURL(x,false),status,msT("Link copied.","Lien copié."));
+      }));
+      actions.appendChild(msButton(msT("Copy code","Copier le code"),function(){
+        msCopy(x.code.slice(0,3)+" "+x.code.slice(3),status,msT("Code copied.","Code copié."));
+      }));
+      var editBox=msEl("div","");editBox.hidden=true;
+      actions.appendChild(msButton(msT("Name and notes","Nom et notes"),function(){
+        editBox.hidden=!editBox.hidden;
+        if(editBox.hidden||editBox.firstChild)return;
+        editBox.className="msedit";
+        var nf=msField(msT("Name","Nom"),x.name);
+        var df=msField(msT("Description for colleagues (this travels in a share file)","Description pour les collègues (elle voyage dans un fichier partagé)"),x.description,true);
+        var pf=msField(msT("Private notes (these stay here unless you choose to include them)","Notes privées (elles restent ici, sauf si vous choisissez de les inclure)"),x.notes,true);
+        editBox.appendChild(nf);editBox.appendChild(df);editBox.appendChild(pf);
+        editBox.appendChild(msButton(msT("Save name and notes","Enregistrer le nom et les notes"),function(){
+          var s=msLoad();s.sets.forEach(function(y){if(y.code===x.code){y.name=msStr(nf._input.value,160);y.description=msStr(df._input.value,1000);y.notes=msStr(pf._input.value,1000);}});
+          if(msSave(s)){status.textContent=msT("Saved.","Enregistré.");renderList();}
+          else status.textContent=msT("This browser would not save that change.","Ce navigateur n'a pas pu enregistrer ce changement.");
+        }));
+      }));
+      actions.appendChild(msButton(msT("Remove from My Sets","Retirer de Mes ensembles"),function(){
+        if(!window.confirm(msT("Remove this set from My Sets? The code itself still works for anyone holding it, and opening or saving it again can bring it back.",
+          "Retirer cet ensemble de Mes ensembles ? Le code fonctionne toujours pour quiconque l'a, et l'ouvrir ou l'enregistrer de nouveau peut le ramener.")))return;
+        var s=msLoad();s.sets=s.sets.filter(function(y){return y.code!==x.code;});delete msSelected[x.code];msSave(s);renderList();
+      }));
+      row.appendChild(actions);row.appendChild(editBox);listBox.appendChild(row);
+    });
+  }
+  [search,courseSel,kindSel,sortSel].forEach(function(e){e.addEventListener("input",renderList);e.addEventListener("change",renderList);});
+  tools.appendChild(msButton(msT("Select shown","Choisir ceux affichés"),function(){visible().forEach(function(x){msSelected[x.code]=true;});renderList();}));
+  tools.appendChild(msButton(msT("Select all","Tout choisir"),function(){msLoad().sets.forEach(function(x){msSelected[x.code]=true;});renderList();}));
+  tools.appendChild(msButton(msT("Clear choices","Effacer les choix"),function(){msSelected={};renderList();}));
+  tools.appendChild(msButton(msT("Export chosen sets","Exporter les ensembles choisis"),function(){msExportDialog(dialogBox,selectedCodes(),status);}));
+  tools.appendChild(msButton(msT("Export all","Tout exporter"),function(){msExportDialog(dialogBox,msLoad().sets.map(function(x){return x.code;}),status);}));
+  var file=document.createElement("input");file.type="file";file.accept=".json,application/json";file.hidden=true;file.id="msImportFile";
+  file.addEventListener("change",function(){
+    var f=file.files&&file.files[0];if(!f)return;
+    f.text().then(function(t){
+      var o=null;try{o=JSON.parse(t);}catch(e){}
+      var res=o?msImportData(o):{error:msT("That file could not be read as a Review Apps sets file.","Ce fichier n'a pas pu être lu comme un fichier d'ensembles des Review Apps.")};
+      msImportSummary(dialogBox,res);renderList();file.value="";
+    },function(){status.textContent=msT("That file could not be read.","Ce fichier n'a pas pu être lu.");});
+  });
+  tools.appendChild(msButton(msT("Import a sets file","Importer un fichier d'ensembles"),function(){file.click();}));
+  tools.appendChild(file);
+  tools.appendChild(msButton(msT("Remove chosen","Retirer les ensembles choisis"),function(){
+    var codes=selectedCodes();if(!codes.length){status.textContent=msT("Choose at least one set first.","Choisissez d'abord au moins un ensemble.");return;}
+    if(!window.confirm(msT("Remove the chosen sets from My Sets? Their codes still work for anyone holding them.","Retirer les ensembles choisis de Mes ensembles ? Leurs codes fonctionnent toujours pour quiconque les a.")))return;
+    var s=msLoad();s.sets=s.sets.filter(function(x){return codes.indexOf(x.code)<0;});msSelected={};msSave(s);renderList();
+  }));
+  panel.appendChild(tools);
+  panel.appendChild(msEl("p","sub",msT("Share files are for Review Apps practice sets. Assessment codes stay in their bank folder, where they belong.",
+    "Les fichiers partagés servent aux ensembles de pratique des Review Apps. Les codes d'évaluation restent dans leur dossier de banques, à leur place.")));
+  panel.appendChild(dialogBox);panel.appendChild(listBox);
+  renderList();
+}
+function msExportDialog(box,codes,status){
+  box.textContent="";
+  if(!codes.length){status.textContent=msT("Choose at least one set first.","Choisissez d'abord au moins un ensemble.");return;}
+  var store=msLoad(),chosen=store.sets.filter(function(x){return codes.indexOf(x.code)>=0;});
+  var d=msEl("div","msdialog");
+  d.appendChild(msEl("h3","",msT("Export ","Exporter ")+chosen.length+" "+msT(chosen.length===1?"set":"sets",chosen.length===1?"ensemble":"ensembles")));
+  var bare=chosen.filter(function(x){return !x.description;}).length;
+  if(bare)d.appendChild(msEl("p","",bare+" "+msT(bare===1?"chosen set has no description yet. Descriptions are what make a shared file useful, but you can export as is.":"chosen sets have no description yet. Descriptions are what make a shared file useful, but you can export as is.",
+    bare===1?"ensemble choisi n'a pas encore de description. Les descriptions rendent un fichier partagé utile, mais vous pouvez exporter tel quel.":"ensembles choisis n'ont pas encore de description. Les descriptions rendent un fichier partagé utile, mais vous pouvez exporter tel quel.")));
+  var teacherCodes=chosen.filter(function(x){return x.teacherCode;}).length;
+  if(teacherCodes)d.appendChild(msEl("p","mswarn",teacherCodes+" "+msT(teacherCodes===1?"chosen set is a teacher link: it opens with the editing controls on. Share it with teachers, not students.":"chosen sets are teacher links: they open with the editing controls on. Share them with teachers, not students.",teacherCodes===1?"ensemble choisi est un lien enseignant : il s'ouvre avec les contrôles de modification activés. Partagez-le avec des enseignants, pas avec des élèves.":"ensembles choisis sont des liens enseignants : ils s'ouvrent avec les contrôles de modification activés. Partagez-les avec des enseignants, pas avec des élèves.")));
+  var nameF=msField(msT("Your name, as colleagues should see it (optional)","Votre nom, tel que vos collègues devraient le voir (facultatif)"),store.shareName);
+  var noteF=msField(msT("A note for the whole file (optional)","Un mot pour tout le fichier (facultatif)"),"",true);
+  var courses=[];chosen.forEach(function(x){if(courses.indexOf(x.course)<0)courses.push(x.course);});
+  var today=new Date().toISOString().slice(0,10);
+  var suggested=(courses.length===1&&msCourse(courses[0])?(msCourse(courses[0]).shortName+" "+msT("sets","ensembles")):msT("Review Apps sets","Ensembles des Review Apps"))+" - "+today+".json";
+  var fileF=msField(msT("File name","Nom du fichier"),suggested);
+  var inc=document.createElement("label"),tick=document.createElement("input");tick.type="checkbox";tick.id="msIncludeNotes";
+  inc.appendChild(tick);inc.appendChild(document.createTextNode(" "+msT("Include my private notes (for your own backup or carrying sets home)","Inclure mes notes privées (pour votre copie de sécurité ou pour transporter vos ensembles à la maison)")));
+  d.appendChild(nameF);d.appendChild(noteF);d.appendChild(fileF);d.appendChild(inc);
+  var actions=msEl("div","mscontrols");
+  actions.appendChild(msButton(msT("Download the file","Télécharger le fichier"),function(){
+    var s=msLoad();s.shareName=msStr(nameF._input.value,120);msSave(s);
+    var data=msExportData(codes,{sharedBy:nameF._input.value,note:noteF._input.value,includeNotes:tick.checked});
+    var name=msStr(fileF._input.value,160).replace(/[\\\/:*?"<>|]/g,"-")||suggested;
+    if(!/\.json$/i.test(name))name+=".json";
+    var blob=new Blob([JSON.stringify(data,null,2)+"\n"],{type:"application/json"});
+    if(typeof downloadBlob==="function")downloadBlob(name,blob);
+    else{
+      var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+    }
+    status.textContent=msT("File downloaded. Email it, or put it in a department shared drive. Colleagues import it from My Sets.",
+      "Fichier téléchargé. Envoyez-le par courriel ou déposez-le dans un disque partagé du département. Vos collègues l'importent depuis Mes ensembles.");
+    box.textContent="";
+  }));
+  actions.appendChild(msButton(msT("Cancel","Annuler"),function(){box.textContent="";}));
+  d.appendChild(actions);box.appendChild(d);
+}
+function msImportSummary(box,res){
+  box.textContent="";
+  var d=msEl("div","mssummary");
+  if(res.error){d.appendChild(msEl("p","mswarn",res.error));box.appendChild(d);return;}
+  d.appendChild(msEl("h3","",msT("Import finished","Importation terminée")));
+  if(res.note)d.appendChild(msEl("p","",msT("Note in the file: ","Mot dans le fichier : ")+res.note));
+  if(res.sharedBy)d.appendChild(msEl("p","sub",msT("Shared by ","Partagé par ")+res.sharedBy+msT(" (the name written in the file, not a verified sign-in)."," (le nom écrit dans le fichier, pas une connexion vérifiée).")));
+  d.appendChild(msEl("p","",res.added.length+" "+msT("added","ajoutés")+" · "+res.already.length+" "+msT("already here","déjà ici")+" · "+res.skipped+" "+msT("skipped","ignorés")+(res.filled?(" · "+res.filled+" "+msT("empty fields filled","champs vides remplis")):"")+"."));
+  if(res.unknownCourses.length)d.appendChild(msEl("p","",msT("Skipped courses this page does not know: ","Cours ignorés que cette page ne connaît pas : ")+res.unknownCourses.join(", ")+"."));
+  d.appendChild(msEl("p","sub",msT("Codes are not checked during import, because a brand-new code may not be in the saved list yet. Opening a set tells the truth.",
+    "Les codes ne sont pas vérifiés pendant l'importation, car un code tout neuf peut ne pas encore être dans la liste enregistrée. Ouvrir un ensemble dit la vérité.")));
+  var store=msLoad(),arrived=res.added.concat(res.already);
+  if(arrived.length){
+    d.appendChild(msEl("p","",msT("Sets in the file:","Ensembles dans le fichier :")));
+    var ul=document.createElement("ul");
+    arrived.forEach(function(code){
+      var x=store.sets.filter(function(y){return y.code===code;})[0];if(!x)return;
+      var li=document.createElement("li"),a=msEl("a","",(x.name||msScope(x))+" ("+x.code.slice(0,3)+" "+x.code.slice(3)+")");
+      a.href=msOpenURL(x,false);li.appendChild(a);ul.appendChild(li);
+    });
+    d.appendChild(ul);
+  }
+  box.appendChild(d);
+}
+function msSaveButton(){
+  try{
+    if(!window.__COURSE||document.getElementById("msSaveBtn"))return;
+    if(typeof current==="undefined"||!current||!current.length)return;
+    var host=document.getElementById("shareBoxTop")||document.getElementById("shareBox")||document.getElementById("session");
+    if(!host)return;
+    var p=msEl("p",""),status=msEl("span","sub","");
+    var b=msButton(msT("Save to My Sets","Enregistrer dans Mes ensembles"),function(){
+      var code=msCode(msOpenedCode());
+      if(code&&msRecord(code,msMeta("online"),"saved")){
+        status.textContent=" "+msT("Saved in this browser. Find it under My Sets on the home page.","Enregistré dans ce navigateur. Retrouvez-le sous Mes ensembles, sur la page d'accueil.");
+      }else if(typeof shareCurrentSet==="function"){
+        /* No code yet: the ordinary Share machinery mints or
+           reuses one, and the capture hook records it. */
+        shareCurrentSet();
+        status.textContent=" "+msT("Getting this set's code and saving it here.","Obtention du code de cet ensemble et enregistrement ici.");
+      }
+    });
+    b.id="msSaveBtn";p.appendChild(b);p.appendChild(status);host.appendChild(p);
+  }catch(e){}
+}
+function msInit(){
+  var picker=document.getElementById("coursePicker");
+  if(picker&&!window.__COURSE){
+    var panel=msEl("div","card");panel.id="mySets";
+    var codeForm=document.getElementById("pkCodeForm");
+    var card=codeForm&&codeForm.closest?codeForm.closest(".card"):null;
+    if(card&&card.parentNode)card.parentNode.insertBefore(panel,card.nextSibling);
+    else picker.appendChild(panel);
+    try{
+      var f=new URLSearchParams(location.search).get("mysets");
+      if(f&&msCourse(f))msPanelState={q:"",course:f,kind:"",sort:"used"};
+    }catch(e){}
+    msRenderPanel();
+    var lang=document.getElementById("pkLang");
+    if(lang)lang.addEventListener("click",function(){setTimeout(msRenderPanel,0);});
+    if(location.hash==="#mySets")setTimeout(function(){panel.scrollIntoView();},50);
+  }
+  if(window.__COURSE){
+    var row=document.querySelector(".allcourses");
+    if(row&&!document.getElementById("msCourseLink")){
+      var a=msEl("a","",msT("My Sets","Mes ensembles"));a.id="msCourseLink";
+      a.href="./?mysets="+encodeURIComponent(window.__COURSE.id)+"#mySets";
+      a.style.marginLeft="10px";row.appendChild(a);
+    }
+    msTeacherLanding();msExistingPrint();msSaveButton();
+    var tries=0,editDone=false;
+    var timer=setInterval(function(){
+      tries++;
+      msTeacherLanding();msExistingPrint();msSaveButton();
+      try{
+        var p=new URLSearchParams(location.search);
+        if(p.get("msedit")==="1"&&!editDone){
+          var link=document.querySelector(".codeteach a");
+          if(link){editDone=true;link.click();}
+        }
+        var banner=document.getElementById("codeopen-banner");
+        var code=msCode(p.get("codeopen"));
+        if(code&&banner&&/could not be opened|Impossible d'ouvrir/.test(banner.textContent||"")){
+          var s=msLoad(),changed=false;
+          s.sets.forEach(function(x){if(x.code===code&&!x.failedOpen){x.failedOpen=msNow();changed=true;}});
+          if(changed)msSave(s);
+        }
+      }catch(e){}
+      if(tries>120)clearInterval(timer);
+    },500);
+    if(typeof MutationObserver==="function"){
+      var session=document.getElementById("session");
+      if(session)new MutationObserver(function(){msSaveButton();}).observe(session,{childList:true,subtree:false});
+    }
+  }
+}
+window.__MYSETS={key:MS_KEY,load:msLoad,save:msSave,record:msRecord,normalize:msNormalize,
+  exportData:msExportData,importData:msImportData,renderPanel:msRenderPanel,meta:msMeta,scope:msScope};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",msInit);
+else msInit();
+})();
+/* ============ My Sets END ============ */
+</script>
 </body>
 </html>

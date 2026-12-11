@@ -8120,6 +8120,20 @@ html = html.replace(" \\u2014 ", ", ")
 if "\\u2014" in html:
     raise SystemExit("EM DASH SWEEP MISS: a \\u2014 sequence remains in the built shell")
 
+# ---------- My Sets: hosted only (Dec 11, 2026) ----------
+# The browser-local drawer for hosted practice codes and its
+# share files (snippets/mysets.js.txt), appended after every
+# shell function it hooks at the edges. The marked block is
+# stripped whole from local.html below, with an assertion: the
+# Assessment Builder keeps its own folder registry, and no
+# My Sets entry point exists there to invite an assessment code in.
+_mysets = (ROOT / "snippets" / "mysets.js.txt").read_text(encoding="utf-8").rstrip("\n")
+if _mysets.count("My Sets BEGIN") != 1 or _mysets.count("My Sets END") != 1:
+    raise SystemExit("MY SETS: snippet markers not found exactly once")
+if html.count('</body>') != 1:
+    raise SystemExit("MY SETS: expected exactly one </body> in the built shell")
+html = html.replace('</body>', '<script>\n' + _mysets + '\n</script>\n</body>', 1)
+
 out = ROOT / "index.html"
 out.write_text(html, encoding="utf-8")
 print(f"wrote {out} ({len(html)} chars) serving courses: {', '.join(sorted(COURSES))}")
@@ -8144,6 +8158,18 @@ _local_boot = (ROOT / "snippets" / "localboot.js.txt").read_text(encoding="utf-8
 _local_loader = (ROOT / "snippets" / "localfolder.js.txt").read_text(encoding="utf-8").rstrip("\n")
 _local_reg_apply = (ROOT / "snippets" / "localregapply.js.txt").read_text(encoding="utf-8").rstrip("\n")
 lh = html
+#   0. My Sets is removed whole, markers and script tags included,
+#      and the absence is asserted rather than assumed.
+_ms_start = '<script>\n/* ============ My Sets BEGIN'
+_ms_end = '/* ============ My Sets END ============ */\n</script>\n'
+if lh.count(_ms_start) != 1 or lh.count(_ms_end) != 1:
+    raise SystemExit("MY SETS FENCE: hosted block not found exactly once before local strip")
+_i = lh.index(_ms_start)
+_j = lh.index(_ms_end, _i) + len(_ms_end)
+lh = lh[:_i] + lh[_j:]
+for _ms_token in ("__MYSETS", "ra-my-sets-v1", "msRenderPanel", "msImportData", "My Sets BEGIN"):
+    if _ms_token in lh:
+        raise SystemExit(f"MY SETS FENCE: {_ms_token} remains in local.html")
 _bs = '<script>\n/* Unified shell boot:'
 _i = lh.index(_bs)
 _j = lh.index('</script>', _i)
