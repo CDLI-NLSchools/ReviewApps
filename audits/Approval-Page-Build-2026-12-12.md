@@ -55,3 +55,35 @@ On load, every item's fingerprint is recomputed from the staging file as it stan
 - **Form or sheet collection of rulings** (the v1 default is the downloaded file; the collection-point upgrade is build order polish, not a blocker).
 - **The rulings reader and merge tooling on Muse's side** (design build order steps 3 and 4): ingest a returned rulings file, check fingerprints against staging, update staging states, produce the cycle report skeleton, and run the merge with its consistency check and post-merge deal sweep. To be built when the first rulings return.
 - **Later rounds:** when a revised item returns to the queue, the page will need the round marker and prior-ruling display from the design (section 5, queue behaviour). V1 carries a single round; the saved-ruling format and the fingerprint gate already support reopening a changed item, which is the mechanism round 2 will ride on.
+
+## Search exclusion for testing-phase pages (added Dec 12, 2026, later the same day)
+
+Jason's commission: keep approval.html out of search results, and set up the same for any page still in the testing phase.
+
+**What was done**
+
+- `approval-template.html` gained `<meta name="robots" content="noindex, nofollow">` in its head, and approval.html was rebuilt with build-approval.py, so a rebuild cannot strip it. The built page carries the tag (verified in the built file and in the served copy).
+- The same meta tag was added to the other testing-phase pages at their true sources. custom.html, sort.html, and cycle.html are standalone hand-maintained files (build-shell.py does not generate them; it only syncs figure-kit spans into play.html), so each was edited directly.
+- A `robots.txt` now sits at the site root disallowing the four testing-phase paths. Verified served at https://cdli-nlschools.github.io/ReviewApps/robots.txt, byte-identical to the local file.
+- Push commit `7e660ccc87b2430528ad4a213dc0d3eef45d429c` (approval.html, approval-template.html, custom.html, cycle.html, sort.html, robots.txt), VERIFY MATCH on all files. After the Pages cache window, cache-busted fetches of all five changed files are byte-identical to local.
+- Checks after the change: tests/check-approval-page.js 173 passed, 0 failed (which includes the staging fence re-check), gate-boot 68 passed, 0 failed. The only change to each live-served file is the one meta line; no page behaviour changed.
+
+**Page classification (Dec 12, 2026)**
+
+| Page | Class | Reason |
+|---|---|---|
+| approval.html | Testing, excluded | Reviewer approval queue for staged items; reached only by a link sent to reviewers. |
+| custom.html | Testing, excluded | The unlisted Gemini loader demo; Jason's standing position is it stays an unlisted demo. |
+| sort.html | Testing, excluded | Tidal Sort pilot, parked pending Christine Elliott's feedback. |
+| cycle.html | Testing, excluded | Challenge Cycle pilot, parked pending Christine Elliott's feedback. |
+| index.html | Live | The main Review Apps shell every course page runs on. |
+| local.html | Live | The CDLI Assessment Builder; teachers actively build summative assessments with it. |
+| play.html | Live | The set player, live since Dec 8, 2026; teachers and students open shared and readiness sets in it. Ambiguous on its face (recent, link-only), but actively used, so not excluded. |
+| game.html | Live | Review Rally player page, live since Nov 25, 2026 and played by classes. |
+| host.html | Live | Review Rally host page; teachers run games from it. Ambiguous alongside game.html, but actively used, so not excluded. |
+| studymate.html | Retired stub | A redirect to the home page since the pack listing retired; no content of its own to index or exclude. |
+
+**Honest limits**
+
+- noindex, nofollow and robots.txt reduce search discoverability only. They make nothing private: anyone with a link, or anyone browsing the public repository, can still open these pages. The protection for staged items remains the staging fence (nothing student-facing loads them), not obscurity.
+- GitHub Pages serves one robots.txt per site. This file is served from the ReviewApps project path; crawlers formally read robots.txt at the domain root, so for this project site the per-page noindex meta tags are the operative control and robots.txt is a supporting signal.
