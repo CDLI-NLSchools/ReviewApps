@@ -1,0 +1,9 @@
+# ReviewApps testing-phase pages (Dec 12, 2026). These pages are
+# unlisted pilots and demos; each also carries a noindex, nofollow
+# meta tag in its own head. This file only reduces search
+# discoverability; it does not make any page private.
+User-agent: *
+Disallow: /ReviewApps/approval.html
+Disallow: /ReviewApps/custom.html
+Disallow: /ReviewApps/sort.html
+Disallow: /ReviewApps/cycle.html
