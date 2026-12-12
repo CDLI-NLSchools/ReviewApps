@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review new practice questions</title>
+<style>
+  :root{ --ink:#1c2733; --mut:#5b6b7a; --line:#d7dee5; --card:#ffffff; --bg:#f2f5f8;
+         --accent:#0b6e4f; --amber:#9a6a00; --amberbg:#fff4d6; --blue:#14549e; --bluebg:#e3eefb;
+         --red:#a4261f; --redbg:#fbe7e5; --greenbg:#e2f3ea; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  main{ max-width:1060px; margin:0 auto; padding:18px 14px 60px; }
+  h1{ font-size:1.45rem; margin:6px 0 2px; }
+  .sub{ color:var(--mut); margin:0 0 14px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin:14px 0; }
+  .card h2{ margin:0 0 8px; font-size:1.08rem; }
+  button{ font:inherit; border:1px solid var(--line); background:#fff; border-radius:9px; padding:8px 14px; cursor:pointer; }
+  button:hover{ border-color:#aeb9c4; }
+  button.primary{ background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+  button:disabled{ opacity:.45; cursor:default; }
+  input[type=text], select, textarea{ font:inherit; padding:9px; border:1px solid var(--line); border-radius:9px; }
+  textarea{ width:100%; }
+  .row{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .grow{ flex:1 1 220px; }
+  .small{ font-size:.85rem; color:var(--mut); }
+  .err{ color:var(--red); }
+  .ok{ color:var(--accent); }
+  .qcard{ border:1px solid var(--line); border-radius:12px; padding:16px; margin:14px 0; background:#fff; }
+  .qhead{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px; }
+  .qnum{ font-weight:700; }
+  .badge{ font-size:.78rem; font-weight:600; border-radius:999px; padding:2px 9px; background:#eef1f4; color:var(--ink); }
+  .badge.level{ background:var(--bluebg); color:var(--blue); }
+  .badge.done{ background:var(--greenbg); color:var(--accent); }
+  .badge.changed{ background:var(--amberbg); color:var(--amber); }
+  .changedBanner{ background:var(--amberbg); border:1px solid #ecd9a0; border-radius:10px; padding:10px 14px; margin:10px 0; }
+  .cols{ display:flex; gap:18px; flex-wrap:wrap; }
+  .col{ flex:1 1 340px; min-width:300px; }
+  .col h3{ margin:4px 0 8px; font-size:1rem; }
+  .col h4{ margin:12px 0 4px; font-size:.92rem; }
+  .prompt{ line-height:1.5; }
+  .figure{ margin:10px 0; }
+  .figure svg{ max-width:100%; height:auto; }
+  .guidance{ line-height:1.5; }
+  .meta{ border-top:1px solid var(--line); margin-top:14px; padding-top:10px; }
+  .meta p{ margin:5px 0; }
+  .ruling{ border-top:1px solid var(--line); margin-top:14px; padding-top:10px; }
+  .ruling h3{ margin:4px 0 8px; font-size:1rem; }
+  .chk{ display:block; margin:7px 0; line-height:1.4; }
+  .chk input{ margin-right:8px; }
+  .selall{ display:block; margin:12px 0 6px; font-weight:600; }
+  .selall input{ margin-right:8px; }
+  .warn{ background:var(--redbg); border:1px solid #eec5c1; border-radius:10px; padding:10px 14px; margin:10px 0; }
+  .rstatus{ font-size:.9rem; }
+  #progressLine{ font-weight:600; margin:10px 2px; }
+  label.flabel{ display:block; margin:10px 0 4px; font-weight:600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Review new practice questions</h1>
+  <p class="sub">Questions being considered for a practice question bank need one more check before they are added: yours.</p>
+
+  <div class="card">
+    <h2>How this works</h2>
+    <p>Each question on this page has already been checked twice before reaching you: once when it was written, and once by a second, independent check of the question, its answer, and the level it is proposed at. Your ruling is the outside check, and it is the one that decides whether a question is ready.</p>
+    <p>For each question, you see one version of it as a student would, with a button to show another version. These questions are generated, so the numbers and details change from version to version, and your ruling is about the question as a whole, not about one version. Beside it you see the answer and the marking guidance, so you can judge whether the answer is right and whether the marking is fair.</p>
+    <p>Work through the short checklist for each question, then record your ruling. If a question needs changes, say what they are in your own words and record it as not approved, or approve it at a different level. A question you send back is revised using your words and returns to this page for a fresh ruling, with your earlier ruling shown alongside it.</p>
+    <p>Approving a question does not add it to the bank by itself. Approved questions receive one final consistency check before they are added, so a file problem or an out-of-date ruling cannot slip through.</p>
+    <p>Your progress is kept in this browser, so you can close the page and come back to the same set of questions later. When you finish, download the rulings file at the bottom of the page and send it back. Only the questions you ruled on are included in the file.</p>
+  </div>
+
+  <div class="card">
+    <h2>Your name and role</h2>
+    <div class="row">
+      <div class="grow">
+        <label class="flabel" for="revName">Name</label>
+        <input type="text" id="revName" autocomplete="name" style="width:100%">
+      </div>
+      <div class="grow">
+        <label class="flabel" for="revRole">Role</label>
+        <input type="text" id="revRole" placeholder="For example: subject specialist, teacher reviewer" style="width:100%">
+      </div>
+    </div>
+    <p class="small">There is no sign-in on this page. Your name and role are recorded exactly as you type them and are stamped on the rulings file you download.</p>
+  </div>
+
+  <div class="card">
+    <h2>Questions to review</h2>
+    <div class="row">
+      <label for="progSel"><b>Set:</b></label>
+      <select id="progSel" class="grow"></select>
+    </div>
+    <p id="progStatus" class="small">Loading the list of sets.</p>
+  </div>
+
+  <p id="progressLine" role="status"></p>
+  <div id="items"></div>
+
+  <div class="card">
+    <h2>Send your rulings back</h2>
+    <p id="exportSummary">No rulings recorded yet.</p>
+    <div class="row">
+      <button id="exportBtn" class="primary">Download the rulings file</button>
+      <span id="exportMsg" class="rstatus"></span>
+    </div>
+    <p class="small">The file is a small data file (JSON) that lists each question you ruled on, your checklist answers, the level you approved at, and anything you wrote. Send it back by the route you were given, for example by email. Questions you did not reach are not included, and nothing is sent anywhere by this page itself.</p>
+  </div>
+</main>
+
+<script>/*__ENGINE_HELPERS__*/</script>
+<script>/*__FIGKIT__*/</script>
+<script>/*__FIGSCIENCE__*/</script>
+<script>
+/* Reviewer approval page. Loads one staging set at a time from
+   banks/staging/manifest.json, deals each item as a student would see
+   it, collects a checklist ruling per item, and exports a rulings file
+   the reviewer sends back. Progress is kept in the reviewer's browser.
+   Nothing on this page loads or links a live course bank. */
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var MANIFEST=null, PROG=null, ENTRIES=[], PROVMAP={}, PROV=null, CURRENTFP={}, STATE=null, DEALS={};
+
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function nl(s){return esc(s).replace(/\n/g,"<br>");}
+
+/* ---- fingerprints: the same construction the bank checker uses, so a
+   ruling made here can be matched against the item as it stands later.
+   A ruling whose fingerprint no longer matches the item is void. ---- */
+function apHash(s){
+  function cyrb(str,seed){
+    var h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;
+    for(var i=0;i<str.length;i++){
+      var ch=str.charCodeAt(i);
+      h1=Math.imul(h1^ch,2654435761);
+      h2=Math.imul(h2^ch,1597334677);
+    }
+    h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+    h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+    return 4294967296*(2097151&h2)+(h1>>>0);
+  }
+  function hex(n){var t=n.toString(16);while(t.length<14)t="0"+t;return t;}
+  var t=String(s);
+  return hex(cyrb(t,0))+hex(cyrb(t,0x9e3779b9));
+}
+function parseRegs(text){
+  var regs={crmarks:{},bimodal:{},levelbasis:{}};
+  String(text||"").split(/\r?\n/).forEach(function(line){
+    var m;
+    if((m=line.match(/^\/\/\s*CRMARKS:\s*([A-Za-z0-9\-]+)=(\d+)/)))regs.crmarks[m[1]]=parseInt(m[2],10);
+    else if((m=line.match(/^\/\/\s*BIMODAL:\s*([A-Za-z0-9\-]+)=([ab])/)))regs.bimodal[m[1]]=m[2];
+    else if((m=line.match(/^\/\/\s*LEVELBASIS:\s*([A-Za-z0-9\-]+)=(.+)$/)))regs.levelbasis[m[1]]=m[2].trim();
+  });
+  return regs;
+}
+function apFingerprint(e,ctx){
+  function reg(map){return (map&&Object.prototype.hasOwnProperty.call(map,e.id))?map[e.id]:null;}
+  return apHash(JSON.stringify([
+    String(e.id==null?"":e.id),e.unit==null?null:String(e.unit),
+    e.level==null?null:e.level,e.kind==null?null:String(e.kind),
+    Array.isArray(e.indicators)?e.indicators.map(String):null,
+    reg(ctx.crmarks),reg(ctx.bimodal),reg(ctx.levelbasis),
+    (typeof e.gen==="function")?String(e.gen.toString()):""
+  ]));
+}
+
+/* ---- saved progress in this browser ---- */
+function lsKey(){return "approvalPage.v1."+PROG.id;}
+function blankState(){return {reviewer:{name:"",role:""},rulings:{}};}
+function loadState(){
+  try{
+    var raw=localStorage.getItem(lsKey());
+    if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object")return {reviewer:p.reviewer||{name:"",role:""},rulings:p.rulings||{}};}
+  }catch(e){}
+  return blankState();
+}
+function saveState(){try{localStorage.setItem(lsKey(),JSON.stringify(STATE));}catch(e){}}
+function rulingValid(id){
+  var r=STATE&&STATE.rulings[id];
+  return !!(r&&r.fingerprint===CURRENTFP[id]);
+}
+function rulingStale(id){
+  var r=STATE&&STATE.rulings[id];
+  return !!(r&&r.fingerprint!==CURRENTFP[id]);
+}
+
+/* ---- dealing and rendering ---- */
+function splitSolution(sol){
+  sol=String(sol||"");
+  if(sol.indexOf("Marking points")===0){
+    var idx=sol.indexOf("\n");
+    if(idx>0&&sol.length>idx+1)return {rubric:sol.slice(0,idx),working:sol.slice(idx+1)};
+  }
+  return {rubric:"",working:sol};
+}
+function dealInto(card,e){
+  var q=e.gen();
+  DEALS[e.id]=q;
+  card.querySelector(".prompt").innerHTML=nl(q.prompt);
+  var fig=card.querySelector(".figure");
+  if(q.figure){fig.innerHTML=String(q.figure);fig.style.display="";}else{fig.innerHTML="";fig.style.display="none";}
+  card.querySelector(".answer").textContent=(q.answers&&q.answers.length)?String(q.answers[0]):"";
+  var parts=splitSolution(q.solution);
+  var rb=card.querySelector(".rubricBox");
+  if(parts.rubric){rb.style.display="";card.querySelector(".rubric").innerHTML=nl(parts.rubric);}
+  else{rb.style.display="none";}
+  card.querySelector(".working").innerHTML=nl(parts.working);
+}
+
+var CHECKS=[
+  ["keyCorrect","The answer is correct, on the versions I saw and in the guidance as written."],
+  ["guidanceSufficient","The solution and marking guidance are enough for a student or a marker to follow."],
+  ["rubricFair","The marking points are fair and usable: marks follow the genuine steps, and different acceptable answers are placed fairly."],
+  ["levelRight","The level is right (or I have set the level I approve at, below)."],
+  ["guideAlignment","The question matches the curriculum outcome it claims."],
+  ["languageFair","The language is clean and the question is fair: no ambiguity that is not the point of the question, and no barrier unrelated to the outcome."]
+];
+var DURABILITY_CHECK=["durabilityHolds","It stays demanding: a student who practised earlier versions of this question would still have to do the hard thinking on a fresh version."];
+function checksFor(e){
+  var list=CHECKS.slice();
+  if(e.level===3)list.push(DURABILITY_CHECK);
+  return list;
+}
+
+function cardFor(e,idx){
+  var prov=PROVMAP[e.id]||{};
+  var card=document.createElement("section");
+  card.className="qcard";
+  card.setAttribute("data-item",e.id);
+  var checks=checksFor(e);
+  var chkHtml=checks.map(function(c){
+    return '<label class="chk"><input type="checkbox" class="chkbox" data-k="'+c[0]+'">'+esc(c[1])+"</label>";
+  }).join("");
+  var lvlOpts=[1,2,3].map(function(n){
+    return '<option value="'+n+'"'+(n===e.level?" selected":"")+">Level "+n+"</option>";
+  }).join("")+'<option value="not">Not approved</option>';
+  card.innerHTML=
+    '<div class="qhead"><span class="qnum">Question '+(idx+1)+" of "+ENTRIES.length+'</span>'+
+    '<span class="badge level">Proposed at Level '+e.level+"</span>"+
+    '<span class="badge">'+(prov.marks!=null?prov.marks+" marks":"")+"</span>"+
+    '<span class="badge">Unit '+esc(e.unit)+"</span>"+
+    '<span class="badge doneTag" style="display:none">Ruled</span>'+
+    '<span class="badge changedTag" style="display:none">Changed since your ruling</span></div>'+
+    '<div class="changedBanner" style="display:none">This question has changed since you ruled on it, so the earlier ruling no longer counts. Please look it over and record a fresh ruling.</div>'+
+    '<div class="cols">'+
+      '<div class="col"><h3>As a student sees it</h3>'+
+        '<div class="prompt"></div><div class="figure"></div>'+
+        '<button type="button" class="redeal">Show another version</button>'+
+        '<p class="small">This question is generated: the numbers and details change from version to version. Your ruling is about the question as a whole.</p></div>'+
+      '<div class="col"><h3>Answer and marking guidance</h3>'+
+        '<p><b>Answer:</b> <span class="answer"></span></p>'+
+        '<div class="rubricBox"><h4>Marking points</h4><div class="rubric guidance"></div></div>'+
+        '<div class="workingBox"><h4>Worked answer</h4><div class="working guidance"></div></div></div>'+
+    "</div>"+
+    '<div class="meta">'+
+      "<p><b>Proposed level:</b> Level "+e.level+(prov.marks!=null?", "+prov.marks+" marks":"")+". <b>Curriculum outcomes:</b> "+esc((e.indicators||[]).join(", "))+"</p>"+
+      (prov.levelBasis?("<p><b>Why this level:</b> "+esc(prov.levelBasis)+"</p>"):"")+
+      (prov.durabilityMechanism?("<p><b>How it stays demanding:</b> "+esc(prov.durabilityMechanism)+"</p>"):"")+
+      '<p class="small">From '+esc(PROV&&PROV.programme?PROV.programme:PROG.title)+(prov.sketch?", item "+esc(prov.sketch):"")+", built "+esc(PROV&&PROV.builtDate?PROV.builtDate:"")+". Checked twice before reaching this page. Question code: "+esc(e.id)+". Fingerprint: "+esc(CURRENTFP[e.id]||"")+"</p>"+
+    "</div>"+
+    '<div class="ruling"><h3>Your ruling</h3>'+
+      chkHtml+
+      '<label class="selall"><input type="checkbox" class="selallbox">No changes needed: tick every box above</label>'+
+      '<div class="row"><label><b>Approved at</b> <select class="aplevel">'+lvlOpts+"</select></label></div>"+
+      '<label class="flabel" for="ft-'+esc(e.id)+'">Anything to explain, or anything that should change</label>'+
+      '<textarea class="freetext" id="ft-'+esc(e.id)+'" rows="3" placeholder="Required if you do not approve the question, or you approve it at a different level."></textarea>'+
+      '<div class="warn" style="display:none">Before this ruling is recorded, please add a short note above saying why: a ruling that sends a question back, or changes its level, needs the reason in your words so the question can be revised well.</div>'+
+      '<div class="row" style="margin-top:10px"><button type="button" class="record primary">Record ruling</button>'+
+      '<button type="button" class="clearr">Clear ruling</button>'+
+      '<span class="rstatus"></span></div>'+
+    "</div>";
+  card.querySelector(".redeal").addEventListener("click",function(){dealInto(card,e);});
+  var selall=card.querySelector(".selallbox");
+  selall.addEventListener("change",function(){
+    card.querySelectorAll(".chkbox").forEach(function(b){b.checked=selall.checked;});
+  });
+  card.querySelectorAll(".chkbox").forEach(function(b){
+    b.addEventListener("change",function(){
+      if(!b.checked)selall.checked=false;
+    });
+  });
+  card.querySelector(".record").addEventListener("click",function(){recordRuling(card,e);});
+  card.querySelector(".clearr").addEventListener("click",function(){
+    delete STATE.rulings[e.id];saveState();prefill(card,e);refreshCard(card,e);updateProgress();updateExportSummary();
+  });
+  dealInto(card,e);
+  prefill(card,e);
+  refreshCard(card,e);
+  return card;
+}
+function prefill(card,e){
+  var r=STATE.rulings[e.id];
+  var boxes=card.querySelectorAll(".chkbox");
+  boxes.forEach(function(b){b.checked=!!(r&&r.checklist&&r.checklist[b.getAttribute("data-k")]);});
+  var all=true;boxes.forEach(function(b){if(!b.checked)all=false;});
+  card.querySelector(".selallbox").checked=all&&boxes.length>0;
+  card.querySelector(".aplevel").value=r?String(r.approvedLevel):String(e.level);
+  card.querySelector(".freetext").value=r?(r.freeText||""):"";
+  card.querySelector(".warn").style.display="none";
+  card._warned=false;
+}
+function refreshCard(card,e){
+  var valid=rulingValid(e.id), stale=rulingStale(e.id);
+  card.querySelector(".doneTag").style.display=valid?"":"none";
+  card.querySelector(".changedTag").style.display=stale?"":"none";
+  card.querySelector(".changedBanner").style.display=stale?"":"none";
+  var st=card.querySelector(".rstatus");
+  if(valid){
+    var r=STATE.rulings[e.id];
+    st.textContent="Ruling recorded "+String(r.date||"").slice(0,10)+": "+(r.approvedLevel==="not"?"not approved":"approved at Level "+r.approvedLevel)+".";
+    st.className="rstatus ok";
+  }else if(stale){
+    st.textContent="Your earlier ruling no longer counts, because the question changed. Please record a fresh ruling.";
+    st.className="rstatus";
+  }else{
+    st.textContent="Not ruled yet.";
+    st.className="rstatus";
+  }
+}
+function gather(card){
+  var checklist={};
+  card.querySelectorAll(".chkbox").forEach(function(b){checklist[b.getAttribute("data-k")]=!!b.checked;});
+  return {
+    checklist:checklist,
+    approvedLevel:card.querySelector(".aplevel").value,
+    freeText:card.querySelector(".freetext").value
+  };
+}
+function recordRuling(card,e){
+  var data=gather(card);
+  var needsReason=(data.approvedLevel==="not"||data.approvedLevel!==String(e.level));
+  var warn=card.querySelector(".warn");
+  if(needsReason&&!data.freeText.trim()&&!card._warned){
+    card._warned=true;
+    warn.style.display="";
+    card.querySelector(".freetext").focus();
+    return false;
+  }
+  warn.style.display="none";
+  STATE.rulings[e.id]={
+    fingerprint:CURRENTFP[e.id],
+    checklist:data.checklist,
+    approvedLevel:data.approvedLevel,
+    freeText:data.freeText,
+    date:new Date().toISOString()
+  };
+  saveState();
+  refreshCard(card,e);
+  updateProgress();
+  updateExportSummary();
+  return true;
+}
+
+/* ---- progress and export ---- */
+function ruledCount(){
+  var n=0;ENTRIES.forEach(function(e){if(rulingValid(e.id))n++;});
+  return n;
+}
+function updateProgress(){
+  if(!PROG)return;
+  var n=ruledCount(), stale=0;
+  ENTRIES.forEach(function(e){if(rulingStale(e.id))stale++;});
+  $("progressLine").textContent="Ruled: "+n+" of "+ENTRIES.length+". "+(ENTRIES.length-n)+" still to review."+(stale?" "+stale+" earlier ruling"+(stale===1?"":"s")+" no longer count, because the question changed.":"");
+}
+function buildExport(){
+  var items=[];
+  ENTRIES.forEach(function(e){
+    var r=STATE.rulings[e.id];
+    if(r&&r.fingerprint===CURRENTFP[e.id]){
+      var prov=PROVMAP[e.id]||{};
+      items.push({
+        id:e.id,
+        sketch:prov.sketch||null,
+        fingerprint:r.fingerprint,
+        proposedLevel:e.level,
+        approvedLevel:r.approvedLevel==="not"?null:parseInt(r.approvedLevel,10),
+        notApproved:r.approvedLevel==="not",
+        checklist:r.checklist,
+        freeText:r.freeText||"",
+        date:r.date||null
+      });
+    }
+  });
+  return {
+    type:"approval-rulings",
+    version:1,
+    programme:PROG.id,
+    programmeTitle:PROG.title,
+    reviewer:{name:STATE.reviewer.name||"",role:STATE.reviewer.role||""},
+    date:new Date().toISOString(),
+    items:items
+  };
+}
+function updateExportSummary(){
+  if(!PROG)return;
+  var n=ruledCount();
+  $("exportSummary").textContent=n===0?"No rulings recorded yet.":
+    n+" ruling"+(n===1?"":"s")+" ready to send back. The file includes only the questions you ruled on, at the versions you ruled on.";
+}
+function downloadFile(name,text){
+  if(typeof window.__approvalTestDownload==="function"){window.__approvalTestDownload(name,text);return;}
+  var blob=new Blob([text],{type:"application/json"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url;a.download=name;
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){try{URL.revokeObjectURL(url);a.remove();}catch(e){}},400);
+}
+
+/* ---- loading a staging set ---- */
+function fetchText(url){
+  return fetch(url).then(function(r){
+    if(!r.ok)throw new Error("Could not load "+url+" ("+r.status+")");
+    return r.text();
+  });
+}
+function fetchJson(url){return fetchText(url).then(function(t){return JSON.parse(t);});}
+function loadProgramme(prog){
+  PROG=prog;
+  ENTRIES=[];PROVMAP={};CURRENTFP={};DEALS={};
+  $("items").innerHTML="";
+  $("progressLine").textContent="";
+  $("progStatus").textContent="Loading "+prog.title+".";
+  window.__apEntries=[];
+  window.E=function(id,unit,indicators,level,kind,gen){
+    window.__apEntries.push({id:id,unit:unit,indicators:indicators,level:level,kind:kind,gen:gen});
+  };
+  if(typeof window.L9!=="function")window.L9=function(a,b){return a;};
+  var setup=prog.setup||[];
+  var chain=Promise.resolve();
+  setup.forEach(function(url){
+    chain=chain.then(function(){return fetchText(url);}).then(function(code){(0,eval)(code);});
+  });
+  var bankText="", prov=null;
+  chain=chain.then(function(){return fetchText(prog.bank);}).then(function(t){bankText=t;(0,eval)(t);});
+  chain=chain.then(function(){return fetchJson(prog.provenance);}).then(function(p){prov=p;});
+  return chain.then(function(){
+    PROV=prov;
+    (prov.items||[]).forEach(function(it){PROVMAP[it.id]=it;});
+    ENTRIES=window.__apEntries.slice();
+    var ctx=parseRegs(bankText);
+    ENTRIES.forEach(function(e){CURRENTFP[e.id]=apFingerprint(e,ctx);});
+    STATE=loadState();
+    $("revName").value=STATE.reviewer.name||"";
+    $("revRole").value=STATE.reviewer.role||"";
+    var box=$("items");
+    ENTRIES.forEach(function(e,i){box.appendChild(cardFor(e,i));});
+    $("progStatus").textContent=prog.title+": "+ENTRIES.length+" questions awaiting a ruling.";
+    updateProgress();
+    updateExportSummary();
+    window.__approvalReady=true;
+  }).catch(function(err){
+    $("progStatus").innerHTML='<span class="err">This set could not be loaded: '+esc(err.message)+"</span>";
+  });
+}
+
+function boot(){
+  fetchJson("banks/staging/manifest.json").then(function(m){
+    MANIFEST=m;
+    var sel=$("progSel");
+    sel.innerHTML="";
+    (m.programmes||[]).forEach(function(p){
+      var o=document.createElement("option");
+      o.value=p.id;o.textContent=p.title;
+      sel.appendChild(o);
+    });
+    sel.addEventListener("change",function(){
+      var p=(MANIFEST.programmes||[]).filter(function(x){return x.id===sel.value;})[0];
+      if(p)loadProgramme(p);
+    });
+    if(m.programmes&&m.programmes.length){
+      sel.value=m.programmes[0].id;
+      loadProgramme(m.programmes[0]);
+    }else{
+      $("progStatus").textContent="No sets are waiting for review just now.";
+    }
+  }).catch(function(err){
+    $("progStatus").innerHTML='<span class="err">The list of sets could not be loaded: '+esc(err.message)+"</span>";
+  });
+  $("revName").addEventListener("change",function(){
+    if(!STATE)return;
+    STATE.reviewer.name=$("revName").value.trim();saveState();
+  });
+  $("revRole").addEventListener("change",function(){
+    if(!STATE)return;
+    STATE.reviewer.role=$("revRole").value.trim();saveState();
+  });
+  $("exportBtn").addEventListener("click",function(){
+    var msg=$("exportMsg");
+    if(!PROG){msg.textContent="No set is loaded.";return;}
+    STATE.reviewer.name=$("revName").value.trim();
+    STATE.reviewer.role=$("revRole").value.trim();
+    saveState();
+    if(!STATE.reviewer.name||!STATE.reviewer.role){
+      msg.innerHTML='<span class="err">Please add your name and role above first, so the rulings carry them.</span>';
+      return;
+    }
+    var data=buildExport();
+    if(!data.items.length){
+      msg.innerHTML='<span class="err">There are no current rulings to send back yet.</span>';
+      return;
+    }
+    var day=new Date().toISOString().slice(0,10);
+    downloadFile("approval-rulings-"+PROG.id+"-"+day+".json",JSON.stringify(data,null,2));
+    msg.innerHTML='<span class="ok">Rulings file downloaded: '+data.items.length+" ruling"+(data.items.length===1?"":"s")+". Send it back by the route you were given.</span>";
+  });
+}
+window.__approvalTest={buildExport:buildExport,currentFingerprints:function(){return CURRENTFP;},entries:function(){return ENTRIES;},state:function(){return STATE;}};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);
+else boot();
+})();
+</script>
+</body>
+</html>

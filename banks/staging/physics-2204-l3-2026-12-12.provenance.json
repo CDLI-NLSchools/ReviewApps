@@ -1,0 +1,128 @@
+{
+  "author": "Muse (Mussy)",
+  "builtDate": "2026-12-12",
+  "gate1": "Settled Dec 12, 2026. Duet round 2 note note-duet-2026-12-12-physics-2204-l3-gate1-round2.md; Muse reply note-muse-2026-12-12-physics-gate1-round2-reply.md. All seven agreed at Level 3 with the round 2 changes applied in build.",
+  "items": [
+    {
+      "durabilityMechanism": "judgement on regenerated representations",
+      "fingerprint": "01696319052cc908c4a4a34e9b55",
+      "gate1Record": "Agree (Duet round 2), v2 changes applied: complete segment-by-segment description, offsets never altered, co-primary indicators, marks restructured under the no-bare-verdict rule.",
+      "id": "u1-52-l3-rep-verdict",
+      "indicators": [
+        "PH11.5.1",
+        "PH11.5.2"
+      ],
+      "level": 3,
+      "levelBasis": "Judgement on regenerated representations; the deciding feature moves between renderings and feature kinds by deal, so no single-representation routine or named quantity settles it (criteria card judgement and path tests).",
+      "marks": 2,
+      "sketch": "K1",
+      "unit": 1,
+      "previousFingerprint": "0068cad4fc94bc03c5cc019eb9a8",
+      "gate2Record": "Gate 2 (Duet note-duet-2026-12-12-physics-2204-l3-gate2.md): agree with changes; applied. The desc-value/va case now has its own convicting sentence (graph's first segment and table's first difference), replacing the generic branch that named the final velocity. Re-swept 20,000 deals, 0 failures, with a sweep check on that case."
+    },
+    {
+      "durabilityMechanism": "generator case-flip on a feasibility condition, with a second dealt condition",
+      "fingerprint": "04b98a7947bdd613a7c8d1187672",
+      "gate1Record": "Agree with changes (Duet round 2): second dealt condition added (round trips and dealt endurance, both built and sweep-verified, so the agreed Level 2 fallback was tested and NOT triggered); rubric line on negative or infinite times adopted.",
+      "id": "u1-53-l3-medium-verdict",
+      "indicators": [
+        "PH11.5.3"
+      ],
+      "level": 3,
+      "levelBasis": "Constraint test: the sign of the ground velocity decides whether the trip exists at all, and a second dealt condition (round-trip still-water claim, or an endurance limit) varies the convicting check by deal.",
+      "marks": 2,
+      "sketch": "K2 (replacement sketch: moving-medium feasibility; v1 frame-claim withdrawn at gate 1)",
+      "unit": 1,
+      "previousFingerprint": "1e4df9d533dd1607256fec5a9f19",
+      "gate2Record": "Gate 2: agree with changes; applied. Round-trip claim is now a dealt stated time (true round-trip time or still-medium time, about half each; fix-round sweep 1,974 true / 2,056 false of 4,030), so no slogan settles the verdict. Rubric and prompt now state the ground velocity may be stated as zero on the ratio 1.00 impossible deals."
+    },
+    {
+      "durabilityMechanism": "generator case-flip across a feasibility boundary, mixed stage structures",
+      "fingerprint": "192f67d468cae81e0fe53f665121",
+      "gate1Record": "Agree with changes (Duet round 2): mixed stage structures built; cap is a printed given on every deal; decisive cap deals dealt close to the cap.",
+      "id": "u1-52-l3-avg-feasibility",
+      "indicators": [
+        "PH11.5.2"
+      ],
+      "level": 3,
+      "levelBasis": "Constraint test: the routine returns a number in every case including the impossible one; the item is judging existence and achievability across mixed stage structures (equal distance, equal time, unequal distance).",
+      "marks": 2,
+      "sketch": "K3 (replacement sketch: average-speed feasibility)",
+      "unit": 1,
+      "previousFingerprint": "0317f5bbae757f048cc0373f6e01",
+      "gate2Record": "Gate 2: agree with changes; applied. v1 dealt per context (kayaker 1.5 to 3 m/s), equal-distance targets held to at most 1.5 v1 (v2 at most 3 v1), per-context realistic top speeds (kayaker 5, cyclist 15, delivery rider 14 m/s) bound every printed cap and achievable v2 (fix-round sweep: max achievable v2 12.8 m/s, max printed cap 15.0 m/s). Equal-time stem uses a verb per context (paddles for the kayaker)."
+    },
+    {
+      "durabilityMechanism": "generator case-flip (friction regimes, normal-force band)",
+      "fingerprint": "1ae660750b8e2e0cb9aa03e45a43",
+      "gate1Record": "Agree (Duet round 2) with build notes adopted: sliding-against-the-push family prints both coefficients, states the push is constant and keeps acting, asks about the moment after the stop. Angled deals dealt at least half inside the normal-force band (sweep: 50.7 percent of angled deals in band).",
+      "id": "u2-62-l3-friction-verdict",
+      "indicators": [
+        "PH11.6.2",
+        "PH11.6.1"
+      ],
+      "level": 3,
+      "levelBasis": "Constraint and judgement tests: the static friction maximum is a feasibility condition deciding whether a motion exists to analyse; the regime flips by deal and the claim's wrong route is dealt.",
+      "marks": 3,
+      "sketch": "D1 (flagship)",
+      "unit": 2,
+      "previousFingerprint": "08979fa4a23a2b030f1e53f77a75",
+      "gate2Record": "Gate 2: DISAGREE as first authored; four fixes applied and re-swept per Duet's condition. (1) Sliding-against stem now states the claim. (2 and 3) Angled false claims are generated by a named wrong route (N = mg, skipped static check, Fx/m) used only when that route's outcome differs from the truth, so no true claim is keyed false and the route text states both normal forces and both thresholds. (4) Sliding-same equal case dropped. Re-sweep: 20,000 deals, prompt completeness and verdict consistency passing on all five families (8,626 angled deals), 0 failures. Awaiting Duet confirmation before this item is agreed."
+    },
+    {
+      "durabilityMechanism": "planted flaw in varying location, type and scenario, with correct-solution deals",
+      "fingerprint": "1ffc99959375030b3ec5a9913660",
+      "gate1Record": "Agree (Duet round 2): correct-solution deals built (sweep 24.8 percent); flaw families widened to six kinds across four scenarios; angled-pull scenario held to about one family in five (sweep 19.9 percent), Duet accepted the small-share choice; confirming-check rubric line adopted as Duet worded it.",
+      "id": "u2-61-l3-solution-check",
+      "indicators": [
+        "PH11.6.2",
+        "PH11.6.1"
+      ],
+      "level": 3,
+      "levelBasis": "Judgement and path tests: correction of reasoning where the flaw's scenario, type and position are all dealt, and about one deal in four is fully correct, so no routine or always-an-error strategy locates it.",
+      "marks": 2,
+      "sketch": "D2",
+      "unit": 2,
+      "previousFingerprint": "1269253da36b25194e310c562882",
+      "gate2Record": "Gate 2: agree with changes; applied. Normal-mg flaw step 2 now writes the misconception itself ('The normal force equals the weight, N = mg = ...'). S3 acceleration carried at 4 figures into the tension (fix-round sweep: 0 of 6,016 S3 keys more than half a last-figure unit from exact). S1/S4 rubric carries the one-unit-of-the-last-printed-figure line, and the S1/S4 stem states the force points toward the east."
+    },
+    {
+      "durabilityMechanism": "judgement against a dealt limit on regenerated data, with an assembled path and varied dealt quantity",
+      "fingerprint": "119d8505bbf9f115450cc4419915",
+      "gate1Record": "Agree with changes (Duet round 2): uniform deceleration stated in the stem; partial stops in a horizontal braking zone with an exit speed; minimum-length family built (sweep shares: full stop 50.1, partial stop 24.9, minimum length 25.0 percent).",
+      "id": "u2-63-l3-impulse-verdict",
+      "indicators": [
+        "PH11.6.3"
+      ],
+      "level": 3,
+      "levelBasis": "Path test: the stopping time must be assembled from the distance and the speeds (Unit 1) before the impulse gives the average net force (Unit 2); the verdict is a judgement against a dealt limit, and a second family deals the limit force and asks whether the length is enough.",
+      "marks": 2,
+      "sketch": "D3 (replacement sketch: stopping-distance form)",
+      "unit": 2,
+      "previousFingerprint": "1a3e06a63930bc198a44a32146b3",
+      "gate2Record": "Gate 2: agree with changes; applied. Full-stop (cushion) family deals the compression first, 0.8 to 3.0 m, and derives the force; fix-round sweep range exactly 0.8 to 3.0 m over 9,885 full-stop deals. Long stops remain in the braking-zone families."
+    },
+    {
+      "durabilityMechanism": "constraint task with dealt claim kinds (true, momentum violation, pass-through)",
+      "fingerprint": "1403a6a106a9170b309a80fe72ab",
+      "gate1Record": "Agree with changes (Duet round 2): (1) silent energy-bound guard built and proven in sweep (no possible-keyed claim in 20,000 deals violates the energy bound; no impossible claim is convicted by energy alone); true outcomes dealt between the stick and elastic results with a near-elastic share (29.5 percent of true deals at 0.88 or more of the way from stick to elastic). (2) Pass-through mark 2 is the in-scope bound (stick-together velocity). Momentum-violation claims dealt only where the corrected outcome passes ordering and the silent energy check.",
+      "id": "u2-65-l3-momentum-verdict",
+      "indicators": [
+        "PH11.6.5"
+      ],
+      "level": 3,
+      "levelBasis": "Constraint test: conservation is one feasibility condition and the ordering of the final velocities is a second; which condition convicts a claim varies by deal, and the momentum routine alone clears the pass-through claims.",
+      "marks": 2,
+      "sketch": "D4 (replacement claim kinds; kinetic energy removed on scope grounds at gate 1)",
+      "unit": 2,
+      "previousFingerprint": "00fa65a9dddd360897e847e7752b",
+      "gate2Record": "Gate 2: agree with changes; applied, plus Duet's optional change accepted. True and pass-through claims must now agree with the before-total at the printed figures (F3 equality in the generator); violation momentum gaps are at least 5 percent of the momentum in play (fix-round sweep minimum exactly 5.00 percent); the rubric states totals are compared to the precision of the givens. On true deals the answer box now records the total momentum after instead of cart B's velocity, which the claim prints."
+    }
+  ],
+  "pipeline": "audits/Approval-Pipeline-Design-2026-12-12.md",
+  "programme": "Physics 2204 Level 3 build group (durability review Ruling 3, first group)",
+  "sketchPackage": "audits/Physics-2204-Level3-Sketches-v2-2026-12-12.md (v1: audits/Physics-2204-Level3-Sketches-2026-12-12.md)",
+  "stagingFile": "banks/staging/physics-2204-l3-2026-12-12.js",
+  "state": "staged (gate 2 settled Dec 12, 2026: the fix round was confirmed, including D1, so all seven items stand agreed; approval.html built Dec 12, 2026, so the set is now in the reviewer approval queue). Fingerprints updated for all seven items: earlier rulings were made against the previous fingerprints and no longer count for the changed items.",
+  "verification": "tests/check-staging-physics-2204-l3.js: 20,000 deals per entry (140,000 total), independent recomputation from dealt parameters, 0 failures on the gate 2 fixed file. The sweep now also carries Duet's four standing checks (prompt completeness, verdict consistency, student recomputation at printed precision, plausibility bounds per context). Counts and spot evidence in note-muse-2026-12-12-physics-2204-l3-gate2-fixes.md."
+}
