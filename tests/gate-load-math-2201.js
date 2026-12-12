@@ -126,8 +126,18 @@ ok(JSON.stringify(postMid) === JSON.stringify(["u4-cube-equation", "u4-extraneou
    enrichment state exists in this harness, so the flagged
    entries must be out and the pool must be the standalone's 234. */
 const enrich = BANK.filter(e => e.enrich).map(e => e.id).sort();
-ok(JSON.stringify(enrich) === JSON.stringify(["u7-converse-contrapositive", "u7-converse-truth"]),
-   "enrich flags land on the two Unit 7 converse entries, saw " + enrich.join(", "));
+/* Amended December 7, 2026: Jason confirmed the three Unit 1
+   ambiguous entries (u1-ambiguous-count, u1-ambiguous-design,
+   u1-diagram-ambiguous-fit) were flagged enrich under his ruling
+   the previous week, taking the flagged set from two to five.
+   Amended December 12, 2026: Jason's ruling on the December 11
+   sweep flags six more Unit 1 entries that do ambiguous-case work
+   without naming it (u1-regatta-choice, u1-regatta-chain,
+   u1-sine-angle-mc, u1-sail-angle, u1-meadow-angle, u1-sine-angle),
+   taking the flagged set to eleven. The Group B caution entries
+   stay unflagged. */
+ok(JSON.stringify(enrich) === JSON.stringify(["u1-ambiguous-count", "u1-ambiguous-design", "u1-diagram-ambiguous-fit", "u1-meadow-angle", "u1-regatta-chain", "u1-regatta-choice", "u1-sail-angle", "u1-sine-angle", "u1-sine-angle-mc", "u7-converse-contrapositive", "u7-converse-truth"]),
+   "enrich flags land on the nine Unit 1 ambiguous-case entries and the two Unit 7 converse entries, saw " + enrich.join(", "));
 function extractFn(src, name) {
   const start = src.indexOf("function " + name + "(");
   if (start < 0) throw new Error("missing function " + name);
@@ -141,7 +151,7 @@ function extractFn(src, name) {
 eval(extractFn(html, "poolFor"));
 eval(extractFn(html, "isPK"));
 const defPool = poolFor([1, 2, 3, 4, 5, 6, 7, 8], []);
-ok(defPool.length === 579, "default practice pool has 579 entries (bank 581 minus the 2 enrichment entries; 577 before the December 1, 2026 Route 2 extension build), saw " + defPool.length);
+ok(defPool.length === 570, "default practice pool has 570 entries (bank 581 minus the 11 enrichment entries; 576 before the December 12, 2026 Unit 1 ambiguous flagging extension), saw " + defPool.length);
 ok(!defPool.some(e => e.enrich), "default practice pool holds no enrichment entry");
 ok(poolFor([7], []).length === 42, "default Unit 7 pool has 42 entries (44 in the bank minus the 2 enrichment entries), saw " + poolFor([7], []).length);
 /* Prior knowledge, amended November 15, 2026 for the PK tranche:

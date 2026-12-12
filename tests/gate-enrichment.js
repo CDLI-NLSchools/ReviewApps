@@ -133,9 +133,10 @@ for (const id of COURSE_IDS) {
 /* Pin update, December 2, 2026 (Physics 3204 alignment audit decisions build): u4-84-shell-capacity is flagged enrichment on ruling D4 (the PH12.8.4 Focus does not carry the 2n squared shell-capacity rule), so Physics 3204 joins the flagged set below and gains a Part B block, and the programme total moves 34 to 35. Values verified from the assembled banks the same day. No bank content was changed to fit this gate. */
 /* Pin update, December 3, 2026 (Math 2201 ambiguous-case flags): on Jason's ruling, u1-ambiguous-count, u1-ambiguous-design and u1-diagram-ambiguous-fit are flagged enrichment (the Math 2201 guide excludes the ambiguous case: indicator 7.2 names the sine law "excluding the ambiguous case"), so the programme total moves 35 to 38, the Math 2201 flagged set grows to five, and the Math 2201 enrichment-off pool pins below move by three (whole-bank and PK-on draw pool 579 to 576, PK-off draw pool 469 to 466). Toggle-on pools are unchanged. Values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
 /* Pin update, December 3, 2026 (Math 3201 9.6 coverage build): two regular (unflagged) Level 2 decision entries, u9-decision-odds and u9-decision-record, are added to Unit 9 to close the indicator 9.6 gap, so every Math 3201 pool pin below moves by two (Unit 9 practice pool 32 to 34, toggle-on and enr=1 Unit 9 pool 35 to 37, whole-bank pools 255 to 257 and 259 to 261, draw pools likewise, PK-off draw pool 210 to 212, live-shell bank 259 to 261); the programme enrichment total is unchanged at 38. Values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-ok(totalFlagged === 38, "programme carries exactly 38 enrichment entries, saw " + totalFlagged);
-ok(JSON.stringify((flaggedByCourse["math-2201"] || []).slice().sort()) === JSON.stringify(["u1-ambiguous-count", "u1-ambiguous-design", "u1-diagram-ambiguous-fit", "u7-converse-contrapositive", "u7-converse-truth"]),
-   "the Math 2201 flagged entries are its three Unit 1 ambiguous-case entries and its two Unit 7 entries, saw " + JSON.stringify(flaggedByCourse["math-2201"]));
+/* Pin update, December 12, 2026 (Math 2201 ambiguous-case flags extended): on Jason's ruling approving the December 11 sweep recommendation, six more Unit 1 entries that do ambiguous-case work without naming it are flagged enrichment (u1-regatta-choice, u1-regatta-chain, u1-sine-angle-mc, u1-sail-angle, u1-meadow-angle, u1-sine-angle; same guide basis, indicator 7.2 "excluding the ambiguous case"), so the programme total moves 38 to 44, the Math 2201 flagged set grows to eleven, and the Math 2201 enrichment-off pool pins below move by six (whole-bank and PK-on draw pool 576 to 570, PK-off draw pool 466 to 460). The Group B caution entries (u1-law-choice, u1-law-diagram-choice, u1-diagram-both-laws, u1-diagram-chain-setup, u1-raft-crossing, u1-scaffold-bay) stay unflagged. Toggle-on pools are unchanged. Values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+ok(totalFlagged === 44, "programme carries exactly 44 enrichment entries, saw " + totalFlagged);
+ok(JSON.stringify((flaggedByCourse["math-2201"] || []).slice().sort()) === JSON.stringify(["u1-ambiguous-count", "u1-ambiguous-design", "u1-diagram-ambiguous-fit", "u1-meadow-angle", "u1-regatta-chain", "u1-regatta-choice", "u1-sail-angle", "u1-sine-angle", "u1-sine-angle-mc", "u7-converse-contrapositive", "u7-converse-truth"]),
+   "the Math 2201 flagged entries are its nine Unit 1 ambiguous-case entries and its two Unit 7 entries, saw " + JSON.stringify(flaggedByCourse["math-2201"]));
 ok(JSON.stringify((flaggedByCourse["math-3201"] || []).slice().sort()) === JSON.stringify(["u2-reverse-intercepts", "u9-binomial-expected", "u9-binomial-identify", "u9-binomial-prob"]),
    "the Math 3201 flagged entries are its three Unit 9 binomial entries plus u2-reverse-intercepts (flagged November 30, 2026), saw " + JSON.stringify(flaggedByCourse["math-3201"]));
 ok(JSON.stringify((flaggedByCourse["math-9"] || []).slice().sort()) === JSON.stringify(["u3-gap-laws-mc", "u3-gap-sci-product-cr", "u3-gap-simplify-sub-cr", "u3-gap-solve-exponent-cr", "u6-pk-two-points-evaluate", "u8-gap-cyclic-diag-cr", "u8-gap-reflex-arc-cr", "u8-gap-two-theorems-mc", "u8-inscribed-reflex"]),
@@ -412,14 +413,14 @@ for (const id of ["math-9", "math-9-fr", "math-8", "math-8-fr", "math-3202", "ma
      "toggle on: both enrichment entries appear in the Unit 7 practice pool (pool " + u7on.length + ")");
   ok(run(sb, "poolFor(" + JSON.stringify(ALL) + ",[])").length === 581, "toggle on: whole-bank pool is 581 (579 before the December 1, 2026 Route 2 build)");
   run(sb, "__ENR=false;");
-  ok(run(sb, "poolFor(" + JSON.stringify(ALL) + ",[])").length === 576, "toggle off again: whole-bank pool is 576");
+  ok(run(sb, "poolFor(" + JSON.stringify(ALL) + ",[])").length === 570, "toggle off again: whole-bank pool is 570");
 
   // practice draws through drawSet: PK switch
   const drawPool = (enr, pk) => { run(sb, "__ENR=" + enr + ";__PK=" + pk + ";"); return run(sb, "drawSet(" + JSON.stringify(ALL) + ",[],10,[20,60,20],'unit',false)"); };
   let r = drawPool(false, true);
-  ok(r.pool === 576, "draws, enrichment off and PK on: draw pool 576, saw " + r.pool);
+  ok(r.pool === 570, "draws, enrichment off and PK on: draw pool 570, saw " + r.pool);
   r = drawPool(false, false);
-  ok(r.pool === 466, "draws, PK off: draw pool drops by the 110 PK entries to 466, saw " + r.pool);
+  ok(r.pool === 460, "draws, PK off: draw pool drops by the 110 PK entries to 460, saw " + r.pool);
   let pkLeak = 0, enrLeak = 0;
   for (let i = 0; i < 25; i++) {
     const rr = drawPool(false, false);

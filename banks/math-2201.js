@@ -5462,8 +5462,19 @@ BANK.forEach(function(e){var t=PKT_U1[e.id];if(t){e.pkFlag=true;e.pkSrc=t.src;e.
    These two entries do ambiguous-case work (counting triangles across
    the branches of the case, and fitting a triangle to SSA data), so
    they are enrichment: kept, and held out of general draws unless a
-   teacher deliberately includes enrichment. */
-BANK.forEach(function(e){if(e.id==="u1-ambiguous-design"||e.id==="u1-diagram-ambiguous-fit")e.enrich=true;});
+   teacher deliberately includes enrichment.
+   Extended by Jason's ruling, December 12, 2026, after the December 11
+   sweep of Unit 1: six more entries do ambiguous-case work without
+   naming it, so they are flagged on the same basis. The two regatta
+   entries compute both candidate angles and resolve between them in
+   the stem, u1-sine-angle-mc carries the supplement as a distractor,
+   and the three SSA angle finds (u1-sail-angle, u1-meadow-angle,
+   u1-sine-angle) let the diagram quietly pick the acute value.
+   Group B entries that only prove uniqueness or teach the caution
+   (u1-law-choice, u1-law-diagram-choice, u1-diagram-both-laws,
+   u1-diagram-chain-setup, u1-raft-crossing, u1-scaffold-bay) stay in
+   general draws unchanged. */
+BANK.forEach(function(e){if(e.id==="u1-ambiguous-design"||e.id==="u1-diagram-ambiguous-fit"||e.id==="u1-regatta-choice"||e.id==="u1-regatta-chain"||e.id==="u1-sine-angle-mc"||e.id==="u1-sail-angle"||e.id==="u1-meadow-angle"||e.id==="u1-sine-angle")e.enrich=true;});
 
 /* ----- bank-u2.js ----- */
 // Math 2201 Unit 2: Quadratic Functions question bank
