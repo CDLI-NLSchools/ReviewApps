@@ -52,6 +52,7 @@
   .selall{ display:block; margin:12px 0 6px; font-weight:600; }
   .selall input{ margin-right:8px; }
   .warn{ background:var(--redbg); border:1px solid #eec5c1; border-radius:10px; padding:10px 14px; margin:10px 0; }
+  .notNote{ background:var(--bluebg); border:1px solid #c3d6ef; border-radius:10px; padding:10px 14px; margin:10px 0; }
   .rstatus{ font-size:.9rem; }
   #progressLine{ font-weight:600; margin:10px 2px; }
   label.flabel{ display:block; margin:10px 0 4px; font-weight:600; }
@@ -66,7 +67,7 @@
     <h2>How this works</h2>
     <p>Each question on this page has already been checked twice before reaching you: once when it was written, and once by a second, independent check of the question, its answer, and the level it is proposed at. Your ruling is the outside check, and it is the one that decides whether a question is ready.</p>
     <p>For each question, you see one version of it as a student would, with a button to show another version. These questions are generated, so the numbers and details change from version to version, and your ruling is about the question as a whole, not about one version. Beside it you see the answer and the marking guidance, so you can judge whether the answer is right and whether the marking is fair.</p>
-    <p>Work through the short checklist for each question, then record your ruling. If a question needs changes, say what they are in your own words and record it as not approved, or approve it at a different level. A question you send back is revised using your words and returns to this page for a fresh ruling, with your earlier ruling shown alongside it.</p>
+    <p>If you are approving a question, work through the short checklist, then record your ruling. If a question needs changes instead, record it as not approved and say in your own words what should change: the checklist is for approvals, so you can skip it on that path, but the written feedback is required, because it is what the revision is made from. You can also approve a question at a different level, with a note saying why. A question you send back is revised using your words and returns to this page for a fresh ruling, with your earlier ruling shown alongside it.</p>
     <p>Approving a question does not add it to the bank by itself. Approved questions receive one final consistency check before they are added, so a file problem or an out-of-date ruling cannot slip through.</p>
     <p>Your progress is kept in this browser, so you can close the page and come back to the same set of questions later. When you finish, download the rulings file at the bottom of the page and send it back. Only the questions you ruled on are included in the file.</p>
   </div>
@@ -105,7 +106,7 @@
       <button id="exportBtn" class="primary">Download the rulings file</button>
       <span id="exportMsg" class="rstatus"></span>
     </div>
-    <p class="small">The file is a small data file (JSON) that lists each question you ruled on, your checklist answers, the level you approved at, and anything you wrote. Send it back by the route you were given, for example by email. Questions you did not reach are not included, and nothing is sent anywhere by this page itself.</p>
+    <p class="small">The file is a small data file (JSON) that lists each question you ruled on, your checklist answers where you gave them, the level you approved at, and anything you wrote. Send it back by the route you were given, for example by email. Questions you did not reach are not included, and nothing is sent anywhere by this page itself.</p>
   </div>
 </main>
 
@@ -261,9 +262,10 @@ function cardFor(e,idx){
       '<p class="small">From '+esc(PROV&&PROV.programme?PROV.programme:PROG.title)+(prov.sketch?", item "+esc(prov.sketch):"")+", built "+esc(PROV&&PROV.builtDate?PROV.builtDate:"")+". Checked twice before reaching this page. Question code: "+esc(e.id)+". Fingerprint: "+esc(CURRENTFP[e.id]||"")+"</p>"+
     "</div>"+
     '<div class="ruling"><h3>Your ruling</h3>'+
-      chkHtml+
-      '<label class="selall"><input type="checkbox" class="selallbox">No changes needed: tick every box above</label>'+
       '<div class="row"><label><b>Approved at</b> <select class="aplevel">'+lvlOpts+"</select></label></div>"+
+      '<div class="checklistBlock">'+chkHtml+
+      '<label class="selall"><input type="checkbox" class="selallbox">No changes needed: tick every box above</label></div>'+
+      '<p class="notNote" style="display:none">The checklist is for approvals. Since you are not approving this question, you do not need it: please tell us in your own words below what needs to change. That written feedback is required on this path, because it is what the revision is made from.</p>'+
       '<label class="flabel" for="ft-'+esc(e.id)+'">Anything to explain, or anything that should change</label>'+
       '<textarea class="freetext" id="ft-'+esc(e.id)+'" rows="3" placeholder="Required if you do not approve the question, or you approve it at a different level."></textarea>'+
       '<div class="warn" style="display:none">Before this ruling is recorded, please add a short note above saying why: a ruling that sends a question back, or changes its level, needs the reason in your words so the question can be revised well.</div>'+
@@ -281,6 +283,7 @@ function cardFor(e,idx){
       if(!b.checked)selall.checked=false;
     });
   });
+  card.querySelector(".aplevel").addEventListener("change",function(){applyPath(card);});
   card.querySelector(".record").addEventListener("click",function(){recordRuling(card,e);});
   card.querySelector(".clearr").addEventListener("click",function(){
     delete STATE.rulings[e.id];saveState();prefill(card,e);refreshCard(card,e);updateProgress();updateExportSummary();
@@ -289,6 +292,20 @@ function cardFor(e,idx){
   prefill(card,e);
   refreshCard(card,e);
   return card;
+}
+/* The ruling flow branches on the approval control. On the approved
+   path the checklist applies and is shown. On the not-approved path
+   the checklist is hidden and marked unnecessary, and the written
+   feedback is the required field: the checklist reads as an approval
+   checklist, so on a rejection the boxes carry nothing and the
+   reviewer's words carry everything (round 1 rulings, Dec 12, 2026). */
+function applyPath(card){
+  var isNot=card.querySelector(".aplevel").value==="not";
+  card.querySelector(".checklistBlock").style.display=isNot?"none":"";
+  card.querySelector(".notNote").style.display=isNot?"":"none";
+  card.querySelector(".freetext").placeholder=isNot?
+    "Required: say what needs to change.":
+    "Required if you do not approve the question, or you approve it at a different level.";
 }
 function prefill(card,e){
   var r=STATE.rulings[e.id];
@@ -300,6 +317,7 @@ function prefill(card,e){
   card.querySelector(".freetext").value=r?(r.freeText||""):"";
   card.querySelector(".warn").style.display="none";
   card._warned=false;
+  applyPath(card);
 }
 function refreshCard(card,e){
   var valid=rulingValid(e.id), stale=rulingStale(e.id);
@@ -320,20 +338,37 @@ function refreshCard(card,e){
   }
 }
 function gather(card){
-  var checklist={};
-  card.querySelectorAll(".chkbox").forEach(function(b){checklist[b.getAttribute("data-k")]=!!b.checked;});
+  var isNot=card.querySelector(".aplevel").value==="not";
+  var checklist=null;
+  if(!isNot){
+    checklist={};
+    card.querySelectorAll(".chkbox").forEach(function(b){checklist[b.getAttribute("data-k")]=!!b.checked;});
+  }
   return {
     checklist:checklist,
+    path:isNot?"not-approved":"approved",
     approvedLevel:card.querySelector(".aplevel").value,
     freeText:card.querySelector(".freetext").value
   };
 }
 function recordRuling(card,e){
   var data=gather(card);
-  var needsReason=(data.approvedLevel==="not"||data.approvedLevel!==String(e.level));
   var warn=card.querySelector(".warn");
+  var isNot=data.path==="not-approved";
+  if(isNot&&!data.freeText.trim()){
+    /* No warn-once override on this path: a not-approved ruling
+       without written feedback cannot be recorded at all. */
+    warn.textContent="This ruling cannot be recorded without your written feedback: on the not-approved path, your words are what the revision is made from. Please say above what needs to change.";
+    warn.style.display="";
+    card.querySelector(".freetext").focus();
+    return false;
+  }
+  var unticked=false;
+  if(!isNot&&data.checklist){for(var k in data.checklist){if(!data.checklist[k])unticked=true;}}
+  var needsReason=(data.approvedLevel!==String(e.level))||unticked;
   if(needsReason&&!data.freeText.trim()&&!card._warned){
     card._warned=true;
+    warn.textContent="Before this ruling is recorded, please add a short note above saying why: a ruling that changes the level, or leaves a checklist box unticked, needs the reason in your words so the question can be revised well.";
     warn.style.display="";
     card.querySelector(".freetext").focus();
     return false;
@@ -342,6 +377,7 @@ function recordRuling(card,e){
   STATE.rulings[e.id]={
     fingerprint:CURRENTFP[e.id],
     checklist:data.checklist,
+    path:data.path,
     approvedLevel:data.approvedLevel,
     freeText:data.freeText,
     date:new Date().toISOString()
@@ -370,14 +406,22 @@ function buildExport(){
     var r=STATE.rulings[e.id];
     if(r&&r.fingerprint===CURRENTFP[e.id]){
       var prov=PROVMAP[e.id]||{};
+      var isNot=r.approvedLevel==="not";
       items.push({
         id:e.id,
         sketch:prov.sketch||null,
         fingerprint:r.fingerprint,
         proposedLevel:e.level,
-        approvedLevel:r.approvedLevel==="not"?null:parseInt(r.approvedLevel,10),
-        notApproved:r.approvedLevel==="not",
-        checklist:r.checklist,
+        approvedLevel:isNot?null:parseInt(r.approvedLevel,10),
+        notApproved:isNot,
+        /* Format v2: every ruling carries the path taken. On the
+           not-approved path the checklist does not apply, so it
+           exports as null, never as seven unticked (all-false) boxes.
+           Rulings recorded under v1 have no stored path; it is derived
+           from the approval control, and a v1 not-approved ruling's
+           boxes are likewise dropped to null on export. */
+        path:r.path||(isNot?"not-approved":"approved"),
+        checklist:isNot?null:(r.checklist||null),
         freeText:r.freeText||"",
         date:r.date||null
       });
@@ -385,7 +429,7 @@ function buildExport(){
   });
   return {
     type:"approval-rulings",
-    version:1,
+    version:2,
     programme:PROG.id,
     programmeTitle:PROG.title,
     reviewer:{name:STATE.reviewer.name||"",role:STATE.reviewer.role||""},

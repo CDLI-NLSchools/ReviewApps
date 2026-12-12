@@ -96,20 +96,36 @@ function fireChange(w, el) { el.dispatchEvent(new w.Event("change", { bubbles: t
   card1.querySelector(".record").click();
   const st1 = w.__approvalTest.state();
   ok(st1.rulings[IDS[0]] && st1.rulings[IDS[0]].fingerprint === fps[IDS[0]], "ruling recorded for item 1 with current fingerprint");
+  ok(st1.rulings[IDS[0]] && st1.rulings[IDS[0]].path === "approved" && st1.rulings[IDS[0]].checklist && st1.rulings[IDS[0]].checklist.keyCorrect === true, "item 1 ruling records the approved path and its checklist");
   ok(d.getElementById("progressLine").textContent.includes("Ruled: 1 of 7"), "progress shows 1 of 7, got: " + d.getElementById("progressLine").textContent);
   ok(card1.querySelector(".doneTag").style.display !== "none", "ruled badge shows on card 1");
 
-  /* not approved without a reason: first click warns, second records */
+  /* the branch: setting "not approved" collapses the checklist and
+     shows the not-approved note; setting a level brings it back */
   const card2 = cards[1];
   const sel2 = card2.querySelector(".aplevel");
+  ok(card2.querySelector(".checklistBlock").style.display !== "none", "checklist is shown on the approval path by default");
+  ok(card2.querySelector(".notNote").style.display === "none", "not-approved note is hidden on the approval path");
   sel2.value = "not"; fireChange(w, sel2);
+  ok(card2.querySelector(".checklistBlock").style.display === "none", "checklist collapses when the ruling is not approved");
+  ok(card2.querySelector(".notNote").style.display !== "none", "not-approved note is shown on the not-approved path");
+  sel2.value = "3"; fireChange(w, sel2);
+  ok(card2.querySelector(".checklistBlock").style.display !== "none", "checklist returns when an approved level is chosen again");
+  sel2.value = "not"; fireChange(w, sel2);
+
+  /* not approved without written feedback: never recorded, no
+     warn-once override on this path */
   card2.querySelector(".record").click();
-  ok(!w.__approvalTest.state().rulings[IDS[1]], "not-approved without a reason is not recorded on first click");
-  ok(card2.querySelector(".warn").style.display !== "none", "reason prompt is shown");
+  ok(!w.__approvalTest.state().rulings[IDS[1]], "not-approved without written feedback is not recorded on first click");
+  ok(card2.querySelector(".warn").style.display !== "none", "feedback prompt is shown");
+  card2.querySelector(".record").click();
+  ok(!w.__approvalTest.state().rulings[IDS[1]], "not-approved without written feedback is still not recorded on second click");
   card2.querySelector(".freetext").value = "The second condition is not stated in the question as dealt.";
   card2.querySelector(".record").click();
   const r2 = w.__approvalTest.state().rulings[IDS[1]];
-  ok(r2 && r2.approvedLevel === "not", "not-approved ruling recorded once a reason is given");
+  ok(r2 && r2.approvedLevel === "not", "not-approved ruling recorded once written feedback is given");
+  ok(r2 && r2.path === "not-approved", "not-approved ruling records the path taken");
+  ok(r2 && r2.checklist === null, "not-approved ruling stores no checklist (null, not all-false)");
 
   /* level change also needs a reason, then records at the new level */
   const card3 = cards[2];
@@ -122,10 +138,25 @@ function fireChange(w, el) { el.dispatchEvent(new w.Event("change", { bubbles: t
   const r3 = w.__approvalTest.state().rulings[IDS[2]];
   ok(r3 && r3.approvedLevel === "2", "level-change ruling recorded at Level 2");
 
+  /* approval with an unticked checklist box asks for a note */
+  const card4 = cards[3];
+  card4.querySelector(".selallbox").click();
+  const oneBox = card4.querySelector('.chkbox[data-k="languageFair"]');
+  oneBox.click();
+  ok(oneBox.checked === false, "one checklist box left unticked on an approval");
+  card4.querySelector(".record").click();
+  ok(!w.__approvalTest.state().rulings[IDS[3]], "approval with an unticked box is not recorded before a note is given");
+  ok(card4.querySelector(".warn").style.display !== "none", "note prompt is shown for the unticked box");
+  card4.querySelector(".freetext").value = "Approving, but the wording of the claim could be plainer.";
+  card4.querySelector(".record").click();
+  const r4 = w.__approvalTest.state().rulings[IDS[3]];
+  ok(r4 && r4.approvedLevel === "3" && r4.path === "approved", "approval with an unticked box records once the note is given");
+  ok(r4 && r4.checklist && r4.checklist.languageFair === false && r4.checklist.keyCorrect === true, "approval ruling keeps its checklist, unticked box included");
+
   /* re-deal keeps a full rendering */
-  const before = cards[3].querySelector(".prompt").textContent;
-  cards[3].querySelector(".redeal").click();
-  ok(cards[3].querySelector(".prompt").textContent.trim().length > 40, "re-deal renders another version");
+  const before = cards[4].querySelector(".prompt").textContent;
+  cards[4].querySelector(".redeal").click();
+  ok(cards[4].querySelector(".prompt").textContent.trim().length > 40, "re-deal renders another version");
   ok(typeof before === "string", "re-deal ran without throwing");
 
   /* export: reviewer identity required, then stamped; only ruled items */
@@ -142,12 +173,16 @@ function fireChange(w, el) { el.dispatchEvent(new w.Event("change", { bubbles: t
   if (exp) {
     ok(exp.type === "approval-rulings" && exp.programme === "physics-2204-l3-2026-12-12", "export header names the programme");
     ok(exp.reviewer.name === "Test Reviewer" && exp.reviewer.role === "subject specialist", "export stamps reviewer name and role");
-    ok(exp.items.length === 3, "export contains exactly the 3 ruled items, got " + exp.items.length);
+    ok(exp.version === 2, "export is format version 2 (path field added, not-approved checklist is null)");
+    ok(exp.items.length === 4, "export contains exactly the 4 ruled items, got " + exp.items.length);
     const byId = {}; exp.items.forEach(i => { byId[i.id] = i; });
     ok(byId[IDS[0]] && byId[IDS[0]].approvedLevel === 3 && byId[IDS[0]].notApproved === false, "export item 1: approved at Level 3");
+    ok(byId[IDS[0]] && byId[IDS[0]].path === "approved", "export item 1: path is approved");
     ok(byId[IDS[0]] && byId[IDS[0]].checklist.keyCorrect === true && byId[IDS[0]].checklist.durabilityHolds === true, "export item 1: checklist state carried");
     ok(byId[IDS[1]] && byId[IDS[1]].notApproved === true && byId[IDS[1]].approvedLevel === null, "export item 2: not approved");
+    ok(byId[IDS[1]] && byId[IDS[1]].path === "not-approved" && byId[IDS[1]].checklist === null, "export item 2: path is not-approved and checklist exports as null, not all-false");
     ok(byId[IDS[2]] && byId[IDS[2]].approvedLevel === 2 && byId[IDS[2]].proposedLevel === 3, "export item 3: level change recorded against proposal");
+    ok(byId[IDS[3]] && byId[IDS[3]].path === "approved" && byId[IDS[3]].checklist && byId[IDS[3]].checklist.languageFair === false, "export item 4: approved path keeps the unticked box");
     ok(exp.items.every(i => i.fingerprint === fps[i.id]), "every exported ruling carries the current fingerprint");
   }
   const savedRaw = w.localStorage.getItem("approvalPage.v1.physics-2204-l3-2026-12-12");
@@ -175,9 +210,10 @@ function fireChange(w, el) { el.dispatchEvent(new w.Event("change", { bubbles: t
   const cards2 = [...d2.querySelectorAll(".qcard")];
   ok(cards2[0].querySelector(".changedBanner").style.display !== "none", "changed item is flagged as changed since the ruling");
   ok(cards2[0].querySelector(".doneTag").style.display === "none", "changed item no longer shows as ruled");
-  ok(d2.getElementById("progressLine").textContent.includes("Ruled: 2 of 7"), "progress counts only still-valid rulings, got: " + d2.getElementById("progressLine").textContent);
+  ok(d2.getElementById("progressLine").textContent.includes("Ruled: 3 of 7"), "progress counts only still-valid rulings, got: " + d2.getElementById("progressLine").textContent);
   const exp2 = w2.__approvalTest.buildExport();
-  ok(exp2.items.length === 2 && !exp2.items.some(i => i.id === IDS[0]), "export excludes the changed item's stale ruling, keeps the other two");
+  ok(exp2.items.length === 3 && !exp2.items.some(i => i.id === IDS[0]), "export excludes the changed item's stale ruling, keeps the other three");
+  ok(exp2.version === 2 && exp2.items.every(i => typeof i.path === "string"), "scenario 2 export is version 2 with a path on every ruling");
 
   /* ---------- fence: staged ids stay off every student surface ---------- */
   const studentPages = ["index.html", "local.html", "play.html", "game.html", "host.html", "cycle.html", "sort.html", "studymate.html", "custom.html", "courses.js", "banks/physics-2204.js"];

@@ -87,3 +87,17 @@ Jason's commission: keep approval.html out of search results, and set up the sam
 
 - noindex, nofollow and robots.txt reduce search discoverability only. They make nothing private: anyone with a link, or anyone browsing the public repository, can still open these pages. The protection for staged items remains the staging fence (nothing student-facing loads them), not obscurity.
 - GitHub Pages serves one robots.txt per site. This file is served from the ReviewApps project path; crawlers formally read robots.txt at the domain root, so for this project site the per-page noindex meta tags are the operative control and robots.txt is a supporting signal.
+
+## Amendment, December 12, 2026: the ruling flow branches on the approval path
+
+Jason test-drove the page as its first reviewer (round 1 Physics 2204 rulings) and explained his checklist behaviour: "Where the tick boxes were all in the positive, I felt like they only really applied if I was approving the item." The checklist reads as an approval checklist, so on a rejection it felt meaningless: rejected items came back with the boxes unticked and the free text carrying everything, exactly as round 1 showed. Worse, the export recorded those unticked boxes as seven failed checks, which would have poisoned the calibration data.
+
+**Change (approval-template.html, rebuilt into approval.html):**
+
+- The approval control now sits above the checklist and the flow branches on it. On the **approved path** (an approved level is chosen), the checklist is shown and works as before: select-all is available, and an approval that leaves a box unticked, or changes the level, asks for a note (the existing warn-once behaviour).
+- On the **not-approved path**, the checklist collapses and a plain note replaces it: the checklist is for approvals; if you are not approving, tell us what needs to change. The free-response field becomes the required field on that path, with no warn-once override: a not-approved ruling cannot be recorded at all without written feedback.
+- The page's "How this works" copy now describes the branch in the same plain terms.
+
+**Export format is now version 2.** Every exported ruling carries a `path` field (`approved` or `not-approved`). On the not-approved path the checklist exports as `null`, never as an all-false object, so unticked boxes can no longer be read as seven failed checks. Backward compatibility: rulings recorded in a reviewer's browser under version 1 have no stored path; the page derives it from the approval control at export, and a v1 not-approved ruling's boxes are likewise dropped to null. A v1 rulings file already returned (round 1) still parses under its own version field; its all-false checklists on rejected items should be read as "checklist not applied", which is how round 1 was in fact processed.
+
+**Verification:** tests/check-approval-page.js updated for the branch (checklist collapse and return, strict no-feedback-no-record on the not-approved path, unticked-box note on the approval path, version 2 export shape, path and null-checklist assertions, scenario 2 unchanged in structure with counts adjusted): 192 passed, 0 failed, including the staging fence re-check. The noindex meta tag survived the rebuild (present once in the built page). Push and served verification for this amendment are recorded at the end of this section once complete.
