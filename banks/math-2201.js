@@ -9312,7 +9312,7 @@ E("u6-interpret-var",6,["6.15"],1,"var",varset([
     ["The charge for painting the whole mural","The number of square metres painted in one hour","The total area of wall the artist has painted"],
     "The rate is dollars per square metre, so it is the price attached to a single square metre of wall. The rate describes <b>the charge for painting one square metre</b>.",{});}
 ]));
-E("u6-interpret-gen",6,["6.15"],2,"gen",function(){
+E("u6-interpret-gen",6,["6.15"],1,"gen",function(){
   var frames=[
     {make:function(){var R=ri(10,30);return {stem:"During a storm, rain falls at a rate of "+R+" millimetres per hour.",q:"What does this rate tell you?",key:"In one hour, "+R+" millimetres of rain fall",d:["In one millimetre of rain, "+R+" hours pass","In one day, "+R+" millimetres of rain fall",R+" millimetres of rain fall in every storm"],sol:"The rate is millimetres per hour, so it gives the depth of rain that falls in a single hour. The rate tells you that <b>in one hour, "+R+" millimetres of rain fall</b>.",R:R};}},
     {make:function(){var R=ri(15,25);return {stem:"Sam earns $"+R+" per hour working at a grocery store.",q:"What does this rate tell you?",key:"Sam earns "+R+" dollars for each hour worked",d:["Sam works "+R+" hours for each dollar earned","Sam earns "+R+" dollars for each week worked","Sam earns "+R+" dollars in total each pay period"],sol:"Dollars per hour pairs pay with one hour of work. The rate tells you that <b>Sam earns "+R+" dollars for each hour worked</b>.",R:R};}},
@@ -9324,7 +9324,7 @@ E("u6-interpret-gen",6,["6.15"],2,"gen",function(){
   var f=pick(frames).make();
   return mcq(f.stem+" "+f.q,f.key,f.d,f.sol,{R:f.R});
 });
-E("u6-interpret-compare",6,["6.15"],2,"gen",function(){
+E("u6-interpret-compare",6,["6.15"],1,"gen",function(){
   var frames=[
     {make:function(){var V=pick([25,30,40,50,60,70,80,90,100,110,120]);return {stem:"A road sign gives a speed of "+V+" km/h.",key:"A vehicle travels "+V+" kilometres in one hour",d:["A vehicle travels one kilometre in "+V+" hours","A vehicle travels "+V+" kilometres in one minute","A vehicle has travelled "+V+" kilometres in total"],sol:"The notation km/h means kilometres per hour: a distance matched with one hour. The rate means <b>a vehicle travels "+V+" kilometres in one hour</b>.",V:V};}},
     {make:function(){var P=pick([0.89,1.29,1.49,1.79,1.99,2.49,2.99,3.49]);return {stem:"A grocery label gives a price of $"+fmtF(P,2)+" per 100 g.",key:"One hundred grams cost "+fmtF(P,2)+" dollars",d:["One kilogram costs exactly "+fmtF(P,2)+" dollars","One hundred grams cost one dollar and "+fmtF(P,2)+" cents","The whole package costs "+fmtF(P,2)+" dollars"],sol:"The label prices a mass of 100 grams, so the amount shown is the cost of that mass. It means <b>one hundred grams cost "+fmtF(P,2)+" dollars</b>.",V:P};}},
