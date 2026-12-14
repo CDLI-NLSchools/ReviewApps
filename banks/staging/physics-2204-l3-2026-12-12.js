@@ -25,7 +25,7 @@
 // CRMARKS: u1-52-l3-avg-feasibility=2
 // CRMARKS: u2-62-l3-friction-verdict=3
 // CRMARKS: u2-61-l3-solution-check=2
-// CRMARKS: u2-63-l3-impulse-verdict=2
+// CRMARKS: u2-63-l3-impulse-verdict=3
 // CRMARKS: u2-65-l3-momentum-verdict=2
 
 var L3G = 9.81;
@@ -45,7 +45,13 @@ function l3spd(v) { return F3(Math.abs(v)) + " m/s " + l3dir(v); }
    Gate 1: agreed as sketched in v2 (Duet round 1 changes applied:
    description complete, offsets never altered, PH11.5.1 and PH11.5.2
    co-primary, marks restructured under the no-bare-verdict rule).
-   Gate 2 counts owed: altered rendering and feature kind per deal. */
+   Gate 2 counts owed: altered rendering and feature kind per deal.
+   Reviewer round 1 (Dec 12, 2026): NOT approved on presentation. The
+   three accounts now sit together in ONE figure, in the order the
+   stem names them, each under its own label (Account 1 the graph,
+   Account 2 the position table drawn as a table, Account 3 the
+   written description); before this, the table ran as prose inside
+   the stem and the graph sat alone after the description. */
 // LEVELBASIS: u1-52-l3-rep-verdict=judgement on regenerated representations; the deciding feature moves between renderings and feature kinds by deal, so no single-representation routine or named quantity settles it (criteria card judgement and path tests)
 E("u1-52-l3-rep-verdict", 1, ["PH11.5.1", "PH11.5.2"], 3, "gen", function () {
   var va, vb, t1, t2, t3, three, tries = 0;
@@ -70,11 +76,11 @@ E("u1-52-l3-rep-verdict", 1, ["PH11.5.1", "PH11.5.2"], 3, "gen", function () {
   if (alt === "graph-value") {
     var dvv = pick([0.500, 1.00, 1.50, 2.00]) * (Math.random() < 0.5 ? 1 : -1);
     gvb = sfR(vb + dvv, 3); if (gvb <= 0 || gvb === vb) gvb = sfR(vb + Math.abs(dvv), 3);
-    falseRendering = "the velocity-time graph"; featureName = "the velocity the graph reaches at the end of the second segment";
+    falseRendering = "Account 1, the velocity-time graph"; featureName = "the velocity the graph reaches at the end of the second segment";
     correctVal = vb; correctUnit = "m/s"; falseVal = gvb;
   } else if (alt === "graph-slope") {
     gvb = sfR(va - (vb - va), 3);
-    falseRendering = "the velocity-time graph"; featureName = "the direction of the slope of the graph's second segment (the velocity it reaches)";
+    falseRendering = "Account 1, the velocity-time graph"; featureName = "the direction of the slope of the graph's second segment (the velocity it reaches)";
     correctVal = vb; correctUnit = "m/s"; falseVal = gvb;
   } else if (alt === "table-position") {
     var which = Math.random() < 0.5 ? 1 : 2;
@@ -82,30 +88,67 @@ E("u1-52-l3-rep-verdict", 1, ["PH11.5.1", "PH11.5.2"], 3, "gen", function () {
     var dp = Math.max(2, sfR(0.25 * truePos, 3)) * (Math.random() < 0.5 ? 1 : -1);
     altPos = { idx: which, val: sfR(truePos + dp, 3) };
     if (altPos.val < 0) altPos.val = sfR(truePos + Math.abs(dp), 3);
-    falseRendering = "the position table"; featureName = "the position recorded at t = " + gF(which === 1 ? t1 : t1 + t2) + " s";
+    falseRendering = "Account 2, the position table"; featureName = "the position recorded at t = " + gF(which === 1 ? t1 : t1 + t2) + " s";
     correctVal = truePos; correctUnit = "m"; falseVal = altPos.val;
   } else if (alt === "desc-value") {
     var dvv2 = pick([0.500, 1.00, 1.50]) * (Math.random() < 0.5 ? 1 : -1);
     if (Math.random() < 0.5) { dVb = sfR(vb + dvv2, 3); if (dVb <= 0) dVb = sfR(vb + Math.abs(dvv2), 3); featureName = "the final velocity stated in the description"; correctVal = vb; falseVal = dVb; descWhich = "vb"; }
     else { dVa = sfR(va + dvv2, 3); if (dVa <= 0) dVa = sfR(va + Math.abs(dvv2), 3); featureName = "the steady velocity stated for the first segment in the description"; correctVal = va; falseVal = dVa; descWhich = "va"; }
-    falseRendering = "the written description"; correctUnit = "m/s";
+    falseRendering = "Account 3, the written description"; correctUnit = "m/s";
   } else {
     dT2 = t2 + pick([1, 2]) * (Math.random() < 0.5 ? 1 : -1); if (dT2 <= 0) dT2 = t2 + 1;
-    falseRendering = "the written description"; featureName = "the duration stated for the second segment in the description";
+    falseRendering = "Account 3, the written description"; featureName = "the duration stated for the second segment in the description";
     correctVal = t2; correctUnit = "s"; falseVal = dT2;
   }
   var pts = [[0, va], [t1, va], [t1 + t2, gvb]]; if (three) pts.push([T, gvb]);
   var yt = {}; yt[va] = 1; yt[gvb] = 1; yt[vb] = 1;
   var ytv = Object.keys(yt).map(Number).sort(function (a, b) { return a - b; }).map(function (v) { return [v, gF(v)]; });
-  var fig = physicsPlotSVG({ series: [{ pts: pts, shade: false }], xt: [[0, "0"], [t1, gF(t1)], [t1 + t2, gF(t1 + t2)]].concat(three ? [[T, gF(T)]] : []), yt: ytv, xmax: T * 1.08, ymax: Math.max(va, vb, gvb) * 1.25, xl: "time (s)", yl: "velocity (m/s)", dots: true });
   function posAt(i) {
     if (altPos && altPos.idx === i) return altPos.val;
     return [x0, x1, x2, x3][i];
   }
-  var tbl = "Position table (position measured east from a marker): t = 0 s, position " + F3(x0) + " m; t = " + gF(t1) + " s, position " + F3(posAt(1)) + " m; t = " + gF(t1 + t2) + " s, position " + F3(posAt(2)) + " m" + (three ? "; t = " + gF(T) + " s, position " + F3(posAt(3)) + " m" : "") + ".";
   var dirWord = function (v) { return v >= 0 ? "east [E]" : "west [W]"; };
-  var desc = "Written description: For the first " + gF(t1) + " s the cart travels " + dirWord(va) + " at a steady " + F3(dVa) + " m/s. Over the next " + gF(dT2) + " s it " + (vb > va ? "speeds up" : "slows down") + " steadily from " + F3(dVa) + " m/s to " + F3(dVb) + " m/s, still travelling " + dirWord(vb) + "." + (three ? " It then holds " + F3(dVb) + " m/s for the last " + gF(t3) + " s." : "");
-  var prompt = "A test cart moves along a straight track, east being the positive direction. Three accounts of one motion are given: a velocity-time graph (in the figure), a position table, and a written description. Exactly one of the three accounts cannot describe the same motion as the other two.\n" + tbl + "\n" + desc + "\n(a) State which account cannot belong, and name the feature that decides it. (1)\n(b) State the value that feature should have, and record it in the answer box with its unit. (1)\nYour reasoning is marked from your written work.";
+  var desc = "For the first " + gF(t1) + " s the cart travels " + dirWord(va) + " at a steady " + F3(dVa) + " m/s. Over the next " + gF(dT2) + " s it " + (vb > va ? "speeds up" : "slows down") + " steadily from " + F3(dVa) + " m/s to " + F3(dVb) + " m/s, still travelling " + dirWord(vb) + "." + (three ? " It then holds " + F3(dVb) + " m/s for the last " + gF(t3) + " s." : "");
+  /* The combined figure: all three accounts in one figure, in the
+     order the stem names them, each under its own label. The graph is
+     drawn with the same geometry physicsPlotSVG uses; the table is
+     drawn as a table; the description is wrapped text. Every renderer
+     places the figure immediately after the short stem, so the three
+     accounts sit together wherever the item is read. */
+  var fig = (function () {
+    var W = 560, MX = 14;
+    var gx0 = 58, gy0 = 46, gw = 472, gh = 166, gyBase = gy0 + gh;
+    var xmaxF = T * 1.08, ymaxF = Math.max(va, vb, gvb) * 1.25;
+    function X(x) { return gx0 + gw * x / xmaxF; }
+    function Y(y) { return gyBase - gh * y / ymaxF; }
+    var o = "";
+    o += figText(MX, 20, "Account 1: velocity-time graph", 13, true, "start");
+    var xticks = [[0, "0"], [t1, gF(t1)], [t1 + t2, gF(t1 + t2)]].concat(three ? [[T, gF(T)]] : []);
+    xticks.forEach(function (tk) { o += '<line x1="' + fmt(X(tk[0]), 1) + '" y1="' + gy0 + '" x2="' + fmt(X(tk[0]), 1) + '" y2="' + gyBase + '" stroke="#b9cdc2" stroke-width="1" stroke-dasharray="3 4"/>'; o += figText(X(tk[0]), gyBase + 13, tk[1], 11, false); });
+    ytv.forEach(function (tk) { o += '<line x1="' + gx0 + '" y1="' + fmt(Y(tk[0]), 1) + '" x2="' + (gx0 + gw) + '" y2="' + fmt(Y(tk[0]), 1) + '" stroke="#b9cdc2" stroke-width="1" stroke-dasharray="3 4"/>'; o += figText(gx0 - 6, Y(tk[0]), tk[1], 11, false, "end"); });
+    o += _sciArrow(gx0, gyBase, gx0 + gw, gyBase, 1.8) + _sciArrow(gx0, gyBase, gx0, gy0, 1.8);
+    o += figText(gx0 + gw / 2, gyBase + 28, "time (s)", 12, true);
+    o += '<text x="14" y="' + fmt(gy0 + gh / 2, 1) + '" font-size="12" font-weight="bold" fill="' + FIG_INK + '" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 14 ' + fmt(gy0 + gh / 2, 1) + ')">velocity (m/s)</text>';
+    var path = pts.map(function (p, i) { return (i ? "L" : "M") + fmt(X(p[0]), 1) + " " + fmt(Y(p[1]), 1); }).join(" ");
+    o += '<path d="' + path + '" fill="none" stroke="' + FIG_ACC + '" stroke-width="2.4"/>';
+    pts.forEach(function (p) { o += '<circle cx="' + fmt(X(p[0]), 1) + '" cy="' + fmt(Y(p[1]), 1) + '" r="3.4" fill="' + FIG_INK + '"/>'; });
+    var ty = gyBase + 54;
+    o += figText(MX, ty, "Account 2: position table (position measured east from a marker)", 13, true, "start");
+    var rows = [[0, posAt(0)], [t1, posAt(1)], [t1 + t2, posAt(2)]]; if (three) rows.push([T, posAt(3)]);
+    var cw1 = 130, cw2 = 190, rh = 24, ty0 = ty + 12;
+    function cell(cx, cy, cw, txt, bold) { return '<rect x="' + cx + '" y="' + cy + '" width="' + cw + '" height="' + rh + '" fill="none" stroke="#999" stroke-width="1"/>' + figText(cx + 10, cy + rh / 2, txt, 12, !!bold, "start"); }
+    o += cell(MX, ty0, cw1, "t (s)", true) + cell(MX + cw1, ty0, cw2, "position (m)", true);
+    rows.forEach(function (r, i) { o += cell(MX, ty0 + rh * (i + 1), cw1, gF(r[0]), false) + cell(MX + cw1, ty0 + rh * (i + 1), cw2, F3(r[1]), false); });
+    var dy = ty0 + rh * (rows.length + 1) + 20;
+    o += figText(MX, dy, "Account 3: written description", 13, true, "start");
+    var words = desc.split(" "), dlines = [], cur = "";
+    words.forEach(function (w) { var cand = cur ? cur + " " + w : w; if (cand.length > 74 && cur) { dlines.push(cur); cur = w; } else cur = cand; });
+    if (cur) dlines.push(cur);
+    dlines.forEach(function (ln, i) { o += figText(MX, dy + 20 + i * 17, ln, 12, false, "start"); });
+    var H = dy + 20 + dlines.length * 17 + 8;
+    return figSVG(W, H, o, "Three accounts of one motion: Account 1, a velocity-time graph; Account 2, a position table; Account 3, a written description", { maxW: 560 });
+  })();
+  var prompt = "A test cart moves along a straight track, east being the positive direction. Three accounts of one motion are given in the figure, in this order: Account 1, a velocity-time graph; Account 2, a position table; Account 3, a written description. Exactly one of the three accounts cannot describe the same motion as the other two.\n(a) State which account cannot belong, and name the feature that decides it. (1)\n(b) State the value that feature should have, and record it in the answer box with its unit. (1)\nYour reasoning is marked from your written work.";
   var convict;
   if (alt === "table-position") convict = "the graph's areas and the description agree segment by segment, and the table's other differences match them: the displacement in the first segment is " + F3(sfR(va * t1, 4)) + " m and in the second is " + F3(sfR((va + vb) / 2 * t2, 4)) + " m, which fix the position at that time as " + F3(correctVal) + " m, not " + F3(falseVal) + " m";
   else if (alt === "desc-value" && descWhich === "va") convict = "the graph's first segment and the table's first difference both give the first segment's steady velocity: the graph holds " + F3(va) + " m/s level through the first segment, and the table moves from " + F3(x0) + " m to " + F3(x1) + " m in the first " + gF(t1) + " s, a difference of " + F3(sfR(x1 - x0, 4)) + " m over " + gF(t1) + " s, which is " + F3(va) + " m/s, not " + F3(falseVal) + " m/s";
@@ -128,19 +171,40 @@ E("u1-52-l3-rep-verdict", 1, ["PH11.5.1", "PH11.5.2"], 3, "gen", function () {
    still fail on time). If the second condition had failed in build, this
    entry would have been tagged Level 2 under Jason's Dec 12 ruling; the
    build carries both conditions (see the verification sweep), so it
-   stands at Level 3. Rubric line adopted from Duet round 2: a negative
+   stood at Level 3 until the Dec 14, 2026 reviewer ruling recorded
+   below, which retagged it Level 2. Rubric line adopted from Duet round 2: a negative
    or infinite value reported as a trip time earns nothing; "impossible"
    earns the evidence mark only with the ground velocity stated with its
-   bracket direction. */
-// LEVELBASIS: u1-53-l3-medium-verdict=constraint test on PH11.5.3 moving-medium work: the sign of the ground velocity decides whether the trip exists at all, and a second dealt condition (round-trip still-water claim, or an endurance limit) varies the convicting check by deal
-E("u1-53-l3-medium-verdict", 1, ["PH11.5.3"], 3, "gen", function () {
+   bracket direction.
+   Reviewer round 1 (Dec 12, 2026): NOT approved on stem design. The
+   stem lacked a clear question, and its part (a)/(b) scaffolding
+   ("Give the deciding evidence:", "State your verdict on the claim,
+   drawn from that evidence.") was verbal fluff built for online
+   checking rather than a good question stem. The stem now asks
+   directly: part (a) asks for the calculation, part (b) asks "Is the
+   claim correct?" and the claim itself carries the comparison (a
+   stated time, or the endurance limit). Calibration, applied across
+   this round: stems ask questions directly, with no verdict
+   scaffolding.
+   Reviewer round 2 (Dec 14, 2026): NOT approved at Level 3. The
+   reviewer ruled the item Level 2 with all deal families kept: on
+   the plain deals the work is one subtraction and one division, and
+   judging the claim true or false is a binary compare against a
+   given value, which does not carry Level 3. Retagged at its honest
+   level under the pipeline's level-as-outcome rule. The same review
+   split the worked solution into (a) and (b) parts showing the
+   steps expected of the student. The round 2 review began against
+   a stale served copy of this bank (the round 1 file); the full
+   record is in the provenance file. */
+// LEVELBASIS: u1-53-l3-medium-verdict=Level 2 (reviewer ruling, Dec 14, 2026): moving-medium work under PH11.5.3 as a taught two-step routine, ground velocity then trip time, with the claim verdict a compare against a given value; the feasibility families add judgement in places, but the item as a whole is honestly Level 2
+E("u1-53-l3-medium-verdict", 1, ["PH11.5.3"], 2, "gen", function () {
   var fam = pick(["oneway", "oneway", "impossible", "roundtrip", "endurance"]);
   var drone = Math.random() < 0.4;
   var vc = drone ? pick([6.00, 8.00, 10.0, 12.0]) : pick([2.50, 3.00, 3.50, 4.00, 5.00]);
   var d = drone ? pick([1000, 1500, 2000, 3000]) : pick([600, 800, 1000, 1200, 1500, 2000]);
   var craft = drone ? "delivery drone" : "ferry", medium = drone ? "wind" : "current", mediumDir = drone ? "a headwind blowing from the west [W] toward the east [E]" : "a river current flowing east [E]";
   var dest = drone ? "a depot due west [W]" : "a dock due west [W], upstream";
-  var vm, vg, claimTxt, verdict, recordVal, recordUnit, evidence, endurance = null;
+  var vm, vg, claimTxt, verdict, recordVal, recordUnit, evA, evB, endurance = null;
   if (fam === "impossible") {
     vm = sfR(vc * pick([1.00, 1.10, 1.25]), 3);
     vg = sfR(vc - vm, 4);
@@ -148,7 +212,8 @@ E("u1-53-l3-medium-verdict", 1, ["PH11.5.3"], 3, "gen", function () {
     claimTxt = "A trip plan states that the " + craft + " will reach its destination in " + F3(claimT) + " s.";
     verdict = "impossible";
     recordVal = null; recordUnit = "";
-    evidence = "The " + craft + "'s speed relative to the " + (drone ? "air" : "water") + " is " + F3(vc) + " m/s [W], and the " + medium + " carries it at " + F3(vm) + " m/s [E], so its ground velocity is " + F3(vg) + " m/s, that is " + F3(Math.abs(vg)) + " m/s " + (vg < 0 ? "[E], away from the destination" : "(zero: it makes no progress westward)") + ". With no westward ground velocity there is no trip to time: dividing the distance by a zero or negative ground speed returns a meaningless or negative time, not a trip time.";
+    evA = "The " + craft + "'s speed relative to the " + (drone ? "air" : "water") + " is " + F3(vc) + " m/s [W], and the " + medium + " carries it at " + F3(vm) + " m/s [E], so its ground velocity is " + F3(vg) + " m/s, that is " + F3(Math.abs(vg)) + " m/s " + (vg < 0 ? "[E], away from the destination" : "(zero: it makes no progress westward)") + ".";
+    evB = "With no westward ground velocity there is no trip to time: dividing the distance by a zero or negative ground speed returns a meaningless or negative time, not a trip time. The claim is false: the trip cannot happen, so record impossible.";
   } else if (fam === "roundtrip") {
     vm = sfR(vc * pick([0.300, 0.400, 0.500, 0.600]), 3);
     var tOut = sfR(d / (vc - vm), 4), tBack = sfR(d / (vc + vm), 4), tRT = sfR(tOut + tBack, 3), tStill = sfR(2 * d / vc, 3);
@@ -160,7 +225,8 @@ E("u1-53-l3-medium-verdict", 1, ["PH11.5.3"], 3, "gen", function () {
     var claimTimeRT = claimStill ? tStill : tRT;
     claimTxt = "A trip plan states that the round trip to " + dest + " and back takes " + F3(claimTimeRT) + " s.";
     verdict = claimStill ? "false" : "true"; recordVal = tRT; recordUnit = "s";
-    evidence = "Outbound ground speed is " + F3(vc) + " - " + F3(vm) + " = " + F3(sfR(vc - vm, 4)) + " m/s, so the outbound leg takes " + F3(tOut) + " s. The return ground speed is " + F3(vc) + " + " + F3(vm) + " = " + F3(sfR(vc + vm, 4)) + " m/s, so the return takes " + F3(tBack) + " s. The round trip takes " + F3(tRT) + " s. The plan states " + F3(claimTimeRT) + " s, which is " + (claimStill ? "the still-" + (drone ? "air" : "water") + " time: the slow leg costs more time than the fast leg returns, so the stated time is too short and the claim is false" : "that true round-trip time, so the claim is true") + ".";
+    evA = "Outbound ground speed is " + F3(vc) + " - " + F3(vm) + " = " + F3(sfR(vc - vm, 4)) + " m/s, so the outbound leg takes " + F3(tOut) + " s. The return ground speed is " + F3(vc) + " + " + F3(vm) + " = " + F3(sfR(vc + vm, 4)) + " m/s, so the return takes " + F3(tBack) + " s. The round trip takes " + F3(tRT) + " s.";
+    evB = "The plan states " + F3(claimTimeRT) + " s, which is " + (claimStill ? "the still-" + (drone ? "air" : "water") + " time: the slow leg costs more time than the fast leg returns, so the stated time is too short and the claim is false" : "that true round-trip time, so the claim is true") + ".";
   } else if (fam === "endurance") {
     vm = sfR(vc * pick([0.300, 0.400, 0.500, 0.600, 0.700]), 3);
     vg = sfR(vc - vm, 4);
@@ -170,7 +236,8 @@ E("u1-53-l3-medium-verdict", 1, ["PH11.5.3"], 3, "gen", function () {
     var tTrue = sfR(tt, 3);
     claimTxt = "The " + craft + "'s " + (drone ? "battery" : "fuel") + " lasts " + F3(endurance) + " s. A trip plan claims the " + craft + " reaches " + dest + " before the " + (drone ? "battery" : "fuel") + " runs out.";
     verdict = within ? "true" : "false"; recordVal = tTrue; recordUnit = "s";
-    evidence = "The ground velocity is " + F3(vc) + " - " + F3(vm) + " = " + F3(vg) + " m/s [W], so the trip is possible and takes " + F3(sfR(d, 4)) + " / " + F3(vg) + " = " + F3(tTrue) + " s. That time is " + (within ? "within" : "longer than") + " the endurance of " + F3(endurance) + " s, so the claim is " + verdict + ": the ground-velocity check passes, and the endurance check is the one that decides it.";
+    evA = "The ground velocity is " + F3(vc) + " - " + F3(vm) + " = " + F3(vg) + " m/s [W], so the trip is possible and takes " + F3(sfR(d, 4)) + " / " + F3(vg) + " = " + F3(tTrue) + " s.";
+    evB = "That time is " + (within ? "within" : "longer than") + " the endurance of " + F3(endurance) + " s, so the claim is " + verdict + ": the ground-velocity check passes, and the endurance check is the one that decides it.";
   } else {
     vm = sfR(vc * pick([0.300, 0.400, 0.500, 0.600, 0.700, 0.800]), 3);
     vg = sfR(vc - vm, 4);
@@ -179,10 +246,16 @@ E("u1-53-l3-medium-verdict", 1, ["PH11.5.3"], 3, "gen", function () {
     var claimTime = wrongRoute ? sfR(d / vc, 3) : tT;
     claimTxt = "A trip plan states that the " + craft + " will take " + F3(claimTime) + " s to reach its destination.";
     verdict = wrongRoute ? "false" : "true"; recordVal = tT; recordUnit = "s";
-    evidence = "The ground velocity is " + F3(vc) + " - " + F3(vm) + " = " + F3(vg) + " m/s [W], so the trip takes " + F3(sfR(d, 4)) + " / " + F3(vg) + " = " + F3(tT) + " s. The claim " + (wrongRoute ? "used the still-" + (drone ? "air" : "water") + " speed and is false" : "matches that time and is true") + ".";
+    evA = "The ground velocity is " + F3(vc) + " - " + F3(vm) + " = " + F3(vg) + " m/s [W], so the trip takes " + F3(sfR(d, 4)) + " / " + F3(vg) + " = " + F3(tT) + " s.";
+    evB = "The claim " + (wrongRoute ? "used the still-" + (drone ? "air" : "water") + " speed and is false" : "matches that time and is true") + ".";
   }
-  var prompt = "A " + craft + " travels toward " + dest + ". Its speed relative to the " + (drone ? "air" : "water") + " is " + F3(vc) + " m/s. There is " + mediumDir + " at " + F3(vm) + " m/s. The distance to travel west is " + gR(d) + " m. " + claimTxt + "\n(a) Give the deciding evidence: the ground velocity with its direction in brackets (or state that it is zero, if it is zero), and the trip time it produces where a trip is possible. (1)\n(b) State your verdict on the claim, drawn from that evidence." + (fam === "impossible" ? " If the trip cannot happen, record the word impossible in the answer box; otherwise record the true trip time in seconds." : " Record the true " + (fam === "roundtrip" ? "round trip" : "trip") + " time in the answer box, in seconds.") + " (1)\nYour reasoning is marked from your written work.";
-  var sol = "Marking points (2): 1 mark for the deciding evidence (the ground velocity stated with its bracket direction, or stated plainly as zero where it is zero, and the trip time or endurance comparison it produces; a negative or infinite value reported as a trip time earns nothing, and a verdict of impossible earns this mark only with the ground velocity stated with its direction or stated as zero); 1 mark for the verdict drawn from that evidence.\n" + evidence;
+  var askA, askB;
+  if (fam === "impossible") { askA = "Find the ground velocity, with its bracket direction, or state that it is zero."; askB = "Is the claim correct? If the trip cannot happen, record the word impossible in the answer box; otherwise record the true trip time in seconds."; }
+  else if (fam === "roundtrip") { askA = "Find the time for each leg of the round trip, and the total time."; askB = "Is the claim correct? Record the true round-trip time in the answer box, in seconds."; }
+  else if (fam === "endurance") { askA = "Find the ground velocity, with its bracket direction, and the time the trip takes."; askB = "Is the claim correct? Record the true trip time in the answer box, in seconds."; }
+  else { askA = "Find the ground velocity, with its bracket direction, and the time the trip actually takes."; askB = "Is the claim correct? Record the true trip time in the answer box, in seconds."; }
+  var prompt = "A " + craft + " travels toward " + dest + ". Its speed relative to the " + (drone ? "air" : "water") + " is " + F3(vc) + " m/s. There is " + mediumDir + " at " + F3(vm) + " m/s. The distance to travel west is " + gR(d) + " m. " + claimTxt + "\n(a) " + askA + " (1)\n(b) " + askB + " (1)\nYour reasoning is marked from your written work.";
+  var sol = "Marking points (2). (a) 1 mark for the working the part asks for: the ground velocity with its bracket direction (or stated plainly as zero where it is zero) and the time, leg times, or comparison it leads to; a negative or infinite value reported as a trip time earns nothing, and an answer of impossible earns the mark only with the ground velocity stated with its direction or stated as zero. (b) 1 mark for the correct answer to whether the claim is correct, following from that working; a verdict with no working earns nothing.\n(a) " + evA + "\n(b) " + evB;
   var keys = fam === "impossible" ? ["impossible", "the trip is impossible", "it cannot get there"] : l3keys(F3(recordVal) + " s", [String(recordVal), F3(recordVal)]);
   var q = textq(prompt, keys, sol, { fam: fam, vc: vc, vm: vm, d: d, vg: (fam === "oneway" || fam === "endurance") ? vg : null, verdict: verdict, recordVal: recordVal, endurance: endurance, claimStill: fam === "roundtrip" ? claimStill : null });
   return q;
@@ -194,7 +267,21 @@ E("u1-53-l3-medium-verdict", 1, ["PH11.5.3"], 3, "gen", function () {
    distance structures are dealt in one entry, so which constraint
    applies (the 2v1 boundary, the time budget, or only the cap) is itself
    the judgement. The cap is a printed given on every deal, and decisive
-   cap deals are dealt close to the cap. */
+   cap deals are dealt close to the cap.
+   Reviewer round 1 (Dec 12, 2026): NOT approved; the reviewer asked
+   how a mover could ever achieve an average above its stated top
+   speed. Investigation (60,000 deals) found the fault class and its
+   root: the gate 2 fitV2 re-derivation changed V AFTER the stem
+   string was built, so on about a fifth of deals the key and solution
+   judged a different target average than the stem stated, and cap
+   was never guarded against V, so cap and impossible deals could
+   print a target average above the printed top speed (up to two
+   thirds of unequal impossible deals). No achievable deal ever keyed
+   a target above the top speed. Fix: the stem is now built LAST,
+   from the final V, v2 and cap; the target average is guarded below
+   the printed top speed on every deal; an impossible target at or
+   above the context's realistic top speed is rebuilt as a cap case.
+   The sweep asserts both the printed-target match and V < cap. */
 // LEVELBASIS: u1-52-l3-avg-feasibility=constraint test under PH11.5.2: solving for the required second-stage speed is a taught routine that returns a number in every case including the impossible one; the item is judging that number's existence and achievability across mixed stage structures
 E("u1-52-l3-avg-feasibility", 1, ["PH11.5.2"], 3, "gen", function () {
   var structure = pick(["eqdist", "eqtime", "unequal"]);
@@ -218,12 +305,10 @@ E("u1-52-l3-avg-feasibility", 1, ["PH11.5.2"], 3, "gen", function () {
     /* Gate 2: equal-distance targets held to at most 1.5 v1, so the
        required second stage is at most 3 v1. */
     else { V = sfR(v1 * pick([1.20, 1.35, 1.50]), 3); v2 = sfR(V * v1 / (2 * v1 - V), 3); }
-    stem = ctx + " covers the first half of a " + gR(2 * L) + " m course at " + F3(v1) + " m/s and wants to average " + F3(V) + " m/s over the whole course. The two halves are equal in distance.";
     extra = { L: L };
   } else if (structure === "eqtime") {
     var T = pick([200, 300, 400, 500, 600]);
     V = sfR(v1 * pick([1.20, 1.40, 1.60, 1.80]), 3); v2 = sfR(2 * V - v1, 3);
-    stem = ctx + " " + verb + " for " + gR(T) + " s at " + F3(v1) + " m/s and then " + verb + " for another " + gR(T) + " s, wanting to average " + F3(V) + " m/s over the whole " + (kayak ? "course" : "ride") + ". The two stages are equal in time.";
     extra = { T: T };
   } else {
     var D = pick([4000, 5000, 6000, 8000]), d1 = pick([2000, 2500, 3000]);
@@ -241,7 +326,6 @@ E("u1-52-l3-avg-feasibility", 1, ["PH11.5.2"], 3, "gen", function () {
       if (budget < t1 * 1.18) { V = sfR(D / (t1 * 1.30), 3); budget = D / V; }
       v2 = sfR((D - d1) / (budget - t1), 3);
     }
-    stem = ctx + " covers the first " + gR(d1) + " m of a " + gR(D) + " m course at " + F3(v1) + " m/s and wants to average " + F3(V) + " m/s over the whole course.";
     extra = { D: D, d1: d1, t1: sfR(t1, 4), budget: sfR(budget, 4) };
   }
   if (kase !== "impossible") {
@@ -262,6 +346,56 @@ E("u1-52-l3-avg-feasibility", 1, ["PH11.5.2"], 3, "gen", function () {
     else cap = sfR(Math.min(v2 * pick([1.12, 1.28, 1.48, 1.72]), capMax), 3);
     if (Math.abs(v2 - cap) / cap < 0.06) cap = sfR(Math.min(v2 * (kase === "cap" ? 0.850 : 1.20), capMax), 3);
   } else cap = sfR(Math.min(v1 * pick([2.50, 3.00, 3.50]), capMax), 3);
+  /* Round 1 guards, then the stem is built LAST, from the final
+     values (see the header note): every adjustment to V, v2 and cap
+     happens above this line, so the printed target is the judged
+     target by construction, and the target average sits below the
+     printed top speed on every deal. refitV2 is the gate 2 fit
+     derivation, available here for deals converted below. */
+  function refitV2(v2t) {
+    if (structure === "eqdist") { V = sfR(2 * v1 * v2t / (v1 + v2t), 3); v2 = sfR(V * v1 / (2 * v1 - V), 3); }
+    else if (structure === "eqtime") { V = sfR((v1 + v2t) / 2, 3); v2 = sfR(2 * V - v1, 3); }
+    else { var tt1 = extra.d1 / v1, bb = tt1 + (extra.D - extra.d1) / v2t; V = sfR(extra.D / bb, 3); var bb2 = extra.D / V; v2 = sfR((extra.D - extra.d1) / (bb2 - tt1), 3); extra.budget = sfR(bb2, 4); }
+  }
+  if (kase === "impossible" && V >= capMax * 0.92) {
+    /* An impossible target at or above the context's realistic top
+       speed can never carry a printed top speed above the target, so
+       the deal is rebuilt as a cap case with a lower target: the
+       required stage speed above the top speed becomes the deciding
+       boundary instead of the 2v1 or time-budget boundary. */
+    if (structure === "eqdist") { V = sfR(v1 * pick([1.20, 1.35, 1.50]), 3); v2 = sfR(V * v1 / (2 * v1 - V), 3); }
+    else { var bt2, vv = 0; do { V = sfR(v1 * pick([1.15, 1.25, 1.35, 1.45]), 3); bt2 = extra.D / V; vv++; } while (bt2 < extra.t1 * 1.18 && vv < 60); if (bt2 < extra.t1 * 1.18) { V = sfR(extra.D / (extra.t1 * 1.30), 3); bt2 = extra.D / V; } v2 = sfR((extra.D - extra.d1) / (bt2 - extra.t1), 3); extra.budget = sfR(bt2, 4); }
+    kase = "cap";
+    if (v2 > capMax * 1.60) refitV2(sfR(capMax * rf(1.15, 1.50), 3));
+    cap = sfR(Math.min(v2 * pick([0.780, 0.820, 0.860, 0.900]), capMax), 3);
+  }
+  if (cap <= V) {
+    if (kase === "cap") {
+      if (V >= capMax) {
+        /* Refit with a required stage speed ABOVE the realistic top
+           speed (the cap case's own shape), bounded so the
+           re-derived target still lands below capMax; a sub-capMax
+           refit would leave v2 barely above V, a knife-edge deal. */
+        var v2t = structure === "eqtime" ? sfR(Math.min(capMax * rf(1.15, 1.45), 1.90 * capMax - v1 - 0.20), 3) : sfR(capMax * rf(1.15, 1.50), 3);
+        if (v2t <= capMax * 1.05) v2t = sfR(capMax * 0.80, 3);
+        refitV2(v2t);
+        if (V >= capMax * 0.95) refitV2(sfR(capMax * 0.80, 3));
+      }
+      /* Where the required speed sits barely above the target, no
+         printed top speed can be both above the target and clearly
+         below the required speed; widen the gap by refitting first. */
+      if (v2 < V * 1.07) refitV2(sfR(V * rf(1.30, 1.50), 3));
+      cap = sfR(Math.min(V + (v2 - V) * rf(0.25, 0.45), v2 / 1.06, capMax), 3);
+      if (cap <= V) cap = sfR((V + Math.min(v2, capMax)) / 2, 3);
+    } else if (kase === "impossible") {
+      cap = sfR(Math.min(V * rf(1.10, 1.30), capMax), 3);
+    } else {
+      cap = sfR(Math.min(Math.max(v2 * 1.05, V * rf(1.05, 1.20)), capMax), 3);
+    }
+  }
+  if (structure === "eqdist") stem = ctx + " covers the first half of a " + gR(2 * extra.L) + " m course at " + F3(v1) + " m/s and wants to average " + F3(V) + " m/s over the whole course. The two halves are equal in distance.";
+  else if (structure === "eqtime") stem = ctx + " " + verb + " for " + gR(extra.T) + " s at " + F3(v1) + " m/s and then " + verb + " for another " + gR(extra.T) + " s, wanting to average " + F3(V) + " m/s over the whole " + (kayak ? "course" : "ride") + ". The two stages are equal in time.";
+  else stem = ctx + " covers the first " + gR(extra.d1) + " m of a " + gR(extra.D) + " m course at " + F3(v1) + " m/s and wants to average " + F3(V) + " m/s over the whole course.";
   stem += " The " + veh + "'s top speed is " + F3(cap) + " m/s.";
   var prompt = stem + "\n(a) Find the speed the second stage requires, or show that no second-stage speed can achieve the target average. (1)\n(b) State whether that speed is achievable for this " + veh + ", using the printed top speed." + (kase === "impossible" ? " If no speed can achieve the target, record the word impossible in the answer box; otherwise record the required speed in m/s." : " Record the required second-stage speed in the answer box, in m/s.") + " (1)\nYour reasoning is marked from your written work.";
   var ev;
@@ -423,8 +557,8 @@ E("u2-62-l3-friction-verdict", 2, ["PH11.6.2", "PH11.6.1"], 3, "gen", function (
   else if (fam === "sliding-same") stem = "A crate of mass " + F3(m) + " kg is already sliding east across a horizontal surface. The coefficients of friction are " + F3(mus) + " (static) and " + F3(muk) + " (kinetic). A push of " + F3(F) + " N acts east, in the direction of the motion. A student claims that " + claimTxt + ".";
   else stem = "A crate of mass " + F3(m) + " kg is sliding east across a horizontal surface. The coefficients of friction are " + F3(mus) + " (static) and " + F3(muk) + " (kinetic). A constant push of " + F3(F) + " N acts west, against the motion, and keeps acting after the crate stops. A student claims that " + claimTxt + ".";
   var ask;
-  if (fam === "sliding-against") ask = "\n(a) State whether the claim is correct. (1)\n(b) Give the deciding evidence at the moment the crate stops: the push compared with the maximum static friction, with values. (1)\n(c) State the crate's acceleration after it stops, and record it in the answer box in m/s^2 (0 if it stays stopped). Take the direction of the push (west) as positive. (1)\nYour reasoning is marked from your written work.";
-  else ask = "\n(a) State whether the claim is correct. (1)\n(b) Give the deciding evidence: the friction threshold or the net force, correctly calculated for this geometry, with values. (1)\n(c) State the crate's correct motion, and record its acceleration in the answer box in m/s^2 (0 if it does not move). (1)\nYour reasoning is marked from your written work.";
+  if (fam === "sliding-against") ask = "\n(a) State whether the claim is correct. (1)\n(b) At the moment the crate stops, calculate the maximum static friction and compare it with the push. (1)\n(c) State the crate's acceleration after it stops, and record it in the answer box in m/s^2 (0 if it stays stopped). Take the direction of the push (west) as positive. (1)\nYour reasoning is marked from your written work.";
+  else ask = "\n(a) State whether the claim is correct. (1)\n(b) Calculate the friction values for this crate, working out the normal force for this geometry: the maximum static friction, and the net force if the crate slides. (1)\n(c) State the crate's correct motion, and record its acceleration in the answer box in m/s^2 (0 if it does not move). (1)\nYour reasoning is marked from your written work.";
   var sol = "Marking points (3): 1 mark for the verdict on the claim; 1 mark for the deciding evidence (the maximum static friction, or the net force, correctly computed for the dealt geometry, including the normal force where the angle changes it); 1 mark for the correct motion statement (at rest, or the acceleration's value and direction, or for the sliding-against deals the stay or move-back outcome with its reason). A verdict with no deciding value earns the verdict mark only.\nThe claim is " + (claimTrue ? "correct" : "not correct") + ". " + evidence + " " + motionTxt + (claimTrue ? "" : " Where the claim went wrong: " + route + ".");
   var keyMain = correctA === 0 ? "0 m/s^2" : F3(correctA) + " m/s^2";
   var q = textq(stem + ask, l3keys(keyMain, correctA === 0 ? ["0"] : [String(correctA), F3(correctA)]), sol, { fam: fam, m: m, mus: mus, muk: muk, F: F, theta: (fam === "angled-pull" || fam === "angled-push") ? theta : 0, N: N, fsmax: fsmax, fk: fk, Fx: Fx, regime: regime, claimTrue: claimTrue, correctA: correctA, inBand: (fam === "angled-pull" || fam === "angled-push") ? ((fam === "angled-pull") ? (Fx > fsmax && Fx < sfR(mus * mg, 4)) : (Fx < fsmax && Fx > sfR(mus * mg, 4))) : null });
@@ -434,11 +568,13 @@ E("u2-62-l3-friction-verdict", 2, ["PH11.6.2", "PH11.6.1"], 3, "gen", function (
 
 /* ================= D2: u2-61-l3-solution-check =================
    Find the step that breaks it. A short worked solution to a dealt
-   problem; exactly one step is flawed, or, on about one deal in four,
-   the solution is fully correct and the task is the confirming check
-   (gate 1 change 1, with Duet's round 2 rubric line: a confirming check
-   is an independent solution reaching the same result, or a named check
-   aimed at the step most at risk; a bare "no error" earns nothing).
+   problem; exactly one step is flawed on every deal. (As first built,
+   about one deal in four was fully correct and the task was the
+   confirming check, gate 1 change 1 with Duet's round 2 rubric line.
+   Reviewer round 1, Dec 12, 2026, overturned that feature: with no
+   error to find, the student never gets to demonstrate the skill.
+   The confirming-check rubric line stays in the code as a fallback
+   only; no correct deal is dealt.)
    Flaw families (at least eight across the scenarios): normal force as
    the full weight under an angled pull or push (the guide's named
    misconception, one family among several, and the angled-pull scenario
@@ -447,10 +583,10 @@ E("u2-62-l3-friction-verdict", 2, ["PH11.6.2", "PH11.6.1"], 3, "gen", function (
    weight sign reversed, both masses treated as hanging, tension taken
    as the hanging weight, static coefficient used for a sliding crate.
    All steps after the flaw are arithmetically consistent with it. */
-// LEVELBASIS: u2-61-l3-solution-check=judgement and path tests on PH11.6.2: correction of reasoning where the flaw's scenario, type and position are all dealt, and a minority of deals are fully correct, so no routine or "there is always an error" strategy locates it
+// LEVELBASIS: u2-61-l3-solution-check=judgement and path tests on PH11.6.2: correction of reasoning where the flaw's scenario, type and position are all dealt, so no routine locates it; every deal carries exactly one flaw (reviewer round 1 removed the correct-solution deals, because a deal with no error gives the student no skill to demonstrate)
 E("u2-61-l3-solution-check", 2, ["PH11.6.2", "PH11.6.1"], 3, "gen", function () {
   var scenario = pick(["S1", "S1", "S2", "S2", "S2", "S3", "S3", "S3", "S4", "S4"]);
-  var correctDeal = Math.random() < 0.25;
+  var correctDeal = false; /* reviewer round 1: every deal plants a flaw */
   var lines = [], flaw = "none", flawLine = 0, correctAns, flawedAns, unit, problem, params = {}, flawWhy = "", flawStepTxt = "", correctStepTxt = "";
   if (scenario === "S1" || scenario === "S4") {
     var pull = scenario === "S1";
@@ -543,14 +679,23 @@ E("u2-61-l3-solution-check", 2, ["PH11.6.2", "PH11.6.1"], 3, "gen", function () 
    limit decides varies by deal. The key never uses energy language; the
    rubric accepts the collapsed route F = m(vi^2 - vf^2)/(2d) where a
    student derives it from Unit 1 kinematics. Margins are kept larger
-   than the rounding of the 3-figure givens. */
-// LEVELBASIS: u2-63-l3-impulse-verdict=path test on PH11.6.3: no single taught routine is the item; the stopping time must be assembled from the distance and the speeds (Unit 1) before the impulse gives the average net force (Unit 2), and the verdict is a judgement against a dealt limit
+   than the rounding of the 3-figure givens.
+   Reviewer round 1 (Dec 12, 2026): NOT approved; the item did not ask
+   enough, and 1 mark each for the calculation and the claim felt
+   stingy. A third part now inverts the limit: on full-stop and
+   partial-stop deals the student finds the greatest entry speed at
+   which the average net force would just reach the limit; on
+   minimum-length deals, the greatest mass the available length could
+   handle at the limit force. Marks are 3, one per genuine step:
+   assembled evidence, verdict, inverted limit. The answer box now
+   records the inverted limit value. */
+// LEVELBASIS: u2-63-l3-impulse-verdict=path test on PH11.6.3: no single taught routine is the item; the stopping time must be assembled from the distance and the speeds (Unit 1) before the impulse gives the average net force (Unit 2), the verdict is a judgement against a dealt limit, and the limit must then be inverted (the threshold entry speed, or the greatest mass the available length can handle at the same limit)
 E("u2-63-l3-impulse-verdict", 2, ["PH11.6.3"], 3, "gen", function () {
   var fam = pick(["full-stop", "full-stop", "partial-stop", "min-length"]);
   var truck = Math.random() < 0.35;
   var m = truck ? pick([8000, 10000, 12000, 15000]) : pick([800, 1000, 1200, 1400, 1600]);
   var vi = truck ? pick([20.0, 25.0, 30.0]) : pick([10.0, 12.0, 15.0, 18.0, 20.0, 25.0]);
-  var vf = 0, F, t, d, Fmax, verdict, evidence, stem, recordVal, recordUnit, L = null, dmin = null;
+  var vf = 0, F, t, d, Fmax, verdict, evidence, stem, recordVal, recordUnit, L = null, dmin = null, limitVal = null, limitEv = "";
   function pickD(Ftarget) { var dd = m * (vi * vi - vf * vf) / (2 * Ftarget); return sfR(dd, 3); }
   if (fam === "full-stop") {
     /* Gate 2 realism fix (Duet): the compression is dealt first, at
@@ -565,6 +710,8 @@ E("u2-63-l3-impulse-verdict", 2, ["PH11.6.3"], 3, "gen", function () {
     verdict = F <= Fmax ? "true (the cushion is safe for this event)" : "false (the cushion is not safe for this event)";
     stem = "A " + (truck ? "truck" : "car") + " of mass " + gR(m) + " kg travelling at " + F3(vi) + " m/s is stopped by a crash cushion that compresses by " + F3(d) + " m while bringing it to rest. Assume the " + (truck ? "truck" : "car") + " slows uniformly while in contact with the cushion. A safety claim states that the cushion is safe for this event because the average net force on the " + (truck ? "truck" : "car") + " stays below " + F3(Fmax) + " N.";
     evidence = "The stopping time is not given; under uniform slowing it comes from the distance and the speeds: t = 2d / (vi + vf) = 2 x " + F3(d) + " / " + F3(vi) + " = " + F3(t) + " s. The impulse is the change in momentum, " + gR(m) + " x " + F3(vi) + " = " + F3(sfR(m * vi, 4)) + " kg m/s, so the average net force is " + F3(sfR(m * vi, 4)) + " / " + F3(t) + " = " + F3(F) + " N. That is " + (F <= Fmax ? "below" : "above") + " the limit of " + F3(Fmax) + " N.";
+    limitVal = sfR(Math.sqrt(2 * d * Fmax / m), 3);
+    limitEv = " At the limit force over the same compression, the greatest entry speed is sqrt(2 x " + F3(d) + " x " + F3(Fmax) + " / " + gR(m) + ") = " + F3(limitVal) + " m/s.";
     recordVal = F; recordUnit = "N";
   } else if (fam === "partial-stop") {
     vf = sfR(vi * pick([0.300, 0.400, 0.500]), 3);
@@ -576,6 +723,8 @@ E("u2-63-l3-impulse-verdict", 2, ["PH11.6.3"], 3, "gen", function () {
     verdict = F <= Fmax ? "true (the zone keeps the average net force within the limit)" : "false (the zone does not keep the average net force within the limit)";
     stem = "A " + (truck ? "truck" : "car") + " of mass " + gR(m) + " kg enters a horizontal braking zone (an arrester bed) of length " + F3(d) + " m at " + F3(vi) + " m/s and leaves it still moving at " + F3(vf) + " m/s. Assume the " + (truck ? "truck" : "car") + " slows uniformly through the zone. A safety claim states that the zone is adequate because the average net force on the " + (truck ? "truck" : "car") + " stays below " + F3(Fmax) + " N.";
     evidence = "The time in the zone is not given; under uniform slowing it comes from the length and the speeds: t = 2d / (vi + vf) = 2 x " + F3(d) + " / (" + F3(vi) + " + " + F3(vf) + ") = " + F3(t) + " s. The change in momentum is " + gR(m) + " x (" + F3(vi) + " - " + F3(vf) + ") = " + F3(sfR(m * (vi - vf), 4)) + " kg m/s, so the average net force is " + F3(sfR(m * (vi - vf), 4)) + " / " + F3(t) + " = " + F3(F) + " N. That is " + (F <= Fmax ? "below" : "above") + " the limit of " + F3(Fmax) + " N.";
+    limitVal = sfR(Math.sqrt(vf * vf + 2 * d * Fmax / m), 3);
+    limitEv = " At the limit force over the same zone, the greatest entry speed is sqrt(" + F3(vf * vf) + " + 2 x " + F3(d) + " x " + F3(Fmax) + " / " + gR(m) + ") = " + F3(limitVal) + " m/s, still leaving at " + F3(vf) + " m/s.";
     recordVal = F; recordUnit = "N";
   } else {
     vf = Math.random() < 0.4 ? sfR(vi * pick([0.300, 0.400]), 3) : 0;
@@ -587,11 +736,16 @@ E("u2-63-l3-impulse-verdict", 2, ["PH11.6.3"], 3, "gen", function () {
     verdict = dmin <= L ? "true (the available length is enough)" : "false (the available length is not enough)";
     stem = "A " + (truck ? "truck" : "car") + " of mass " + gR(m) + " kg enters a horizontal braking zone at " + F3(vi) + " m/s" + (vf > 0 ? " and must leave it at no more than " + F3(vf) + " m/s" : " and must be brought to rest") + ". The zone is " + F3(L) + " m long. Assume the " + (truck ? "truck" : "car") + " slows uniformly through the zone. The average net force on the " + (truck ? "truck" : "car") + " must not exceed " + F3(Fmax) + " N. A safety claim states that the available length is enough.";
     evidence = "Work from the limit: with the average net force at its limit, the impulse relation with the stopping time assembled from the distance and the speeds gives the shortest length that can do the job: d = m(vi^2 - vf^2) / (2 F) using the speeds and the limit force = " + gR(m) + " x (" + F3(vi * vi) + " - " + F3(vf * vf) + ") / (2 x " + F3(Fmax) + ") = " + F3(dmin) + " m. The available length is " + F3(L) + " m, which is " + (dmin <= L ? "at least" : "less than") + " the minimum required.";
+    limitVal = sfR(2 * Fmax * L / (vi * vi - vf * vf), 3);
+    limitEv = " The greatest mass the available " + F3(L) + " m could slow as required at the limit force is 2 x " + F3(Fmax) + " x " + F3(L) + " / (" + F3(vi * vi) + " - " + F3(vf * vf) + ") = " + F3(limitVal) + " kg.";
     recordVal = dmin; recordUnit = "m";
   }
-  var prompt = stem + "\n(a) Give the assembled evidence: " + (fam === "min-length" ? "the minimum length the limit force requires, found from the speeds, the mass and the limit" : "the stopping time, assembled from the distance and the speeds, and the average net force it gives") + ". (1)\n(b) State your verdict on the safety claim, drawn from that evidence. Record " + (fam === "min-length" ? "the minimum required length" : "the average net force") + " in the answer box, in " + (fam === "min-length" ? "m" : "N") + ". (1)\nYour reasoning is marked from your written work.";
-  var sol = "Marking points (2): 1 mark for the assembled evidence (the stopping time found from the distance and the speeds under the stated uniform slowing, and the average net force from it; or, on minimum-length deals, the minimum length found from the mass, the speeds and the limit force; the same force reached by any correct route through those quantities earns the mark, but the key uses no energy language and none is needed); 1 mark for the verdict drawn from the comparison with the dealt limit.\n" + evidence + " The claim is " + verdict + ".";
-  var q = textq(prompt, l3keys(F3(recordVal) + " " + recordUnit, [String(recordVal), F3(recordVal)]), sol, { fam: fam, m: m, vi: vi, vf: vf, d: d, t: (fam === "min-length" ? null : t), F: (fam === "min-length" ? null : F), Fmax: Fmax, L: L, dmin: dmin, verdict: verdict });
+  recordVal = limitVal; recordUnit = fam === "min-length" ? "kg" : "m/s";
+  var prompt = stem + (fam === "min-length"
+    ? "\n(a) Calculate the minimum length the limit force requires. (1)\n(b) Is the claim correct, that the available length is enough? (1)\n(c) Calculate the greatest mass that the available length could slow as required without the average net force exceeding the limit. Record that mass in the answer box, in kg. (1)\nYour reasoning is marked from your written work."
+    : "\n(a) Calculate the stopping time from the distance and the speeds, and use it to find the average net force on the " + (truck ? "truck" : "car") + ". (1)\n(b) Is the safety claim correct? (1)\n(c) Calculate the greatest entry speed at which the average net force would just reach the limit of " + F3(Fmax) + " N, for the same mass and the same stopping distance" + (fam === "partial-stop" ? ", still leaving at the same exit speed" : "") + ". Record that speed in the answer box, in m/s. (1)\nYour reasoning is marked from your written work.");
+  var sol = "Marking points (3): 1 mark for the assembled evidence (the stopping time found from the distance and the speeds under the stated uniform slowing, and the average net force from it; or, on minimum-length deals, the minimum length found from the mass, the speeds and the limit force; the same force reached by any correct route through those quantities earns the mark, but the key uses no energy language and none is needed); 1 mark for the verdict drawn from the comparison with the dealt limit; 1 mark for the inverted limit (the greatest entry speed at which the average net force just reaches the limit, from the same relations solved for the entry speed; or, on minimum-length deals, the greatest mass the available length can handle at the limit force).\n" + evidence + " The claim is " + verdict + "." + limitEv;
+  var q = textq(prompt, l3keys(F3(recordVal) + " " + recordUnit, [String(recordVal), F3(recordVal)]), sol, { fam: fam, m: m, vi: vi, vf: vf, d: d, t: (fam === "min-length" ? null : t), F: (fam === "min-length" ? null : F), Fmax: Fmax, L: L, dmin: dmin, verdict: verdict, limitVal: limitVal, recordVal: recordVal, recordUnit: recordUnit });
   return q;
 });
 
@@ -609,7 +763,13 @@ E("u2-63-l3-impulse-verdict", 2, ["PH11.6.3"], 3, "gen", function () {
    On momentum-violation deals, the generator deals only claims whose
    corrected outcome (the claim's value for one object kept, the other
    corrected by conservation) itself passes ordering and the silent
-   energy check. */
+   energy check.
+   Reviewer round 1 (Dec 12, 2026): NOT approved; the worked answer
+   must show all the calculations, not just state that the after total
+   equals the before. Every deal type's evidence now writes out both
+   totals in full (mass x velocity for each cart, before and after).
+   Prompt part (a) also rewritten under the round 1 stem calibration:
+   it asks for the two totals and the judgement directly. */
 // LEVELBASIS: u2-65-l3-momentum-verdict=constraint test on PH11.6.5: conservation is one feasibility condition and the ordering of the final velocities is a second, and which condition convicts a claim varies by deal; the momentum routine alone clears the pass-through claims, so running the taught routine reaches the wrong verdict on exactly those deals
 E("u2-65-l3-momentum-verdict", 2, ["PH11.6.5"], 3, "gen", function () {
   var famC = pick(["rest", "chase", "chase", "toward"]);
@@ -687,7 +847,7 @@ E("u2-65-l3-momentum-verdict", 2, ["PH11.6.5"], 3, "gen", function () {
   var verdict, evidence, recordVal, recordWhat;
   if (kind === "true") {
     verdict = "possible";
-    evidence = "Total momentum before is " + F3(mA) + " x " + F3(uA) + " + " + F3(mB) + " x " + F3(uB) + " = " + F3(p) + " kg m/s. The claim's total after is " + F3(pClaim) + " kg m/s, the same" + (famC === "toward" ? "" : ", and the front cart B ends at " + l3spd(claimVB) + ", no slower than cart A at " + l3spd(claimVA) + ", so the ordering a collision can produce also holds") + ". Both in-scope checks clear the claim.";
+    evidence = "Total momentum before is " + F3(mA) + " x " + F3(uA) + " + " + F3(mB) + " x " + F3(uB) + " = " + F3(p) + " kg m/s. The claim's total after is " + F3(mA) + " x " + F3(claimVA) + " + " + F3(mB) + " x " + F3(claimVB) + " = " + F3(pClaim) + " kg m/s, the same" + (famC === "toward" ? "" : ", and the front cart B ends at " + l3spd(claimVB) + ", no slower than cart A at " + l3spd(claimVA) + ", so the ordering a collision can produce also holds") + ". Both in-scope checks clear the claim.";
     /* Gate 2 optional change (Duet), accepted: on true deals the
        answer box records the total momentum after, not cart B's
        velocity, which the claim itself prints and a student could
@@ -695,16 +855,16 @@ E("u2-65-l3-momentum-verdict", 2, ["PH11.6.5"], 3, "gen", function () {
     recordVal = p; recordWhat = "the total momentum after the collision, in kg m/s (east is positive, so a westward total is recorded as a negative value)";
   } else if (kind === "violation") {
     verdict = "impossible (momentum)";
-    evidence = "Total momentum before is " + F3(p) + " kg m/s. The claim's total after is " + F3(mA) + " x " + F3(claimVA) + " + " + F3(mB) + " x " + F3(claimVB) + " = " + F3(pClaim) + " kg m/s, which does not match. Keeping the claim's value for cart A, conservation requires cart B to end at " + l3spd(correctVB) + ", not " + l3spd(claimVB) + ".";
+    evidence = "Total momentum before is " + F3(mA) + " x " + F3(uA) + " + " + F3(mB) + " x " + F3(uB) + " = " + F3(p) + " kg m/s. The claim's total after is " + F3(mA) + " x " + F3(claimVA) + " + " + F3(mB) + " x " + F3(claimVB) + " = " + F3(pClaim) + " kg m/s, which does not match. Keeping the claim's value for cart A, conservation requires cart B to end at " + l3spd(correctVB) + ", not " + l3spd(claimVB) + ".";
     recordVal = correctVB; recordWhat = "the final velocity conservation requires for cart B, keeping the claim's value for cart A";
   } else {
     verdict = "impossible (pass-through)";
-    evidence = "Total momentum before is " + F3(p) + " kg m/s, and the claim's total after is also " + F3(pClaim) + " kg m/s, so the momentum check alone clears it. But cart A, the rear cart, would end at " + l3spd(claimVA) + " while cart B ahead of it ends at " + l3spd(claimVB) + ": A would have to pass through B, which no collision between the two carts can produce. The greatest final velocity A could have is the shared (stick-together) velocity, " + l3spd(vs) + ", reached when the carts move as one.";
+    evidence = "Total momentum before is " + F3(mA) + " x " + F3(uA) + " + " + F3(mB) + " x " + F3(uB) + " = " + F3(p) + " kg m/s, and the claim's total after is " + F3(mA) + " x " + F3(claimVA) + " + " + F3(mB) + " x " + F3(claimVB) + " = " + F3(pClaim) + " kg m/s, the same, so the momentum check alone clears it. But cart A, the rear cart, would end at " + l3spd(claimVA) + " while cart B ahead of it ends at " + l3spd(claimVB) + ": A would have to pass through B, which no collision between the two carts can produce. The greatest final velocity A could have is the shared (stick-together) velocity, " + l3spd(vs) + ", reached when the carts move as one.";
     recordVal = vs; recordWhat = "the greatest final velocity cart A could have";
   }
   var nameA = "cart A", nameB = "cart B";
   var stem = "Two carts collide on a straight track; take east as positive. Cart A has mass " + F3(mA) + " kg and is moving at " + l3spd(uA) + ". Cart B has mass " + F3(mB) + " kg and is " + (uB === 0 ? "at rest" : "moving at " + l3spd(uB)) + "." + (famC === "toward" ? " The carts are moving toward each other." : famC === "chase" && uB !== 0 ? " Cart A is behind cart B and catching up." : " Cart A is behind cart B.") + " A claimed outcome states that after the collision " + nameA + " moves at " + l3spd(claimVA) + " and " + nameB + " moves at " + l3spd(claimVB) + ".";
-  var prompt = stem + "\n(a) Judge whether the claimed outcome is possible, giving the deciding evidence: the total momentum before and the claim's total after, and, where momentum balances, the ordering of the final velocities. (1)\n(b) Record in the answer box " + recordWhat + (kind === "true" ? "." : ", as a velocity with its bracket direction (for example, 2.50 m/s [E]).") + " (1)\nYour reasoning is marked from your written work.";
+  var prompt = stem + "\n(a) Calculate the total momentum before the collision and the total momentum the claimed outcome would give. Judge from them whether the claimed outcome is possible; where the two totals agree, compare the ordering of the final velocities as well. (1)\n(b) Record in the answer box " + recordWhat + (kind === "true" ? "." : ", as a velocity with its bracket direction (for example, 2.50 m/s [E]).") + " (1)\nYour reasoning is marked from your written work.";
   var sol = "Marking points (2): 1 mark for the deciding evidence (the total momentum before and the claim's implied total after, compared to the precision of the givens: totals that agree at the printed figures count as equal; and, on pass-through deals, the ordering comparison; a verdict supported by only one total earns nothing); 1 mark for the possibility verdict together with the recorded value drawn from it (on true deals this mark requires the confirming computation, not agreement alone).\n" + evidence + " The claimed outcome is " + (kind === "true" ? "possible" : "impossible") + ".";
   var keyMain = kind === "true" ? F3(recordVal) + " kg m/s" : F3(recordVal) + " m/s " + l3dir(recordVal);
   var q = textq(prompt, l3keys(keyMain, [F3(recordVal), String(recordVal)]), sol, { famC: famC, kind: kind, mA: mA, mB: mB, uA: uA, uB: uB, p: p, vs: vs, vAe: vAe, claimVA: claimVA, claimVB: claimVB, correctVB: correctVB, KEi: sfR(KEi, 4), KEc: sfR(KEc, 4), recordVal: recordVal });
