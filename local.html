@@ -10605,7 +10605,7 @@ function startOnline(){
   renderOnline(true);
 }
 function shareCurrentSet(){
-  var boxes=[["shareOut","shareStat","copyCodeBtn","rallyBtn"],["shareOutTop","shareStatTop","copyCodeBtnTop","rallyBtnTop"]];
+  var boxes=[["shareOut","shareStat","copyCodeBtn","rallyBtn","playBtn"],["shareOutTop","shareStatTop","copyCodeBtnTop","rallyBtnTop","playBtnTop"]];
   if(!$("shareOut")&&!$("shareOutTop"))return;
   function eachOut(htmlFor){
     boxes.forEach(function(b){var o=$(b[0]);if(o)o.innerHTML=htmlFor(b);});
@@ -10635,6 +10635,7 @@ function shareCurrentSet(){
     var hasMc=tSetHasMc();
     eachOut(function(b){
       var h='<div class="sharecode"><span>'+L9("Set code","Code de l'ensemble")+'</span> <span style="font-size:1.5rem;font-weight:700;letter-spacing:.1em">'+shown+'</span></div><p>'+L9("Anyone can type this code on the Review Apps home page to open this exact set.","N'importe qui peut taper ce code sur la page d'accueil des Review Apps pour ouvrir exactement cet ensemble.")+'</p><p><button type="button" class="alt" id="'+b[2]+'">'+L9("Copy just the code","Copier seulement le code")+'</button></p>';
+      h+='<p><button type="button" class="alt" id="'+b[4]+'">'+L9("Copy the player link","Copier le lien du lecteur")+'</button> <span class="hint">'+L9("Opens this set in the one-question-at-a-time player, handy for a Brightspace page.","Ouvre cet ensemble dans le lecteur, une question à la fois, pratique pour une page Brightspace.")+'</span></p>';
       if(hasMc){
         h+='<p><button type="button" class="alt" id="'+b[3]+'">'+L9("Play this set in Review Rally","Jouer cet ensemble dans Review Rally")+'</button></p>'
           +tRallyNoteHtml("p");
@@ -10653,6 +10654,15 @@ function shareCurrentSet(){
       var rb=$(b[3]);
       if(rb)rb.addEventListener("click",function(){
         window.open("host.html?set="+code,"_blank");
+      });
+      var pb=$(b[4]);
+      if(pb)pb.addEventListener("click",function(){
+        var playUrl=location.origin+location.pathname.replace(/[^/]*$/,"")+"play.html?set="+code;
+        tClipboardWrite(playUrl).then(function(){
+          eachStat(L9("Player link copied: it opens this set one question at a time.","Lien du lecteur copié : il ouvre cet ensemble une question à la fois."));
+        },function(){
+          eachStat(tManualCopyText()+playUrl);
+        });
       });
     });
     tClipboardWrite(text).then(function(){

@@ -96,6 +96,7 @@
   button:disabled{opacity:.45;cursor:not-allowed;}
   button.rated{background:var(--accent);color:#fff;border-color:var(--accent);}
   .qbtns{margin:12px 0 0;}
+  .qbtns a.pbtnlink{display:inline-block;background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:8px;padding:9px 16px;min-height:42px;text-decoration:none;box-sizing:border-box;}
   .fb{display:none;margin-top:12px;}
   .fb.show{display:block;}
   .fb .ok{color:var(--ok);font-weight:700;}
@@ -5030,6 +5031,28 @@ function playRate(rate) {
    correctly only after help), or the score so far while
    questions remain unchecked. A prerequisite check set reads
    out by skill group instead, as the app's summary does. */
+/* Selections link for the full app, scoped to the given indicators, with
+   the played set's own counts: opening it deals a fresh practice set on
+   just those indicators. Returns "" when the course or the indicator
+   units cannot be established. */
+function followUpURL(inds) {
+  var C = window.__COURSE;
+  if (!C || !C.id || !inds || !inds.length || typeof UNIT_IND === "undefined") return "";
+  var unitOf = {};
+  Object.keys(UNIT_IND).forEach(function (u) { (UNIT_IND[u] || []).forEach(function (c) { unitOf[c] = u; }); });
+  var units = [];
+  inds.forEach(function (c) { var u = unitOf[c]; if (u != null && units.indexOf(u) < 0) units.push(u); });
+  if (!units.length) return "";
+  var s = PLAY.s || {};
+  var p = new URLSearchParams();
+  p.set("course", C.id);
+  p.set("unit", units.join(","));
+  p.set("indicator", inds.join(","));
+  p.set("count", String(s.count || 10));
+  p.set("order", s.order || "unit");
+  if (s.oSplit) { p.set("omc", String(s.oMc || 0)); p.set("onum", String(s.oNum || 0)); p.set("owr", String(s.oWr || 0)); }
+  return "index.html?" + p.toString();
+}
 function showFinal() {
   if (!PLAY) return;
   PLAY.finished = true;
@@ -5063,6 +5086,8 @@ function showFinal() {
     if (!anyMissedG) h += "<p>" + L9("Every skill in this check was answered correctly on its first check. Nice work.", "Chaque compétence de cette vérification a été réussie à la première vérification. Beau travail.") + "</p>";
   } else if (practiceInds.length) {
     h += "<p><b>" + L9("Indicators to practise more:", "Notions à pratiquer davantage :") + "</b></p><ul>" + practiceInds.map(function (c) { return "<li>" + c + L9(": ", " : ") + (INDICATORS[c] || "") + "</li>"; }).join("") + "</ul>";
+    var fu = followUpURL(practiceInds);
+    if (fu) h += '<p class="qbtns"><a class="pbtnlink" href="' + fu + '" target="_blank" rel="noopener">' + L9("Practise what I missed", "Pratiquer ce que j'ai manqué") + "</a></p>";
   } else if (complete) {
     h += "<p>" + L9("Every indicator in this set was answered correctly on its first check. Nice work.", "Chaque notion de cette série a été réussie à la première vérification. Beau travail.") + "</p>";
   }
