@@ -5,7 +5,7 @@
   "items": [
     {
       "durabilityMechanism": "judgement on regenerated representations",
-      "fingerprint": "1cc18526545ab10299f2748187d1",
+      "fingerprint": "0590027c5357f4086aa464bb87ec",
       "gate1Record": "Agree (Duet round 2), v2 changes applied: complete segment-by-segment description, offsets never altered, co-primary indicators, marks restructured under the no-bare-verdict rule.",
       "id": "u1-52-l3-rep-verdict",
       "indicators": [
@@ -17,7 +17,7 @@
       "marks": 2,
       "sketch": "K1",
       "unit": 1,
-      "previousFingerprint": "0068cad4fc94bc03c5cc019eb9a8",
+      "previousFingerprint": "1cc18526545ab10299f2748187d1",
       "gate2Record": "Gate 2 (Duet note-duet-2026-12-12-physics-2204-l3-gate2.md): agree with changes; applied. The desc-value/va case now has its own convicting sentence (graph's first segment and table's first difference), replacing the generic branch that named the final velocity. Re-swept 20,000 deals, 0 failures, with a sweep check on that case.",
       "round1Ruling": {
         "round": 1,
@@ -42,7 +42,8 @@
       "round1Fingerprint": "01696319052cc908c4a4a34e9b55",
       "revisionRecord": "Round 1 revision (Dec 12, 2026), on the reviewer's presentation faults: the three accounts now sit together in one combined figure, in the order the stem names them, each clearly labelled (Account 1, the velocity-time graph; Account 2, the position table, drawn as a table; Account 3, the written description), and the stem names the accounts in figure order. Mathematics, key, rubric and level unchanged. Re-swept 20,000 deals, 0 failures, with new sweep assertions on the figure's account labels.",
       "round": 2,
-      "queueState": "Not approved in round 1; revised on the reviewer's stated reasons and returned to the queue as round 2, with the round 1 ruling attached as a prior ruling."
+      "queueState": "Not approved in round 1; revised on the reviewer's stated reasons and returned to the queue as round 2, with the round 1 ruling attached as a prior ruling.",
+      "round2Revision": "Dec 14, 2026 (reviewer's set-wide ruling): the worked solution is split into the prompt's parts, showing the steps expected of the student part by part, as first required on K2. Mathematics, keys and level unchanged. Re-swept 20,000 deals per entry across all eight entries, 0 failures, with part-split assertions added for every entry."
     },
     {
       "durabilityMechanism": "generator case-flip on a feasibility condition, with a second dealt condition",
@@ -115,7 +116,7 @@
     },
     {
       "durabilityMechanism": "generator case-flip across a feasibility boundary, mixed stage structures",
-      "fingerprint": "1958c566bf373a169ba198a90b00",
+      "fingerprint": "0dd84344a5b4690ba96d4811addc",
       "gate1Record": "Agree with changes (Duet round 2): mixed stage structures built; cap is a printed given on every deal; decisive cap deals dealt close to the cap.",
       "id": "u1-52-l3-avg-feasibility",
       "indicators": [
@@ -126,7 +127,7 @@
       "marks": 2,
       "sketch": "K3 (replacement sketch: average-speed feasibility)",
       "unit": 1,
-      "previousFingerprint": "0317f5bbae757f048cc0373f6e01",
+      "previousFingerprint": "1958c566bf373a169ba198a90b00",
       "gate2Record": "Gate 2: agree with changes; applied. v1 dealt per context (kayaker 1.5 to 3 m/s), equal-distance targets held to at most 1.5 v1 (v2 at most 3 v1), per-context realistic top speeds (kayaker 5, cyclist 15, delivery rider 14 m/s) bound every printed cap and achievable v2 (fix-round sweep: max achievable v2 12.8 m/s, max printed cap 15.0 m/s). Equal-time stem uses a verb per context (paddles for the kayaker).",
       "round1Ruling": {
         "round": 1,
@@ -151,11 +152,12 @@
       "round1Fingerprint": "192f67d468cae81e0fe53f665121",
       "revisionRecord": "Round 1 revision (Dec 12, 2026), on the reviewer's top-speed objection. Investigation (60,000 deals, plus a 40,000-deal printed-target scan) found: no achievable deal ever keyed a target above the top speed, but the gate 2 fitV2 re-derivation changed V after the stem string was built, so on about 21 percent of deals the key and solution judged a different target average than the stem stated (a wrong key relative to the printed question), and cap was never guarded against V, so cap and impossible deals could print a target average above the printed top speed (up to 66 percent of unequal impossible deals). Fix: the stem is built last, from the final V, v2 and cap; the target average is guarded below the printed top speed on every deal; an impossible target at or above the context's realistic top speed is rebuilt as a cap case; knife-edge refits widened. The sweep now asserts the printed target equals the judged target and V < cap on every deal. Re-swept 20,000 deals, 0 failures. Side effect: impossible deals are now about 5 percent of this entry's deals (955 of 20,000 in the round 1 sweep), because high-target impossible deals convert to cap cases; the impossible case survives where the target is ambitious but below the context's realistic top speed.",
       "round": 2,
-      "queueState": "Not approved in round 1; revised on the reviewer's stated reasons and returned to the queue as round 2, with the round 1 ruling attached as a prior ruling."
+      "queueState": "Not approved in round 1; revised on the reviewer's stated reasons and returned to the queue as round 2, with the round 1 ruling attached as a prior ruling.",
+      "round2Revision": "Dec 14, 2026 (reviewer's set-wide ruling): the worked solution is split into the prompt's parts, showing the steps expected of the student part by part, as first required on K2. Mathematics, keys and level unchanged. Re-swept 20,000 deals per entry across all eight entries, 0 failures, with part-split assertions added for every entry."
     },
     {
       "durabilityMechanism": "generator case-flip (friction regimes, normal-force band)",
-      "fingerprint": "1d02f0e79a67c811936c6cc00c89",
+      "fingerprint": "19869c769c0e4c03b597fa93d966",
       "gate1Record": "Agree (Duet round 2) with build notes adopted: sliding-against-the-push family prints both coefficients, states the push is constant and keeps acting, asks about the moment after the stop. Angled deals dealt at least half inside the normal-force band (sweep: 50.7 percent of angled deals in band).",
       "id": "u2-62-l3-friction-verdict",
       "indicators": [
@@ -167,7 +169,7 @@
       "marks": 3,
       "sketch": "D1 (flagship)",
       "unit": 2,
-      "previousFingerprint": "08979fa4a23a2b030f1e53f77a75",
+      "previousFingerprint": "1d02f0e79a67c811936c6cc00c89",
       "gate2Record": "Gate 2: DISAGREE as first authored; four fixes applied and re-swept per Duet's condition. (1) Sliding-against stem now states the claim. (2 and 3) Angled false claims are generated by a named wrong route (N = mg, skipped static check, Fx/m) used only when that route's outcome differs from the truth, so no true claim is keyed false and the route text states both normal forces and both thresholds. (4) Sliding-same equal case dropped. Re-sweep: 20,000 deals, prompt completeness and verdict consistency passing on all five families (8,626 angled deals), 0 failures. Awaiting Duet confirmation before this item is agreed.",
       "round1Ruling": {
         "round": 1,
@@ -194,11 +196,12 @@
       "round": 2,
       "round1Outcome": "Approved at Level 3 by the round 1 reviewer (Jason Counsel, Dec 12, 2026), with curriculum fit expressly NOT verified by that reviewer: guideAlignment unticked, free text 'I'd like a second opinion on the curriculum fit... I'm not a physics expert so I can't verify.' Curriculum fit is reserved for the specialist reviewers.",
       "heldFromMerge": true,
-      "queueState": "Approved in substance at Level 3 in round 1, curriculum fit reserved for specialist reviewers; held in staging, NOT merged. Returns in round 2 for confirmation of the round 1 wording rephrase (new fingerprint) alongside the specialists' curriculum-fit check."
+      "queueState": "Approved in substance at Level 3 in round 1, curriculum fit reserved for specialist reviewers; held in staging, NOT merged. Returns in round 2 for confirmation of the round 1 wording rephrase (new fingerprint) alongside the specialists' curriculum-fit check.",
+      "round2Revision": "Dec 14, 2026 (reviewer's round 2 ruling): parts reordered so the calculation comes first (a), then the motion (b), and the verdict last (c); the rubric no longer awards a bare verdict (a verdict with no deciding value earns nothing), bringing the item in line with the set's no-bare-verdict rule. Worked solution split into (a), (b) and (c) parts under the same set-wide ruling. Mathematics, keys and level unchanged. Re-swept 20,000 deals per entry across all eight entries, 0 failures, with assertions for the part order, the split, and the absence of the bare-verdict rubric line."
     },
     {
       "durabilityMechanism": "planted flaw in varying location, type and scenario, on every deal",
-      "fingerprint": "1427da77c53ba70f418d19ed0e0d",
+      "fingerprint": "042d4abf6540760349c6662b41d0",
       "gate1Record": "Agree (Duet round 2): correct-solution deals built (sweep 24.8 percent); flaw families widened to six kinds across four scenarios; angled-pull scenario held to about one family in five (sweep 19.9 percent), Duet accepted the small-share choice; confirming-check rubric line adopted as Duet worded it.",
       "id": "u2-61-l3-solution-check",
       "indicators": [
@@ -210,7 +213,7 @@
       "marks": 2,
       "sketch": "D2",
       "unit": 2,
-      "previousFingerprint": "1269253da36b25194e310c562882",
+      "previousFingerprint": "1427da77c53ba70f418d19ed0e0d",
       "gate2Record": "Gate 2: agree with changes; applied. Normal-mg flaw step 2 now writes the misconception itself ('The normal force equals the weight, N = mg = ...'). S3 acceleration carried at 4 figures into the tension (fix-round sweep: 0 of 6,016 S3 keys more than half a last-figure unit from exact). S1/S4 rubric carries the one-unit-of-the-last-printed-figure line, and the S1/S4 stem states the force points toward the east.",
       "round1Ruling": {
         "round": 1,
@@ -235,11 +238,12 @@
       "round1Fingerprint": "1ffc99959375030b3ec5a9913660",
       "revisionRecord": "Round 1 revision (Dec 12, 2026), on the reviewer's design objection: the correct-solution deals (the agreed one-in-four) are REMOVED; every deal now plants exactly one flaw, so the student always has to find and correct one. This overturns a gate 1 / gate 2 agreed feature on reviewer feedback, which is the calibration loop working as designed; the flaw families, scenarios, rubric and level are otherwise unchanged, and the confirming-check rubric line remains in the code as an unreachable fallback. The sweep now asserts a flaw on 100 percent of deals (round 1 sweep: flaw shares across the six families, none-deals 0 of 20,000). Re-swept 20,000 deals, 0 failures.",
       "round": 2,
-      "queueState": "Not approved in round 1; revised on the reviewer's stated reasons and returned to the queue as round 2, with the round 1 ruling attached as a prior ruling."
+      "queueState": "Not approved in round 1; revised on the reviewer's stated reasons and returned to the queue as round 2, with the round 1 ruling attached as a prior ruling.",
+      "round2Revision": "Dec 14, 2026 (reviewer's set-wide ruling): the worked solution is split into the prompt's parts, showing the steps expected of the student part by part, as first required on K2. Mathematics, keys and level unchanged. Re-swept 20,000 deals per entry across all eight entries, 0 failures, with part-split assertions added for every entry."
     },
     {
       "durabilityMechanism": "judgement against a dealt limit on regenerated data, with an assembled path and varied dealt quantity",
-      "fingerprint": "1b9491b1cd27e41be2dde4f48f38",
+      "fingerprint": "0423d0451c020e1ab022e6fd12f1",
       "gate1Record": "Agree with changes (Duet round 2): uniform deceleration stated in the stem; partial stops in a horizontal braking zone with an exit speed; minimum-length family built (sweep shares: full stop 50.1, partial stop 24.9, minimum length 25.0 percent).",
       "id": "u2-63-l3-impulse-verdict",
       "indicators": [
@@ -250,7 +254,7 @@
       "marks": 3,
       "sketch": "D3 (replacement sketch: stopping-distance form)",
       "unit": 2,
-      "previousFingerprint": "1a3e06a63930bc198a44a32146b3",
+      "previousFingerprint": "1b9491b1cd27e41be2dde4f48f38",
       "gate2Record": "Gate 2: agree with changes; applied. Full-stop (cushion) family deals the compression first, 0.8 to 3.0 m, and derives the force; fix-round sweep range exactly 0.8 to 3.0 m over 9,885 full-stop deals. Long stops remain in the braking-zone families.",
       "round1Ruling": {
         "round": 1,
@@ -275,11 +279,12 @@
       "round1Fingerprint": "119d8505bbf9f115450cc4419915",
       "revisionRecord": "Round 1 revision (Dec 12, 2026), on the reviewer's 'ask more' ruling: a third part now inverts the dealt limit. On full-stop and partial-stop deals the student finds the greatest entry speed at which the average net force would just reach the limit (the reviewer's exceedance form); on minimum-length deals, the greatest mass the available length could handle at the limit force (the reviewer's served-the-other-way form, chosen because the minimum-length family already deals the limit and asks about length, so mass is the quantity left to place a limit on). Marks rebalanced 2 to 3, one per genuine step (assembled evidence, verdict, inverted limit), and the answer box now records the inverted limit value. The core assembled path (Unit 1 time from distance and speeds, then impulse) and the verdict logic are unchanged. Re-swept 20,000 deals, 0 failures, with the inverted limit recomputed independently on every deal.",
       "round": 2,
-      "queueState": "Not approved in round 1; revised on the reviewer's stated reasons and returned to the queue as round 2, with the round 1 ruling attached as a prior ruling."
+      "queueState": "Not approved in round 1; revised on the reviewer's stated reasons and returned to the queue as round 2, with the round 1 ruling attached as a prior ruling.",
+      "round2Revision": "Dec 14, 2026 (reviewer's set-wide ruling): the worked solution is split into the prompt's parts, showing the steps expected of the student part by part, as first required on K2. Mathematics, keys and level unchanged. Re-swept 20,000 deals per entry across all eight entries, 0 failures, with part-split assertions added for every entry."
     },
     {
       "durabilityMechanism": "constraint task with dealt claim kinds (true, momentum violation, pass-through)",
-      "fingerprint": "0d7239d3f01ca410cb66742463d2",
+      "fingerprint": "08bfbd923916260f3dd7ab49481b",
       "gate1Record": "Agree with changes (Duet round 2): (1) silent energy-bound guard built and proven in sweep (no possible-keyed claim in 20,000 deals violates the energy bound; no impossible claim is convicted by energy alone); true outcomes dealt between the stick and elastic results with a near-elastic share (29.5 percent of true deals at 0.88 or more of the way from stick to elastic). (2) Pass-through mark 2 is the in-scope bound (stick-together velocity). Momentum-violation claims dealt only where the corrected outcome passes ordering and the silent energy check.",
       "id": "u2-65-l3-momentum-verdict",
       "indicators": [
@@ -290,7 +295,7 @@
       "marks": 2,
       "sketch": "D4 (replacement claim kinds; kinetic energy removed on scope grounds at gate 1)",
       "unit": 2,
-      "previousFingerprint": "00fa65a9dddd360897e847e7752b",
+      "previousFingerprint": "0d7239d3f01ca410cb66742463d2",
       "gate2Record": "Gate 2: agree with changes; applied, plus Duet's optional change accepted. True and pass-through claims must now agree with the before-total at the printed figures (F3 equality in the generator); violation momentum gaps are at least 5 percent of the momentum in play (fix-round sweep minimum exactly 5.00 percent); the rubric states totals are compared to the precision of the givens. On true deals the answer box now records the total momentum after instead of cart B's velocity, which the claim prints.",
       "round1Ruling": {
         "round": 1,
@@ -315,14 +320,15 @@
       "round1Fingerprint": "1403a6a106a9170b309a80fe72ab",
       "revisionRecord": "Round 1 revision (Dec 12, 2026), on the reviewer's worked-answer objection: the evidence in the key now shows ALL the calculations on every deal type, both momentum totals written out in full (mass x velocity for each cart, before and after), where the true and pass-through branches previously stated the after total without its working and the violation branch stated the before total without its working. Prompt part (a) also rewritten under the round 1 stem calibration (it asks for the two totals and the judgement directly). Mathematics, guards, verdict logic and level unchanged. The sweep now asserts both full totals appear in the worked answer on every deal. Re-swept 20,000 deals, 0 failures.",
       "round": 2,
-      "queueState": "Not approved in round 1; revised on the reviewer's stated reasons and returned to the queue as round 2, with the round 1 ruling attached as a prior ruling."
+      "queueState": "Not approved in round 1; revised on the reviewer's stated reasons and returned to the queue as round 2, with the round 1 ruling attached as a prior ruling.",
+      "round2Revision": "Dec 14, 2026 (reviewer's set-wide ruling): the worked solution is split into the prompt's parts, showing the steps expected of the student part by part, as first required on K2. Mathematics, keys and level unchanged. Re-swept 20,000 deals per entry across all eight entries, 0 failures, with part-split assertions added for every entry."
     }
   ],
   "pipeline": "audits/Approval-Pipeline-Design-2026-12-12.md",
   "programme": "Physics 2204 Level 3 build group (durability review Ruling 3, first group)",
   "sketchPackage": "audits/Physics-2204-Level3-Sketches-v2-2026-12-12.md (v1: audits/Physics-2204-Level3-Sketches-2026-12-12.md)",
   "stagingFile": "banks/staging/physics-2204-l3-2026-12-12.js",
-  "state": "Round 1 reviewer rulings processed Dec 12, 2026 (reviewer Jason Counsel, testing the process). D1 stands approved at Level 3 in substance with curriculum fit reserved for the specialist reviewers and is held in staging, NOT merged; its stem was rephrased under the round 1 calibration, so it carries a new fingerprint and returns in round 2 for wording confirmation. The other six items were not approved, were revised on the reviewers stated reasons, and return to the queue as round 2 with prior rulings attached and new fingerprints. Nothing has merged to the live bank. Dec 14, 2026 incident and correction: the round 2 bank file was never pushed after round 1 processing, so approval.html served the round 1 file from Dec 12 until Dec 14; the reviewer began round 2 against the stale items and his stem feedback on K2 repeated his round 1 ruling for that reason. The current file was pushed and served-verified on Dec 14, 2026. In round 2 the reviewer ruled K2 (u1-53-l3-medium-verdict) Level 2 with all deal families kept, and its worked solution was split into (a) and (b) parts; the set now stands as six items proposed at Level 3 and one at Level 2, all awaiting specialist review. Later on Dec 14, 2026 the reviewer clarified that his K2 ruling was a split, not a wholesale retag: the set now stands as eight entries, seven proposed at Level 3 and the split-out plain entry (u1-53-l2-medium-claim) at Level 2, all awaiting specialist review. The earlier same-day sentence above describing six Level 3 items and one at Level 2 is superseded by this one.",
+  "state": "Round 1 reviewer rulings processed Dec 12, 2026 (reviewer Jason Counsel, testing the process). D1 stands approved at Level 3 in substance with curriculum fit reserved for the specialist reviewers and is held in staging, NOT merged; its stem was rephrased under the round 1 calibration, so it carries a new fingerprint and returns in round 2 for wording confirmation. The other six items were not approved, were revised on the reviewers stated reasons, and return to the queue as round 2 with prior rulings attached and new fingerprints. Nothing has merged to the live bank. Dec 14, 2026 incident and correction: the round 2 bank file was never pushed after round 1 processing, so approval.html served the round 1 file from Dec 12 until Dec 14; the reviewer began round 2 against the stale items and his stem feedback on K2 repeated his round 1 ruling for that reason. The current file was pushed and served-verified on Dec 14, 2026. In round 2 the reviewer ruled K2 (u1-53-l3-medium-verdict) Level 2 with all deal families kept, and its worked solution was split into (a) and (b) parts; the set now stands as six items proposed at Level 3 and one at Level 2, all awaiting specialist review. Later on Dec 14, 2026 the reviewer clarified that his K2 ruling was a split, not a wholesale retag: the set now stands as eight entries, seven proposed at Level 3 and the split-out plain entry (u1-53-l2-medium-claim) at Level 2, all awaiting specialist review. The earlier same-day sentence above describing six Level 3 items and one at Level 2 is superseded by this one. Also on Dec 14, 2026, before the reviewer worked through the remaining cards, the worked-solution split was applied set-wide at his ruling, and D1's parts were reordered (calculation first, verdict last) with its bare-verdict rubric line removed. All eight entries were re-swept clean and pushed, so the round 2 review proceeds against the updated set.",
   "verification": "tests/check-staging-physics-2204-l3.js at 20,000 deals per entry (140,000 total), independent recomputation from dealt parameters, 0 failures on the round 1 revised file. The sweep now also carries: no verdict scaffolding in any stem; K1 account labels in the combined figure; K3 printed target equals judged target and target average below the printed top speed on every deal; D2 a flaw on 100 percent of deals; D3 the inverted limit recomputed on every deal; D4 both momentum totals shown in full in the worked answer. Fingerprints recomputed with the approval page's own algorithm and cross-checked by tests/check-approval-page.js. Dec 14, 2026: staging sweep re-run on the K2-revised file, 0 failures, with new assertions (K2 level 2; K2 solution split into (a) and (b) parts on every family).",
   "rulingsRound1": {
     "file": "approval-rulings-physics-2204-l3-2026-12-12-2026-12-12_0_22wt.json",
