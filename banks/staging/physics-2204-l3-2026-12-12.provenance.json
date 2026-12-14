@@ -46,18 +46,18 @@
     },
     {
       "durabilityMechanism": "generator case-flip on a feasibility condition, with a second dealt condition",
-      "fingerprint": "0868c4d167f5a916c35abcf5439e",
+      "fingerprint": "0cbbd977e9fb811d8393438c98bc",
       "gate1Record": "Agree with changes (Duet round 2): second dealt condition added (round trips and dealt endurance, both built and sweep-verified, so the agreed Level 2 fallback was tested and NOT triggered); rubric line on negative or infinite times adopted.",
       "id": "u1-53-l3-medium-verdict",
       "indicators": [
         "PH11.5.3"
       ],
-      "level": 2,
-      "levelBasis": "Level 2 (reviewer ruling, Dec 14, 2026): moving-medium work under PH11.5.3 as a taught two-step routine, ground velocity then trip time, with the claim verdict a compare against a given value; the feasibility families add judgement in places, but the item as a whole is honestly Level 2.",
+      "level": 3,
+      "levelBasis": "Constraint test on PH11.5.3 moving-medium work, feasibility families only (split, reviewer ruling Dec 14, 2026): the sign of the ground velocity decides whether the trip exists at all, and a second dealt condition (round-trip still-water claim, or an endurance limit) varies the convicting check by deal.",
       "marks": 2,
       "sketch": "K2 (replacement sketch: moving-medium feasibility; v1 frame-claim withdrawn at gate 1)",
       "unit": 1,
-      "previousFingerprint": "13f45bd2d07223108d427409cae9",
+      "previousFingerprint": "0868c4d167f5a916c35abcf5439e",
       "gate2Record": "Gate 2: agree with changes; applied. Round-trip claim is now a dealt stated time (true round-trip time or still-medium time, about half each; fix-round sweep 1,974 true / 2,056 false of 4,030), so no slogan settles the verdict. Rubric and prompt now state the ground velocity may be stated as zero on the ratio 1.00 impossible deals.",
       "round1Ruling": {
         "round": 1,
@@ -88,11 +88,30 @@
         "round": 2,
         "reviewer": "Jason Counsel",
         "date": "2026-12-14",
-        "notApprovedAtLevel3": true,
-        "approvedLevel": 2,
-        "note": "The round 2 review began against the stale served round 1 bank (the round 2 file had never been pushed; see state note), so the reviewer's stem feedback repeated his round 1 ruling. On the level question he ruled: keep all deal families, retag the item Level 2. His ground, in substance: on the plain deals the work is one subtraction and one division, and stating whether a claim is true or false is a binary compare against a given value, which does not make it Level 3. He also required the worked solution split into (a) and (b) parts showing the steps expected of the student."
+        "ruling": "Split the item",
+        "note": "The reviewer first tapped 'keep all deals, retag Level 2' on a two-option card, then clarified the same afternoon that he had intended a split, which he believed was already the design: the plain one-way family goes to its own Level 2 entry, and the feasibility families stay at Level 3. The clarification governs. His ground: on the plain deals the work is one subtraction and one division, and stating whether a claim is true or false is a binary compare against a given value, which does not make it Level 3. He also required the worked solution split into (a) and (b) parts showing the steps expected of the student. The wholesale retag applied earlier the same day is superseded by this clarification and is recorded here for honesty."
       },
-      "round2Revision": "Dec 14, 2026: retagged Level 2 per the round 2 ruling (all deal families kept); worked solution split into (a) and (b) parts; LEVELBASIS rewritten. Re-swept with the staging sweep (20,000 deals per entry across the set), 0 failures, including new assertions for the level and the solution part split."
+      "round2Revision": "Dec 14, 2026: generator refactored into a shared factory (mediumVerdictGen); this entry deals only the feasibility families (impossible, roundtrip, endurance) at Level 3, and the plain one-way family is split out as u1-53-l2-medium-claim at Level 2. Worked solution split into (a) and (b) parts in both entries. Re-swept 20,000 deals per entry across all eight entries, 0 failures, with assertions for the split (feasibility entry never deals oneway; plain entry deals only oneway, at Level 2)."
+    },
+    {
+      "id": "u1-53-l2-medium-claim",
+      "sketch": "Split from K2 (u1-53-l3-medium-verdict) at the reviewer's round 2 ruling, Dec 14, 2026",
+      "unit": 1,
+      "indicators": [
+        "PH11.5.3"
+      ],
+      "level": 2,
+      "marks": 2,
+      "levelBasis": "Level 2: the plain one-way claim check as a taught two-step routine, ground velocity then trip time, with the verdict a compare against the stated time. Split out of the Level 3 feasibility entry because that routine, with a binary verdict, does not carry Level 3 (reviewer ruling, Dec 14, 2026).",
+      "fingerprint": "003b637a02e7481740b5e895fa81",
+      "gate1Record": "Derived from the gate-agreed K2 design (Duet gates 1 and 2, Dec 12, 2026); the split itself is the reviewer's ruling, so no new gate was required.",
+      "gate2Record": "See gate1Record.",
+      "round2Ruling": {
+        "round": 2,
+        "reviewer": "Jason Counsel",
+        "date": "2026-12-14",
+        "ruling": "Created by the split of u1-53-l3-medium-verdict; proposed at Level 2 for specialist review alongside the rest of the set."
+      }
     },
     {
       "durabilityMechanism": "generator case-flip across a feasibility boundary, mixed stage structures",
@@ -303,7 +322,7 @@
   "programme": "Physics 2204 Level 3 build group (durability review Ruling 3, first group)",
   "sketchPackage": "audits/Physics-2204-Level3-Sketches-v2-2026-12-12.md (v1: audits/Physics-2204-Level3-Sketches-2026-12-12.md)",
   "stagingFile": "banks/staging/physics-2204-l3-2026-12-12.js",
-  "state": "Round 1 reviewer rulings processed Dec 12, 2026 (reviewer Jason Counsel, testing the process). D1 stands approved at Level 3 in substance with curriculum fit reserved for the specialist reviewers and is held in staging, NOT merged; its stem was rephrased under the round 1 calibration, so it carries a new fingerprint and returns in round 2 for wording confirmation. The other six items were not approved, were revised on the reviewers stated reasons, and return to the queue as round 2 with prior rulings attached and new fingerprints. Nothing has merged to the live bank. Dec 14, 2026 incident and correction: the round 2 bank file was never pushed after round 1 processing, so approval.html served the round 1 file from Dec 12 until Dec 14; the reviewer began round 2 against the stale items and his stem feedback on K2 repeated his round 1 ruling for that reason. The current file was pushed and served-verified on Dec 14, 2026. In round 2 the reviewer ruled K2 (u1-53-l3-medium-verdict) Level 2 with all deal families kept, and its worked solution was split into (a) and (b) parts; the set now stands as six items proposed at Level 3 and one at Level 2, all awaiting specialist review.",
+  "state": "Round 1 reviewer rulings processed Dec 12, 2026 (reviewer Jason Counsel, testing the process). D1 stands approved at Level 3 in substance with curriculum fit reserved for the specialist reviewers and is held in staging, NOT merged; its stem was rephrased under the round 1 calibration, so it carries a new fingerprint and returns in round 2 for wording confirmation. The other six items were not approved, were revised on the reviewers stated reasons, and return to the queue as round 2 with prior rulings attached and new fingerprints. Nothing has merged to the live bank. Dec 14, 2026 incident and correction: the round 2 bank file was never pushed after round 1 processing, so approval.html served the round 1 file from Dec 12 until Dec 14; the reviewer began round 2 against the stale items and his stem feedback on K2 repeated his round 1 ruling for that reason. The current file was pushed and served-verified on Dec 14, 2026. In round 2 the reviewer ruled K2 (u1-53-l3-medium-verdict) Level 2 with all deal families kept, and its worked solution was split into (a) and (b) parts; the set now stands as six items proposed at Level 3 and one at Level 2, all awaiting specialist review. Later on Dec 14, 2026 the reviewer clarified that his K2 ruling was a split, not a wholesale retag: the set now stands as eight entries, seven proposed at Level 3 and the split-out plain entry (u1-53-l2-medium-claim) at Level 2, all awaiting specialist review. The earlier same-day sentence above describing six Level 3 items and one at Level 2 is superseded by this one.",
   "verification": "tests/check-staging-physics-2204-l3.js at 20,000 deals per entry (140,000 total), independent recomputation from dealt parameters, 0 failures on the round 1 revised file. The sweep now also carries: no verdict scaffolding in any stem; K1 account labels in the combined figure; K3 printed target equals judged target and target average below the printed top speed on every deal; D2 a flaw on 100 percent of deals; D3 the inverted limit recomputed on every deal; D4 both momentum totals shown in full in the worked answer. Fingerprints recomputed with the approval page's own algorithm and cross-checked by tests/check-approval-page.js. Dec 14, 2026: staging sweep re-run on the K2-revised file, 0 failures, with new assertions (K2 level 2; K2 solution split into (a) and (b) parts on every family).",
   "rulingsRound1": {
     "file": "approval-rulings-physics-2204-l3-2026-12-12-2026-12-12_0_22wt.json",

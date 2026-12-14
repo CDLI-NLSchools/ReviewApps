@@ -22,6 +22,7 @@
 //
 // CRMARKS: u1-52-l3-rep-verdict=2
 // CRMARKS: u1-53-l3-medium-verdict=2
+// CRMARKS: u1-53-l2-medium-claim=2
 // CRMARKS: u1-52-l3-avg-feasibility=2
 // CRMARKS: u2-62-l3-friction-verdict=3
 // CRMARKS: u2-61-l3-solution-check=2
@@ -172,7 +173,7 @@ E("u1-52-l3-rep-verdict", 1, ["PH11.5.1", "PH11.5.2"], 3, "gen", function () {
    entry would have been tagged Level 2 under Jason's Dec 12 ruling; the
    build carries both conditions (see the verification sweep), so it
    stood at Level 3 until the Dec 14, 2026 reviewer ruling recorded
-   below, which retagged it Level 2. Rubric line adopted from Duet round 2: a negative
+   below, which split it. Rubric line adopted from Duet round 2: a negative
    or infinite value reported as a trip time earns nothing; "impossible"
    earns the evidence mark only with the ground velocity stated with its
    bracket direction.
@@ -186,19 +187,25 @@ E("u1-52-l3-rep-verdict", 1, ["PH11.5.1", "PH11.5.2"], 3, "gen", function () {
    stated time, or the endurance limit). Calibration, applied across
    this round: stems ask questions directly, with no verdict
    scaffolding.
-   Reviewer round 2 (Dec 14, 2026): NOT approved at Level 3. The
-   reviewer ruled the item Level 2 with all deal families kept: on
-   the plain deals the work is one subtraction and one division, and
-   judging the claim true or false is a binary compare against a
-   given value, which does not carry Level 3. Retagged at its honest
-   level under the pipeline's level-as-outcome rule. The same review
+   Reviewer round 2 (Dec 14, 2026): the item is SPLIT, on the
+   reviewer's ruling as clarified the same day. His ground: on the
+   plain one-way deals the work is one subtraction and one division,
+   and judging the claim true or false is a binary compare against
+   a given value, which does not carry Level 3. So the plain family
+   is split out as its own entry at Level 2 (u1-53-l2-medium-claim),
+   and this entry keeps the three feasibility families (impossible,
+   roundtrip, endurance) at Level 3, where the second dealt
+   condition is the work. (An earlier same-day wholesale retag of
+   the combined item to Level 2 was superseded by the reviewer's
+   clarification that he had intended the split.) The same review
    split the worked solution into (a) and (b) parts showing the
-   steps expected of the student. The round 2 review began against
-   a stale served copy of this bank (the round 1 file); the full
-   record is in the provenance file. */
-// LEVELBASIS: u1-53-l3-medium-verdict=Level 2 (reviewer ruling, Dec 14, 2026): moving-medium work under PH11.5.3 as a taught two-step routine, ground velocity then trip time, with the claim verdict a compare against a given value; the feasibility families add judgement in places, but the item as a whole is honestly Level 2
-E("u1-53-l3-medium-verdict", 1, ["PH11.5.3"], 2, "gen", function () {
-  var fam = pick(["oneway", "oneway", "impossible", "roundtrip", "endurance"]);
+   steps expected of the student, in both entries. The round 2
+   review began against a stale served copy of this bank (the
+   round 1 file); the full record is in the provenance file. */
+// LEVELBASIS: u1-53-l3-medium-verdict=constraint test on PH11.5.3 moving-medium work, feasibility families only (split, reviewer ruling Dec 14, 2026): the sign of the ground velocity decides whether the trip exists at all, and a second dealt condition (round-trip still-water claim, or an endurance limit) varies the convicting check by deal
+// LEVELBASIS: u1-53-l2-medium-claim=Level 2 (split from u1-53-l3-medium-verdict, reviewer ruling Dec 14, 2026): the plain one-way claim check as a taught two-step routine, ground velocity then trip time, with the verdict a compare against the stated time
+function mediumVerdictGen(fams) {
+  var fam = pick(fams);
   var drone = Math.random() < 0.4;
   var vc = drone ? pick([6.00, 8.00, 10.0, 12.0]) : pick([2.50, 3.00, 3.50, 4.00, 5.00]);
   var d = drone ? pick([1000, 1500, 2000, 3000]) : pick([600, 800, 1000, 1200, 1500, 2000]);
@@ -259,7 +266,9 @@ E("u1-53-l3-medium-verdict", 1, ["PH11.5.3"], 2, "gen", function () {
   var keys = fam === "impossible" ? ["impossible", "the trip is impossible", "it cannot get there"] : l3keys(F3(recordVal) + " s", [String(recordVal), F3(recordVal)]);
   var q = textq(prompt, keys, sol, { fam: fam, vc: vc, vm: vm, d: d, vg: (fam === "oneway" || fam === "endurance") ? vg : null, verdict: verdict, recordVal: recordVal, endurance: endurance, claimStill: fam === "roundtrip" ? claimStill : null });
   return q;
-});
+}
+E("u1-53-l3-medium-verdict", 1, ["PH11.5.3"], 3, "gen", function () { return mediumVerdictGen(["impossible", "roundtrip", "endurance"]); });
+E("u1-53-l2-medium-claim", 1, ["PH11.5.3"], 2, "gen", function () { return mediumVerdictGen(["oneway"]); });
 
 /* ================= K3: u1-52-l3-avg-feasibility =================
    Average-speed feasibility with mixed stage structures (gate 1 round 2
