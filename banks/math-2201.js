@@ -12519,7 +12519,7 @@ E("u6-rate-difference",6,["6.16"],2,"gen",function(){
   var p1=pick(F.periods),p2=pick(F.periods);
   var T1=r1*p1,T2=r2*p2;
   var winA=r1>r2,win=winA?F.a:F.b,lose=winA?F.b:F.a;
-  return mcq(F.a+" "+F.verb+" "+T1+" "+F.thing+" in "+p1+" "+F.per+"s. "+F.b+" "+F.verb+" "+T2+" "+F.thing+" in "+p2+" "+F.per+"s. Who has the higher rate, and by how many "+F.unit+" per "+F.per+"?",
+  return mcq(F.a+" "+F.verb+" "+T1+" "+F.thing+" in "+p1+" "+F.per+"s. "+F.b+" "+F.verb+" "+T2+" "+F.thing+" in "+p2+" "+F.per+"s. Who has the higher rate, and by how many more "+F.unit+" per "+F.per+"?",
     win+", by \\("+diff+"\\) per "+F.per,
     [lose+", by \\("+diff+"\\) per "+F.per,win+", by \\("+(diff+5)+"\\) per "+F.per,lose+", by \\("+(diff+5)+"\\) per "+F.per],
     F.a+"'s rate: \\("+T1+" \\div "+p1+" = "+r1+"\\text{ "+F.unit+" per "+F.per+"}\\). "+F.b+"'s rate: \\("+T2+" \\div "+p2+" = "+r2+"\\text{ "+F.unit+" per "+F.per+"}\\). The higher rate is "+win+"'s, by \\("+Math.max(r1,r2)+" - "+Math.min(r1,r2)+" = \\)<b>\\("+diff+"\\text{ per "+F.per+"}\\)</b>.",
