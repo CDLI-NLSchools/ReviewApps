@@ -72,14 +72,21 @@
 // chart completion (CR, 3), its multiple choice sibling registered
 // bimodal class a (2), and the two completion table entries (CR, 3
 // each). Indicator tags settled from the Science 1206 - 2023
-// Development shell's Unit 1 lesson goals the same day: instruments
-// and psychrometry sit in Section 6, Lesson 1 (Observing, Measuring
-// and Recording Weather), whose goal line is the methodologies and
-// technologies line, SC10.6.5; air masses sit in Section 4, Lesson 1,
-// whose goal line is heat transfer and its effects on weather
-// systems, SC10.6.4. Note: the lessons verify humidity and
-// psychrometer teaching, but the psychrometric chart itself was not
-// verified in readable lesson text.
+// Development shell's Unit 1 lesson goals the same day, confirmed
+// against the guide: SC10.6.5 is the methodologies and technologies
+// outcome (analyze meteorological data and predict weather
+// conditions, using appropriate methodologies and technologies), and
+// the Section 6 and Section 7 lesson goals paraphrase it. So
+// instruments and psychrometry (Section 6, Lesson 1, Observing,
+// Measuring and Recording Weather) tag SC10.6.5, and the extended
+// sci-u1-front-symbols entry was retagged from SC10.6.4 to SC10.6.5
+// the same day, its four front types being taught as map reading in
+// Section 7, Lesson 1 (Weather Forecasting and Limitations). Air
+// masses sit in Section 4, Lesson 1, whose goal line quotes the
+// heat transfer outcome, SC10.6.4, matching the existing air mass
+// entries. Note: the lessons verify humidity and psychrometer
+// teaching, but the psychrometric chart itself was not verified in
+// readable lesson text.
 // CRMARKS: sci-u1-psychro-chart=3
 // CRMARKS: sci-u1-psychro-read=2
 // CRMARKS: sci-u1-table-instruments=3
@@ -667,7 +674,7 @@ E("sci-u1-table-airmass", 1, ["SC10.6.4"], 1, "gen", function () {
   return q;
 }, ["Use the two letters: c or m tells the surface the air mass formed over, and P or T tells whether it is cool or warm."]);
 
-E("sci-u1-front-symbols", 1, ["SC10.6.4"], 1, "gen", function () {
+E("sci-u1-front-symbols", 1, ["SC10.6.5"], 1, "gen", function () {
   var kinds = [
     { kind: "cold", name: "A cold front", why: "Triangles on the line mark a cold front. The triangles point in the direction the front is moving, into the warmer air. (Semicircles would mark a warm front; alternating symbols on opposite sides mark a stationary front.)" },
     { kind: "warm", name: "A warm front", why: "Semicircles on the line mark a warm front. The semicircles sit on the side toward which the front is advancing, as the warm air slides up over the cooler air ahead of it." },
