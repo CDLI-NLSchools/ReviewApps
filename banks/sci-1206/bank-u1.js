@@ -68,6 +68,22 @@
 // CRMARKS: sci-u1-stse-interdisciplinary=3
 // CRMARKS: sci-u1-stse-discipline-apply=3
 // CRMARKS: sci-u1-stse-interdisciplinary-why=4
+// Unit 1 figure parity build, December 15, 2026: the psychrometric
+// chart completion (CR, 3), its multiple choice sibling registered
+// bimodal class a (2), and the two completion table entries (CR, 3
+// each). Indicator tags settled from the Science 1206 - 2023
+// Development shell's Unit 1 lesson goals the same day: instruments
+// and psychrometry sit in Section 6, Lesson 1 (Observing, Measuring
+// and Recording Weather), whose goal line is the methodologies and
+// technologies line, SC10.6.5; air masses sit in Section 4, Lesson 1,
+// whose goal line is heat transfer and its effects on weather
+// systems, SC10.6.4. Note: the lessons verify humidity and
+// psychrometer teaching, but the psychrometric chart itself was not
+// verified in readable lesson text.
+// CRMARKS: sci-u1-psychro-chart=3
+// CRMARKS: sci-u1-psychro-read=2
+// CRMARKS: sci-u1-table-instruments=3
+// CRMARKS: sci-u1-table-airmass=3
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // BIMODAL: sci-u1-heatsink-def=b
 // BIMODAL: sci-u1-heatsink-app=b
@@ -88,6 +104,7 @@
 // BIMODAL: sci-u1-airmass-id=a
 // BIMODAL: sci-u1-airmass-source=b
 // BIMODAL: sci-u1-front-symbols=a
+// BIMODAL: sci-u1-psychro-read=a
 // BIMODAL: sci-u1-front-passage=b
 // BIMODAL: sci-u1-pressure-systems=b
 // BIMODAL: sci-u1-isobars=b
@@ -607,19 +624,63 @@ E("sci-u1-airmass-source", 1, ["SC10.6.4"], 2, "var", varset([
   }
 ]), ["Use the two properties separately: temperature points to the latitude of the source, moisture points to land or water."]);
 
+/* Completion table: air masses (figure parity build, December 15,
+   2026). The air mass properties are covered in text form by
+   sci-u1-airmass-id and sci-u1-airmass-source above; the assessed
+   library asks for them as a table to complete. Exactly three cells
+   are blanked on every deal, one mark per completed cell. */
+// LEVELBASIS: sci-u1-table-airmass=completion of taught air mass properties in the assessed table format (SC10.6.4)
+E("sci-u1-table-airmass", 1, ["SC10.6.4"], 1, "gen", function () {
+  var ams = [
+    { n: "Continental polar (cP)", s: "Land", t: "Cool", h: "Dry" },
+    { n: "Maritime polar (mP)", s: "Ocean", t: "Cool", h: "Humid" },
+    { n: "Continental tropical (cT)", s: "Land", t: "Warm", h: "Dry" },
+    { n: "Maritime tropical (mT)", s: "Ocean", t: "Warm", h: "Humid" }
+  ];
+  var two = s6shuf(ams).slice(0, 2);
+  var props = ["s", "t", "h"];
+  var labels = { s: "where it forms", t: "temperature", h: "humidity" };
+  var blanks = {};
+  if (s6pick(["full", "split"]) === "full") {
+    var fr = s6ri(0, 1);
+    props.forEach(function (p) { blanks[fr + p] = 1; });
+  } else {
+    var heavy = s6ri(0, 1);
+    s6shuf(props).slice(0, 2).forEach(function (p) { blanks[heavy + p] = 1; });
+    blanks[(1 - heavy) + s6pick(props)] = 1;
+  }
+  var cells = two.map(function (am, r) {
+    return [am.n].concat(props.map(function (p) { return blanks[r + p] ? null : am[p]; }));
+  });
+  var asked = [];
+  two.forEach(function (am, r) {
+    props.forEach(function (p) { if (blanks[r + p]) asked.push(am.n + ", " + labels[p] + ": " + am[p].toLowerCase()); });
+  });
+  var full = two.map(function (am) {
+    return am.n + " forms over " + (am.s === "Land" ? "land" : "the ocean") + ", and is " + am.t.toLowerCase() + " and " + am.h.toLowerCase() + ".";
+  }).join(" ");
+  var q = textq("A class is summarising the air masses that affect the province in a table, and some entries are missing. Complete the table: state every missing entry.",
+    [full],
+    "<b>Model answer:</b> " + full + "<br><br><b>Marking points:</b> 1 mark for each missing entry completed correctly (3 marks): " + asked.join("; ") + ". The classic near miss is the maritime and continental swap inside one latitude band: the two polar air masses are both cool and the two tropical ones are both warm, so the surface the air mass formed over decides its humidity, ocean for humid and land for dry.",
+    {});
+  q.figure = s6TableSVG(["Air mass", "Where it forms", "Temperature", "Humidity"], [172, 106, 106, 96], cells);
+  return q;
+}, ["Use the two letters: c or m tells the surface the air mass formed over, and P or T tells whether it is cool or warm."]);
+
 E("sci-u1-front-symbols", 1, ["SC10.6.4"], 1, "gen", function () {
   var kinds = [
     { kind: "cold", name: "A cold front", why: "Triangles on the line mark a cold front. The triangles point in the direction the front is moving, into the warmer air. (Semicircles would mark a warm front; alternating symbols on opposite sides mark a stationary front.)" },
     { kind: "warm", name: "A warm front", why: "Semicircles on the line mark a warm front. The semicircles sit on the side toward which the front is advancing, as the warm air slides up over the cooler air ahead of it." },
-    { kind: "stationary", name: "A stationary front", why: "Triangles on one side and semicircles on the other mark a stationary front: the boundary between two air masses where neither is advancing, so the front stalls and its weather can linger for days." }
+    { kind: "stationary", name: "A stationary front", why: "Triangles on one side and semicircles on the other mark a stationary front: the boundary between two air masses where neither is advancing, so the front stalls and its weather can linger for days." },
+    { kind: "occluded", name: "An occluded front", why: "Triangles and semicircles together on the same side of the line, drawn in purple, mark an occluded front: a faster cold front has caught up with a warm front and lifted the warm air off the ground. (On a stationary front the two symbol types sit on opposite sides of the line.)" }
   ];
   var k = s6pick(kinds);
   var q = mcq("The diagram shows a segment of a front as it would be drawn on a weather map. Which front is it?",
-    k.name, kinds.filter(function (x) { return x !== k; }).map(function (x) { return x.name; }).concat(["An occluded front"]),
+    k.name, kinds.filter(function (x) { return x !== k; }).map(function (x) { return x.name; }),
     k.why, { kind: k.kind });
   q.figure = s6FrontSVG(k.kind);
   return q;
-}, ["Triangles mean cold, semicircles mean warm, both together on opposite sides mean stationary."]);
+}, ["Triangles mean cold, semicircles mean warm; the two together on opposite sides mean stationary, and on the same side mean occluded."]);
 
 E("sci-u1-front-weather", 1, ["SC10.6.4"], 2, "var", varset([
   function () {
@@ -843,6 +904,38 @@ E("sci-u1-instruments", 1, ["SC10.6.5"], 1, "var", varset([
       "Satellites see the cloud patterns of systems across data-empty oceans, exactly the region this province's weather comes from. Surface pressure still comes from barometers on the ground and on buoys and ships.", {});
   }
 ]), ["Name the quantity first, then the instrument: pressure, wind speed, humidity, precipitation, temperature."]);
+
+/* Completion table: instruments (figure parity build, December 15,
+   2026). sci-u1-instruments above covers the pairings as naming
+   questions; the assessed library asks for them as a table with one
+   entry missing in each row, sometimes giving the instrument and
+   sometimes the component. One mark per completed row. */
+// LEVELBASIS: sci-u1-table-instruments=completion of taught instrument pairings in the assessed table format (SC10.6.5)
+E("sci-u1-table-instruments", 1, ["SC10.6.5"], 1, "gen", function () {
+  var pairs = [
+    { c: "Temperature", d: "thermometer", a: "a" },
+    { c: "Atmospheric pressure", d: "barometer", a: "a" },
+    { c: "Wind speed", d: "anemometer", a: "an" },
+    { c: "Wind direction", d: "wind vane", a: "a" },
+    { c: "Amount of rain", d: "rain gauge", a: "a" },
+    { c: "Relative humidity", d: "psychrometer", a: "a" }
+  ];
+  var rows3 = s6shuf(pairs).slice(0, 3);
+  var mode = s6pick(["component", "device", "mixed"]);
+  var cells = rows3.map(function (p, i) {
+    var giveDevice = mode === "device" || (mode === "mixed" && i === 1);
+    return giveDevice ? [null, p.d] : [p.c, null];
+  });
+  var done = rows3.map(function (p, i) {
+    return "Row " + (i + 1) + ": " + p.c + " is measured with " + p.a + " " + p.d + ".";
+  }).join(" ");
+  var q = textq("A school weather station keeps a record sheet pairing each weather component with the instrument that measures it. In the table shown, one entry is missing in each row. Complete the table: for each row, state the missing entry.",
+    [done],
+    "<b>Model answer:</b> " + done + "<br><br><b>Marking points:</b> 1 mark for each row completed correctly (3 marks). The classic near miss is the anemometer offered for wind direction: the anemometer measures wind speed, and wind direction is the wind vane's job. Relative humidity is measured with a psychrometer, the paired wet-bulb and dry-bulb thermometers.",
+    { mode: mode });
+  q.figure = s6TableSVG(["Weather component measured", "Measuring instrument"], [196, 156], cells);
+  return q;
+}, ["Each component on the sheet has exactly one instrument. Work through the rows one at a time."]);
 
 E("sci-u1-wxdata-read", 1, ["SC10.6.5"], 1, "gen", function () {
   var S = s6WxSeries();
@@ -1074,6 +1167,63 @@ E("sci-u1-cr-forecast", 1, ["SC10.6.5"], 2, "var", varset([
       "<b>Model answer:</b> (a) Depression = dry bulb - wet bulb = 24 - 20 = 4 °C. (b) At 24 °C with a depression of 4 °C, the chart gives a relative humidity of 68 percent: the air holds about two thirds of the vapour it could hold at that temperature. (c) Cooling the air lowers its capacity to hold vapour while the actual vapour stays the same, so the relative humidity climbs toward 100 percent. At the dew point the air is saturated and the excess vapour condenses: dew on surfaces, or fog if the whole air layer cools.<br><br><b>Marking points:</b> 1 mark for the depression of 4 °C. 1 mark for reading 68 percent from the correct row and column. 1 mark for the humidity rising on cooling (capacity falls, vapour unchanged) with dew or fog forming at the dew point.", {});
   }
 ]));
+
+/* ---------- Psychrometric chart completion (figure parity build,
+   December 15, 2026) ----------
+   The assessed library hands students the full printed relative
+   humidity chart beside readings to work through; the third arm of
+   sci-u1-cr-forecast above prints only a five-value text excerpt of
+   that chart. These two entries deal the full chart as a figure,
+   drawn from S6_RH_GRID in the helpers, so the figure and every key
+   are read from the same grid and cannot disagree. */
+function s6PsychroStation() {
+  var Td, dep;
+  do { Td = s6ri(10, 25); dep = s6ri(1, 10); } while (s6RH(Td, dep) === null);
+  return { Td: Td, Tw: Td - dep, dep: dep, rh: s6RH(Td, dep) };
+}
+
+// LEVELBASIS: sci-u1-psychro-chart=two-step chart routine: compute the depression, then read the chart (SC10.6.5)
+E("sci-u1-psychro-chart", 1, ["SC10.6.5"], 2, "gen", function () {
+  var A = s6PsychroStation(), B = s6PsychroStation();
+  while (B.Td === A.Td && B.dep === A.dep) B = s6PsychroStation();
+  var q = textq("Two weather stations take psychrometer readings on the same afternoon.\nStation A: dry-bulb temperature " + A.Td + " °C, wet-bulb temperature " + A.Tw + " °C.\nStation B: dry-bulb temperature " + B.Td + " °C, wet-bulb temperature " + B.Tw + " °C.\n(a) Calculate the wet-bulb depression at each station. (1)\n(b) Use the relative humidity chart shown to find the relative humidity at each station. (2)",
+    ["Station A: depression " + A.dep + " °C, relative humidity " + A.rh + " percent. Station B: depression " + B.dep + " °C, relative humidity " + B.rh + " percent."],
+    "<b>Model answer:</b> (a) Wet-bulb depression = dry bulb - wet bulb. Station A: " + A.Td + " - " + A.Tw + " = " + A.dep + " °C. Station B: " + B.Td + " - " + B.Tw + " = " + B.dep + " °C. (b) Find the dry-bulb row on the chart and move across to the depression column. Station A: row " + A.Td + " °C, column " + A.dep + " °C gives a relative humidity of " + A.rh + " percent. Station B: row " + B.Td + " °C, column " + B.dep + " °C gives " + B.rh + " percent.<br><br><b>Marking points:</b> 1 mark for both depressions calculated correctly (dry bulb minus wet bulb at each station). 1 mark for each relative humidity read from the correct row and column (2 marks). Using the wet-bulb temperature itself as the depression, or reading the row above or below the dry-bulb row, earns no mark for that station.",
+    { TdA: A.Td, depA: A.dep, rhA: A.rh, TdB: B.Td, depB: B.dep, rhB: B.rh });
+  q.figure = s6RHChartSVG();
+  return q;
+}, ["First subtract: depression = dry bulb - wet bulb. Then find the dry-bulb row and read across to that depression column."]);
+
+// LEVELBASIS: sci-u1-psychro-read=two-step chart routine in selected response: compute the depression, then read the chart (SC10.6.5)
+E("sci-u1-psychro-read", 1, ["SC10.6.5"], 2, "gen", function () {
+  var S = s6PsychroStation();
+  var key = S.rh + " percent";
+  var cands = [];
+  /* Distractor rules, in order: row slip (the dry-bulb row one up or
+     one down at the same depression), column slip (the depression
+     off by one in the same row), wet bulb as depression (the
+     wet-bulb reading itself used as the column). */
+  if (s6RH(S.Td - 1, S.dep) !== null) cands.push(s6RH(S.Td - 1, S.dep));
+  if (s6RH(S.Td + 1, S.dep) !== null) cands.push(s6RH(S.Td + 1, S.dep));
+  if (s6RH(S.Td, S.dep - 1) !== null) cands.push(s6RH(S.Td, S.dep - 1));
+  if (s6RH(S.Td, S.dep + 1) !== null) cands.push(s6RH(S.Td, S.dep + 1));
+  if (S.Tw >= 1 && S.Tw <= 10 && s6RH(S.Td, S.Tw) !== null) cands.push(s6RH(S.Td, S.Tw));
+  var ds = s6dis(key, cands.map(function (v) { return v + " percent"; }), 3);
+  var fill = [s6RH(S.Td, S.dep + 2), s6RH(S.Td, S.dep - 2), s6RH(S.Td + 2, S.dep), s6RH(S.Td - 2, S.dep), s6RH(S.Td + 1, S.dep + 1), s6RH(S.Td - 1, S.dep - 1)];
+  for (var i = 0; i < fill.length && ds.length < 3; i++) {
+    if (fill[i] === null || fill[i] === undefined) continue;
+    var t = fill[i] + " percent";
+    if (t !== key && ds.indexOf(t) < 0) ds.push(t);
+  }
+  var bump = 4;
+  while (ds.length < 3) { var w = (S.rh + bump) + " percent"; if (w !== key && ds.indexOf(w) < 0) ds.push(w); bump += 3; }
+  var q = mcq("A psychrometer at a weather station reads a dry-bulb temperature of " + S.Td + " °C and a wet-bulb temperature of " + S.Tw + " °C. Using the relative humidity chart shown, the relative humidity at the station is",
+    key, ds,
+    "Depression = dry bulb - wet bulb = " + S.Td + " - " + S.Tw + " = " + S.dep + " °C. On the chart, the row for a dry-bulb temperature of " + S.Td + " °C and the column for a depression of " + S.dep + " °C meet at " + S.rh + " percent.",
+    { Td: S.Td, Tw: S.Tw, dep: S.dep, rh: S.rh });
+  q.figure = s6RHChartSVG();
+  return q;
+}, ["First subtract: depression = dry bulb - wet bulb. Then find the dry-bulb row and read across to that depression column."]);
 
 /* ---------- Inventory top-ups (library slot coverage: spheres, jet stream, clouds, precipitation, mountain winds, weather lore) ---------- */
 

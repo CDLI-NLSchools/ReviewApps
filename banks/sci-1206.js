@@ -66,25 +66,32 @@ function s6numDist(key, cands, suffix) {
   return out.map(function (v) { return String(v) + (suffix || ""); });
 }
 
-var S6_INK = "#17352a", S6_ACC = "#2e7d4f", S6_ALT = "#b3541e", S6_GRID = "#c8d8ce", S6_BLUE = "#2456a6", S6_RED = "#c0392b";
+var S6_INK = "#17352a", S6_ACC = "#2e7d4f", S6_ALT = "#b3541e", S6_GRID = "#c8d8ce", S6_BLUE = "#2456a6", S6_RED = "#c0392b", S6_PURP = "#7d3c98";
 
 /* Stage 3 (Dec 10, 2026): the data graph is dataGraphSVG moved to the shell, snippets/figscience.js.txt. */
 
 /* A single front segment with its standard symbols. kind: "cold"
    (triangles), "warm" (semicircles), "stationary" (both, opposite
-   sides). The symbols sit on the side the front moves toward for cold
-   and warm fronts. */
+   sides), "occluded" (both, same side, purple). The symbols sit on
+   the side the front moves toward for cold and warm fronts. */
 function s6FrontSVG(kind) {
   var out = '<svg viewBox="0 0 360 110" width="360" height="110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Front symbol segment">';
-  var y = 55, col = kind === "cold" ? S6_BLUE : (kind === "warm" ? S6_RED : S6_INK);
+  var y = 55, col = kind === "cold" ? S6_BLUE : (kind === "warm" ? S6_RED : (kind === "occluded" ? S6_PURP : S6_INK));
   out += '<line x1="25" y1="' + y + '" x2="335" y2="' + y + '" stroke="' + col + '" stroke-width="3"/>';
-  for (var x = 60; x <= 320; x += 52) {
+  var i = 0;
+  for (var x = 60; x <= 320; x += 52, i++) {
     if (kind === "cold" || kind === "stationary")
       out += '<polygon points="' + (x - 9) + ',' + y + ' ' + x + ',' + (y - 15) + ' ' + (x + 9) + ',' + y + '" fill="' + S6_BLUE + '"/>';
     if (kind === "warm")
       out += '<path d="M' + (x - 9) + ',' + y + ' A 9 9 0 0 1 ' + (x + 9) + ',' + y + ' Z" fill="' + S6_RED + '"/>';
     if (kind === "stationary")
       out += '<path d="M' + (x - 9 + 26) + ',' + y + ' A 9 9 0 0 0 ' + (x + 9 + 26) + ',' + y + ' Z" fill="' + S6_RED + '"/>';
+    if (kind === "occluded") {
+      if (i % 2 === 0)
+        out += '<polygon points="' + (x - 9) + ',' + y + ' ' + x + ',' + (y - 15) + ' ' + (x + 9) + ',' + y + '" fill="' + S6_PURP + '"/>';
+      else
+        out += '<path d="M' + (x - 9) + ',' + y + ' A 9 9 0 0 1 ' + (x + 9) + ',' + y + ' Z" fill="' + S6_PURP + '"/>';
+    }
   }
   return out + "</svg>";
 }
@@ -369,6 +376,95 @@ function s6StoryPanelsSVG(panels) {
   return out + "</svg>";
 }
 
+/* ---------- Relative humidity chart (SC10.6.5), December 15, 2026 ----------
+   The standard published psychrometric chart: relative humidity in
+   percent for a dry bulb reading (rows, 10 to 25 °C) against the wet
+   bulb depression (columns, 1 to 10 °C). Values verified against the
+   chart printed in the assessed library (Test Q24 reference table).
+   The chart leaves the depression 10 column blank for dry bulb
+   readings of 10 to 12 °C; those cells are null here and render
+   blank, and samplers must not draw them. Factual table data; the
+   figure is drawn fresh from this grid, so the rendered chart and
+   every key read from it cannot disagree. */
+var S6_RH_GRID = {
+  10: [88, 77, 66, 55, 44, 34, 24, 15, 6, null],
+  11: [89, 78, 67, 56, 46, 36, 27, 18, 9, null],
+  12: [89, 78, 68, 58, 48, 39, 29, 21, 12, null],
+  13: [89, 79, 69, 59, 50, 41, 32, 22, 15, 7],
+  14: [90, 79, 70, 60, 51, 42, 34, 25, 18, 10],
+  15: [90, 81, 71, 61, 53, 44, 36, 27, 20, 13],
+  16: [90, 81, 71, 63, 54, 46, 38, 30, 23, 15],
+  17: [90, 81, 72, 64, 55, 47, 40, 32, 25, 18],
+  18: [91, 82, 73, 65, 57, 49, 41, 34, 27, 20],
+  19: [91, 82, 74, 65, 58, 50, 43, 36, 29, 22],
+  20: [91, 83, 74, 67, 59, 53, 46, 39, 32, 26],
+  21: [91, 83, 75, 67, 60, 53, 46, 39, 32, 26],
+  22: [91, 83, 76, 68, 61, 54, 47, 40, 34, 28],
+  23: [92, 84, 76, 69, 62, 55, 48, 42, 36, 30],
+  24: [92, 84, 77, 69, 62, 56, 49, 43, 37, 31],
+  25: [92, 84, 77, 70, 63, 57, 50, 44, 39, 33]
+};
+function s6RH(Td, dep) {
+  var row = S6_RH_GRID[Td];
+  if (!row || dep < 1 || dep > 10) return null;
+  return row[dep - 1];
+}
+/* The full chart as a table figure, drawn from S6_RH_GRID. */
+function s6RHChartSVG() {
+  var x0 = 60, colW = 37, yHead = 44, headH = 22, rowH = 19.5, y0 = yHead + headH;
+  var W = 452, H = y0 + 16 * rowH + 8;
+  var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Relative humidity chart: dry bulb rows against wet bulb depression columns">';
+  out += figText(W / 2, 16, "Relative humidity (percent)", 13, true);
+  out += figText(x0 + 5 * colW, 36, "Wet-bulb depression (°C)", 11.5, true);
+  out += figRect(6, yHead, x0 + 10 * colW - 6, headH, { fill: "#dfe9e2", stroke: S6_GRID, sw: 0.7 });
+  out += figText(32, yHead + 6, "Dry bulb", 10, true);
+  out += figText(32, yHead + 17, "(°C)", 10, true);
+  for (var d = 1; d <= 10; d++) out += figText(x0 + (d - 0.5) * colW, yHead + headH / 2, String(d), 11.5, true);
+  for (var r = 0; r < 16; r++) {
+    var Td = 10 + r, cy = y0 + (r + 0.5) * rowH;
+    out += figRect(6, y0 + r * rowH, x0 + 10 * colW - 6, rowH, { fill: r % 2 ? "#eef6f0" : "#ffffff", stroke: S6_GRID, sw: 0.6 });
+    out += figText(32, cy, String(Td), 11.5, true);
+    for (var c = 0; c < 10; c++) {
+      var v = S6_RH_GRID[Td][c], cx = x0 + (c + 0.5) * colW;
+      if (v === null) out += figRect(x0 + c * colW + 2, y0 + r * rowH + 2, colW - 4, rowH - 4, { fill: "#d8dfda", stroke: "none", sw: 0 });
+      else out += figText(cx, cy, String(v), 11.5, false);
+    }
+  }
+  return out + "</svg>";
+}
+
+/* ---------- Completion table figure (Unit 1 figure parity build,
+   December 15, 2026) ----------
+   A table figure with some cells blanked for the student to
+   complete. headers: column titles; colW: column widths; rows:
+   arrays of cell strings, with null for a blanked cell (drawn
+   shaded, with a short line where the entry belongs). One shared
+   renderer for the instruments and air mass completion tables. */
+function s6TableSVG(headers, colW, rows) {
+  var pad = 6, headH = 32, rowH = 30;
+  var W = pad * 2 + colW.reduce(function (a, b) { return a + b; }, 0);
+  var H = pad * 2 + headH + rows.length * rowH;
+  var xs = [pad];
+  colW.forEach(function (w) { xs.push(xs[xs.length - 1] + w); });
+  var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Table with entries to complete">';
+  out += figRect(pad, pad, W - 2 * pad, headH, { fill: "#dfe9e2", stroke: S6_GRID, sw: 0.7 });
+  headers.forEach(function (h, i) { out += figText((xs[i] + xs[i + 1]) / 2, pad + headH / 2, h, 11.5, true); });
+  rows.forEach(function (row, r) {
+    var y = pad + headH + r * rowH;
+    out += figRect(pad, y, W - 2 * pad, rowH, { fill: r % 2 ? "#f4f8fb" : "#ffffff", stroke: S6_GRID, sw: 0.6 });
+    row.forEach(function (cell, i) {
+      var cx = (xs[i] + xs[i + 1]) / 2;
+      if (cell === null) {
+        out += figRect(xs[i] + 5, y + 5, colW[i] - 10, rowH - 10, { fill: "#eef1ee", stroke: "none", sw: 0 });
+        out += '<line x1="' + (cx - 22) + '" y1="' + (y + rowH / 2) + '" x2="' + (cx + 22) + '" y2="' + (y + rowH / 2) + '" stroke="#9db8a8" stroke-width="1.6"/>';
+      } else {
+        out += figText(cx, y + rowH / 2, cell, 12.5, false);
+      }
+    });
+  });
+  return out + "</svg>";
+}
+
 /* ----- bank-u1.js ----- */
 // CRMARKS: sci-u1-cr-climate=4
 // CRMARKS: sci-u1-cr-frontpass=3
@@ -440,6 +536,22 @@ function s6StoryPanelsSVG(panels) {
 // CRMARKS: sci-u1-stse-interdisciplinary=3
 // CRMARKS: sci-u1-stse-discipline-apply=3
 // CRMARKS: sci-u1-stse-interdisciplinary-why=4
+// Unit 1 figure parity build, December 15, 2026: the psychrometric
+// chart completion (CR, 3), its multiple choice sibling registered
+// bimodal class a (2), and the two completion table entries (CR, 3
+// each). Indicator tags settled from the Science 1206 - 2023
+// Development shell's Unit 1 lesson goals the same day: instruments
+// and psychrometry sit in Section 6, Lesson 1 (Observing, Measuring
+// and Recording Weather), whose goal line is the methodologies and
+// technologies line, SC10.6.5; air masses sit in Section 4, Lesson 1,
+// whose goal line is heat transfer and its effects on weather
+// systems, SC10.6.4. Note: the lessons verify humidity and
+// psychrometer teaching, but the psychrometric chart itself was not
+// verified in readable lesson text.
+// CRMARKS: sci-u1-psychro-chart=3
+// CRMARKS: sci-u1-psychro-read=2
+// CRMARKS: sci-u1-table-instruments=3
+// CRMARKS: sci-u1-table-airmass=3
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // BIMODAL: sci-u1-heatsink-def=b
 // BIMODAL: sci-u1-heatsink-app=b
@@ -460,6 +572,7 @@ function s6StoryPanelsSVG(panels) {
 // BIMODAL: sci-u1-airmass-id=a
 // BIMODAL: sci-u1-airmass-source=b
 // BIMODAL: sci-u1-front-symbols=a
+// BIMODAL: sci-u1-psychro-read=a
 // BIMODAL: sci-u1-front-passage=b
 // BIMODAL: sci-u1-pressure-systems=b
 // BIMODAL: sci-u1-isobars=b
@@ -979,19 +1092,63 @@ E("sci-u1-airmass-source", 1, ["SC10.6.4"], 2, "var", varset([
   }
 ]), ["Use the two properties separately: temperature points to the latitude of the source, moisture points to land or water."]);
 
+/* Completion table: air masses (figure parity build, December 15,
+   2026). The air mass properties are covered in text form by
+   sci-u1-airmass-id and sci-u1-airmass-source above; the assessed
+   library asks for them as a table to complete. Exactly three cells
+   are blanked on every deal, one mark per completed cell. */
+// LEVELBASIS: sci-u1-table-airmass=completion of taught air mass properties in the assessed table format (SC10.6.4)
+E("sci-u1-table-airmass", 1, ["SC10.6.4"], 1, "gen", function () {
+  var ams = [
+    { n: "Continental polar (cP)", s: "Land", t: "Cool", h: "Dry" },
+    { n: "Maritime polar (mP)", s: "Ocean", t: "Cool", h: "Humid" },
+    { n: "Continental tropical (cT)", s: "Land", t: "Warm", h: "Dry" },
+    { n: "Maritime tropical (mT)", s: "Ocean", t: "Warm", h: "Humid" }
+  ];
+  var two = s6shuf(ams).slice(0, 2);
+  var props = ["s", "t", "h"];
+  var labels = { s: "where it forms", t: "temperature", h: "humidity" };
+  var blanks = {};
+  if (s6pick(["full", "split"]) === "full") {
+    var fr = s6ri(0, 1);
+    props.forEach(function (p) { blanks[fr + p] = 1; });
+  } else {
+    var heavy = s6ri(0, 1);
+    s6shuf(props).slice(0, 2).forEach(function (p) { blanks[heavy + p] = 1; });
+    blanks[(1 - heavy) + s6pick(props)] = 1;
+  }
+  var cells = two.map(function (am, r) {
+    return [am.n].concat(props.map(function (p) { return blanks[r + p] ? null : am[p]; }));
+  });
+  var asked = [];
+  two.forEach(function (am, r) {
+    props.forEach(function (p) { if (blanks[r + p]) asked.push(am.n + ", " + labels[p] + ": " + am[p].toLowerCase()); });
+  });
+  var full = two.map(function (am) {
+    return am.n + " forms over " + (am.s === "Land" ? "land" : "the ocean") + ", and is " + am.t.toLowerCase() + " and " + am.h.toLowerCase() + ".";
+  }).join(" ");
+  var q = textq("A class is summarising the air masses that affect the province in a table, and some entries are missing. Complete the table: state every missing entry.",
+    [full],
+    "<b>Model answer:</b> " + full + "<br><br><b>Marking points:</b> 1 mark for each missing entry completed correctly (3 marks): " + asked.join("; ") + ". The classic near miss is the maritime and continental swap inside one latitude band: the two polar air masses are both cool and the two tropical ones are both warm, so the surface the air mass formed over decides its humidity, ocean for humid and land for dry.",
+    {});
+  q.figure = s6TableSVG(["Air mass", "Where it forms", "Temperature", "Humidity"], [172, 106, 106, 96], cells);
+  return q;
+}, ["Use the two letters: c or m tells the surface the air mass formed over, and P or T tells whether it is cool or warm."]);
+
 E("sci-u1-front-symbols", 1, ["SC10.6.4"], 1, "gen", function () {
   var kinds = [
     { kind: "cold", name: "A cold front", why: "Triangles on the line mark a cold front. The triangles point in the direction the front is moving, into the warmer air. (Semicircles would mark a warm front; alternating symbols on opposite sides mark a stationary front.)" },
     { kind: "warm", name: "A warm front", why: "Semicircles on the line mark a warm front. The semicircles sit on the side toward which the front is advancing, as the warm air slides up over the cooler air ahead of it." },
-    { kind: "stationary", name: "A stationary front", why: "Triangles on one side and semicircles on the other mark a stationary front: the boundary between two air masses where neither is advancing, so the front stalls and its weather can linger for days." }
+    { kind: "stationary", name: "A stationary front", why: "Triangles on one side and semicircles on the other mark a stationary front: the boundary between two air masses where neither is advancing, so the front stalls and its weather can linger for days." },
+    { kind: "occluded", name: "An occluded front", why: "Triangles and semicircles together on the same side of the line, drawn in purple, mark an occluded front: a faster cold front has caught up with a warm front and lifted the warm air off the ground. (On a stationary front the two symbol types sit on opposite sides of the line.)" }
   ];
   var k = s6pick(kinds);
   var q = mcq("The diagram shows a segment of a front as it would be drawn on a weather map. Which front is it?",
-    k.name, kinds.filter(function (x) { return x !== k; }).map(function (x) { return x.name; }).concat(["An occluded front"]),
+    k.name, kinds.filter(function (x) { return x !== k; }).map(function (x) { return x.name; }),
     k.why, { kind: k.kind });
   q.figure = s6FrontSVG(k.kind);
   return q;
-}, ["Triangles mean cold, semicircles mean warm, both together on opposite sides mean stationary."]);
+}, ["Triangles mean cold, semicircles mean warm; the two together on opposite sides mean stationary, and on the same side mean occluded."]);
 
 E("sci-u1-front-weather", 1, ["SC10.6.4"], 2, "var", varset([
   function () {
@@ -1215,6 +1372,38 @@ E("sci-u1-instruments", 1, ["SC10.6.5"], 1, "var", varset([
       "Satellites see the cloud patterns of systems across data-empty oceans, exactly the region this province's weather comes from. Surface pressure still comes from barometers on the ground and on buoys and ships.", {});
   }
 ]), ["Name the quantity first, then the instrument: pressure, wind speed, humidity, precipitation, temperature."]);
+
+/* Completion table: instruments (figure parity build, December 15,
+   2026). sci-u1-instruments above covers the pairings as naming
+   questions; the assessed library asks for them as a table with one
+   entry missing in each row, sometimes giving the instrument and
+   sometimes the component. One mark per completed row. */
+// LEVELBASIS: sci-u1-table-instruments=completion of taught instrument pairings in the assessed table format (SC10.6.5)
+E("sci-u1-table-instruments", 1, ["SC10.6.5"], 1, "gen", function () {
+  var pairs = [
+    { c: "Temperature", d: "thermometer", a: "a" },
+    { c: "Atmospheric pressure", d: "barometer", a: "a" },
+    { c: "Wind speed", d: "anemometer", a: "an" },
+    { c: "Wind direction", d: "wind vane", a: "a" },
+    { c: "Amount of rain", d: "rain gauge", a: "a" },
+    { c: "Relative humidity", d: "psychrometer", a: "a" }
+  ];
+  var rows3 = s6shuf(pairs).slice(0, 3);
+  var mode = s6pick(["component", "device", "mixed"]);
+  var cells = rows3.map(function (p, i) {
+    var giveDevice = mode === "device" || (mode === "mixed" && i === 1);
+    return giveDevice ? [null, p.d] : [p.c, null];
+  });
+  var done = rows3.map(function (p, i) {
+    return "Row " + (i + 1) + ": " + p.c + " is measured with " + p.a + " " + p.d + ".";
+  }).join(" ");
+  var q = textq("A school weather station keeps a record sheet pairing each weather component with the instrument that measures it. In the table shown, one entry is missing in each row. Complete the table: for each row, state the missing entry.",
+    [done],
+    "<b>Model answer:</b> " + done + "<br><br><b>Marking points:</b> 1 mark for each row completed correctly (3 marks). The classic near miss is the anemometer offered for wind direction: the anemometer measures wind speed, and wind direction is the wind vane's job. Relative humidity is measured with a psychrometer, the paired wet-bulb and dry-bulb thermometers.",
+    { mode: mode });
+  q.figure = s6TableSVG(["Weather component measured", "Measuring instrument"], [196, 156], cells);
+  return q;
+}, ["Each component on the sheet has exactly one instrument. Work through the rows one at a time."]);
 
 E("sci-u1-wxdata-read", 1, ["SC10.6.5"], 1, "gen", function () {
   var S = s6WxSeries();
@@ -1446,6 +1635,63 @@ E("sci-u1-cr-forecast", 1, ["SC10.6.5"], 2, "var", varset([
       "<b>Model answer:</b> (a) Depression = dry bulb - wet bulb = 24 - 20 = 4 °C. (b) At 24 °C with a depression of 4 °C, the chart gives a relative humidity of 68 percent: the air holds about two thirds of the vapour it could hold at that temperature. (c) Cooling the air lowers its capacity to hold vapour while the actual vapour stays the same, so the relative humidity climbs toward 100 percent. At the dew point the air is saturated and the excess vapour condenses: dew on surfaces, or fog if the whole air layer cools.<br><br><b>Marking points:</b> 1 mark for the depression of 4 °C. 1 mark for reading 68 percent from the correct row and column. 1 mark for the humidity rising on cooling (capacity falls, vapour unchanged) with dew or fog forming at the dew point.", {});
   }
 ]));
+
+/* ---------- Psychrometric chart completion (figure parity build,
+   December 15, 2026) ----------
+   The assessed library hands students the full printed relative
+   humidity chart beside readings to work through; the third arm of
+   sci-u1-cr-forecast above prints only a five-value text excerpt of
+   that chart. These two entries deal the full chart as a figure,
+   drawn from S6_RH_GRID in the helpers, so the figure and every key
+   are read from the same grid and cannot disagree. */
+function s6PsychroStation() {
+  var Td, dep;
+  do { Td = s6ri(10, 25); dep = s6ri(1, 10); } while (s6RH(Td, dep) === null);
+  return { Td: Td, Tw: Td - dep, dep: dep, rh: s6RH(Td, dep) };
+}
+
+// LEVELBASIS: sci-u1-psychro-chart=two-step chart routine: compute the depression, then read the chart (SC10.6.5)
+E("sci-u1-psychro-chart", 1, ["SC10.6.5"], 2, "gen", function () {
+  var A = s6PsychroStation(), B = s6PsychroStation();
+  while (B.Td === A.Td && B.dep === A.dep) B = s6PsychroStation();
+  var q = textq("Two weather stations take psychrometer readings on the same afternoon.\nStation A: dry-bulb temperature " + A.Td + " °C, wet-bulb temperature " + A.Tw + " °C.\nStation B: dry-bulb temperature " + B.Td + " °C, wet-bulb temperature " + B.Tw + " °C.\n(a) Calculate the wet-bulb depression at each station. (1)\n(b) Use the relative humidity chart shown to find the relative humidity at each station. (2)",
+    ["Station A: depression " + A.dep + " °C, relative humidity " + A.rh + " percent. Station B: depression " + B.dep + " °C, relative humidity " + B.rh + " percent."],
+    "<b>Model answer:</b> (a) Wet-bulb depression = dry bulb - wet bulb. Station A: " + A.Td + " - " + A.Tw + " = " + A.dep + " °C. Station B: " + B.Td + " - " + B.Tw + " = " + B.dep + " °C. (b) Find the dry-bulb row on the chart and move across to the depression column. Station A: row " + A.Td + " °C, column " + A.dep + " °C gives a relative humidity of " + A.rh + " percent. Station B: row " + B.Td + " °C, column " + B.dep + " °C gives " + B.rh + " percent.<br><br><b>Marking points:</b> 1 mark for both depressions calculated correctly (dry bulb minus wet bulb at each station). 1 mark for each relative humidity read from the correct row and column (2 marks). Using the wet-bulb temperature itself as the depression, or reading the row above or below the dry-bulb row, earns no mark for that station.",
+    { TdA: A.Td, depA: A.dep, rhA: A.rh, TdB: B.Td, depB: B.dep, rhB: B.rh });
+  q.figure = s6RHChartSVG();
+  return q;
+}, ["First subtract: depression = dry bulb - wet bulb. Then find the dry-bulb row and read across to that depression column."]);
+
+// LEVELBASIS: sci-u1-psychro-read=two-step chart routine in selected response: compute the depression, then read the chart (SC10.6.5)
+E("sci-u1-psychro-read", 1, ["SC10.6.5"], 2, "gen", function () {
+  var S = s6PsychroStation();
+  var key = S.rh + " percent";
+  var cands = [];
+  /* Distractor rules, in order: row slip (the dry-bulb row one up or
+     one down at the same depression), column slip (the depression
+     off by one in the same row), wet bulb as depression (the
+     wet-bulb reading itself used as the column). */
+  if (s6RH(S.Td - 1, S.dep) !== null) cands.push(s6RH(S.Td - 1, S.dep));
+  if (s6RH(S.Td + 1, S.dep) !== null) cands.push(s6RH(S.Td + 1, S.dep));
+  if (s6RH(S.Td, S.dep - 1) !== null) cands.push(s6RH(S.Td, S.dep - 1));
+  if (s6RH(S.Td, S.dep + 1) !== null) cands.push(s6RH(S.Td, S.dep + 1));
+  if (S.Tw >= 1 && S.Tw <= 10 && s6RH(S.Td, S.Tw) !== null) cands.push(s6RH(S.Td, S.Tw));
+  var ds = s6dis(key, cands.map(function (v) { return v + " percent"; }), 3);
+  var fill = [s6RH(S.Td, S.dep + 2), s6RH(S.Td, S.dep - 2), s6RH(S.Td + 2, S.dep), s6RH(S.Td - 2, S.dep), s6RH(S.Td + 1, S.dep + 1), s6RH(S.Td - 1, S.dep - 1)];
+  for (var i = 0; i < fill.length && ds.length < 3; i++) {
+    if (fill[i] === null || fill[i] === undefined) continue;
+    var t = fill[i] + " percent";
+    if (t !== key && ds.indexOf(t) < 0) ds.push(t);
+  }
+  var bump = 4;
+  while (ds.length < 3) { var w = (S.rh + bump) + " percent"; if (w !== key && ds.indexOf(w) < 0) ds.push(w); bump += 3; }
+  var q = mcq("A psychrometer at a weather station reads a dry-bulb temperature of " + S.Td + " °C and a wet-bulb temperature of " + S.Tw + " °C. Using the relative humidity chart shown, the relative humidity at the station is",
+    key, ds,
+    "Depression = dry bulb - wet bulb = " + S.Td + " - " + S.Tw + " = " + S.dep + " °C. On the chart, the row for a dry-bulb temperature of " + S.Td + " °C and the column for a depression of " + S.dep + " °C meet at " + S.rh + " percent.",
+    { Td: S.Td, Tw: S.Tw, dep: S.dep, rh: S.rh });
+  q.figure = s6RHChartSVG();
+  return q;
+}, ["First subtract: depression = dry bulb - wet bulb. Then find the dry-bulb row and read across to that depression column."]);
 
 /* ---------- Inventory top-ups (library slot coverage: spheres, jet stream, clouds, precipitation, mountain winds, weather lore) ---------- */
 
@@ -6218,17 +6464,17 @@ BANK.forEach(function(e){if(({"sci-u3-dt-read":1,"sci-u3-dt-match":1,"sci-u3-vt-
 /* ============ Constructed-response marks (generated) ============ */
 /* Built by assemble-bank.py from the CRMARKS manifests at the top of
    each unit file. Exam Section B draws only from these entries. */
-window.__BANK_CRMARKS={"sci-u1-airmass-id":2,"sci-u1-airmass-source":3,"sci-u1-albedo":2,"sci-u1-albedo-effect":3,"sci-u1-climate-factors":3,"sci-u1-clouds":2,"sci-u1-conduction-materials":3,"sci-u1-coriolis":3,"sci-u1-cr-airmass":3,"sci-u1-cr-climate":4,"sci-u1-cr-forecast":3,"sci-u1-cr-frontpass":3,"sci-u1-cr-mapdescribe":4,"sci-u1-current-effects":4,"sci-u1-currents-cause":2,"sci-u1-extreme":2,"sci-u1-forecast-reason":4,"sci-u1-front-passage":4,"sci-u1-front-symbols":2,"sci-u1-greenhouse":3,"sci-u1-heatsink-app":3,"sci-u1-heatsink-def":2,"sci-u1-isobars":3,"sci-u1-jetstream":2,"sci-u1-labrador-current":3,"sci-u1-low-formation":3,"sci-u1-map-conditions":3,"sci-u1-map-predict":4,"sci-u1-map-read":2,"sci-u1-mountain-winds":3,"sci-u1-precipitation":3,"sci-u1-pressure-systems":2,"sci-u1-pressure-tendency":3,"sci-u1-sea-breeze":4,"sci-u1-spheres":2,"sci-u1-station-model":3,"sci-u1-stse-canada-anemometer":2,"sci-u1-stse-canada-humidex":2,"sci-u1-stse-canada-mars":3,"sci-u1-stse-canada-models":3,"sci-u1-stse-canada-uv":2,"sci-u1-stse-co2-evidence":3,"sci-u1-stse-computers":3,"sci-u1-stse-discipline-apply":3,"sci-u1-stse-disciplines":2,"sci-u1-stse-disciplines-more":2,"sci-u1-stse-evidence-test":3,"sci-u1-stse-explain-judge":4,"sci-u1-stse-explanation":2,"sci-u1-stse-greenhouse-evidence":3,"sci-u1-stse-hurricane":3,"sci-u1-stse-instruments":2,"sci-u1-stse-interdisciplinary":3,"sci-u1-stse-interdisciplinary-why":4,"sci-u1-stse-models":2,"sci-u1-stse-new-evidence":4,"sci-u1-stse-past-climate":3,"sci-u1-stse-personal-activities":3,"sci-u1-stse-radar":2,"sci-u1-stse-revision-examples":3,"sci-u1-stse-satellites":3,"sci-u1-stse-tech-judge":4,"sci-u1-stse-tech-revises":3,"sci-u1-stse-tentative":2,"sci-u1-transfer-explain":3,"sci-u1-transfer-homes":2,"sci-u1-transfer-id":2,"sci-u1-watercycle":3,"sci-u1-weather-lore":2,"sci-u1-windbelts-calm":3,"sci-u1-windbelts-id":2,"sci-u1-wxdata-front":4,"sci-u1-wxdata-predict":3,"sci-u1-wxdata-read":2,"sci-u2-acid-formulas":3,"sci-u2-acid-rain":4,"sci-u2-balance-cr":3,"sci-u2-balance-sd":3,"sci-u2-base-properties":2,"sci-u2-catalyst-curve":4,"sci-u2-classify-basic":3,"sci-u2-classify-replacement":3,"sci-u2-collision":3,"sci-u2-conservation-why":3,"sci-u2-cr-balance":3,"sci-u2-cr-identify-solutions":4,"sci-u2-cr-naming":4,"sci-u2-cr-neutral":4,"sci-u2-cr-nomenclature":2,"sci-u2-cr-rates":3,"sci-u2-eq-atoms":4,"sci-u2-formula-atoms":3,"sci-u2-formula-poly":3,"sci-u2-formula-simple":2,"sci-u2-identify":3,"sci-u2-indicators":3,"sci-u2-ion-count":3,"sci-u2-mass-basic":3,"sci-u2-name-advanced":3,"sci-u2-name-molecular":3,"sci-u2-name-simple":2,"sci-u2-naming-rules":2,"sci-u2-neut-apps":3,"sci-u2-neut-equation":3,"sci-u2-neut-reason":4,"sci-u2-ph-compare":3,"sci-u2-ph-scale":2,"sci-u2-products":3,"sci-u2-rate-scenarios":3,"sci-u2-rates-curve":4,"sci-u2-rates-experiment":4,"sci-u2-rates-factors":2,"sci-u2-salts":3,"sci-u2-stse-antacid":2,"sci-u2-stse-antacid-equation":4,"sci-u2-stse-everyday-neutralization":3,"sci-u2-stse-hazard-symbols":3,"sci-u2-stse-liming":3,"sci-u2-stse-name-formula":3,"sci-u2-stse-nomenclature":2,"sci-u2-stse-nomenclature-case":4,"sci-u2-stse-one-name":3,"sci-u2-stse-oven-cleaner":4,"sci-u2-stse-ph-control":3,"sci-u2-stse-predict-properties":3,"sci-u2-stse-product-categories":3,"sci-u2-stse-trivial-names":2,"sci-u2-stse-without-reaction":3,"sci-u2-symbolic-read":3,"sci-u2-types-def":2,"sci-u2-whmis-images":2,"sci-u2-whmis-safety":2,"sci-u2-whmis-symbols":2,"sci-u3-accel-calc":3,"sci-u3-accel-plain":2,"sci-u3-accel-solve":3,"sci-u3-accuracy":2,"sci-u3-avg-velocity-table":3,"sci-u3-avgspeed":3,"sci-u3-avgvelocity":4,"sci-u3-convert":3,"sci-u3-cr-delivery-trip":3,"sci-u3-cr-dtgraph":3,"sci-u3-cr-trip":4,"sci-u3-cr-two-leg-journey":4,"sci-u3-cr-vt-deceleration":4,"sci-u3-cr-vtgraph":3,"sci-u3-disp-scenarios":3,"sci-u3-dist-disp":3,"sci-u3-dt-instant":4,"sci-u3-dt-match":3,"sci-u3-dt-read":3,"sci-u3-dt-shapes":2,"sci-u3-dt-slope":4,"sci-u3-dt-story":3,"sci-u3-motion-vocab":2,"sci-u3-round-trip":4,"sci-u3-scalar-vector":2,"sci-u3-scale":3,"sci-u3-sigfigs-calc":3,"sci-u3-sigfigs-count":2,"sci-u3-sigfigs-round":3,"sci-u3-speed-simple":2,"sci-u3-speed-solve":3,"sci-u3-units":2,"sci-u3-vt-accel":4,"sci-u3-vt-area":4,"sci-u3-vt-read":3,"sci-u3-vt-segments-calc":3,"sci-u4-adaptations":3,"sci-u4-bioaccum-calc":3,"sci-u4-bioaccum-concepts":3,"sci-u4-bioaccum-table":4,"sci-u4-biodiversity":3,"sci-u4-biodiversity-judge":3,"sci-u4-biomes":2,"sci-u4-carbon-cycle":3,"sci-u4-cr-bioaccum":3,"sci-u4-cr-biodiv":2,"sci-u4-cr-cycle":4,"sci-u4-cr-energy-transfer":2,"sci-u4-cr-fragmentation":3,"sci-u4-cr-pesticide-chain":2,"sci-u4-cr-scene":3,"sci-u4-cr-soil":2,"sci-u4-cycle-reason":4,"sci-u4-external":4,"sci-u4-external-effects":3,"sci-u4-foodchain":2,"sci-u4-foodweb":3,"sci-u4-growth-curves":3,"sci-u4-invasive":2,"sci-u4-limiting":3,"sci-u4-niche-habitat":3,"sci-u4-nitrogen":3,"sci-u4-organization":2,"sci-u4-pop-change":3,"sci-u4-soil":2,"sci-u4-soil-ph":3,"sci-u4-soil-texture-judge":3,"sci-u4-species-risk":3,"sci-u4-sustainability":3,"sci-u4-symbiosis":2};
+window.__BANK_CRMARKS={"sci-u1-airmass-id":2,"sci-u1-airmass-source":3,"sci-u1-albedo":2,"sci-u1-albedo-effect":3,"sci-u1-climate-factors":3,"sci-u1-clouds":2,"sci-u1-conduction-materials":3,"sci-u1-coriolis":3,"sci-u1-cr-airmass":3,"sci-u1-cr-climate":4,"sci-u1-cr-forecast":3,"sci-u1-cr-frontpass":3,"sci-u1-cr-mapdescribe":4,"sci-u1-current-effects":4,"sci-u1-currents-cause":2,"sci-u1-extreme":2,"sci-u1-forecast-reason":4,"sci-u1-front-passage":4,"sci-u1-front-symbols":2,"sci-u1-greenhouse":3,"sci-u1-heatsink-app":3,"sci-u1-heatsink-def":2,"sci-u1-isobars":3,"sci-u1-jetstream":2,"sci-u1-labrador-current":3,"sci-u1-low-formation":3,"sci-u1-map-conditions":3,"sci-u1-map-predict":4,"sci-u1-map-read":2,"sci-u1-mountain-winds":3,"sci-u1-precipitation":3,"sci-u1-pressure-systems":2,"sci-u1-pressure-tendency":3,"sci-u1-psychro-chart":3,"sci-u1-psychro-read":2,"sci-u1-sea-breeze":4,"sci-u1-spheres":2,"sci-u1-station-model":3,"sci-u1-stse-canada-anemometer":2,"sci-u1-stse-canada-humidex":2,"sci-u1-stse-canada-mars":3,"sci-u1-stse-canada-models":3,"sci-u1-stse-canada-uv":2,"sci-u1-stse-co2-evidence":3,"sci-u1-stse-computers":3,"sci-u1-stse-discipline-apply":3,"sci-u1-stse-disciplines":2,"sci-u1-stse-disciplines-more":2,"sci-u1-stse-evidence-test":3,"sci-u1-stse-explain-judge":4,"sci-u1-stse-explanation":2,"sci-u1-stse-greenhouse-evidence":3,"sci-u1-stse-hurricane":3,"sci-u1-stse-instruments":2,"sci-u1-stse-interdisciplinary":3,"sci-u1-stse-interdisciplinary-why":4,"sci-u1-stse-models":2,"sci-u1-stse-new-evidence":4,"sci-u1-stse-past-climate":3,"sci-u1-stse-personal-activities":3,"sci-u1-stse-radar":2,"sci-u1-stse-revision-examples":3,"sci-u1-stse-satellites":3,"sci-u1-stse-tech-judge":4,"sci-u1-stse-tech-revises":3,"sci-u1-stse-tentative":2,"sci-u1-table-airmass":3,"sci-u1-table-instruments":3,"sci-u1-transfer-explain":3,"sci-u1-transfer-homes":2,"sci-u1-transfer-id":2,"sci-u1-watercycle":3,"sci-u1-weather-lore":2,"sci-u1-windbelts-calm":3,"sci-u1-windbelts-id":2,"sci-u1-wxdata-front":4,"sci-u1-wxdata-predict":3,"sci-u1-wxdata-read":2,"sci-u2-acid-formulas":3,"sci-u2-acid-rain":4,"sci-u2-balance-cr":3,"sci-u2-balance-sd":3,"sci-u2-base-properties":2,"sci-u2-catalyst-curve":4,"sci-u2-classify-basic":3,"sci-u2-classify-replacement":3,"sci-u2-collision":3,"sci-u2-conservation-why":3,"sci-u2-cr-balance":3,"sci-u2-cr-identify-solutions":4,"sci-u2-cr-naming":4,"sci-u2-cr-neutral":4,"sci-u2-cr-nomenclature":2,"sci-u2-cr-rates":3,"sci-u2-eq-atoms":4,"sci-u2-formula-atoms":3,"sci-u2-formula-poly":3,"sci-u2-formula-simple":2,"sci-u2-identify":3,"sci-u2-indicators":3,"sci-u2-ion-count":3,"sci-u2-mass-basic":3,"sci-u2-name-advanced":3,"sci-u2-name-molecular":3,"sci-u2-name-simple":2,"sci-u2-naming-rules":2,"sci-u2-neut-apps":3,"sci-u2-neut-equation":3,"sci-u2-neut-reason":4,"sci-u2-ph-compare":3,"sci-u2-ph-scale":2,"sci-u2-products":3,"sci-u2-rate-scenarios":3,"sci-u2-rates-curve":4,"sci-u2-rates-experiment":4,"sci-u2-rates-factors":2,"sci-u2-salts":3,"sci-u2-stse-antacid":2,"sci-u2-stse-antacid-equation":4,"sci-u2-stse-everyday-neutralization":3,"sci-u2-stse-hazard-symbols":3,"sci-u2-stse-liming":3,"sci-u2-stse-name-formula":3,"sci-u2-stse-nomenclature":2,"sci-u2-stse-nomenclature-case":4,"sci-u2-stse-one-name":3,"sci-u2-stse-oven-cleaner":4,"sci-u2-stse-ph-control":3,"sci-u2-stse-predict-properties":3,"sci-u2-stse-product-categories":3,"sci-u2-stse-trivial-names":2,"sci-u2-stse-without-reaction":3,"sci-u2-symbolic-read":3,"sci-u2-types-def":2,"sci-u2-whmis-images":2,"sci-u2-whmis-safety":2,"sci-u2-whmis-symbols":2,"sci-u3-accel-calc":3,"sci-u3-accel-plain":2,"sci-u3-accel-solve":3,"sci-u3-accuracy":2,"sci-u3-avg-velocity-table":3,"sci-u3-avgspeed":3,"sci-u3-avgvelocity":4,"sci-u3-convert":3,"sci-u3-cr-delivery-trip":3,"sci-u3-cr-dtgraph":3,"sci-u3-cr-trip":4,"sci-u3-cr-two-leg-journey":4,"sci-u3-cr-vt-deceleration":4,"sci-u3-cr-vtgraph":3,"sci-u3-disp-scenarios":3,"sci-u3-dist-disp":3,"sci-u3-dt-instant":4,"sci-u3-dt-match":3,"sci-u3-dt-read":3,"sci-u3-dt-shapes":2,"sci-u3-dt-slope":4,"sci-u3-dt-story":3,"sci-u3-motion-vocab":2,"sci-u3-round-trip":4,"sci-u3-scalar-vector":2,"sci-u3-scale":3,"sci-u3-sigfigs-calc":3,"sci-u3-sigfigs-count":2,"sci-u3-sigfigs-round":3,"sci-u3-speed-simple":2,"sci-u3-speed-solve":3,"sci-u3-units":2,"sci-u3-vt-accel":4,"sci-u3-vt-area":4,"sci-u3-vt-read":3,"sci-u3-vt-segments-calc":3,"sci-u4-adaptations":3,"sci-u4-bioaccum-calc":3,"sci-u4-bioaccum-concepts":3,"sci-u4-bioaccum-table":4,"sci-u4-biodiversity":3,"sci-u4-biodiversity-judge":3,"sci-u4-biomes":2,"sci-u4-carbon-cycle":3,"sci-u4-cr-bioaccum":3,"sci-u4-cr-biodiv":2,"sci-u4-cr-cycle":4,"sci-u4-cr-energy-transfer":2,"sci-u4-cr-fragmentation":3,"sci-u4-cr-pesticide-chain":2,"sci-u4-cr-scene":3,"sci-u4-cr-soil":2,"sci-u4-cycle-reason":4,"sci-u4-external":4,"sci-u4-external-effects":3,"sci-u4-foodchain":2,"sci-u4-foodweb":3,"sci-u4-growth-curves":3,"sci-u4-invasive":2,"sci-u4-limiting":3,"sci-u4-niche-habitat":3,"sci-u4-nitrogen":3,"sci-u4-organization":2,"sci-u4-pop-change":3,"sci-u4-soil":2,"sci-u4-soil-ph":3,"sci-u4-soil-texture-judge":3,"sci-u4-species-risk":3,"sci-u4-sustainability":3,"sci-u4-symbiosis":2};
 /* ============ Bimodal entries (generated) ============ */
 /* Built by assemble-bank.py from the BIMODAL manifests in the unit
    files (Spec-Bimodal-Questions-2026-11-19.md): entries whose
    multiple-choice questions may be stripped to constructed
    response, class a (online-checkable) or b (print/self-check). */
-window.__BANK_BIMODAL={"sci-u1-airmass-id":"a","sci-u1-airmass-source":"b","sci-u1-albedo":"a","sci-u1-albedo-effect":"b","sci-u1-climate-factors":"b","sci-u1-clouds":"b","sci-u1-conduction-materials":"b","sci-u1-coriolis":"b","sci-u1-current-effects":"b","sci-u1-currents-cause":"b","sci-u1-extreme":"b","sci-u1-forecast-reason":"b","sci-u1-front-passage":"b","sci-u1-front-symbols":"a","sci-u1-greenhouse":"b","sci-u1-heatsink-app":"b","sci-u1-heatsink-def":"b","sci-u1-isobars":"b","sci-u1-jetstream":"b","sci-u1-labrador-current":"b","sci-u1-low-formation":"b","sci-u1-map-conditions":"a","sci-u1-map-predict":"b","sci-u1-map-read":"a","sci-u1-mountain-winds":"b","sci-u1-precipitation":"b","sci-u1-pressure-systems":"b","sci-u1-pressure-tendency":"b","sci-u1-sea-breeze":"b","sci-u1-spheres":"b","sci-u1-station-model":"b","sci-u1-stse-canada-anemometer":"b","sci-u1-stse-canada-humidex":"b","sci-u1-stse-canada-mars":"b","sci-u1-stse-canada-models":"b","sci-u1-stse-canada-uv":"b","sci-u1-stse-co2-evidence":"b","sci-u1-stse-computers":"b","sci-u1-stse-discipline-apply":"a","sci-u1-stse-disciplines":"a","sci-u1-stse-disciplines-more":"a","sci-u1-stse-evidence-test":"b","sci-u1-stse-explain-judge":"b","sci-u1-stse-explanation":"b","sci-u1-stse-greenhouse-evidence":"b","sci-u1-stse-hurricane":"b","sci-u1-stse-instruments":"b","sci-u1-stse-interdisciplinary":"b","sci-u1-stse-interdisciplinary-why":"b","sci-u1-stse-models":"b","sci-u1-stse-new-evidence":"b","sci-u1-stse-past-climate":"b","sci-u1-stse-personal-activities":"a","sci-u1-stse-radar":"b","sci-u1-stse-revision-examples":"b","sci-u1-stse-satellites":"b","sci-u1-stse-tech-judge":"b","sci-u1-stse-tech-revises":"b","sci-u1-stse-tentative":"b","sci-u1-transfer-explain":"b","sci-u1-transfer-homes":"b","sci-u1-transfer-id":"a","sci-u1-watercycle":"b","sci-u1-weather-lore":"b","sci-u1-windbelts-calm":"a","sci-u1-windbelts-id":"a","sci-u1-wxdata-front":"a","sci-u1-wxdata-predict":"b","sci-u1-wxdata-read":"a","sci-u2-acid-formulas":"a","sci-u2-acid-rain":"b","sci-u2-balance-cr":"a","sci-u2-balance-sd":"a","sci-u2-base-properties":"a","sci-u2-catalyst-curve":"b","sci-u2-classify-basic":"a","sci-u2-classify-replacement":"a","sci-u2-collision":"b","sci-u2-conservation-why":"b","sci-u2-eq-atoms":"a","sci-u2-formula-atoms":"a","sci-u2-formula-poly":"a","sci-u2-formula-simple":"a","sci-u2-identify":"b","sci-u2-indicators":"b","sci-u2-ion-count":"a","sci-u2-mass-basic":"b","sci-u2-name-advanced":"a","sci-u2-name-molecular":"a","sci-u2-name-simple":"a","sci-u2-naming-rules":"b","sci-u2-neut-apps":"b","sci-u2-neut-equation":"a","sci-u2-neut-reason":"b","sci-u2-ph-compare":"b","sci-u2-ph-scale":"b","sci-u2-products":"a","sci-u2-rate-scenarios":"b","sci-u2-rates-curve":"b","sci-u2-rates-experiment":"b","sci-u2-rates-factors":"b","sci-u2-salts":"b","sci-u2-stse-antacid":"b","sci-u2-stse-antacid-equation":"b","sci-u2-stse-everyday-neutralization":"b","sci-u2-stse-hazard-symbols":"b","sci-u2-stse-liming":"b","sci-u2-stse-name-formula":"b","sci-u2-stse-nomenclature":"b","sci-u2-stse-nomenclature-case":"b","sci-u2-stse-one-name":"b","sci-u2-stse-oven-cleaner":"b","sci-u2-stse-ph-control":"b","sci-u2-stse-predict-properties":"b","sci-u2-stse-product-categories":"b","sci-u2-stse-trivial-names":"b","sci-u2-stse-without-reaction":"b","sci-u2-symbolic-read":"b","sci-u2-types-def":"b","sci-u2-whmis-images":"b","sci-u2-whmis-safety":"b","sci-u2-whmis-symbols":"b","sci-u3-accel-calc":"a","sci-u3-accel-plain":"a","sci-u3-accel-solve":"a","sci-u3-accuracy":"b","sci-u3-avg-velocity-table":"a","sci-u3-avgspeed":"a","sci-u3-avgvelocity":"a","sci-u3-convert":"a","sci-u3-disp-scenarios":"b","sci-u3-dist-disp":"a","sci-u3-dt-instant":"a","sci-u3-dt-match":"b","sci-u3-dt-read":"b","sci-u3-dt-shapes":"a","sci-u3-dt-slope":"a","sci-u3-dt-story":"a","sci-u3-motion-vocab":"b","sci-u3-round-trip":"a","sci-u3-scalar-vector":"b","sci-u3-scale":"a","sci-u3-sigfigs-calc":"a","sci-u3-sigfigs-count":"a","sci-u3-sigfigs-round":"a","sci-u3-speed-simple":"a","sci-u3-speed-solve":"a","sci-u3-units":"b","sci-u3-vt-accel":"a","sci-u3-vt-area":"a","sci-u3-vt-read":"b","sci-u3-vt-segments-calc":"a","sci-u4-adaptations":"b","sci-u4-bioaccum-calc":"a","sci-u4-bioaccum-concepts":"b","sci-u4-bioaccum-table":"b","sci-u4-biodiversity":"b","sci-u4-biodiversity-judge":"b","sci-u4-biomes":"b","sci-u4-carbon-cycle":"a","sci-u4-cycle-reason":"b","sci-u4-external":"b","sci-u4-external-effects":"b","sci-u4-foodchain":"b","sci-u4-foodweb":"b","sci-u4-growth-curves":"b","sci-u4-invasive":"b","sci-u4-limiting":"b","sci-u4-niche-habitat":"b","sci-u4-nitrogen":"b","sci-u4-organization":"b","sci-u4-pop-change":"a","sci-u4-soil":"b","sci-u4-soil-ph":"b","sci-u4-soil-texture-judge":"b","sci-u4-species-risk":"b","sci-u4-sustainability":"b","sci-u4-symbiosis":"b"};
+window.__BANK_BIMODAL={"sci-u1-airmass-id":"a","sci-u1-airmass-source":"b","sci-u1-albedo":"a","sci-u1-albedo-effect":"b","sci-u1-climate-factors":"b","sci-u1-clouds":"b","sci-u1-conduction-materials":"b","sci-u1-coriolis":"b","sci-u1-current-effects":"b","sci-u1-currents-cause":"b","sci-u1-extreme":"b","sci-u1-forecast-reason":"b","sci-u1-front-passage":"b","sci-u1-front-symbols":"a","sci-u1-greenhouse":"b","sci-u1-heatsink-app":"b","sci-u1-heatsink-def":"b","sci-u1-isobars":"b","sci-u1-jetstream":"b","sci-u1-labrador-current":"b","sci-u1-low-formation":"b","sci-u1-map-conditions":"a","sci-u1-map-predict":"b","sci-u1-map-read":"a","sci-u1-mountain-winds":"b","sci-u1-precipitation":"b","sci-u1-pressure-systems":"b","sci-u1-pressure-tendency":"b","sci-u1-psychro-read":"a","sci-u1-sea-breeze":"b","sci-u1-spheres":"b","sci-u1-station-model":"b","sci-u1-stse-canada-anemometer":"b","sci-u1-stse-canada-humidex":"b","sci-u1-stse-canada-mars":"b","sci-u1-stse-canada-models":"b","sci-u1-stse-canada-uv":"b","sci-u1-stse-co2-evidence":"b","sci-u1-stse-computers":"b","sci-u1-stse-discipline-apply":"a","sci-u1-stse-disciplines":"a","sci-u1-stse-disciplines-more":"a","sci-u1-stse-evidence-test":"b","sci-u1-stse-explain-judge":"b","sci-u1-stse-explanation":"b","sci-u1-stse-greenhouse-evidence":"b","sci-u1-stse-hurricane":"b","sci-u1-stse-instruments":"b","sci-u1-stse-interdisciplinary":"b","sci-u1-stse-interdisciplinary-why":"b","sci-u1-stse-models":"b","sci-u1-stse-new-evidence":"b","sci-u1-stse-past-climate":"b","sci-u1-stse-personal-activities":"a","sci-u1-stse-radar":"b","sci-u1-stse-revision-examples":"b","sci-u1-stse-satellites":"b","sci-u1-stse-tech-judge":"b","sci-u1-stse-tech-revises":"b","sci-u1-stse-tentative":"b","sci-u1-transfer-explain":"b","sci-u1-transfer-homes":"b","sci-u1-transfer-id":"a","sci-u1-watercycle":"b","sci-u1-weather-lore":"b","sci-u1-windbelts-calm":"a","sci-u1-windbelts-id":"a","sci-u1-wxdata-front":"a","sci-u1-wxdata-predict":"b","sci-u1-wxdata-read":"a","sci-u2-acid-formulas":"a","sci-u2-acid-rain":"b","sci-u2-balance-cr":"a","sci-u2-balance-sd":"a","sci-u2-base-properties":"a","sci-u2-catalyst-curve":"b","sci-u2-classify-basic":"a","sci-u2-classify-replacement":"a","sci-u2-collision":"b","sci-u2-conservation-why":"b","sci-u2-eq-atoms":"a","sci-u2-formula-atoms":"a","sci-u2-formula-poly":"a","sci-u2-formula-simple":"a","sci-u2-identify":"b","sci-u2-indicators":"b","sci-u2-ion-count":"a","sci-u2-mass-basic":"b","sci-u2-name-advanced":"a","sci-u2-name-molecular":"a","sci-u2-name-simple":"a","sci-u2-naming-rules":"b","sci-u2-neut-apps":"b","sci-u2-neut-equation":"a","sci-u2-neut-reason":"b","sci-u2-ph-compare":"b","sci-u2-ph-scale":"b","sci-u2-products":"a","sci-u2-rate-scenarios":"b","sci-u2-rates-curve":"b","sci-u2-rates-experiment":"b","sci-u2-rates-factors":"b","sci-u2-salts":"b","sci-u2-stse-antacid":"b","sci-u2-stse-antacid-equation":"b","sci-u2-stse-everyday-neutralization":"b","sci-u2-stse-hazard-symbols":"b","sci-u2-stse-liming":"b","sci-u2-stse-name-formula":"b","sci-u2-stse-nomenclature":"b","sci-u2-stse-nomenclature-case":"b","sci-u2-stse-one-name":"b","sci-u2-stse-oven-cleaner":"b","sci-u2-stse-ph-control":"b","sci-u2-stse-predict-properties":"b","sci-u2-stse-product-categories":"b","sci-u2-stse-trivial-names":"b","sci-u2-stse-without-reaction":"b","sci-u2-symbolic-read":"b","sci-u2-types-def":"b","sci-u2-whmis-images":"b","sci-u2-whmis-safety":"b","sci-u2-whmis-symbols":"b","sci-u3-accel-calc":"a","sci-u3-accel-plain":"a","sci-u3-accel-solve":"a","sci-u3-accuracy":"b","sci-u3-avg-velocity-table":"a","sci-u3-avgspeed":"a","sci-u3-avgvelocity":"a","sci-u3-convert":"a","sci-u3-disp-scenarios":"b","sci-u3-dist-disp":"a","sci-u3-dt-instant":"a","sci-u3-dt-match":"b","sci-u3-dt-read":"b","sci-u3-dt-shapes":"a","sci-u3-dt-slope":"a","sci-u3-dt-story":"a","sci-u3-motion-vocab":"b","sci-u3-round-trip":"a","sci-u3-scalar-vector":"b","sci-u3-scale":"a","sci-u3-sigfigs-calc":"a","sci-u3-sigfigs-count":"a","sci-u3-sigfigs-round":"a","sci-u3-speed-simple":"a","sci-u3-speed-solve":"a","sci-u3-units":"b","sci-u3-vt-accel":"a","sci-u3-vt-area":"a","sci-u3-vt-read":"b","sci-u3-vt-segments-calc":"a","sci-u4-adaptations":"b","sci-u4-bioaccum-calc":"a","sci-u4-bioaccum-concepts":"b","sci-u4-bioaccum-table":"b","sci-u4-biodiversity":"b","sci-u4-biodiversity-judge":"b","sci-u4-biomes":"b","sci-u4-carbon-cycle":"a","sci-u4-cycle-reason":"b","sci-u4-external":"b","sci-u4-external-effects":"b","sci-u4-foodchain":"b","sci-u4-foodweb":"b","sci-u4-growth-curves":"b","sci-u4-invasive":"b","sci-u4-limiting":"b","sci-u4-niche-habitat":"b","sci-u4-nitrogen":"b","sci-u4-organization":"b","sci-u4-pop-change":"a","sci-u4-soil":"b","sci-u4-soil-ph":"b","sci-u4-soil-texture-judge":"b","sci-u4-species-risk":"b","sci-u4-sustainability":"b","sci-u4-symbiosis":"b"};
 /* ============ Level basis labels (generated) ============ */
 /* Built by assemble-bank.py from the LEVELBASIS comments at each
    audited entry (November 25, 2026): the criterion that decided
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={"sci-u1-cr-airmass":"classify air masses from station-plot evidence against the taught criteria (SC10.6.4)","sci-u1-cr-forecast":"chart routine and taught trend forecast from station data (SC10.6.5)","sci-u1-cr-frontpass":"identify a front from its canonical passage record and restate the taught model (SC10.6.4, SC10.6.5)","sci-u1-current-effects":"apply the taught current-to-air mechanism to a stated case (SC10.6.3)","sci-u1-forecast-reason":"recognize the taught approach-signals principle of forecasting (SC10.6.5, SC10.6.4)","sci-u1-front-passage":"recognize the textbook frontal-passage signature in an instrument sequence (SC10.6.4)","sci-u1-heatsink-data":"compute two temperature ranges and apply the taught heat-sink signature (SC10.6.1)","sci-u1-map-predict":"read the taught frontal-passage pattern for a stated map position (SC10.6.4, SC10.6.5)","sci-u1-sea-breeze":"run the taught sea and land breeze mechanism once (SC10.6.3, SC10.6.2)","sci-u1-stse-explain-judge":"recognize the taught testability criterion for explanations (SC10.5.1)","sci-u1-stse-interdisciplinary-why":"recognize the taught rationale for interdisciplinary work (SC10.5.6)","sci-u1-stse-new-evidence":"recognize revision on new evidence as the taught norm (SC10.5.5)","sci-u1-stse-tech-judge":"recognize that new instruments revise earlier estimates (SC10.5.3)","sci-u1-wxdata-front":"read a data table for the taught frontal-passage signature (SC10.6.5)","sci-u2-acid-rain":"recognize the taught buffering account for acid rain (SC10.8.5)","sci-u2-catalyst-curve":"read the catalyst energy diagram's taught features (SC10.8.6)","sci-u2-cr-balance":"balance, classify and verify conservation (SC10.8.2, SC10.8.3)","sci-u2-cr-neutral":"word equation plus the taught neutralization mechanism in context (SC10.8.5)","sci-u2-cr-rates":"apply the taught rate factors and collision story in context (SC10.8.6)","sci-u2-eq-atoms":"count one element's atoms on one side of a balanced equation (SC10.8.2)","sci-u2-neut-reason":"run the taught neutralization mechanism on a stated case (SC10.8.5)","sci-u2-rates-curve":"read rate curves by slope and plateau (SC10.8.6)","sci-u2-rates-experiment":"taught denaturation account and fair-test comparison (SC10.8.6)","sci-u2-stse-antacid-equation":"read one fact off a given equation: product gas, or charge balance (SC10.7.3)","sci-u2-stse-integral-judge":"recognize the science-based argument among non-science distractors (SC10.7.1)","sci-u2-stse-nomenclature-case":"recognize the taught point of systematic nomenclature (SC10.7.2)","sci-u2-stse-oven-cleaner":"the taught weak-acid neutralization of a basic residue (SC10.7.3)","sci-u3-avgvelocity":"two-leg average velocity from total displacement and time (SC10.8.8)","sci-u3-cr-dtgraph":"position-time graph routine: sections, slopes, average velocity (SC10.8.9)","sci-u3-cr-two-leg-journey":"chained distance, displacement and average quantities for two legs (SC10.8.8, SC10.8.10)","sci-u3-cr-vtgraph":"velocity-time graph routine: area, slope, why area (SC10.8.11, SC10.8.12)","sci-u3-dt-instant":"read instantaneous velocity as the tangent's slope (SC10.8.10)","sci-u3-dt-slope":"one slope computation from two coordinates printed in the stem (SC10.8.9)","sci-u3-round-trip":"round-trip average speed from the two leg times (SC10.8.8)","sci-u3-vt-accel":"acceleration as one section's slope on a velocity-time graph (SC10.8.11, SC10.8.12)","sci-u3-vt-area":"displacement as the area under a velocity-time graph, in three shapes (SC10.8.11)","sci-u4-bioaccum-table":"biomagnification account and the times-ten pattern in a printed chain (SC10.10.5)","sci-u4-cr-bioaccum":"magnification factor plus the taught persistence mechanism (SC10.10.5)","sci-u4-cr-energy-transfer":"two steps of the ten percent law plus the taught loss account (SC10.10.2)","sci-u4-cr-scene":"classify scene elements and interactions by the taught categories (SC10.10.1, SC10.10.2)","sci-u4-cycle-reason":"recognize the taught carbon store and flux accounts (SC10.10.3)","sci-u4-external":"recognize the taught population-balance accounts (SC10.10.6)"};
+window.__BANK_LEVELBASIS={"sci-u1-cr-airmass":"classify air masses from station-plot evidence against the taught criteria (SC10.6.4)","sci-u1-cr-forecast":"chart routine and taught trend forecast from station data (SC10.6.5)","sci-u1-cr-frontpass":"identify a front from its canonical passage record and restate the taught model (SC10.6.4, SC10.6.5)","sci-u1-current-effects":"apply the taught current-to-air mechanism to a stated case (SC10.6.3)","sci-u1-forecast-reason":"recognize the taught approach-signals principle of forecasting (SC10.6.5, SC10.6.4)","sci-u1-front-passage":"recognize the textbook frontal-passage signature in an instrument sequence (SC10.6.4)","sci-u1-heatsink-data":"compute two temperature ranges and apply the taught heat-sink signature (SC10.6.1)","sci-u1-map-predict":"read the taught frontal-passage pattern for a stated map position (SC10.6.4, SC10.6.5)","sci-u1-psychro-chart":"two-step chart routine: compute the depression, then read the chart (SC10.6.5)","sci-u1-psychro-read":"two-step chart routine in selected response: compute the depression, then read the chart (SC10.6.5)","sci-u1-sea-breeze":"run the taught sea and land breeze mechanism once (SC10.6.3, SC10.6.2)","sci-u1-stse-explain-judge":"recognize the taught testability criterion for explanations (SC10.5.1)","sci-u1-stse-interdisciplinary-why":"recognize the taught rationale for interdisciplinary work (SC10.5.6)","sci-u1-stse-new-evidence":"recognize revision on new evidence as the taught norm (SC10.5.5)","sci-u1-stse-tech-judge":"recognize that new instruments revise earlier estimates (SC10.5.3)","sci-u1-table-airmass":"completion of taught air mass properties in the assessed table format (SC10.6.4)","sci-u1-table-instruments":"completion of taught instrument pairings in the assessed table format (SC10.6.5)","sci-u1-wxdata-front":"read a data table for the taught frontal-passage signature (SC10.6.5)","sci-u2-acid-rain":"recognize the taught buffering account for acid rain (SC10.8.5)","sci-u2-catalyst-curve":"read the catalyst energy diagram's taught features (SC10.8.6)","sci-u2-cr-balance":"balance, classify and verify conservation (SC10.8.2, SC10.8.3)","sci-u2-cr-neutral":"word equation plus the taught neutralization mechanism in context (SC10.8.5)","sci-u2-cr-rates":"apply the taught rate factors and collision story in context (SC10.8.6)","sci-u2-eq-atoms":"count one element's atoms on one side of a balanced equation (SC10.8.2)","sci-u2-neut-reason":"run the taught neutralization mechanism on a stated case (SC10.8.5)","sci-u2-rates-curve":"read rate curves by slope and plateau (SC10.8.6)","sci-u2-rates-experiment":"taught denaturation account and fair-test comparison (SC10.8.6)","sci-u2-stse-antacid-equation":"read one fact off a given equation: product gas, or charge balance (SC10.7.3)","sci-u2-stse-integral-judge":"recognize the science-based argument among non-science distractors (SC10.7.1)","sci-u2-stse-nomenclature-case":"recognize the taught point of systematic nomenclature (SC10.7.2)","sci-u2-stse-oven-cleaner":"the taught weak-acid neutralization of a basic residue (SC10.7.3)","sci-u3-avgvelocity":"two-leg average velocity from total displacement and time (SC10.8.8)","sci-u3-cr-dtgraph":"position-time graph routine: sections, slopes, average velocity (SC10.8.9)","sci-u3-cr-two-leg-journey":"chained distance, displacement and average quantities for two legs (SC10.8.8, SC10.8.10)","sci-u3-cr-vtgraph":"velocity-time graph routine: area, slope, why area (SC10.8.11, SC10.8.12)","sci-u3-dt-instant":"read instantaneous velocity as the tangent's slope (SC10.8.10)","sci-u3-dt-slope":"one slope computation from two coordinates printed in the stem (SC10.8.9)","sci-u3-round-trip":"round-trip average speed from the two leg times (SC10.8.8)","sci-u3-vt-accel":"acceleration as one section's slope on a velocity-time graph (SC10.8.11, SC10.8.12)","sci-u3-vt-area":"displacement as the area under a velocity-time graph, in three shapes (SC10.8.11)","sci-u4-bioaccum-table":"biomagnification account and the times-ten pattern in a printed chain (SC10.10.5)","sci-u4-cr-bioaccum":"magnification factor plus the taught persistence mechanism (SC10.10.5)","sci-u4-cr-energy-transfer":"two steps of the ten percent law plus the taught loss account (SC10.10.2)","sci-u4-cr-scene":"classify scene elements and interactions by the taught categories (SC10.10.1, SC10.10.2)","sci-u4-cycle-reason":"recognize the taught carbon store and flux accounts (SC10.10.3)","sci-u4-external":"recognize the taught population-balance accounts (SC10.10.6)"};

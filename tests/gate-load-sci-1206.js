@@ -105,14 +105,15 @@ eval(fs.readFileSync(ROOT + "/banks/sci-1206.js", "utf8"));
 /* Pin update, November 20, 2026 (science test lengthening tranche): census pins updated to the deepened bank; values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
 /* Pin update, November 20, 2026 (CR denomination tranche): census pins updated to the bank after the 62-entry CR denomination tranche (Science 1206: 222 entries, 25 CR entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
 /* Pin update, November 20, 2026 (reverse bimodal registration): the CRMARKS census pin updated to the bank after the registration of the 178 strippable entries (55 class a, 123 class b, 509 marks) per Bimodal-Classification-SR-Pools-Science-2026-11-20.md (Science 1206: CR manifest 203 entries); values verified from the assembled bank the same day. The text question check below now branches on the BIMODAL manifest as well: an entry registered bimodal draws multiple choice natively, and its constructed response form is produced by stripping at composition time and is proven by gate-bimodal, so the text shape requirement applies to the entries in the CR marks manifest only. No check was removed or weakened. No bank content was changed to fit this gate. */
-ok(BANK.length === 222, "BANK has 222 entries, saw " + BANK.length);
+/* Pin update, December 15, 2026 (Unit 1 weather figure parity build): census pins updated to the bank after the four-entry figure parity tranche (226 entries, Unit 1 87, CR manifest 207 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+ok(BANK.length === 226, "BANK has 226 entries, saw " + BANK.length);
 const perUnit = { 1: 0, 2: 0, 3: 0, 4: 0 };
 BANK.forEach(e => { perUnit[e.unit] = (perUnit[e.unit] || 0) + 1; });
-ok(perUnit[1] === 83 && perUnit[2] === 67 && perUnit[3] === 38 && perUnit[4] === 34, "per-unit entries 83/67/38/34, saw " + perUnit[1] + "/" + perUnit[2] + "/" + perUnit[3] + "/" + perUnit[4]);
+ok(perUnit[1] === 87 && perUnit[2] === 67 && perUnit[3] === 38 && perUnit[4] === 34, "per-unit entries 87/67/38/34, saw " + perUnit[1] + "/" + perUnit[2] + "/" + perUnit[3] + "/" + perUnit[4]);
 ok(new Set(BANK.map(e => e.id)).size === BANK.length, "entry ids are unique");
 const CRMARKS = window.__BANK_CRMARKS || {};
 const BIMODAL = window.__BANK_BIMODAL || {};
-ok(Object.keys(CRMARKS).length === 203, "CRMARKS has 203 entries, saw " + Object.keys(CRMARKS).length);
+ok(Object.keys(CRMARKS).length === 207, "CRMARKS has 207 entries, saw " + Object.keys(CRMARKS).length);
 const crPerUnit = { 1: 0, 2: 0, 3: 0, 4: 0 };
 BANK.forEach(e => { if (CRMARKS[e.id]) crPerUnit[e.unit] += CRMARKS[e.id]; });
 ok(crPerUnit[1] >= 10 && crPerUnit[2] >= 10 && crPerUnit[3] >= 10 && crPerUnit[4] >= 10, "CR marks pool covers 10 per unit, saw " + JSON.stringify(crPerUnit));
@@ -125,4 +126,4 @@ BANK.forEach(e => {
 });
 
 if (fails.length) { console.log("GATE LOAD sci-1206: FAIL (" + fails.length + ")"); fails.forEach(f => console.log(" - " + f)); process.exit(1); }
-console.log("GATE LOAD sci-1206: PASS (222 entries, 83/67/38/34 per unit, 203 CR entries, 25 Knowledge + 8 STSE indicators)");
+console.log("GATE LOAD sci-1206: PASS (226 entries, 87/67/38/34 per unit, 207 CR entries, 25 Knowledge + 8 STSE indicators)");
