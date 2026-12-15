@@ -4548,7 +4548,8 @@ function clipCurveSVG(fn,X,Y,x0,x1,y0,y1,o){
    skip zero), xLabels and yLabels [[value,string]] for tick strings
    such as pi multiples, xLab and yLab axis names ("x" and "y"; an
    empty string draws none), asymX, asymY, showAsymptoteEquations,
-   color, N, arrows, nocurve, extraFns [{fn,color,width,arrows}],
+   color, width (the main curve, default 2.6), N, arrows, nocurve,
+   extraFns [{fn,color,width,arrows}],
    points [[x,y]], pointLabels [string], clipPoints, aria.
    Giveaway: asymX and asymY draw the dashed line and NOTHING else by
    default. The bank builders printed "x = 4" beside it, which
@@ -4561,7 +4562,13 @@ function clipCurveSVG(fn,X,Y,x0,x1,y0,y1,o){
    call to make on purpose. Points are unlabelled unless labelled,
    and are not clipped unless clipPoints:true, so a point outside
    the window lands outside the frame, exactly as the bank builders
-   drew it. The default aria names the kind of figure and no values. */
+   drew it. The default aria names the kind of figure and no values.
+   Gridlines are #a39c80 at width 1 and the main curve defaults to
+   width 2.6 against them (Dec 15, 2026, Jason's ruling, from a
+   teacher problem report on math-3201 u4-interpret-graph-model:
+   the old #eae5d6 grid dropped out when a practice sheet was
+   printed, in the PDF and the Word handout alike, and the curve
+   reads better slightly thicker than the grid it sits on). */
 function functionPlotSVG(fn,x0,x1,y0,y1,o){
   o=o||{};
   var i,x,y;
@@ -4604,14 +4611,14 @@ function functionPlotSVG(fn,x0,x1,y0,y1,o){
   if((x1-x0)/gx<=220){
     idx=0;
     for(g=Math.ceil(x0/gx)*gx;g<=x1+1e-9;g+=gx,idx++){
-      out+='<line x1="'+fmt(X(g),1)+'" y1="'+padT+'" x2="'+fmt(X(g),1)+'" y2="'+(H-padB)+'" stroke="#eae5d6" stroke-width="1"/>';
+      out+='<line x1="'+fmt(X(g),1)+'" y1="'+padT+'" x2="'+fmt(X(g),1)+'" y2="'+(H-padB)+'" stroke="#a39c80" stroke-width="1"/>';
       if(o.labelX&&(!o.labelEvery||idx%o.labelEvery===0))
         out+='<text x="'+fmt(X(g),1)+'" y="'+(H-6)+'" font-size="9" fill="#5a5344" text-anchor="middle">'+labFmt(g,o.xLabels)+'</text>';
     }
   }
   if((y1-y0)/gy<=220){
     for(g=Math.ceil(y0/gy)*gy;g<=y1+1e-9;g+=gy){
-      out+='<line x1="'+padL+'" y1="'+fmt(Y(g),1)+'" x2="'+(W-padR)+'" y2="'+fmt(Y(g),1)+'" stroke="#eae5d6" stroke-width="1"/>';
+      out+='<line x1="'+padL+'" y1="'+fmt(Y(g),1)+'" x2="'+(W-padR)+'" y2="'+fmt(Y(g),1)+'" stroke="#a39c80" stroke-width="1"/>';
       if(o.labelY&&!(g===0&&o.labelX))
         out+='<text x="'+(padL-4)+'" y="'+fmt(Y(g)+3,1)+'" font-size="9" fill="#5a5344" text-anchor="end">'+labFmt(g,o.yLabels)+'</text>';
     }
@@ -4631,7 +4638,7 @@ function functionPlotSVG(fn,x0,x1,y0,y1,o){
     out+='<line x1="'+fmt(X(o.asymX),1)+'" y1="'+padT+'" x2="'+fmt(X(o.asymX),1)+'" y2="'+(H-padB)+'" stroke="'+FIG_ALT+'" stroke-width="1.4" stroke-dasharray="6 4"/>';
     if(o.showAsymptoteEquations)out+='<text x="'+fmt(X(o.asymX)+5,1)+'" y="'+(padT+24)+'" font-size="10" fill="'+FIG_ALT+'">x = '+fmt(o.asymX)+'</text>';
   }
-  if(fn&&!o.nocurve)out+=clipCurveSVG(fn,X,Y,x0,x1,y0,y1,{color:o.color||FIG_ACC,N:o.N,arrows:o.arrows});
+  if(fn&&!o.nocurve)out+=clipCurveSVG(fn,X,Y,x0,x1,y0,y1,{color:o.color||FIG_ACC,width:o.width||2.6,N:o.N,arrows:o.arrows});
   (o.extraFns||[]).forEach(function(ef){
     out+=clipCurveSVG(ef.fn,X,Y,x0,x1,y0,y1,{color:ef.color||FIG_ALT,width:ef.width||2,N:o.N,
       arrows:(ef.arrows===undefined?o.arrows:ef.arrows)});
