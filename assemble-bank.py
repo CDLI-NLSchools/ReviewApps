@@ -3,8 +3,12 @@
 sources in banks/<course>/: shared helpers first, then the unit files in
 the course's own build order, then the generated CR marks map
 (window.__BANK_CRMARKS) built from the // CRMARKS: id=marks manifest
-comments in the unit files. Classic script, no modules: the shell loads
-it with a plain script tag.
+comments in the unit files, the bimodal map (window.__BANK_BIMODAL)
+from the // BIMODAL: id=class comments, and the level basis map
+(window.__BANK_LEVELBASIS) from the // LEVELBASIS: id=phrase comments
+(November 25, 2026: the audit basis labels, shown in teacher mode
+beside each audited entry's level). Classic script, no modules: the
+shell loads it with a plain script tag.
 
 Usage: python3 assemble-bank.py [course-id]   (default: physics-3204)
 """
@@ -58,7 +62,8 @@ COURSES = {
     # 2026); they are in the bank from that date.
     "sci-1206": ("Science 1206",
                  ["bank-helpers.js", "bank-u1.js", "bank-u1-maps.js",
-                  "bank-u2.js", "bank-u3.js", "bank-u4.js"]),
+                  "bank-u1-national.js", "bank-u2.js", "bank-u3.js",
+                  "bank-u4.js"]),
     # Science 7 is built strand by strand (Unit 1 Ecosystems first,
     # Nov 15, 2026); later unit builds extend this list in unit order.
     "sci-7": ("Science 7",
@@ -180,7 +185,7 @@ COURSES = {
                ["bank-helpers.js", "bank-u1.js", "bank-u2.js",
                 "bank-u3.js", "bank-u4.js", "bank-u5.js",
                 "bank-u6.js", "bank-u7.js", "bank-u8.js",
-                "bank-fix.js", "bank-pk.js"]),
+                "bank-fix.js", "bank-pk.js", "bank-ready.js"]),
     # Same build order as the English courses: helpers (the fork's
     # chassis number-format helpers plus the bank source head), then
     # Units 1 to 8, then the pool-gap fill additions; the French
@@ -197,7 +202,7 @@ COURSES = {
                   ["bank-helpers.js", "bank-u1.js", "bank-u2.js",
                    "bank-u3.js", "bank-u4.js", "bank-u5.js",
                    "bank-u6.js", "bank-u7.js", "bank-u8.js",
-                   "bank-fix.js"]),
+                   "bank-fix.js", "bank-ready.js"]),
 }
 
 course_id = sys.argv[1] if len(sys.argv) > 1 else "physics-3204"
@@ -208,17 +213,38 @@ SRC = ROOT / "banks" / course_id
 
 parts = []
 crmarks = {}
+bimodal = {}
+levelbasis = {}
 for name in files:
     text = (SRC / name).read_text(encoding="utf-8")
     for m in re.finditer(r'//\s*CRMARKS:\s*([A-Za-z0-9\-]+)=(\d+)', text):
         crmarks[m.group(1)] = int(m.group(2))
+    for m in re.finditer(r'//\s*BIMODAL:\s*([A-Za-z0-9\-]+)=([ab])', text):
+        bimodal[m.group(1)] = m.group(2)
+    for m in re.finditer(r'//\s*LEVELBASIS:\s*([A-Za-z0-9\-]+)=([^\n]+)', text):
+        levelbasis[m.group(1)] = m.group(2).strip()
     parts.append(f"/* ----- {name} ----- */\n" + text.strip())
 
 cr_items = ",".join(f'"{k}":{v}' for k, v in sorted(crmarks.items()))
+bi_items = ",".join(f'"{k}":"{v}"' for k, v in sorted(bimodal.items()))
+lb_items = ",".join(f'"{k}":"{v}"' for k, v in sorted(levelbasis.items()))
 tail = ("/* ============ Constructed-response marks (generated) ============ */\n"
         "/* Built by assemble-bank.py from the CRMARKS manifests at the top of\n"
         "   each unit file. Exam Section B draws only from these entries. */\n"
-        f"window.__BANK_CRMARKS={{{cr_items}}};")
+        f"window.__BANK_CRMARKS={{{cr_items}}};\n"
+        "/* ============ Bimodal entries (generated) ============ */\n"
+        "/* Built by assemble-bank.py from the BIMODAL manifests in the unit\n"
+        "   files (Spec-Bimodal-Questions-2026-11-19.md): entries whose\n"
+        "   multiple-choice questions may be stripped to constructed\n"
+        "   response, class a (online-checkable) or b (print/self-check). */\n"
+        f"window.__BANK_BIMODAL={{{bi_items}}};\n"
+        "/* ============ Level basis labels (generated) ============ */\n"
+        "/* Built by assemble-bank.py from the LEVELBASIS comments at each\n"
+        "   audited entry (November 25, 2026): the criterion that decided\n"
+        "   the entry's level under the adopted criteria card, shown in\n"
+        "   teacher mode beside the level on the question card. Entries\n"
+        "   no audit has covered have no label. */\n"
+        f"window.__BANK_LEVELBASIS={{{lb_items}}};")
 
 header = (f"/* {display} bank module for the unified review app shell.\n"
           f"   Assembled by assemble-bank.py from banks/{course_id}/; edit the\n"
@@ -228,4 +254,4 @@ header = (f"/* {display} bank module for the unified review app shell.\n"
 out = header + "\n\n" + "\n\n".join(parts) + "\n\n" + tail + "\n"
 dest = ROOT / "banks" / f"{course_id}.js"
 dest.write_text(out, encoding="utf-8")
-print(f"wrote {dest} ({len(out)} chars); CR_MARKS entries: {len(crmarks)}")
+print(f"wrote {dest} ({len(out)} chars); CR_MARKS entries: {len(crmarks)}; LEVELBASIS entries: {len(levelbasis)}")
