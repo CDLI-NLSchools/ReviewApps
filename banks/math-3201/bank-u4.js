@@ -196,7 +196,7 @@ E("u4-match-graph",4,["4.11"],2,"gen",function(){
     ["\\(y = "+expS(A,recip[0],recip[1])+"\\)","\\(y = "+expS(A2,bp[0],bp[1])+"\\)","\\(y = "+expS(A2,recip[0],recip[1])+"\\)"],
     "Read two things off the graph: it crosses the y-axis at "+A+", so \\(a = "+A+"\\); and it is "+(bv>1?"increasing":"decreasing")+", so the base is "+(bv>1?"greater than 1":"between 0 and 1")+". Checking the value at \\(x = 1\\) (\\(y = "+fmt(A*bv)+"\\) on the graph) pins the base at \\("+fmt(bv)+"\\). Only the correct option matches the intercept, the direction, and the steepness.",
     {A:A,bp:bp});
-  q.figure=functionPlotSVG(fn,-3,3.5,-4,Math.max(20,A*Math.pow(bv,2.5)+6),{gx:1,gy:5,labelX:true});
+  q.figure=functionPlotSVG(fn,-3,3.5,-4,Math.max(20,A*bv+6),{gx:1,gy:5,labelX:true,labelY:true});
   return q;
 });
 // LEVELBASIS: u4-match-by-description=taught procedure, multi-step
