@@ -558,6 +558,60 @@ E("sci-u1-windbelts-calm", 1, ["SC10.6.3"], 2, "gen", function () {
   return q;
 }, ["Calm zones sit where air rises (equator) or sinks (about 30 degrees). Match the letter to its latitude first."]);
 
+/* Air mass source regions on a schematic map (scope item 7, December 15,
+   2026). The companion wind band entry (sci-u1-windbelts-id, Level 1)
+   already draws on the shared globe schematic s6WindBeltSVG in the
+   helpers; this generator is the map-view member of the family. The four
+   taught source regions are fixed geographically; the letters A to D are
+   dealt onto them at random each deal, and every key is read from the
+   region under the letter, so figure, question and key always agree. */
+function s6AirmassGlobeSVG(letters) {
+  var out = '<svg viewBox="0 0 560 400" width="560" height="400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic map of North America showing air mass source regions">';
+  out += '<rect x="1" y="1" width="558" height="398" fill="#eef4f9" stroke="' + S6_GRID + '" stroke-width="1.5"/>';
+  out += '<path d="M120,70 L200,55 L300,60 L360,80 L338,118 L368,108 L420,140 L450,190 L430,250 L402,298 L332,284 L300,320 L240,330 L190,290 L160,220 L140,150 Z" fill="#e9f2e4" stroke="' + S6_INK + '" stroke-width="1.6"/>';
+  [60, 30].forEach(function (lat) {
+    var y = lat === 60 ? 118 : 268;
+    out += '<line x1="8" y1="' + y + '" x2="552" y2="' + y + '" stroke="#9db8a8" stroke-width="1.1" stroke-dasharray="5 3"/>';
+    out += figText(548, y - 6, lat + "°N", 11, false, "end");
+  });
+  out += figText(66, 210, "PACIFIC OCEAN", 11, false, "middle", { fill: "#7d94a6" });
+  out += figText(505, 215, "ATLANTIC OCEAN", 11, false, "middle", { fill: "#7d94a6" });
+  letters.forEach(function (L) {
+    out += '<circle cx="' + L.x + '" cy="' + L.y + '" r="12" fill="#ffffff" stroke="' + S6_INK + '" stroke-width="1.4"/>';
+    out += figText(L.x, L.y + 5, L.letter, 15, true, "middle");
+  });
+  return out + "</svg>";
+}
+var S6_AM_REGIONS = [
+  { key: "cP", name: "Continental polar (cP)", x: 262, y: 108, desc: "cool and dry", why: "It forms over the cold land interior of northern Canada: continental (land) gives dry, and polar (high latitude) gives cool." },
+  { key: "mP", name: "Maritime polar (mP)", x: 492, y: 108, desc: "cool and humid", why: "It forms over the North Atlantic at high latitude: maritime (ocean) gives humid, and polar gives cool." },
+  { key: "mT", name: "Maritime tropical (mT)", x: 424, y: 322, desc: "warm and humid", why: "It forms over warm ocean water in the low latitudes (the Gulf of Mexico and the subtropical Atlantic): maritime gives humid, and tropical gives warm." },
+  { key: "cT", name: "Continental tropical (cT)", x: 248, y: 300, desc: "warm and dry", why: "It forms over hot land in the low latitudes (the southwestern deserts and Mexico): continental gives dry, and tropical gives warm." }
+];
+// LEVELBASIS: sci-u1-airmass-regions=two-step source read in selected response: the surface (land or ocean) sets the first letter of the code, the latitude band sets the second (SC10.6.4)
+E("sci-u1-airmass-regions", 1, ["SC10.6.4"], 2, "gen", function () {
+  var letters = s6shuf(["A", "B", "C", "D"]);
+  var placed = S6_AM_REGIONS.map(function (r, i) { return { region: r, letter: letters[i], x: r.x, y: r.y }; });
+  var target = s6pick(placed);
+  var mode = s6pick(["name", "letter", "desc"]);
+  var q;
+  if (mode === "name") {
+    q = mcq("Which air mass forms in the region marked " + target.letter + " on the schematic map of air mass source regions?",
+      target.region.name, placed.filter(function (p) { return p !== target; }).map(function (p) { return p.region.name; }),
+      "The region marked " + target.letter + " is the source region for " + target.region.name + " air. " + target.region.why, {});
+  } else if (mode === "letter") {
+    q = mcq("In which lettered region on the schematic map does " + target.region.name + " air form?",
+      target.letter, placed.filter(function (p) { return p !== target; }).map(function (p) { return p.letter; }),
+      target.region.name + " air forms at " + target.letter + ". " + target.region.why, {});
+  } else {
+    q = mcq("The air mass that forms in the region marked " + target.letter + " on the schematic map is best described as",
+      target.region.desc, ["cool and dry", "cool and humid", "warm and dry", "warm and humid"].filter(function (d) { return d !== target.region.desc; }),
+      "The region marked " + target.letter + " gives " + target.region.name + " air, which is " + target.region.desc + ". " + target.region.why, {});
+  }
+  q.figure = s6AirmassGlobeSVG(placed);
+  return q;
+}, ["Use the two letters of the code: c or m tells the surface the air mass formed over (land or ocean), and P or T tells the latitude band (polar or tropical)."]);
+
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Each variant applies the section's one taught mechanism (air takes on the character of the water it crosses) once, and the distractors carry absolutes (under any conditions, always, at any latitude) that eliminate themselves.
 // LEVELBASIS: sci-u1-current-effects=apply the taught current-to-air mechanism to a stated case (SC10.6.3)
 E("sci-u1-current-effects", 1, ["SC10.6.3"], 2, "var", varset([

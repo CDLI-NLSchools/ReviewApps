@@ -219,9 +219,8 @@ function s6mScenario(family, view){
   });
   return sc;
 }
-function s6mMapSVG(sc, showNames){
-  var V=S6M_VIEWS[sc.view];
-  var out='<svg viewBox="'+V.vb+'" width="'+V.w+'" height="'+V.h+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Generated weather map of Newfoundland and Labrador">';
+function s6mMapBody(sc, showNames){
+  var out="";
   out+='<rect x="1" y="1" width="'+(sc.W-2)+'" height="'+(sc.H-2)+'" fill="#eef4f9" stroke="'+S6M_ISO+'" stroke-width="1.5"/>';
   S6M_PATHS.forEach(function(d){ out+='<path d="'+d+'" fill="'+S6M_LAND+'" stroke="'+S6M_INK+'" stroke-width="1.6"/>'; });
   if(sc.view==="labrador"){
@@ -247,7 +246,63 @@ function s6mMapSVG(sc, showNames){
   }
   if(sc.high) out+=s6misobars(sc.high.x, sc.high.y, sc.spacingHigh, sc.high.p, "H", S6M_BLUE);
   sc.towns.forEach(function(t){ if(showNames.indexOf(t.name)>=0) out+=s6mstationSVG(t); });
-  return out+"</svg>";
+  return out;
+}
+/* Figure assembly with a symbol key on the figure itself (December 15,
+   2026, on the guide's performance activity: "Interpret a weather map,
+   using a provided symbol key"). The map body is nested in an inner svg
+   carrying the view crop; a legend band is drawn below it in the same
+   figure, so every dealt map carries its key. */
+var S6M_PURP="#7d3c98";
+function s6mFigure(V, body, legend){
+  var p=V.vb.split(" "), vw=+p[2], vh=+p[3], LEG=62;
+  var inner='<svg x="0" y="0" width="'+vw+'" height="'+vh+'" viewBox="'+V.vb+'" xmlns="http://www.w3.org/2000/svg">'+body+'</svg>';
+  var H=Math.round(V.h*(vh+LEG)/vh);
+  return '<svg viewBox="0 0 '+vw+' '+(vh+LEG)+'" width="'+V.w+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Generated weather map of Newfoundland and Labrador">'+inner+legend+'</svg>';
+}
+function s6mLegendBand(vw, y0){
+  return '<rect x="1" y="'+(y0+1)+'" width="'+(vw-2)+'" height="59" fill="#ffffff" stroke="'+S6M_ISO+'" stroke-width="1.2"/>'
+    + figText(8, y0+13, "KEY", 9, true, "start", {fill:S6M_ISO});
+}
+function s6mLegendSynoptic(V){
+  var p=V.vb.split(" "), vw=+p[2], vh=+p[3], y0=vh;
+  var out=s6mLegendBand(vw, y0);
+  var colW=(vw-12)/4;
+  function colX(i){ return 6+i*colW; }
+  var r1=y0+24, r2=y0+49, sx, ox, ix, mx;
+  out+=s6mfrontSVG([[colX(0)+2,r1],[colX(0)+32,r1]],"cold");
+  out+=figText(colX(0)+38, r1+3, "Cold front", 9.5, false, "start");
+  out+=s6mfrontSVG([[colX(1)+2,r1],[colX(1)+32,r1]],"warm");
+  out+=figText(colX(1)+38, r1+3, "Warm front", 9.5, false, "start");
+  sx=colX(2)+2;
+  out+='<line x1="'+sx+'" y1="'+r1+'" x2="'+(sx+30)+'" y2="'+r1+'" stroke="'+S6M_INK+'" stroke-width="2.2"/>';
+  out+='<polygon points="'+(sx+2)+','+r1+' '+(sx+8)+','+(r1-8)+' '+(sx+14)+','+r1+'" fill="'+S6M_BLUE+'"/>';
+  out+='<path d="M'+(sx+17)+','+r1+' A 6 6 0 0 0 '+(sx+29)+','+r1+' Z" fill="'+S6M_RED+'"/>';
+  out+=figText(colX(2)+38, r1+3, "Stationary front", 9.5, false, "start");
+  ox=colX(3)+2;
+  out+='<line x1="'+ox+'" y1="'+r1+'" x2="'+(ox+30)+'" y2="'+r1+'" stroke="'+S6M_PURP+'" stroke-width="2.2"/>';
+  out+='<polygon points="'+(ox+2)+','+r1+' '+(ox+8)+','+(r1-8)+' '+(ox+14)+','+r1+'" fill="'+S6M_PURP+'"/>';
+  out+='<path d="M'+(ox+17)+','+r1+' A 6 6 0 0 1 '+(ox+29)+','+r1+' Z" fill="'+S6M_PURP+'"/>';
+  out+=figText(colX(3)+38, r1+3, "Occluded front", 9.5, false, "start");
+  ix=colX(0)+17;
+  out+='<ellipse cx="'+ix+'" cy="'+r2+'" rx="15" ry="9" fill="none" stroke="'+S6M_ISO+'" stroke-width="1.3"/>';
+  out+='<ellipse cx="'+ix+'" cy="'+r2+'" rx="8" ry="4.8" fill="none" stroke="'+S6M_ISO+'" stroke-width="1.3"/>';
+  out+=figText(colX(0)+38, r2+3, "Isobars", 9.5, false, "start");
+  out+=figText(colX(1)+17, r2+5, "H", 16, true, "middle", {fill:S6M_BLUE});
+  out+=figText(colX(1)+38, r2+3, "High pressure", 9.5, false, "start");
+  out+=figText(colX(2)+17, r2+5, "L", 16, true, "middle", {fill:S6M_RED});
+  out+=figText(colX(2)+38, r2+3, "Low pressure", 9.5, false, "start");
+  mx=colX(3)+17;
+  out+='<line x1="'+mx+'" y1="'+r2+'" x2="'+(mx-12)+'" y2="'+(r2-12)+'" stroke="'+S6M_INK+'" stroke-width="1.6"/>';
+  out+='<line x1="'+(mx-12)+'" y1="'+(r2-12)+'" x2="'+(mx-12)+'" y2="'+(r2-21)+'" stroke="'+S6M_INK+'" stroke-width="1.6"/>';
+  out+='<circle cx="'+mx+'" cy="'+r2+'" r="6" fill="#fff" stroke="'+S6M_INK+'" stroke-width="1.6"/>';
+  out+='<path d="M'+mx+','+(r2-6)+' A 6 6 0 0 1 '+mx+','+(r2+6)+' Z" fill="'+S6M_INK+'"/>';
+  out+=figText(colX(3)+38, r2+3, "Station model", 9.5, false, "start");
+  return out;
+}
+function s6mMapSVG(sc, showNames){
+  var V=S6M_VIEWS[sc.view];
+  return s6mFigure(V, s6mMapBody(sc, showNames), s6mLegendSynoptic(V));
 }
 function s6mnumDist(key, cands, suffix){
   var seen={}; seen[key]=1; var out=[];
@@ -338,14 +393,14 @@ function s6mMakeQ(sc, type){
   if(type==="wind"){
     if(sc.family==="high"){
       return s6mQ("Why are the winds so light at every community on this map?",
-        "The s6misobars around the high are widely spaced, so pressure changes only gradually from place to place",
+        "The isobars around the high are widely spaced, so pressure changes only gradually from place to place",
         ["High-pressure systems never produce any wind","Every community is exactly at the centre of the high","A cold front has cancelled out the wind"],
         "Wind strength follows the pressure gradient: closely spaced s6misobars mean strong winds, and the wide spacing drawn around this high means a gentle gradient and light winds everywhere.", []);
     }
     var strongest=sc.towns.reduce(function(a,b){return a.d.kt>b.d.kt?a:(b.d.kt>a.d.kt?b:(a.dist<b.dist?a:b));});
     return s6mQ("Which community should be experiencing the strongest winds?",
       strongest.name, s6mothers(sc.towns, strongest).map(function(t){return t.name;}),
-      "The s6misobars are packed most tightly near the low centre, and "+strongest.name+" plots the strongest barbs on the map at "+strongest.d.kt+" knots. Wind strength falls off with distance from the centre and with wider isobar spacing.", [strongest.name].concat(s6mothers(sc.towns, strongest).map(function(t){return t.name;})));
+      "The isobars are packed most tightly near the low centre, and "+strongest.name+" plots the strongest barbs on the map at "+strongest.d.kt+" knots. Wind strength falls off with distance from the centre and with wider isobar spacing.", [strongest.name].concat(s6mothers(sc.towns, strongest).map(function(t){return t.name;})));
   }
   /* sector */
   if(sc.family==="cyclone"){
@@ -496,3 +551,115 @@ E("sci-u1-cr-airmass", 1, ["SC10.6.4"], 2, "var", varset([
   function () { return s6mAirmassDraw("labrador"); },
   function () { return s6mAirmassDraw("full"); }
 ]));
+
+/* ---------- Radar composite reader (scope item 4, December 15, 2026) ----------
+   Echo blobs are drawn on the same provincial map, island view. Every
+   community's echo level is computed from the blob geometry (a community
+   inside a blob's core reads one level higher), and the keys are taken
+   from those computed levels, so the figure, the question and the key
+   always agree. The figure carries its echo intensity scale as a legend
+   strip on the figure itself. Rocky Harbour, one of the communities the
+   course's own radar questions ask about, is added at its coastline
+   position north of Deer Lake; it is not one of the synoptic engine's
+   station towns. */
+var S6R_LEVELS = [
+  { c: "#5da85f", name: "Light" },
+  { c: "#e8cf4a", name: "Moderate" },
+  { c: "#ef8f2c", name: "Heavy" },
+  { c: "#d63a2f", name: "Very heavy" }
+];
+var S6R_TOWNS = S6M_TOWNS.filter(function (t) { return S6M_VIEW_TOWNS.island.indexOf(t.name) >= 0; })
+  .concat([{ name: "Rocky Harbour", x: 346, y: 600 }]);
+function s6rLevelAt(blobs, x, y) {
+  var lv = -1;
+  blobs.forEach(function (b) {
+    var d = Math.hypot(x - b.cx, y - b.cy);
+    if (d <= b.r * 0.52) lv = Math.max(lv, Math.min(3, b.lv + 1));
+    else if (d <= b.r) lv = Math.max(lv, b.lv);
+  });
+  return lv;
+}
+function s6rScenario() {
+  var i, blobs, towns;
+  for (i = 0; i < 160; i++) {
+    var anchors = s6mshuf(S6R_TOWNS.slice()).slice(0, s6mri(2, 3));
+    blobs = anchors.map(function (t, k) {
+      return { cx: t.x + s6mri(-38, 38), cy: t.y + s6mri(-30, 30), r: s6mri(36, 60), lv: k === 0 ? s6mri(2, 3) : s6mri(0, 2) };
+    });
+    towns = S6R_TOWNS.map(function (t) { return { name: t.name, x: t.x, y: t.y, lv: s6rLevelAt(blobs, t.x, t.y) }; });
+    var maxLv = Math.max.apply(null, towns.map(function (t) { return t.lv; }));
+    var atMax = towns.filter(function (t) { return t.lv === maxLv; });
+    var wet = towns.filter(function (t) { return t.lv >= 0; });
+    var dry = towns.filter(function (t) { return t.lv < 0; });
+    if (maxLv >= 2 && atMax.length === 1 && wet.length >= 4 && dry.length >= 3)
+      return { blobs: blobs, towns: towns, maxLv: maxLv };
+  }
+  blobs = [{ cx: 346, cy: 600, r: 40, lv: 2 }, { cx: 459, cy: 635, r: 42, lv: 1 }, { cx: 326, cy: 656, r: 38, lv: 0 }];
+  towns = S6R_TOWNS.map(function (t) { return { name: t.name, x: t.x, y: t.y, lv: s6rLevelAt(blobs, t.x, t.y) }; });
+  return { blobs: blobs, towns: towns, maxLv: Math.max.apply(null, towns.map(function (t) { return t.lv; })) };
+}
+function s6rLegend(V) {
+  var p = V.vb.split(" "), vw = +p[2], vh = +p[3], y0 = vh;
+  var out = s6mLegendBand(vw, y0);
+  var colW = (vw - 12) / 4;
+  for (var i = 0; i < 4; i++) {
+    var x = 6 + i * colW;
+    out += '<rect x="' + (x + 2) + '" y="' + (y0 + 19) + '" width="24" height="12" fill="' + S6R_LEVELS[i].c + '" stroke="' + S6M_INK + '" stroke-width="0.8"/>';
+    out += figText(x + 31, y0 + 29, S6R_LEVELS[i].name, 9.5, false, "start");
+  }
+  out += figText(8, y0 + 50, "Radar echo intensity. No colour over a community means no precipitation was detected there.", 9.5, false, "start", { fill: S6M_INK });
+  return out;
+}
+function s6rMapSVG(sc) {
+  var V = S6M_VIEWS.island;
+  var body = s6mMapBody({ view: "island", W: 560, H: 773, towns: [] }, []);
+  var sorted = sc.blobs.slice().sort(function (a, b) { return a.lv - b.lv; });
+  sorted.forEach(function (b) {
+    body += '<circle cx="' + b.cx + '" cy="' + b.cy + '" r="' + b.r + '" fill="' + S6R_LEVELS[b.lv].c + '" opacity="0.65"/>';
+    body += '<circle cx="' + b.cx + '" cy="' + b.cy + '" r="' + Math.round(b.r * 0.52) + '" fill="' + S6R_LEVELS[Math.min(3, b.lv + 1)].c + '" opacity="0.85"/>';
+  });
+  sc.towns.forEach(function (t) {
+    body += '<circle cx="' + t.x + '" cy="' + t.y + '" r="3.4" fill="' + S6M_INK + '" stroke="#fff" stroke-width="1.1"/>';
+    if (t.name === "Rocky Harbour") body += figText(t.x - 8, t.y + 3, t.name, 10.5, true, "end");
+    else if (t.name === "Burgeo") body += figText(t.x + 8, t.y + 3, t.name, 10.5, true, "start");
+    else body += figText(t.x, t.y + 15, t.name, 10.5, true, "middle");
+  });
+  return s6mFigure(V, body, s6rLegend(V));
+}
+function s6rDraw() {
+  var sc = s6rScenario();
+  var wet = sc.towns.filter(function (t) { return t.lv >= 0; });
+  var dry = sc.towns.filter(function (t) { return t.lv < 0; });
+  var top = sc.towns.filter(function (t) { return t.lv === sc.maxLv; })[0];
+  var type = s6mpick(["heaviest", "wet", "dry", "intensity"]);
+  var tail = " Coloured areas are precipitation echoes, and the key at the bottom of the map gives the intensity scale.";
+  var q;
+  if (type === "heaviest") {
+    var others = s6mshuf(sc.towns.filter(function (t) { return t !== top; })).slice(0, 3);
+    q = mcq("On this radar map, which community is receiving the heaviest precipitation right now?" + tail,
+      top.name, others.map(function (t) { return t.name; }),
+      top.name + " sits under the strongest echoes on the map, in the " + S6R_LEVELS[sc.maxLv].name.toLowerCase() + " band of the key. Every other community is under weaker echoes or none at all.", {});
+  } else if (type === "wet") {
+    var w = s6mpick(wet);
+    var ds = s6mshuf(dry).slice(0, 3);
+    q = mcq("On this radar map, which community is receiving precipitation right now?" + tail,
+      w.name, ds.map(function (t) { return t.name; }),
+      w.name + " is covered by echoes (" + S6R_LEVELS[w.lv].name.toLowerCase() + " on the key), so precipitation is reaching the ground there. The other three communities have no echo colour over them, which on a radar map means no precipitation was detected there.", {});
+  } else if (type === "dry") {
+    var d0 = s6mpick(dry);
+    var ws = s6mshuf(wet).slice(0, 3);
+    q = mcq("On this radar map, which community is NOT receiving precipitation right now?" + tail,
+      d0.name, ws.map(function (t) { return t.name; }),
+      d0.name + " has no echo colour over it, and on a radar composite no echo means no precipitation was detected there. The other three communities are all under echoes.", {});
+  } else {
+    q = mcq("On this radar map, what is the heaviest precipitation shown anywhere?" + tail,
+      S6R_LEVELS[sc.maxLv].name, S6R_LEVELS.filter(function (l) { return l.name !== S6R_LEVELS[sc.maxLv].name; }).map(function (l) { return l.name; }),
+      "The strongest echoes on the map, over " + top.name + ", reach the " + S6R_LEVELS[sc.maxLv].name.toLowerCase() + " band of the key at the bottom of the map. No echo anywhere reaches a stronger band than that.", {});
+  }
+  q.figure = s6rMapSVG(sc);
+  return q;
+}
+
+E("sci-u1-radar-read", 1, ["SC10.6.5"], 1, "gen", function () {
+  return s6rDraw();
+}, ["The key at the bottom of the map is the intensity scale: green is light precipitation, and the colours step up through yellow and orange to red for the heaviest. No colour over a community means the radar detected no precipitation there."]);

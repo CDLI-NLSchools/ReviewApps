@@ -1026,6 +1026,60 @@ E("sci-u1-windbelts-calm", 1, ["SC10.6.3"], 2, "gen", function () {
   return q;
 }, ["Calm zones sit where air rises (equator) or sinks (about 30 degrees). Match the letter to its latitude first."]);
 
+/* Air mass source regions on a schematic map (scope item 7, December 15,
+   2026). The companion wind band entry (sci-u1-windbelts-id, Level 1)
+   already draws on the shared globe schematic s6WindBeltSVG in the
+   helpers; this generator is the map-view member of the family. The four
+   taught source regions are fixed geographically; the letters A to D are
+   dealt onto them at random each deal, and every key is read from the
+   region under the letter, so figure, question and key always agree. */
+function s6AirmassGlobeSVG(letters) {
+  var out = '<svg viewBox="0 0 560 400" width="560" height="400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic map of North America showing air mass source regions">';
+  out += '<rect x="1" y="1" width="558" height="398" fill="#eef4f9" stroke="' + S6_GRID + '" stroke-width="1.5"/>';
+  out += '<path d="M120,70 L200,55 L300,60 L360,80 L338,118 L368,108 L420,140 L450,190 L430,250 L402,298 L332,284 L300,320 L240,330 L190,290 L160,220 L140,150 Z" fill="#e9f2e4" stroke="' + S6_INK + '" stroke-width="1.6"/>';
+  [60, 30].forEach(function (lat) {
+    var y = lat === 60 ? 118 : 268;
+    out += '<line x1="8" y1="' + y + '" x2="552" y2="' + y + '" stroke="#9db8a8" stroke-width="1.1" stroke-dasharray="5 3"/>';
+    out += figText(548, y - 6, lat + "°N", 11, false, "end");
+  });
+  out += figText(66, 210, "PACIFIC OCEAN", 11, false, "middle", { fill: "#7d94a6" });
+  out += figText(505, 215, "ATLANTIC OCEAN", 11, false, "middle", { fill: "#7d94a6" });
+  letters.forEach(function (L) {
+    out += '<circle cx="' + L.x + '" cy="' + L.y + '" r="12" fill="#ffffff" stroke="' + S6_INK + '" stroke-width="1.4"/>';
+    out += figText(L.x, L.y + 5, L.letter, 15, true, "middle");
+  });
+  return out + "</svg>";
+}
+var S6_AM_REGIONS = [
+  { key: "cP", name: "Continental polar (cP)", x: 262, y: 108, desc: "cool and dry", why: "It forms over the cold land interior of northern Canada: continental (land) gives dry, and polar (high latitude) gives cool." },
+  { key: "mP", name: "Maritime polar (mP)", x: 492, y: 108, desc: "cool and humid", why: "It forms over the North Atlantic at high latitude: maritime (ocean) gives humid, and polar gives cool." },
+  { key: "mT", name: "Maritime tropical (mT)", x: 424, y: 322, desc: "warm and humid", why: "It forms over warm ocean water in the low latitudes (the Gulf of Mexico and the subtropical Atlantic): maritime gives humid, and tropical gives warm." },
+  { key: "cT", name: "Continental tropical (cT)", x: 248, y: 300, desc: "warm and dry", why: "It forms over hot land in the low latitudes (the southwestern deserts and Mexico): continental gives dry, and tropical gives warm." }
+];
+// LEVELBASIS: sci-u1-airmass-regions=two-step source read in selected response: the surface (land or ocean) sets the first letter of the code, the latitude band sets the second (SC10.6.4)
+E("sci-u1-airmass-regions", 1, ["SC10.6.4"], 2, "gen", function () {
+  var letters = s6shuf(["A", "B", "C", "D"]);
+  var placed = S6_AM_REGIONS.map(function (r, i) { return { region: r, letter: letters[i], x: r.x, y: r.y }; });
+  var target = s6pick(placed);
+  var mode = s6pick(["name", "letter", "desc"]);
+  var q;
+  if (mode === "name") {
+    q = mcq("Which air mass forms in the region marked " + target.letter + " on the schematic map of air mass source regions?",
+      target.region.name, placed.filter(function (p) { return p !== target; }).map(function (p) { return p.region.name; }),
+      "The region marked " + target.letter + " is the source region for " + target.region.name + " air. " + target.region.why, {});
+  } else if (mode === "letter") {
+    q = mcq("In which lettered region on the schematic map does " + target.region.name + " air form?",
+      target.letter, placed.filter(function (p) { return p !== target; }).map(function (p) { return p.letter; }),
+      target.region.name + " air forms at " + target.letter + ". " + target.region.why, {});
+  } else {
+    q = mcq("The air mass that forms in the region marked " + target.letter + " on the schematic map is best described as",
+      target.region.desc, ["cool and dry", "cool and humid", "warm and dry", "warm and humid"].filter(function (d) { return d !== target.region.desc; }),
+      "The region marked " + target.letter + " gives " + target.region.name + " air, which is " + target.region.desc + ". " + target.region.why, {});
+  }
+  q.figure = s6AirmassGlobeSVG(placed);
+  return q;
+}, ["Use the two letters of the code: c or m tells the surface the air mass formed over (land or ocean), and P or T tells the latitude band (polar or tropical)."]);
+
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Each variant applies the section's one taught mechanism (air takes on the character of the water it crosses) once, and the distractors carry absolutes (under any conditions, always, at any latitude) that eliminate themselves.
 // LEVELBASIS: sci-u1-current-effects=apply the taught current-to-air mechanism to a stated case (SC10.6.3)
 E("sci-u1-current-effects", 1, ["SC10.6.3"], 2, "var", varset([
@@ -2699,9 +2753,8 @@ function s6mScenario(family, view){
   });
   return sc;
 }
-function s6mMapSVG(sc, showNames){
-  var V=S6M_VIEWS[sc.view];
-  var out='<svg viewBox="'+V.vb+'" width="'+V.w+'" height="'+V.h+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Generated weather map of Newfoundland and Labrador">';
+function s6mMapBody(sc, showNames){
+  var out="";
   out+='<rect x="1" y="1" width="'+(sc.W-2)+'" height="'+(sc.H-2)+'" fill="#eef4f9" stroke="'+S6M_ISO+'" stroke-width="1.5"/>';
   S6M_PATHS.forEach(function(d){ out+='<path d="'+d+'" fill="'+S6M_LAND+'" stroke="'+S6M_INK+'" stroke-width="1.6"/>'; });
   if(sc.view==="labrador"){
@@ -2727,7 +2780,63 @@ function s6mMapSVG(sc, showNames){
   }
   if(sc.high) out+=s6misobars(sc.high.x, sc.high.y, sc.spacingHigh, sc.high.p, "H", S6M_BLUE);
   sc.towns.forEach(function(t){ if(showNames.indexOf(t.name)>=0) out+=s6mstationSVG(t); });
-  return out+"</svg>";
+  return out;
+}
+/* Figure assembly with a symbol key on the figure itself (December 15,
+   2026, on the guide's performance activity: "Interpret a weather map,
+   using a provided symbol key"). The map body is nested in an inner svg
+   carrying the view crop; a legend band is drawn below it in the same
+   figure, so every dealt map carries its key. */
+var S6M_PURP="#7d3c98";
+function s6mFigure(V, body, legend){
+  var p=V.vb.split(" "), vw=+p[2], vh=+p[3], LEG=62;
+  var inner='<svg x="0" y="0" width="'+vw+'" height="'+vh+'" viewBox="'+V.vb+'" xmlns="http://www.w3.org/2000/svg">'+body+'</svg>';
+  var H=Math.round(V.h*(vh+LEG)/vh);
+  return '<svg viewBox="0 0 '+vw+' '+(vh+LEG)+'" width="'+V.w+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Generated weather map of Newfoundland and Labrador">'+inner+legend+'</svg>';
+}
+function s6mLegendBand(vw, y0){
+  return '<rect x="1" y="'+(y0+1)+'" width="'+(vw-2)+'" height="59" fill="#ffffff" stroke="'+S6M_ISO+'" stroke-width="1.2"/>'
+    + figText(8, y0+13, "KEY", 9, true, "start", {fill:S6M_ISO});
+}
+function s6mLegendSynoptic(V){
+  var p=V.vb.split(" "), vw=+p[2], vh=+p[3], y0=vh;
+  var out=s6mLegendBand(vw, y0);
+  var colW=(vw-12)/4;
+  function colX(i){ return 6+i*colW; }
+  var r1=y0+24, r2=y0+49, sx, ox, ix, mx;
+  out+=s6mfrontSVG([[colX(0)+2,r1],[colX(0)+32,r1]],"cold");
+  out+=figText(colX(0)+38, r1+3, "Cold front", 9.5, false, "start");
+  out+=s6mfrontSVG([[colX(1)+2,r1],[colX(1)+32,r1]],"warm");
+  out+=figText(colX(1)+38, r1+3, "Warm front", 9.5, false, "start");
+  sx=colX(2)+2;
+  out+='<line x1="'+sx+'" y1="'+r1+'" x2="'+(sx+30)+'" y2="'+r1+'" stroke="'+S6M_INK+'" stroke-width="2.2"/>';
+  out+='<polygon points="'+(sx+2)+','+r1+' '+(sx+8)+','+(r1-8)+' '+(sx+14)+','+r1+'" fill="'+S6M_BLUE+'"/>';
+  out+='<path d="M'+(sx+17)+','+r1+' A 6 6 0 0 0 '+(sx+29)+','+r1+' Z" fill="'+S6M_RED+'"/>';
+  out+=figText(colX(2)+38, r1+3, "Stationary front", 9.5, false, "start");
+  ox=colX(3)+2;
+  out+='<line x1="'+ox+'" y1="'+r1+'" x2="'+(ox+30)+'" y2="'+r1+'" stroke="'+S6M_PURP+'" stroke-width="2.2"/>';
+  out+='<polygon points="'+(ox+2)+','+r1+' '+(ox+8)+','+(r1-8)+' '+(ox+14)+','+r1+'" fill="'+S6M_PURP+'"/>';
+  out+='<path d="M'+(ox+17)+','+r1+' A 6 6 0 0 1 '+(ox+29)+','+r1+' Z" fill="'+S6M_PURP+'"/>';
+  out+=figText(colX(3)+38, r1+3, "Occluded front", 9.5, false, "start");
+  ix=colX(0)+17;
+  out+='<ellipse cx="'+ix+'" cy="'+r2+'" rx="15" ry="9" fill="none" stroke="'+S6M_ISO+'" stroke-width="1.3"/>';
+  out+='<ellipse cx="'+ix+'" cy="'+r2+'" rx="8" ry="4.8" fill="none" stroke="'+S6M_ISO+'" stroke-width="1.3"/>';
+  out+=figText(colX(0)+38, r2+3, "Isobars", 9.5, false, "start");
+  out+=figText(colX(1)+17, r2+5, "H", 16, true, "middle", {fill:S6M_BLUE});
+  out+=figText(colX(1)+38, r2+3, "High pressure", 9.5, false, "start");
+  out+=figText(colX(2)+17, r2+5, "L", 16, true, "middle", {fill:S6M_RED});
+  out+=figText(colX(2)+38, r2+3, "Low pressure", 9.5, false, "start");
+  mx=colX(3)+17;
+  out+='<line x1="'+mx+'" y1="'+r2+'" x2="'+(mx-12)+'" y2="'+(r2-12)+'" stroke="'+S6M_INK+'" stroke-width="1.6"/>';
+  out+='<line x1="'+(mx-12)+'" y1="'+(r2-12)+'" x2="'+(mx-12)+'" y2="'+(r2-21)+'" stroke="'+S6M_INK+'" stroke-width="1.6"/>';
+  out+='<circle cx="'+mx+'" cy="'+r2+'" r="6" fill="#fff" stroke="'+S6M_INK+'" stroke-width="1.6"/>';
+  out+='<path d="M'+mx+','+(r2-6)+' A 6 6 0 0 1 '+mx+','+(r2+6)+' Z" fill="'+S6M_INK+'"/>';
+  out+=figText(colX(3)+38, r2+3, "Station model", 9.5, false, "start");
+  return out;
+}
+function s6mMapSVG(sc, showNames){
+  var V=S6M_VIEWS[sc.view];
+  return s6mFigure(V, s6mMapBody(sc, showNames), s6mLegendSynoptic(V));
 }
 function s6mnumDist(key, cands, suffix){
   var seen={}; seen[key]=1; var out=[];
@@ -2818,14 +2927,14 @@ function s6mMakeQ(sc, type){
   if(type==="wind"){
     if(sc.family==="high"){
       return s6mQ("Why are the winds so light at every community on this map?",
-        "The s6misobars around the high are widely spaced, so pressure changes only gradually from place to place",
+        "The isobars around the high are widely spaced, so pressure changes only gradually from place to place",
         ["High-pressure systems never produce any wind","Every community is exactly at the centre of the high","A cold front has cancelled out the wind"],
         "Wind strength follows the pressure gradient: closely spaced s6misobars mean strong winds, and the wide spacing drawn around this high means a gentle gradient and light winds everywhere.", []);
     }
     var strongest=sc.towns.reduce(function(a,b){return a.d.kt>b.d.kt?a:(b.d.kt>a.d.kt?b:(a.dist<b.dist?a:b));});
     return s6mQ("Which community should be experiencing the strongest winds?",
       strongest.name, s6mothers(sc.towns, strongest).map(function(t){return t.name;}),
-      "The s6misobars are packed most tightly near the low centre, and "+strongest.name+" plots the strongest barbs on the map at "+strongest.d.kt+" knots. Wind strength falls off with distance from the centre and with wider isobar spacing.", [strongest.name].concat(s6mothers(sc.towns, strongest).map(function(t){return t.name;})));
+      "The isobars are packed most tightly near the low centre, and "+strongest.name+" plots the strongest barbs on the map at "+strongest.d.kt+" knots. Wind strength falls off with distance from the centre and with wider isobar spacing.", [strongest.name].concat(s6mothers(sc.towns, strongest).map(function(t){return t.name;})));
   }
   /* sector */
   if(sc.family==="cyclone"){
@@ -2976,6 +3085,581 @@ E("sci-u1-cr-airmass", 1, ["SC10.6.4"], 2, "var", varset([
   function () { return s6mAirmassDraw("labrador"); },
   function () { return s6mAirmassDraw("full"); }
 ]));
+
+/* ---------- Radar composite reader (scope item 4, December 15, 2026) ----------
+   Echo blobs are drawn on the same provincial map, island view. Every
+   community's echo level is computed from the blob geometry (a community
+   inside a blob's core reads one level higher), and the keys are taken
+   from those computed levels, so the figure, the question and the key
+   always agree. The figure carries its echo intensity scale as a legend
+   strip on the figure itself. Rocky Harbour, one of the communities the
+   course's own radar questions ask about, is added at its coastline
+   position north of Deer Lake; it is not one of the synoptic engine's
+   station towns. */
+var S6R_LEVELS = [
+  { c: "#5da85f", name: "Light" },
+  { c: "#e8cf4a", name: "Moderate" },
+  { c: "#ef8f2c", name: "Heavy" },
+  { c: "#d63a2f", name: "Very heavy" }
+];
+var S6R_TOWNS = S6M_TOWNS.filter(function (t) { return S6M_VIEW_TOWNS.island.indexOf(t.name) >= 0; })
+  .concat([{ name: "Rocky Harbour", x: 346, y: 600 }]);
+function s6rLevelAt(blobs, x, y) {
+  var lv = -1;
+  blobs.forEach(function (b) {
+    var d = Math.hypot(x - b.cx, y - b.cy);
+    if (d <= b.r * 0.52) lv = Math.max(lv, Math.min(3, b.lv + 1));
+    else if (d <= b.r) lv = Math.max(lv, b.lv);
+  });
+  return lv;
+}
+function s6rScenario() {
+  var i, blobs, towns;
+  for (i = 0; i < 160; i++) {
+    var anchors = s6mshuf(S6R_TOWNS.slice()).slice(0, s6mri(2, 3));
+    blobs = anchors.map(function (t, k) {
+      return { cx: t.x + s6mri(-38, 38), cy: t.y + s6mri(-30, 30), r: s6mri(36, 60), lv: k === 0 ? s6mri(2, 3) : s6mri(0, 2) };
+    });
+    towns = S6R_TOWNS.map(function (t) { return { name: t.name, x: t.x, y: t.y, lv: s6rLevelAt(blobs, t.x, t.y) }; });
+    var maxLv = Math.max.apply(null, towns.map(function (t) { return t.lv; }));
+    var atMax = towns.filter(function (t) { return t.lv === maxLv; });
+    var wet = towns.filter(function (t) { return t.lv >= 0; });
+    var dry = towns.filter(function (t) { return t.lv < 0; });
+    if (maxLv >= 2 && atMax.length === 1 && wet.length >= 4 && dry.length >= 3)
+      return { blobs: blobs, towns: towns, maxLv: maxLv };
+  }
+  blobs = [{ cx: 346, cy: 600, r: 40, lv: 2 }, { cx: 459, cy: 635, r: 42, lv: 1 }, { cx: 326, cy: 656, r: 38, lv: 0 }];
+  towns = S6R_TOWNS.map(function (t) { return { name: t.name, x: t.x, y: t.y, lv: s6rLevelAt(blobs, t.x, t.y) }; });
+  return { blobs: blobs, towns: towns, maxLv: Math.max.apply(null, towns.map(function (t) { return t.lv; })) };
+}
+function s6rLegend(V) {
+  var p = V.vb.split(" "), vw = +p[2], vh = +p[3], y0 = vh;
+  var out = s6mLegendBand(vw, y0);
+  var colW = (vw - 12) / 4;
+  for (var i = 0; i < 4; i++) {
+    var x = 6 + i * colW;
+    out += '<rect x="' + (x + 2) + '" y="' + (y0 + 19) + '" width="24" height="12" fill="' + S6R_LEVELS[i].c + '" stroke="' + S6M_INK + '" stroke-width="0.8"/>';
+    out += figText(x + 31, y0 + 29, S6R_LEVELS[i].name, 9.5, false, "start");
+  }
+  out += figText(8, y0 + 50, "Radar echo intensity. No colour over a community means no precipitation was detected there.", 9.5, false, "start", { fill: S6M_INK });
+  return out;
+}
+function s6rMapSVG(sc) {
+  var V = S6M_VIEWS.island;
+  var body = s6mMapBody({ view: "island", W: 560, H: 773, towns: [] }, []);
+  var sorted = sc.blobs.slice().sort(function (a, b) { return a.lv - b.lv; });
+  sorted.forEach(function (b) {
+    body += '<circle cx="' + b.cx + '" cy="' + b.cy + '" r="' + b.r + '" fill="' + S6R_LEVELS[b.lv].c + '" opacity="0.65"/>';
+    body += '<circle cx="' + b.cx + '" cy="' + b.cy + '" r="' + Math.round(b.r * 0.52) + '" fill="' + S6R_LEVELS[Math.min(3, b.lv + 1)].c + '" opacity="0.85"/>';
+  });
+  sc.towns.forEach(function (t) {
+    body += '<circle cx="' + t.x + '" cy="' + t.y + '" r="3.4" fill="' + S6M_INK + '" stroke="#fff" stroke-width="1.1"/>';
+    if (t.name === "Rocky Harbour") body += figText(t.x - 8, t.y + 3, t.name, 10.5, true, "end");
+    else if (t.name === "Burgeo") body += figText(t.x + 8, t.y + 3, t.name, 10.5, true, "start");
+    else body += figText(t.x, t.y + 15, t.name, 10.5, true, "middle");
+  });
+  return s6mFigure(V, body, s6rLegend(V));
+}
+function s6rDraw() {
+  var sc = s6rScenario();
+  var wet = sc.towns.filter(function (t) { return t.lv >= 0; });
+  var dry = sc.towns.filter(function (t) { return t.lv < 0; });
+  var top = sc.towns.filter(function (t) { return t.lv === sc.maxLv; })[0];
+  var type = s6mpick(["heaviest", "wet", "dry", "intensity"]);
+  var tail = " Coloured areas are precipitation echoes, and the key at the bottom of the map gives the intensity scale.";
+  var q;
+  if (type === "heaviest") {
+    var others = s6mshuf(sc.towns.filter(function (t) { return t !== top; })).slice(0, 3);
+    q = mcq("On this radar map, which community is receiving the heaviest precipitation right now?" + tail,
+      top.name, others.map(function (t) { return t.name; }),
+      top.name + " sits under the strongest echoes on the map, in the " + S6R_LEVELS[sc.maxLv].name.toLowerCase() + " band of the key. Every other community is under weaker echoes or none at all.", {});
+  } else if (type === "wet") {
+    var w = s6mpick(wet);
+    var ds = s6mshuf(dry).slice(0, 3);
+    q = mcq("On this radar map, which community is receiving precipitation right now?" + tail,
+      w.name, ds.map(function (t) { return t.name; }),
+      w.name + " is covered by echoes (" + S6R_LEVELS[w.lv].name.toLowerCase() + " on the key), so precipitation is reaching the ground there. The other three communities have no echo colour over them, which on a radar map means no precipitation was detected there.", {});
+  } else if (type === "dry") {
+    var d0 = s6mpick(dry);
+    var ws = s6mshuf(wet).slice(0, 3);
+    q = mcq("On this radar map, which community is NOT receiving precipitation right now?" + tail,
+      d0.name, ws.map(function (t) { return t.name; }),
+      d0.name + " has no echo colour over it, and on a radar composite no echo means no precipitation was detected there. The other three communities are all under echoes.", {});
+  } else {
+    q = mcq("On this radar map, what is the heaviest precipitation shown anywhere?" + tail,
+      S6R_LEVELS[sc.maxLv].name, S6R_LEVELS.filter(function (l) { return l.name !== S6R_LEVELS[sc.maxLv].name; }).map(function (l) { return l.name; }),
+      "The strongest echoes on the map, over " + top.name + ", reach the " + S6R_LEVELS[sc.maxLv].name.toLowerCase() + " band of the key at the bottom of the map. No echo anywhere reaches a stronger band than that.", {});
+  }
+  q.figure = s6rMapSVG(sc);
+  return q;
+}
+
+E("sci-u1-radar-read", 1, ["SC10.6.5"], 1, "gen", function () {
+  return s6rDraw();
+}, ["The key at the bottom of the map is the intensity scale: green is light precipitation, and the colours step up through yellow and orange to red for the heaviest. No colour over a community means the radar detected no precipitation there."]);
+
+/* ----- bank-u1-national.js ----- */
+/* Science 1206, Unit 1 (Weather): national analysis chart and satellite
+   varsets, built December 15, 2026 for items 5 and 6 of the Weather
+   Figure Parity Scope. The figures are real Environment and Climate
+   Change Canada products (the "Canadian Weather at a Glance" jet stream
+   analysis chart and the MSC/SMC GOES East infrared composite), each
+   carrying its own printed legend and scale, with lettered areas A to D
+   added. No figure is a chart the course assesses on: every chart was
+   checked by printed valid date and by eye against the harvested
+   assessed charts (March and April 2024) and none matches; the full
+   acquisition, licensing and exclusion record is
+   sci1206-national-varset-record-2026-12-15.md in the science goal's
+   hidden_files. Licensing: ECCC Data Services End-use Licence v2.1.1;
+   attribution line carried in every explanation below:
+   Data Source: Environment and Climate Change Canada.
+   Overlay rule (settled December 15, 2026): the guide-named families
+   (fronts, jet stream, isobars, isotherms, pressure systems) are the
+   core; this product draws pressure centres and jet stream arrows.
+   Thunderstorm and freezing rain symbols are read only through the
+   chart's own printed legend, which is all the questions ask.        */
+
+// LEVELBASIS: sci-u1-jetchart-01-l2=two-part chart read in selected response: combine the temperature scale with the legend symbols, or identify the centre and apply its usual weather (SC10.6.5)
+// LEVELBASIS: sci-u1-jetchart-03-l2=identify the marked centre and apply the weather a low pressure centre brings (SC10.6.5)
+// LEVELBASIS: sci-u1-jetchart-04-l2=two-part chart read in selected response: temperature band from the scale plus absence of precipitation symbols near a high (SC10.6.5)
+// LEVELBASIS: sci-u1-jetchart-05-l2=identify the marked centre and apply the weather a low pressure centre brings (SC10.6.5)
+// LEVELBASIS: sci-u1-jetchart-06-l2=identify the marked centre and apply the weather a high pressure centre brings (SC10.6.5)
+// LEVELBASIS: sci-u1-jetchart-07-l2=two-part chart read in selected response: combine the temperature scale with the legend symbols, or identify the centre and apply its usual weather (SC10.6.5)
+// LEVELBASIS: sci-u1-jetchart-10-l2=two-part chart read in selected response: combine the temperature scale with the legend symbols, or identify the centre and apply its usual weather (SC10.6.5)
+
+E("sci-u1-jetchart-01", 1, ["SC10.6.5"], 1, "var", varset([
+  function () {
+    return mcq("Which lettered area has the lowest temperatures on the jet stream map valid for February 3, 2025?",
+      "B",
+      ["A", "C", "D"],
+      "Area B sits on the darkest blue shading along the mainland Arctic coast. On the temperature scale printed at the left of the chart, that colour is about -30 C or colder, colder than any other lettered area. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2025-02-03.jpg" alt="Environment and Climate Change Canada jet stream map valid for February 3, 2025, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  },
+  function () {
+    return mcq("Which lettered area has the highest temperatures on the jet stream map valid for February 3, 2025?",
+      "D",
+      ["A", "B", "C"],
+      "Area D, over the southern United States, sits on the pale tan shading, about 10 to 20 C on the chart scale. Every other lettered area is shaded blue, below freezing. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2025-02-03.jpg" alt="Environment and Climate Change Canada jet stream map valid for February 3, 2025, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  },
+  function () {
+    return mcq("What precipitation is shown at area C on the February 3, 2025 jet stream map?",
+      "Snow",
+      ["Rain", "Freezing rain", "Thunderstorms"],
+      "Area C, over Quebec, is covered with cross symbols. The legend across the top of the chart shows that crosses mean snow. The diagonal lines that mean rain cover other areas, and no triangle or zigzag symbols appear at C. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2025-02-03.jpg" alt="Environment and Climate Change Canada jet stream map valid for February 3, 2025, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  }
+]), ["Start with the temperature scale printed at the left of the chart.", "Use the legend across the top of the chart for the precipitation symbols.", "Compare all four lettered areas before you choose."]);
+
+E("sci-u1-jetchart-01-l2", 1, ["SC10.6.5"], 2, "var", varset([
+  function () {
+    return mcq("Which description best matches the weather at area C on the February 3, 2025 jet stream map?",
+      "Cold, about -10 to -20 C, with snow",
+      ["Cold, about -10 to -20 C, with rain", "Mild, about 0 to 10 C, with snow", "Very cold, below -30 C, with clear skies"],
+      "Area C is shaded light blue, the -10 to -20 C band on the chart scale, and it is covered with cross symbols, which the legend shows mean snow. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2025-02-03.jpg" alt="Environment and Climate Change Canada jet stream map valid for February 3, 2025, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  },
+  function () {
+    return mcq("Area A sits beside a centre marked H 1056 on the February 3, 2025 jet stream map. What weather is the area near A most likely having?",
+      "Fair and dry, under high pressure",
+      ["Cloudy and wet, under high pressure", "Fair and dry, under low pressure", "Stormy and wet, under low pressure"],
+      "The centre is marked H, a high pressure centre, and high pressure brings fair, dry weather as air sinks. The value 1056 is the centre's pressure in hectopascals. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2025-02-03.jpg" alt="Environment and Climate Change Canada jet stream map valid for February 3, 2025, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  }
+]), ["A description has two parts: read the temperature from the scale, then the precipitation from the legend.", "H means high pressure and L means low pressure on this chart.", "High pressure usually means fair and dry; low pressure usually means cloudy and unsettled."]);
+
+E("sci-u1-jetchart-02", 1, ["SC10.6.5"], 1, "var", varset([
+  function () {
+    return mcq("Which lettered area has the lowest temperatures on the jet stream map valid for March 7, 2025?",
+      "A",
+      ["B", "C", "D"],
+      "Area A, over Greenland, sits on dark blue shading, about -20 to -30 C on the chart scale, the coldest shading under any letter. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2025-03-07.jpg" alt="Environment and Climate Change Canada jet stream map valid for March 7, 2025, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  },
+  function () {
+    return mcq("Which lettered area has the highest temperatures on the jet stream map valid for March 7, 2025?",
+      "B",
+      ["A", "C", "D"],
+      "Area B, over the southeastern United States, sits on pale yellow shading, about 0 to 10 C on the chart scale. The other lettered areas are all shaded blue or cyan, at or below freezing. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2025-03-07.jpg" alt="Environment and Climate Change Canada jet stream map valid for March 7, 2025, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  },
+  function () {
+    return mcq("What precipitation is shown at area C on the March 7, 2025 jet stream map?",
+      "Rain",
+      ["Snow", "Freezing rain", "Thunderstorms"],
+      "Area C, on the British Columbia coast, is covered with diagonal lines. The legend across the top of the chart shows that diagonal lines mean rain. Snow crosses cover much of the country further east, but not C. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2025-03-07.jpg" alt="Environment and Climate Change Canada jet stream map valid for March 7, 2025, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  }
+]), ["Start with the temperature scale printed at the left of the chart.", "Use the legend across the top of the chart for the precipitation symbols.", "Compare all four lettered areas before you choose."]);
+
+E("sci-u1-jetchart-03", 1, ["SC10.6.5"], 1, "var", varset([
+  function () {
+    return mcq("Which lettered area has the lowest temperatures on the jet stream map valid for May 17, 2025?",
+      "A",
+      ["B", "C", "D"],
+      "Area A, over Greenland, sits on cyan shading, about 0 to -10 C on the chart scale. This is a mild spring chart, and A is the only lettered area at or below freezing. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2025-05-17.jpg" alt="Environment and Climate Change Canada jet stream map valid for May 17, 2025, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  },
+  function () {
+    return mcq("Which lettered area has the highest temperatures on the jet stream map valid for May 17, 2025?",
+      "B",
+      ["A", "C", "D"],
+      "Area B, over the southeastern United States, sits on orange and pink shading, about 20 to 30 C on the chart scale, the warmest of the lettered areas. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2025-05-17.jpg" alt="Environment and Climate Change Canada jet stream map valid for May 17, 2025, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  },
+  function () {
+    return mcq("What precipitation is shown at area C on the May 17, 2025 jet stream map?",
+      "Thunderstorms",
+      ["Snow", "Rain", "Freezing rain"],
+      "Area C, over the eastern United States, sits in a field of zigzag symbols. The legend across the top of the chart shows that the zigzag symbol means thunderstorms. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2025-05-17.jpg" alt="Environment and Climate Change Canada jet stream map valid for May 17, 2025, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  }
+]), ["Start with the temperature scale printed at the left of the chart.", "Use the legend across the top of the chart for the precipitation symbols.", "Compare all four lettered areas before you choose."]);
+
+E("sci-u1-jetchart-03-l2", 1, ["SC10.6.5"], 2, "gen", function () {
+    return mcq("Area D sits beside a centre marked L 991 on the May 17, 2025 jet stream map. What weather is the area near D most likely having?",
+      "Cloudy and unsettled, under low pressure",
+      ["Fair and dry, under low pressure", "Cloudy and unsettled, under high pressure", "Fair and dry, under high pressure"],
+      "The centre is marked L, a low pressure centre, and low pressure brings cloudy, unsettled weather as air rises and cools. The value 991 is the centre's pressure in hectopascals. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2025-05-17.jpg" alt="Environment and Climate Change Canada jet stream map valid for May 17, 2025, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+}, ["H means high pressure and L means low pressure on this chart.", "Low pressure usually means cloudy and unsettled; high pressure usually means fair and dry.", "The number beside the letter is the pressure at the centre, in hectopascals."]);
+
+E("sci-u1-jetchart-04", 1, ["SC10.6.5"], 1, "var", varset([
+  function () {
+    return mcq("Which lettered area has the lowest temperatures on the jet stream map valid for July 16, 2025?",
+      "A",
+      ["B", "C", "D"],
+      "Area A, over Greenland, sits on cyan shading, about 0 to -10 C on the chart scale. Everywhere else under a letter is warm July weather, well above freezing. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2025-07-16.jpg" alt="Environment and Climate Change Canada jet stream map valid for July 16, 2025, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  },
+  function () {
+    return mcq("Which lettered area has the highest temperatures on the jet stream map valid for July 16, 2025?",
+      "B",
+      ["A", "C", "D"],
+      "Area B, over the western United States, sits on red shading, about 30 to 40 C on the chart scale, the warmest of the lettered areas. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2025-07-16.jpg" alt="Environment and Climate Change Canada jet stream map valid for July 16, 2025, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  },
+  function () {
+    return mcq("What precipitation is shown at area C on the July 16, 2025 jet stream map?",
+      "Rain",
+      ["Snow", "Freezing rain", "Thunderstorms"],
+      "Area C, near Atlantic Canada, is covered with diagonal lines, which the legend across the top of the chart shows mean rain. The zigzag thunderstorm symbols stay south of C, over the eastern United States. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2025-07-16.jpg" alt="Environment and Climate Change Canada jet stream map valid for July 16, 2025, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  },
+  function () {
+    return mcq("The red jet stream arrows cross Quebec and Labrador on the July 16, 2025 map. They point mainly toward the",
+      "northeast",
+      ["southeast", "northwest", "southwest"],
+      "The red arrows sweep from Manitoba across Quebec and Labrador and out over the Atlantic, each one pointing northeast. The jet stream on this chart flows from the southwest toward the northeast. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2025-07-16.jpg" alt="Environment and Climate Change Canada jet stream map valid for July 16, 2025, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  }
+]), ["Start with the temperature scale printed at the left of the chart.", "Use the legend across the top of the chart for the precipitation symbols.", "For the arrows, follow two or three of them in the same region and judge the direction they share."]);
+
+E("sci-u1-jetchart-04-l2", 1, ["SC10.6.5"], 2, "gen", function () {
+    return mcq("Which description best matches the weather at area D on the July 16, 2025 jet stream map?",
+      "Warm, about 10 to 20 C, and fair, with no precipitation shown",
+      ["Warm, about 10 to 20 C, with rain", "Hot, about 30 to 40 C, and fair", "Cool, about 0 to 10 C, with snow"],
+      "Area D, over Labrador, is shaded tan, the 10 to 20 C band on the chart scale, and no precipitation symbols are drawn at D. It sits near a high pressure centre (H 1014), which fits fair weather. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2025-07-16.jpg" alt="Environment and Climate Change Canada jet stream map valid for July 16, 2025, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+}, ["A description has two parts: read the temperature from the scale, then check which precipitation symbols, if any, are drawn at the letter.", "No symbol at a letter means no precipitation is shown there.", "High pressure usually means fair and dry; low pressure usually means cloudy and unsettled."]);
+
+E("sci-u1-jetchart-05", 1, ["SC10.6.5"], 1, "var", varset([
+  function () {
+    return mcq("Which lettered area has the lowest temperatures on the jet stream map valid for October 12, 2025?",
+      "A",
+      ["B", "C", "D"],
+      "Area A, over Greenland, sits on cyan shading, about 0 to -10 C on the chart scale, the only lettered area below freezing on this chart. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2025-10-12.jpg" alt="Environment and Climate Change Canada jet stream map valid for October 12, 2025, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  },
+  function () {
+    return mcq("Which lettered area has the highest temperatures on the jet stream map valid for October 12, 2025?",
+      "B",
+      ["A", "C", "D"],
+      "Area B, over the south central United States, sits on pink shading, about 20 to 30 C on the chart scale, the warmest of the lettered areas. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2025-10-12.jpg" alt="Environment and Climate Change Canada jet stream map valid for October 12, 2025, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  },
+  function () {
+    return mcq("What precipitation is shown at area C on the October 12, 2025 jet stream map?",
+      "Snow",
+      ["Rain", "Freezing rain", "Thunderstorms"],
+      "Area C, over Manitoba, sits in a field of cross symbols, which the legend across the top of the chart shows mean snow. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2025-10-12.jpg" alt="Environment and Climate Change Canada jet stream map valid for October 12, 2025, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  },
+  function () {
+    return mcq("Across the southern part of the October 12, 2025 map, the red jet stream arrows point mainly toward the",
+      "east",
+      ["west", "north", "south"],
+      "The red arrows across the southern United States each point east, so the jet stream there flows from west to east. Other arrows on this chart curve in other directions, which is why the question fixes one region. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2025-10-12.jpg" alt="Environment and Climate Change Canada jet stream map valid for October 12, 2025, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  }
+]), ["Start with the temperature scale printed at the left of the chart.", "Use the legend across the top of the chart for the precipitation symbols.", "For the arrows, judge only the region the question names."]);
+
+E("sci-u1-jetchart-05-l2", 1, ["SC10.6.5"], 2, "gen", function () {
+    return mcq("Area D sits beside a centre marked L 983 on the October 12, 2025 jet stream map. What weather is the area near D most likely having?",
+      "Cloudy and unsettled, under low pressure",
+      ["Fair and dry, under low pressure", "Cloudy and unsettled, under high pressure", "Fair and dry, under high pressure"],
+      "The centre is marked L, a low pressure centre, and low pressure brings cloudy, unsettled weather as air rises and cools. At 983 hPa this is a deep low. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2025-10-12.jpg" alt="Environment and Climate Change Canada jet stream map valid for October 12, 2025, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+}, ["H means high pressure and L means low pressure on this chart.", "Low pressure usually means cloudy and unsettled; high pressure usually means fair and dry.", "The number beside the letter is the pressure at the centre, in hectopascals."]);
+
+E("sci-u1-jetchart-06", 1, ["SC10.6.5"], 1, "var", varset([
+  function () {
+    return mcq("Which lettered area has the lowest temperatures on the jet stream map valid for November 18, 2025?",
+      "A",
+      ["B", "C", "D"],
+      "Area A, over Greenland, sits on dark blue shading, about -20 to -30 C on the chart scale, the coldest of the lettered areas. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2025-11-18.jpg" alt="Environment and Climate Change Canada jet stream map valid for November 18, 2025, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  },
+  function () {
+    return mcq("Which lettered area has the highest temperatures on the jet stream map valid for November 18, 2025?",
+      "B",
+      ["A", "C", "D"],
+      "Area B, over the southern United States, sits on pale yellow shading, about 0 to 10 C on the chart scale. The other lettered areas are shaded cyan or blue, below freezing. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2025-11-18.jpg" alt="Environment and Climate Change Canada jet stream map valid for November 18, 2025, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  },
+  function () {
+    return mcq("What precipitation is shown at area C on the November 18, 2025 jet stream map?",
+      "Freezing rain",
+      ["Snow", "Rain", "Thunderstorms"],
+      "Area C, over California, sits in a cluster of triangle symbols. The legend across the top of the chart shows that triangles mean freezing rain. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2025-11-18.jpg" alt="Environment and Climate Change Canada jet stream map valid for November 18, 2025, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  },
+  function () {
+    return mcq("Along the Pacific coast on the November 18, 2025 map, the red jet stream arrows point mainly toward the",
+      "south",
+      ["north", "east", "west"],
+      "The red arrows along the Pacific coast each point down the coast, toward the south, so the jet stream there flows from north to south. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2025-11-18.jpg" alt="Environment and Climate Change Canada jet stream map valid for November 18, 2025, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  }
+]), ["Start with the temperature scale printed at the left of the chart.", "Use the legend across the top of the chart for the precipitation symbols.", "For the arrows, judge only the region the question names."]);
+
+E("sci-u1-jetchart-06-l2", 1, ["SC10.6.5"], 2, "gen", function () {
+    return mcq("Area A sits beside a centre marked H 1062 on the November 18, 2025 jet stream map. What weather is the area near A most likely having?",
+      "Fair and dry, under high pressure",
+      ["Cloudy and wet, under high pressure", "Fair and dry, under low pressure", "Stormy and wet, under low pressure"],
+      "The centre is marked H, a high pressure centre, and at 1062 hPa it is a very strong one. High pressure brings fair, dry weather as air sinks. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2025-11-18.jpg" alt="Environment and Climate Change Canada jet stream map valid for November 18, 2025, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+}, ["H means high pressure and L means low pressure on this chart.", "High pressure usually means fair and dry; low pressure usually means cloudy and unsettled.", "The number beside the letter is the pressure at the centre, in hectopascals."]);
+
+E("sci-u1-jetchart-07", 1, ["SC10.6.5"], 1, "var", varset([
+  function () {
+    return mcq("Which lettered area has the lowest temperatures on the jet stream map valid for January 14, 2026?",
+      "A",
+      ["B", "C", "D"],
+      "Area A, over Greenland, sits on the darkest blue shading on the chart, about -30 to -40 C on the temperature scale, the coldest of the lettered areas. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2026-01-14.jpg" alt="Environment and Climate Change Canada jet stream map valid for January 14, 2026, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  },
+  function () {
+    return mcq("Which lettered area has the highest temperatures on the jet stream map valid for January 14, 2026?",
+      "B",
+      ["A", "C", "D"],
+      "Area B, over the eastern United States, sits on pale tan shading, about 10 to 20 C on the chart scale. The other lettered areas are all shaded blue, well below freezing. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2026-01-14.jpg" alt="Environment and Climate Change Canada jet stream map valid for January 14, 2026, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  },
+  function () {
+    return mcq("What precipitation is shown at area C on the January 14, 2026 jet stream map?",
+      "Freezing rain",
+      ["Snow", "Rain", "Thunderstorms"],
+      "Area C, over the Prairies, sits in a band of triangle symbols. The legend across the top of the chart shows that triangles mean freezing rain. Snow crosses surround the band, but the symbols at C itself are triangles. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2026-01-14.jpg" alt="Environment and Climate Change Canada jet stream map valid for January 14, 2026, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  }
+]), ["Start with the temperature scale printed at the left of the chart.", "Use the legend across the top of the chart for the precipitation symbols.", "Compare all four lettered areas before you choose."]);
+
+E("sci-u1-jetchart-07-l2", 1, ["SC10.6.5"], 2, "var", varset([
+  function () {
+    return mcq("Which description best matches the weather at area A on the January 14, 2026 jet stream map?",
+      "Very cold, about -30 to -40 C, with snow",
+      ["Very cold, about -30 to -40 C, with rain", "Cold, about -10 to -20 C, with snow", "Mild, about 0 to 10 C, with clear skies"],
+      "Area A is shaded the darkest blue on the chart, the -30 to -40 C band on the temperature scale, and cross symbols around it mean snow, as the legend shows. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2026-01-14.jpg" alt="Environment and Climate Change Canada jet stream map valid for January 14, 2026, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  },
+  function () {
+    return mcq("Area D sits beside a centre marked H 1010 on the January 14, 2026 jet stream map. What weather is the area near D most likely having?",
+      "Fair and dry, under high pressure",
+      ["Cloudy and wet, under high pressure", "Fair and dry, under low pressure", "Stormy and wet, under low pressure"],
+      "The centre is marked H, a high pressure centre, and high pressure brings fair, dry weather as air sinks. The value 1010 is the centre's pressure in hectopascals. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2026-01-14.jpg" alt="Environment and Climate Change Canada jet stream map valid for January 14, 2026, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  }
+]), ["A description has two parts: read the temperature from the scale, then the precipitation from the legend.", "H means high pressure and L means low pressure on this chart.", "High pressure usually means fair and dry; low pressure usually means cloudy and unsettled."]);
+
+E("sci-u1-jetchart-08", 1, ["SC10.6.5"], 1, "var", varset([
+  function () {
+    return mcq("Which lettered area has the lowest temperatures on the jet stream map valid for March 17, 2026?",
+      "A",
+      ["B", "C", "D"],
+      "Area A, over Greenland, sits on dark blue shading, about -20 to -30 C on the chart scale, the coldest of the lettered areas. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2026-03-17.jpg" alt="Environment and Climate Change Canada jet stream map valid for March 17, 2026, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  },
+  function () {
+    return mcq("Which lettered area has the highest temperatures on the jet stream map valid for March 17, 2026?",
+      "B",
+      ["A", "C", "D"],
+      "Area B, over the southwestern United States, sits on orange-tan shading, about 10 to 20 C on the chart scale, the warmest of the lettered areas. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2026-03-17.jpg" alt="Environment and Climate Change Canada jet stream map valid for March 17, 2026, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  },
+  function () {
+    return mcq("What precipitation is shown at area C on the March 17, 2026 jet stream map?",
+      "Rain",
+      ["Snow", "Freezing rain", "Thunderstorms"],
+      "Area C, on the British Columbia coast, is covered with diagonal lines, which the legend across the top of the chart shows mean rain. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2026-03-17.jpg" alt="Environment and Climate Change Canada jet stream map valid for March 17, 2026, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  },
+  function () {
+    return mcq("Along the coast of Labrador on the March 17, 2026 map, the red jet stream arrows point mainly toward the",
+      "north",
+      ["south", "east", "west"],
+      "The red arrows run up the coast of Quebec and Labrador, each one pointing north, so the jet stream there flows from south to north. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2026-03-17.jpg" alt="Environment and Climate Change Canada jet stream map valid for March 17, 2026, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  }
+]), ["Start with the temperature scale printed at the left of the chart.", "Use the legend across the top of the chart for the precipitation symbols.", "For the arrows, judge only the region the question names."]);
+
+E("sci-u1-jetchart-09", 1, ["SC10.6.5"], 1, "var", varset([
+  function () {
+    return mcq("Which lettered area has the lowest temperatures on the jet stream map valid for September 25, 2026?",
+      "A",
+      ["B", "C", "D"],
+      "Area A, over Greenland, sits on blue shading, about -10 to -20 C on the chart scale. This is a warm September chart, and A is the only lettered area below freezing. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2026-09-25.jpg" alt="Environment and Climate Change Canada jet stream map valid for September 25, 2026, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  },
+  function () {
+    return mcq("Which lettered area has the highest temperatures on the jet stream map valid for September 25, 2026?",
+      "B",
+      ["A", "C", "D"],
+      "Area B, over the southern Prairies, sits on pink and tan shading, about 20 to 30 C on the chart scale, the warmest of the lettered areas. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2026-09-25.jpg" alt="Environment and Climate Change Canada jet stream map valid for September 25, 2026, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  },
+  function () {
+    return mcq("What precipitation is shown at area C on the September 25, 2026 jet stream map?",
+      "Rain",
+      ["Snow", "Freezing rain", "Thunderstorms"],
+      "Area C, near Atlantic Canada, is covered with diagonal lines, which the legend across the top of the chart shows mean rain. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2026-09-25.jpg" alt="Environment and Climate Change Canada jet stream map valid for September 25, 2026, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  },
+  function () {
+    return mcq("Across Hudson Bay on the September 25, 2026 map, the red jet stream arrows point mainly toward the",
+      "east",
+      ["west", "north", "south"],
+      "The red arrows cross Hudson Bay from its western shore to its eastern shore, each one pointing east, so the jet stream there flows from west to east. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2026-09-25.jpg" alt="Environment and Climate Change Canada jet stream map valid for September 25, 2026, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  }
+]), ["Start with the temperature scale printed at the left of the chart.", "Use the legend across the top of the chart for the precipitation symbols.", "For the arrows, judge only the region the question names."]);
+
+E("sci-u1-jetchart-10", 1, ["SC10.6.5"], 1, "var", varset([
+  function () {
+    return mcq("Which lettered area has the lowest temperatures on the jet stream map valid for December 6, 2026?",
+      "A",
+      ["B", "C", "D"],
+      "Area A sits on the dark blue pool over the Keewatin region, about -30 C or colder on the chart scale, the coldest shading under any letter on this chart. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2026-12-06.jpg" alt="Environment and Climate Change Canada jet stream map valid for December 6, 2026, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  },
+  function () {
+    return mcq("Which lettered area has the highest temperatures on the jet stream map valid for December 6, 2026?",
+      "B",
+      ["A", "C", "D"],
+      "Area B, over the southern United States, sits on pale yellow shading, about 0 to 10 C on the chart scale. The other lettered areas are shaded cyan or blue, below freezing. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2026-12-06.jpg" alt="Environment and Climate Change Canada jet stream map valid for December 6, 2026, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  },
+  function () {
+    return mcq("What precipitation is shown at area C on the December 6, 2026 jet stream map?",
+      "Freezing rain",
+      ["Snow", "Rain", "Thunderstorms"],
+      "Area C, over Alberta, sits in a cluster of triangle symbols. The legend across the top of the chart shows that triangles mean freezing rain. Snow crosses surround the cluster, but the symbols at C itself are triangles. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2026-12-06.jpg" alt="Environment and Climate Change Canada jet stream map valid for December 6, 2026, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  }
+]), ["Start with the temperature scale printed at the left of the chart.", "Use the legend across the top of the chart for the precipitation symbols.", "Compare all four lettered areas before you choose."]);
+
+E("sci-u1-jetchart-10-l2", 1, ["SC10.6.5"], 2, "var", varset([
+  function () {
+    return mcq("Which description best matches the weather at area A on the December 6, 2026 jet stream map?",
+      "Very cold, about -20 to -40 C, with snow",
+      ["Very cold, about -20 to -40 C, with rain", "Cool, about 0 to -10 C, with snow", "Cold, about -10 to -20 C, and dry with clear skies"],
+      "Area A sits on the dark blue pool over the Keewatin region, the coldest shading on the chart (the -20 to -40 C end of the scale), and cross symbols around it mean snow, as the legend shows. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2026-12-06.jpg" alt="Environment and Climate Change Canada jet stream map valid for December 6, 2026, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  },
+  function () {
+    return mcq("Area D sits beside a centre marked H 1029 on the December 6, 2026 jet stream map. What weather is the area near D most likely having?",
+      "Fair and dry, under high pressure",
+      ["Cloudy and wet, under high pressure", "Fair and dry, under low pressure", "Stormy and wet, under low pressure"],
+      "The centre is marked H, a high pressure centre, and high pressure brings fair, dry weather as air sinks. The value 1029 is the centre's pressure in hectopascals. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/jet-2026-12-06.jpg" alt="Environment and Climate Change Canada jet stream map valid for December 6, 2026, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  }
+]), ["A description has two parts: read the temperature from the scale, then the precipitation from the legend.", "H means high pressure and L means low pressure on this chart.", "High pressure usually means fair and dry; low pressure usually means cloudy and unsettled."]);
+
+E("sci-u1-goes-01", 1, ["SC10.6.5"], 1, "var", varset([
+  function () {
+    return mcq("Which lettered area has the clearest skies on this infrared satellite image (June 10, 2025)? The scale at the bottom of the image gives cloud top temperatures: green areas are warm ground with little cloud, white and grey are cloud, and orange, red and yellow mark the coldest, tallest storm cloud tops.",
+      "B",
+      ["A", "C", "D"],
+      "Area B, over the central United States, is plain green, which means the warm ground shows through with little cloud. Areas A and D are covered with white and grey cloud, and area C sits at a storm cluster coloured orange and red. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/goes-2025-06-10.jpg" alt="GOES East infrared satellite image for June 10, 2025, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  },
+  function () {
+    return mcq("Which lettered area has the tallest, thickest cloud on this infrared satellite image (June 10, 2025)? The scale at the bottom of the image gives cloud top temperatures: the colder the colour (orange, red, yellow), the taller and thicker the cloud.",
+      "C",
+      ["A", "B", "D"],
+      "Area C sits at the storm cluster over Texas and the Gulf coast, coloured orange and red, the coldest cloud tops on the scale. Tall storm clouds have very cold tops because their tops reach high into the atmosphere. Area B is clear green and areas A and D have only white and grey cloud, whose tops are warmer and lower. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/goes-2025-06-10.jpg" alt="GOES East infrared satellite image for June 10, 2025, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  }
+]), ["Read the scale at the bottom of the image first: it is the key to every colour.", "Green means the warm ground is showing, so there is little cloud.", "Orange, red and yellow mean very cold cloud tops, which means tall storm cloud."]);
+
+E("sci-u1-goes-02", 1, ["SC10.6.5"], 1, "gen", function () {
+    return mcq("Which lettered area has the clearest skies on this infrared satellite image (July 19, 2025)? The scale at the bottom of the image gives cloud top temperatures: green areas are warm ground with little cloud, white and grey are cloud, and orange, red and yellow mark the coldest, tallest storm cloud tops.",
+      "B",
+      ["A", "C", "D"],
+      "Area B, over the southeastern United States, is plain green, which means the warm ground shows through with little cloud. Area A is under grey cloud with a storm patch, area C sits in the large storm system over the central states, and area D has cloud swirls over the Atlantic. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/goes-2025-07-19.jpg" alt="GOES East infrared satellite image for July 19, 2025, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+}, ["Read the scale at the bottom of the image first: it is the key to every colour.", "Green means the warm ground is showing, so there is little cloud.", "Compare all four lettered areas before you choose."]);
+
+E("sci-u1-goes-03", 1, ["SC10.6.5"], 1, "var", varset([
+  function () {
+    return mcq("Which lettered area has the clearest skies on this infrared satellite image (January 9, 2026)? The scale at the bottom of the image gives cloud top temperatures: green areas are warm surface with little cloud, white and grey are cloud, and orange, red and yellow mark the coldest, tallest storm cloud tops.",
+      "D",
+      ["A", "B", "C"],
+      "Area D, over the Atlantic Ocean, is plain green, which means little cloud and the warmer surface showing through. Area A sits in a large Pacific storm coloured yellow and orange, area B is under grey cloud, and area C sits in a storm band over Quebec coloured orange. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/goes-2026-01-09.jpg" alt="GOES East infrared satellite image for January 9, 2026, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  },
+  function () {
+    return mcq("Which lettered area has the tallest, thickest cloud on this infrared satellite image (January 9, 2026)? The scale at the bottom of the image gives cloud top temperatures: the colder the colour (orange, red, yellow), the taller and thicker the cloud.",
+      "A",
+      ["B", "C", "D"],
+      "Area A sits in the large storm off the British Columbia coast, coloured yellow, the coldest cloud tops on this image. Area C's storm band is orange, a step warmer on the scale, area B has only grey cloud, and area D is clear. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/goes-2026-01-09.jpg" alt="GOES East infrared satellite image for January 9, 2026, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  }
+]), ["Read the scale at the bottom of the image first: it is the key to every colour.", "Green means the warm surface is showing, so there is little cloud.", "Yellow is colder than orange on the scale, so yellow cloud tops are taller."]);
+
+E("sci-u1-goes-04", 1, ["SC10.6.5"], 1, "var", varset([
+  function () {
+    return mcq("Which lettered area has the clearest skies on this infrared satellite image (July 18, 2026)? The scale at the bottom of the image gives cloud top temperatures: green areas are warm ground with little cloud, white and grey are cloud, and orange, red and yellow mark the coldest, tallest storm cloud tops.",
+      "B",
+      ["A", "C", "D"],
+      "Area B, over the central United States, is plain green, which means the warm ground shows through with little cloud. Area A sits at a storm patch over the northern Prairies, area C sits in the storm system over Quebec and Labrador, and area D is under grey cloud near Hudson Bay. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/goes-2026-07-18.jpg" alt="GOES East infrared satellite image for July 18, 2026, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  },
+  function () {
+    return mcq("Which lettered area has the tallest, thickest cloud on this infrared satellite image (July 18, 2026)? The scale at the bottom of the image gives cloud top temperatures: the colder the colour (orange, red, yellow), the taller and thicker the cloud.",
+      "C",
+      ["A", "B", "D"],
+      "Area C sits in the storm system over Quebec and Labrador, where the cloud tops are coloured yellow and orange, the coldest on this image. Area A's storm patch is only orange, area B is clear green, and area D has grey cloud with warmer tops. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/goes-2026-07-18.jpg" alt="GOES East infrared satellite image for July 18, 2026, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  }
+]), ["Read the scale at the bottom of the image first: it is the key to every colour.", "Green means the warm ground is showing, so there is little cloud.", "Orange, red and yellow mean very cold cloud tops, which means tall storm cloud."]);
+
+E("sci-u1-goes-05", 1, ["SC10.6.5"], 1, "var", varset([
+  function () {
+    return mcq("Which lettered area has the clearest skies on this infrared satellite image (December 15, 2026)? The scale at the bottom of the image gives cloud top temperatures: green areas are warm ground with little cloud, white and grey are cloud, and orange, red and yellow mark the coldest, tallest storm cloud tops.",
+      "D",
+      ["A", "B", "C"],
+      "Area D, over the southwestern United States, is plain green, which means the warm ground shows through with little cloud. Area A sits in a Pacific storm, area B is under grey cloud beside a storm band, and area C sits in the large Atlantic storm. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/goes-2026-12-15.jpg" alt="GOES East infrared satellite image for December 15, 2026, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  },
+  function () {
+    return mcq("Which lettered area has the tallest, thickest cloud on this infrared satellite image (December 15, 2026)? The scale at the bottom of the image gives cloud top temperatures: the colder the colour (orange, red, yellow), the taller and thicker the cloud.",
+      "C",
+      ["A", "B", "D"],
+      "Area C sits in the large Atlantic storm, where the cloud tops reach the darkest red and black on the scale, the coldest tops on this image. Area A's Pacific storm reaches yellow and red, area B has an orange band beside grey cloud, and area D is clear. Data Source: Environment and Climate Change Canada.",
+      { figure: '<img src="banks/sci-1206/assets/goes-2026-12-15.jpg" alt="GOES East infrared satellite image for December 15, 2026, with lettered areas A, B, C and D" style="max-width:100%;height:auto">' });
+  }
+]), ["Read the scale at the bottom of the image first: it is the key to every colour.", "Green means the warm ground is showing, so there is little cloud.", "The darkest red and black on the scale are the coldest tops of all."]);
 
 /* ----- bank-u2.js ----- */
 // CRMARKS: sci-u2-cr-naming=4
@@ -6494,4 +7178,4 @@ window.__BANK_BIMODAL={"sci-u1-airmass-id":"a","sci-u1-airmass-source":"b","sci-
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={"sci-u1-cr-airmass":"classify air masses from station-plot evidence against the taught criteria (SC10.6.4)","sci-u1-cr-forecast":"chart routine and taught trend forecast from station data (SC10.6.5)","sci-u1-cr-frontpass":"identify a front from its canonical passage record and restate the taught model (SC10.6.4, SC10.6.5)","sci-u1-current-effects":"apply the taught current-to-air mechanism to a stated case (SC10.6.3)","sci-u1-forecast-reason":"recognize the taught approach-signals principle of forecasting (SC10.6.5, SC10.6.4)","sci-u1-front-passage":"recognize the textbook frontal-passage signature in an instrument sequence (SC10.6.4)","sci-u1-heatsink-data":"compute two temperature ranges and apply the taught heat-sink signature (SC10.6.1)","sci-u1-map-predict":"read the taught frontal-passage pattern for a stated map position (SC10.6.4, SC10.6.5)","sci-u1-psychro-chart":"two-step chart routine: compute the depression, then read the chart (SC10.6.5)","sci-u1-psychro-read":"two-step chart routine in selected response: compute the depression, then read the chart (SC10.6.5)","sci-u1-sea-breeze":"run the taught sea and land breeze mechanism once (SC10.6.3, SC10.6.2)","sci-u1-stse-explain-judge":"recognize the taught testability criterion for explanations (SC10.5.1)","sci-u1-stse-interdisciplinary-why":"recognize the taught rationale for interdisciplinary work (SC10.5.6)","sci-u1-stse-new-evidence":"recognize revision on new evidence as the taught norm (SC10.5.5)","sci-u1-stse-tech-judge":"recognize that new instruments revise earlier estimates (SC10.5.3)","sci-u1-table-airmass":"completion of taught air mass properties in the assessed table format (SC10.6.4)","sci-u1-table-instruments":"completion of taught instrument pairings in the assessed table format (SC10.6.5)","sci-u1-wxdata-front":"read a data table for the taught frontal-passage signature (SC10.6.5)","sci-u2-acid-rain":"recognize the taught buffering account for acid rain (SC10.8.5)","sci-u2-catalyst-curve":"read the catalyst energy diagram's taught features (SC10.8.6)","sci-u2-cr-balance":"balance, classify and verify conservation (SC10.8.2, SC10.8.3)","sci-u2-cr-neutral":"word equation plus the taught neutralization mechanism in context (SC10.8.5)","sci-u2-cr-rates":"apply the taught rate factors and collision story in context (SC10.8.6)","sci-u2-eq-atoms":"count one element's atoms on one side of a balanced equation (SC10.8.2)","sci-u2-neut-reason":"run the taught neutralization mechanism on a stated case (SC10.8.5)","sci-u2-rates-curve":"read rate curves by slope and plateau (SC10.8.6)","sci-u2-rates-experiment":"taught denaturation account and fair-test comparison (SC10.8.6)","sci-u2-stse-antacid-equation":"read one fact off a given equation: product gas, or charge balance (SC10.7.3)","sci-u2-stse-integral-judge":"recognize the science-based argument among non-science distractors (SC10.7.1)","sci-u2-stse-nomenclature-case":"recognize the taught point of systematic nomenclature (SC10.7.2)","sci-u2-stse-oven-cleaner":"the taught weak-acid neutralization of a basic residue (SC10.7.3)","sci-u3-avgvelocity":"two-leg average velocity from total displacement and time (SC10.8.8)","sci-u3-cr-dtgraph":"position-time graph routine: sections, slopes, average velocity (SC10.8.9)","sci-u3-cr-two-leg-journey":"chained distance, displacement and average quantities for two legs (SC10.8.8, SC10.8.10)","sci-u3-cr-vtgraph":"velocity-time graph routine: area, slope, why area (SC10.8.11, SC10.8.12)","sci-u3-dt-instant":"read instantaneous velocity as the tangent's slope (SC10.8.10)","sci-u3-dt-slope":"one slope computation from two coordinates printed in the stem (SC10.8.9)","sci-u3-round-trip":"round-trip average speed from the two leg times (SC10.8.8)","sci-u3-vt-accel":"acceleration as one section's slope on a velocity-time graph (SC10.8.11, SC10.8.12)","sci-u3-vt-area":"displacement as the area under a velocity-time graph, in three shapes (SC10.8.11)","sci-u4-bioaccum-table":"biomagnification account and the times-ten pattern in a printed chain (SC10.10.5)","sci-u4-cr-bioaccum":"magnification factor plus the taught persistence mechanism (SC10.10.5)","sci-u4-cr-energy-transfer":"two steps of the ten percent law plus the taught loss account (SC10.10.2)","sci-u4-cr-scene":"classify scene elements and interactions by the taught categories (SC10.10.1, SC10.10.2)","sci-u4-cycle-reason":"recognize the taught carbon store and flux accounts (SC10.10.3)","sci-u4-external":"recognize the taught population-balance accounts (SC10.10.6)"};
+window.__BANK_LEVELBASIS={"sci-u1-airmass-regions":"two-step source read in selected response: the surface (land or ocean) sets the first letter of the code, the latitude band sets the second (SC10.6.4)","sci-u1-cr-airmass":"classify air masses from station-plot evidence against the taught criteria (SC10.6.4)","sci-u1-cr-forecast":"chart routine and taught trend forecast from station data (SC10.6.5)","sci-u1-cr-frontpass":"identify a front from its canonical passage record and restate the taught model (SC10.6.4, SC10.6.5)","sci-u1-current-effects":"apply the taught current-to-air mechanism to a stated case (SC10.6.3)","sci-u1-forecast-reason":"recognize the taught approach-signals principle of forecasting (SC10.6.5, SC10.6.4)","sci-u1-front-passage":"recognize the textbook frontal-passage signature in an instrument sequence (SC10.6.4)","sci-u1-heatsink-data":"compute two temperature ranges and apply the taught heat-sink signature (SC10.6.1)","sci-u1-jetchart-01-l2":"two-part chart read in selected response: combine the temperature scale with the legend symbols, or identify the centre and apply its usual weather (SC10.6.5)","sci-u1-jetchart-03-l2":"identify the marked centre and apply the weather a low pressure centre brings (SC10.6.5)","sci-u1-jetchart-04-l2":"two-part chart read in selected response: temperature band from the scale plus absence of precipitation symbols near a high (SC10.6.5)","sci-u1-jetchart-05-l2":"identify the marked centre and apply the weather a low pressure centre brings (SC10.6.5)","sci-u1-jetchart-06-l2":"identify the marked centre and apply the weather a high pressure centre brings (SC10.6.5)","sci-u1-jetchart-07-l2":"two-part chart read in selected response: combine the temperature scale with the legend symbols, or identify the centre and apply its usual weather (SC10.6.5)","sci-u1-jetchart-10-l2":"two-part chart read in selected response: combine the temperature scale with the legend symbols, or identify the centre and apply its usual weather (SC10.6.5)","sci-u1-map-predict":"read the taught frontal-passage pattern for a stated map position (SC10.6.4, SC10.6.5)","sci-u1-psychro-chart":"two-step chart routine: compute the depression, then read the chart (SC10.6.5)","sci-u1-psychro-read":"two-step chart routine in selected response: compute the depression, then read the chart (SC10.6.5)","sci-u1-sea-breeze":"run the taught sea and land breeze mechanism once (SC10.6.3, SC10.6.2)","sci-u1-stse-explain-judge":"recognize the taught testability criterion for explanations (SC10.5.1)","sci-u1-stse-interdisciplinary-why":"recognize the taught rationale for interdisciplinary work (SC10.5.6)","sci-u1-stse-new-evidence":"recognize revision on new evidence as the taught norm (SC10.5.5)","sci-u1-stse-tech-judge":"recognize that new instruments revise earlier estimates (SC10.5.3)","sci-u1-table-airmass":"completion of taught air mass properties in the assessed table format (SC10.6.4)","sci-u1-table-instruments":"completion of taught instrument pairings in the assessed table format (SC10.6.5)","sci-u1-wxdata-front":"read a data table for the taught frontal-passage signature (SC10.6.5)","sci-u2-acid-rain":"recognize the taught buffering account for acid rain (SC10.8.5)","sci-u2-catalyst-curve":"read the catalyst energy diagram's taught features (SC10.8.6)","sci-u2-cr-balance":"balance, classify and verify conservation (SC10.8.2, SC10.8.3)","sci-u2-cr-neutral":"word equation plus the taught neutralization mechanism in context (SC10.8.5)","sci-u2-cr-rates":"apply the taught rate factors and collision story in context (SC10.8.6)","sci-u2-eq-atoms":"count one element's atoms on one side of a balanced equation (SC10.8.2)","sci-u2-neut-reason":"run the taught neutralization mechanism on a stated case (SC10.8.5)","sci-u2-rates-curve":"read rate curves by slope and plateau (SC10.8.6)","sci-u2-rates-experiment":"taught denaturation account and fair-test comparison (SC10.8.6)","sci-u2-stse-antacid-equation":"read one fact off a given equation: product gas, or charge balance (SC10.7.3)","sci-u2-stse-integral-judge":"recognize the science-based argument among non-science distractors (SC10.7.1)","sci-u2-stse-nomenclature-case":"recognize the taught point of systematic nomenclature (SC10.7.2)","sci-u2-stse-oven-cleaner":"the taught weak-acid neutralization of a basic residue (SC10.7.3)","sci-u3-avgvelocity":"two-leg average velocity from total displacement and time (SC10.8.8)","sci-u3-cr-dtgraph":"position-time graph routine: sections, slopes, average velocity (SC10.8.9)","sci-u3-cr-two-leg-journey":"chained distance, displacement and average quantities for two legs (SC10.8.8, SC10.8.10)","sci-u3-cr-vtgraph":"velocity-time graph routine: area, slope, why area (SC10.8.11, SC10.8.12)","sci-u3-dt-instant":"read instantaneous velocity as the tangent's slope (SC10.8.10)","sci-u3-dt-slope":"one slope computation from two coordinates printed in the stem (SC10.8.9)","sci-u3-round-trip":"round-trip average speed from the two leg times (SC10.8.8)","sci-u3-vt-accel":"acceleration as one section's slope on a velocity-time graph (SC10.8.11, SC10.8.12)","sci-u3-vt-area":"displacement as the area under a velocity-time graph, in three shapes (SC10.8.11)","sci-u4-bioaccum-table":"biomagnification account and the times-ten pattern in a printed chain (SC10.10.5)","sci-u4-cr-bioaccum":"magnification factor plus the taught persistence mechanism (SC10.10.5)","sci-u4-cr-energy-transfer":"two steps of the ten percent law plus the taught loss account (SC10.10.2)","sci-u4-cr-scene":"classify scene elements and interactions by the taught categories (SC10.10.1, SC10.10.2)","sci-u4-cycle-reason":"recognize the taught carbon store and flux accounts (SC10.10.3)","sci-u4-external":"recognize the taught population-balance accounts (SC10.10.6)"};
