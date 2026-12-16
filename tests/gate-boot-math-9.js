@@ -133,9 +133,10 @@ function checkFeedback(dom, d, tag) {
   /* Pin update, December 4, 2026 (Level 2 lane, post-midterm queue, Math 9 Unit 7 deepening): bank 346 to 360, CR manifest 273 to 287, Final pool 115 to 129, All pool 228 to 242 (Unit 7 is post-midterm, so the Mid pool is unchanged at 113). No bank content was changed to fit this gate. */
   /* Pin update, December 8, 2026 (combined-laws build, Jason's commission from Math Makes Sense 9 Example 5): one new Level 2 entry in Unit 3 (u3-combined-laws-evaluate): bank 360 to 361, CR manifest 287 to 288, Mid pool 113 to 114, All pool 242 to 243 (Unit 3 is mid scope, so the Final pool is unchanged at 129). No bank content was changed to fit this gate. */
   /* Pin update, December 16, 2026 (no-bolt-on rewrite, Jason's ruling): one new Level 1 entry in Unit 3 (u3-growth-power-mc, split off the rewritten u3-gap-growth-excess-cr): bank 361 to 362, Mid pool 114 to 115, All pool 243 to 244 (Unit 3 is mid scope, so the Final pool is unchanged at 129). No bank content was changed to fit this gate. */
-  ok(ev(r.dom, "BANK.length") === 362, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
+  /* Pin update, December 16, 2026 (later; Unit 3 bimodal completion pass, Jason's approval): four new entries in Unit 3 (u3-repeated-product-form-choice and u3-power-from-product-choice, the choice-referencing halves of the November 20 splits, plus u3-zero-exponent-arises and u3-error-like-powers): bank 362 to 366, CR manifest 288 to 296, Mid pool 115 to 119, All pool 244 to 248 (Unit 3 is mid scope, so the Final pool is unchanged at 129). Eight further Unit 3 entries were registered bimodal in the same pass without changing the bank count. No bank content was changed to fit this gate. */
+  ok(ev(r.dom, "BANK.length") === 366, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
 /* Pin update, November 20, 2026 (reverse bimodal registration, Grade 9): census pins updated to the bank after the registration of the 156 strippable entries (122 class a, 34 class b, 336 marks) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathematics 9: CR manifest 265 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 288, "course: CR_MARKS wired from the bank module (288 keys after the combined-laws entry of December 8, 2026)");
+  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 296, "course: CR_MARKS wired from the bank module (296 keys after the Unit 3 bimodal completion pass of December 16, 2026)");
   ok(ev(r.dom, "BANK.every(function(e){return !!e.hint1 && !!e.hint2;})") === true, "course: every bank entry carries both hint stages in the shell");
   const labels = Array.prototype.slice.call(d.querySelectorAll("#unitGrid label")).map(l => l.textContent);
   ok(labels.length === 9, "course: nine unit checkboxes, saw " + labels.length);
@@ -152,7 +153,7 @@ function checkFeedback(dom, d, tag) {
   ok(ev(r.dom, "settings().mix.join()") === "20,70,10", "course: default level mix is 20/70/10, saw " + ev(r.dom, "settings().mix.join()"));
   ev(r.dom, "document.getElementById('presetMid').click()");
   /* Pin amendment, November 26, 2026 (enrichment flags, Math 9 guide audit rulings): Mid 111 to 107 (the four Unit 3 enrichment entries), Final 112 to 108 (the four Unit 8 enrichment entries; the Unit 6 dual-flagged entry was already out as prior knowledge), All 223 to 215 (all nine flagged, one already out as prior knowledge). */
-  ok((d.getElementById("poolInfo").textContent || "").includes("115 question templates"), "course: pool after Mid preset is 115, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("119 question templates"), "course: pool after Mid preset is 119, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ev(r.dom, "refreshFace()");
   ok(d.getElementById("faceScope").textContent === "Mid-course review: Units 1 to 4",
      "course: face scope for the mid selection matches the standalone, saw: " + d.getElementById("faceScope").textContent);
@@ -164,7 +165,7 @@ function checkFeedback(dom, d, tag) {
   ok(d.getElementById("faceScope").textContent === "End-of-course review: Units 5 to 9",
      "course: face scope for the final selection matches the standalone, saw: " + d.getElementById("faceScope").textContent);
   ev(r.dom, "document.getElementById('presetAll').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("244 question templates"), "course: pool after All preset is 244 with prior knowledge off, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("248 question templates"), "course: pool after All preset is 248 with prior knowledge off, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ok(ev(r.dom, "Object.keys(REF_HTML).length") === 9, "course: per-unit reference panels for all nine units, saw " + ev(r.dom, "Object.keys(REF_HTML).length"));
   ok(ev(r.dom, "refPanelsHtml([1])").includes("Formulas and facts for Unit 1: Rational Numbers") && ev(r.dom, "refPanelsHtml([1])").includes("can be written as a fraction"),
      "course: a Unit 1 selection shows its panel with the standalone's content");

@@ -33,6 +33,18 @@
 // BIMODAL: u3-quotient-law=a
 // BIMODAL: u3-power-of-power-law=a
 // BIMODAL: u3-explanations-var=b
+// Bimodal completion, December 16, 2026 (Jason's approval): the
+// Unit 3 bimodal identification is completed by registering the two
+// entries the November 20 classification had not covered.
+// u3-growth-power-mc was authored December 16, 2026 and strips to
+// writing the growth factor as a power. u3-find-the-error strips to
+// finding the first incorrect step in a shown simplification and
+// correcting it; its stem now asks for the correction in words, so
+// the stripped form stands alone as that written task.
+// CRMARKS: u3-growth-power-mc=2
+// CRMARKS: u3-find-the-error=3
+// BIMODAL: u3-growth-power-mc=a
+// BIMODAL: u3-find-the-error=b
 /* Unit 3: Powers and Exponent Laws */
 // Unit 3: Powers and Exponent Laws
 
@@ -60,6 +72,11 @@ function u3MultStr(factor, count) {
   return "\\(" + parts.join("\\times ") + "\\)";
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u3-growth-power-mc
 E("u3-repeated-multiplication", 3, ["3.6"], 1, "gen", function () {
   var b = ri(2, 12), e = ri(2, 6);
   var correct = u3MultStr(b, e);
@@ -114,6 +131,29 @@ E("u3-power-from-repeated", 3, ["3.7"], 1, "gen", function () {
     "There are \\(" + nc + "\\) factors, and each factor is \\((-" + nb + ")\\), so the power is \\((-" + nb + ")^{" + nc + "}\\). So the single power is <b>\\((-" + nb + ")^{" + nc + "}\\)</b>.",
     { mode: "repeated-to-power-neg", b: nb, c: nc });
 }, ["Count the factors first. That count becomes the exponent.", "Write the repeated factor as the base, then use your count as the exponent."]);
+
+// Added December 16, 2026, split off u3-gap-growth-excess-cr under Jason's
+// no-bolt-on ruling: the power form of a repeated growth factor, carried here
+// as selected response while the growth entry itself became a three-part CR.
+E("u3-growth-power-mc", 3, ["3.7"], 1, "gen", function () {
+  var ctx = pick([
+    { b: 2, open: "A bacteria culture doubles every hour.", ask: function (h) { return "After " + h + " hours, the starting number of bacteria has been multiplied by 2 a total of " + h + " times. Which power gives the factor the starting number is multiplied by?"; } },
+    { b: 3, open: "A bacteria culture triples every hour.", ask: function (h) { return "After " + h + " hours, the starting number of bacteria has been multiplied by 3 a total of " + h + " times. Which power gives the factor the starting number is multiplied by?"; } },
+    { b: 2, open: "Each fold of a sheet of paper doubles the number of layers.", ask: function (h) { return "After " + h + " folds, the number of layers has been multiplied by 2 a total of " + h + " times. Which power gives the factor the number of layers is multiplied by?"; } }
+  ]);
+  var b = ctx.b, h = ri(3, 6);
+  while (h === b) { h = ri(3, 6); }
+  var parts = [];
+  for (var i = 0; i < h; i++) parts.push(b);
+  var repeated = parts.join(" \\times ");
+  return mcq(ctx.open + " " + ctx.ask(h),
+    { t: "\\(" + b + "^{" + h + "}\\)", fb: "Correct. The factor " + b + " is multiplied " + h + " times, so it is the base and the count " + h + " is the exponent." },
+    [{ t: "\\(" + b + " \\times " + h + "\\)", fb: "That reads the power as a single multiplication of the factor by the count. A power repeats the factor; the count is not multiplied by it." },
+     { t: "\\(" + h + " \\times " + b + "\\)", fb: "That is the same error with the numbers swapped: the count times the factor. The power writes the factor repeated, not the product of the two numbers." },
+     { t: "\\(" + h + "^{" + b + "}\\)", fb: "That interchanges the base and the exponent. The repeated factor is the base, and the count of factors is the exponent." }],
+    "Each step multiplies by \\(" + b + "\\), so after \\(" + h + "\\) steps the factor is \\[ " + repeated + " = " + b + "^{" + h + "} \\] So the factor is <b>\\(" + b + "^{" + h + "}\\)</b>.",
+    { mode: "growth-as-power", b: b, h: h });
+}, ["Count how many times the factor is multiplied. That count becomes the exponent.", "Write the repeated multiplication out in full as the first step."]);
 
 E("u3-evaluate-single-power", 3, ["3.10"], 1, "gen", function () {
   var tuples = [];
@@ -369,6 +409,11 @@ E("u3-difference-of-powers", 3, ["3.14"], 1, "gen", function () {
     { mode: "difference-" + mode });
 }, ["Evaluate each power separately before you subtract anything.", "Find the value of the first power, then the second power, then subtract."]);
 
+// December 16, 2026: registered bimodal class b (see the header
+// manifest). The stem's closing sentence now also asks for the
+// corrected step and the correct final value, so the stripped form
+// stands alone as a written find-and-correct task; the multiple
+// choice form, its options and its key are unchanged.
 E("u3-find-the-error", 3, ["3.15"], 2, "gen", function () {
   var tuples = [];
   for (var a = 2; a <= 3; a++) for (var m = 2; m <= 4; m++) for (var n = 2; n <= 4; n++) for (var p = 2; p <= 4; p++) {
@@ -388,7 +433,7 @@ E("u3-find-the-error", 3, ["3.15"], 2, "gen", function () {
   var s2 = a + "^{" + e1 + "}\\times " + a + "^{" + p + "} = " + a + "^{" + e2 + "}";
   var s3 = a + "^{" + e2 + "}\\div " + a + "^{" + q + "} = " + a + "^{" + e3 + "}";
   var s4 = a + "^{" + e3 + "} = " + fmt(shownFinal);
-  var prompt = "A student simplifies \\(((" + a + "^{" + m + "})^{" + n + "}\\times " + a + "^{" + p + "})\\div " + a + "^{" + q + "}\\) in four steps.<br>Step 1: \\(" + s1 + "\\)<br>Step 2: \\(" + s2 + "\\)<br>Step 3: \\(" + s3 + "\\)<br>Step 4: \\(" + s4 + "\\)<br>In which step does the first error occur?";
+  var prompt = "A student simplifies \\(((" + a + "^{" + m + "})^{" + n + "}\\times " + a + "^{" + p + "})\\div " + a + "^{" + q + "}\\) in four steps.<br>Step 1: \\(" + s1 + "\\)<br>Step 2: \\(" + s2 + "\\)<br>Step 3: \\(" + s3 + "\\)<br>Step 4: \\(" + s4 + "\\)<br>In which step does the first error occur? Correct that step and give the correct final value.";
   var fb = {
     1: "Step 1 uses the power of a power law, which multiplies the exponents.",
     2: "Step 2 uses the product law, which adds the exponents.",
@@ -466,7 +511,18 @@ E("u3-law-then-sum-difference", 3, ["3.13", "3.14"], 2, "gen", function () {
 // direction): the generator deals the selected-response form with
 // distractors built from named common errors, and the shell strips
 // it to the numeric form for constructed-response papers.
-// LEVELBASIS: u3-combined-laws-evaluate=simplify two compound groups with the exponent laws, evaluate each group, then add or subtract the two values (3.12, 3.13, 3.14)
+// LEVELBASIS: u3-combined-laws-evaluate=simplify two compound groups by chaining the exponent laws, then combine the simplified groups with the given sign (3.12, 3.13, 3.14); the base -1 mode still evaluates, since powers of -1 collapse to a sign
+/* December 16, 2026 (Jason's ruling, same pass as the u3-laws-mixed-eval
+   conversion): the prodQuot and zeroTerm modes now ask which expression
+   is equivalent, with the key the two groups simplified by the laws and
+   combined with the given sign, not a number; an "Evaluate" stem let
+   students bypass the laws by evaluating each group directly. The
+   negOne mode stays in evaluate form: powers of -1 collapse to a sign,
+   so an expression there takes only the values -2, 0 and 2 and cannot
+   carry four non-colliding expression options honestly. Distractor
+   exclusion is by symbolic signature (prime-exponent maps per group),
+   so an error form that coincides with the simplified form on a deal
+   is dropped for that deal. */
 E("u3-combined-laws-evaluate", 3, ["3.12", "3.13", "3.14"], 2, "gen", function () {
   var mode = pick(["prodQuot", "zeroTerm", "negOne"]);
   if (mode === "prodQuot") {
@@ -483,17 +539,45 @@ E("u3-combined-laws-evaluate", 3, ["3.12", "3.13", "3.14"], 2, "gen", function (
       var g2 = Math.pow(c, (r - s) * q);
       if (g2 <= 390000) list2.push({ kind: "quot", c: c, r: r, s: s, q: q, v: g2 });
     }
-    function stages(t) {
-      if (t.kind === "prod") return {
-        orig: "(" + t.a + "^{" + t.m + "}\\times " + t.b + "^{" + t.n + "})^{" + t.p + "}",
-        s1: "(" + t.a + "^{" + (t.m * t.p) + "}\\times " + t.b + "^{" + (t.n * t.p) + "})",
-        s2: "(" + fmt(Math.pow(t.a, t.m * t.p)) + "\\times " + fmt(Math.pow(t.b, t.n * t.p)) + ")"
-      };
-      return {
-        orig: "(" + t.c + "^{" + t.r + "}\\div " + t.c + "^{" + t.s + "})^{" + t.q + "}",
-        s1: "(" + t.c + "^{" + (t.r - t.s) + "})^{" + t.q + "}",
-        s2: t.c + "^{" + ((t.r - t.s) * t.q) + "}"
-      };
+    function pf(num, e) {
+      var map = {}, x = num;
+      for (var pr = 2; pr * pr <= x; pr++) {
+        if (x % pr === 0) { var cnt = 0; while (x % pr === 0) { x /= pr; cnt++; } map[pr] = (map[pr] || 0) + cnt * e; }
+      }
+      if (x > 1) map[x] = (map[x] || 0) + e;
+      return map;
+    }
+    function mergeMap(m1, m2) { var o = {}; for (var k in m1) o[k] = m1[k]; for (var k2 in m2) o[k2] = (o[k2] || 0) + m2[k2]; return o; }
+    function sigOf(map) { return Object.keys(map).sort(function (u, v) { return u - v; }).map(function (k) { return k + "^" + map[k]; }).join("*"); }
+    function origG(t) {
+      return t.kind === "prod"
+        ? "(" + t.a + "^{" + t.m + "}\\times " + t.b + "^{" + t.n + "})^{" + t.p + "}"
+        : "(" + t.c + "^{" + t.r + "}\\div " + t.c + "^{" + t.s + "})^{" + t.q + "}";
+    }
+    function stageG(t) {
+      return t.kind === "prod"
+        ? "(" + t.a + "^{" + (t.m * t.p) + "}\\times " + t.b + "^{" + (t.n * t.p) + "})"
+        : "(" + t.c + "^{" + (t.r - t.s) + "})^{" + t.q + "}";
+    }
+    function simpG(t) {
+      return t.kind === "prod"
+        ? "(" + t.a + "^{" + (t.m * t.p) + "}\\times " + t.b + "^{" + (t.n * t.p) + "})"
+        : t.c + "^{" + ((t.r - t.s) * t.q) + "}";
+    }
+    function keyMapG(t) {
+      return t.kind === "prod" ? mergeMap(pf(t.a, t.m * t.p), pf(t.b, t.n * t.p)) : pf(t.c, (t.r - t.s) * t.q);
+    }
+    function errG(t, rule) {
+      if (t.kind === "prod") {
+        if (rule === "powAdd") return { text: "(" + t.a + "^{" + (t.m + t.p) + "}\\times " + t.b + "^{" + (t.n + t.p) + "})", map: mergeMap(pf(t.a, t.m + t.p), pf(t.b, t.n + t.p)) };
+        if (rule === "outerOne") return { text: "(" + t.a + "^{" + (t.m * t.p) + "}\\times " + t.b + "^{" + t.n + "})", map: mergeMap(pf(t.a, t.m * t.p), pf(t.b, t.n)) };
+        if (rule === "outerDrop") return { text: "(" + t.a + "^{" + t.m + "}\\times " + t.b + "^{" + t.n + "})", map: mergeMap(pf(t.a, t.m), pf(t.b, t.n)) };
+        return { text: "(" + t.a + "\\times " + t.b + ")^{" + (t.m * t.n * t.p) + "}", map: pf(t.a * t.b, t.m * t.n * t.p) };
+      }
+      if (rule === "powAdd") return { text: t.c + "^{" + ((t.r - t.s) + t.q) + "}", map: pf(t.c, (t.r - t.s) + t.q) };
+      if (rule === "outerOne") { if (t.r % t.s !== 0) return null; return { text: t.c + "^{" + ((t.r / t.s) * t.q) + "}", map: pf(t.c, (t.r / t.s) * t.q) }; }
+      if (rule === "outerDrop") return { text: t.c + "^{" + (t.r - t.s) + "}", map: pf(t.c, t.r - t.s) };
+      return { text: t.c + "^{" + (t.r * t.s * t.q) + "}", map: pf(t.c, t.r * t.s * t.q) };
     }
     var t1, t2, isSum, valA, tries = 0;
     do {
@@ -505,48 +589,46 @@ E("u3-combined-laws-evaluate", 3, ["3.12", "3.13", "3.14"], 2, "gen", function (
     var F = t1, S = t2;
     if (!isSum && t2.v > t1.v) { F = t2; S = t1; }
     var opA = isSum ? "+" : "-";
-    var fS = stages(F), sS = stages(S);
-    var exprA = fS.orig + opA + sS.orig;
-    var stepsA = exprA + " &= " + fS.s1 + opA + sS.s1 + " \\\\ &= " + fS.s2 + opA + sS.s2 + " \\\\ &= " + fmt(F.v) + opA + fmt(S.v) + " \\\\ &= " + fmt(valA);
-    /* Bimodal twin distractors (December 8, 2026): each one applies a
-       named error rule to one group (or to the combining step) and
-       leaves the rest of the work correct. */
-    function gErrVal(t, rule) {
-      var v;
-      if (t.kind === "prod") {
-        if (rule === "powAdd") v = Math.pow(t.a, t.m + t.p) * Math.pow(t.b, t.n + t.p);
-        else if (rule === "outerOne") v = Math.pow(t.a, t.m * t.p) * Math.pow(t.b, t.n);
-        else if (rule === "outerDrop") v = Math.pow(t.a, t.m) * Math.pow(t.b, t.n);
-        else v = Math.pow(t.a * t.b, t.m * t.n * t.p);
-      } else {
-        if (rule === "powAdd") v = Math.pow(t.c, (t.r - t.s) + t.q);
-        else if (rule === "outerOne") { if (t.r % t.s !== 0) return null; v = Math.pow(t.c, (t.r / t.s) * t.q); }
-        else if (rule === "outerDrop") v = Math.pow(t.c, t.r - t.s);
-        else v = Math.pow(t.c, t.r * t.s * t.q);
-      }
-      if (!isFinite(v) || Math.abs(v) > 5000000 || v !== Math.round(v)) return null;
-      return v;
-    }
-    function combA(x, y) { return isSum ? x + y : x - y; }
+    var exprA = origG(F) + opA + origG(S);
+    var keyExprA = simpG(F) + opA + simpG(S);
+    var keySigA = sigOf(keyMapG(F)) + "|" + opA + "|" + sigOf(keyMapG(S));
+    var stepsA = exprA + " &= " + stageG(F) + opA + stageG(S) + " \\\\ &= " + keyExprA;
+    /* Expression distractors (December 16, 2026, replacing the December
+       8, 2026 value distractors): each one applies a named error rule
+       to one group (or to the combining step) and leaves the rest of
+       the work correct. A candidate is dropped for the deal when its
+       symbolic signature matches the key's or another taken option. */
     var candsA = [];
-    function pushA(v, fb) { if (v !== null && v !== undefined) candsA.push({ v: v, fb: fb }); }
-    var paF = gErrVal(F, "powAdd"), paS = gErrVal(S, "powAdd");
-    pushA(paF === null ? null : combA(paF, S.v), "That adds the exponents for a power of a power in the first group. A power of a power multiplies the exponents.");
-    pushA(paS === null ? null : combA(F.v, paS), "That adds the exponents for a power of a power in the second group. A power of a power multiplies the exponents.");
-    var ooF = gErrVal(F, "outerOne"), ooS = gErrVal(S, "outerOne");
-    pushA(ooF === null ? null : combA(ooF, S.v), F.kind === "prod" ? "That applies the outer power to only the first factor of the first group. The outer power applies to every factor inside the brackets." : "That divides the exponents in the first group. Dividing powers subtracts the exponents.");
-    pushA(ooS === null ? null : combA(F.v, ooS), S.kind === "prod" ? "That applies the outer power to only the first factor of the second group. The outer power applies to every factor inside the brackets." : "That divides the exponents in the second group. Dividing powers subtracts the exponents.");
-    pushA(isSum ? F.v - S.v : S.v - F.v, isSum ? "That subtracts the two group values. The expression adds them." : "That reverses the subtraction. Subtract the second group from the first, in the order written.");
-    var prodT = F.kind === "prod" ? F : S, imV = gErrVal(prodT, "innerMult");
-    pushA(imV === null ? null : (prodT === F ? combA(imV, S.v) : combA(F.v, imV)), "That merges the two factors of the product group into one base and multiplies the exponents. Keep the two bases separate and apply the outer power to each exponent.");
-    var odF = gErrVal(F, "outerDrop"), odS = gErrVal(S, "outerDrop");
-    pushA(odF === null ? null : combA(odF, S.v), "That leaves the outer power off the first group.");
-    pushA(odS === null ? null : combA(F.v, odS), "That leaves the outer power off the second group.");
-    pushA((paF === null || paS === null) ? null : combA(paF, paS), "That adds the exponents for a power of a power in both groups. A power of a power multiplies the exponents.");
-    var dsA = u3Pick3(valA, candsA);
-    return mcq("Evaluate \\(" + exprA + "\\). Simplify each bracketed group with the exponent laws first, then combine.",
-      { t: fmt(valA), fb: "Correct. Simplify each group with the laws, evaluate each group, then combine." }, dsA,
-      "Simplify each bracketed group with the exponent laws first, then evaluate each group, then combine: \\[ \\begin{aligned} " + stepsA + " \\end{aligned} \\] So the value is <b>" + fmt(valA) + "</b>.",
+    function pushExprA(g1, g2, op, fb) {
+      candsA.push({ t: g1.text + op + g2.text, sig: sigOf(g1.map) + "|" + op + "|" + sigOf(g2.map), fb: fb });
+    }
+    function grpForm(t, form) { return form === "key" ? { text: simpG(t), map: keyMapG(t) } : errG(t, form); }
+    var kF = grpForm(F, "key"), kS = grpForm(S, "key");
+    var eTmp;
+    eTmp = grpForm(F, "powAdd"); if (eTmp) pushExprA(eTmp, kS, opA, "That adds the exponents for a power of a power in the first group. A power of a power multiplies the exponents.");
+    eTmp = grpForm(S, "powAdd"); if (eTmp) pushExprA(kF, eTmp, opA, "That adds the exponents for a power of a power in the second group. A power of a power multiplies the exponents.");
+    eTmp = grpForm(F, "outerOne"); if (eTmp) pushExprA(eTmp, kS, opA, F.kind === "prod" ? "That applies the outer power to only the first factor of the first group. The outer power applies to every factor inside the brackets." : "That divides the exponents in the first group. Dividing powers subtracts the exponents.");
+    eTmp = grpForm(S, "outerOne"); if (eTmp) pushExprA(kF, eTmp, opA, S.kind === "prod" ? "That applies the outer power to only the first factor of the second group. The outer power applies to every factor inside the brackets." : "That divides the exponents in the second group. Dividing powers subtracts the exponents.");
+    var prodT = F.kind === "prod" ? F : S, prodIsF = prodT === F;
+    eTmp = grpForm(prodT, "innerMult"); if (eTmp) pushExprA(prodIsF ? eTmp : kF, prodIsF ? kS : eTmp, opA, "That merges the two factors of the product group into one base and multiplies the exponents. Keep the two bases separate and apply the outer power to each exponent.");
+    var quotT = F.kind === "quot" ? F : S, quotIsF = quotT === F;
+    eTmp = grpForm(quotT, "innerMult"); if (eTmp) pushExprA(quotIsF ? eTmp : kF, quotIsF ? kS : eTmp, opA, "That multiplies the exponents in the quotient group. Dividing powers subtracts the exponents.");
+    eTmp = grpForm(F, "outerDrop"); if (eTmp) pushExprA(eTmp, kS, opA, "That leaves the outer power off the first group, so that group is not simplified.");
+    eTmp = grpForm(S, "outerDrop"); if (eTmp) pushExprA(kF, eTmp, opA, "That leaves the outer power off the second group, so that group is not simplified.");
+    pushExprA(kF, kS, isSum ? "-" : "+", isSum ? "That subtracts the two groups. The expression adds them." : "That adds the two groups. The expression subtracts the second group from the first.");
+    var paF2 = grpForm(F, "powAdd"), paS2 = grpForm(S, "powAdd");
+    if (paF2 && paS2) pushExprA(paF2, paS2, opA, "That adds the exponents for a power of a power in both groups. A power of a power multiplies the exponents.");
+    var dsA = [], usedSigA = {}, usedTxtA = {};
+    usedSigA[keySigA] = 1; usedTxtA["\\(" + keyExprA + "\\)"] = 1;
+    for (var ci = 0; ci < candsA.length && dsA.length < 3; ci++) {
+      var cd = candsA[ci], ct = "\\(" + cd.t + "\\)";
+      if (usedSigA[cd.sig] || usedTxtA[ct]) continue;
+      usedSigA[cd.sig] = 1; usedTxtA[ct] = 1;
+      dsA.push({ t: ct, fb: cd.fb });
+    }
+    return mcq("Which expression is equivalent to \\(" + exprA + "\\)?",
+      { t: "\\(" + keyExprA + "\\)", fb: "Correct. Each group simplifies with the exponent laws, and the simplified groups combine with the sign shown." }, dsA,
+      "Simplify each bracketed group with the exponent laws: \\[ \\begin{aligned} " + stepsA + " \\end{aligned} \\] So the equivalent expression is <b>\\(" + keyExprA + "\\)</b>.",
       { mode: "combined-prod-quot", first: F.kind, second: S.kind, sum: isSum });
   }
   if (mode === "zeroTerm") {
@@ -576,27 +658,38 @@ E("u3-combined-laws-evaluate", 3, ["3.12", "3.13", "3.14"], 2, "gen", function (
     }
     var isSumB = pick([true, false]);
     var opB = isSumB ? "+" : "-";
-    var valB = isSumB ? g.v + 1 : g.v - 1;
     var exprB = g1orig + opB + g2orig;
-    var stepsB = exprB + " &= " + g1simp + opB + g2orig + " \\\\ &= " + g.a + "^{" + (g.e * g.p) + "}" + opB + "1 \\\\ &= " + fmt(g.v) + opB + "1 \\\\ &= " + fmt(valB);
-    /* Bimodal twin distractors (December 8, 2026): the zero group read
-       as 0, the zero group read as its inside value, and the main
-       group's laws misapplied. */
-    function combB(x, y) { return isSumB ? x + y : x - y; }
-    var zBase = zkind === "prod" ? Math.pow(d, zu + zv) : Math.pow(d, zu - zv);
-    var paB = Math.pow(g.a, g.e + g.p), odB = Math.pow(g.a, g.e), lmB = Math.pow(g.a, g.x * g.y * g.p);
+    var g1fin = g.a + "^{" + (g.e * g.p) + "}";
+    var keyExprB = g1fin + opB + d + "^{0}";
+    var stepsB = exprB + " &= " + g1simp + opB + g2orig + " \\\\ &= " + keyExprB;
+    /* Expression distractors (December 16, 2026, replacing the December
+       8, 2026 value distractors): the zero group read as 0, the zero
+       group read as its inside value, and the main group's laws
+       misapplied. Signatures are per group (the first group's exponent,
+       the combining sign, the second group's form), and a candidate
+       matching the key's signature is dropped for the deal. */
+    var zIn = zkind === "prod" ? (zu + zv) : (zu - zv);
+    var keySigB = (g.e * g.p) + "|" + opB + "|POW0";
     var candsB = [
-      { v: g.v, fb: "That treats the group with the power of 0 as giving 0. A nonzero base to the power 0 equals 1." },
-      { v: combB(g.v, zBase), fb: "That uses the value inside the second group and ignores its power of 0. The whole second group equals 1." },
-      { v: combB(paB, 1), fb: "That adds the exponents for the power of a power in the first group. A power of a power multiplies the exponents." },
-      { v: combB(odB, 1), fb: "That leaves the outer power off the first group." },
-      { v: isSumB ? g.v - 1 : g.v + 1, fb: isSumB ? "That subtracts the second group. The expression adds the two groups." : "That adds the second group. The expression subtracts it." }
+      { t: g1fin + opB + "0", sig: (g.e * g.p) + "|" + opB + "|ZERO", fb: "That treats the group with the power of 0 as giving 0. A nonzero base to the power 0 equals 1, so that group simplifies to \\(" + d + "^{0}\\)." },
+      { t: g1fin + opB + d + "^{" + zIn + "}", sig: (g.e * g.p) + "|" + opB + "|POW" + zIn, fb: "That drops the power of 0 and keeps the value inside the second group. The whole second group is raised to the power 0, so it simplifies to \\(" + d + "^{0}\\)." },
+      { t: g.a + "^{" + (g.e + g.p) + "}" + opB + d + "^{0}", sig: (g.e + g.p) + "|" + opB + "|POW0", fb: "That adds the exponents for the power of a power in the first group. A power of a power multiplies the exponents." },
+      { t: g.a + "^{" + (g.e) + "}" + opB + d + "^{0}", sig: g.e + "|" + opB + "|POW0", fb: "That leaves the outer power off the first group, so that group is not simplified." },
+      { t: g1fin + (isSumB ? "-" : "+") + d + "^{0}", sig: (g.e * g.p) + "|" + (isSumB ? "-" : "+") + "|POW0", fb: isSumB ? "That subtracts the second group. The expression adds the two groups." : "That adds the second group. The expression subtracts it." }
     ];
-    if (isFinite(lmB) && Math.abs(lmB) <= 5000000) candsB.splice(3, 0, { v: combB(lmB, 1), fb: g.kind === "quot" ? "That multiplies the exponents when dividing powers in the first group. Dividing powers subtracts the exponents." : "That multiplies the exponents when multiplying powers in the first group. Multiplying powers adds the exponents." });
-    var dsB = u3Pick3(valB, candsB);
-    return mcq("Evaluate \\(" + exprB + "\\). Simplify each bracketed group with the exponent laws first, then combine.",
-      { t: fmt(valB), fb: "Correct. The second group is a nonzero value to the power 0, so it equals 1." }, dsB,
-      "Simplify the first group with the exponent laws. The second group is a nonzero value raised to the power 0, so it equals 1: \\[ \\begin{aligned} " + stepsB + " \\end{aligned} \\] So the value is <b>" + fmt(valB) + "</b>.",
+    if (g.kind === "quot") candsB.splice(3, 0, { t: g.a + "^{" + (g.x * g.y * g.p) + "}" + opB + d + "^{0}", sig: (g.x * g.y * g.p) + "|" + opB + "|POW0", fb: "That multiplies the exponents when dividing powers in the first group. Dividing powers subtracts the exponents." });
+    else if (g.x > g.y) candsB.splice(3, 0, { t: g.a + "^{" + ((g.x - g.y) * g.p) + "}" + opB + d + "^{0}", sig: ((g.x - g.y) * g.p) + "|" + opB + "|POW0", fb: "That subtracts the exponents when multiplying powers in the first group. Multiplying powers adds the exponents." });
+    var dsB = [], usedSigB = {}, usedTxtB = {};
+    usedSigB[keySigB] = 1; usedTxtB["\\(" + keyExprB + "\\)"] = 1;
+    for (var cj = 0; cj < candsB.length && dsB.length < 3; cj++) {
+      var cdb = candsB[cj], ctb = "\\(" + cdb.t + "\\)";
+      if (usedSigB[cdb.sig] || usedTxtB[ctb]) continue;
+      usedSigB[cdb.sig] = 1; usedTxtB[ctb] = 1;
+      dsB.push({ t: ctb, fb: cdb.fb });
+    }
+    return mcq("Which expression is equivalent to \\(" + exprB + "\\)?",
+      { t: "\\(" + keyExprB + "\\)", fb: "Correct. The first group simplifies with the exponent laws, and the second group is a nonzero value to the power 0, written \\(" + d + "^{0}\\)." }, dsB,
+      "Simplify the first group with the exponent laws. The second group is a nonzero value raised to the power 0, so it simplifies to \\(" + d + "^{0}\\): \\[ \\begin{aligned} " + stepsB + " \\end{aligned} \\] So the equivalent expression is <b>\\(" + keyExprB + "\\)</b>.",
       { mode: "combined-zero-term", first: g.kind, zero: zkind, sum: isSumB, a: g.a, e: g.e, p: g.p });
   }
   var mC = ri(2, 5), nC = ri(2, 4);
@@ -643,7 +736,7 @@ E("u3-combined-laws-evaluate", 3, ["3.12", "3.13", "3.14"], 2, "gen", function (
     { t: fmt(valC), fb: "Correct. A power of -1 is 1 when the final exponent is even and -1 when it is odd." }, dsC,
     "A power of -1 is 1 when the exponent is even and -1 when the exponent is odd. Here \\((-1)^{" + e1 + "}\\) has an " + (e1 % 2 === 0 ? "even" : "odd") + " exponent, so it equals " + v1 + ", and \\((-1)^{" + e2 + "}\\) has an " + (Math.abs(e2) % 2 === 0 ? "even" : "odd") + " exponent, so it equals " + v2 + ". Simplify each bracketed group with the laws first: \\[ \\begin{aligned} " + stepsC + " \\end{aligned} \\] So the value is <b>" + fmt(valC) + "</b>.",
     { mode: "combined-neg-one", second: kind2, sum: isSumC, m: mC, n: nC, r: rC, s: sC, p: pC });
-}, ["Work on one bracketed group at a time.", "Simplify each group with the exponent laws, evaluate it, then combine the two values."]);
+}, ["Work on one bracketed group at a time.", "Simplify each group with the exponent laws first, then combine the two groups."]);
 
 /* Level retagged 3 to 2, Nov 26, 2026 (Jason's ruling on a dealt
    instance: "this is level 2, at best"): each variant asks the
@@ -651,7 +744,7 @@ E("u3-combined-laws-evaluate", 3, ["3.12", "3.13", "3.14"], 2, "gen", function (
    base, a set method applied, not a path the student must find. */
 E("u3-explanations-var", 3, ["3.5", "3.8"], 2, "var", varset([
   function () {
-    return mcq("Which explanation shows why \\(2^{3}\\) and \\(3^{2}\\) have different values?",
+    return mcq("Which statement explains the relationship between \\(2^{3}\\) and \\(3^{2}\\)?",
       { t: "\\(2^{3}=2\\times 2\\times 2=8\\) while \\(3^{2}=3\\times 3=9\\)", fb: "Correct. The repeated multiplication is different in each power." },
       [
         { t: "\\(2^{3}=2\\times 3=6\\) while \\(3^{2}=3\\times 2=6\\)", fb: "That multiplies the base by the exponent in each power." },
@@ -662,7 +755,7 @@ E("u3-explanations-var", 3, ["3.5", "3.8"], 2, "var", varset([
       { mode: "explain-interchanged" });
   },
   function () {
-    return mcq("Which statement explains the difference between \\((-3)^{2}\\) and \\(-3^{2}\\)?",
+    return mcq("Which statement explains the relationship between \\((-3)^{2}\\) and \\(-3^{2}\\)?",
       { t: "In \\((-3)^{2}\\) the base is \\(-3\\), giving 9; in \\(-3^{2}\\) only 3 is squared, giving -9", fb: "Correct. The brackets change what the base is." },
       [
         { t: "Both equal 9 because squaring always makes a value positive in every single case", fb: "That overlooks the negative sign sitting outside the second power." },
