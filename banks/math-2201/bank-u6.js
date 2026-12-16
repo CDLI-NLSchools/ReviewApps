@@ -95,6 +95,21 @@
 // BIMODAL: u6-rate-context-match=b
 // BIMODAL: u6-rate-factors-pick=b
 // BIMODAL: u6-rate-factors-why=b
+/* Practice sheet conversion build, December 16, 2026: the ten
+   Unit 6 Section 2 practice sheet questions as constructed
+   response generators (entries at the end of this file, before
+   the PK tranche block). Manifest lines for these entries sit
+   here with the other manifests. */
+// CRMARKS: u6-sheet-unit-rates=3
+// CRMARKS: u6-sheet-hose-compare=3
+// CRMARKS: u6-sheet-better-buy=3
+// CRMARKS: u6-sheet-cups-packs=5
+// CRMARKS: u6-sheet-juice-cases=4
+// CRMARKS: u6-sheet-painter=3
+// CRMARKS: u6-sheet-total=3
+// CRMARKS: u6-sheet-rate=3
+// CRMARKS: u6-sheet-quantity=3
+// CRMARKS: u6-sheet-fuel-error=3
 E("u6-scale-factor",6,["6.9"],1,"gen",function(){
   var k=pick([8,9,10,12,15,18,20,24,25,30,40,50,60]);var model=pick([3,4,5,6,7,8,9,10,12,14]);var real=model*k;
   var frame=pick([
@@ -991,7 +1006,7 @@ E("u6-interpret-var",6,["6.15"],1,"var",varset([
     ["The charge for painting the whole mural","The number of square metres painted in one hour","The total area of wall the artist has painted"],
     "The rate is dollars per square metre, so it is the price attached to a single square metre of wall. The rate describes <b>the charge for painting one square metre</b>.",{});}
 ]));
-E("u6-interpret-gen",6,["6.15"],2,"gen",function(){
+E("u6-interpret-gen",6,["6.15"],1,"gen",function(){
   var frames=[
     {make:function(){var R=ri(10,30);return {stem:"During a storm, rain falls at a rate of "+R+" millimetres per hour.",q:"What does this rate tell you?",key:"In one hour, "+R+" millimetres of rain fall",d:["In one millimetre of rain, "+R+" hours pass","In one day, "+R+" millimetres of rain fall",R+" millimetres of rain fall in every storm"],sol:"The rate is millimetres per hour, so it gives the depth of rain that falls in a single hour. The rate tells you that <b>in one hour, "+R+" millimetres of rain fall</b>.",R:R};}},
     {make:function(){var R=ri(15,25);return {stem:"Sam earns $"+R+" per hour working at a grocery store.",q:"What does this rate tell you?",key:"Sam earns "+R+" dollars for each hour worked",d:["Sam works "+R+" hours for each dollar earned","Sam earns "+R+" dollars for each week worked","Sam earns "+R+" dollars in total each pay period"],sol:"Dollars per hour pairs pay with one hour of work. The rate tells you that <b>Sam earns "+R+" dollars for each hour worked</b>.",R:R};}},
@@ -1003,7 +1018,7 @@ E("u6-interpret-gen",6,["6.15"],2,"gen",function(){
   var f=pick(frames).make();
   return mcq(f.stem+" "+f.q,f.key,f.d,f.sol,{R:f.R});
 });
-E("u6-interpret-compare",6,["6.15"],2,"gen",function(){
+E("u6-interpret-compare",6,["6.15"],1,"gen",function(){
   var frames=[
     {make:function(){var V=pick([25,30,40,50,60,70,80,90,100,110,120]);return {stem:"A road sign gives a speed of "+V+" km/h.",key:"A vehicle travels "+V+" kilometres in one hour",d:["A vehicle travels one kilometre in "+V+" hours","A vehicle travels "+V+" kilometres in one minute","A vehicle has travelled "+V+" kilometres in total"],sol:"The notation km/h means kilometres per hour: a distance matched with one hour. The rate means <b>a vehicle travels "+V+" kilometres in one hour</b>.",V:V};}},
     {make:function(){var P=pick([0.89,1.29,1.49,1.79,1.99,2.49,2.99,3.49]);return {stem:"A grocery label gives a price of $"+fmtF(P,2)+" per 100 g.",key:"One hundred grams cost "+fmtF(P,2)+" dollars",d:["One kilogram costs exactly "+fmtF(P,2)+" dollars","One hundred grams cost one dollar and "+fmtF(P,2)+" cents","The whole package costs "+fmtF(P,2)+" dollars"],sol:"The label prices a mass of 100 grams, so the amount shown is the cost of that mass. It means <b>one hundred grams cost "+fmtF(P,2)+" dollars</b>.",V:P};}},
@@ -1527,6 +1542,184 @@ E("u6-rate-factors-why",6,["6.21"],2,"var",varset([
     "What changed is the number of lines working in parallel. Each line keeps its own pace, but together they complete two bottles in the time one line completes one, so the rate doubles from \\(120\\) to \\(240\\) bottles per hour. The correct statement is the one with <b>two lines completing twice as many bottles per hour</b>.",
     {});}
 ]));
+
+/* ============ Practice sheet conversion build (December 16, 2026) ============
+   The ten questions from the Unit 6, Section 2 practice sheet
+   (Solving Problems That Involve Rates) as constructed response
+   generators, on Jason's December 16, 2026 instruction. Stems
+   follow his rulings of the same day: no "Working with a rate"
+   lead-ins, and the relationship questions end with "Verify your
+   solution." Worked solutions substitute into the unit rate
+   equation and solve for the unknown, are split by prompt part,
+   and put each verdict after its calculation. */
+E("u6-sheet-unit-rates",6,["6.16"],1,"gen",function(){
+  var bagW=pick(["ice melt","flour","sugar","dog food","bird seed","potting soil"]);
+  var mA=pick([4,5,6,8,10]);
+  var pA=pick([1.25,1.45,1.50,1.60,1.75,1.80,2.25,2.40]);
+  var tA=Math.round(mA*pA*100)/100;
+  var mach=pick([
+    {dev:"printer",done:"printed",thing:"pages",ask:"pages printed per minute",lab:"pages per minute"},
+    {dev:"labelling machine",done:"labelled",thing:"jars",ask:"jars labelled per minute",lab:"jars per minute"},
+    {dev:"bottling machine",done:"filled",thing:"bottles",ask:"bottles filled per minute",lab:"bottles per minute"}]);
+  var tB=pick([12,14,15,16,20]);
+  var rB=pick([40,45,50,55,60,65,70,80]);
+  var nB=rB*tB;
+  var veh=pick([
+    {v:"ferry",trip:"crossings",lab:"litres per crossing"},
+    {v:"delivery truck",trip:"deliveries",lab:"litres per delivery"},
+    {v:"school bus",trip:"trips",lab:"litres per trip"}]);
+  var nC=pick([4,5,6,8]);
+  var pC=pick([120,150,180,190,200,240,250,300,320,450]);
+  var tC=pC*nC;
+  var stem="Work out each unit rate. Show your division.<br>(a) A "+mA+" kilogram bag of "+bagW+" costs $"+fmtF(tA,2)+". Find the cost per kilogram.<br>(b) A "+mach.dev+" "+mach.done+" "+nB+" "+mach.thing+" in "+tB+" minutes. Find the number of "+mach.ask+".<br>(c) A "+veh.v+" used "+tC+" litres of fuel in "+nC+" "+veh.trip+". Find the number of "+veh.lab+".";
+  var sol="(a) Divide the total cost by the mass: \\[ \\begin{aligned} \\text{cost per kilogram} &= \\frac{"+fmtF(tA,2)+"}{"+mA+"} \\\\ &= "+fmtF(pA,2)+" \\end{aligned} \\] The cost is <b>$"+fmtF(pA,2)+" per kilogram</b>.<br>(b) Divide the number of "+mach.thing+" by the time: \\[ \\begin{aligned} \\text{"+mach.lab+"} &= \\frac{"+nB+"}{"+tB+"} \\\\ &= "+rB+" \\end{aligned} \\] The "+mach.dev+" works at <b>"+rB+" "+mach.lab+"</b>.<br>(c) Divide the fuel used by the number of "+veh.trip+": \\[ \\begin{aligned} \\text{"+veh.lab+"} &= \\frac{"+tC+"}{"+nC+"} \\\\ &= "+pC+" \\end{aligned} \\] The "+veh.v+" uses <b>"+pC+" "+veh.lab+"</b>.<br><br><b>Marking points:</b> 1 mark for each correct unit rate with its division shown: (a) 1 mark, (b) 1 mark, (c) 1 mark.";
+  return textq(stem,
+    ["(a) $"+fmtF(pA,2)+" per kilogram. (b) "+rB+" "+mach.lab+". (c) "+pC+" "+veh.lab+"."],
+    sol,{mA:mA,pA:pA,rB:rB,pC:pC});
+});
+E("u6-sheet-hose-compare",6,["6.16"],2,"gen",function(){
+  var ctx=pick([
+    {pair:"hoses",one:"Hose",low:"hose",job:"flood a community rink"},
+    {pair:"pumps",one:"Pump",low:"pump",job:"fill a water tank"},
+    {pair:"hoses",one:"Hose",low:"hose",job:"fill a swimming pool"}]);
+  var rA=pick([30,35,40,45,50,55,60]);
+  var rB=pick([30,35,40,45,50,55,60].filter(function(x){return x!==rA;}));
+  var tA=pick([10,12,15,20]),tB=pick([10,12,15,16,20]);
+  var vA=rA*tA,vB=rB*tB;
+  var fast=rA>rB?"A":"B";
+  var diff=Math.abs(rA-rB);
+  var stem="Two "+ctx.pair+" are used to "+ctx.job+". "+ctx.one+" A delivers "+vA+" litres of water in "+tA+" minutes. "+ctx.one+" B delivers "+vB+" litres of water in "+tB+" minutes. Work out the unit rate for each "+ctx.low+". Which "+ctx.low+" delivers water faster, and by how many litres per minute?";
+  var sol="Unit rate for "+ctx.one+" A: \\[ \\begin{aligned} \\text{unit rate} &= \\frac{"+vA+"}{"+tA+"} \\\\ &= "+rA+"\\text{ L/min} \\end{aligned} \\] Unit rate for "+ctx.one+" B: \\[ \\begin{aligned} \\text{unit rate} &= \\frac{"+vB+"}{"+tB+"} \\\\ &= "+rB+"\\text{ L/min} \\end{aligned} \\] Comparing the unit rates, "+Math.max(rA,rB)+" is greater than "+Math.min(rA,rB)+", and the difference is \\("+Math.max(rA,rB)+" - "+Math.min(rA,rB)+" = "+diff+"\\) litres per minute. <b>"+ctx.one+" "+fast+" delivers water faster, by "+diff+" litres per minute.</b><br><br><b>Marking points:</b> 1 mark for each correct unit rate (A and B), and 1 mark for naming the faster "+ctx.low+" with the correct difference.";
+  return textq(stem,
+    [ctx.one+" A: "+rA+" litres per minute. "+ctx.one+" B: "+rB+" litres per minute. "+ctx.one+" "+fast+" is faster, by "+diff+" litres per minute."],
+    sol,{rA:rA,rB:rB,diff:diff});
+});
+E("u6-sheet-better-buy",6,["6.16","6.17"],2,"gen",function(){
+  var prod=pick(["paint","wood stain","primer"]);
+  var sA=pick([2,3,4,5]);
+  var sB=pick([2,3,4,5].filter(function(x){return x!==sA;}));
+  var uList=[9.80,10.25,10.50,11.20,11.75,12.30,12.50,13.30,13.75,14.40,15.20];
+  var uA=pick(uList);
+  var uB=pick(uList.filter(function(x){return x!==uA;}));
+  var pA=Math.round(uA*sA*100)/100,pB=Math.round(uB*sB*100)/100;
+  var cheap=uA<uB?"A":"B";
+  var stem="A homeowner compares two cans of the same brand and finish of "+prod+". Can A: "+sA+" litres for $"+fmtF(pA,2)+". Can B: "+sB+" litres for $"+fmtF(pB,2)+". Work out the price per litre for each can. State which can is the better buy, and write one sentence justifying your choice using the unit rates.";
+  var sol="Price per litre for Can A: \\[ \\begin{aligned} \\text{price per litre} &= \\frac{"+fmtF(pA,2)+"}{"+sA+"} \\\\ &= "+fmtF(uA,2)+" \\end{aligned} \\] Price per litre for Can B: \\[ \\begin{aligned} \\text{price per litre} &= \\frac{"+fmtF(pB,2)+"}{"+sB+"} \\\\ &= "+fmtF(uB,2)+" \\end{aligned} \\] Comparing the unit rates, $"+fmtF(Math.min(uA,uB),2)+" per litre is less than $"+fmtF(Math.max(uA,uB),2)+" per litre. <b>Can "+cheap+" is the better buy, because its price per litre is the lower of the two.</b><br><br><b>Marking points:</b> 1 mark for each correct price per litre, and 1 mark for the better buy verdict with a justification that uses the unit rates.";
+  return textq(stem,
+    ["Can A: $"+fmtF(uA,2)+" per litre. Can B: $"+fmtF(uB,2)+" per litre. Can "+cheap+" is the better buy because its price per litre is lower."],
+    sol,{uA:uA,uB:uB,cheap:cheap});
+});
+E("u6-sheet-cups-packs",6,["6.16","6.17","6.22"],2,"gen",function(){
+  var need=pick([80,90,100,120,150]);
+  var s1=pick([24,30,36]);
+  var s2=pick([40,48,50,60].filter(function(x){return x>s1;}));
+  var u2=pick([0.30,0.32,0.35,0.36,0.40,0.42,0.45]);
+  var u1=Math.round((u2+pick([0.03,0.04,0.05,0.06,0.08,0.10]))*100)/100;
+  var p1=Math.round(u1*s1*100)/100,p2=Math.round(u2*s2*100)/100;
+  var k1=Math.ceil(need/s1),k2=Math.ceil(need/s2);
+  var tot1=Math.round(k1*p1*100)/100,tot2=Math.round(k2*p2*100)/100;
+  var cups1=k1*s1,cups2=k2*s2;
+  var verdict,just;
+  if(tot2<tot1){verdict="large pack";just="The large pack has the lower cost per cup, and it is also the cheaper way to meet the need: "+k2+" large packs cost $"+fmtF(tot2,2)+", which is less than the $"+fmtF(tot1,2)+" for "+k1+" small packs, so here the lower cost per cup does carry through to the lower total cost.";}
+  else if(tot1<tot2){verdict="small pack";just="The large pack has the lower cost per cup, but it is not the cheaper way to meet the need: packs cannot be split, so "+k2+" large packs cost $"+fmtF(tot2,2)+", which is more than the $"+fmtF(tot1,2)+" for "+k1+" small packs. The whole-pack totals, not the cost per cup alone, decide it.";}
+  else{verdict="either pack";just="The large pack has the lower cost per cup, but the whole-pack totals come out equal at $"+fmtF(tot1,2)+", because packs cannot be split. Either pack size meets the need for the same total cost.";}
+  var stem="The breakfast program at a school needs at least "+need+" paper cups for a special event. Cups are sold only in full packs, and packs cannot be split. Small pack: "+s1+" cups for $"+fmtF(p1,2)+". Large pack: "+s2+" cups for $"+fmtF(p2,2)+".<br>(a) Work out the cost per cup for each pack.<br>(b) For each pack size, work out how many full packs must be bought to have at least "+need+" cups, and work out the total cost of that purchase.<br>(c) State which pack size the program should buy. Justify your choice in a sentence, explaining why the pack with the lower cost per cup is, or is not, the cheaper way to meet the need.";
+  var sol="(a) Cost per cup for the small pack: \\[ \\begin{aligned} \\text{cost per cup} &= \\frac{"+fmtF(p1,2)+"}{"+s1+"} \\\\ &= "+fmtF(u1,2)+" \\end{aligned} \\] Cost per cup for the large pack: \\[ \\begin{aligned} \\text{cost per cup} &= \\frac{"+fmtF(p2,2)+"}{"+s2+"} \\\\ &= "+fmtF(u2,2)+" \\end{aligned} \\] So the small pack costs <b>$"+fmtF(u1,2)+" per cup</b> and the large pack costs <b>$"+fmtF(u2,2)+" per cup</b>.<br>(b) Small packs: \\("+need+" \\div "+s1+" = "+fmtF(need/s1,2)+"\\), so whole packs must be rounded up to "+k1+" packs, giving "+cups1+" cups at a total cost of \\("+k1+" \\times "+fmtF(p1,2)+" = \\)<b>$"+fmtF(tot1,2)+"</b>. Large packs: \\("+need+" \\div "+s2+" = "+fmtF(need/s2,2)+"\\), so round up to "+k2+" packs, giving "+cups2+" cups at a total cost of \\("+k2+" \\times "+fmtF(p2,2)+" = \\)<b>$"+fmtF(tot2,2)+"</b>.<br>(c) <b>The program should buy the "+verdict+".</b> "+just+"<br><br><b>Marking points:</b> (a) 1 mark for each correct cost per cup. (b) 1 mark for each pack size: the number of packs rounded up, with its total cost. (c) 1 mark for the verdict with a justification that addresses the cost per cup against the whole-pack totals.";
+  return textq(stem,
+    ["(a) Small pack: $"+fmtF(u1,2)+" per cup; large pack: $"+fmtF(u2,2)+" per cup. (b) Small: "+k1+" packs, $"+fmtF(tot1,2)+"; large: "+k2+" packs, $"+fmtF(tot2,2)+". (c) Buy the "+verdict+"."],
+    sol,{need:need,s1:s1,s2:s2,u1:u1,u2:u2,k1:k1,k2:k2,tot1:tot1,tot2:tot2});
+});
+E("u6-sheet-juice-cases",6,["6.22"],2,"gen",function(){
+  var ctx=pick([
+    {open:"A school breakfast program needs ",item:"juice boxes",tail:" for the month",sold:"Juice boxes are sold only by the case",thing:"juice boxes",who:"the program"},
+    {open:"A mechanic needs ",item:"bottles of motor oil",tail:"",sold:"Motor oil is sold only by the case",thing:"bottles",who:"the mechanic"},
+    {open:"A school canteen needs ",item:"granola bars",tail:" for a tournament weekend",sold:"Granola bars are sold only by the case",thing:"granola bars",who:"the canteen"},
+    {open:"A recreation centre needs ",item:"bottles of water",tail:" for a sports day",sold:"Water is sold only by the case",thing:"bottles",who:"the centre"}]);
+  var c=pick([12,18,24,30,36]);
+  var full=ri(8,17);
+  var rem=ri(1,c-1);
+  var need=full*c+rem;
+  var cases=full+1;
+  var received=cases*c;
+  var per=pick([0.55,0.60,0.65,0.70,0.75,0.80,0.90]);
+  var P=Math.round(per*c*100)/100;
+  var total=Math.round(cases*P*100)/100;
+  var stem=ctx.open+need+" "+ctx.item+ctx.tail+". "+ctx.sold+". One case holds "+c+" "+ctx.thing+" and costs $"+fmtF(P,2)+".<br>(a) How many full cases must "+ctx.who+" order? Show why rounding the number of cases down does not work.<br>(b) How many "+ctx.thing+" will "+ctx.who+" receive?<br>(c) What is the total cost of the order?";
+  var sol="(a) Divide the number needed by the number in a case: \\[ \\begin{aligned} \\text{cases} &= \\frac{"+need+"}{"+c+"} \\\\ &\\approx "+fmtF(need/c,2)+" \\end{aligned} \\] Rounding down to "+full+" cases gives only \\("+full+" \\times "+c+" = "+(full*c)+"\\) "+ctx.thing+", which is "+rem+" short of the "+need+" needed, so rounding down does not work. <b>"+ctx.who.charAt(0).toUpperCase()+ctx.who.slice(1)+" must order "+cases+" full cases.</b><br>(b) The order brings \\("+cases+" \\times "+c+" = \\)<b>"+received+" "+ctx.thing+"</b>.<br>(c) Total cost: \\("+cases+" \\times "+fmtF(P,2)+" = \\)<b>$"+fmtF(total,2)+"</b>.<br><br><b>Marking points:</b> (a) 1 mark for the correct number of cases, and 1 mark for showing that rounding down leaves the order short. (b) 1 mark. (c) 1 mark.";
+  return textq(stem,
+    ["(a) "+cases+" cases: "+full+" cases would give only "+(full*c)+" "+ctx.thing+", short of the "+need+" needed. (b) "+received+" "+ctx.thing+". (c) $"+fmtF(total,2)+"."],
+    sol,{c:c,need:need,cases:cases,total:total});
+});
+E("u6-sheet-painter",6,["6.22","6.23"],2,"gen",function(){
+  var room=pick(["classroom","gymnasium","community hall","library","cafeteria"]);
+  var r=pick([20,24,25,28,30,32,35,40]);
+  var t=pick([3,4,5,6,7,8]);
+  var area=r*t;
+  var w=pick([30,32.50,35,37.50,40,42.50,45]);
+  var cost=Math.round(t*w*100)/100;
+  var stem="A painter can cover "+r+" square metres of wall in 1 hour. The walls of a "+room+" have a total area of "+area+" square metres.<br>(a) How long will the painting take if the rate stays the same?<br>(b) The painter charges $"+fmtF(w,2)+" per hour for labour. What is the labour cost for the "+room+"?";
+  var sol="(a) Substitute into the rate equation \\(\\text{Area} = \\text{Rate} \\times \\text{Time}\\) and solve for the time: \\[ \\begin{aligned} "+area+" &= "+r+" \\times t \\\\ t &= \\frac{"+area+"}{"+r+"} \\\\ &= "+t+" \\end{aligned} \\] The painting takes <b>"+t+" hours</b>.<br>(b) Labour cost: \\("+t+" \\times "+fmtF(w,2)+" = \\)<b>$"+fmtF(cost,2)+"</b>.<br><br><b>Marking points:</b> (a) 1 mark for the substituted equation, and 1 mark for the correct time. (b) 1 mark.";
+  return textq(stem,
+    ["(a) "+t+" hours. (b) $"+fmtF(cost,2)+"."],
+    sol,{r:r,t:t,area:area,cost:cost});
+});
+E("u6-sheet-total",6,["6.22","6.23"],1,"gen",function(){
+  var ctx=pick([
+    {open:"A rink canteen sells hot chocolate for $",mid:" per cup. One evening it sells ",end:" cups.",unit:"cup"},
+    {open:"A theatre sells tickets for $",mid:" per ticket. For one performance it sells ",end:" tickets.",unit:"ticket"},
+    {open:"A craft fair stall sells candles for $",mid:" per candle. Over the weekend it sells ",end:" candles.",unit:"candle"},
+    {open:"A school canteen sells granola bars for $",mid:" per granola bar. In one week it sells ",end:" granola bars.",unit:"granola bar"},
+    {open:"A concert committee sells programs for $",mid:" per program. At the concert it sells ",end:" programs.",unit:"program"}]);
+  var rate=pick([1.75,2.25,2.50,2.75,3.25,3.50,4.25,4.50,5.25,5.75]);
+  var qty=pick([96,108,120,124,136,148,150,160,175,180,200,240]);
+  var total=Math.round(rate*qty*100)/100;
+  var stem=ctx.open+fmtF(rate,2)+ctx.mid+qty+ctx.end+" Write the relationship \\(\\text{Total} = \\text{Rate} \\times \\text{Quantity}\\), substitute the given values with their units, and work out the total amount collected. Verify your solution.";
+  var sol="Write the relationship, then substitute the given values with their units: \\[ \\begin{aligned} \\text{Total} &= \\text{Rate} \\times \\text{Quantity} \\\\ &= "+fmtF(rate,2)+" \\text{ dollars per "+ctx.unit+"} \\times "+qty+" \\text{ "+ctx.unit+"s} \\\\ &= "+fmtF(total,2)+" \\end{aligned} \\] The total amount collected is <b>$"+fmtF(total,2)+"</b>. Verify: \\("+fmtF(total,2)+" \\div "+qty+" = "+fmtF(rate,2)+"\\) dollars per "+ctx.unit+", which is the given rate, and the units check out: dollars per "+ctx.unit+" multiplied by "+ctx.unit+"s gives dollars.<br><br><b>Marking points:</b> 1 mark for the relationship with the values and units substituted, 1 mark for the correct total, and 1 mark for a verification (dividing back to the given rate, or the units check).";
+  return textq(stem,
+    ["Total = $"+fmtF(rate,2)+" per "+ctx.unit+" x "+qty+" "+ctx.unit+"s = $"+fmtF(total,2)+", checked by dividing the total by "+qty+" to recover the rate."],
+    sol,{rate:rate,qty:qty,total:total});
+});
+E("u6-sheet-rate",6,["6.22","6.23"],1,"gen",function(){
+  var ctx=pick([
+    {open:"A print shop charges a total of $",mid:" to print ",thing:"posters for a school concert",unit:"poster"},
+    {open:"A caterer charges a total of $",mid:" to prepare ",thing:"boxed lunches for a field trip",unit:"boxed lunch"},
+    {open:"An engraving shop charges a total of $",mid:" to engrave ",thing:"trophies for a sports banquet",unit:"trophy"},
+    {open:"A framing shop charges a total of $",mid:" to frame ",thing:"photographs for an exhibition",unit:"photograph"}]);
+  var rate=pick([2.50,3.00,3.25,3.50,4.25,4.50,5.25,6.00,6.50,7.50]);
+  var n=pick([48,60,64,72,80,84,96,108,120,144]);
+  var total=Math.round(rate*n*100)/100;
+  var stem=ctx.open+fmtF(total,2)+ctx.mid+n+" "+ctx.thing+". Every "+ctx.unit+" costs the same amount. Write the relationship \\(\\text{Rate} = \\text{Total} \\div \\text{Quantity}\\), substitute the given values with their units, and work out the cost per "+ctx.unit+". Verify your solution.";
+  var sol="Write the relationship, then substitute the given values with their units: \\[ \\begin{aligned} \\text{Rate} &= \\text{Total} \\div \\text{Quantity} \\\\ &= "+fmtF(total,2)+" \\text{ dollars} \\div "+n+" \\text{ "+ctx.unit+"s} \\\\ &= "+fmtF(rate,2)+" \\end{aligned} \\] The cost is <b>$"+fmtF(rate,2)+" per "+ctx.unit+"</b>. Verify: \\("+fmtF(rate,2)+" \\times "+n+" = "+fmtF(total,2)+"\\) dollars, which matches the total charged.<br><br><b>Marking points:</b> 1 mark for the relationship with the values and units substituted, 1 mark for the correct cost per "+ctx.unit+", and 1 mark for the multiply-back verification.";
+  return textq(stem,
+    ["Rate = $"+fmtF(total,2)+" / "+n+" = $"+fmtF(rate,2)+" per "+ctx.unit+", checked by multiplying back to the total charged."],
+    sol,{rate:rate,n:n,total:total});
+});
+E("u6-sheet-quantity",6,["6.22","6.23"],1,"gen",function(){
+  var ctx=pick([
+    {mat:"floor coating",surface:"gym floor"},
+    {mat:"deck stain",surface:"wooden deck"},
+    {mat:"paint",surface:"hallway"},
+    {mat:"concrete sealant",surface:"driveway"}]);
+  var r=pick([8,9,10,11,12,14,15,16]);
+  var q=pick([12,14,15,16,17,18,20,22,24]);
+  var area=r*q;
+  var stem="One litre of "+ctx.mat+" covers "+r+" square metres. A "+ctx.surface+" has an area of "+area+" square metres. Write the relationship \\(\\text{Quantity} = \\text{Total} \\div \\text{Rate}\\), substitute the given values with their units, and work out how many litres of "+ctx.mat+" are needed. Verify your solution.";
+  var sol="Write the relationship, then substitute the given values with their units: \\[ \\begin{aligned} \\text{Quantity} &= \\text{Total} \\div \\text{Rate} \\\\ &= "+area+" \\text{ square metres} \\div "+r+" \\text{ square metres per litre} \\\\ &= "+q+" \\end{aligned} \\] The amount needed is <b>"+q+" litres</b>. Verify: \\("+q+" \\times "+r+" = "+area+"\\) square metres, which matches the area of the "+ctx.surface+".<br><br><b>Marking points:</b> 1 mark for the relationship with the values and units substituted, 1 mark for the correct number of litres, and 1 mark for the multiply-back verification.";
+  return textq(stem,
+    ["Quantity = "+area+" / "+r+" = "+q+" litres, checked by multiplying back to the full area."],
+    sol,{r:r,q:q,area:area});
+});
+E("u6-sheet-fuel-error",6,["6.16","6.22"],2,"gen",function(){
+  var veh=pick([{v:"car",a:"A"},{v:"SUV",a:"An"},{v:"pickup truck",a:"A"},{v:"van",a:"A"}]);
+  var pr=pick([[40,500],[48,600],[32,400],[64,800],[56,700],[44,550],[52,650],[25,500],[30,600],[75,600],[100,800],[90,720]]);
+  var F=pr[0],D=pr[1];
+  var claim=D/F,correct=F*100/D,perKm=F/D;
+  var stem="A student states: \u201C"+veh.a+" "+veh.v+" used "+F+" litres of fuel to travel "+D+" kilometres, so its fuel use is "+fmt(claim)+" litres per 100 kilometres.\u201D Work out the correct fuel use, in litres per 100 kilometres. Explain the error the student most likely made.";
+  var sol="Fuel use is the fuel divided by the distance. Per kilometre: \\[ \\begin{aligned} \\text{fuel per kilometre} &= \\frac{"+F+"}{"+D+"} \\\\ &= "+fmt(perKm,3)+"\\text{ L/km} \\end{aligned} \\] Per 100 kilometres: \\("+fmt(perKm,3)+" \\times 100 = "+fmt(correct)+"\\) litres. The correct fuel use is <b>"+fmt(correct)+" litres per 100 kilometres</b>. The student's error: they divided the distance by the fuel, \\("+D+" \\div "+F+" = "+fmt(claim)+"\\), which gives the kilometres travelled per litre, and then labelled that number as litres per 100 kilometres. The division is the wrong way around for a fuel use rate.<br><br><b>Marking points:</b> 1 mark for dividing the fuel by the distance to get a unit rate, 1 mark for the correct fuel use in litres per 100 kilometres, and 1 mark for explaining that the student divided distance by fuel, giving kilometres per litre.";
+  return textq(stem,
+    ["The correct fuel use is "+fmt(correct)+" litres per 100 kilometres. The student divided the distance by the fuel used, "+D+" / "+F+" = "+fmt(claim)+", which is kilometres per litre, not litres per 100 kilometres."],
+    sol,{F:F,D:D,correct:correct,claim:claim});
+});
 
 /* PK tranche pass for Unit 6. pkFor is Cluster 6's dependent
    indicator list from the prior knowledge map. */
