@@ -1,3 +1,22 @@
+// Bimodal registration, November 20, 2026: the two manifests below register
+// this file's strippable entries from the Biology selected response
+// classification of the same date. The marks manifest carries each
+// entry's written marks; the bimodal manifest carries its
+// checkability class, a (online-checkable) or b (print/self-check).
+// CRMARKS: bio-lb-heart=2
+// CRMARKS: bio-lb-resp=2
+// CRMARKS: bio-lb-dig=2
+// CRMARKS: bio-lb-nephron=2
+// CRMARKS: bio-lb-neuron=2
+// CRMARKS: bio-lb-action=2
+// CRMARKS: bio-lb-endo=2
+// BIMODAL: bio-lb-heart=a
+// BIMODAL: bio-lb-resp=a
+// BIMODAL: bio-lb-dig=a
+// BIMODAL: bio-lb-nephron=a
+// BIMODAL: bio-lb-neuron=a
+// BIMODAL: bio-lb-action=a
+// BIMODAL: bio-lb-endo=a
 // Biology 2201 labelling conversions (tranche 2, Nov 12, 2026).
 // The course's 13 labelling activities are 7 unique diagrams: six Drag
 // and Drop diagrams each exist twice (a standalone activity and an

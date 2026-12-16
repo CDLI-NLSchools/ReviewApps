@@ -389,6 +389,11 @@
 // figure images under banks/bio-2201/assets/.
 
 /* ---------- 7.1 Homeostasis & Feedback Mechanisms ---------- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: bio-u3-73-q01
 E("bio-u3-71-q01",3,["7.1"],1,"var",varset([
   function(){
     return mcq("Which term describes a stable internal environment?",

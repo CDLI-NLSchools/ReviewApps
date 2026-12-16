@@ -143,6 +143,18 @@
 // banks/bio-2201/assets/.
 
 /* ---------- 5.1 Energy in Ecosystems ---------- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: bio-u1-51-q02
+// CONTEXT: bio-u1-51-q05
+// CONTEXT: bio-u1-82-q01
+// CONTEXT: bio-u1-53-q01
+// CONTEXT: bio-u1-53-q02
+// CONTEXT: bio-u1-54-q16
+// CONTEXT: bio-u1-83-q03
+// CONTEXT: bio-u1-83-q04
 E("bio-u1-51-q01",1,["5.1"],1,"var",varset([
   function(){
     return mcq("What is the main energy source for most ecosystems?",

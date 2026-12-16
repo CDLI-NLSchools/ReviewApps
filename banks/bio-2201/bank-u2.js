@@ -194,6 +194,13 @@
 // their questions as figure images under banks/bio-2201/assets/.
 
 /* ---------- 6.1 Cell Theory & Abiogenesis ---------- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: bio-u2-61-q06
+// CONTEXT: bio-u2-61-q08
+// CONTEXT: bio-u2-68-q04
 E("bio-u2-61-q01",2,["6.1"],1,"var",varset([
   function(){
     return mcq("Which statement best describes the idea of abiogenesis as it was originally proposed?",

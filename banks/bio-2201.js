@@ -149,6 +149,18 @@
 // banks/bio-2201/assets/.
 
 /* ---------- 5.1 Energy in Ecosystems ---------- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: bio-u1-51-q02
+// CONTEXT: bio-u1-51-q05
+// CONTEXT: bio-u1-82-q01
+// CONTEXT: bio-u1-53-q01
+// CONTEXT: bio-u1-53-q02
+// CONTEXT: bio-u1-54-q16
+// CONTEXT: bio-u1-83-q03
+// CONTEXT: bio-u1-83-q04
 E("bio-u1-51-q01",1,["5.1"],1,"var",varset([
   function(){
     return mcq("What is the main energy source for most ecosystems?",
@@ -1154,6 +1166,13 @@ E("bio-u1-55-q13",1,["5.5"],1,"var",varset([
 // their questions as figure images under banks/bio-2201/assets/.
 
 /* ---------- 6.1 Cell Theory & Abiogenesis ---------- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: bio-u2-61-q06
+// CONTEXT: bio-u2-61-q08
+// CONTEXT: bio-u2-68-q04
 E("bio-u2-61-q01",2,["6.1"],1,"var",varset([
   function(){
     return mcq("Which statement best describes the idea of abiogenesis as it was originally proposed?",
@@ -2541,6 +2560,11 @@ E("bio-u2-68-q11",2,["6.8"],2,"var",varset([
 // figure images under banks/bio-2201/assets/.
 
 /* ---------- 7.1 Homeostasis & Feedback Mechanisms ---------- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: bio-u3-73-q01
 E("bio-u3-71-q01",3,["7.1"],1,"var",varset([
   function(){
     return mcq("Which term describes a stable internal environment?",
@@ -4837,3 +4861,10 @@ window.__BANK_BIMODAL={"bio-gen-52-down":"a","bio-gen-52-lost":"a","bio-gen-52-u
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
 window.__BANK_LEVELBASIS={"bio-u1-52-q11":"most efficient feeding strategy read off the 10 percent law","bio-u1-54-q10":"graph trend translated into the (b+i) versus (d+e) relationship","bio-u1-55-q04":"pyramid shape and the footprint definition recognized against a conflated claim","bio-u1-82-q03":"energy is not recycled, the taught correction of the standard claim","bio-u1-83-q03":"biocontrol weighed as benefit and risk, the only non-absolutist option","bio-u2-67-q10":"active versus facilitated transport definitions applied to two cells","bio-u3-712-q16":"CCK blockage chained to impaired fat emulsification","bio-u3-714-q14":"nephron curves read as glucose reabsorbed and urea concentrated","bio-u3-73-q01":"one-sided auxin block predicted from the elongation mechanism","bio-u3-74-q18":"lowered threshold judged against the graph's sub-threshold stimulus","bio-u3-74-q23":"cholinesterase inhibition chained to continuous stimulation","bio-u3-77-q19":"low thyroxine with high TSH read as pituitary compensation","bio-u3-78-q14":"blood transports more than oxygen, recalled","bio-u3-78-q49":"lower athlete heart rate explained by increased stroke volume"};
+/* ============ Contextual story entries (generated) ============ */
+/* Built by assemble-bank.py from the CONTEXT manifests in the unit
+   files (December 16, 2026, Jason's set-composition ruling):
+   entries whose generator deals a story or word-problem stem.
+   The composer deals each of these at most once per set; when
+   they run out the set deals short rather than repeating one. */
+window.__BANK_CONTEXT={"bio-u1-51-q02":1,"bio-u1-51-q05":1,"bio-u1-53-q01":1,"bio-u1-53-q02":1,"bio-u1-54-q16":1,"bio-u1-82-q01":1,"bio-u1-83-q03":1,"bio-u1-83-q04":1,"bio-u2-61-q06":1,"bio-u2-61-q08":1,"bio-u2-68-q04":1,"bio-u3-73-q01":1};
