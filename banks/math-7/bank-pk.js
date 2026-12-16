@@ -381,6 +381,17 @@ function pk7lineSteps(values, markIdx, missingIdx) {
    facts), MA5.5.17 (the doubling and halving strategy), MA4.5.19
    beneath (recall to 7 x 7). Supports host indicators 5.1 to 5.4. */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u5-pk-mixed-slices
+// CONTEXT: u2-pk-below-debt
+// CONTEXT: u7-pk-average-money
+// CONTEXT: u4-pk-rect-area-context
+// CONTEXT: u4-pk-dec-mult-whole
+// CONTEXT: u4-pk-dec-mult-near3
+// CONTEXT: u7-pk-list-outfits
 E("u1-pk-fact-recall", 1, ["5.1"], 1, "gen", function () {
   var a = ri(3, 9), b = ri(3, 9), ans = a * b;
   var ds = pk7fill(ans, pk7uniq(ans, [(a - 1) * b, (a + 1) * b, a * (b - 1), a * (b + 1), ans - a, ans + b])).slice(0, 3);

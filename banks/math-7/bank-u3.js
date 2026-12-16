@@ -75,6 +75,22 @@ function u3repStr(n,d){
   var p=9*n;var ps=(p<10?"0":"")+p;return "0."+ps+ps+"...";
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u3-add-sub-decimals
+// CONTEXT: u3-mult-decimals
+// CONTEXT: u3-div-decimals
+// CONTEXT: u3-tech-multdiv
+// CONTEXT: u3-tax-total
+// CONTEXT: u3-cr-add-sub
+// CONTEXT: u3-cr-mult
+// CONTEXT: u3-cr-div
+// CONTEXT: u3-cr-percent
+// CONTEXT: u3-tech-two-step
+// CONTEXT: u3-percent-of
+// CONTEXT: u3-mixed-to-fraction
 E("u3-order-mixed", 3, ["3.3","3.2","3.4"], 2, "gen", function(){
   var vals=[],guard=0;
   while(vals.length<4&&guard++<200){var v=ri(12,96);if(vals.indexOf(v)<0)vals.push(v);}

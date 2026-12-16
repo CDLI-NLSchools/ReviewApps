@@ -63,6 +63,14 @@ function u2SignRuleSol(a,b,op){
   return "Rewrite the subtraction as adding the opposite: \\("+a+" - "+u2Sg(b)+" = "+a+" + "+u2Sg(-b)+"\\).";
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u2-add-context
+// CONTEXT: u2-problem-two-step
+// CONTEXT: u2-problem-cr
+// CONTEXT: u2-opposites-zero
 E("u2-add-basic", 2, ["6.25"], 1, "gen", function(){
   var a=0,b=0,g=0;
   while(g++<200){ a=ri(-9,9); b=ri(-9,9); if(a!==0&&b!==0)break; }

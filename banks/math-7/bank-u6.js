@@ -88,6 +88,18 @@ function u6numLineSVG(min,max,marks,jumpFrom,jumpTo,jumpLabel){
   return out+'</svg>';
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u6-solve-two-step-plus
+// CONTEXT: u6-model-problem
+// CONTEXT: u6-problem-two-step-cr
+// CONTEXT: u6-one-step-problem
+// CONTEXT: u6-one-step-problem-cr
+// CONTEXT: u6-preservation-problem-cr
+// CONTEXT: u6-model-solve-cr
+// CONTEXT: u6-two-step-context
 E("u6-inspection-trial", 6, ["8.14"], 1, "gen", function(){
   var v=pick(["x","n","m","y","t"]);
   var mode=pick(["times","plus","trial"]);

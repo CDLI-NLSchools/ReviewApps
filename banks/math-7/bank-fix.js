@@ -26,6 +26,12 @@
 // CRMARKS: u7-gap-expected-pct-cr=3
 // CRMARKS: u8-gap-rotate-cr=3
 // CRMARKS: u8-gap-grid-area-cr=3
+/* Bimodal registration, December 16, 2026 (landing pass, phase 2):
+   u5-gap-sub-mixed-dec-cr converted from numeric response to
+   selected response under Jason's equivalent-expression ruling, so
+   its CR marks ride on the twin, as with the December conversions
+   in the senior banks. */
+// BIMODAL: u5-gap-sub-mixed-dec-cr=a
 /* Removals, November 26, 2026 (Jason's rulings on the Math 7 guide audit,
    Guide-Audit-Math-7-2026-11-26.md). Ten entries removed, with their
    CRMARKS lines (and, for u2-gap-order-ops-sr, its BIMODAL line):
@@ -44,6 +50,23 @@
    Every CR entry below always returns numq(...). */
 
 /* --- Unit 1 pool-gap fill --- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u1-gap-solve-count-cr
+// CONTEXT: u1-gap-budget-compare-cr
+// CONTEXT: u2-gap-chain-target-cr
+// CONTEXT: u2-gap-missing-start-cr
+// CONTEXT: u2-gap-round-trip-cr
+// CONTEXT: u3-gap-discount-total-cr
+// CONTEXT: u4-gap-area-diameter-cr
+// CONTEXT: u4-gap-rect-minus-circle-cr
+// CONTEXT: u4-gap-revolutions-cr
+// CONTEXT: u5-gap-sub-mixed-dec-cr
+// CONTEXT: u6-gap-two-step-cr
+// CONTEXT: u7-gap-joint-pct-cr
+// CONTEXT: u2-gap-mean-target-cr
 E("u1-gap-solve-count-cr", 1, ["8.12","7.2"], 2, "gen", function(){
   var C=pick([
     {txt:"A print shop charges a setup fee plus a charge per metre of banner. The total cost is given by the relation ", v:"m", thing:"number of metres", unit:"dollars"},
@@ -71,23 +94,32 @@ E("u1-gap-two-terms-cr", 1, ["7.11","7.7"], 2, "gen", function(){
     {a0:a0,d:d,p:p,q:q});
 }, ["Build a relation for the term in position n, use it twice, then combine the two results.", "Start by finding the step size from the first three terms."]);
 
-E("u1-gap-budget-compare-cr", 1, ["7.3","7.5"], 2, "gen", function(){
-  var fee=ri(10,40), rate=ri(4,12), n=ri(3,10), cost=fee+rate*n, under=ri(3,18), budget=cost+under;
-  return numq("A bike rental costs a flat fee of $"+fee+" plus $"+rate+" per day. The total cost is given by the relation \\(C = "+u1Expr(rate,fee,"d")+"\\) dollars, where \\(d\\) is the number of days. A rider rents a bike for "+n+" days and has a budget of $"+budget+". How many dollars under budget is the rental? Show your work.", under, 0,
-    "Evaluate the relation first, then compare with the budget. \\[ \\begin{aligned} C &= "+rate+" \\times "+n+" + "+fee+" = "+cost+" \\\\ \\text{amount under budget} &= "+budget+" - "+cost+" = "+under+" \\end{aligned} \\] The answer is <b>$"+under+"</b>.",
+/* Rewritten December 16, 2026 under Jason's no-bolt-on ruling: the earlier
+   form graded how far the rental cost sat under a manufactured budget. The
+   total cost itself is now the graded answer. Level 2 to 1 the same day:
+   with the bolt-on step gone, the demand is one taught routine (substitute
+   into a given relation and evaluate), this bank's Level 1 demand. The
+   level change is flagged for Jason in the sweep report. */
+E("u1-gap-budget-compare-cr", 1, ["7.3","7.5"], 1, "gen", function(){
+  var fee=ri(10,40), rate=ri(4,12), n=ri(3,10), cost=fee+rate*n;
+  return numq("A bike rental costs a flat fee of $"+fee+" plus $"+rate+" per day. The total cost is given by the relation \\(C = "+u1Expr(rate,fee,"d")+"\\) dollars, where \\(d\\) is the number of days. What is the total cost of renting the bike for "+n+" days? Show your work.", cost, 0,
+    "Substitute the number of days into the relation and evaluate. \\[ \\begin{aligned} C &= "+rate+" \\times "+n+" + "+fee+" \\\\ &= "+cost+" \\end{aligned} \\] The answer is <b>$"+cost+"</b>.",
     {fee:fee,rate:rate,n:n});
-}, ["Evaluate the relation for the given number of days first; the comparison with the budget is the second step.", "Start by substituting the number of days into the relation."]);
+}, ["Substitute the number of days into the relation; it gives the total cost directly.", "Start by substituting the number of days into the relation."]);
 
 /* --- Unit 2 pool-gap fill --- */
+/* Rewritten December 16, 2026 under Jason's no-bolt-on ruling: the earlier
+   form graded the distance from the final temperature to a manufactured
+   target. The final temperature itself is now the graded answer. Level 2
+   stands: the three-change signed chain carries the level on its own, so
+   the removed step was not load-bearing. */
 E("u2-gap-chain-target-cr", 2, ["6.29"], 2, "gen", function(){
   var a=ri(-6,10), b=ri(3,12), c=ri(2,10), e=ri(2,9);
-  var fin=a-b+c-e; var T=pick([-5,0,5]); var g=0;
-  while(fin===T&&g++<20){ e+=2; fin=a-b+c-e; }
-  var ans=Math.abs(fin-T);
-  return numq("The temperature starts at "+a+" degrees. It drops "+b+" degrees, then rises "+c+" degrees, then drops "+e+" degrees. How many degrees is the final temperature from "+T+" degrees? Show your work.", ans, 0,
-    "Work through the changes in order, then find the distance from the target. \\[ \\begin{aligned} \\text{final} &= "+a+" - "+b+" + "+c+" - "+e+" = "+fin+" \\\\ \\text{distance from "+T+"} &= |"+fin+" - "+u2Sg(T)+"| = "+ans+" \\end{aligned} \\] The answer is <b>"+ans+"</b>.",
+  var fin=a-b+c-e;
+  return numq("The temperature starts at "+a+" degrees. It drops "+b+" degrees, then rises "+c+" degrees, then drops "+e+" degrees. What is the final temperature? Show your work.", fin, 0,
+    "Work through the changes in order. \\[ \\begin{aligned} \\text{final} &= "+a+" - "+b+" + "+c+" - "+e+" \\\\ &= "+fin+" \\end{aligned} \\] The answer is <b>"+fin+"</b> degrees.",
     {a:a,b:b,c:c,e:e});
-}, ["Find the final value first; the distance from the target is a second, separate step.", "Start by applying the first change to the starting temperature."]);
+}, ["Apply the changes one at a time, in the order they happen.", "Start by applying the first change to the starting temperature."]);
 
 E("u2-gap-missing-start-cr", 2, ["6.29","6.25"], 2, "gen", function(){
   var a=ri(3,14), b=ri(3,14), e=ri(-8,12), start=e-a+b;
@@ -96,15 +128,21 @@ E("u2-gap-missing-start-cr", 2, ["6.29","6.25"], 2, "gen", function(){
     {a:a,b:b,e:e});
 }, ["Work backwards from the final score, undoing each change with its opposite operation.", "Start by undoing the last change: add back the points that were taken away."]);
 
-E("u2-gap-mean-target-cr", 2, ["6.29"], 2, "gen", function(){
+/* Rewritten December 16, 2026 under Jason's no-bolt-on ruling, in the same
+   form as the Math 9 sibling fixed the same day: the earlier form graded
+   the distance from the mean to a manufactured target temperature. The
+   mean itself is now the graded answer. Level 2 to 1 the same day: with
+   the bolt-on step gone, the demand is one taught routine (add four
+   signed values, divide by 4), this bank's Level 1 demand. The level
+   change is flagged for Jason in the sweep report. */
+E("u2-gap-mean-target-cr", 2, ["6.29"], 1, "gen", function(){
   var v1=0,v2=0,v3=0,v4=0,m=0,g=0;
   while(g++<200){ v1=ri(-12,12); v2=ri(-12,12); v3=ri(-12,12); m=ri(-4,6); v4=4*m-(v1+v2+v3); if(v4>=-15&&v4<=15) break; }
-  var dist=ri(2,7), T=m+pick([-1,1])*dist, ans=dist;
   var vals=[v1,v2,v3,v4];
-  return numq("Four daily low temperatures are "+vals.join(", ")+" degrees. Find the mean of the four temperatures, then give how many degrees that mean is from "+T+" degrees. Show your work.", ans, 0,
-    "Add the four values and divide by 4, then compare the mean with the target. \\[ \\begin{aligned} \\text{mean} &= \\frac{"+v1+" + "+u2Sg(v2)+" + "+u2Sg(v3)+" + "+u2Sg(v4)+"}{4} = \\frac{"+(4*m)+"}{4} = "+m+" \\\\ \\text{distance} &= |"+m+" - "+u2Sg(T)+"| = "+ans+" \\end{aligned} \\] The answer is <b>"+ans+"</b>.",
+  return numq("Four daily low temperatures are "+vals.join(", ")+" degrees. Find the mean of the four temperatures. Show your work.", m, 0,
+    "Add the four values and divide by 4. \\[ \\begin{aligned} \\text{mean} &= \\frac{"+v1+" + "+u2Sg(v2)+" + "+u2Sg(v3)+" + "+u2Sg(v4)+"}{4} = \\frac{"+(4*m)+"}{4} = "+m+" \\end{aligned} \\] The answer is <b>"+m+"</b> degrees.",
     {vals:vals,m:m});
-}, ["The mean is only the first step; the question also asks for the distance from a target value.", "Start by adding the four temperatures, watching the signs."]);
+}, ["The mean is the total of the values divided by how many values there are.", "Start by adding the four temperatures, watching the signs."]);
 
 E("u2-gap-round-trip-cr", 2, ["6.26","6.28"], 2, "gen", function(){
   var p1=-ri(2,15), p2=ri(2,18), dist=p2-p1, ans=2*dist;
@@ -159,13 +197,33 @@ E("u4-gap-revolutions-cr", 4, ["9.7","9.10"], 2, "gen", function(){
 }, ["One turn of the wheel covers one circumference; find that distance first, then scale it up and convert units.", "Start by using the radius to find the circumference."]);
 
 /* --- Unit 5 pool-gap fill --- */
+/* Conversion, December 16, 2026 (Jason's ruling on the sweep's
+   grouped items; the French census reading governs): subtracting
+   mixed numbers with borrowing is a transformation, and the typed
+   decimal let students convert both numbers to decimals and
+   subtract those instead. The entry now deals selected response
+   asking for the result as a mixed number, with distractors from
+   the named borrowing errors and per-deal exclusion by value (the
+   swap error and the unreduced-whole error coincide when n1 is 1,
+   so the pool carries a fourth named error). CRMARKS 2 stands and
+   the entry is registered bimodal class a in the header, so its
+   written form keeps the same marks. */
 E("u5-gap-sub-mixed-dec-cr", 5, ["6.21","6.19"], 2, "gen", function(){
   var mode=pick(["q","e"]); var d, w1, n1, w2, n2;
   if(mode==="q"){ d=4; w1=ri(4,7); n1=pick([1,2]); w2=ri(1,3); n2=3; }
   else { d=8; w1=ri(4,7); n1=pick([1,2,3,4]); w2=ri(1,3); n2=pick([5,6,7]); }
-  var startN=w1*d+n1, subN=w2*d+n2, ans=(startN-subN)/d;
-  return numq("A tank holds "+u5M(startN,d)+" litres of water. A class uses "+u5M(subN,d)+" litres. How many litres are left in the tank? Give your answer as a decimal. Show your work.", ans, 0.001,
-    "The fraction part being subtracted is larger, so borrow 1 whole from the whole-number part first. \\[ \\begin{aligned} "+u5disp(startN,d)+" - "+u5disp(subN,d)+" &= "+u5disp(startN-subN,d)+" \\\\ &= "+fmt(ans,3)+" \\end{aligned} \\] The answer is <b>"+fmt(ans,3)+"</b>.",
+  var startN=w1*d+n1, subN=w2*d+n2, keyN=startN-subN;
+  var cands=[
+    { N:(w1-w2)*d+(n2-n1), fb:"That subtracts the smaller fraction part from the larger one. The fraction parts cannot be swapped; borrow 1 whole from the whole-number part first." },
+    { N:keyN+d, fb:"That borrows 1 whole into the fraction part but leaves the whole-number part unchanged. Borrowing reduces the whole-number part by 1." },
+    { N:(w1-1-w2)*d+(d-n2), fb:"That borrows 1 whole but drops the fraction part the first number already had. The borrowed whole is added to that fraction part, not used instead of it." },
+    { N:(w1-1-w2)*d+(n1+d+n2), fb:"That adds the fraction parts instead of subtracting them. Borrow first, then subtract the fraction parts." }
+  ];
+  var ds=[], seen={}; seen[keyN]=1;
+  for(var i=0;i<cands.length && ds.length<3;i++){ if(!seen[cands[i].N]){ seen[cands[i].N]=1; ds.push({t:u5M(cands[i].N,d), fb:cands[i].fb}); } }
+  return mcq("A tank holds "+u5M(startN,d)+" litres of water. A class uses "+u5M(subN,d)+" litres. How many litres are left in the tank?",
+    { t:u5M(keyN,d), fb:"Correct. The fraction part being subtracted is larger, so 1 whole is borrowed into the fraction part before subtracting." }, ds,
+    "The fraction part being subtracted is larger, so borrow 1 whole from the whole-number part first. \\[ \\begin{aligned} "+u5disp(startN,d)+" - "+u5disp(subN,d)+" &= "+u5disp(keyN,d)+" \\end{aligned} \\] The answer is <b>"+u5M(keyN,d)+"</b>.",
     {mode:mode,startN:startN,subN:subN,d:d});
 }, ["Compare the fraction parts first; here the subtraction needs borrowing from the whole-number part.", "Start by rewriting the first mixed number with one whole borrowed into its fraction part."]);
 
@@ -191,12 +249,20 @@ E("u6-gap-divide-form-cr", 6, ["8.14"], 2, "gen", function(){
     {a:a,k:k,b:b});
 }, ["Undo the operations in reverse order: undo the subtraction before undoing the division.", "Start by adding the constant to both sides."]);
 
+/* Bolt-on fix, December 16, 2026 (Jason's ruling on the sweep's
+   grouped items): the graded answer was left side minus right side,
+   a difference against the equation's own right side. The item now
+   grades the quantity the verification produces, the evaluated left
+   side, and the solution draws the verdict from the comparison.
+   Indicators 8.17 and 8.11 both name verifying by substitution, so
+   both stand; the level stays 2 and the marks stay 3 (substitute,
+   evaluate, conclude). */
 E("u6-gap-check-diff-cr", 6, ["8.17","8.11"], 2, "gen", function(){
   var a=ri(3,8), b=ri(2,15), xt=ri(4,12), c=a*xt+b;
   var delta=pick([2,3,-2,-3]); if(xt+delta<1) delta=-delta;
-  var x0=xt+delta, lhs=a*x0+b, ans=lhs-c;
-  return numq("A student claims that \\(x = "+x0+"\\) solves \\("+a+"x + "+b+" = "+c+"\\). Evaluate the left side at \\(x = "+x0+"\\), then give the value of left side minus right side. Show your work.", ans, 0,
-    "Substitute the claimed value into the left side, then compare it with the right side. \\[ \\begin{aligned} \\text{left side} &= "+a+" \\times "+x0+" + "+b+" = "+lhs+" \\\\ \\text{left} - \\text{right} &= "+lhs+" - "+c+" = "+ans+" \\end{aligned} \\] The answer is <b>"+ans+"</b>.",
+  var x0=xt+delta, lhs=a*x0+b, ans=lhs;
+  return numq("A student claims that \\(x = "+x0+"\\) solves \\("+a+"x + "+b+" = "+c+"\\). Evaluate the left side at \\(x = "+x0+"\\) to check the claim. Show your work.", ans, 0,
+    "Substitute the claimed value into the left side and evaluate. \\[ \\begin{aligned} \\text{left side} &= "+a+" \\times "+x0+" + "+b+" = "+lhs+" \\end{aligned} \\] Since "+lhs+" \\(\\ne\\) "+c+", the two sides are not equal, so the claim does not hold: \\(x = "+x0+"\\) is not a solution. The left side is <b>"+lhs+"</b>.",
     {a:a,b:b,x0:x0});
 }, ["Verification means substituting the claimed value and evaluating, then comparing the two sides.", "Start by replacing x with the claimed value in the left side."]);
 

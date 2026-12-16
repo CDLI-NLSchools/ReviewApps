@@ -297,6 +297,16 @@ function u1Plot(pts,xMax,yMax,xLab,yLab){
   return s+'</svg>';
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u1-relation-context
+// CONTEXT: u1-environment-pattern
+// CONTEXT: u1-table-value-cr
+// CONTEXT: u1-solve-812-cr
+// CONTEXT: u1-describe-graph
+// CONTEXT: u1-variable-meaning
 E("u1-divisible-by", 1, ["5.1"], 1, "gen", function(){
   var d=pick([2,3,4,5,6,8,9,10]);
   var n=ri(12,140)*d;
@@ -871,6 +881,14 @@ function u2SignRuleSol(a,b,op){
   return "Rewrite the subtraction as adding the opposite: \\("+a+" - "+u2Sg(b)+" = "+a+" + "+u2Sg(-b)+"\\).";
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u2-add-context
+// CONTEXT: u2-problem-two-step
+// CONTEXT: u2-problem-cr
+// CONTEXT: u2-opposites-zero
 E("u2-add-basic", 2, ["6.25"], 1, "gen", function(){
   var a=0,b=0,g=0;
   while(g++<200){ a=ri(-9,9); b=ri(-9,9); if(a!==0&&b!==0)break; }
@@ -1201,6 +1219,22 @@ function u3repStr(n,d){
   var p=9*n;var ps=(p<10?"0":"")+p;return "0."+ps+ps+"...";
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u3-add-sub-decimals
+// CONTEXT: u3-mult-decimals
+// CONTEXT: u3-div-decimals
+// CONTEXT: u3-tech-multdiv
+// CONTEXT: u3-tax-total
+// CONTEXT: u3-cr-add-sub
+// CONTEXT: u3-cr-mult
+// CONTEXT: u3-cr-div
+// CONTEXT: u3-cr-percent
+// CONTEXT: u3-tech-two-step
+// CONTEXT: u3-percent-of
+// CONTEXT: u3-mixed-to-fraction
 E("u3-order-mixed", 3, ["3.3","3.2","3.4"], 2, "gen", function(){
   var vals=[],guard=0;
   while(vals.length<4&&guard++<200){var v=ri(12,96);if(vals.indexOf(v)<0)vals.push(v);}
@@ -2205,6 +2239,19 @@ function u4graphData(){
   return {topic:tp.t, cats:cats};
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u4-circle-context
+// CONTEXT: u4-cr-area-mix
+// CONTEXT: u4-cr-circumference
+// CONTEXT: u4-cr-area-circle
+// CONTEXT: u4-cr-composite
+// CONTEXT: u4-graph-create
+// CONTEXT: u4-create-percent
+// CONTEXT: u4-cr-graph-quantity
+// CONTEXT: u4-pi-check
 E("u4-radius-diameter", 4, ["9.11"], 1, "gen", function(){
   if(ri(0,1)===0){
     var r=ri(2,30), d=2*r;
@@ -3150,6 +3197,23 @@ function u5barsSVG(rows){
   return out+'</svg>';
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u5-sub-unlike
+// CONTEXT: u5-add-mixed
+// CONTEXT: u5-sub-mixed
+// CONTEXT: u5-problem-add
+// CONTEXT: u5-problem-sub-mixed
+// CONTEXT: u5-sub-mixed-borrow
+// CONTEXT: u5-three-fractions
+// CONTEXT: u5-mixed-multistep
+// CONTEXT: u5-add-model-total
+// CONTEXT: u5-add-like
+// CONTEXT: u5-sub-like
+// CONTEXT: u5-add-unlike
+// CONTEXT: u5-simplify-solution
 E("u5-add-like", 5, ["6.14","6.13"], 1, "gen", function(){
   var d=pick([4,5,6,7,8,9,10,11,12]);var a=ri(1,d-2);var b=ri(1,d-1-a);var s=a+b;
   var ctx=pick(["pure","trail","recipe"]);
@@ -3700,6 +3764,18 @@ function u6numLineSVG(min,max,marks,jumpFrom,jumpTo,jumpLabel){
   return out+'</svg>';
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u6-solve-two-step-plus
+// CONTEXT: u6-model-problem
+// CONTEXT: u6-problem-two-step-cr
+// CONTEXT: u6-one-step-problem
+// CONTEXT: u6-one-step-problem-cr
+// CONTEXT: u6-preservation-problem-cr
+// CONTEXT: u6-model-solve-cr
+// CONTEXT: u6-two-step-context
 E("u6-inspection-trial", 6, ["8.14"], 1, "gen", function(){
   var v=pick(["x","n","m","y","t"]);
   var mode=pick(["times","plus","trial"]);
@@ -4371,6 +4447,18 @@ function u7tableSVG(rowHead,colHead,rows){
   return out+'</svg>';
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u7-outlier-measure-choice
+// CONTEXT: u7-outlier-judge
+// CONTEXT: u7-expected-count-cr
+// CONTEXT: u7-mean-basic
+// CONTEXT: u7-range-basic
+// CONTEXT: u7-two-event-pct-cr
+// CONTEXT: u7-two-events-prob
+// CONTEXT: u7-central-problem-cr
 E("u7-mean-basic",7,["11.6"],1,"gen",function(){
   var ctx=pick(["quiz scores","laps swum each day","pages read each day","points scored each game","seedlings sprouting each day"]);
   var n=pick([5,5,6]);var vals=[];for(var i=0;i<n;i++)vals.push(ri(2,14));
@@ -4890,6 +4978,16 @@ function u8segFigure(segs,jx,jy){
 }
 function u8moveText(dx,dy){var parts=[];if(dx!==0)parts.push(Math.abs(dx)+(Math.abs(dx)===1?" unit ":" units ")+(dx>0?"right":"left"));if(dy!==0)parts.push(Math.abs(dy)+(Math.abs(dy)===1?" unit ":" units ")+(dy>0?"up":"down"));return parts.join(" and ");}
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u8-parallel-env-judge
+// CONTEXT: u8-perp-env-judge
+// CONTEXT: u8-bisector-scene
+// CONTEXT: u8-angle-scene
+// CONTEXT: u8-bisector-reason
+// CONTEXT: u8-bisector-cr
 E("u8-parallel-perp-id",8,["10.1"],1,"gen",function(){
   var jx=pick([-1,0,0,1]),jy=pick([-1,0,1]);var askPara=Math.random()<0.5;var tmpl=ri(0,2);
   var segs,prompt,correct,ds,sol;
@@ -5709,6 +5807,12 @@ E("u8-image-vertices",8,["10.11"],2,"gen",function(){
 // CRMARKS: u7-gap-expected-pct-cr=3
 // CRMARKS: u8-gap-rotate-cr=3
 // CRMARKS: u8-gap-grid-area-cr=3
+/* Bimodal registration, December 16, 2026 (landing pass, phase 2):
+   u5-gap-sub-mixed-dec-cr converted from numeric response to
+   selected response under Jason's equivalent-expression ruling, so
+   its CR marks ride on the twin, as with the December conversions
+   in the senior banks. */
+// BIMODAL: u5-gap-sub-mixed-dec-cr=a
 /* Removals, November 26, 2026 (Jason's rulings on the Math 7 guide audit,
    Guide-Audit-Math-7-2026-11-26.md). Ten entries removed, with their
    CRMARKS lines (and, for u2-gap-order-ops-sr, its BIMODAL line):
@@ -5727,6 +5831,23 @@ E("u8-image-vertices",8,["10.11"],2,"gen",function(){
    Every CR entry below always returns numq(...). */
 
 /* --- Unit 1 pool-gap fill --- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u1-gap-solve-count-cr
+// CONTEXT: u1-gap-budget-compare-cr
+// CONTEXT: u2-gap-chain-target-cr
+// CONTEXT: u2-gap-missing-start-cr
+// CONTEXT: u2-gap-round-trip-cr
+// CONTEXT: u3-gap-discount-total-cr
+// CONTEXT: u4-gap-area-diameter-cr
+// CONTEXT: u4-gap-rect-minus-circle-cr
+// CONTEXT: u4-gap-revolutions-cr
+// CONTEXT: u5-gap-sub-mixed-dec-cr
+// CONTEXT: u6-gap-two-step-cr
+// CONTEXT: u7-gap-joint-pct-cr
+// CONTEXT: u2-gap-mean-target-cr
 E("u1-gap-solve-count-cr", 1, ["8.12","7.2"], 2, "gen", function(){
   var C=pick([
     {txt:"A print shop charges a setup fee plus a charge per metre of banner. The total cost is given by the relation ", v:"m", thing:"number of metres", unit:"dollars"},
@@ -5754,23 +5875,32 @@ E("u1-gap-two-terms-cr", 1, ["7.11","7.7"], 2, "gen", function(){
     {a0:a0,d:d,p:p,q:q});
 }, ["Build a relation for the term in position n, use it twice, then combine the two results.", "Start by finding the step size from the first three terms."]);
 
-E("u1-gap-budget-compare-cr", 1, ["7.3","7.5"], 2, "gen", function(){
-  var fee=ri(10,40), rate=ri(4,12), n=ri(3,10), cost=fee+rate*n, under=ri(3,18), budget=cost+under;
-  return numq("A bike rental costs a flat fee of $"+fee+" plus $"+rate+" per day. The total cost is given by the relation \\(C = "+u1Expr(rate,fee,"d")+"\\) dollars, where \\(d\\) is the number of days. A rider rents a bike for "+n+" days and has a budget of $"+budget+". How many dollars under budget is the rental? Show your work.", under, 0,
-    "Evaluate the relation first, then compare with the budget. \\[ \\begin{aligned} C &= "+rate+" \\times "+n+" + "+fee+" = "+cost+" \\\\ \\text{amount under budget} &= "+budget+" - "+cost+" = "+under+" \\end{aligned} \\] The answer is <b>$"+under+"</b>.",
+/* Rewritten December 16, 2026 under Jason's no-bolt-on ruling: the earlier
+   form graded how far the rental cost sat under a manufactured budget. The
+   total cost itself is now the graded answer. Level 2 to 1 the same day:
+   with the bolt-on step gone, the demand is one taught routine (substitute
+   into a given relation and evaluate), this bank's Level 1 demand. The
+   level change is flagged for Jason in the sweep report. */
+E("u1-gap-budget-compare-cr", 1, ["7.3","7.5"], 1, "gen", function(){
+  var fee=ri(10,40), rate=ri(4,12), n=ri(3,10), cost=fee+rate*n;
+  return numq("A bike rental costs a flat fee of $"+fee+" plus $"+rate+" per day. The total cost is given by the relation \\(C = "+u1Expr(rate,fee,"d")+"\\) dollars, where \\(d\\) is the number of days. What is the total cost of renting the bike for "+n+" days? Show your work.", cost, 0,
+    "Substitute the number of days into the relation and evaluate. \\[ \\begin{aligned} C &= "+rate+" \\times "+n+" + "+fee+" \\\\ &= "+cost+" \\end{aligned} \\] The answer is <b>$"+cost+"</b>.",
     {fee:fee,rate:rate,n:n});
-}, ["Evaluate the relation for the given number of days first; the comparison with the budget is the second step.", "Start by substituting the number of days into the relation."]);
+}, ["Substitute the number of days into the relation; it gives the total cost directly.", "Start by substituting the number of days into the relation."]);
 
 /* --- Unit 2 pool-gap fill --- */
+/* Rewritten December 16, 2026 under Jason's no-bolt-on ruling: the earlier
+   form graded the distance from the final temperature to a manufactured
+   target. The final temperature itself is now the graded answer. Level 2
+   stands: the three-change signed chain carries the level on its own, so
+   the removed step was not load-bearing. */
 E("u2-gap-chain-target-cr", 2, ["6.29"], 2, "gen", function(){
   var a=ri(-6,10), b=ri(3,12), c=ri(2,10), e=ri(2,9);
-  var fin=a-b+c-e; var T=pick([-5,0,5]); var g=0;
-  while(fin===T&&g++<20){ e+=2; fin=a-b+c-e; }
-  var ans=Math.abs(fin-T);
-  return numq("The temperature starts at "+a+" degrees. It drops "+b+" degrees, then rises "+c+" degrees, then drops "+e+" degrees. How many degrees is the final temperature from "+T+" degrees? Show your work.", ans, 0,
-    "Work through the changes in order, then find the distance from the target. \\[ \\begin{aligned} \\text{final} &= "+a+" - "+b+" + "+c+" - "+e+" = "+fin+" \\\\ \\text{distance from "+T+"} &= |"+fin+" - "+u2Sg(T)+"| = "+ans+" \\end{aligned} \\] The answer is <b>"+ans+"</b>.",
+  var fin=a-b+c-e;
+  return numq("The temperature starts at "+a+" degrees. It drops "+b+" degrees, then rises "+c+" degrees, then drops "+e+" degrees. What is the final temperature? Show your work.", fin, 0,
+    "Work through the changes in order. \\[ \\begin{aligned} \\text{final} &= "+a+" - "+b+" + "+c+" - "+e+" \\\\ &= "+fin+" \\end{aligned} \\] The answer is <b>"+fin+"</b> degrees.",
     {a:a,b:b,c:c,e:e});
-}, ["Find the final value first; the distance from the target is a second, separate step.", "Start by applying the first change to the starting temperature."]);
+}, ["Apply the changes one at a time, in the order they happen.", "Start by applying the first change to the starting temperature."]);
 
 E("u2-gap-missing-start-cr", 2, ["6.29","6.25"], 2, "gen", function(){
   var a=ri(3,14), b=ri(3,14), e=ri(-8,12), start=e-a+b;
@@ -5779,15 +5909,21 @@ E("u2-gap-missing-start-cr", 2, ["6.29","6.25"], 2, "gen", function(){
     {a:a,b:b,e:e});
 }, ["Work backwards from the final score, undoing each change with its opposite operation.", "Start by undoing the last change: add back the points that were taken away."]);
 
-E("u2-gap-mean-target-cr", 2, ["6.29"], 2, "gen", function(){
+/* Rewritten December 16, 2026 under Jason's no-bolt-on ruling, in the same
+   form as the Math 9 sibling fixed the same day: the earlier form graded
+   the distance from the mean to a manufactured target temperature. The
+   mean itself is now the graded answer. Level 2 to 1 the same day: with
+   the bolt-on step gone, the demand is one taught routine (add four
+   signed values, divide by 4), this bank's Level 1 demand. The level
+   change is flagged for Jason in the sweep report. */
+E("u2-gap-mean-target-cr", 2, ["6.29"], 1, "gen", function(){
   var v1=0,v2=0,v3=0,v4=0,m=0,g=0;
   while(g++<200){ v1=ri(-12,12); v2=ri(-12,12); v3=ri(-12,12); m=ri(-4,6); v4=4*m-(v1+v2+v3); if(v4>=-15&&v4<=15) break; }
-  var dist=ri(2,7), T=m+pick([-1,1])*dist, ans=dist;
   var vals=[v1,v2,v3,v4];
-  return numq("Four daily low temperatures are "+vals.join(", ")+" degrees. Find the mean of the four temperatures, then give how many degrees that mean is from "+T+" degrees. Show your work.", ans, 0,
-    "Add the four values and divide by 4, then compare the mean with the target. \\[ \\begin{aligned} \\text{mean} &= \\frac{"+v1+" + "+u2Sg(v2)+" + "+u2Sg(v3)+" + "+u2Sg(v4)+"}{4} = \\frac{"+(4*m)+"}{4} = "+m+" \\\\ \\text{distance} &= |"+m+" - "+u2Sg(T)+"| = "+ans+" \\end{aligned} \\] The answer is <b>"+ans+"</b>.",
+  return numq("Four daily low temperatures are "+vals.join(", ")+" degrees. Find the mean of the four temperatures. Show your work.", m, 0,
+    "Add the four values and divide by 4. \\[ \\begin{aligned} \\text{mean} &= \\frac{"+v1+" + "+u2Sg(v2)+" + "+u2Sg(v3)+" + "+u2Sg(v4)+"}{4} = \\frac{"+(4*m)+"}{4} = "+m+" \\end{aligned} \\] The answer is <b>"+m+"</b> degrees.",
     {vals:vals,m:m});
-}, ["The mean is only the first step; the question also asks for the distance from a target value.", "Start by adding the four temperatures, watching the signs."]);
+}, ["The mean is the total of the values divided by how many values there are.", "Start by adding the four temperatures, watching the signs."]);
 
 E("u2-gap-round-trip-cr", 2, ["6.26","6.28"], 2, "gen", function(){
   var p1=-ri(2,15), p2=ri(2,18), dist=p2-p1, ans=2*dist;
@@ -5842,13 +5978,33 @@ E("u4-gap-revolutions-cr", 4, ["9.7","9.10"], 2, "gen", function(){
 }, ["One turn of the wheel covers one circumference; find that distance first, then scale it up and convert units.", "Start by using the radius to find the circumference."]);
 
 /* --- Unit 5 pool-gap fill --- */
+/* Conversion, December 16, 2026 (Jason's ruling on the sweep's
+   grouped items; the French census reading governs): subtracting
+   mixed numbers with borrowing is a transformation, and the typed
+   decimal let students convert both numbers to decimals and
+   subtract those instead. The entry now deals selected response
+   asking for the result as a mixed number, with distractors from
+   the named borrowing errors and per-deal exclusion by value (the
+   swap error and the unreduced-whole error coincide when n1 is 1,
+   so the pool carries a fourth named error). CRMARKS 2 stands and
+   the entry is registered bimodal class a in the header, so its
+   written form keeps the same marks. */
 E("u5-gap-sub-mixed-dec-cr", 5, ["6.21","6.19"], 2, "gen", function(){
   var mode=pick(["q","e"]); var d, w1, n1, w2, n2;
   if(mode==="q"){ d=4; w1=ri(4,7); n1=pick([1,2]); w2=ri(1,3); n2=3; }
   else { d=8; w1=ri(4,7); n1=pick([1,2,3,4]); w2=ri(1,3); n2=pick([5,6,7]); }
-  var startN=w1*d+n1, subN=w2*d+n2, ans=(startN-subN)/d;
-  return numq("A tank holds "+u5M(startN,d)+" litres of water. A class uses "+u5M(subN,d)+" litres. How many litres are left in the tank? Give your answer as a decimal. Show your work.", ans, 0.001,
-    "The fraction part being subtracted is larger, so borrow 1 whole from the whole-number part first. \\[ \\begin{aligned} "+u5disp(startN,d)+" - "+u5disp(subN,d)+" &= "+u5disp(startN-subN,d)+" \\\\ &= "+fmt(ans,3)+" \\end{aligned} \\] The answer is <b>"+fmt(ans,3)+"</b>.",
+  var startN=w1*d+n1, subN=w2*d+n2, keyN=startN-subN;
+  var cands=[
+    { N:(w1-w2)*d+(n2-n1), fb:"That subtracts the smaller fraction part from the larger one. The fraction parts cannot be swapped; borrow 1 whole from the whole-number part first." },
+    { N:keyN+d, fb:"That borrows 1 whole into the fraction part but leaves the whole-number part unchanged. Borrowing reduces the whole-number part by 1." },
+    { N:(w1-1-w2)*d+(d-n2), fb:"That borrows 1 whole but drops the fraction part the first number already had. The borrowed whole is added to that fraction part, not used instead of it." },
+    { N:(w1-1-w2)*d+(n1+d+n2), fb:"That adds the fraction parts instead of subtracting them. Borrow first, then subtract the fraction parts." }
+  ];
+  var ds=[], seen={}; seen[keyN]=1;
+  for(var i=0;i<cands.length && ds.length<3;i++){ if(!seen[cands[i].N]){ seen[cands[i].N]=1; ds.push({t:u5M(cands[i].N,d), fb:cands[i].fb}); } }
+  return mcq("A tank holds "+u5M(startN,d)+" litres of water. A class uses "+u5M(subN,d)+" litres. How many litres are left in the tank?",
+    { t:u5M(keyN,d), fb:"Correct. The fraction part being subtracted is larger, so 1 whole is borrowed into the fraction part before subtracting." }, ds,
+    "The fraction part being subtracted is larger, so borrow 1 whole from the whole-number part first. \\[ \\begin{aligned} "+u5disp(startN,d)+" - "+u5disp(subN,d)+" &= "+u5disp(keyN,d)+" \\end{aligned} \\] The answer is <b>"+u5M(keyN,d)+"</b>.",
     {mode:mode,startN:startN,subN:subN,d:d});
 }, ["Compare the fraction parts first; here the subtraction needs borrowing from the whole-number part.", "Start by rewriting the first mixed number with one whole borrowed into its fraction part."]);
 
@@ -5874,12 +6030,20 @@ E("u6-gap-divide-form-cr", 6, ["8.14"], 2, "gen", function(){
     {a:a,k:k,b:b});
 }, ["Undo the operations in reverse order: undo the subtraction before undoing the division.", "Start by adding the constant to both sides."]);
 
+/* Bolt-on fix, December 16, 2026 (Jason's ruling on the sweep's
+   grouped items): the graded answer was left side minus right side,
+   a difference against the equation's own right side. The item now
+   grades the quantity the verification produces, the evaluated left
+   side, and the solution draws the verdict from the comparison.
+   Indicators 8.17 and 8.11 both name verifying by substitution, so
+   both stand; the level stays 2 and the marks stay 3 (substitute,
+   evaluate, conclude). */
 E("u6-gap-check-diff-cr", 6, ["8.17","8.11"], 2, "gen", function(){
   var a=ri(3,8), b=ri(2,15), xt=ri(4,12), c=a*xt+b;
   var delta=pick([2,3,-2,-3]); if(xt+delta<1) delta=-delta;
-  var x0=xt+delta, lhs=a*x0+b, ans=lhs-c;
-  return numq("A student claims that \\(x = "+x0+"\\) solves \\("+a+"x + "+b+" = "+c+"\\). Evaluate the left side at \\(x = "+x0+"\\), then give the value of left side minus right side. Show your work.", ans, 0,
-    "Substitute the claimed value into the left side, then compare it with the right side. \\[ \\begin{aligned} \\text{left side} &= "+a+" \\times "+x0+" + "+b+" = "+lhs+" \\\\ \\text{left} - \\text{right} &= "+lhs+" - "+c+" = "+ans+" \\end{aligned} \\] The answer is <b>"+ans+"</b>.",
+  var x0=xt+delta, lhs=a*x0+b, ans=lhs;
+  return numq("A student claims that \\(x = "+x0+"\\) solves \\("+a+"x + "+b+" = "+c+"\\). Evaluate the left side at \\(x = "+x0+"\\) to check the claim. Show your work.", ans, 0,
+    "Substitute the claimed value into the left side and evaluate. \\[ \\begin{aligned} \\text{left side} &= "+a+" \\times "+x0+" + "+b+" = "+lhs+" \\end{aligned} \\] Since "+lhs+" \\(\\ne\\) "+c+", the two sides are not equal, so the claim does not hold: \\(x = "+x0+"\\) is not a solution. The left side is <b>"+lhs+"</b>.",
     {a:a,b:b,x0:x0});
 }, ["Verification means substituting the claimed value and evaluating, then comparing the two sides.", "Start by replacing x with the claimed value in the left side."]);
 
@@ -6322,6 +6486,17 @@ function pk7lineSteps(values, markIdx, missingIdx) {
    facts), MA5.5.17 (the doubling and halving strategy), MA4.5.19
    beneath (recall to 7 x 7). Supports host indicators 5.1 to 5.4. */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u5-pk-mixed-slices
+// CONTEXT: u2-pk-below-debt
+// CONTEXT: u7-pk-average-money
+// CONTEXT: u4-pk-rect-area-context
+// CONTEXT: u4-pk-dec-mult-whole
+// CONTEXT: u4-pk-dec-mult-near3
+// CONTEXT: u7-pk-list-outfits
 E("u1-pk-fact-recall", 1, ["5.1"], 1, "gen", function () {
   var a = ri(3, 9), b = ri(3, 9), ans = a * b;
   var ds = pk7fill(ans, pk7uniq(ans, [(a - 1) * b, (a + 1) * b, a * (b - 1), a * (b + 1), ans - a, ans + b])).slice(0, 3);
@@ -9908,6 +10083,15 @@ BANK.forEach(function(e){if(ENRICH7.indexOf(e.id)>=0)e.enrich=true;});
    READY7_FOLLOW below (metadata only; what those entries ask is
    unchanged). */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u3-rdy-c3-add
+// CONTEXT: u3-rdy-c3-sub
+// CONTEXT: u3-rdy-c4-mult
+// CONTEXT: u3-rdy-c4-div
+// CONTEXT: u3-rdy-c5-save
 E("u3-rdy-c1-greatest", 3, ["3.3"], 1, "gen", function () {
   var quads = [
     [{ v: 0.45, l: "0.45" }, { v: 2 / 5, l: u5M(2, 5) }, { v: 1 / 2, l: u5M(1, 2) }, { v: 0.35, l: "0.35" }],
@@ -10126,7 +10310,7 @@ window.__BANK_CRMARKS={"u1-carroll-cell":2,"u1-describe-graph":3,"u1-divisibilit
    files (Spec-Bimodal-Questions-2026-11-19.md): entries whose
    multiple-choice questions may be stripped to constructed
    response, class a (online-checkable) or b (print/self-check). */
-window.__BANK_BIMODAL={"u1-carroll-cell":"a","u1-describe-graph":"b","u1-divisibility-why":"b","u1-environment-pattern":"b","u1-evaluate-expression":"a","u1-factor-list":"a","u1-graph-conclusion":"a","u1-graph-relation":"b","u1-identify-parts":"a","u1-match-graph-panel":"a","u1-parts-in-equation":"a","u1-pattern-equation":"b","u1-pattern-expression":"b","u1-pk-div-2digit":"a","u1-pk-div-exact":"a","u1-pk-div-related":"a","u1-pk-div-remainder":"a","u1-pk-div-zeros":"a","u1-pk-fact-division":"a","u1-pk-fact-halving":"a","u1-pk-fact-onemore":"a","u1-pk-fact-recall":"a","u1-pk-fact-skip":"a","u1-pk-fq-between":"a","u1-pk-fq-coord":"a","u1-pk-fq-move":"a","u1-pk-fq-read":"a","u1-pk-fq-which":"a","u1-pk-mult-2by1":"a","u1-pk-mult-2by2":"a","u1-pk-mult-3by1":"a","u1-pk-mult-3by2":"a","u1-pk-mult-zeros":"a","u1-pk-multiples-first":"a","u1-pk-multiples-problem":"a","u1-pk-ooo-basic":"a","u1-pk-ooo-brackets":"a","u1-pk-ooo-chain":"a","u1-pk-ooo-division":"a","u1-pk-ooo-why":"a","u1-pk-pattern-missing":"a","u1-pk-pattern-rule":"a","u1-pk-sort-carroll-read":"a","u1-pk-sort-carroll-total":"a","u1-pk-sort-venn-place":"a","u1-pk-sort-venn-read":"a","u1-pk-tg-bar":"a","u1-pk-tg-compare":"a","u1-pk-tg-line":"a","u1-pk-tg-picto":"a","u1-pk-tg-table":"a","u1-relation-context":"b","u1-table-missing":"a","u1-venn-overlap":"a","u2-add-basic":"a","u2-add-context":"a","u2-add-numberline":"a","u2-error-spot":"a","u2-mixed-chain":"a","u2-opposites-zero":"b","u2-pk-add-regroup":"a","u2-pk-add-three":"a","u2-pk-addsub-large":"a","u2-pk-below-debt":"a","u2-pk-below-line":"a","u2-pk-below-temp":"a","u2-pk-order-below":"a","u2-pk-order-line":"a","u2-pk-order-missing":"a","u2-pk-sub-line":"a","u2-pk-sub-regroup":"a","u2-problem-two-step":"a","u2-sub-basic":"a","u2-sub-numberline":"a","u2-subtract-negative":"a","u3-add-sub-decimals":"a","u3-approx-identify":"b","u3-decimal-to-fraction":"a","u3-div-decimals":"a","u3-frac-to-decimal":"a","u3-frontend-prod-quot":"a","u3-frontend-sum":"a","u3-misplaced":"a","u3-mixed-to-fraction":"a","u3-mult-decimals":"a","u3-numberline-mixed":"a","u3-numberline-place":"a","u3-order-mixed":"a","u3-order-ops-dec":"a","u3-percent-convert":"a","u3-percent-of":"a","u3-pk-dpv-digit-value":"a","u3-pk-dpv-expanded":"a","u3-pk-dpv-place-name":"a","u3-pk-dpv-round-hundredth":"a","u3-pk-dpv-round-tenth":"a","u3-pk-equiv-divide":"a","u3-pk-equiv-missing":"a","u3-pk-equiv-target":"a","u3-pk-est-add":"a","u3-pk-est-difference":"a","u3-pk-est-money":"a","u3-pk-est-product":"a","u3-pk-fad-line":"a","u3-pk-fad-to-decimal":"a","u3-pk-fad-to-fraction":"a","u3-pk-fracrep-bar":"a","u3-pk-fracrep-circle":"a","u3-pk-fracrep-line":"a","u3-pk-fracrep-pick":"a","u3-pk-fracrep-set":"a","u3-pk-pct-decimal":"a","u3-pk-pct-fraction":"a","u3-pk-pct-grid":"a","u3-pk-pct-pick":"a","u3-predict-compare":"b","u3-reasonableness":"b","u3-repeating-predict":"a","u3-repeating-to-fraction":"a","u3-tax-total":"a","u3-tech-multdiv":"a","u3-tech-two-step":"a","u4-area-circle":"a","u4-area-parallelogram":"a","u4-area-triangle":"a","u4-area-triangle-side":"a","u4-central-angles":"a","u4-circ-approx":"a","u4-circle-context":"a","u4-circumference":"a","u4-create-percent":"a","u4-draw-circle":"b","u4-draw-string":"a","u4-estimate-circle-area":"a","u4-estimate-squares":"a","u4-graph-attributes":"a","u4-graph-combine":"a","u4-graph-create":"a","u4-graph-difference":"a","u4-graph-media":"b","u4-graph-quantities":"a","u4-graph-read":"a","u4-media-percent-check":"b","u4-missing-angle":"a","u4-para-from-rect":"b","u4-para-height":"a","u4-pi-check":"b","u4-pi-ratio":"a","u4-pk-angle-full-turn":"a","u4-pk-angle-right-count":"a","u4-pk-circle-centre":"a","u4-pk-circle-diameter":"a","u4-pk-circle-pick":"a","u4-pk-circle-radius":"a","u4-pk-dec-mult-near3":"a","u4-pk-dec-mult-whole":"a","u4-pk-dec-square-decimal":"a","u4-pk-dec-square-whole":"a","u4-pk-perim-missing-polygon":"a","u4-pk-perim-missing-side":"a","u4-pk-perim-pentagon":"a","u4-pk-perim-rect":"a","u4-pk-perim-square":"a","u4-pk-protractor-acute":"a","u4-pk-protractor-five":"a","u4-pk-protractor-left":"a","u4-pk-protractor-obtuse":"a","u4-pk-protractor-supplement":"a","u4-pk-rect-area":"a","u4-pk-rect-area-context":"a","u4-pk-rect-decimals":"a","u4-pk-rect-missing-side":"a","u4-pk-rect-square":"a","u4-pk-rect-square-decimal":"a","u4-pk-ruler-cm":"a","u4-pk-ruler-cm-decimal":"a","u4-pk-ruler-difference":"a","u4-pk-ruler-half":"a","u4-pk-ruler-mm":"a","u4-pk-ruler-unit-choice":"a","u4-radius-diameter":"a","u4-tri-double":"a","u4-triangle-from":"b","u5-add-like":"a","u5-add-mixed":"a","u5-add-model-total":"a","u5-add-unlike":"a","u5-add-write-equation":"a","u5-common-denominator":"a","u5-model-add-figure":"a","u5-model-sub-equation":"a","u5-model-sub-figure":"a","u5-pk-equiv-divide":"a","u5-pk-equiv-target":"a","u5-pk-mixed-from-improper":"a","u5-pk-mixed-slices":"a","u5-pk-mixed-to-improper":"a","u5-pk-mixed-which":"a","u5-simplify-fraction":"a","u5-sub-like":"a","u5-sub-mixed":"a","u5-sub-mixed-borrow":"a","u5-sub-unlike":"a","u5-sub-write-equation":"a","u6-balance-figure":"b","u6-balance-two-moves":"a","u6-equivalent-chain":"b","u6-inspection-trial":"a","u6-model-problem":"b","u6-numberline-equation":"b","u6-one-step-balance":"a","u6-one-step-problem":"a","u6-pk-balance-change":"a","u6-pk-balance-value":"a","u6-pk-subst-brackets":"a","u6-pk-subst-simple":"a","u6-pk-subst-table":"a","u6-preservation-next":"a","u6-solve-other-forms":"a","u6-solve-two-step-plus":"a","u6-steps-sequence":"b","u6-substitute-check":"a","u6-two-step-context":"a","u6-verify-error":"a","u6-verify-one-step":"b","u6-verify-two-step":"b","u6-visual-steps":"b","u7-bar-graph":"a","u7-choose-measure":"a","u7-circle-graph":"a","u7-exp-vs-theor":"a","u7-line-graph":"a","u7-mean-basic":"a","u7-median-mode":"a","u7-outlier-find":"a","u7-outlier-judge":"b","u7-outlier-measure-choice":"b","u7-pk-average-decimals":"a","u7-pk-average-money":"a","u7-pk-average-set":"a","u7-pk-average-small":"a","u7-pk-average-whole":"a","u7-pk-list-count":"a","u7-pk-list-missing":"a","u7-pk-list-outfits":"a","u7-pk-order-below":"a","u7-pk-order-line":"a","u7-pk-prob-bag":"a","u7-pk-prob-die":"a","u7-pk-prob-percent-bag":"a","u7-pk-prob-spinner":"a","u7-pk-prob-words":"a","u7-pk-tg-bar":"a","u7-pk-tg-line":"a","u7-pk-tg-table":"a","u7-prob-basic":"a","u7-range-basic":"a","u7-sample-space":"a","u7-two-events-prob":"a","u8-angle-scene":"a","u8-axes-origin":"a","u8-axis-locate":"b","u8-bisector-env":"b","u8-bisector-reason":"a","u8-bisector-scene":"a","u8-complete-shape":"a","u8-construct-verify":"b","u8-distance-two":"a","u8-draw-reason":"b","u8-grid-scale":"a","u8-image-vertices":"b","u8-move-describe":"a","u8-move-net":"a","u8-parallel-env-judge":"b","u8-parallel-perp-id":"a","u8-perp-env-judge":"b","u8-pk-angle-benchmark":"a","u8-pk-angle-classify":"a","u8-pk-angle-complementary":"a","u8-pk-angle-supplementary":"a","u8-pk-axes-name":"a","u8-pk-axes-on-axis":"a","u8-pk-axes-origin-point":"a","u8-pk-fq-coord":"a","u8-pk-fq-move":"a","u8-pk-fq-read":"a","u8-pk-fq-which":"a","u8-pk-protractor-acute":"a","u8-pk-protractor-five":"a","u8-pk-protractor-obtuse":"a","u8-pk-trans-describe":"a","u8-pk-trans-identify-flip":"a","u8-pk-trans-identify-slide":"a","u8-pk-trans-identify-turn":"a","u8-plot-point":"a","u8-read-point":"a","u8-reflect-point":"a","u8-relate-chain":"a","u8-route-locate":"a","u8-shape-vertices":"a","u8-transform-describe":"a","u8-transform-image":"a"};
+window.__BANK_BIMODAL={"u1-carroll-cell":"a","u1-describe-graph":"b","u1-divisibility-why":"b","u1-environment-pattern":"b","u1-evaluate-expression":"a","u1-factor-list":"a","u1-graph-conclusion":"a","u1-graph-relation":"b","u1-identify-parts":"a","u1-match-graph-panel":"a","u1-parts-in-equation":"a","u1-pattern-equation":"b","u1-pattern-expression":"b","u1-pk-div-2digit":"a","u1-pk-div-exact":"a","u1-pk-div-related":"a","u1-pk-div-remainder":"a","u1-pk-div-zeros":"a","u1-pk-fact-division":"a","u1-pk-fact-halving":"a","u1-pk-fact-onemore":"a","u1-pk-fact-recall":"a","u1-pk-fact-skip":"a","u1-pk-fq-between":"a","u1-pk-fq-coord":"a","u1-pk-fq-move":"a","u1-pk-fq-read":"a","u1-pk-fq-which":"a","u1-pk-mult-2by1":"a","u1-pk-mult-2by2":"a","u1-pk-mult-3by1":"a","u1-pk-mult-3by2":"a","u1-pk-mult-zeros":"a","u1-pk-multiples-first":"a","u1-pk-multiples-problem":"a","u1-pk-ooo-basic":"a","u1-pk-ooo-brackets":"a","u1-pk-ooo-chain":"a","u1-pk-ooo-division":"a","u1-pk-ooo-why":"a","u1-pk-pattern-missing":"a","u1-pk-pattern-rule":"a","u1-pk-sort-carroll-read":"a","u1-pk-sort-carroll-total":"a","u1-pk-sort-venn-place":"a","u1-pk-sort-venn-read":"a","u1-pk-tg-bar":"a","u1-pk-tg-compare":"a","u1-pk-tg-line":"a","u1-pk-tg-picto":"a","u1-pk-tg-table":"a","u1-relation-context":"b","u1-table-missing":"a","u1-venn-overlap":"a","u2-add-basic":"a","u2-add-context":"a","u2-add-numberline":"a","u2-error-spot":"a","u2-mixed-chain":"a","u2-opposites-zero":"b","u2-pk-add-regroup":"a","u2-pk-add-three":"a","u2-pk-addsub-large":"a","u2-pk-below-debt":"a","u2-pk-below-line":"a","u2-pk-below-temp":"a","u2-pk-order-below":"a","u2-pk-order-line":"a","u2-pk-order-missing":"a","u2-pk-sub-line":"a","u2-pk-sub-regroup":"a","u2-problem-two-step":"a","u2-sub-basic":"a","u2-sub-numberline":"a","u2-subtract-negative":"a","u3-add-sub-decimals":"a","u3-approx-identify":"b","u3-decimal-to-fraction":"a","u3-div-decimals":"a","u3-frac-to-decimal":"a","u3-frontend-prod-quot":"a","u3-frontend-sum":"a","u3-misplaced":"a","u3-mixed-to-fraction":"a","u3-mult-decimals":"a","u3-numberline-mixed":"a","u3-numberline-place":"a","u3-order-mixed":"a","u3-order-ops-dec":"a","u3-percent-convert":"a","u3-percent-of":"a","u3-pk-dpv-digit-value":"a","u3-pk-dpv-expanded":"a","u3-pk-dpv-place-name":"a","u3-pk-dpv-round-hundredth":"a","u3-pk-dpv-round-tenth":"a","u3-pk-equiv-divide":"a","u3-pk-equiv-missing":"a","u3-pk-equiv-target":"a","u3-pk-est-add":"a","u3-pk-est-difference":"a","u3-pk-est-money":"a","u3-pk-est-product":"a","u3-pk-fad-line":"a","u3-pk-fad-to-decimal":"a","u3-pk-fad-to-fraction":"a","u3-pk-fracrep-bar":"a","u3-pk-fracrep-circle":"a","u3-pk-fracrep-line":"a","u3-pk-fracrep-pick":"a","u3-pk-fracrep-set":"a","u3-pk-pct-decimal":"a","u3-pk-pct-fraction":"a","u3-pk-pct-grid":"a","u3-pk-pct-pick":"a","u3-predict-compare":"b","u3-reasonableness":"b","u3-repeating-predict":"a","u3-repeating-to-fraction":"a","u3-tax-total":"a","u3-tech-multdiv":"a","u3-tech-two-step":"a","u4-area-circle":"a","u4-area-parallelogram":"a","u4-area-triangle":"a","u4-area-triangle-side":"a","u4-central-angles":"a","u4-circ-approx":"a","u4-circle-context":"a","u4-circumference":"a","u4-create-percent":"a","u4-draw-circle":"b","u4-draw-string":"a","u4-estimate-circle-area":"a","u4-estimate-squares":"a","u4-graph-attributes":"a","u4-graph-combine":"a","u4-graph-create":"a","u4-graph-difference":"a","u4-graph-media":"b","u4-graph-quantities":"a","u4-graph-read":"a","u4-media-percent-check":"b","u4-missing-angle":"a","u4-para-from-rect":"b","u4-para-height":"a","u4-pi-check":"b","u4-pi-ratio":"a","u4-pk-angle-full-turn":"a","u4-pk-angle-right-count":"a","u4-pk-circle-centre":"a","u4-pk-circle-diameter":"a","u4-pk-circle-pick":"a","u4-pk-circle-radius":"a","u4-pk-dec-mult-near3":"a","u4-pk-dec-mult-whole":"a","u4-pk-dec-square-decimal":"a","u4-pk-dec-square-whole":"a","u4-pk-perim-missing-polygon":"a","u4-pk-perim-missing-side":"a","u4-pk-perim-pentagon":"a","u4-pk-perim-rect":"a","u4-pk-perim-square":"a","u4-pk-protractor-acute":"a","u4-pk-protractor-five":"a","u4-pk-protractor-left":"a","u4-pk-protractor-obtuse":"a","u4-pk-protractor-supplement":"a","u4-pk-rect-area":"a","u4-pk-rect-area-context":"a","u4-pk-rect-decimals":"a","u4-pk-rect-missing-side":"a","u4-pk-rect-square":"a","u4-pk-rect-square-decimal":"a","u4-pk-ruler-cm":"a","u4-pk-ruler-cm-decimal":"a","u4-pk-ruler-difference":"a","u4-pk-ruler-half":"a","u4-pk-ruler-mm":"a","u4-pk-ruler-unit-choice":"a","u4-radius-diameter":"a","u4-tri-double":"a","u4-triangle-from":"b","u5-add-like":"a","u5-add-mixed":"a","u5-add-model-total":"a","u5-add-unlike":"a","u5-add-write-equation":"a","u5-common-denominator":"a","u5-gap-sub-mixed-dec-cr":"a","u5-model-add-figure":"a","u5-model-sub-equation":"a","u5-model-sub-figure":"a","u5-pk-equiv-divide":"a","u5-pk-equiv-target":"a","u5-pk-mixed-from-improper":"a","u5-pk-mixed-slices":"a","u5-pk-mixed-to-improper":"a","u5-pk-mixed-which":"a","u5-simplify-fraction":"a","u5-sub-like":"a","u5-sub-mixed":"a","u5-sub-mixed-borrow":"a","u5-sub-unlike":"a","u5-sub-write-equation":"a","u6-balance-figure":"b","u6-balance-two-moves":"a","u6-equivalent-chain":"b","u6-inspection-trial":"a","u6-model-problem":"b","u6-numberline-equation":"b","u6-one-step-balance":"a","u6-one-step-problem":"a","u6-pk-balance-change":"a","u6-pk-balance-value":"a","u6-pk-subst-brackets":"a","u6-pk-subst-simple":"a","u6-pk-subst-table":"a","u6-preservation-next":"a","u6-solve-other-forms":"a","u6-solve-two-step-plus":"a","u6-steps-sequence":"b","u6-substitute-check":"a","u6-two-step-context":"a","u6-verify-error":"a","u6-verify-one-step":"b","u6-verify-two-step":"b","u6-visual-steps":"b","u7-bar-graph":"a","u7-choose-measure":"a","u7-circle-graph":"a","u7-exp-vs-theor":"a","u7-line-graph":"a","u7-mean-basic":"a","u7-median-mode":"a","u7-outlier-find":"a","u7-outlier-judge":"b","u7-outlier-measure-choice":"b","u7-pk-average-decimals":"a","u7-pk-average-money":"a","u7-pk-average-set":"a","u7-pk-average-small":"a","u7-pk-average-whole":"a","u7-pk-list-count":"a","u7-pk-list-missing":"a","u7-pk-list-outfits":"a","u7-pk-order-below":"a","u7-pk-order-line":"a","u7-pk-prob-bag":"a","u7-pk-prob-die":"a","u7-pk-prob-percent-bag":"a","u7-pk-prob-spinner":"a","u7-pk-prob-words":"a","u7-pk-tg-bar":"a","u7-pk-tg-line":"a","u7-pk-tg-table":"a","u7-prob-basic":"a","u7-range-basic":"a","u7-sample-space":"a","u7-two-events-prob":"a","u8-angle-scene":"a","u8-axes-origin":"a","u8-axis-locate":"b","u8-bisector-env":"b","u8-bisector-reason":"a","u8-bisector-scene":"a","u8-complete-shape":"a","u8-construct-verify":"b","u8-distance-two":"a","u8-draw-reason":"b","u8-grid-scale":"a","u8-image-vertices":"b","u8-move-describe":"a","u8-move-net":"a","u8-parallel-env-judge":"b","u8-parallel-perp-id":"a","u8-perp-env-judge":"b","u8-pk-angle-benchmark":"a","u8-pk-angle-classify":"a","u8-pk-angle-complementary":"a","u8-pk-angle-supplementary":"a","u8-pk-axes-name":"a","u8-pk-axes-on-axis":"a","u8-pk-axes-origin-point":"a","u8-pk-fq-coord":"a","u8-pk-fq-move":"a","u8-pk-fq-read":"a","u8-pk-fq-which":"a","u8-pk-protractor-acute":"a","u8-pk-protractor-five":"a","u8-pk-protractor-obtuse":"a","u8-pk-trans-describe":"a","u8-pk-trans-identify-flip":"a","u8-pk-trans-identify-slide":"a","u8-pk-trans-identify-turn":"a","u8-plot-point":"a","u8-read-point":"a","u8-reflect-point":"a","u8-relate-chain":"a","u8-route-locate":"a","u8-shape-vertices":"a","u8-transform-describe":"a","u8-transform-image":"a"};
 /* ============ Level basis labels (generated) ============ */
 /* Built by assemble-bank.py from the LEVELBASIS comments at each
    audited entry (November 25, 2026): the criterion that decided
@@ -10134,3 +10318,10 @@ window.__BANK_BIMODAL={"u1-carroll-cell":"a","u1-describe-graph":"b","u1-divisib
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
 window.__BANK_LEVELBASIS={"u1-environment-pattern":"express a pattern as an + b and evaluate it (7.4)","u1-far-term-cr":"determine a far term from a pattern relation (7.1, 7.7)","u1-graph-conclusion":"extend a graphed pattern to a given x value (7.11, 7.10)","u1-pattern-equation":"write the equation for a pattern relation and a given total (7.2)","u1-solve-812-cr":"model and solve a two-step equation from a linear relation (8.12, 7.2)","u2-error-spot":"add or subtract two integers (6.25, 6.27)","u2-missing-addend-cr":"find a missing addend using the opposite (6.25, 6.24)","u2-problem-cr":"solve a problem as a chain of integer additions and subtractions (6.29)","u3-approx-identify":"identify the statement where a decimal is an approximation of a fraction's exact value (3.14)","u3-cr-order-ops":"evaluate a decimal expression using order of operations (6.10)","u3-cr-percent":"apply a discount and then tax in sequence (6.11, 6.12)","u3-mixed-to-fraction":"express a decimal greater than 1 as a fraction in lowest terms (3.12)","u3-order-ops-dec":"evaluate a decimal expression using order of operations (6.10)","u3-predict-compare":"predict a repeating decimal from the elevenths pattern, then compare it with a given decimal (3.8)","u3-repeating-to-fraction":"convert a repeating decimal to a fraction in lowest terms (3.13)","u3-tax-total":"calculate a total cost with tax added (6.12)","u3-tech-multdiv":"multiply or divide decimals using technology (6.9)","u3-tech-two-step":"solve a two-step problem with a three-digit multiplication and a one-digit division using technology (6.9)","u4-area-triangle-side":"apply the triangle area formula choosing the perpendicular height over a labelled slanted side (9.5)","u4-circle-context":"apply circumference in a two-step context (9.10)","u4-cr-area-circle":"determine the area of a circle from its radius or diameter (9.9, 9.3)","u4-cr-composite":"determine the area of a composite shape (9.3, 9.10)","u4-create-percent":"calculate the percent for a sector from survey counts when creating a circle graph (11.3)","u4-draw-string":"relate the radius set by a string or a compass opening to the diameter of the circle drawn (9.12)","u4-estimate-squares":"estimate the area of a circle by averaging the areas of the squares drawn inside and outside it (9.6)","u4-graph-combine":"interpret a circle graph by combining the percents of two sectors (11.4)","u4-graph-create":"calculate a circle graph sector angle from survey data (11.3, 9.13)","u4-graph-difference":"translate two sectors' percents into quantities and compare the quantities (11.5, 11.4)","u4-media-percent-check":"judge circle graphs in media against the 100 percent total and the meaning of a percent share (11.1)","u4-missing-angle":"find the central angle of the sector whose percent is missing from a circle graph (11.2, 9.13)","u4-para-height":"solve for a missing dimension of a parallelogram from its area and the other dimension (9.2)","u4-pi-check":"test measured diameters and circumferences against the constant ratio C/d (9.8)","u4-tri-double":"build the area of a parallelogram from two identical triangles (9.4)","u5-add-write-equation":"record the addition modelled by two shaded strips as an equation, reading each strip's fraction and combining like-denominator parts (6.13, 6.14)","u5-mixed-multistep":"solve a two-step problem with mixed numbers (6.23, 6.21)","u5-reasonable":"add or subtract fractions with unlike denominators (6.23, 6.22)","u5-sub-mixed-borrow":"subtract mixed numbers with regrouping (6.21, 6.20)","u5-three-fractions":"add or subtract three fractions using a common denominator (6.23, 6.17, 6.22)","u6-balance-two-moves":"interpret a balance diagram through two preservation-of-equality moves and record the steps symbolically (8.1)","u6-equivalent-chain":"apply two preservation-of-equality operations in order to write an equivalent form of an equation (8.3)","u6-model-solve-cr":"model and solve a problem with a two-step linear equation (8.12, 8.15)","u6-numberline-equation":"read both the equation and its solution from a number line representation of the solving step (8.8)","u6-solve-challenge-cr":"solve a two-step equation using preservation of equality (8.2, 8.14)","u6-steps-sequence":"read the complete sequence of balance steps that solves a two-step equation from its diagram (8.13)","u6-two-step-context":"solve a two-step equation problem in context (8.15, 8.12)","u6-verify-error":"solve a two-step linear equation (8.16, 8.10)","u7-central-problem-cr":"solve mean problems, including a missing value and combined groups (11.9, 11.11)","u7-expected-count-cr":"predict an expected count from theoretical probability (12.6, 12.7)","u7-outlier-judge":"decide how an outlier affects a data report (11.10, 11.12, 11.13)","u7-zero-one":"identify events with probability 0 or 1, and independent events (12.2, 12.3)","u8-angle-scene":"identify an angle bisector in an environment scene by the two equal angles it makes (10.5)","u8-axis-locate":"identify a point's axis together with its distance and direction from the origin (10.6)","u8-bisector-cr":"apply bisector properties to find a length or angle (10.15, 10.16)","u8-bisector-scene":"identify a perpendicular bisector in an environment scene by its midpoint and right angle (10.4)","u8-construct-verify":"verify a construction or explain why it works (10.13, 10.14, 10.15)","u8-design-shape":"complete or identify a shape or symmetric design on the grid (10.17, 10.18)","u8-distance-two":"add a horizontal and a vertical leg, or compute and compare the distances of several point pairs (10.19)","u8-image-vertices":"track all three vertices of a triangle through two successive transformations (10.11)","u8-move-net":"reverse a move between two points, or compose two moves into the single direct move (10.10)","u8-parallel-env-judge":"judge a parallel claim about an environment example against the same-distance definition (10.2)","u8-perp-env-judge":"judge a perpendicular claim about an environment example against the exact 90 degree definition (10.3)","u8-relate-chain":"chain two direction relationships through a shared segment to relate the remaining pair (10.1)","u8-route-locate":"track a sequence of horizontal and vertical moves from the origin to the finishing point (10.7)","u8-transform-cr":"apply a sequence of two transformations to a point (10.20, 10.12)","u8-transform-image":"apply one named transformation to a vertex on the grid (10.11, 10.12)"};
+/* ============ Contextual story entries (generated) ============ */
+/* Built by assemble-bank.py from the CONTEXT manifests in the unit
+   files (December 16, 2026, Jason's set-composition ruling):
+   entries whose generator deals a story or word-problem stem.
+   The composer deals each of these at most once per set; when
+   they run out the set deals short rather than repeating one. */
+window.__BANK_CONTEXT={"u1-describe-graph":1,"u1-environment-pattern":1,"u1-gap-budget-compare-cr":1,"u1-gap-solve-count-cr":1,"u1-relation-context":1,"u1-solve-812-cr":1,"u1-table-value-cr":1,"u1-variable-meaning":1,"u2-add-context":1,"u2-gap-chain-target-cr":1,"u2-gap-mean-target-cr":1,"u2-gap-missing-start-cr":1,"u2-gap-round-trip-cr":1,"u2-opposites-zero":1,"u2-pk-below-debt":1,"u2-problem-cr":1,"u2-problem-two-step":1,"u3-add-sub-decimals":1,"u3-cr-add-sub":1,"u3-cr-div":1,"u3-cr-mult":1,"u3-cr-percent":1,"u3-div-decimals":1,"u3-gap-discount-total-cr":1,"u3-mixed-to-fraction":1,"u3-mult-decimals":1,"u3-percent-of":1,"u3-rdy-c3-add":1,"u3-rdy-c3-sub":1,"u3-rdy-c4-div":1,"u3-rdy-c4-mult":1,"u3-rdy-c5-save":1,"u3-tax-total":1,"u3-tech-multdiv":1,"u3-tech-two-step":1,"u4-circle-context":1,"u4-cr-area-circle":1,"u4-cr-area-mix":1,"u4-cr-circumference":1,"u4-cr-composite":1,"u4-cr-graph-quantity":1,"u4-create-percent":1,"u4-gap-area-diameter-cr":1,"u4-gap-rect-minus-circle-cr":1,"u4-gap-revolutions-cr":1,"u4-graph-create":1,"u4-pi-check":1,"u4-pk-dec-mult-near3":1,"u4-pk-dec-mult-whole":1,"u4-pk-rect-area-context":1,"u5-add-like":1,"u5-add-mixed":1,"u5-add-model-total":1,"u5-add-unlike":1,"u5-gap-sub-mixed-dec-cr":1,"u5-mixed-multistep":1,"u5-pk-mixed-slices":1,"u5-problem-add":1,"u5-problem-sub-mixed":1,"u5-simplify-solution":1,"u5-sub-like":1,"u5-sub-mixed":1,"u5-sub-mixed-borrow":1,"u5-sub-unlike":1,"u5-three-fractions":1,"u6-gap-two-step-cr":1,"u6-model-problem":1,"u6-model-solve-cr":1,"u6-one-step-problem":1,"u6-one-step-problem-cr":1,"u6-preservation-problem-cr":1,"u6-problem-two-step-cr":1,"u6-solve-two-step-plus":1,"u6-two-step-context":1,"u7-central-problem-cr":1,"u7-expected-count-cr":1,"u7-gap-joint-pct-cr":1,"u7-mean-basic":1,"u7-outlier-judge":1,"u7-outlier-measure-choice":1,"u7-pk-average-money":1,"u7-pk-list-outfits":1,"u7-range-basic":1,"u7-two-event-pct-cr":1,"u7-two-events-prob":1,"u8-angle-scene":1,"u8-bisector-cr":1,"u8-bisector-reason":1,"u8-bisector-scene":1,"u8-parallel-env-judge":1,"u8-perp-env-judge":1};
