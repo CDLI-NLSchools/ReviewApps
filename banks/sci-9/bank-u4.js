@@ -192,6 +192,23 @@ function s9u4TableSVG() {
   return s + "</svg>";
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s9-u4-trend-reading
+// CONTEXT: s9-u4-cr-methods
+// CONTEXT: s9-u4-cr-reproduction-choice
+// CONTEXT: s9-u4-cr-trends
+// CONTEXT: s9-u4-cr-communicate
+// CONTEXT: s9-u4-mutagen-scenario
+// CONTEXT: s9-u4-reproduction-tradeoff
+// CONTEXT: s9-u4-cr-mutagen-explain
+// CONTEXT: s9-u4-cr-genetic-info
+// CONTEXT: s9-u4-cr-cuttings
+// CONTEXT: s9-u4-cr-nucleus-info
+// CONTEXT: s9-u4-cr-reproduction-compare
+// CONTEXT: s9-u4-reproduction-balance
 E("s9-u4-nucleus-role", 4, ["SC9.10.1"], 1, "var", varset([
   function () { return mcq("What is the main role of the nucleus in a cell?", "It contains the genetic information and controls the processes of the cell", ["It stores water and dissolved food for the cell in a large sap-filled space", "It makes food for the cell by photosynthesis in the light of the sun", "It holds the whole cell in a fixed, rigid shape at all times in the body"], "The nucleus contains the genetic information of the cell. From that information it directs the processes of the cell, including growth and cell division.", {}); }
 ]), ["Think about what is stored inside the nucleus.", "It directs, not digests or feeds."]);

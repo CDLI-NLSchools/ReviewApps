@@ -205,6 +205,24 @@ function s9u2Fig_flame() {
 
 /* ---------- SC9.4.1 ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s9-u2-property-cases
+// CONTEXT: s9-u2-cr-properties
+// CONTEXT: s9-u2-cr-changes
+// CONTEXT: s9-u2-cr-gold-foil
+// CONTEXT: s9-u2-need-drives
+// CONTEXT: s9-u2-tech-analysis
+// CONTEXT: s9-u2-cr-materials-decision
+// CONTEXT: s9-u2-cr-data-display
+// CONTEXT: s9-u2-conclusion-match
+// CONTEXT: s9-u2-cr-conclusion
+// CONTEXT: s9-u2-cr-classify-change
+// CONTEXT: s9-u2-change-evidence
+// CONTEXT: s9-u2-foil-scenario
+// CONTEXT: s9-u2-cr-change-evidence
 E("s9-u2-property-sort", 2, ["SC9.4.1"], 1, "var", varset([
   function () {
     return mcq("Which list contains only physical properties of a substance?",

@@ -205,6 +205,35 @@ function s9u1StarTableSVG() {
 }
 
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s9-u1-wander
+// CONTEXT: s9-u1-cr-apparent
+// CONTEXT: s9-u1-small-bodies
+// CONTEXT: s9-u1-comet-period
+// CONTEXT: s9-u1-comms-effect
+// CONTEXT: s9-u1-expansion-evidence
+// CONTEXT: s9-u1-endeavour-link
+// CONTEXT: s9-u1-cr-evidence
+// CONTEXT: s9-u1-stakeholder
+// CONTEXT: s9-u1-cr-space-decision
+// CONTEXT: s9-u1-cr-method
+// CONTEXT: s9-u1-instrument-use
+// CONTEXT: s9-u1-cr-data
+// CONTEXT: s9-u1-prototype
+// CONTEXT: s9-u1-design-judge
+// CONTEXT: s9-u1-materials-gen
+// CONTEXT: s9-u1-act-on-idea
+// CONTEXT: s9-u1-cr-design-mission
+// CONTEXT: s9-u1-process-eval
+// CONTEXT: s9-u1-cr-process
+// CONTEXT: s9-u1-cr-model-evidence
+// CONTEXT: s9-u1-cr-nebular
+// CONTEXT: s9-u1-cr-expansion-evidence
+// CONTEXT: s9-u1-solar-formation
+// CONTEXT: s9-u1-universe-origin
 E("s9-u1-constellation-figure", 1, ["SC9.1.1"], 1, "var", varset([
   function () {
     var q = mcq("The diagram shows a familiar star pattern: seven bright stars forming a ladle shape, with a handle curving away from a bowl. Which statement about this pattern is correct?",
@@ -1449,6 +1478,24 @@ function s9u2Fig_flame() {
 
 /* ---------- SC9.4.1 ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s9-u2-property-cases
+// CONTEXT: s9-u2-cr-properties
+// CONTEXT: s9-u2-cr-changes
+// CONTEXT: s9-u2-cr-gold-foil
+// CONTEXT: s9-u2-need-drives
+// CONTEXT: s9-u2-tech-analysis
+// CONTEXT: s9-u2-cr-materials-decision
+// CONTEXT: s9-u2-cr-data-display
+// CONTEXT: s9-u2-conclusion-match
+// CONTEXT: s9-u2-cr-conclusion
+// CONTEXT: s9-u2-cr-classify-change
+// CONTEXT: s9-u2-change-evidence
+// CONTEXT: s9-u2-foil-scenario
+// CONTEXT: s9-u2-cr-change-evidence
 E("s9-u2-property-sort", 2, ["SC9.4.1"], 1, "var", varset([
   function () {
     return mcq("Which list contains only physical properties of a substance?",
@@ -3050,6 +3097,27 @@ function s9u3CellsSVG() {
 }
 
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s9-u3-cr-charge-explain
+// CONTEXT: s9-u3-cr-series-parallel-data
+// CONTEXT: s9-u3-cr-bulb-removed
+// CONTEXT: s9-u3-cr-efficiency-compare
+// CONTEXT: s9-u3-cells-lighthouse
+// CONTEXT: s9-u3-cr-safety-design
+// CONTEXT: s9-u3-bill-compare
+// CONTEXT: s9-u3-cr-conservation-plan
+// CONTEXT: s9-u3-approaches
+// CONTEXT: s9-u3-cr-energy-decision
+// CONTEXT: s9-u3-source-region
+// CONTEXT: s9-u3-constraint-case
+// CONTEXT: s9-u3-cr-discrepancy
+// CONTEXT: s9-u3-cr-applications
+// CONTEXT: s9-u3-env-apply
+// CONTEXT: s9-u3-cr-charge-properties
+// CONTEXT: s9-u3-static-current
 E("s9-u3-static-def", 3, ["SC9.7.1"], 1, "var", varset([
   function () {
     return mcq("What is static electricity?",
@@ -4589,6 +4657,23 @@ function s9u4TableSVG() {
   return s + "</svg>";
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s9-u4-trend-reading
+// CONTEXT: s9-u4-cr-methods
+// CONTEXT: s9-u4-cr-reproduction-choice
+// CONTEXT: s9-u4-cr-trends
+// CONTEXT: s9-u4-cr-communicate
+// CONTEXT: s9-u4-mutagen-scenario
+// CONTEXT: s9-u4-reproduction-tradeoff
+// CONTEXT: s9-u4-cr-mutagen-explain
+// CONTEXT: s9-u4-cr-genetic-info
+// CONTEXT: s9-u4-cr-cuttings
+// CONTEXT: s9-u4-cr-nucleus-info
+// CONTEXT: s9-u4-cr-reproduction-compare
+// CONTEXT: s9-u4-reproduction-balance
 E("s9-u4-nucleus-role", 4, ["SC9.10.1"], 1, "var", varset([
   function () { return mcq("What is the main role of the nucleus in a cell?", "It contains the genetic information and controls the processes of the cell", ["It stores water and dissolved food for the cell in a large sap-filled space", "It makes food for the cell by photosynthesis in the light of the sun", "It holds the whole cell in a fixed, rigid shape at all times in the body"], "The nucleus contains the genetic information of the cell. From that information it directs the processes of the cell, including growth and cell division.", {}); }
 ]), ["Think about what is stored inside the nucleus.", "It directs, not digests or feeds."]);
@@ -5255,3 +5340,10 @@ window.__BANK_BIMODAL={"s9-u1-act-on-idea":"b","s9-u1-alternatives":"b","s9-u1-a
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
 window.__BANK_LEVELBASIS={"s9-u1-comet-period":"apply the taught periodicity categories to two given return intervals (SC9.1.3)","s9-u1-comms-effect":"recognize the taught account of solar activity effects on Earth systems (SC9.1.4)","s9-u1-cr-design-mission":"generate and select between alternative designs under stated constraints, then plan (SC9.3.7)","s9-u1-cr-expansion-evidence":"run the taught redshift and expansion account in cued parts (SC9.1.5, SC9.1.7)","s9-u1-cr-model-evidence":"produce the canonical evidence explanations for the two models (SC9.1.1, SC9.1.2)","s9-u1-cr-nebular":"produce the canonical Nebular against Collision explanations for an observation (SC9.1.6)","s9-u1-cr-space-decision":"weigh benefits, risks and cost into a defended funding decision (SC9.2.8)","s9-u1-design-judge":"apply a stated mission priority to two designs' test records (SC9.3.4)","s9-u1-distance-chart-figure":"recognize the taught unit fits the scale account against a stated conclusion (SC9.2.6)","s9-u1-expansion-evidence":"recognize the taught critique of the balloon expansion model (SC9.1.5)","s9-u1-models-judgement":"recognize the taught evidence criterion for judging the two models (SC9.1.2)","s9-u1-moon-motion":"fit the month's observations to the taught Moon revolution and Earth rotation account (SC9.1.1)","s9-u1-planet-data-gen":"read off a sort order and a largest value from printed table values (SC9.3.3)","s9-u1-propulsion-science":"recognize the guide's disciplines-combining account of rocket propulsion (SC9.2.2)","s9-u1-quasar":"recognize the taught quasar signature in a stated table entry (SC9.1.7)","s9-u1-small-bodies":"apply the taught location definitions to identify a meteor and an asteroid (SC9.1.3)","s9-u1-star-life":"apply the taught mass to life and fate mapping to two stars (SC9.1.7)","s9-u1-theories-change":"recognize the taught principle that theories change against evidence (SC9.1.6)","s9-u2-atom-figure":"locate the nucleus in the standard atom diagram from the mass cue (SC9.4.2)","s9-u2-cr-atom-model":"construct the taught Bohr-Rutherford model of a sodium atom (SC9.4.2)","s9-u2-cr-change-evidence":"apply the taught new substance test to three described events (SC9.4.6, SC9.4.7)","s9-u2-cr-commercial-material":"apply the taught need, chemistry and risk pattern to a chosen commercial material (SC9.5.8)","s9-u2-cr-gold-foil":"produce the canonical gold foil prediction, observation and conclusion account (SC9.5.4)","s9-u2-cr-materials-decision":"weigh two container options on environmental and social criteria into a defended recommendation (SC9.5.11)","s9-u2-cr-trends":"state the taught valence and reactivity relationship and apply it to potassium (SC9.6.7)","s9-u2-earlier-ideas":"recognize the taught evidence contrast between Greek and modern views of matter (SC9.5.1)","s9-u2-energy-level-def":"reproduce the valence energy level definition (SC9.4.5)","s9-u2-family-props":"classify an element into its family from its signature properties (SC9.4.4)","s9-u2-function-basis":"identify the atomic property basis of a device's functioning (SC9.5.10)","s9-u2-gaps":"recognize the taught prediction account of Mendeleev's gaps (SC9.5.7)","s9-u2-model-change-why":"recognize the taught evidence account of why atomic models changed (SC9.5.3)","s9-u2-new-substance":"reproduce the new substance criterion for a chemical change (SC9.4.7)","s9-u2-plastics-need":"recognize the taught need meeting chemistry account of plastics (SC9.5.9)","s9-u2-plastics-tradeoff":"recognize the taught balanced trade-off judgement on plastics (SC9.5.11)","s9-u2-recognize-names":"recall membership of the guide's recognition set of names and formulas (SC9.4.6)","s9-u2-same-family-why":"recognize the taught valence explanation of family behaviour (SC9.4.5)","s9-u3-applications":"recognize the taught home wiring application of the parallel finding (SC9.9.13)","s9-u3-approaches":"recognize the taught multiple approaches point in a described situation (SC9.8.10)","s9-u3-careers-range":"recognize the strand's taught range of electricity careers (SC9.8.2)","s9-u3-charge-interactions":"apply the three taught laws of charge to three described pairs (SC9.7.2)","s9-u3-constraint-case":"classify a described project's constraints against the taught list (SC9.8.14)","s9-u3-constraint-evaluate":"recognize the guide's constraint account against an adoption claim (SC9.8.14)","s9-u3-coulomb":"one cued multiplication from the given coulomb conversion (SC9.7.4)","s9-u3-cr-bulb-removed":"identify series and parallel strings from their removal behaviour and explain both (SC9.7.5)","s9-u3-cr-design-circuit":"assemble the taught investigation frame for the series against parallel comparison (SC9.9.8)","s9-u3-cr-discrepancy":"produce the taught circuit and measurement explanations for a discrepancy, with checks (SC9.9.6)","s9-u3-cr-efficiency-compare":"run the taught efficiency calculation for two lamps and account for the rest (SC9.7.8)","s9-u3-cr-efficiency-evaluate":"calculate two efficiencies and let the comparison carry the choice (SC9.8.7)","s9-u3-cr-energy-path":"reproduce the taught hydroelectric energy chain stage by stage (SC9.7.9)","s9-u3-cr-graph-interpret":"run the taught voltage current graph routine and extend its ratio (SC9.9.7)","s9-u3-cr-series-current":"produce the taught series current and voltage as energy accounts (SC9.7.4)","s9-u3-cr-static-current":"produce the canonical static against current contrast for a stated claim (SC9.7.3)","s9-u3-criteria-apply":"recognize the taught criterion based analysis principle (SC9.8.11)","s9-u3-discrepancy-cause":"recognize the taught investigate the outlier practice (SC9.9.6)","s9-u3-electroscope-detect":"recognize the taught electroscope account and its sign caution (SC9.7.1)","s9-u3-energuide":"run the taught Energuide difference and costing routine (SC9.7.7)","s9-u3-error-meters-change":"recognize the guide's meter resistance caution as a source of error (SC9.9.5)","s9-u3-gen-ohm-voltage":"select and apply Ohm's law once for a single resistor (SC9.9.3)","s9-u3-parallel-voltage-rule":"apply the taught parallel voltage rule where currents differ (SC9.7.5)","s9-u4-allderdice":"recognize the taught shared ancestry account of isolated populations (SC9.11.3)","s9-u4-condition-examples":"recall the guide's named list of incurable genetic conditions (SC9.11.3)","s9-u4-cr-canadian":"produce two taught Canadian contributions and the heredity idea behind them (SC9.11.5)","s9-u4-cr-communicate":"apply the taught conclusion, evidence and limitation frame to given results (SC9.12.5)","s9-u4-cr-cuttings":"produce the canonical mitosis identity and sexual variation explanations (SC9.10.3, SC9.10.4)","s9-u4-cr-design-yeast":"assemble the taught investigation frame for yeast conditions (SC9.12.3)","s9-u4-cr-evaluate":"apply the taught claim evaluation criteria to two absolute claims (SC9.12.10)","s9-u4-cr-genetic-info":"run the canonical body cell mutation account in cued parts (SC9.10.1, SC9.10.2)","s9-u4-cr-graph-reading":"extend a doubling pattern and label interpolation against extrapolation (SC9.12.2)","s9-u4-cr-mitosis-meiosis":"state the taught mitosis and meiosis outcomes, reasons and roles (SC9.10.5, SC9.10.6)","s9-u4-cr-shifts":"produce two of the unit's taught shifts in genetics with their consequences (SC9.11.4)","s9-u4-cr-trends":"state the described yeast trend and its taught two condition inference (SC9.12.4)","s9-u4-hgp-shift":"recognize the Human Genome Project's taught contribution (SC9.11.4)","s9-u4-mendel-shift":"recognize Mendel's taught shift among the unit's other shifts (SC9.11.4)","s9-u4-tech-example":"recall the strand's cell knowledge to technology example (SC9.11.2)","s9-u4-tech-medicine":"name the described process as genetic engineering (SC9.11.2)"};
+/* ============ Contextual story entries (generated) ============ */
+/* Built by assemble-bank.py from the CONTEXT manifests in the unit
+   files (December 16, 2026, Jason's set-composition ruling):
+   entries whose generator deals a story or word-problem stem.
+   The composer deals each of these at most once per set; when
+   they run out the set deals short rather than repeating one. */
+window.__BANK_CONTEXT={"s9-u1-act-on-idea":1,"s9-u1-comet-period":1,"s9-u1-comms-effect":1,"s9-u1-cr-apparent":1,"s9-u1-cr-data":1,"s9-u1-cr-design-mission":1,"s9-u1-cr-evidence":1,"s9-u1-cr-expansion-evidence":1,"s9-u1-cr-method":1,"s9-u1-cr-model-evidence":1,"s9-u1-cr-nebular":1,"s9-u1-cr-process":1,"s9-u1-cr-space-decision":1,"s9-u1-design-judge":1,"s9-u1-endeavour-link":1,"s9-u1-expansion-evidence":1,"s9-u1-instrument-use":1,"s9-u1-materials-gen":1,"s9-u1-process-eval":1,"s9-u1-prototype":1,"s9-u1-small-bodies":1,"s9-u1-solar-formation":1,"s9-u1-stakeholder":1,"s9-u1-universe-origin":1,"s9-u1-wander":1,"s9-u2-change-evidence":1,"s9-u2-conclusion-match":1,"s9-u2-cr-change-evidence":1,"s9-u2-cr-changes":1,"s9-u2-cr-classify-change":1,"s9-u2-cr-conclusion":1,"s9-u2-cr-data-display":1,"s9-u2-cr-gold-foil":1,"s9-u2-cr-materials-decision":1,"s9-u2-cr-properties":1,"s9-u2-foil-scenario":1,"s9-u2-need-drives":1,"s9-u2-property-cases":1,"s9-u2-tech-analysis":1,"s9-u3-approaches":1,"s9-u3-bill-compare":1,"s9-u3-cells-lighthouse":1,"s9-u3-constraint-case":1,"s9-u3-cr-applications":1,"s9-u3-cr-bulb-removed":1,"s9-u3-cr-charge-explain":1,"s9-u3-cr-charge-properties":1,"s9-u3-cr-conservation-plan":1,"s9-u3-cr-discrepancy":1,"s9-u3-cr-efficiency-compare":1,"s9-u3-cr-energy-decision":1,"s9-u3-cr-safety-design":1,"s9-u3-cr-series-parallel-data":1,"s9-u3-env-apply":1,"s9-u3-source-region":1,"s9-u3-static-current":1,"s9-u4-cr-communicate":1,"s9-u4-cr-cuttings":1,"s9-u4-cr-genetic-info":1,"s9-u4-cr-methods":1,"s9-u4-cr-mutagen-explain":1,"s9-u4-cr-nucleus-info":1,"s9-u4-cr-reproduction-choice":1,"s9-u4-cr-reproduction-compare":1,"s9-u4-cr-trends":1,"s9-u4-mutagen-scenario":1,"s9-u4-reproduction-balance":1,"s9-u4-reproduction-tradeoff":1,"s9-u4-trend-reading":1};

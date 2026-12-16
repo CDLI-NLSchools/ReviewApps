@@ -329,6 +329,27 @@ function s9u3CellsSVG() {
 }
 
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s9-u3-cr-charge-explain
+// CONTEXT: s9-u3-cr-series-parallel-data
+// CONTEXT: s9-u3-cr-bulb-removed
+// CONTEXT: s9-u3-cr-efficiency-compare
+// CONTEXT: s9-u3-cells-lighthouse
+// CONTEXT: s9-u3-cr-safety-design
+// CONTEXT: s9-u3-bill-compare
+// CONTEXT: s9-u3-cr-conservation-plan
+// CONTEXT: s9-u3-approaches
+// CONTEXT: s9-u3-cr-energy-decision
+// CONTEXT: s9-u3-source-region
+// CONTEXT: s9-u3-constraint-case
+// CONTEXT: s9-u3-cr-discrepancy
+// CONTEXT: s9-u3-cr-applications
+// CONTEXT: s9-u3-env-apply
+// CONTEXT: s9-u3-cr-charge-properties
+// CONTEXT: s9-u3-static-current
 E("s9-u3-static-def", 3, ["SC9.7.1"], 1, "var", varset([
   function () {
     return mcq("What is static electricity?",

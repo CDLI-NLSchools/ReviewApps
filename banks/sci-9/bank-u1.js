@@ -199,6 +199,35 @@ function s9u1StarTableSVG() {
 }
 
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s9-u1-wander
+// CONTEXT: s9-u1-cr-apparent
+// CONTEXT: s9-u1-small-bodies
+// CONTEXT: s9-u1-comet-period
+// CONTEXT: s9-u1-comms-effect
+// CONTEXT: s9-u1-expansion-evidence
+// CONTEXT: s9-u1-endeavour-link
+// CONTEXT: s9-u1-cr-evidence
+// CONTEXT: s9-u1-stakeholder
+// CONTEXT: s9-u1-cr-space-decision
+// CONTEXT: s9-u1-cr-method
+// CONTEXT: s9-u1-instrument-use
+// CONTEXT: s9-u1-cr-data
+// CONTEXT: s9-u1-prototype
+// CONTEXT: s9-u1-design-judge
+// CONTEXT: s9-u1-materials-gen
+// CONTEXT: s9-u1-act-on-idea
+// CONTEXT: s9-u1-cr-design-mission
+// CONTEXT: s9-u1-process-eval
+// CONTEXT: s9-u1-cr-process
+// CONTEXT: s9-u1-cr-model-evidence
+// CONTEXT: s9-u1-cr-nebular
+// CONTEXT: s9-u1-cr-expansion-evidence
+// CONTEXT: s9-u1-solar-formation
+// CONTEXT: s9-u1-universe-origin
 E("s9-u1-constellation-figure", 1, ["SC9.1.1"], 1, "var", varset([
   function () {
     var q = mcq("The diagram shows a familiar star pattern: seven bright stars forming a ladle shape, with a handle curving away from a bowl. Which statement about this pattern is correct?",
