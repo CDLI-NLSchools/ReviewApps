@@ -163,6 +163,20 @@
 
 // EA12.5.1 Describe the importance of minerals and mineral exploration at the local, provincial, national and global levels
 // Source: June 2006 public exam, item 45.
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: es-u5-51-q09
+// CONTEXT: es-u5-51-q11
+// CONTEXT: es-u5-51-q18
+// CONTEXT: es-u5-51-q19
+// CONTEXT: es-u5-52-q05
+// CONTEXT: es-u5-59-q05
+// CONTEXT: es-u5-512-q02
+// CONTEXT: es-u5-514-q04
+// CONTEXT: es-u5-cr-q09
+// CONTEXT: es-u5-cr-q15
 E("es-u5-51-q01",5,["EA12.5.1"],1,"var",varset([function(){return mcq("Which is directly associated with hydrothermal activity?","native copper",["crude oil","placer gold","rock gypsum"],"Hydrothermal activity, hot mineral-rich water moving through cracks in rock, deposits native copper as the fluids cool and the metal precipitates out of solution.",{});}]),["Hot water moving through rock carries dissolved metals."]);
 
 // Source: June 2006 public exam, item 46.

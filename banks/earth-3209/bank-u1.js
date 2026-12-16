@@ -119,6 +119,12 @@
 
 // EA12.6.1 Describe at least two aspects of Earth science that make it different from other sciences
 // Source: June 2007 public exam, item 1.
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: es-u1-15-q12
+// CONTEXT: es-u1-cr-q07
 E("es-u1-61-q01",1,["EA12.6.1"],1,"var",varset([function(){return mcq("Which branch of earth science studies the salinity of marine environments?","oceanography",["astronomy","geology","meteorology"],"Oceanography is the study of the oceans, including the composition and movements of sea water; salinity is a property of sea water.",{});}]),["Salinity is a property of ocean water."]);
 
 // Source: June 2008 public exam, item 2.

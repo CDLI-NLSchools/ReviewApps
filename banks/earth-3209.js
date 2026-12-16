@@ -125,6 +125,12 @@
 
 // EA12.6.1 Describe at least two aspects of Earth science that make it different from other sciences
 // Source: June 2007 public exam, item 1.
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: es-u1-15-q12
+// CONTEXT: es-u1-cr-q07
 E("es-u1-61-q01",1,["EA12.6.1"],1,"var",varset([function(){return mcq("Which branch of earth science studies the salinity of marine environments?","oceanography",["astronomy","geology","meteorology"],"Oceanography is the study of the oceans, including the composition and movements of sea water; salinity is a property of sea water.",{});}]),["Salinity is a property of ocean water."]);
 
 // Source: June 2008 public exam, item 2.
@@ -524,6 +530,21 @@ E("es-u1-cr-q10",1,["EA12.1.5","EA12.5.6"],2,"var",varset([function(){return tex
 
 
 /* ----- EA12.2.1: Define uniformitarianism ----- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: es-u2-23-q11
+// CONTEXT: es-u2-27-q08
+// CONTEXT: es-u2-73-q02
+// CONTEXT: es-u2-211-q07
+// CONTEXT: es-u2-212-q03
+// CONTEXT: es-u2-216-q03
+// CONTEXT: es-u2-cr-q18
+// CONTEXT: es-u2-cr-q20
+// CONTEXT: es-u2-cr-q22
+// CONTEXT: es-u2-cr-q25
+// CONTEXT: es-u2-cr-q26
 E("es-u2-21-q01",2,["EA12.2.1"],1,"var",varset([function(){return mcq("Which statement best defines uniformitarianism?","The geologic processes that operate today also operated in the past, at broadly similar rates.",["Earth's surface features were shaped mainly by sudden, catastrophic events.","Sedimentary rock layers are always deposited in flat, horizontal layers.","A fossil is the preserved remains or traces of an organism that lived long ago."],"Uniformitarianism holds that the processes shaping Earth today, such as erosion, deposition and volcanism, are the same processes that shaped it in the past. The other statements define catastrophism, original horizontality and a fossil.",{});}]),["Think: the present is the key to the past."]);
 
 /* ----- EA12.2.2: Distinguish between absolute and relative time ----- */
@@ -1040,6 +1061,11 @@ E("es-u2-cr-q26",2,["EA12.2.6"],2,"var",varset([function(){return textq("A sedim
 
 
 /* ----- EA12.3.1: Define mineral chemistry terms ----- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: es-u3-327-q02
 E("es-u3-31-q01",3,["EA12.3.1"],1,"var",varset([function(){return mcq("Which is negatively charged?","electron",["isotope","neutron","proton"],"Electrons carry a negative charge. Protons are positive and neutrons have no charge; an isotope is a form of an element, not a particle charge.",{});}]),["Recall the charges on the three subatomic particles."]);
 E("es-u3-31-q02",3,["EA12.3.1"],1,"var",varset([function(){return mcq("Which always consists of only one type of atom?","element",["compound","molecule","hydrate"],"An element consists of only one type of atom. Compounds and molecules combine two or more elements, and a hydrate also contains water.",{});}]),["Think of the simplest possible pure substance."]);
 E("es-u3-31-q03",3,["EA12.3.1"],1,"var",varset([function(){return mcq("What are atoms of the same element that contain different numbers of neutrons called?","Isotopes",["Compounds","Ions","Protons"],"Atoms of the same element with different neutron counts, and therefore different masses, are isotopes. The proton count, which defines the element, stays the same.",{});}]),["Same protons, different neutrons."]);
@@ -1618,6 +1644,24 @@ BANK.forEach(function(e){if(e.unit===3&&e.indicators.some(function(c){return ["E
 
 /* ----- EA12.9.1: Outline the evidence used to support the theory of continental drift ----- */
 // Source: Dr Dean sample final, item 79(c).
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: es-u4-cr-q06
+// CONTEXT: es-u4-cr-q10
+// CONTEXT: es-u4-cr-q11
+// CONTEXT: es-u4-cr-q12
+// CONTEXT: es-u4-cr-q23
+// CONTEXT: es-u4-91-q02
+// CONTEXT: es-u4-94-q02
+// CONTEXT: es-u4-95-q02
+// CONTEXT: es-u4-41-q04
+// CONTEXT: es-u4-43-q03
+// CONTEXT: es-u4-45-q01
+// CONTEXT: es-u4-45-q02
+// CONTEXT: es-u4-45-q03
+// CONTEXT: es-u4-45-q04
 E("es-u4-cr-q01",4,["EA12.9.1"],2,"var",varset([function(){return textq("State two pieces of evidence that were used to support the theory of continental drift.",["Any two of: the jigsaw fit of the continents; fossil correlation between continents; folded mountain ranges and shield rocks lining up when the continents are reassembled; paleoclimatic evidence such as coal deposits and glacial deposits."],"<b>Model answer:</b> Any two of the following: (1) The continents fit together like pieces of a jigsaw puzzle, such as South America and Africa. (2) Identical fossils are found on continents now separated by oceans. (3) Folded mountain ranges and ancient shield rocks line up across the Atlantic when the continents are put back together. (4) Paleoclimatic evidence: coal deposits (formed in warm, wet climates) and glacial deposits are found in places whose present climates do not match them.<br><br><b>Marking points (2 marks):</b><br>- 1 mark for each of two valid pieces of evidence.<br><br>",{});}]),["Drift was argued from fit and from matching records, not from a mechanism."]);
 // Source: August 2009 public exam, item 64(a).
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. The drift-versus-tectonics contrast (evidence without a mechanism against a mechanism with added evidence) is the unit's standard comparison, produced as taught.
@@ -2091,6 +2135,20 @@ E("es-u4-42-q09",4,["EA12.4.2"],2,"var",varset([function(){return mcq("Along one
 
 // EA12.5.1 Describe the importance of minerals and mineral exploration at the local, provincial, national and global levels
 // Source: June 2006 public exam, item 45.
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: es-u5-51-q09
+// CONTEXT: es-u5-51-q11
+// CONTEXT: es-u5-51-q18
+// CONTEXT: es-u5-51-q19
+// CONTEXT: es-u5-52-q05
+// CONTEXT: es-u5-59-q05
+// CONTEXT: es-u5-512-q02
+// CONTEXT: es-u5-514-q04
+// CONTEXT: es-u5-cr-q09
+// CONTEXT: es-u5-cr-q15
 E("es-u5-51-q01",5,["EA12.5.1"],1,"var",varset([function(){return mcq("Which is directly associated with hydrothermal activity?","native copper",["crude oil","placer gold","rock gypsum"],"Hydrothermal activity, hot mineral-rich water moving through cracks in rock, deposits native copper as the fluids cool and the metal precipitates out of solution.",{});}]),["Hot water moving through rock carries dissolved metals."]);
 
 // Source: June 2006 public exam, item 46.
@@ -2391,3 +2449,10 @@ window.__BANK_BIMODAL={"es-u1-11-q01":"a","es-u1-11-q02":"a","es-u1-11-q03":"a",
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
 window.__BANK_LEVELBASIS={"es-u1-11-q04":"reading the taught Nebular Hypothesis sequence off the panel figure","es-u1-12-q05":"the taught differentiation account: no melting, no segregation","es-u1-15-q12":"one taught observation: the event originates in the geosphere","es-u1-cr-q06":"the taught segregation account produced for an unmelted body","es-u1-cr-q07":"the taught segregation inference applied to the reversed density pattern","es-u2-218-q06":"the taught definition of the Paleozoic base applied to a hypothetical find","es-u2-24-q01":"the taught relative-dating routine applied to the cross-section","es-u2-24-q02":"cross-cutting applied once: the dyke that cuts everything is youngest","es-u2-24-q03":"the taught event sequence for an angular unconformity","es-u2-24-q04":"the taught relative-dating routine applied to the cross-section","es-u2-27-q05":"the taught half-life chain: rebuild, count halvings, multiply","es-u2-cr-q03":"recognition of uniformitarianism and its standard explanation","es-u2-cr-q06":"the taught relative-dating routine applied to a listed event set","es-u2-cr-q07":"executing the stem's listed event sequence as a drawing","es-u2-cr-q08":"the taught relative-dating routine plus the cross-cutting comparison of two intrusions","es-u2-cr-q09":"the taught relative-dating routine plus the contact-metamorphism test","es-u2-cr-q10":"the taught relative-dating routine plus the principle of inclusions","es-u2-cr-q18":"error diagnosis: reasoning from an inflated age back to daughter contamination","es-u3-310-q03":"compute specific gravity, then match the chart","es-u3-310-q04":"the taught diagnostic property set for calcite","es-u3-313-q01":"reading the classification chart at its felsic and mafic ends","es-u3-314-q02":"the taught classification-chart routine plus the volcanic equivalent","es-u3-317-q04":"the taught Bowen's series order and its taught consequence for the melt","es-u3-318-q03":"the taught composition-plus-grain-size classification routine","es-u3-323-q04":"judgement: reconciling rounding against sorting to choose the transporting agent","es-u3-333-q02":"recall of the taught shale metamorphic sequence","es-u3-334-q02":"two taught identifications: granite to gneiss, granitic magma to rhyolite","es-u3-334-q04":"the taught contact-metamorphism account: limestone to marble beside the intrusion","es-u3-39-q06":"the taught property-matching identification exercise","es-u3-82-q03":"checking each rock type against its taught formation conditions","es-u3-cr-q10":"the taught kimberlite and diamond account produced","es-u3-cr-q13":"the taught way-up criteria stated in inverted form","es-u3-cr-q14":"the taught rock-cycle explanation for the youth of sedimentary rock","es-u3-cr-q16":"the taught shale metamorphic sequence produced with its descriptions","es-u3-cr-q17":"one taught inference: both are metamorphic products","es-u3-cr-q18":"the taught regional-versus-contact contrast produced","es-u4-410-q02":"the taught brittle-versus-ductile response account","es-u4-415-q06":"the taught arrival-time computation: two travel times differenced","es-u4-417-q05":"the taught energy-per-magnitude rule, checked forward from each option","es-u4-418-q05":"the taught gap-distance relationship applied to three stations","es-u4-42-q09":"recognition of the taught Wadati-Benioff signature","es-u4-420-q04":"matching the taught silica-and-gas table at its two extremes","es-u4-423-q03":"the taught hotspot-track relationship: age grows with distance","es-u4-95-q03":"the taught plate-rate computation with unit conversion","es-u4-cr-q02":"the taught drift-versus-tectonics comparison produced","es-u4-cr-q06":"matching each taught feature of a subduction boundary","es-u4-cr-q07":"the taught reading of the subduction cross-section figure","es-u4-cr-q10":"the taught Newfoundland zones account produced","es-u4-cr-q14":"the taught fault definitions contrasted on fault-plane angle","es-u4-cr-q17":"the taught P and S propagation rules applied station by station","es-u4-cr-q18":"the taught seismogram and travel-time graph procedure","es-u4-cr-q19":"the taught travel-time graph procedure","es-u4-cr-q23":"the taught hotspot inference chain: mid-plate, hotspot, shield","es-u5-510-q03":"the taught fault-trap figure reading","es-u5-511-q02":"the taught density-sorting principle for reservoir fluids","es-u5-514-q04":"recognition of the taught sustainable-development definition","es-u5-52-q05":"recognition of the taught petroleum-trap geometry","es-u5-cr-q04":"the taught hydrothermal deposit account tied to the figure","es-u5-cr-q08":"the taught oil-trap system account produced","es-u5-cr-q09":"any two of the taught reasons an exploration well fails","es-u5-cr-q14":"the taught anticline-versus-syncline trap reading"};
+/* ============ Contextual story entries (generated) ============ */
+/* Built by assemble-bank.py from the CONTEXT manifests in the unit
+   files (December 16, 2026, Jason's set-composition ruling):
+   entries whose generator deals a story or word-problem stem.
+   The composer deals each of these at most once per set; when
+   they run out the set deals short rather than repeating one. */
+window.__BANK_CONTEXT={"es-u1-15-q12":1,"es-u1-cr-q07":1,"es-u2-211-q07":1,"es-u2-212-q03":1,"es-u2-216-q03":1,"es-u2-23-q11":1,"es-u2-27-q08":1,"es-u2-73-q02":1,"es-u2-cr-q18":1,"es-u2-cr-q20":1,"es-u2-cr-q22":1,"es-u2-cr-q25":1,"es-u2-cr-q26":1,"es-u3-327-q02":1,"es-u4-41-q04":1,"es-u4-43-q03":1,"es-u4-45-q01":1,"es-u4-45-q02":1,"es-u4-45-q03":1,"es-u4-45-q04":1,"es-u4-91-q02":1,"es-u4-94-q02":1,"es-u4-95-q02":1,"es-u4-cr-q06":1,"es-u4-cr-q10":1,"es-u4-cr-q11":1,"es-u4-cr-q12":1,"es-u4-cr-q23":1,"es-u5-51-q09":1,"es-u5-51-q11":1,"es-u5-51-q18":1,"es-u5-51-q19":1,"es-u5-512-q02":1,"es-u5-514-q04":1,"es-u5-52-q05":1,"es-u5-59-q05":1,"es-u5-cr-q09":1,"es-u5-cr-q15":1};

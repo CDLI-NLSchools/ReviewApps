@@ -182,6 +182,21 @@
 
 
 /* ----- EA12.2.1: Define uniformitarianism ----- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: es-u2-23-q11
+// CONTEXT: es-u2-27-q08
+// CONTEXT: es-u2-73-q02
+// CONTEXT: es-u2-211-q07
+// CONTEXT: es-u2-212-q03
+// CONTEXT: es-u2-216-q03
+// CONTEXT: es-u2-cr-q18
+// CONTEXT: es-u2-cr-q20
+// CONTEXT: es-u2-cr-q22
+// CONTEXT: es-u2-cr-q25
+// CONTEXT: es-u2-cr-q26
 E("es-u2-21-q01",2,["EA12.2.1"],1,"var",varset([function(){return mcq("Which statement best defines uniformitarianism?","The geologic processes that operate today also operated in the past, at broadly similar rates.",["Earth's surface features were shaped mainly by sudden, catastrophic events.","Sedimentary rock layers are always deposited in flat, horizontal layers.","A fossil is the preserved remains or traces of an organism that lived long ago."],"Uniformitarianism holds that the processes shaping Earth today, such as erosion, deposition and volcanism, are the same processes that shaped it in the past. The other statements define catastrophism, original horizontality and a fossil.",{});}]),["Think: the present is the key to the past."]);
 
 /* ----- EA12.2.2: Distinguish between absolute and relative time ----- */

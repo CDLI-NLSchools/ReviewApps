@@ -260,6 +260,11 @@
 
 
 /* ----- EA12.3.1: Define mineral chemistry terms ----- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: es-u3-327-q02
 E("es-u3-31-q01",3,["EA12.3.1"],1,"var",varset([function(){return mcq("Which is negatively charged?","electron",["isotope","neutron","proton"],"Electrons carry a negative charge. Protons are positive and neutrons have no charge; an isotope is a form of an element, not a particle charge.",{});}]),["Recall the charges on the three subatomic particles."]);
 E("es-u3-31-q02",3,["EA12.3.1"],1,"var",varset([function(){return mcq("Which always consists of only one type of atom?","element",["compound","molecule","hydrate"],"An element consists of only one type of atom. Compounds and molecules combine two or more elements, and a hydrate also contains water.",{});}]),["Think of the simplest possible pure substance."]);
 E("es-u3-31-q03",3,["EA12.3.1"],1,"var",varset([function(){return mcq("What are atoms of the same element that contain different numbers of neutrons called?","Isotopes",["Compounds","Ions","Protons"],"Atoms of the same element with different neutron counts, and therefore different masses, are isotopes. The proton count, which defines the element, stays the same.",{});}]),["Same protons, different neutrons."]);

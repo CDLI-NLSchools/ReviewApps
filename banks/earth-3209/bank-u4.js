@@ -259,6 +259,24 @@
 
 /* ----- EA12.9.1: Outline the evidence used to support the theory of continental drift ----- */
 // Source: Dr Dean sample final, item 79(c).
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: es-u4-cr-q06
+// CONTEXT: es-u4-cr-q10
+// CONTEXT: es-u4-cr-q11
+// CONTEXT: es-u4-cr-q12
+// CONTEXT: es-u4-cr-q23
+// CONTEXT: es-u4-91-q02
+// CONTEXT: es-u4-94-q02
+// CONTEXT: es-u4-95-q02
+// CONTEXT: es-u4-41-q04
+// CONTEXT: es-u4-43-q03
+// CONTEXT: es-u4-45-q01
+// CONTEXT: es-u4-45-q02
+// CONTEXT: es-u4-45-q03
+// CONTEXT: es-u4-45-q04
 E("es-u4-cr-q01",4,["EA12.9.1"],2,"var",varset([function(){return textq("State two pieces of evidence that were used to support the theory of continental drift.",["Any two of: the jigsaw fit of the continents; fossil correlation between continents; folded mountain ranges and shield rocks lining up when the continents are reassembled; paleoclimatic evidence such as coal deposits and glacial deposits."],"<b>Model answer:</b> Any two of the following: (1) The continents fit together like pieces of a jigsaw puzzle, such as South America and Africa. (2) Identical fossils are found on continents now separated by oceans. (3) Folded mountain ranges and ancient shield rocks line up across the Atlantic when the continents are put back together. (4) Paleoclimatic evidence: coal deposits (formed in warm, wet climates) and glacial deposits are found in places whose present climates do not match them.<br><br><b>Marking points (2 marks):</b><br>- 1 mark for each of two valid pieces of evidence.<br><br>",{});}]),["Drift was argued from fit and from matching records, not from a mechanism."]);
 // Source: August 2009 public exam, item 64(a).
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. The drift-versus-tectonics contrast (evidence without a mechanism against a mechanism with added evidence) is the unit's standard comparison, produced as taught.
