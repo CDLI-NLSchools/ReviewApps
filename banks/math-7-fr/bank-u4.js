@@ -144,6 +144,22 @@ function u4graphData(){
   return {topic:tp.t, cats:cats};
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u4-circle-context
+// CONTEXT: u4-cr-area-mix
+// CONTEXT: u4-cr-circumference
+// CONTEXT: u4-cr-area-circle
+// CONTEXT: u4-cr-composite
+// CONTEXT: u4-pi-check
+// CONTEXT: u4-graph-create
+// CONTEXT: u4-create-percent
+// CONTEXT: u4-pi-ratio
+// CONTEXT: u4-draw-string
+// CONTEXT: u4-graph-media
+// CONTEXT: u4-media-percent-check
 E("u4-radius-diameter", 4, ["9.11"], 1, "gen", function(){
   if(ri(0,1)===0){
     var r=ri(2,30), d=2*r;

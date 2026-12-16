@@ -139,6 +139,17 @@ function u8segFigure(segs,jx,jy){
 }
 function u8moveText(dx,dy){var parts=[];if(dx!==0)parts.push(Math.abs(dx)+(Math.abs(dx)===1?" unité ":" unités ")+(dx>0?"vers la droite":"vers la gauche"));if(dy!==0)parts.push(Math.abs(dy)+(Math.abs(dy)===1?" unité ":" unités ")+(dy>0?"vers le haut":"vers le bas"));return parts.join(" et ");}
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u8-parallel-env-judge
+// CONTEXT: u8-perp-env-judge
+// CONTEXT: u8-bisector-scene
+// CONTEXT: u8-angle-scene
+// CONTEXT: u8-bisector-env
+// CONTEXT: u8-bisector-reason
+// CONTEXT: u8-bisector-cr
 E("u8-parallel-perp-id",8,["10.1"],1,"gen",function(){
   var jx=pick([-1,0,0,1]),jy=pick([-1,0,1]);var askPara=Math.random()<0.5;var tmpl=ri(0,2);
   var segs,prompt,correct,ds,sol;

@@ -147,6 +147,24 @@ function u7tableSVG(rowHead,colHead,rows){
   return out+'</svg>';
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u7-prob-basic
+// CONTEXT: u7-line-graph
+// CONTEXT: u7-choose-measure
+// CONTEXT: u7-missing-value-cr
+// CONTEXT: u7-two-event-pct-cr
+// CONTEXT: u7-sample-space
+// CONTEXT: u7-exp-vs-theor
+// CONTEXT: u7-two-events-prob
+// CONTEXT: u7-outlier-measure-choice
+// CONTEXT: u7-outlier-judge
+// CONTEXT: u7-expected-count-cr
+// CONTEXT: u7-mean-basic
+// CONTEXT: u7-central-problem-cr
+// CONTEXT: u7-zero-one
 E("u7-mean-basic",7,["11.6"],1,"gen",function(){
   var ctx=pick(["résultats de quiz","longueurs nagées chaque jour","pages lues chaque jour","points marqués à chaque partie","semis germés chaque jour"]);
   var n=pick([5,5,6]);var vals=[];for(var i=0;i<n;i++)vals.push(ri(2,14));

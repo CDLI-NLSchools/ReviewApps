@@ -129,6 +129,24 @@ function u5barsSVG(rows){
   return out+'</svg>';
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u5-add-like
+// CONTEXT: u5-add-unlike
+// CONTEXT: u5-sub-unlike
+// CONTEXT: u5-sub-mixed
+// CONTEXT: u5-simplify-solution
+// CONTEXT: u5-problem-add
+// CONTEXT: u5-problem-sub-mixed
+// CONTEXT: u5-three-fractions
+// CONTEXT: u5-reasonable
+// CONTEXT: u5-mixed-multistep
+// CONTEXT: u5-simplify-fraction
+// CONTEXT: u5-sub-like
+// CONTEXT: u5-add-mixed
+// CONTEXT: u5-sub-mixed-borrow
 E("u5-add-like", 5, ["6.14","6.13"], 1, "gen", function(){
   var d=pick([4,5,6,7,8,9,10,11,12]);var a=ri(1,d-2);var b=ri(1,d-1-a);var s=a+b;
   var ctx=pick(["pure","trail","recipe"]);

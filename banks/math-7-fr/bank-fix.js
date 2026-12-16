@@ -26,6 +26,13 @@
 // CRMARKS: u7-gap-expected-pct-cr=3
 // CRMARKS: u8-gap-rotate-cr=3
 // CRMARKS: u8-gap-grid-area-cr=3
+/* Inscription bimodale, 16 décembre 2026 (passage d'atterrissage,
+   phase 2) : u5-gap-sub-mixed-dec-cr converti de la réponse
+   numérique au choix de réponse sous la règle de l'expression
+   équivalente de Jason, donc ses points CR passent par le jumeau,
+   comme pour les conversions de décembre dans les banques
+   supérieures. */
+// BIMODAL: u5-gap-sub-mixed-dec-cr=a
 /* Retraits, 26 novembre 2026 (décisions de Jason à la suite de l'audit du
    guide de Math 7, Guide-Audit-Math-7-2026-11-26.md). Dix entrées
    retirées, avec leurs lignes CRMARKS (et, pour u2-gap-order-ops-sr, sa
@@ -49,6 +56,25 @@
    Every CR entry below always returns numq(...). */
 
 /* --- Unit 1 pool-gap fill --- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u1-gap-solve-count-cr
+// CONTEXT: u1-gap-budget-compare-cr
+// CONTEXT: u2-gap-chain-target-cr
+// CONTEXT: u2-gap-missing-start-cr
+// CONTEXT: u2-gap-mean-target-cr
+// CONTEXT: u2-gap-round-trip-cr
+// CONTEXT: u3-gap-discount-total-cr
+// CONTEXT: u4-gap-area-diameter-cr
+// CONTEXT: u4-gap-rect-minus-circle-cr
+// CONTEXT: u4-gap-revolutions-cr
+// CONTEXT: u5-gap-sub-mixed-dec-cr
+// CONTEXT: u6-gap-two-step-cr
+// CONTEXT: u7-gap-missing-mean-cr
+// CONTEXT: u7-gap-joint-pct-cr
+// CONTEXT: u7-gap-expected-pct-cr
 E("u1-gap-solve-count-cr", 1, ["8.12","7.2"], 2, "gen", function(){
   var C=pick([
     {txt:"Une imprimerie demande des frais de préparation plus un tarif par mètre de bannière. Le coût total est donné par la relation ", v:"m", thing:"nombre de mètres", unit:"dollars"},
@@ -76,23 +102,35 @@ E("u1-gap-two-terms-cr", 1, ["7.11","7.7"], 2, "gen", function(){
     {a0:a0,d:d,p:p,q:q});
 }, ["Construis une relation pour le terme à la position n, utilise-la deux fois, puis combine les deux résultats.", "Commence par trouver le pas à partir des trois premiers termes."]);
 
-E("u1-gap-budget-compare-cr", 1, ["7.3","7.5"], 2, "gen", function(){
-  var fee=ri(10,40), rate=ri(4,12), n=ri(3,10), cost=fee+rate*n, under=ri(3,18), budget=cost+under;
-  return numq("La location d'un vélo coûte des frais fixes de "+fee+" $ plus "+rate+" $ par jour. Le coût total est donné par la relation \\(C = "+u1Expr(rate,fee,"d")+"\\) dollars, où \\(d\\) est le nombre de jours. Une personne loue un vélo pour "+n+" jours et dispose d'un budget de "+budget+" $. De combien de dollars la location est-elle sous le budget ? Montre ton travail.", under, 0,
-    "Évalue d'abord la relation, puis compare avec le budget. \\[ \\begin{aligned} C &= "+rate+" \\times "+n+" + "+fee+" = "+cost+" \\\\ \\text{montant sous le budget} &= "+budget+" - "+cost+" = "+under+" \\end{aligned} \\] La réponse est <b>"+under+" $</b>.",
+/* Réécrit le 16 décembre 2026 selon la décision de Jason sur les écarts
+   ajoutés (no-bolt-on), en miroir de la banque anglaise : la forme
+   précédente notait l'écart entre le coût de la location et un budget
+   fabriqué. Le coût total est maintenant la réponse notée. Niveau 2 à 1
+   le même jour : sans l'étape ajoutée, la demande est une routine
+   enseignée (remplacer dans une relation donnée et évaluer), le niveau 1
+   de cette banque. Le changement de niveau est signalé à Jason dans le
+   rapport de balayage. */
+E("u1-gap-budget-compare-cr", 1, ["7.3","7.5"], 1, "gen", function(){
+  var fee=ri(10,40), rate=ri(4,12), n=ri(3,10), cost=fee+rate*n;
+  return numq("La location d'un vélo coûte des frais fixes de "+fee+" $ plus "+rate+" $ par jour. Le coût total est donné par la relation \\(C = "+u1Expr(rate,fee,"d")+"\\) dollars, où \\(d\\) est le nombre de jours. Quel est le coût total de la location du vélo pour "+n+" jours ? Montre ton travail.", cost, 0,
+    "Remplace le nombre de jours dans la relation et évalue. \\[ \\begin{aligned} C &= "+rate+" \\times "+n+" + "+fee+" \\\\ &= "+cost+" \\end{aligned} \\] La réponse est <b>"+cost+" $</b>.",
     {fee:fee,rate:rate,n:n});
-}, ["Évalue d'abord la relation pour le nombre de jours donné; la comparaison avec le budget est la deuxième étape.", "Commence par remplacer le nombre de jours dans la relation."]);
+}, ["Remplace le nombre de jours dans la relation; elle donne directement le coût total.", "Commence par remplacer le nombre de jours dans la relation."]);
 
 /* --- Unit 2 pool-gap fill --- */
+/* Réécrit le 16 décembre 2026 selon la décision de Jason sur les écarts
+   ajoutés (no-bolt-on), en miroir de la banque anglaise : la forme
+   précédente notait la distance entre la température finale et une cible
+   fabriquée. La température finale est maintenant la réponse notée. Le
+   niveau 2 tient : la chaîne de trois changements signés porte le niveau
+   à elle seule, donc l'étape retirée n'était pas porteuse. */
 E("u2-gap-chain-target-cr", 2, ["6.29"], 2, "gen", function(){
   var a=ri(-6,10), b=ri(3,12), c=ri(2,10), e=ri(2,9);
-  var fin=a-b+c-e; var T=pick([-5,0,5]); var g=0;
-  while(fin===T&&g++<20){ e+=2; fin=a-b+c-e; }
-  var ans=Math.abs(fin-T);
-  return numq("La température commence à "+a+" degrés. Elle baisse de "+b+" degrés, puis augmente de "+c+" degrés, puis baisse de "+e+" degrés. À combien de degrés la température finale se trouve-t-elle de "+T+" degrés ? Montre ton travail.", ans, 0,
-    "Applique les changements dans l'ordre, puis trouve la distance par rapport à la cible. \\[ \\begin{aligned} \\text{finale} &= "+a+" - "+b+" + "+c+" - "+e+" = "+fin+" \\\\ \\text{distance de "+T+"} &= |"+fin+" - "+u2Sg(T)+"| = "+ans+" \\end{aligned} \\] La réponse est <b>"+ans+"</b>.",
+  var fin=a-b+c-e;
+  return numq("La température commence à "+a+" degrés. Elle baisse de "+b+" degrés, puis augmente de "+c+" degrés, puis baisse de "+e+" degrés. Quelle est la température finale ? Montre ton travail.", fin, 0,
+    "Applique les changements dans l'ordre. \\[ \\begin{aligned} \\text{finale} &= "+a+" - "+b+" + "+c+" - "+e+" \\\\ &= "+fin+" \\end{aligned} \\] La réponse est <b>"+fin+"</b> degrés.",
     {a:a,b:b,c:c,e:e});
-}, ["Trouve d'abord la valeur finale; la distance par rapport à la cible est une deuxième étape distincte.", "Commence par appliquer le premier changement à la température de départ."]);
+}, ["Applique les changements un à la fois, dans l'ordre où ils se produisent.", "Commence par appliquer le premier changement à la température de départ."]);
 
 E("u2-gap-missing-start-cr", 2, ["6.29","6.25"], 2, "gen", function(){
   var a=ri(3,14), b=ri(3,14), e=ri(-8,12), start=e-a+b;
@@ -101,15 +139,23 @@ E("u2-gap-missing-start-cr", 2, ["6.29","6.25"], 2, "gen", function(){
     {a:a,b:b,e:e});
 }, ["Pars du pointage final et défais chaque changement avec l'opération inverse.", "Commence par défaire le dernier changement : rajoute les points qui ont été enlevés."]);
 
-E("u2-gap-mean-target-cr", 2, ["6.29"], 2, "gen", function(){
+/* Réécrit le 16 décembre 2026 selon la décision de Jason sur les écarts
+   ajoutés (no-bolt-on), en miroir de la banque anglaise et sous la même
+   forme que l'item frère de Math 9 corrigé le même jour : la forme
+   précédente notait la distance entre la moyenne et une température cible
+   fabriquée. La moyenne est maintenant la réponse notée. Niveau 2 à 1 le
+   même jour : sans l'étape ajoutée, la demande est une routine enseignée
+   (additionner quatre valeurs signées, diviser par 4), le niveau 1 de
+   cette banque. Le changement de niveau est signalé à Jason dans le
+   rapport de balayage. */
+E("u2-gap-mean-target-cr", 2, ["6.29"], 1, "gen", function(){
   var v1=0,v2=0,v3=0,v4=0,m=0,g=0;
   while(g++<200){ v1=ri(-12,12); v2=ri(-12,12); v3=ri(-12,12); m=ri(-4,6); v4=4*m-(v1+v2+v3); if(v4>=-15&&v4<=15) break; }
-  var dist=ri(2,7), T=m+pick([-1,1])*dist, ans=dist;
   var vals=[v1,v2,v3,v4];
-  return numq("Quatre températures minimales quotidiennes sont "+vals.join(", ")+" degrés. Trouve la moyenne des quatre températures, puis donne à combien de degrés cette moyenne se trouve de "+T+" degrés. Montre ton travail.", ans, 0,
-    "Additionne les quatre valeurs et divise par 4, puis compare la moyenne à la cible. \\[ \\begin{aligned} \\text{moyenne} &= \\frac{"+v1+" + "+u2Sg(v2)+" + "+u2Sg(v3)+" + "+u2Sg(v4)+"}{4} = \\frac{"+(4*m)+"}{4} = "+m+" \\\\ \\text{distance} &= |"+m+" - "+u2Sg(T)+"| = "+ans+" \\end{aligned} \\] La réponse est <b>"+ans+"</b>.",
+  return numq("Quatre températures minimales quotidiennes sont "+vals.join(", ")+" degrés. Trouve la moyenne des quatre températures. Montre ton travail.", m, 0,
+    "Additionne les quatre valeurs et divise par 4. \\[ \\begin{aligned} \\text{moyenne} &= \\frac{"+v1+" + "+u2Sg(v2)+" + "+u2Sg(v3)+" + "+u2Sg(v4)+"}{4} = \\frac{"+(4*m)+"}{4} = "+m+" \\end{aligned} \\] La réponse est <b>"+m+"</b> degrés.",
     {vals:vals,m:m});
-}, ["La moyenne n'est que la première étape; la question demande aussi la distance par rapport à une valeur cible.", "Commence par additionner les quatre températures, en surveillant les signes."]);
+}, ["La moyenne est le total des valeurs divisé par le nombre de valeurs.", "Commence par additionner les quatre températures, en surveillant les signes."]);
 
 E("u2-gap-round-trip-cr", 2, ["6.26","6.28"], 2, "gen", function(){
   var p1=-ri(2,15), p2=ri(2,18), dist=p2-p1, ans=2*dist;
@@ -164,13 +210,33 @@ E("u4-gap-revolutions-cr", 4, ["9.7","9.10"], 2, "gen", function(){
 }, ["Un tour de roue couvre une circonférence; trouve d'abord cette distance, puis multiplie-la et convertis les unités.", "Commence par utiliser le rayon pour trouver la circonférence."]);
 
 /* --- Unit 5 pool-gap fill --- */
+/* Conversion, 16 décembre 2026 (décision de Jason sur les éléments
+   groupés du balayage; la lecture du recensement français gouverne) :
+   soustraire des nombres mixtes avec emprunt est une transformation,
+   et la réponse décimale à taper laissait les élèves convertir les
+   deux nombres en décimaux et soustraire ceux-ci à la place.
+   L'élément se distribue maintenant en choix de réponse demandant
+   le résultat sous forme de nombre mixte, avec des distracteurs
+   tirés des erreurs d'emprunt nommées et une exclusion par valeur à
+   chaque distribution. Les 2 points CR restent et l'élément est
+   inscrit bimodal classe a dans l'en-tête, donc sa forme écrite
+   garde les mêmes points. Miroir de la conversion anglaise. */
 E("u5-gap-sub-mixed-dec-cr", 5, ["6.21","6.19"], 2, "gen", function(){
   var mode=pick(["q","e"]); var d, w1, n1, w2, n2;
   if(mode==="q"){ d=4; w1=ri(4,7); n1=pick([1,2]); w2=ri(1,3); n2=3; }
   else { d=8; w1=ri(4,7); n1=pick([1,2,3,4]); w2=ri(1,3); n2=pick([5,6,7]); }
-  var startN=w1*d+n1, subN=w2*d+n2, ans=(startN-subN)/d;
-  return numq("Un réservoir contient "+u5M(startN,d)+" litres d'eau. Une classe en utilise "+u5M(subN,d)+" litres. Combien de litres reste-t-il dans le réservoir ? Donne ta réponse sous forme de nombre décimal. Montre ton travail.", ans, 0.001,
-    "La partie fractionnaire à soustraire est plus grande, donc emprunte d'abord 1 entier à la partie entière. \\[ \\begin{aligned} "+u5disp(startN,d)+" - "+u5disp(subN,d)+" &= "+u5disp(startN-subN,d)+" \\\\ &= "+fmtD(ans,3)+" \\end{aligned} \\] La réponse est <b>"+fmtD(ans,3)+"</b>.",
+  var startN=w1*d+n1, subN=w2*d+n2, keyN=startN-subN;
+  var cands=[
+    { N:(w1-w2)*d+(n2-n1), fb:"Cela soustrait la plus petite partie fractionnaire de la plus grande. Les parties fractionnaires ne peuvent pas être échangées; emprunte d'abord 1 entier à la partie entière." },
+    { N:keyN+d, fb:"Cela emprunte 1 entier dans la partie fractionnaire mais laisse la partie entière inchangée. Emprunter réduit la partie entière de 1." },
+    { N:(w1-1-w2)*d+(d-n2), fb:"Cela emprunte 1 entier mais laisse tomber la partie fractionnaire que le premier nombre avait déjà. L'entier emprunté s'ajoute à cette partie fractionnaire, il ne la remplace pas." },
+    { N:(w1-1-w2)*d+(n1+d+n2), fb:"Cela additionne les parties fractionnaires au lieu de les soustraire. Emprunte d'abord, puis soustrais les parties fractionnaires." }
+  ];
+  var ds=[], vu={}; vu[keyN]=1;
+  for(var i=0;i<cands.length && ds.length<3;i++){ if(!vu[cands[i].N]){ vu[cands[i].N]=1; ds.push({t:u5M(cands[i].N,d), fb:cands[i].fb}); } }
+  return mcq("Un réservoir contient "+u5M(startN,d)+" litres d'eau. Une classe en utilise "+u5M(subN,d)+" litres. Combien de litres reste-t-il dans le réservoir ?",
+    { t:u5M(keyN,d), fb:"Exact. La partie fractionnaire à soustraire est plus grande, donc on emprunte 1 entier à la partie entière avant de soustraire." }, ds,
+    "La partie fractionnaire à soustraire est plus grande, donc emprunte d'abord 1 entier à la partie entière. \\[ \\begin{aligned} "+u5disp(startN,d)+" - "+u5disp(subN,d)+" &= "+u5disp(keyN,d)+" \\end{aligned} \\] La réponse est <b>"+u5M(keyN,d)+"</b>.",
     {mode:mode,startN:startN,subN:subN,d:d});
 }, ["Compare d'abord les parties fractionnaires; ici la soustraction demande un emprunt à la partie entière.", "Commence par réécrire le premier nombre mixte avec un entier emprunté dans sa partie fractionnaire."]);
 
@@ -196,12 +262,22 @@ E("u6-gap-divide-form-cr", 6, ["8.14"], 2, "gen", function(){
     {a:a,k:k,b:b});
 }, ["Défais les opérations dans l'ordre inverse : défais la soustraction avant de défaire la division.", "Commence par ajouter la constante des deux côtés."]);
 
+/* Correction de l'ajout artificiel, 16 décembre 2026 (décision de
+   Jason sur les éléments groupés du balayage) : la réponse notée
+   était membre de gauche moins membre de droite, une différence
+   contre le membre de droite de l'équation elle-même. L'élément
+   note maintenant la quantité que la vérification produit, le
+   membre de gauche évalué, et la solution tire le verdict de la
+   comparaison. Les indicateurs 8.17 et 8.11 nomment tous deux la
+   vérification par substitution, donc ils restent; le niveau
+   reste 2 et les points restent 3 (remplacer, évaluer, conclure).
+   Miroir de la correction anglaise du même jour. */
 E("u6-gap-check-diff-cr", 6, ["8.17","8.11"], 2, "gen", function(){
   var a=ri(3,8), b=ri(2,15), xt=ri(4,12), c=a*xt+b;
   var delta=pick([2,3,-2,-3]); if(xt+delta<1) delta=-delta;
-  var x0=xt+delta, lhs=a*x0+b, ans=lhs-c;
-  return numq("Un élève affirme que \\(x = "+x0+"\\) est la solution de \\("+a+"x + "+b+" = "+c+"\\). Évalue le membre de gauche pour \\(x = "+x0+"\\), puis donne la valeur de membre de gauche moins membre de droite. Montre ton travail.", ans, 0,
-    "Remplace la valeur affirmée dans le membre de gauche, puis compare-le au membre de droite. \\[ \\begin{aligned} \\text{membre de gauche} &= "+a+" \\times "+x0+" + "+b+" = "+lhs+" \\\\ \\text{gauche} - \\text{droite} &= "+lhs+" - "+c+" = "+ans+" \\end{aligned} \\] La réponse est <b>"+ans+"</b>.",
+  var x0=xt+delta, lhs=a*x0+b, ans=lhs;
+  return numq("Un élève affirme que \\(x = "+x0+"\\) est la solution de \\("+a+"x + "+b+" = "+c+"\\). Évalue le membre de gauche pour \\(x = "+x0+"\\) afin de vérifier l'affirmation. Montre ton travail.", ans, 0,
+    "Remplace la valeur affirmée dans le membre de gauche et évalue. \\[ \\begin{aligned} \\text{membre de gauche} &= "+a+" \\times "+x0+" + "+b+" = "+lhs+" \\end{aligned} \\] Comme "+lhs+" \\(\\ne\\) "+c+", les deux membres ne sont pas égaux, donc l'affirmation ne tient pas : \\(x = "+x0+"\\) n'est pas une solution. Le membre de gauche est <b>"+lhs+"</b>.",
     {a:a,b:b,x0:x0});
 }, ["Vérifier veut dire remplacer la valeur affirmée et évaluer, puis comparer les deux membres.", "Commence par remplacer x par la valeur affirmée dans le membre de gauche."]);
 

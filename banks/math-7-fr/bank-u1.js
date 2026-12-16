@@ -116,6 +116,18 @@ function u1Plot(pts,xMax,yMax,xLab,yLab){
   return s+'</svg>';
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u1-relation-context
+// CONTEXT: u1-describe-graph
+// CONTEXT: u1-environment-pattern
+// CONTEXT: u1-table-value-cr
+// CONTEXT: u1-solve-812-cr
+// CONTEXT: u1-variable-meaning
+// CONTEXT: u1-pattern-equation
+// CONTEXT: u1-divide-by-zero
 E("u1-divisible-by", 1, ["5.1"], 1, "gen", function(){
   var d=pick([2,3,4,5,6,8,9,10]);
   var n=ri(12,140)*d;
