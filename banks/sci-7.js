@@ -766,6 +766,25 @@ function s7WebQ(web) { return foodWebSVG(web.nodes, web.links); }
 
 /* ---------- SC7.1.1 Biotic and abiotic factors ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s7-u1-cr-factor-effect
+// CONTEXT: s7-u1-cr-niche-roles
+// CONTEXT: s7-u1-cr-harvest-decision
+// CONTEXT: s7-u1-career-scenario
+// CONTEXT: s7-u1-habitat-tradeoffs
+// CONTEXT: s7-u1-cr-habitat-defence
+// CONTEXT: s7-u1-groups-interest
+// CONTEXT: s7-u1-cr-defend-position
+// CONTEXT: s7-u1-cr-marsh-change
+// CONTEXT: s7-u1-cr-effect-chain
+// CONTEXT: s7-u1-cr-succession-evidence
+// CONTEXT: s7-u1-succession-sites
+// CONTEXT: s7-u1-succession-claim
+// CONTEXT: s7-u1-succession-data
+// CONTEXT: s7-u1-cr-succession-change
 E("s7-u1-factor-classify", 1, ["SC7.1.1"], 1, "gen", function () {
   var sets = [
     { place: "a bog", ab: "acidic water", bi: ["sphagnum moss", "black flies", "pitcher plants"] },
@@ -2693,6 +2712,16 @@ E("s7-u1-cr-succession-change", 1, ["SC7.1.8"], 2, "var", varset([
 // BIMODAL: s7-u2-safety-scenario=b
 
 /* ---------- SC7.4.1 Instruments used to measure temperature ---------- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s7-u2-cr-instrument-jobs
+// CONTEXT: s7-u2-cr-heating-decision
+// CONTEXT: s7-u2-cr-thermometer-choice
+// CONTEXT: s7-u2-cr-instrument-design
+// CONTEXT: s7-u2-cr-specific-heat
+// CONTEXT: s7-u2-cr-instrument-pair
 E("s7-u2-instrument-match", 2, ["SC7.4.1"], 1, "gen", function () {
   var cases = [
     { job: "measuring the temperature inside a pottery kiln, far hotter than boiling water", key: "a thermocouple thermometer", d: ["a liquid-in-glass thermometer", "a bimetallic strip thermometer", "an infrared thermometer"] },
@@ -4500,6 +4529,12 @@ E("s7-u2-cr-instrument-record", 2, ["SC7.4.1"], 2, "var", varset([
 // BIMODAL: s7-u3-daily-technique-choose=b
 
 /* ---------- SC7.7.1 Pure substances and mixtures ---------- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s7-u3-cr-salt-decision
+// CONTEXT: s7-u3-solubility-gas-claim
 E("s7-u3-classify-pure", 3, ["SC7.7.1"], 1, "gen", function () {
   var cases = [
     { s: "table salt, made of one kind of particle throughout", key: "A pure substance", d: ["A mixture", "A solution", "A mechanical mixture"] },
@@ -5810,6 +5845,16 @@ E("s7-u3-solubility-gas-claim", 3, ["SC7.7.5"], 2, "var", varset([
 
 /* ---------- SC7.10.1 Classify minerals by physical properties ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s7-u4-event-effects
+// CONTEXT: s7-u4-cr-event-compare
+// CONTEXT: s7-u4-mountain-process
+// CONTEXT: s7-u4-canadian-scenario
+// CONTEXT: s7-u4-cr-soil-choice
+// CONTEXT: s7-u4-cr-soil-formation
 E("s7-u4-mineral-properties", 4, ["SC7.10.1"], 1, "gen", function () {
   var sets = [
     { obs: "A student rubs a mineral across an unglazed porcelain plate and studies the colour of the powder it leaves behind", prop: "Its streak", others: ["Its cleavage", "Its crystal form", "Its hardness"] },
@@ -7520,3 +7565,10 @@ window.__BANK_BIMODAL={"s7-u1-boreal-effects":"b","s7-u1-boreal-practice":"b","s
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
 window.__BANK_LEVELBASIS={"s7-u1-cr-boreal-example":"produce the taught boreal ecology to harvesting practice example (SC7.2.5)","s7-u1-cr-data-display":"describe a regrowth graph and produce the taught succession account (SC7.3.9, SC7.1.8)","s7-u1-cr-defend-position":"defend a given position with two supplied findings (SC7.3.10)","s7-u1-cr-design-experiment":"assemble a design from the elements the stem names (SC7.3.8)","s7-u1-cr-effect-chain":"run the taught abiotic change effects chain on a described scenario (SC7.1.1, SC7.1.2)","s7-u1-cr-energy-flow":"produce the taught energy flow and loss account for a named food chain (SC7.1.5)","s7-u1-cr-habitat-defence":"defend a habitat protection course of action with its cost faced (SC7.2.7)","s7-u1-cr-harvest-decision":"weigh two harvest plans on environmental and employment considerations into a defended decision (SC7.2.4)","s7-u1-cr-web-change":"trace a population change through a food web (SC7.1.6)","s7-u1-cr-web-interpret":"read a food web: producers, arrow meaning, one traced effect (SC7.2.2)","s7-u1-design-flaw":"spot the two-variables-at-once confound in a described design (SC7.3.8)","s7-u1-evaluate-next-step":"recognize the process fix that spreads skills across a team (SC7.3.6)","s7-u1-graph-interpret":"recognize the taught competition explanation of a growth curve (SC7.3.9)","s7-u1-record-plan":"recognize the conditions that make field records comparable (SC7.3.3)","s7-u1-succession-claim":"judge a succession claim against a described evidence record (SC7.1.8)","s7-u1-succession-data":"read a data trend and match it to the taught succession account (SC7.1.8)","s7-u1-succession-predict":"apply the taught succession sequence to predict the next stage (SC7.3.11)","s7-u1-web-predict":"identify the population directly affected in a food web (SC7.2.2)","s7-u1-web-removal":"trace direct feeding links in a food web figure (SC7.1.6)","s7-u2-absorb-lab":"read the absorption graph and recognize the lab's control caution (SC7.4.6)","s7-u2-cr-conclusion":"judge a two-part hypothesis by the fair comparisons in given results (SC7.6.9)","s7-u2-cr-design-test":"assemble a fair test design from the elements the stem names (SC7.6.6)","s7-u2-cr-heating-decision":"weigh heating technologies against a family's situation into a defended choice (SC7.5.5)","s7-u2-cr-inquiry":"state a conclusion from plateau results and judge the hypothesis (SC7.6.3)","s7-u2-cr-instrument-design":"select and justify instruments for described jobs in cued parts (SC7.4.1)","s7-u2-cr-plateau":"read plateau temperatures and produce the taught change of state account (SC7.4.4)","s7-u2-cr-pump-chain":"produce the taught evaporation and condensation chain behind the heat pump (SC7.5.7)","s7-u2-cr-temp-explain":"produce the taught particle account of temperature (SC7.4.2)","s7-u2-cr-transfer-explain":"place the three taught heat transfer accounts in a scene (SC7.4.5)","s7-u2-display-absorb":"read the absorption graph and apply the taught emission principle (SC7.6.8, SC7.6.5)","s7-u2-experiment-chain":"spot the confounded variable in a described investigation (SC7.6.3)","s7-u2-graph-choice":"read melting and boiling plateaus off a heating curve (SC7.6.5)","s7-u2-instrument-choose":"match taught instrument properties to described jobs (SC7.4.1)","s7-u2-instrument-error":"recognize the taught instrument cautions in described set-ups (SC7.4.1)","s7-u2-instrument-extremes":"match taught instrument properties to extreme jobs (SC7.4.1)","s7-u2-particle-speed":"recognize the taught particle explanation of warming (SC7.4.2)","s7-u2-thermometer-test":"recognize what makes an instrument test sound (SC7.6.1)","s7-u3-controls-judge":"spot the confounded volume in a reported solubility comparison (SC7.9.5)","s7-u3-cr-best-fit":"run the taught line of best fit routine in cued parts (SC7.9.3)","s7-u3-cr-classify":"classify a mixture from lab observations against the taught criteria (SC7.7.2)","s7-u3-cr-concentration":"compare concentrations at a common volume (SC7.7.4)","s7-u3-cr-design-solubility":"assemble a solubility study design from the elements the stem names (SC7.9.5)","s7-u3-cr-dissolving":"produce the taught particle account of dissolving (SC7.7.3)","s7-u3-cr-salt-decision":"weigh road salt's effects across three categories into a defended recommendation (SC7.8.6)","s7-u3-cr-separate":"choose and explain a separation method from component properties (SC7.7.6)","s7-u3-cr-three-part":"run the taught two-step separation sequence in order (SC7.7.7)","s7-u3-delimit-plan":"judge a plan against its own delimited question (SC7.9.2)","s7-u3-extrapolate":"extrapolate a solubility line of best fit and read the value (SC7.9.3)","s7-u3-salt-science":"apply the stated particle-count principle to de-icing chemicals (SC7.8.5)","s7-u3-separation-property":"name the property a described separation exploits (SC7.7.6)","s7-u3-solubility-gas-claim":"judge a gas solubility claim against described observations (SC7.7.5)","s7-u4-cr-big-picture":"connect three given observations to the taught sea floor spreading explanation (SC7.11.3)","s7-u4-cr-change-explain":"produce the taught theory-change account for one body of evidence (SC7.11.4)","s7-u4-cr-conclusion":"state a conclusion from drainage data and judge the initial idea (SC7.12.9)","s7-u4-cr-design-investigation":"assemble a fair test design from the elements the stem names (SC7.12.5)","s7-u4-cr-distribution":"describe the event distribution and produce the taught plate boundary inference (SC7.10.5)","s7-u4-cr-event-compare":"compare earthquake and eruption causes and effects from the taught accounts (SC7.10.4)","s7-u4-cr-mineral-tests":"select taught mineral tests that distinguish a look-alike pair (SC7.10.1)","s7-u4-cr-mountain-explain":"produce the taught collision account of the Himalayas (SC7.10.6)","s7-u4-cr-pattern":"describe drainage data and produce the taught permeability account (SC7.12.8)","s7-u4-cr-rock-journey":"trace a rock cycle journey naming the processes in order (SC7.10.2)","s7-u4-cr-theory-evolved":"produce the taught drift to plate tectonics account in named parts (SC7.11.1)","s7-u4-cr-timeline":"order first appearances by era and justify one boundary (SC7.10.7)","s7-u4-cr-weathering":"trace cliff material to soil or sedimentary rock through the taught processes (SC7.10.8)","s7-u4-new-evidence":"recognize the taught evidence account for plate tectonics (SC7.11.1)","s7-u4-pattern-infer":"infer the taught relationship from a plotted or tabulated pattern (SC7.12.8)","s7-u4-question-best":"recognize the strongest investigable question by the taught criteria (SC7.12.4)","s7-u4-ring-of-fire":"recall what the Ring of Fire coincides with (SC7.10.5)"};
+/* ============ Contextual story entries (generated) ============ */
+/* Built by assemble-bank.py from the CONTEXT manifests in the unit
+   files (December 16, 2026, Jason's set-composition ruling):
+   entries whose generator deals a story or word-problem stem.
+   The composer deals each of these at most once per set; when
+   they run out the set deals short rather than repeating one. */
+window.__BANK_CONTEXT={"s7-u1-career-scenario":1,"s7-u1-cr-defend-position":1,"s7-u1-cr-effect-chain":1,"s7-u1-cr-factor-effect":1,"s7-u1-cr-habitat-defence":1,"s7-u1-cr-harvest-decision":1,"s7-u1-cr-marsh-change":1,"s7-u1-cr-niche-roles":1,"s7-u1-cr-succession-change":1,"s7-u1-cr-succession-evidence":1,"s7-u1-groups-interest":1,"s7-u1-habitat-tradeoffs":1,"s7-u1-succession-claim":1,"s7-u1-succession-data":1,"s7-u1-succession-sites":1,"s7-u2-cr-heating-decision":1,"s7-u2-cr-instrument-design":1,"s7-u2-cr-instrument-jobs":1,"s7-u2-cr-instrument-pair":1,"s7-u2-cr-specific-heat":1,"s7-u2-cr-thermometer-choice":1,"s7-u3-cr-salt-decision":1,"s7-u3-solubility-gas-claim":1,"s7-u4-canadian-scenario":1,"s7-u4-cr-event-compare":1,"s7-u4-cr-soil-choice":1,"s7-u4-cr-soil-formation":1,"s7-u4-event-effects":1,"s7-u4-mountain-process":1};

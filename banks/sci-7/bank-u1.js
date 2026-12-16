@@ -172,6 +172,25 @@ function s7WebQ(web) { return foodWebSVG(web.nodes, web.links); }
 
 /* ---------- SC7.1.1 Biotic and abiotic factors ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s7-u1-cr-factor-effect
+// CONTEXT: s7-u1-cr-niche-roles
+// CONTEXT: s7-u1-cr-harvest-decision
+// CONTEXT: s7-u1-career-scenario
+// CONTEXT: s7-u1-habitat-tradeoffs
+// CONTEXT: s7-u1-cr-habitat-defence
+// CONTEXT: s7-u1-groups-interest
+// CONTEXT: s7-u1-cr-defend-position
+// CONTEXT: s7-u1-cr-marsh-change
+// CONTEXT: s7-u1-cr-effect-chain
+// CONTEXT: s7-u1-cr-succession-evidence
+// CONTEXT: s7-u1-succession-sites
+// CONTEXT: s7-u1-succession-claim
+// CONTEXT: s7-u1-succession-data
+// CONTEXT: s7-u1-cr-succession-change
 E("s7-u1-factor-classify", 1, ["SC7.1.1"], 1, "gen", function () {
   var sets = [
     { place: "a bog", ab: "acidic water", bi: ["sphagnum moss", "black flies", "pitcher plants"] },

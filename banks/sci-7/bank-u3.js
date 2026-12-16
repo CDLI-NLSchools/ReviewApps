@@ -126,6 +126,12 @@
 // BIMODAL: s7-u3-daily-technique-choose=b
 
 /* ---------- SC7.7.1 Pure substances and mixtures ---------- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s7-u3-cr-salt-decision
+// CONTEXT: s7-u3-solubility-gas-claim
 E("s7-u3-classify-pure", 3, ["SC7.7.1"], 1, "gen", function () {
   var cases = [
     { s: "table salt, made of one kind of particle throughout", key: "A pure substance", d: ["A mixture", "A solution", "A mechanical mixture"] },

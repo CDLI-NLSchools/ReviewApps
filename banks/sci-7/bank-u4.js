@@ -153,6 +153,16 @@
 
 /* ---------- SC7.10.1 Classify minerals by physical properties ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s7-u4-event-effects
+// CONTEXT: s7-u4-cr-event-compare
+// CONTEXT: s7-u4-mountain-process
+// CONTEXT: s7-u4-canadian-scenario
+// CONTEXT: s7-u4-cr-soil-choice
+// CONTEXT: s7-u4-cr-soil-formation
 E("s7-u4-mineral-properties", 4, ["SC7.10.1"], 1, "gen", function () {
   var sets = [
     { obs: "A student rubs a mineral across an unglazed porcelain plate and studies the colour of the powder it leaves behind", prop: "Its streak", others: ["Its cleavage", "Its crystal form", "Its hardness"] },

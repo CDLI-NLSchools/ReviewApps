@@ -137,6 +137,16 @@
 // BIMODAL: s7-u2-safety-scenario=b
 
 /* ---------- SC7.4.1 Instruments used to measure temperature ---------- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s7-u2-cr-instrument-jobs
+// CONTEXT: s7-u2-cr-heating-decision
+// CONTEXT: s7-u2-cr-thermometer-choice
+// CONTEXT: s7-u2-cr-instrument-design
+// CONTEXT: s7-u2-cr-specific-heat
+// CONTEXT: s7-u2-cr-instrument-pair
 E("s7-u2-instrument-match", 2, ["SC7.4.1"], 1, "gen", function () {
   var cases = [
     { job: "measuring the temperature inside a pottery kiln, far hotter than boiling water", key: "a thermocouple thermometer", d: ["a liquid-in-glass thermometer", "a bimetallic strip thermometer", "an infrared thermometer"] },
