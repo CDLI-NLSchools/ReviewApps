@@ -8349,10 +8349,10 @@ E("u9-limitation-cost", 9, ["11.5"], 2, "gen", function(){
 // CRMARKS: u3-gap-power-diff-cr=3
 // CRMARKS: u4-gap-add-eval-cr=2
 // CRMARKS: u4-gap-mono-coeff-cr=2
-// CRMARKS: u4-gap-area-eval-cr=3
+// CRMARKS: u4-gap-area-eval-cr=2
 // CRMARKS: u4-gap-sub-eval-neg-cr=3
-// CRMARKS: u4-gap-perimeter-eval-cr=3
-// CRMARKS: u4-gap-div-eval-cr=3
+// CRMARKS: u4-gap-perimeter-eval-cr=2
+// CRMARKS: u4-gap-div-eval-cr=2
 // CRMARKS: u5-gap-ineq-boundary-cr=2
 // CRMARKS: u5-gap-both-sides-cr=2
 // CRMARKS: u5-gap-min-items-cr=3
@@ -8800,16 +8800,19 @@ E("u3-gap-laws-eval-cr", 3, ["3.12"], 2, "gen", function () {
   return numq(prompt, val, 0.01, sol, { mode: "gap-laws-eval", a: a, tot: tot });
 }, ["Same-base powers are combined with the exponent laws before anything is evaluated.", "Add the exponents for the multiplication in the numerator as the first step."]);
 
-// PG. L2, 3.12, CR 2: simplify in x with the laws, then substitute a value.
+// PG. L2, 3.12, CR 2: simplify in x with the laws; the simplified
+// expression is the graded product. Rewritten December 16, 2026
+// under Jason's G1 ruling (operate-then-evaluate items grade the
+// simplified expression, not the final substituted value): the
+// substitution step is removed because substituting first reaches
+// the same number without applying the laws.
 E("u3-gap-simplify-sub-cr", 3, ["3.12"], 2, "gen", function () {
   var a = ri(2, 4), b = ri(2, 4), c = ri(1, 2);
   var e = a + b - c;
-  var v = pick([2, 3, -2]);
-  var val = Math.pow(v, e);
-  var prompt = "Simplify \\(\\frac{x^{" + a + "} \\times x^{" + b + "}}{x^{" + c + "}}\\), then evaluate the simplified expression when \\(x = " + v + "\\).";
-  var sol = "Simplify with the product and quotient laws first, then substitute: \\[ \\begin{aligned} \\frac{x^{" + a + "} \\times x^{" + b + "}}{x^{" + c + "}} &= x^{" + e + "} \\\\ (" + v + ")^{" + e + "} &= " + fmt(val) + " \\end{aligned} \\] The answer is <b>" + fmt(val) + "</b>.";
-  return numq(prompt, val, 0.01, sol, { mode: "gap-simplify-sub", e: e, v: v });
-}, ["The expression must be simplified to a single power before the value goes in.", "Add the exponents in the numerator as the first step."]);
+  var prompt = "Simplify \\(\\frac{x^{" + a + "} \\times x^{" + b + "}}{x^{" + c + "}}\\). Give the simplified expression as a single power.";
+  var sol = "Simplify with the product and quotient laws: \\[ \\begin{aligned} \\frac{x^{" + a + "} \\times x^{" + b + "}}{x^{" + c + "}} &= \\frac{x^{" + (a + b) + "}}{x^{" + c + "}} \\\\ &= x^{" + e + "} \\end{aligned} \\] The simplified expression is <b>\\(x^{" + e + "}\\)</b>.<br><br><b>Marking points (2 marks):</b> 1 mark for applying the product law in the numerator, giving \\(x^{" + (a + b) + "}\\). 1 mark for applying the quotient law to reach the single power \\(x^{" + e + "}\\).";
+  return textq(prompt, ["x^{" + e + "}"], sol, { mode: "gap-simplify-sub", e: e });
+}, ["The expression must be simplified to a single power; the exponent laws do the work.", "Add the exponents in the numerator as the first step."]);
 
 // PG. L2, 3.11/3.12, CR 3: solve for the exponent by writing the target as a power of the base.
 E("u3-gap-solve-exponent-cr", 3, ["3.11", "3.12"], 2, "gen", function () {
@@ -8891,17 +8894,18 @@ E("u3-gap-laws-mc", 3, ["3.12"], 2, "gen", function () {
 
 /* Unit 4: Polynomials */
 
-// PG. L2, 8.6/8.11, CR 2: add two polynomials, then evaluate at a given x.
+// PG. L2, 8.6/8.11, CR 2: add two polynomials; the simplified sum
+// is the graded product. Rewritten December 16, 2026 under Jason's
+// G1 ruling: the evaluation step is removed, because substituting
+// first reaches the same value without adding the polynomials.
 E("u4-gap-add-eval-cr", 4, ["8.6", "8.11"], 2, "gen", function () {
   var a1 = u4nz(-5, 5), b1 = u4nz(-6, 6), c1 = ri(-6, 6);
   var a2 = u4nz(-5, 5), b2 = u4nz(-6, 6), c2 = ri(-6, 6);
   var sa = a1 + a2, sb = b1 + b2, sc = c1 + c2;
-  var v = ri(2, 4);
-  var ans = sa * v * v + sb * v + sc;
-  var prompt = "Add the polynomials \\((" + u4p(a1, b1, c1) + ") + (" + u4p(a2, b2, c2) + ")\\), then evaluate the sum when \\(x = " + v + "\\).";
-  var sol = "Combine like terms first, then substitute: \\[ \\begin{aligned} (" + u4p(a1, b1, c1) + ") + (" + u4p(a2, b2, c2) + ") &= " + u4p(sa, sb, sc) + " \\\\ " + u4p(sa, sb, sc) + "\\text{ at } x = " + v + " &= " + fmt(ans) + " \\end{aligned} \\] The answer is <b>" + fmt(ans) + "</b>.";
-  return numq(prompt, ans, 0.01, sol, { mode: "gap-add-eval", sa: sa, sb: sb, sc: sc, v: v });
-}, ["The sum must be simplified before the value of x can go in.", "Add the x squared coefficients together as the first step."]);
+  var prompt = "Add the polynomials \\((" + u4p(a1, b1, c1) + ") + (" + u4p(a2, b2, c2) + ")\\). Give the sum in simplified form.";
+  var sol = "Combine like terms, degree by degree: \\[ \\begin{aligned} (" + u4p(a1, b1, c1) + ") + (" + u4p(a2, b2, c2) + ") &= " + u4p(sa, sb, sc) + " \\end{aligned} \\] The simplified sum is <b>\\(" + u4p(sa, sb, sc) + "\\)</b>.<br><br><b>Marking points (2 marks):</b> 1 mark for combining the \\(x^{2}\\) terms and the \\(x\\) terms. 1 mark for the constant term and the final simplified sum.";
+  return textq(prompt, [u4p(sa, sb, sc)], sol, { mode: "gap-add-simplify", sa: sa, sb: sb, sc: sc });
+}, ["Like terms must be grouped before the sum is finished: x squared with x squared, x with x, constants with constants.", "Add the x squared coefficients together as the first step."]);
 
 // PG. L2, 8.8/8.12, CR 2: multiply a monomial through a polynomial, give a named coefficient.
 E("u4-gap-mono-coeff-cr", 4, ["8.8", "8.12"], 2, "gen", function () {
@@ -8915,58 +8919,83 @@ E("u4-gap-mono-coeff-cr", 4, ["8.8", "8.12"], 2, "gen", function () {
   return numq(prompt, ans, 0.01, sol, { mode: "gap-mono-coeff", m: m, b: b });
 }, ["Every term inside the brackets is multiplied, and the named term is read off afterwards.", "Multiply the monomial by the x term inside the brackets as the first step."]);
 
-// PG. L2, 8.12, CR 3: area of a rectangle with binomial sides, evaluated at a given x.
+// PG. L2, 8.12, CR 2: area of a rectangle, length a binomial and
+// width a monomial; the simplified area expression is the graded
+// product. Rewritten December 16, 2026 under Jason's G1 ruling:
+// the evaluation step is removed, because substituting first
+// reached a number without any polynomial multiplication. The
+// width is a monomial because the guide's multiplication work
+// (MA9.8.8, MA9.8.12) covers monomial multipliers only; expanding
+// a product of two binomials is not a method students are given.
 E("u4-gap-area-eval-cr", 4, ["8.12"], 2, "gen", function () {
-  var a = ri(2, 9), b = ri(2, 9), v = ri(2, 6);
-  var s1 = v + a, s2 = v + b, ans = s1 * s2;
-  var prompt = "A rectangular garden plot has length \\((x + " + a + ")\\) metres and width \\((x + " + b + ")\\) metres. Find the area of the plot, in square metres, when \\(x = " + v + "\\).";
-  var sol = "Evaluate each side first, then multiply the sides for the area: \\[ \\begin{aligned} \\text{length} &= " + v + " + " + a + " = " + s1 + " \\\\ \\text{width} &= " + v + " + " + b + " = " + s2 + " \\\\ \\text{area} &= " + s1 + " \\times " + s2 + " = " + ans + " \\end{aligned} \\] The answer is <b>" + ans + " m\\(^{2}\\)</b>.";
-  return numq(prompt, ans, 0.01, sol, { mode: "gap-area-eval", s1: s1, s2: s2 });
-}, ["The area is a product of the two side lengths, and each side must be evaluated first.", "Substitute the value of x into the length as the first step."]);
+  var a = ri(2, 9), c = ri(2, 5);
+  var area = u4p(c, c * a, 0);
+  var prompt = "A rectangular garden plot has length \\((x + " + a + ")\\) metres and width \\((" + u4expr([[c, "x"]]) + ")\\) metres. Write a simplified expression for the area of the plot, in square metres.";
+  var sol = "The area is the length times the width. Multiply the monomial through both terms of the binomial: \\[ \\begin{aligned} \\text{area} &= " + u4expr([[c, "x"]]) + "(x + " + a + ") \\\\ &= " + area + " \\end{aligned} \\] The simplified area is <b>\\(" + area + "\\)</b> square metres.<br><br><b>Marking points (2 marks):</b> 1 mark for multiplying the monomial by the \\(x\\) term, giving \\(" + u4expr([[c, "x^{2}"]]) + "\\). 1 mark for multiplying the monomial by the constant term and writing the simplified area.";
+  return textq(prompt, [area], sol, { mode: "gap-area-simplify", a: a, c: c });
+}, ["The area is the length times the width, and the monomial multiplies every term of the binomial.", "Multiply the monomial by the x term of the binomial as the first step."]);
 
-// PG. L2, 8.7/8.11, CR 3: subtract polynomials (distribute the negative), then evaluate at a negative x.
+// PG. L2, 8.7/8.11, CR 3: subtract polynomials (distribute the
+// negative); the simplified difference is the graded product.
+// Rewritten December 16, 2026 under Jason's G1 ruling: the
+// evaluation step is removed, because substituting first reaches
+// the same value without subtracting the polynomials. The entry
+// id keeps its historical name.
 E("u4-gap-sub-eval-neg-cr", 4, ["8.7", "8.11"], 2, "gen", function () {
   var a1 = u4nz(-5, 5), b1 = u4nz(-6, 6), c1 = ri(-6, 6);
   var a2 = u4nz(-5, 5), b2 = u4nz(-6, 6), c2 = ri(-6, 6);
   var sa = a1 - a2, sb = b1 - b2, sc = c1 - c2;
-  var v = -ri(1, 3);
-  var ans = sa * v * v + sb * v + sc;
-  var prompt = "Subtract \\((" + u4p(a1, b1, c1) + ") - (" + u4p(a2, b2, c2) + ")\\), then evaluate the difference when \\(x = " + v + "\\).";
-  var sol = "Change every sign in the second polynomial first, then combine and substitute: \\[ \\begin{aligned} (" + u4p(a1, b1, c1) + ") - (" + u4p(a2, b2, c2) + ") &= " + u4p(sa, sb, sc) + " \\\\ " + u4p(sa, sb, sc) + "\\text{ at } x = " + v + " &= " + fmt(ans) + " \\end{aligned} \\] The answer is <b>" + fmt(ans) + "</b>.";
-  return numq(prompt, ans, 0.01, sol, { mode: "gap-sub-eval-neg", sa: sa, sb: sb, sc: sc, v: v });
+  var prompt = "Subtract \\((" + u4p(a1, b1, c1) + ") - (" + u4p(a2, b2, c2) + ")\\). Give the difference in simplified form.";
+  var sol = "Change every sign in the second polynomial first, then combine like terms: \\[ \\begin{aligned} (" + u4p(a1, b1, c1) + ") - (" + u4p(a2, b2, c2) + ") &= (" + u4p(a1, b1, c1) + ") + (" + u4p(-a2, -b2, -c2) + ") \\\\ &= " + u4p(sa, sb, sc) + " \\end{aligned} \\] The simplified difference is <b>\\(" + u4p(sa, sb, sc) + "\\)</b>.<br><br><b>Marking points (3 marks):</b> 1 mark for changing every sign in the second polynomial. 1 mark for combining the \\(x^{2}\\) terms and the \\(x\\) terms. 1 mark for the constant term and the final simplified difference.";
+  return textq(prompt, [u4p(sa, sb, sc)], sol, { mode: "gap-sub-simplify", sa: sa, sb: sb, sc: sc });
 }, ["Subtraction flips every sign in the second polynomial before like terms are combined.", "Rewrite the second polynomial with every sign changed as the first step."]);
 
-// PG. L2, 8.5/8.6, CR 3: simplify a polynomial perimeter, then evaluate.
-E("u4-gap-perimeter-eval-cr", 4, ["8.5", "8.6"], 2, "gen", function () {
-  /* Constraint, November 26, 2026 (Jason's ruling 8 on the Math 9 guide audit):
-     the draw is rejection-sampled until every side length at the given x is
-     positive. Unconstrained, about half the draws dealt a negative or zero
-     side or perimeter (dealt keys of -32, -25, -9, -1 and 0 cm). */
-  var a1, b1, a2, b2, a3, b3, v;
+// PG. L2, 8.6/8.11, CR 2: simplify a polynomial perimeter; the
+// simplified expression is the graded product. Rewritten
+// December 16, 2026 under Jason's G1 ruling: the evaluation step
+// is removed, because substituting first reaches the same value
+// without adding the side expressions. Retagged from 8.5/8.6 to
+// 8.6/8.11 the same day: the solution performs addition of
+// polynomials (modelled in 8.6, applied in 8.11), the same
+// tagging as u4-gap-add-eval-cr; 8.5 names identifying equivalent
+// expressions from a given set, which this item does not do.
+// The draw is still rejection-sampled so every side length is
+// positive at x = 3 (the November 26, 2026 sanity constraint,
+// kept as a draw condition now that no value is given).
+E("u4-gap-perimeter-eval-cr", 4, ["8.6", "8.11"], 2, "gen", function () {
+  var a1, b1, a2, b2, a3, b3;
   for (var att = 0; att < 500; att++) {
     a1 = u4nz(-4, 4); b1 = ri(-5, 5); a2 = u4nz(-4, 4); b2 = ri(-5, 5); a3 = u4nz(-4, 4); b3 = ri(-5, 5);
-    v = ri(2, 5);
-    if (a1 * v + b1 > 0 && a2 * v + b2 > 0 && a3 * v + b3 > 0) break;
+    if (a1 * 3 + b1 > 0 && a2 * 3 + b2 > 0 && a3 * 3 + b3 > 0) break;
   }
   var sx = a1 + a2 + a3, sk = b1 + b2 + b3;
-  var ans = sx * v + sk;
   function side(a, b) { return u4expr([[a, "x"], [b, ""]]); }
-  var prompt = "A triangle has side lengths \\((" + side(a1, b1) + ")\\), \\((" + side(a2, b2) + ")\\) and \\((" + side(a3, b3) + ")\\), in centimetres. Find the perimeter of the triangle, in centimetres, when \\(x = " + v + "\\).";
-  var sol = "Add the three sides and simplify first, then substitute: \\[ \\begin{aligned} P &= (" + side(a1, b1) + ") + (" + side(a2, b2) + ") + (" + side(a3, b3) + ") \\\\ &= " + side(sx, sk) + " \\\\ &= " + fmt(ans) + "\\text{ at } x = " + v + " \\end{aligned} \\] The answer is <b>" + fmt(ans) + " cm</b>.";
-  return numq(prompt, ans, 0.01, sol, { mode: "gap-perimeter-eval", sx: sx, sk: sk, v: v });
-}, ["A perimeter is a sum of all the sides, simplified before the value goes in.", "Add the x coefficients from the three sides as the first step."]);
+  var prompt = "A triangle has side lengths \\((" + side(a1, b1) + ")\\), \\((" + side(a2, b2) + ")\\) and \\((" + side(a3, b3) + ")\\), in centimetres. Find a simplified expression for the perimeter of the triangle, in centimetres.";
+  var sol = "Add the three sides and combine like terms: \\[ \\begin{aligned} P &= (" + side(a1, b1) + ") + (" + side(a2, b2) + ") + (" + side(a3, b3) + ") \\\\ &= " + side(sx, sk) + " \\end{aligned} \\] The simplified perimeter is <b>\\(" + side(sx, sk) + "\\)</b> cm.<br><br><b>Marking points (2 marks):</b> 1 mark for adding the \\(x\\) coefficients from the three sides. 1 mark for the constant terms and the final simplified expression.";
+  return textq(prompt, [side(sx, sk)], sol, { mode: "gap-perimeter-simplify", sx: sx, sk: sk });
+}, ["A perimeter is a sum of all the sides, and the sum is not finished until like terms are combined.", "Add the x coefficients from the three sides as the first step."]);
 
-// PG. L2, 8.9/8.12, CR 3: divide a polynomial by a monomial, then evaluate the quotient.
+// PG. L2, 8.9/8.12, CR 2: divide a polynomial by a monomial; the
+// simplified quotient is the graded product. Rewritten
+// December 16, 2026 under Jason's G1 ruling: the evaluation step
+// is removed, because substituting first reaches the same value
+// without dividing. The rewrite also repairs a key fault found by
+// independent recomputation the same day: the earlier generator
+// dealt a quadratic dividend and stated the quotient of the
+// matching cubic, so its key disagreed with the true quotient of
+// its own prompt on 39 of 40 sampled deals. The dividend is now
+// built from the quotient (quotient times the monomial), with no
+// constant term, so the quotient is a polynomial of degree 1 and
+// the dividend stays within the guide's degree cap (MA9.8.9).
 E("u4-gap-div-eval-cr", 4, ["8.9", "8.12"], 2, "gen", function () {
   var m = pick([2, 3, 4]);
-  var qa = u4nz(-5, 5), qb = u4nz(-6, 6), qc = ri(-5, 5);
-  var A = m * qa, B = m * qb, C = m * qc;
-  var v = ri(2, 4);
-  var ans = qa * v * v + qb * v + qc;
-  var prompt = "Divide \\((" + u4p(A, B, C) + ") \\div " + m + "x\\), then evaluate the quotient when \\(x = " + v + "\\).";
-  var sol = "Divide every term by the monomial first, then substitute: \\[ \\begin{aligned} (" + u4p(A, B, C) + ") \\div " + m + "x &= " + u4p(qa, qb, qc) + " \\\\ " + u4p(qa, qb, qc) + "\\text{ at } x = " + v + " &= " + fmt(ans) + " \\end{aligned} \\] The answer is <b>" + fmt(ans) + "</b>.";
-  return numq(prompt, ans, 0.01, sol, { mode: "gap-div-eval", qa: qa, qb: qb, qc: qc, v: v });
-}, ["Each term of the polynomial is divided separately before the value goes in.", "Divide the x squared term by the monomial as the first step."]);
+  var qa = u4nz(-5, 5), qb = u4nz(-6, 6);
+  var A = m * qa, B = m * qb;
+  var quot = u4expr([[qa, "x"], [qb, ""]]);
+  var prompt = "Divide \\((" + u4p(A, B, 0) + ") \\div " + m + "x\\). Give the quotient in simplified form.";
+  var sol = "Divide every term by the monomial: " + fmt(A) + "x^{2} \\div " + m + "x = " + u4expr([[qa, "x"]]) + ", and " + fmt(B) + "x \\div " + m + "x = " + fmt(qb) + ". \\[ \\begin{aligned} (" + u4p(A, B, 0) + ") \\div " + m + "x &= " + quot + " \\end{aligned} \\] The simplified quotient is <b>\\(" + quot + "\\)</b>.<br><br><b>Marking points (2 marks):</b> 1 mark for dividing the \\(x^{2}\\) term by the monomial. 1 mark for dividing the \\(x\\) term and writing the simplified quotient.";
+  return textq(prompt, [quot], sol, { mode: "gap-div-simplify", qa: qa, qb: qb });
+}, ["Each term of the polynomial is divided by the monomial separately.", "Divide the x squared term by the monomial as the first step."]);
 
 
 /* Unit 5: Linear Equations and Inequalities */
@@ -12285,7 +12314,7 @@ BANK.forEach(function(e){if(({"u7-complete-new-rules":1})[e.id])e.noExample=true
 /* ============ Constructed-response marks (generated) ============ */
 /* Built by assemble-bank.py from the CRMARKS manifests at the top of
    each unit file. Exam Section B draws only from these entries. */
-window.__BANK_CRMARKS={"u1-frac-context":3,"u1-gap-brackets-cr":3,"u1-gap-div-add-cr":3,"u1-gap-mean-target-cr":3,"u1-gap-order-ops-cr":2,"u1-gap-total-change-cr":3,"u1-gap-two-expr-diff-cr":2,"u1-money-decimals":3,"u1-multistep-rational":3,"u1-ooo-brackets-mc":2,"u1-ooo-calc-display":2,"u1-ooo-calculator":2,"u1-ooo-error-value":3,"u1-ooo-evaluate-mc":3,"u1-ordering-reasoning-var":2,"u1-pk-add-context":2,"u1-pk-add-sub-decimals":2,"u1-pk-add-unlike":2,"u1-pk-divide-fractions":2,"u1-pk-identify-operation":2,"u1-pk-mult-decimals":2,"u1-pk-multiply-fractions":2,"u1-pk-ooo-evaluate":2,"u1-pk-order-mixed":2,"u1-pk-sub-unlike":2,"u1-pkf-area-model-product":2,"u1-pkf-context-divide-expression":2,"u1-pkf-div-decimals":2,"u1-pkf-estimate-product-benchmark":2,"u1-pkf-fact-division":2,"u1-pkf-fact-halving":2,"u1-pkf-fact-recall":2,"u1-pkf-frontend-prod-quot":2,"u1-pkf-frontend-sum":2,"u1-pkf-model-frac-times-whole":2,"u1-pkf-model-whole-div-frac":2,"u1-pkf-mult-model-chips":2,"u1-pkf-order-below":2,"u1-pkf-order-line":2,"u1-pkf-product-sign-apply":2,"u1-pkf-quotient-sign-apply":2,"u1-pkf-reasonableness":2,"u2-approx-explain-gen":2,"u2-best-estimate-side":2,"u2-calc-root-round":2,"u2-estimate-between":2,"u2-gap-composite-sa-mc":2,"u2-gap-estimate-best-mc":2,"u2-gap-estimate-gap-cr":2,"u2-gap-hidden-area-mc":2,"u2-gap-number-from-root-mc":2,"u2-gap-pyramid-roof-mc":3,"u2-gap-pyramid-slant-cr":3,"u2-gap-sa-cans-mc":2,"u2-gap-why-approx-mc":3,"u2-number-from-root":2,"u2-overlap":2,"u2-overlap-hidden":2,"u2-pk-estimate-between":2,"u2-pk-sqrt-perfect":2,"u2-pk-square-of-number":2,"u2-sa-composite-rect":3,"u2-sa-cyl-on-prism":3,"u2-sa-problem":2,"u2-sa-tri-context":3,"u2-spot-error":3,"u2-sqrt-fraction":2,"u2-sqrt-perfect":2,"u2-square-from-root":2,"u2-why-approx":2,"u3-combined-laws-evaluate":3,"u3-cube-volume-face":2,"u3-difference-of-powers":2,"u3-error-like-powers":3,"u3-error-two-laws":3,"u3-evaluate-power-neg":2,"u3-evaluate-two-bases":3,"u3-expansion-value":2,"u3-explanations-var":3,"u3-find-the-error":3,"u3-gap-growth-excess-cr":3,"u3-gap-laws-eval-cr":2,"u3-gap-laws-mc":3,"u3-gap-power-diff-cr":3,"u3-gap-sci-product-cr":3,"u3-gap-simplify-sub-cr":2,"u3-gap-solve-exponent-cr":3,"u3-growth-power-mc":2,"u3-interchanged-base-exponent":2,"u3-law-then-sum-difference":2,"u3-laws-mixed-eval":3,"u3-paren-powers-set":2,"u3-parentheses-sign":2,"u3-pattern-then-sum":2,"u3-pk-annex-zeros":2,"u3-pk-doubling-step":2,"u3-pk-product-sign":2,"u3-pk-quotient-sign":2,"u3-pk-repeated-product":2,"u3-pk-repeated-write":2,"u3-power-from-product":2,"u3-power-from-repeated":2,"u3-power-model-var":2,"u3-power-of-power-law":2,"u3-power-of-product-quotient":3,"u3-product-law":2,"u3-quotient-law":2,"u3-repeated-multiplication":2,"u3-repeated-product-form":2,"u3-repeated-to-value":2,"u3-sum-of-powers":3,"u3-test-the-claim":3,"u3-three-laws-evaluate":3,"u3-two-laws-context":2,"u3-two-laws-evaluate":3,"u3-zero-exponent":2,"u3-zero-exponent-arises":3,"u3-zero-pattern":2,"u4-add":3,"u4-addsub-xy":2,"u4-area-monomial":2,"u4-degree":2,"u4-divide-missing-term":3,"u4-divide-monomial":2,"u4-equivalent":2,"u4-expr-to-tiles":2,"u4-gap-add-eval-cr":2,"u4-gap-area-eval-cr":3,"u4-gap-div-eval-cr":3,"u4-gap-mono-coeff-cr":2,"u4-gap-perimeter-eval-cr":3,"u4-gap-sub-eval-neg-cr":3,"u4-missing":3,"u4-mult-div-mixed":2,"u4-mult-monomial-area":3,"u4-multiply-monomial":3,"u4-parts":2,"u4-pk-identify-parts":2,"u4-pk-solve-one-step":2,"u4-subtract":3,"u4-tiles-addsub":2,"u4-tiles-figure-build":2,"u4-tiles-figure-expr":2,"u4-tiles-to-expr":2,"u5-balance-model":2,"u5-context-graph":2,"u5-gap-both-sides-cr":2,"u5-gap-ineq-boundary-cr":2,"u5-gap-min-items-cr":3,"u5-gap-solve-eval-cr":3,"u5-graph-to-ineq":2,"u5-ineq-substitution-check":3,"u5-ineq-to-words":2,"u5-inspection-basic":2,"u5-list-satisfies":2,"u5-meaning-of-solution":2,"u5-pk-identify-error":3,"u5-pk-misplaced":2,"u5-pk-model-equation":3,"u5-pk-numberline-place":2,"u5-pk-verify-solution":2,"u5-pkf-solve-one-step":2,"u5-pkf-visual-step":2,"u5-solve-brackets-both":3,"u5-solve-ineq-addsub":3,"u5-solve-ineq-addsub-choose":2,"u5-solve-ineq-neg-flip":3,"u5-solve-ineq-pos-div":2,"u5-solve-ineq-two-step-choose":2,"u5-solve-two-step":3,"u5-translate-inequality":2,"u5-trial-table":2,"u5-verify-error":2,"u5-which-is-solution":2,"u5-word-brackets":2,"u5-word-two-step":3,"u6-context-equation":2,"u6-extrapolate-graph":3,"u6-gap-break-even-cr":3,"u6-gap-inverse-cr":3,"u6-gap-missing-coord-cr":2,"u6-gap-pattern-far-cr":3,"u6-gap-slope-table-cr":2,"u6-graph-describe":3,"u6-graph-equation":3,"u6-interpolate-graph":3,"u6-pattern-figure-expr":3,"u6-pattern-large":2,"u6-pattern-solve-n":3,"u6-pattern-word-total":2,"u6-pk-construct-graph":2,"u6-pk-describe-graph":3,"u6-pk-pattern-expression":3,"u6-point-on-graph":2,"u6-table-equation":3,"u6-table-extend":3,"u6-two-plans-graph":3,"u7-arising-symmetry":2,"u7-artwork-symmetry-var":2,"u7-artwork-types-var":2,"u7-blades-rotation":2,"u7-choose-similar-drawing":3,"u7-classify-lines":2,"u7-complete-half":2,"u7-complete-new-rules":3,"u7-complete-pair":3,"u7-complete-transformation":3,"u7-draw-similar-num":3,"u7-gap-area-scale-cr":3,"u7-gap-map-time-cr":2,"u7-gap-perimeter-scale-cr":3,"u7-gap-scale-apply-cr":2,"u7-gap-shadow-diff-cr":3,"u7-indirect-measure-num":2,"u7-lines-symmetry":2,"u7-medallion-symmetry":3,"u7-mirror-line":2,"u7-pk-ratio-simplest":2,"u7-pk-reflect-point":2,"u7-pk-tess-transform":2,"u7-pk-transform-describe":2,"u7-pk-two-term-ratio":2,"u7-plan-dimensions":2,"u7-proportional-check":3,"u7-proportional-triangles":3,"u7-related-shapes":2,"u7-rotate-pair":3,"u7-rotate-vertex":2,"u7-rotation-symmetry-var":2,"u7-scale-draw-num":3,"u7-scale-media-var":2,"u7-similar-context-num":3,"u7-similar-pair":3,"u7-similar-two-step-num":3,"u7-similar-verdict":2,"u7-tessellation-turns-var":2,"u7-tessellation-var":2,"u7-transformation-symmetry":2,"u7-translation-rule":2,"u7-translation-set":2,"u8-add-chord-length-mc":2,"u8-add-same-arc-name":2,"u8-add-semicircle-right-angle":2,"u8-chord-length":3,"u8-chord-perp-bisects":2,"u8-chord-two-step":3,"u8-gap-chord-bisect-cr":3,"u8-gap-cyclic-diag-cr":2,"u8-gap-reflex-arc-cr":2,"u8-gap-semicircle-pyth-cr":3,"u8-gap-tangent-central-cr":3,"u8-gap-two-theorems-mc":2,"u8-inscribed-reflex":3,"u8-pk-central-angles":2,"u8-pk-circumference":2,"u8-pk-parallel-perp":2,"u8-pk-pi-ratio":2,"u8-pk-radius-diameter":2,"u8-same-arc-angles":2,"u8-semicircle-angle":2,"u8-tangent-central-inscribed":2,"u8-tangent-length":3,"u8-tangent-right-angle":2,"u9-assumption-check":2,"u9-collection-biggest-threat":3,"u9-collection-problem":3,"u9-combined-decision":3,"u9-gap-complement-pct-cr":3,"u9-gap-decision-evidence-cr":3,"u9-gap-expected-freq-cr":2,"u9-gap-fix-the-survey-cr":3,"u9-gap-freq-mean-cr":2,"u9-gap-freq-mean-mc":2,"u9-gap-mean-diff-cr":3,"u9-gap-sample-scale-cr":3,"u9-gap-win-points-cr":3,"u9-generalization-written-cr":2,"u9-influence-pair":3,"u9-limitation-cost":2,"u9-match-influence":3,"u9-media-convert":2,"u9-pk-circle-graph":2,"u9-pk-exp-vs-theor":2,"u9-pk-mean-basic":2,"u9-pk-median-mode":2,"u9-pk-misleading-format":2,"u9-pk-prob-basic":2,"u9-pk-product-rule":2,"u9-pkf-mean-basic":2,"u9-pkf-median-mode":2,"u9-pkf-range-basic":2,"u9-population-limitation":2,"u9-population-plan":2,"u9-same-number-two-sides":3,"u9-sample-share":2,"u9-two-sides-percent":3};
+window.__BANK_CRMARKS={"u1-frac-context":3,"u1-gap-brackets-cr":3,"u1-gap-div-add-cr":3,"u1-gap-mean-target-cr":3,"u1-gap-order-ops-cr":2,"u1-gap-total-change-cr":3,"u1-gap-two-expr-diff-cr":2,"u1-money-decimals":3,"u1-multistep-rational":3,"u1-ooo-brackets-mc":2,"u1-ooo-calc-display":2,"u1-ooo-calculator":2,"u1-ooo-error-value":3,"u1-ooo-evaluate-mc":3,"u1-ordering-reasoning-var":2,"u1-pk-add-context":2,"u1-pk-add-sub-decimals":2,"u1-pk-add-unlike":2,"u1-pk-divide-fractions":2,"u1-pk-identify-operation":2,"u1-pk-mult-decimals":2,"u1-pk-multiply-fractions":2,"u1-pk-ooo-evaluate":2,"u1-pk-order-mixed":2,"u1-pk-sub-unlike":2,"u1-pkf-area-model-product":2,"u1-pkf-context-divide-expression":2,"u1-pkf-div-decimals":2,"u1-pkf-estimate-product-benchmark":2,"u1-pkf-fact-division":2,"u1-pkf-fact-halving":2,"u1-pkf-fact-recall":2,"u1-pkf-frontend-prod-quot":2,"u1-pkf-frontend-sum":2,"u1-pkf-model-frac-times-whole":2,"u1-pkf-model-whole-div-frac":2,"u1-pkf-mult-model-chips":2,"u1-pkf-order-below":2,"u1-pkf-order-line":2,"u1-pkf-product-sign-apply":2,"u1-pkf-quotient-sign-apply":2,"u1-pkf-reasonableness":2,"u2-approx-explain-gen":2,"u2-best-estimate-side":2,"u2-calc-root-round":2,"u2-estimate-between":2,"u2-gap-composite-sa-mc":2,"u2-gap-estimate-best-mc":2,"u2-gap-estimate-gap-cr":2,"u2-gap-hidden-area-mc":2,"u2-gap-number-from-root-mc":2,"u2-gap-pyramid-roof-mc":3,"u2-gap-pyramid-slant-cr":3,"u2-gap-sa-cans-mc":2,"u2-gap-why-approx-mc":3,"u2-number-from-root":2,"u2-overlap":2,"u2-overlap-hidden":2,"u2-pk-estimate-between":2,"u2-pk-sqrt-perfect":2,"u2-pk-square-of-number":2,"u2-sa-composite-rect":3,"u2-sa-cyl-on-prism":3,"u2-sa-problem":2,"u2-sa-tri-context":3,"u2-spot-error":3,"u2-sqrt-fraction":2,"u2-sqrt-perfect":2,"u2-square-from-root":2,"u2-why-approx":2,"u3-combined-laws-evaluate":3,"u3-cube-volume-face":2,"u3-difference-of-powers":2,"u3-error-like-powers":3,"u3-error-two-laws":3,"u3-evaluate-power-neg":2,"u3-evaluate-two-bases":3,"u3-expansion-value":2,"u3-explanations-var":3,"u3-find-the-error":3,"u3-gap-growth-excess-cr":3,"u3-gap-laws-eval-cr":2,"u3-gap-laws-mc":3,"u3-gap-power-diff-cr":3,"u3-gap-sci-product-cr":3,"u3-gap-simplify-sub-cr":2,"u3-gap-solve-exponent-cr":3,"u3-growth-power-mc":2,"u3-interchanged-base-exponent":2,"u3-law-then-sum-difference":2,"u3-laws-mixed-eval":3,"u3-paren-powers-set":2,"u3-parentheses-sign":2,"u3-pattern-then-sum":2,"u3-pk-annex-zeros":2,"u3-pk-doubling-step":2,"u3-pk-product-sign":2,"u3-pk-quotient-sign":2,"u3-pk-repeated-product":2,"u3-pk-repeated-write":2,"u3-power-from-product":2,"u3-power-from-repeated":2,"u3-power-model-var":2,"u3-power-of-power-law":2,"u3-power-of-product-quotient":3,"u3-product-law":2,"u3-quotient-law":2,"u3-repeated-multiplication":2,"u3-repeated-product-form":2,"u3-repeated-to-value":2,"u3-sum-of-powers":3,"u3-test-the-claim":3,"u3-three-laws-evaluate":3,"u3-two-laws-context":2,"u3-two-laws-evaluate":3,"u3-zero-exponent":2,"u3-zero-exponent-arises":3,"u3-zero-pattern":2,"u4-add":3,"u4-addsub-xy":2,"u4-area-monomial":2,"u4-degree":2,"u4-divide-missing-term":3,"u4-divide-monomial":2,"u4-equivalent":2,"u4-expr-to-tiles":2,"u4-gap-add-eval-cr":2,"u4-gap-area-eval-cr":2,"u4-gap-div-eval-cr":2,"u4-gap-mono-coeff-cr":2,"u4-gap-perimeter-eval-cr":2,"u4-gap-sub-eval-neg-cr":3,"u4-missing":3,"u4-mult-div-mixed":2,"u4-mult-monomial-area":3,"u4-multiply-monomial":3,"u4-parts":2,"u4-pk-identify-parts":2,"u4-pk-solve-one-step":2,"u4-subtract":3,"u4-tiles-addsub":2,"u4-tiles-figure-build":2,"u4-tiles-figure-expr":2,"u4-tiles-to-expr":2,"u5-balance-model":2,"u5-context-graph":2,"u5-gap-both-sides-cr":2,"u5-gap-ineq-boundary-cr":2,"u5-gap-min-items-cr":3,"u5-gap-solve-eval-cr":3,"u5-graph-to-ineq":2,"u5-ineq-substitution-check":3,"u5-ineq-to-words":2,"u5-inspection-basic":2,"u5-list-satisfies":2,"u5-meaning-of-solution":2,"u5-pk-identify-error":3,"u5-pk-misplaced":2,"u5-pk-model-equation":3,"u5-pk-numberline-place":2,"u5-pk-verify-solution":2,"u5-pkf-solve-one-step":2,"u5-pkf-visual-step":2,"u5-solve-brackets-both":3,"u5-solve-ineq-addsub":3,"u5-solve-ineq-addsub-choose":2,"u5-solve-ineq-neg-flip":3,"u5-solve-ineq-pos-div":2,"u5-solve-ineq-two-step-choose":2,"u5-solve-two-step":3,"u5-translate-inequality":2,"u5-trial-table":2,"u5-verify-error":2,"u5-which-is-solution":2,"u5-word-brackets":2,"u5-word-two-step":3,"u6-context-equation":2,"u6-extrapolate-graph":3,"u6-gap-break-even-cr":3,"u6-gap-inverse-cr":3,"u6-gap-missing-coord-cr":2,"u6-gap-pattern-far-cr":3,"u6-gap-slope-table-cr":2,"u6-graph-describe":3,"u6-graph-equation":3,"u6-interpolate-graph":3,"u6-pattern-figure-expr":3,"u6-pattern-large":2,"u6-pattern-solve-n":3,"u6-pattern-word-total":2,"u6-pk-construct-graph":2,"u6-pk-describe-graph":3,"u6-pk-pattern-expression":3,"u6-point-on-graph":2,"u6-table-equation":3,"u6-table-extend":3,"u6-two-plans-graph":3,"u7-arising-symmetry":2,"u7-artwork-symmetry-var":2,"u7-artwork-types-var":2,"u7-blades-rotation":2,"u7-choose-similar-drawing":3,"u7-classify-lines":2,"u7-complete-half":2,"u7-complete-new-rules":3,"u7-complete-pair":3,"u7-complete-transformation":3,"u7-draw-similar-num":3,"u7-gap-area-scale-cr":3,"u7-gap-map-time-cr":2,"u7-gap-perimeter-scale-cr":3,"u7-gap-scale-apply-cr":2,"u7-gap-shadow-diff-cr":3,"u7-indirect-measure-num":2,"u7-lines-symmetry":2,"u7-medallion-symmetry":3,"u7-mirror-line":2,"u7-pk-ratio-simplest":2,"u7-pk-reflect-point":2,"u7-pk-tess-transform":2,"u7-pk-transform-describe":2,"u7-pk-two-term-ratio":2,"u7-plan-dimensions":2,"u7-proportional-check":3,"u7-proportional-triangles":3,"u7-related-shapes":2,"u7-rotate-pair":3,"u7-rotate-vertex":2,"u7-rotation-symmetry-var":2,"u7-scale-draw-num":3,"u7-scale-media-var":2,"u7-similar-context-num":3,"u7-similar-pair":3,"u7-similar-two-step-num":3,"u7-similar-verdict":2,"u7-tessellation-turns-var":2,"u7-tessellation-var":2,"u7-transformation-symmetry":2,"u7-translation-rule":2,"u7-translation-set":2,"u8-add-chord-length-mc":2,"u8-add-same-arc-name":2,"u8-add-semicircle-right-angle":2,"u8-chord-length":3,"u8-chord-perp-bisects":2,"u8-chord-two-step":3,"u8-gap-chord-bisect-cr":3,"u8-gap-cyclic-diag-cr":2,"u8-gap-reflex-arc-cr":2,"u8-gap-semicircle-pyth-cr":3,"u8-gap-tangent-central-cr":3,"u8-gap-two-theorems-mc":2,"u8-inscribed-reflex":3,"u8-pk-central-angles":2,"u8-pk-circumference":2,"u8-pk-parallel-perp":2,"u8-pk-pi-ratio":2,"u8-pk-radius-diameter":2,"u8-same-arc-angles":2,"u8-semicircle-angle":2,"u8-tangent-central-inscribed":2,"u8-tangent-length":3,"u8-tangent-right-angle":2,"u9-assumption-check":2,"u9-collection-biggest-threat":3,"u9-collection-problem":3,"u9-combined-decision":3,"u9-gap-complement-pct-cr":3,"u9-gap-decision-evidence-cr":3,"u9-gap-expected-freq-cr":2,"u9-gap-fix-the-survey-cr":3,"u9-gap-freq-mean-cr":2,"u9-gap-freq-mean-mc":2,"u9-gap-mean-diff-cr":3,"u9-gap-sample-scale-cr":3,"u9-gap-win-points-cr":3,"u9-generalization-written-cr":2,"u9-influence-pair":3,"u9-limitation-cost":2,"u9-match-influence":3,"u9-media-convert":2,"u9-pk-circle-graph":2,"u9-pk-exp-vs-theor":2,"u9-pk-mean-basic":2,"u9-pk-median-mode":2,"u9-pk-misleading-format":2,"u9-pk-prob-basic":2,"u9-pk-product-rule":2,"u9-pkf-mean-basic":2,"u9-pkf-median-mode":2,"u9-pkf-range-basic":2,"u9-population-limitation":2,"u9-population-plan":2,"u9-same-number-two-sides":3,"u9-sample-share":2,"u9-two-sides-percent":3};
 /* ============ Bimodal entries (generated) ============ */
 /* Built by assemble-bank.py from the BIMODAL manifests in the unit
    files (Spec-Bimodal-Questions-2026-11-19.md): entries whose

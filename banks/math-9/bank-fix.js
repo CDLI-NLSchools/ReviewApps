@@ -21,10 +21,10 @@
 // CRMARKS: u3-gap-power-diff-cr=3
 // CRMARKS: u4-gap-add-eval-cr=2
 // CRMARKS: u4-gap-mono-coeff-cr=2
-// CRMARKS: u4-gap-area-eval-cr=3
+// CRMARKS: u4-gap-area-eval-cr=2
 // CRMARKS: u4-gap-sub-eval-neg-cr=3
-// CRMARKS: u4-gap-perimeter-eval-cr=3
-// CRMARKS: u4-gap-div-eval-cr=3
+// CRMARKS: u4-gap-perimeter-eval-cr=2
+// CRMARKS: u4-gap-div-eval-cr=2
 // CRMARKS: u5-gap-ineq-boundary-cr=2
 // CRMARKS: u5-gap-both-sides-cr=2
 // CRMARKS: u5-gap-min-items-cr=3
@@ -81,6 +81,31 @@
 /* Unit 1: Rational Numbers */
 
 // PG. L2, 6.2, CR 2: signed fraction times a negative decimal, then an addition.
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u1-gap-total-change-cr
+// CONTEXT: u2-gap-pyramid-slant-cr
+// CONTEXT: u2-gap-composite-sa-mc
+// CONTEXT: u2-gap-hidden-area-mc
+// CONTEXT: u2-gap-sa-cans-mc
+// CONTEXT: u2-gap-pyramid-roof-mc
+// CONTEXT: u3-gap-growth-excess-cr
+// CONTEXT: u4-gap-area-eval-cr
+// CONTEXT: u5-gap-min-items-cr
+// CONTEXT: u6-gap-break-even-cr
+// CONTEXT: u6-gap-inverse-cr
+// CONTEXT: u7-gap-scale-apply-cr
+// CONTEXT: u7-gap-map-time-cr
+// CONTEXT: u7-gap-shadow-diff-cr
+// CONTEXT: u8-gap-chord-bisect-cr
+// CONTEXT: u8-gap-semicircle-pyth-cr
+// CONTEXT: u9-gap-sample-scale-cr
+// CONTEXT: u9-gap-win-points-cr
+// CONTEXT: u9-gap-complement-pct-cr
+// CONTEXT: u9-gap-fix-the-survey-cr
+// CONTEXT: u9-gap-decision-evidence-cr
 E("u1-gap-order-ops-cr", 1, ["6.2"], 2, "gen", function () {
   var q = pick([2, 4, 5, 8, 10]);
   var p = ri(1, 9);
@@ -106,21 +131,25 @@ E("u1-gap-two-expr-diff-cr", 1, ["6.1"], 2, "gen", function () {
   return numq(prompt, ans, 0.01, sol, { mode: "gap-two-expr", A: A, B: B });
 }, ["Work out the value of each expression on its own before you subtract.", "Start with expression A: add its two fractions using a common denominator."]);
 
-// PG. L2, 6.1, CR 3: mean of signed decimals, then the distance from a target.
-E("u1-gap-mean-target-cr", 1, ["6.1"], 2, "gen", function () {
+// PG. L1, 6.1, CR 3: mean of four signed-decimal morning temperatures; the mean
+// itself is the graded answer. Rewritten December 16, 2026 under Jason's no-bolt-on
+// ruling: the earlier form graded the distance from the mean to a manufactured
+// target temperature. Level 2 to 1 the same day: with the bolt-on step gone, the
+// demand is one taught routine (add four signed decimals, divide by 4), this bank's
+// Level 1 demand. Flagged for Jason in the rewrite report.
+E("u1-gap-mean-target-cr", 1, ["6.1"], 1, "gen", function () {
   var t1 = ri(-80, 80), t2 = ri(-80, 80), t3 = ri(-80, 80);
   var rem = (4 - (((t1 + t2 + t3) % 4) + 4) % 4) % 4;
   var t4 = rem + 4 * ri(-18, 18);
   if (t4 < -80 || t4 > 80) t4 = rem;
   var vals = [t1 / 10, t2 / 10, t3 / 10, t4 / 10];
+  var sum = (t1 + t2 + t3 + t4) / 10;
   var mean = (t1 + t2 + t3 + t4) / 40;
-  var target = pick([-4, -2, -1, 0, 1, 2, 3, 5]);
-  if (Math.abs(mean - target) < 0.5) target = target + 3;
-  var ans = Math.round(Math.abs(mean - target) * 100) / 100;
-  var prompt = "Four morning temperatures in degrees are " + vals.map(function (v) { return fmt(v); }).join(", ") + ". Find the distance between the mean of the four temperatures and the target temperature of " + fmt(target) + " degrees.";
-  var sol = "Add the temperatures and divide by 4 to get the mean, then measure the distance to the target: \\[ \\begin{aligned} \\text{mean} &= \\frac{" + fmt(vals[0]) + " + " + fmt(vals[1]) + " + " + fmt(vals[2]) + " + " + fmt(vals[3]) + "}{4} = " + fmt(mean) + " \\\\ \\text{distance} &= |" + fmt(mean) + " - " + fmt(target) + "| = " + fmt(ans) + " \\end{aligned} \\] The answer is <b>" + fmt(ans) + "</b>.";
-  return numq(prompt, ans, 0.01, sol, { mode: "gap-mean-target", mean: mean, target: target });
-}, ["The mean comes first; the distance is measured from that mean to the target.", "Add the four temperatures together as the first step."]);
+  var ans = Math.round(mean * 100) / 100;
+  var prompt = "Four morning temperatures in degrees are " + vals.map(function (v) { return fmt(v); }).join(", ") + ". Find the mean of the four temperatures, in degrees.";
+  var sol = "Add the four temperatures, then divide the total by 4: \\[ \\begin{aligned} \\text{sum} &= " + fmt(vals[0]) + " + " + fmt(vals[1]) + " + " + fmt(vals[2]) + " + " + fmt(vals[3]) + " = " + fmt(sum) + " \\\\ \\text{mean} &= \\frac{" + fmt(sum) + "}{4} = " + fmt(mean) + " \\end{aligned} \\] The answer is <b>" + fmt(mean) + "</b> degrees.";
+  return numq(prompt, ans, 0.01, sol, { mode: "gap-mean", mean: mean });
+}, ["The mean is the total of the values divided by how many values there are.", "Add the four temperatures together as the first step."]);
 
 // PG. L2, 6.1/6.2, CR 3: fraction division (flip), then an unlike-denominator addition.
 E("u1-gap-div-add-cr", 1, ["6.1", "6.2"], 2, "gen", function () {
@@ -443,16 +472,19 @@ E("u3-gap-laws-eval-cr", 3, ["3.12"], 2, "gen", function () {
   return numq(prompt, val, 0.01, sol, { mode: "gap-laws-eval", a: a, tot: tot });
 }, ["Same-base powers are combined with the exponent laws before anything is evaluated.", "Add the exponents for the multiplication in the numerator as the first step."]);
 
-// PG. L2, 3.12, CR 2: simplify in x with the laws, then substitute a value.
+// PG. L2, 3.12, CR 2: simplify in x with the laws; the simplified
+// expression is the graded product. Rewritten December 16, 2026
+// under Jason's G1 ruling (operate-then-evaluate items grade the
+// simplified expression, not the final substituted value): the
+// substitution step is removed because substituting first reaches
+// the same number without applying the laws.
 E("u3-gap-simplify-sub-cr", 3, ["3.12"], 2, "gen", function () {
   var a = ri(2, 4), b = ri(2, 4), c = ri(1, 2);
   var e = a + b - c;
-  var v = pick([2, 3, -2]);
-  var val = Math.pow(v, e);
-  var prompt = "Simplify \\(\\frac{x^{" + a + "} \\times x^{" + b + "}}{x^{" + c + "}}\\), then evaluate the simplified expression when \\(x = " + v + "\\).";
-  var sol = "Simplify with the product and quotient laws first, then substitute: \\[ \\begin{aligned} \\frac{x^{" + a + "} \\times x^{" + b + "}}{x^{" + c + "}} &= x^{" + e + "} \\\\ (" + v + ")^{" + e + "} &= " + fmt(val) + " \\end{aligned} \\] The answer is <b>" + fmt(val) + "</b>.";
-  return numq(prompt, val, 0.01, sol, { mode: "gap-simplify-sub", e: e, v: v });
-}, ["The expression must be simplified to a single power before the value goes in.", "Add the exponents in the numerator as the first step."]);
+  var prompt = "Simplify \\(\\frac{x^{" + a + "} \\times x^{" + b + "}}{x^{" + c + "}}\\). Give the simplified expression as a single power.";
+  var sol = "Simplify with the product and quotient laws: \\[ \\begin{aligned} \\frac{x^{" + a + "} \\times x^{" + b + "}}{x^{" + c + "}} &= \\frac{x^{" + (a + b) + "}}{x^{" + c + "}} \\\\ &= x^{" + e + "} \\end{aligned} \\] The simplified expression is <b>\\(x^{" + e + "}\\)</b>.<br><br><b>Marking points (2 marks):</b> 1 mark for applying the product law in the numerator, giving \\(x^{" + (a + b) + "}\\). 1 mark for applying the quotient law to reach the single power \\(x^{" + e + "}\\).";
+  return textq(prompt, ["x^{" + e + "}"], sol, { mode: "gap-simplify-sub", e: e });
+}, ["The expression must be simplified to a single power; the exponent laws do the work.", "Add the exponents in the numerator as the first step."]);
 
 // PG. L2, 3.11/3.12, CR 3: solve for the exponent by writing the target as a power of the base.
 E("u3-gap-solve-exponent-cr", 3, ["3.11", "3.12"], 2, "gen", function () {
@@ -481,18 +513,25 @@ E("u3-gap-sci-product-cr", 3, ["3.12"], 2, "gen", function () {
   return numq(prompt, coeff, 0.01, sol, { mode: "gap-sci-product", coeff: coeff });
 }, ["Multiply the front numbers and the powers of 10 separately, then check the size of the front number.", "Multiply the two coefficients as the first step."]);
 
-// PG. L2, 3.12, CR 3: doubling growth over k periods, then the excess over a target.
-E("u3-gap-growth-excess-cr", 3, ["3.12"], 2, "gen", function () {
+// PG. L2, 3.10, CR 3: doubling growth in three parts: the count after h hours, the
+// increase over the starting count, and the count after a later hour H. Rewritten
+// December 16, 2026 under Jason's no-bolt-on ruling: the earlier form graded the
+// excess over a manufactured target count. The only comparison kept is the increase
+// over the start, which the growth itself produces. Retagged 3.12 to 3.10 the same
+// day: the solution evaluates powers in context (3.10) and applies no exponent law (3.12).
+E("u3-gap-growth-excess-cr", 3, ["3.10"], 2, "gen", function () {
   var n0 = ri(3, 9) * 10;
-  var k = ri(3, 6);
-  var total = n0 * Math.pow(2, k);
-  var frac = pick([0.6, 0.7, 0.75, 0.8]);
-  var target = Math.round(total * frac / 10) * 10;
-  var ans = total - target;
-  var prompt = "A bacteria culture starts with " + n0 + " bacteria and doubles every hour. Find how many more bacteria there are after " + k + " hours than a target count of " + fmt(target) + " bacteria.";
-  var sol = "Apply the doubling " + k + " times first, then compare with the target: \\[ \\begin{aligned} \\text{after " + k + " hours} &= " + n0 + " \\times 2^{" + k + "} = " + fmt(total) + " \\\\ \\text{excess} &= " + fmt(total) + " - " + fmt(target) + " = " + fmt(ans) + " \\end{aligned} \\] The answer is <b>" + fmt(ans) + "</b>.";
-  return numq(prompt, ans, 0.01, sol, { mode: "gap-growth-excess", total: total, target: target });
-}, ["Work out the grown count first; the excess is a comparison made afterwards.", "Multiply the starting count by 2 raised to the number of hours as the first step."]);
+  var h = ri(3, 6);
+  var H = h + ri(2, 4);
+  var afterH = n0 * Math.pow(2, h);
+  var increase = afterH - n0;
+  var afterBig = n0 * Math.pow(2, H);
+  var prompt = "A bacteria culture starts with " + n0 + " bacteria and doubles every hour. (a) How many bacteria are there after " + h + " hours? (b) How many more bacteria are there after " + h + " hours than at the start? (c) How many bacteria are there after " + H + " hours?";
+  var sol = "(a) The count doubles " + h + " times: \\[ \\begin{aligned} \\text{after " + h + " hours} &= " + n0 + " \\times 2^{" + h + "} \\\\ &= " + n0 + " \\times " + Math.pow(2, h) + " \\\\ &= " + fmt(afterH) + " \\end{aligned} \\] There are <b>" + fmt(afterH) + "</b> bacteria after " + h + " hours.<br>(b) The increase is the count after " + h + " hours minus the starting count: \\[ " + fmt(afterH) + " - " + n0 + " = " + fmt(increase) + " \\] There are <b>" + fmt(increase) + "</b> more bacteria than at the start.<br>(c) The count doubles " + H + " times: \\[ \\begin{aligned} \\text{after " + H + " hours} &= " + n0 + " \\times 2^{" + H + "} \\\\ &= " + n0 + " \\times " + Math.pow(2, H) + " \\\\ &= " + fmt(afterBig) + " \\end{aligned} \\] There are <b>" + fmt(afterBig) + "</b> bacteria after " + H + " hours.<br><br><b>Marking points (3 marks):</b> 1 mark for (a), the count after " + h + " hours, found by multiplying the starting count by \\(2^{" + h + "}\\). 1 mark for (b), the increase over the starting count. 1 mark for (c), the count after " + H + " hours, found the same way with \\(2^{" + H + "}\\).";
+  return textq(prompt,
+    ["(a) " + fmt(afterH) + " bacteria. (b) " + fmt(increase) + " more bacteria than at the start. (c) " + fmt(afterBig) + " bacteria."],
+    sol, { mode: "gap-growth-parts", n0: n0, h: h, H: H, afterH: afterH, increase: increase, afterBig: afterBig });
+}, ["Each hour multiplies the count by 2, so after a given number of hours the count is the starting count times 2 to that power.", "Work out 2 to the power of the hours for part (a) as the first step."]);
 
 // PG. L2, 3.12/3.14, CR 3: power of a power, then the difference of two powers.
 E("u3-gap-power-diff-cr", 3, ["3.12", "3.14"], 2, "gen", function () {
@@ -527,17 +566,18 @@ E("u3-gap-laws-mc", 3, ["3.12"], 2, "gen", function () {
 
 /* Unit 4: Polynomials */
 
-// PG. L2, 8.6/8.11, CR 2: add two polynomials, then evaluate at a given x.
+// PG. L2, 8.6/8.11, CR 2: add two polynomials; the simplified sum
+// is the graded product. Rewritten December 16, 2026 under Jason's
+// G1 ruling: the evaluation step is removed, because substituting
+// first reaches the same value without adding the polynomials.
 E("u4-gap-add-eval-cr", 4, ["8.6", "8.11"], 2, "gen", function () {
   var a1 = u4nz(-5, 5), b1 = u4nz(-6, 6), c1 = ri(-6, 6);
   var a2 = u4nz(-5, 5), b2 = u4nz(-6, 6), c2 = ri(-6, 6);
   var sa = a1 + a2, sb = b1 + b2, sc = c1 + c2;
-  var v = ri(2, 4);
-  var ans = sa * v * v + sb * v + sc;
-  var prompt = "Add the polynomials \\((" + u4p(a1, b1, c1) + ") + (" + u4p(a2, b2, c2) + ")\\), then evaluate the sum when \\(x = " + v + "\\).";
-  var sol = "Combine like terms first, then substitute: \\[ \\begin{aligned} (" + u4p(a1, b1, c1) + ") + (" + u4p(a2, b2, c2) + ") &= " + u4p(sa, sb, sc) + " \\\\ " + u4p(sa, sb, sc) + "\\text{ at } x = " + v + " &= " + fmt(ans) + " \\end{aligned} \\] The answer is <b>" + fmt(ans) + "</b>.";
-  return numq(prompt, ans, 0.01, sol, { mode: "gap-add-eval", sa: sa, sb: sb, sc: sc, v: v });
-}, ["The sum must be simplified before the value of x can go in.", "Add the x squared coefficients together as the first step."]);
+  var prompt = "Add the polynomials \\((" + u4p(a1, b1, c1) + ") + (" + u4p(a2, b2, c2) + ")\\). Give the sum in simplified form.";
+  var sol = "Combine like terms, degree by degree: \\[ \\begin{aligned} (" + u4p(a1, b1, c1) + ") + (" + u4p(a2, b2, c2) + ") &= " + u4p(sa, sb, sc) + " \\end{aligned} \\] The simplified sum is <b>\\(" + u4p(sa, sb, sc) + "\\)</b>.<br><br><b>Marking points (2 marks):</b> 1 mark for combining the \\(x^{2}\\) terms and the \\(x\\) terms. 1 mark for the constant term and the final simplified sum.";
+  return textq(prompt, [u4p(sa, sb, sc)], sol, { mode: "gap-add-simplify", sa: sa, sb: sb, sc: sc });
+}, ["Like terms must be grouped before the sum is finished: x squared with x squared, x with x, constants with constants.", "Add the x squared coefficients together as the first step."]);
 
 // PG. L2, 8.8/8.12, CR 2: multiply a monomial through a polynomial, give a named coefficient.
 E("u4-gap-mono-coeff-cr", 4, ["8.8", "8.12"], 2, "gen", function () {
@@ -551,58 +591,83 @@ E("u4-gap-mono-coeff-cr", 4, ["8.8", "8.12"], 2, "gen", function () {
   return numq(prompt, ans, 0.01, sol, { mode: "gap-mono-coeff", m: m, b: b });
 }, ["Every term inside the brackets is multiplied, and the named term is read off afterwards.", "Multiply the monomial by the x term inside the brackets as the first step."]);
 
-// PG. L2, 8.12, CR 3: area of a rectangle with binomial sides, evaluated at a given x.
+// PG. L2, 8.12, CR 2: area of a rectangle, length a binomial and
+// width a monomial; the simplified area expression is the graded
+// product. Rewritten December 16, 2026 under Jason's G1 ruling:
+// the evaluation step is removed, because substituting first
+// reached a number without any polynomial multiplication. The
+// width is a monomial because the guide's multiplication work
+// (MA9.8.8, MA9.8.12) covers monomial multipliers only; expanding
+// a product of two binomials is not a method students are given.
 E("u4-gap-area-eval-cr", 4, ["8.12"], 2, "gen", function () {
-  var a = ri(2, 9), b = ri(2, 9), v = ri(2, 6);
-  var s1 = v + a, s2 = v + b, ans = s1 * s2;
-  var prompt = "A rectangular garden plot has length \\((x + " + a + ")\\) metres and width \\((x + " + b + ")\\) metres. Find the area of the plot, in square metres, when \\(x = " + v + "\\).";
-  var sol = "Evaluate each side first, then multiply the sides for the area: \\[ \\begin{aligned} \\text{length} &= " + v + " + " + a + " = " + s1 + " \\\\ \\text{width} &= " + v + " + " + b + " = " + s2 + " \\\\ \\text{area} &= " + s1 + " \\times " + s2 + " = " + ans + " \\end{aligned} \\] The answer is <b>" + ans + " m\\(^{2}\\)</b>.";
-  return numq(prompt, ans, 0.01, sol, { mode: "gap-area-eval", s1: s1, s2: s2 });
-}, ["The area is a product of the two side lengths, and each side must be evaluated first.", "Substitute the value of x into the length as the first step."]);
+  var a = ri(2, 9), c = ri(2, 5);
+  var area = u4p(c, c * a, 0);
+  var prompt = "A rectangular garden plot has length \\((x + " + a + ")\\) metres and width \\((" + u4expr([[c, "x"]]) + ")\\) metres. Write a simplified expression for the area of the plot, in square metres.";
+  var sol = "The area is the length times the width. Multiply the monomial through both terms of the binomial: \\[ \\begin{aligned} \\text{area} &= " + u4expr([[c, "x"]]) + "(x + " + a + ") \\\\ &= " + area + " \\end{aligned} \\] The simplified area is <b>\\(" + area + "\\)</b> square metres.<br><br><b>Marking points (2 marks):</b> 1 mark for multiplying the monomial by the \\(x\\) term, giving \\(" + u4expr([[c, "x^{2}"]]) + "\\). 1 mark for multiplying the monomial by the constant term and writing the simplified area.";
+  return textq(prompt, [area], sol, { mode: "gap-area-simplify", a: a, c: c });
+}, ["The area is the length times the width, and the monomial multiplies every term of the binomial.", "Multiply the monomial by the x term of the binomial as the first step."]);
 
-// PG. L2, 8.7/8.11, CR 3: subtract polynomials (distribute the negative), then evaluate at a negative x.
+// PG. L2, 8.7/8.11, CR 3: subtract polynomials (distribute the
+// negative); the simplified difference is the graded product.
+// Rewritten December 16, 2026 under Jason's G1 ruling: the
+// evaluation step is removed, because substituting first reaches
+// the same value without subtracting the polynomials. The entry
+// id keeps its historical name.
 E("u4-gap-sub-eval-neg-cr", 4, ["8.7", "8.11"], 2, "gen", function () {
   var a1 = u4nz(-5, 5), b1 = u4nz(-6, 6), c1 = ri(-6, 6);
   var a2 = u4nz(-5, 5), b2 = u4nz(-6, 6), c2 = ri(-6, 6);
   var sa = a1 - a2, sb = b1 - b2, sc = c1 - c2;
-  var v = -ri(1, 3);
-  var ans = sa * v * v + sb * v + sc;
-  var prompt = "Subtract \\((" + u4p(a1, b1, c1) + ") - (" + u4p(a2, b2, c2) + ")\\), then evaluate the difference when \\(x = " + v + "\\).";
-  var sol = "Change every sign in the second polynomial first, then combine and substitute: \\[ \\begin{aligned} (" + u4p(a1, b1, c1) + ") - (" + u4p(a2, b2, c2) + ") &= " + u4p(sa, sb, sc) + " \\\\ " + u4p(sa, sb, sc) + "\\text{ at } x = " + v + " &= " + fmt(ans) + " \\end{aligned} \\] The answer is <b>" + fmt(ans) + "</b>.";
-  return numq(prompt, ans, 0.01, sol, { mode: "gap-sub-eval-neg", sa: sa, sb: sb, sc: sc, v: v });
+  var prompt = "Subtract \\((" + u4p(a1, b1, c1) + ") - (" + u4p(a2, b2, c2) + ")\\). Give the difference in simplified form.";
+  var sol = "Change every sign in the second polynomial first, then combine like terms: \\[ \\begin{aligned} (" + u4p(a1, b1, c1) + ") - (" + u4p(a2, b2, c2) + ") &= (" + u4p(a1, b1, c1) + ") + (" + u4p(-a2, -b2, -c2) + ") \\\\ &= " + u4p(sa, sb, sc) + " \\end{aligned} \\] The simplified difference is <b>\\(" + u4p(sa, sb, sc) + "\\)</b>.<br><br><b>Marking points (3 marks):</b> 1 mark for changing every sign in the second polynomial. 1 mark for combining the \\(x^{2}\\) terms and the \\(x\\) terms. 1 mark for the constant term and the final simplified difference.";
+  return textq(prompt, [u4p(sa, sb, sc)], sol, { mode: "gap-sub-simplify", sa: sa, sb: sb, sc: sc });
 }, ["Subtraction flips every sign in the second polynomial before like terms are combined.", "Rewrite the second polynomial with every sign changed as the first step."]);
 
-// PG. L2, 8.5/8.6, CR 3: simplify a polynomial perimeter, then evaluate.
-E("u4-gap-perimeter-eval-cr", 4, ["8.5", "8.6"], 2, "gen", function () {
-  /* Constraint, November 26, 2026 (Jason's ruling 8 on the Math 9 guide audit):
-     the draw is rejection-sampled until every side length at the given x is
-     positive. Unconstrained, about half the draws dealt a negative or zero
-     side or perimeter (dealt keys of -32, -25, -9, -1 and 0 cm). */
-  var a1, b1, a2, b2, a3, b3, v;
+// PG. L2, 8.6/8.11, CR 2: simplify a polynomial perimeter; the
+// simplified expression is the graded product. Rewritten
+// December 16, 2026 under Jason's G1 ruling: the evaluation step
+// is removed, because substituting first reaches the same value
+// without adding the side expressions. Retagged from 8.5/8.6 to
+// 8.6/8.11 the same day: the solution performs addition of
+// polynomials (modelled in 8.6, applied in 8.11), the same
+// tagging as u4-gap-add-eval-cr; 8.5 names identifying equivalent
+// expressions from a given set, which this item does not do.
+// The draw is still rejection-sampled so every side length is
+// positive at x = 3 (the November 26, 2026 sanity constraint,
+// kept as a draw condition now that no value is given).
+E("u4-gap-perimeter-eval-cr", 4, ["8.6", "8.11"], 2, "gen", function () {
+  var a1, b1, a2, b2, a3, b3;
   for (var att = 0; att < 500; att++) {
     a1 = u4nz(-4, 4); b1 = ri(-5, 5); a2 = u4nz(-4, 4); b2 = ri(-5, 5); a3 = u4nz(-4, 4); b3 = ri(-5, 5);
-    v = ri(2, 5);
-    if (a1 * v + b1 > 0 && a2 * v + b2 > 0 && a3 * v + b3 > 0) break;
+    if (a1 * 3 + b1 > 0 && a2 * 3 + b2 > 0 && a3 * 3 + b3 > 0) break;
   }
   var sx = a1 + a2 + a3, sk = b1 + b2 + b3;
-  var ans = sx * v + sk;
   function side(a, b) { return u4expr([[a, "x"], [b, ""]]); }
-  var prompt = "A triangle has side lengths \\((" + side(a1, b1) + ")\\), \\((" + side(a2, b2) + ")\\) and \\((" + side(a3, b3) + ")\\), in centimetres. Find the perimeter of the triangle, in centimetres, when \\(x = " + v + "\\).";
-  var sol = "Add the three sides and simplify first, then substitute: \\[ \\begin{aligned} P &= (" + side(a1, b1) + ") + (" + side(a2, b2) + ") + (" + side(a3, b3) + ") \\\\ &= " + side(sx, sk) + " \\\\ &= " + fmt(ans) + "\\text{ at } x = " + v + " \\end{aligned} \\] The answer is <b>" + fmt(ans) + " cm</b>.";
-  return numq(prompt, ans, 0.01, sol, { mode: "gap-perimeter-eval", sx: sx, sk: sk, v: v });
-}, ["A perimeter is a sum of all the sides, simplified before the value goes in.", "Add the x coefficients from the three sides as the first step."]);
+  var prompt = "A triangle has side lengths \\((" + side(a1, b1) + ")\\), \\((" + side(a2, b2) + ")\\) and \\((" + side(a3, b3) + ")\\), in centimetres. Find a simplified expression for the perimeter of the triangle, in centimetres.";
+  var sol = "Add the three sides and combine like terms: \\[ \\begin{aligned} P &= (" + side(a1, b1) + ") + (" + side(a2, b2) + ") + (" + side(a3, b3) + ") \\\\ &= " + side(sx, sk) + " \\end{aligned} \\] The simplified perimeter is <b>\\(" + side(sx, sk) + "\\)</b> cm.<br><br><b>Marking points (2 marks):</b> 1 mark for adding the \\(x\\) coefficients from the three sides. 1 mark for the constant terms and the final simplified expression.";
+  return textq(prompt, [side(sx, sk)], sol, { mode: "gap-perimeter-simplify", sx: sx, sk: sk });
+}, ["A perimeter is a sum of all the sides, and the sum is not finished until like terms are combined.", "Add the x coefficients from the three sides as the first step."]);
 
-// PG. L2, 8.9/8.12, CR 3: divide a polynomial by a monomial, then evaluate the quotient.
+// PG. L2, 8.9/8.12, CR 2: divide a polynomial by a monomial; the
+// simplified quotient is the graded product. Rewritten
+// December 16, 2026 under Jason's G1 ruling: the evaluation step
+// is removed, because substituting first reaches the same value
+// without dividing. The rewrite also repairs a key fault found by
+// independent recomputation the same day: the earlier generator
+// dealt a quadratic dividend and stated the quotient of the
+// matching cubic, so its key disagreed with the true quotient of
+// its own prompt on 39 of 40 sampled deals. The dividend is now
+// built from the quotient (quotient times the monomial), with no
+// constant term, so the quotient is a polynomial of degree 1 and
+// the dividend stays within the guide's degree cap (MA9.8.9).
 E("u4-gap-div-eval-cr", 4, ["8.9", "8.12"], 2, "gen", function () {
   var m = pick([2, 3, 4]);
-  var qa = u4nz(-5, 5), qb = u4nz(-6, 6), qc = ri(-5, 5);
-  var A = m * qa, B = m * qb, C = m * qc;
-  var v = ri(2, 4);
-  var ans = qa * v * v + qb * v + qc;
-  var prompt = "Divide \\((" + u4p(A, B, C) + ") \\div " + m + "x\\), then evaluate the quotient when \\(x = " + v + "\\).";
-  var sol = "Divide every term by the monomial first, then substitute: \\[ \\begin{aligned} (" + u4p(A, B, C) + ") \\div " + m + "x &= " + u4p(qa, qb, qc) + " \\\\ " + u4p(qa, qb, qc) + "\\text{ at } x = " + v + " &= " + fmt(ans) + " \\end{aligned} \\] The answer is <b>" + fmt(ans) + "</b>.";
-  return numq(prompt, ans, 0.01, sol, { mode: "gap-div-eval", qa: qa, qb: qb, qc: qc, v: v });
-}, ["Each term of the polynomial is divided separately before the value goes in.", "Divide the x squared term by the monomial as the first step."]);
+  var qa = u4nz(-5, 5), qb = u4nz(-6, 6);
+  var A = m * qa, B = m * qb;
+  var quot = u4expr([[qa, "x"], [qb, ""]]);
+  var prompt = "Divide \\((" + u4p(A, B, 0) + ") \\div " + m + "x\\). Give the quotient in simplified form.";
+  var sol = "Divide every term by the monomial: " + fmt(A) + "x^{2} \\div " + m + "x = " + u4expr([[qa, "x"]]) + ", and " + fmt(B) + "x \\div " + m + "x = " + fmt(qb) + ". \\[ \\begin{aligned} (" + u4p(A, B, 0) + ") \\div " + m + "x &= " + quot + " \\end{aligned} \\] The simplified quotient is <b>\\(" + quot + "\\)</b>.<br><br><b>Marking points (2 marks):</b> 1 mark for dividing the \\(x^{2}\\) term by the monomial. 1 mark for dividing the \\(x\\) term and writing the simplified quotient.";
+  return textq(prompt, [quot], sol, { mode: "gap-div-simplify", qa: qa, qb: qb });
+}, ["Each term of the polynomial is divided by the monomial separately.", "Divide the x squared term by the monomial as the first step."]);
 
 
 /* Unit 5: Linear Equations and Inequalities */
@@ -947,19 +1012,19 @@ E("u9-gap-mean-diff-cr", 9, [], 2, "gen", function () {
   return numq(prompt, ans, 0.01, sol, { mode: "gap-mean-diff", mA: mA, mB: mB });
 }, ["Two means must be worked out separately before they can be compared.", "Add Team A's four scores as the first step."]);
 
-// PG. L2, 11.6, CR 3: sample count scaled to a population, then the excess over a threshold.
+// PG. L2, 11.6, CR 3: sample count scaled to a population; the prediction is the
+// graded answer. Rewritten December 16, 2026 under Jason's no-bolt-on ruling: the
+// earlier form graded the excess of the prediction over a manufactured threshold.
 E("u9-gap-sample-scale-cr", 9, ["11.6"], 2, "gen", function () {
   var ns = pick([40, 50, 60, 80, 100]);
   var c = ri(6, Math.floor(ns * 0.7));
   var k = ri(6, 15);
   var pop = ns * k, pred = c * k;
-  var T = Math.max(10, (Math.floor(pred / 10) - ri(0, 3)) * 10);
-  if (T >= pred) T = pred - 10;
-  var ans = pred - T;
-  var prompt = "A survey of " + ns + " students finds that " + c + " of them walk to school. The whole school has " + fmt(pop) + " students. Predict how many students in the whole school walk to school, and find how many more that prediction is than " + fmt(T) + " students. Give the excess as your answer.";
-  var sol = "Scale the sample count up to the population first: \\[ \\begin{aligned} \\text{scale} &= " + fmt(pop) + " \\div " + ns + " = " + k + " \\\\ \\text{prediction} &= " + c + " \\times " + k + " = " + pred + " \\\\ \\text{excess} &= " + pred + " - " + fmt(T) + " = " + ans + " \\end{aligned} \\] The answer is <b>" + ans + "</b>.";
-  return numq(prompt, ans, 0.01, sol, { mode: "gap-sample-scale", pred: pred, T: T });
-}, ["The sample result must be scaled to the full population before any comparison is made.", "Divide the population by the sample size to get the scale as the first step."]);
+  var ans = pred;
+  var prompt = "A survey of " + ns + " students finds that " + c + " of them walk to school. The whole school has " + fmt(pop) + " students. Predict how many students in the whole school walk to school.";
+  var sol = "Scale the sample count up to the population: \\[ \\begin{aligned} \\text{scale} &= " + fmt(pop) + " \\div " + ns + " = " + k + " \\\\ \\text{prediction} &= " + c + " \\times " + k + " = " + pred + " \\end{aligned} \\] The answer is <b>" + ans + "</b>.";
+  return numq(prompt, ans, 0.01, sol, { mode: "gap-sample-scale", pred: pred });
+}, ["The sample result must be scaled up to the full population.", "Divide the population by the sample size to get the scale as the first step."]);
 
 // PG. L2, 12.4, CR 3: expected wins from a probability over many plays, then the total points.
 E("u9-gap-win-points-cr", 9, ["12.4"], 2, "gen", function () {
