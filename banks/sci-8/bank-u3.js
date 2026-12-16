@@ -146,6 +146,16 @@
 
 /* ---------- SC8.7.1 Properties of visible light ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s8-u3-cr-refraction
+// CONTEXT: s8-u3-cr-conclusion
+// CONTEXT: s8-u3-cr-identify-medium
+// CONTEXT: s8-u3-cr-refraction-explain
+// CONTEXT: s8-u3-cr-refraction-bowl
+// CONTEXT: s8-u3-refraction-novel
 E("s8-u3-properties", 3, ["SC8.7.1"], 1, "gen", function () {
   var cases = [
     { q: "A hand held in front of a projector beam casts a sharp shadow with clear detail, down to the ring on one finger. Which property of light does the sharp shadow demonstrate?", k: "Light travels in a straight line (rectilinear propagation)", w: ["Light disperses into its constituent colours", "Light refracts when it passes into a new medium", "Light travels only through a vacuum"] },
@@ -341,7 +351,7 @@ E("s8-u3-law", 3, ["SC8.7.3"], 1, "var", varset([
       "The angle of incidence equals the angle of reflection, both measured from the normal",
       ["The angle of incidence equals the angle of reflection, both measured from the mirror's surface",
        "The angle of reflection is always twice the angle of incidence",
-       "Light reflects off a surface at the same angle it arrives, measured from the surface"],
+       "Light always reflects off a surface along the normal, whatever angle it arrives at"],
       "The law of reflection: the angle of incidence is equal to the angle of reflection. Both angles are measured from the normal, the line perpendicular to the surface at the point where the ray strikes, not from the surface itself. Core Lab 5-2B exists to let students arrive at this law from their own measurements.",
       {});
   }
@@ -369,12 +379,18 @@ E("s8-u3-angle-calc", 3, ["SC8.7.3"], 2, "gen", function () {
     sol = "The diagram's " + ang + " degrees is measured from the mirror's surface. Angles of incidence are measured from the normal, and the normal is 90 degrees to the surface, so the angle of incidence is 90 - " + ang + " = " + (90 - ang) + " degrees.";
     q = mcq("A ray strikes a plane mirror so that the ray makes an angle of " + ang + " degrees with the mirror's surface, as shown. What is the angle of incidence?", key, dis, sol, { shape: mode === "reflect" ? "angle of reflection" : mode === "surface" ? "from surface to incidence" : "between the rays" });
   } else {
-    key = (180 - 2 * ang) + " degrees";
-    dis = dis3(180 - 2 * ang, [2 * ang, 90 - ang, 180 - ang, 180 - 2 * ang + 10, 180 - 2 * ang - 10]);
-    sol = "The angle of reflection equals the angle of incidence, " + ang + " degrees. On the straight line along the normal's side, the angle between the incoming and outgoing rays is 180 - " + ang + " - " + ang + " = " + (180 - 2 * ang) + " degrees.";
+    /* The two rays sit either side of the normal, each at the angle
+       of incidence, so the angle between them is twice it. (This
+       keyed 180 - 2 * ang until Dec 11, 2026, which is the sum of
+       the two surface angles, and agreed with the truth only at 45
+       degrees. That value is kept as the first distractor; dis3
+       drops it at 45 degrees, where it equals the key.) */
+    key = (2 * ang) + " degrees";
+    dis = dis3(2 * ang, [180 - 2 * ang, ang, 90 - ang, 180 - ang, 2 * ang + 10, 2 * ang - 10]);
+    sol = "The angle of reflection equals the angle of incidence, " + ang + " degrees, and the reflected ray sits on the other side of the normal. The angle between the two rays is therefore " + ang + " + " + ang + " = " + (2 * ang) + " degrees.";
     q = mcq("A ray reflects off a plane mirror with an angle of incidence of " + ang + " degrees, as shown. What is the angle between the incident ray and the reflected ray?", key, dis, sol, { shape: mode === "reflect" ? "angle of reflection" : mode === "surface" ? "from surface to incidence" : "between the rays" });
   }
-  q.figure = s8ReflectSVG(ang, false);
+  q.figure = s8ReflectSVG(ang, false, mode === "surface");
   return q;
 }, ["Both angles are measured from the normal. Read the diagram's angle carefully: is it from the normal or from the surface?", "The law gives the reflection angle directly; surface angles need a 90 degree conversion first."]);
 

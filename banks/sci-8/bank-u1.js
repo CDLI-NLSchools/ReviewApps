@@ -149,6 +149,36 @@
 
 /* ---------- SC8.1.1 The water cycle and Earth's water ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s8-u1-cr-glacier
+// CONTEXT: s8-u1-productivity
+// CONTEXT: s8-u1-abiotic
+// CONTEXT: s8-u1-cr-abiotic
+// CONTEXT: s8-u1-cr-coastal-climate
+// CONTEXT: s8-u1-iceberg
+// CONTEXT: s8-u1-wave-size
+// CONTEXT: s8-u1-rock-resistance
+// CONTEXT: s8-u1-cr-headland
+// CONTEXT: s8-u1-protection-choice
+// CONTEXT: s8-u1-cr-protect
+// CONTEXT: s8-u1-invasive
+// CONTEXT: s8-u1-sustain-aspects
+// CONTEXT: s8-u1-cr-decision
+// CONTEXT: s8-u1-data-relationship
+// CONTEXT: s8-u1-cr-results-summary
+// CONTEXT: s8-u1-conclusion-judge
+// CONTEXT: s8-u1-pattern-infer
+// CONTEXT: s8-u1-relationship-explain
+// CONTEXT: s8-u1-cr-pond-data
+// CONTEXT: s8-u1-temp-population
+// CONTEXT: s8-u1-distribution-abiotic
+// CONTEXT: s8-u1-cr-distribution-shift
+// CONTEXT: s8-u1-cr-watershed
+// CONTEXT: s8-u1-cr-range-shift
+// CONTEXT: s8-u1-cr-spheres-interact
 E("s8-u1-cycle-process", 1, ["SC8.1.1"], 1, "gen", function () {
   var cases = [
     { d: "the Sun heats a lake and water vapour rises from its surface", k: "Evaporation", w: ["Condensation", "Precipitation", "Run-off"] },

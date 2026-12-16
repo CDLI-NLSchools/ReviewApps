@@ -166,6 +166,22 @@ function s8dis(key, cand) {
 
 /* ---------- SC8.4.1 Viscosity ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s8-u2-cr-temp-situations
+// CONTEXT: s8-u2-cr-raise-ship
+// CONTEXT: s8-u2-cr-piggyback
+// CONTEXT: s8-u2-winter-oil
+// CONTEXT: s8-u2-cr-cleaning-claim
+// CONTEXT: s8-u2-discrepancy-flow
+// CONTEXT: s8-u2-discrepancy-density
+// CONTEXT: s8-u2-cr-data-infer
+// CONTEXT: s8-u2-displacement-error
+// CONTEXT: s8-u2-density-everyday
+// CONTEXT: s8-u2-cr-viscosity-test
+// CONTEXT: s8-u2-cr-balloon
 E("s8-u2-viscosity-def", 2, ["SC8.4.1"], 1, "var", varset([
   function () {
     return mcq("What is viscosity?",
@@ -1301,8 +1317,12 @@ E("s8-u2-density-everyday", 2, ["SC8.4.6"], 2, "var", varset([
 E("s8-u2-mass-weight-places", 2, ["SC8.4.8"], 2, "gen", function () {
   var places = [["Earth", 9.8], ["the Moon", 1.6], ["Mars", 3.7], ["Jupiter", 24.8]];
   var m = pick([5.0, 10.0, 12.0, 20.0, 25.0, 40.0, 60.0]);
-  var pi = ri(0, 3), pl = places[pi];
   var mode = ri(0, 1);
+  /* Statement mode travels FROM Earth, so its destination is never
+     Earth itself (until Dec 11, 2026 about an eighth of all deals
+     read "travels from Earth to Earth" and keyed a weight change).
+     Calculate mode keeps Earth: weight there is a fair ask. */
+  var pi = mode === 0 ? ri(0, 3) : ri(1, 3), pl = places[pi];
   function sf(x) { return String(Math.round(x * 10) / 10); }
   if (mode === 0) {
     var w = m * pl[1];

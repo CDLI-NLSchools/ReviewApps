@@ -194,9 +194,20 @@ function s8ForceSVG(kind) {
    relationship. O4: refraction at a boundary (toward, away,
    straight-on). O5: lens ray diagrams. O6: EM spectrum strip. */
 
-function s8ReflectSVG(angleDeg, callouts) {
+function s8ReflectSVG(angleDeg, callouts, fromSurface) {
+  /* angleDeg is the labelled given. It is the angle of incidence
+     (from the normal) unless fromSurface is set, in which case it is
+     the angle between the incident ray and the mirror's surface: the
+     rays are then drawn at the true incidence, 90 - angleDeg, and
+     the arc and label sit between the ray and the surface, so the
+     diagram states the given and does not give the answer away.
+     Fixed Dec 11, 2026: the surface mode used to draw and label the
+     surface angle from the normal, contradicting its own prompt, and
+     a fixed ray length ran rays past about 48 degrees off the top
+     and bottom of the viewBox. */
   var W = 400, H = 260, px = 300, py = 130;
-  var a = angleDeg * Math.PI / 180, L = 175;
+  var a = (fromSurface ? 90 - angleDeg : angleDeg) * Math.PI / 180;
+  var L = Math.min(175, 110 / Math.sin(a));
   var sx = px - L * Math.cos(a), sy = py - L * Math.sin(a);
   var rx = px - L * Math.cos(a), ry = py + L * Math.sin(a);
   var s = "<svg viewBox=\"0 0 " + W + " " + H + "\" width=\"100%\" style=\"max-width:400px\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"13\">";
@@ -207,9 +218,15 @@ function s8ReflectSVG(angleDeg, callouts) {
   s += "<line x1=\"" + px + "\" y1=\"" + py + "\" x2=\"" + rx + "\" y2=\"" + ry + "\" stroke=\"#2471a3\" stroke-width=\"2.5\"/>";
   s += "<polygon points=\"" + px + "," + py + " " + (px - 12) + "," + (py - 5) + " " + (px - 10) + "," + (py + 6) + "\" fill=\"#c0392b\"/>";
   s += "<polygon points=\"" + rx + "," + ry + " " + (rx + 11) + "," + (ry - 7) + " " + (rx + 3) + "," + (ry - 12) + "\" fill=\"#2471a3\"/>";
-  var arcR = 52;
-  var ax = px - arcR * Math.cos(a / 2) * 1.0, ay = py - arcR * Math.sin(a / 2);
-  s += "<path d=\"M " + (px - arcR) + " " + py + " A " + arcR + " " + arcR + " 0 0 1 " + (px - arcR * Math.cos(a)) + " " + (py - arcR * Math.sin(a)) + "\" fill=\"none\" stroke=\"#c0392b\"/>";
+  var arcR = 52, ax, ay;
+  if (fromSurface) {
+    s += "<path d=\"M " + (px - arcR * Math.cos(a)) + " " + (py - arcR * Math.sin(a)) + " A " + arcR + " " + arcR + " 0 0 1 " + px + " " + (py - arcR) + "\" fill=\"none\" stroke=\"#c0392b\"/>";
+    var b = (a + Math.PI / 2) / 2;
+    ax = px - 72 * Math.cos(b); ay = py - 72 * Math.sin(b);
+  } else {
+    ax = px - arcR * Math.cos(a / 2) * 1.0; ay = py - arcR * Math.sin(a / 2);
+    s += "<path d=\"M " + (px - arcR) + " " + py + " A " + arcR + " " + arcR + " 0 0 1 " + (px - arcR * Math.cos(a)) + " " + (py - arcR * Math.sin(a)) + "\" fill=\"none\" stroke=\"#c0392b\"/>";
+  }
   if (!callouts) {
     s += "<text x=\"" + (ax - 16) + "\" y=\"" + (ay + 4) + "\" fill=\"#c0392b\">" + angleDeg + "&deg;</text>";
   } else {

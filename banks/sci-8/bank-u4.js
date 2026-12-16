@@ -157,6 +157,19 @@
 
 /* ---------- SC8.10.1 Cell theory and characteristics of life ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s8-u4-cr-decision
+// CONTEXT: s8-u4-cr-propose
+// CONTEXT: s8-u4-cr-decision-personal
+// CONTEXT: s8-u4-needs-applied
+// CONTEXT: s8-u4-cr-needs-investigation
+// CONTEXT: s8-u4-cr-systems-response
+// CONTEXT: s8-u4-cell-needs
+// CONTEXT: s8-u4-system-factors
+// CONTEXT: s8-u4-system-factors-apply
 E("s8-u4-theory-parts", 4, ["SC8.10.1"], 1, "var", varset([
   function () { return mcq("Which statement is part of the cell theory?",
     "All cells come from other, pre-existing cells",

@@ -625,6 +625,36 @@ function s8MicroscopeSVG(){
 
 /* ---------- SC8.1.1 The water cycle and Earth's water ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s8-u1-cr-glacier
+// CONTEXT: s8-u1-productivity
+// CONTEXT: s8-u1-abiotic
+// CONTEXT: s8-u1-cr-abiotic
+// CONTEXT: s8-u1-cr-coastal-climate
+// CONTEXT: s8-u1-iceberg
+// CONTEXT: s8-u1-wave-size
+// CONTEXT: s8-u1-rock-resistance
+// CONTEXT: s8-u1-cr-headland
+// CONTEXT: s8-u1-protection-choice
+// CONTEXT: s8-u1-cr-protect
+// CONTEXT: s8-u1-invasive
+// CONTEXT: s8-u1-sustain-aspects
+// CONTEXT: s8-u1-cr-decision
+// CONTEXT: s8-u1-data-relationship
+// CONTEXT: s8-u1-cr-results-summary
+// CONTEXT: s8-u1-conclusion-judge
+// CONTEXT: s8-u1-pattern-infer
+// CONTEXT: s8-u1-relationship-explain
+// CONTEXT: s8-u1-cr-pond-data
+// CONTEXT: s8-u1-temp-population
+// CONTEXT: s8-u1-distribution-abiotic
+// CONTEXT: s8-u1-cr-distribution-shift
+// CONTEXT: s8-u1-cr-watershed
+// CONTEXT: s8-u1-cr-range-shift
+// CONTEXT: s8-u1-cr-spheres-interact
 E("s8-u1-cycle-process", 1, ["SC8.1.1"], 1, "gen", function () {
   var cases = [
     { d: "the Sun heats a lake and water vapour rises from its surface", k: "Evaporation", w: ["Condensation", "Precipitation", "Run-off"] },
@@ -2113,6 +2143,22 @@ function s8dis(key, cand) {
 
 /* ---------- SC8.4.1 Viscosity ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s8-u2-cr-temp-situations
+// CONTEXT: s8-u2-cr-raise-ship
+// CONTEXT: s8-u2-cr-piggyback
+// CONTEXT: s8-u2-winter-oil
+// CONTEXT: s8-u2-cr-cleaning-claim
+// CONTEXT: s8-u2-discrepancy-flow
+// CONTEXT: s8-u2-discrepancy-density
+// CONTEXT: s8-u2-cr-data-infer
+// CONTEXT: s8-u2-displacement-error
+// CONTEXT: s8-u2-density-everyday
+// CONTEXT: s8-u2-cr-viscosity-test
+// CONTEXT: s8-u2-cr-balloon
 E("s8-u2-viscosity-def", 2, ["SC8.4.1"], 1, "var", varset([
   function () {
     return mcq("What is viscosity?",
@@ -3486,6 +3532,16 @@ E("s8-u2-cr-balloon", 2, ["SC8.4.5"], 2, "var", varset([
 
 /* ---------- SC8.7.1 Properties of visible light ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s8-u3-cr-refraction
+// CONTEXT: s8-u3-cr-conclusion
+// CONTEXT: s8-u3-cr-identify-medium
+// CONTEXT: s8-u3-cr-refraction-explain
+// CONTEXT: s8-u3-cr-refraction-bowl
+// CONTEXT: s8-u3-refraction-novel
 E("s8-u3-properties", 3, ["SC8.7.1"], 1, "gen", function () {
   var cases = [
     { q: "A hand held in front of a projector beam casts a sharp shadow with clear detail, down to the ring on one finger. Which property of light does the sharp shadow demonstrate?", k: "Light travels in a straight line (rectilinear propagation)", w: ["Light disperses into its constituent colours", "Light refracts when it passes into a new medium", "Light travels only through a vacuum"] },
@@ -5383,6 +5439,19 @@ E("s8-u3-cr-refraction-ray", 3, ["SC8.7.4"], 2, "var", varset([
 
 /* ---------- SC8.10.1 Cell theory and characteristics of life ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s8-u4-cr-decision
+// CONTEXT: s8-u4-cr-propose
+// CONTEXT: s8-u4-cr-decision-personal
+// CONTEXT: s8-u4-needs-applied
+// CONTEXT: s8-u4-cr-needs-investigation
+// CONTEXT: s8-u4-cr-systems-response
+// CONTEXT: s8-u4-cell-needs
+// CONTEXT: s8-u4-system-factors
+// CONTEXT: s8-u4-system-factors-apply
 E("s8-u4-theory-parts", 4, ["SC8.10.1"], 1, "var", varset([
   function () { return mcq("Which statement is part of the cell theory?",
     "All cells come from other, pre-existing cells",
@@ -6466,3 +6535,10 @@ window.__BANK_BIMODAL={"s8-u1-abiotic":"b","s8-u1-aquaculture":"b","s8-u1-basin-
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
 window.__BANK_LEVELBASIS={"s8-u1-basin-process":"apply the taught basin forming process classification (SC8.1.5)","s8-u1-cr-coastal-climate":"produce the taught coastal climate moderation explanation (SC8.1.6)","s8-u1-cr-decision":"present an aquaculture decision in the guide's frame (SC8.2.6)","s8-u1-cr-design-salinity":"design a salinity investigation in the taught frame (SC8.3.1)","s8-u1-cr-population":"apply the taught interpolation and extrapolation routine (SC8.3.9)","s8-u1-cr-protect":"justify a chosen protection technology in the taught pattern (SC8.2.4)","s8-u1-cr-range-shift":"apply the taught tolerance range frame to a range shift (SC8.1.3, SC8.1.4)","s8-u1-cr-watershed":"apply the taught watershed and runoff account (SC8.1.1, SC8.1.2)","s8-u1-data-relationship":"read the taught temperature and oxygen trend from data (SC8.3.3)","s8-u1-iceberg":"recognize the taught iceberg and Labrador Current account (SC8.1.6)","s8-u1-offshore":"recognize the guide's offshore development effects (SC8.2.5)","s8-u1-process-evaluate":"recognize the taught representative sampling caution (SC8.3.8)","s8-u1-productivity":"recognize the taught upwelling and productivity account (SC8.1.3)","s8-u1-protection-choice":"recognize the guide's shoreline protection comparison conclusion (SC8.2.4)","s8-u1-relationship-explain":"recognize the taught upwelling explanation (SC8.3.7)","s8-u1-temp-oxygen":"recognize the guide's temperature and dissolved oxygen account (SC8.1.4)","s8-u1-temp-population":"recognize the guide's temperature and population graph conclusion (SC8.3.9)","s8-u1-wave-size":"apply the taught wave size factors to a comparison (SC8.1.7)","s8-u2-average-density":"recognize the taught average density account (SC8.5.6)","s8-u2-bargraph":"read viscosity data and choose the taught display (SC8.6.4)","s8-u2-calc-area":"rearrange and apply the pressure relation (SC8.4.10)","s8-u2-concentration":"recognize the taught concentration and viscosity particle account (SC8.4.2)","s8-u2-cr-cleaning-claim":"evaluate a viscosity claim and apply the fair test frame (SC8.5.2)","s8-u2-cr-design-viscosity":"design a viscosity test in the taught frame (SC8.6.5)","s8-u2-cr-piggyback":"produce the taught buoyant force explanation (SC8.4.9)","s8-u2-cr-raise-ship":"produce the taught buoyancy and average density explanation (SC8.4.6)","s8-u2-cr-temp-situations":"apply the taught temperature and density relationship (SC8.4.5)","s8-u2-cr-viscosity-design":"carry out the taught viscosity comparison design (SC8.4.1, SC8.4.2)","s8-u2-discrepancy-density":"judge two given density explanations by taught checks (SC8.6.9)","s8-u2-displacement-error":"recognize the taught displacement validity requirement (SC8.6.8)","s8-u2-identify-substance":"compute density and match the density table (SC8.4.4)","s8-u2-moon-suitcase":"recognize the guide's mass versus weight account (SC8.4.8)","s8-u2-pfd":"recognize the guide's life jacket aging account (SC8.5.6)","s8-u2-variables":"identify variable roles in a described experiment (SC8.6.5)","s8-u2-winter-oil":"recognize the taught temperature and viscosity account (SC8.5.1)","s8-u3-atmosphere":"recognize the taught atmosphere shielding account (SC8.8.4)","s8-u3-bend-two-boundary":"apply the taught two boundary bending result (SC8.9.13)","s8-u3-cr-conclusion":"conclude from refraction data and check one value against the bending rule (SC8.9.7)","s8-u3-cr-design-refraction":"design a refraction comparison in the taught frame (SC8.9.11)","s8-u3-cr-diffuse":"produce the taught diffuse reflection account (SC8.7.3)","s8-u3-cr-em":"produce a taught electromagnetic spectrum comparison (SC8.7.2)","s8-u3-cr-fibre":"retell the taught fibre optics development story (SC8.8.5)","s8-u3-cr-identify-medium":"identify a medium by matching its bending (SC8.9.14)","s8-u3-cr-refraction":"produce the taught apparent depth explanation (SC8.7.4)","s8-u3-definitions-figure":"identify the parts of a reflection diagram (SC8.9.2)","s8-u3-diffuse-claim":"recognize the taught diffuse reflection account (SC8.7.3)","s8-u3-dispersion":"recognize the taught dispersion account (SC8.7.1)","s8-u3-effects":"recognize the taught radiation effects account (SC8.8.4)","s8-u3-em-compare":"apply the taught spectrum pattern to a comparison (SC8.7.2)","s8-u3-estimate-compare":"apply the taught bending pattern to two rays (SC8.9.9)","s8-u3-lateral":"recall lateral inversion and its behaviour (SC8.7.3)","s8-u3-reflection-design":"recognize the law of reflection in mirror devices (SC8.7.3)","s8-u3-refraction-claim":"recognize the taught refraction accounts (SC8.7.4)","s8-u3-refraction-novel":"recognize taught refraction explanations (SC8.7.4)","s8-u3-speed-density":"recognize the guide's speed and density account (SC8.7.4)","s8-u3-variables":"identify variable roles in a described experiment (SC8.9.11)","s8-u4-animal-pattern":"explain the taught animal heart rate pattern from a graph (SC8.12.11, SC8.10.6)","s8-u4-control-error":"recognize the taught confounding variable flaw (SC8.12.9)","s8-u4-cr-artificial":"produce the taught organ assisting technology account (SC8.11.4)","s8-u4-cr-cell-compare":"produce the taught plant and animal cell comparison (SC8.10.2)","s8-u4-cr-decision":"weigh a funding choice on social and environmental considerations into a defended decision (SC8.11.7)","s8-u4-cr-decision-personal":"decide on a device using the taught interdependence account (SC8.11.10)","s8-u4-cr-design-rates":"design a rates experiment in the taught frame (SC8.12.6)","s8-u4-cr-factors":"produce taught lifestyle factor effects on body systems (SC8.10.6)","s8-u4-cr-interdependence":"produce the taught system interdependence account (SC8.10.7)","s8-u4-cr-levels-apply":"apply the taught levels of organization account (SC8.10.4, SC8.10.5)","s8-u4-cr-propose":"propose and defend a course of action on a body systems issue (SC8.11.8)","s8-u4-dynamic":"recognize the taught dynamic nature of science account (SC8.11.1, SC8.11.2)","s8-u4-eval-process":"recognize the taught process evaluation principle (SC8.12.5)","s8-u4-interdependence-why":"recognize the taught system interdependence account (SC8.10.7)","s8-u4-knowledge-tech2":"recognize the taught knowledge to technology account (SC8.11.5)","s8-u4-needs-system":"recognize the taught nutrient delivery system pairing (SC8.10.5, SC8.10.7)","s8-u4-recovery-figure":"read a recovery value from a graph (SC8.12.10, SC8.12.6)","s8-u4-sedentary":"recognize the taught activity and system efficiency account (SC8.10.6)","s8-u4-system-factors-apply":"apply the taught whole body effects chain (SC8.10.6)"};
+/* ============ Contextual story entries (generated) ============ */
+/* Built by assemble-bank.py from the CONTEXT manifests in the unit
+   files (December 16, 2026, Jason's set-composition ruling):
+   entries whose generator deals a story or word-problem stem.
+   The composer deals each of these at most once per set; when
+   they run out the set deals short rather than repeating one. */
+window.__BANK_CONTEXT={"s8-u1-abiotic":1,"s8-u1-conclusion-judge":1,"s8-u1-cr-abiotic":1,"s8-u1-cr-coastal-climate":1,"s8-u1-cr-decision":1,"s8-u1-cr-distribution-shift":1,"s8-u1-cr-glacier":1,"s8-u1-cr-headland":1,"s8-u1-cr-pond-data":1,"s8-u1-cr-protect":1,"s8-u1-cr-range-shift":1,"s8-u1-cr-results-summary":1,"s8-u1-cr-spheres-interact":1,"s8-u1-cr-watershed":1,"s8-u1-data-relationship":1,"s8-u1-distribution-abiotic":1,"s8-u1-iceberg":1,"s8-u1-invasive":1,"s8-u1-pattern-infer":1,"s8-u1-productivity":1,"s8-u1-protection-choice":1,"s8-u1-relationship-explain":1,"s8-u1-rock-resistance":1,"s8-u1-sustain-aspects":1,"s8-u1-temp-population":1,"s8-u1-wave-size":1,"s8-u2-cr-balloon":1,"s8-u2-cr-cleaning-claim":1,"s8-u2-cr-data-infer":1,"s8-u2-cr-piggyback":1,"s8-u2-cr-raise-ship":1,"s8-u2-cr-temp-situations":1,"s8-u2-cr-viscosity-test":1,"s8-u2-density-everyday":1,"s8-u2-discrepancy-density":1,"s8-u2-discrepancy-flow":1,"s8-u2-displacement-error":1,"s8-u2-winter-oil":1,"s8-u3-cr-conclusion":1,"s8-u3-cr-identify-medium":1,"s8-u3-cr-refraction":1,"s8-u3-cr-refraction-bowl":1,"s8-u3-cr-refraction-explain":1,"s8-u3-refraction-novel":1,"s8-u4-cell-needs":1,"s8-u4-cr-decision":1,"s8-u4-cr-decision-personal":1,"s8-u4-cr-needs-investigation":1,"s8-u4-cr-propose":1,"s8-u4-cr-systems-response":1,"s8-u4-needs-applied":1,"s8-u4-system-factors":1,"s8-u4-system-factors-apply":1};
