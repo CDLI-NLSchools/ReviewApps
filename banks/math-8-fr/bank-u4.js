@@ -158,6 +158,19 @@ function u4mini(kind,ox){
   return s;
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u4-net-build-parts
+// CONTEXT: u4-sa-problem-wrap
+// CONTEXT: u4-holds-most
+// CONTEXT: u4-position-volume
+// CONTEXT: u4-sa-open-tank
+// CONTEXT: u4-vol-cylinder-diam
+// CONTEXT: u4-vol-fill-added
+// CONTEXT: u4-position-claim
+// CONTEXT: u4-net-draw-dims
 E("u4-net-match", 4, ["10.1"], 1, "gen", function(){
   var kind=pick(["rect","tri","cyl"]);
   var v1=ri(3,14), v2=ri(3,14), v3=ri(3,14);

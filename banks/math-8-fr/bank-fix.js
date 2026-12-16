@@ -45,6 +45,28 @@
    are tagged in CR_MARKS; the four SR entries always return mcq. */
 
 /* Unit 1: Square Roots and the Pythagorean Theorem */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u1-garden-diagonal-gap
+// CONTEXT: u1-grid-distance-gap
+// CONTEXT: u1-fence-perimeter-gap
+// CONTEXT: u1-square-side-perimeter-gap
+// CONTEXT: u1-two-ladders-gap
+// CONTEXT: u1-shortcut-saving-gap
+// CONTEXT: u1-diagonal-mc-gap
+// CONTEXT: u2-fifth-day-temp-gap
+// CONTEXT: u2-two-divers-gap
+// CONTEXT: u3-area-decimal-gap
+// CONTEXT: u3-bottles-roundup-gap
+// CONTEXT: u4-tank-litres-gap
+// CONTEXT: u4-open-box-sa-gap
+// CONTEXT: u5-down-then-up-gap
+// CONTEXT: u5-unit-rate-cost-gap
+// CONTEXT: u5-ratio-part-percent-gap
+// CONTEXT: u5-find-whole-mc-gap
+// CONTEXT: u8-tiles-at-point-gap
 E("u1-garden-diagonal-gap", 1, ["9.12", "9.14"], 2, "gen", function(){
   var base=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25],[9,40,41],[12,35,37],[20,21,29]]);
   var kk=ri(1,3); var a=base[0]*kk, b=base[1]*kk, c=base[2]*kk;

@@ -147,6 +147,15 @@ function u8Interior(n) { return (n - 2) * 180 / n; }
 var U8_POLY_NAMES = { 3: "triangle équilatéral", 4: "carré", 5: "pentagone régulier", 6: "hexagone régulier", 8: "octogone régulier", 10: "décagone régulier", 12: "dodécagone régulier" };
 
 // 1. 10.15 L1 gen MC with figure: pick the top view from four drawn candidates.
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u8-env-views-var
+// CONTEXT: u8-env-tess-var
+// CONTEXT: u8-regular-tessellates-var
+// CONTEXT: u8-create-tess-var
+// CONTEXT: u8-new-shape-var
 E("u8-top-view-choice", 8, ["10.15"], 1, "gen", function () {
   for (var att = 0; att < 200; att++) {
     var hm = u8RandHM(2, 3, 3, 5, 9);
