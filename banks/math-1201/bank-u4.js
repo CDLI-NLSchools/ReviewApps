@@ -115,6 +115,29 @@ function u4pairsS(pairs){return "\\{"+pairs.map(function(p){return u4pairS(p[0],
 function u4interval(v,lo,hi){return "\\("+lo+" \\le "+v+" \\le "+hi+"\\)";}
 
 /* ================= 1. situation for a described graph (4.1, L2, var) ================= */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u4-situation-graph
+// CONTEXT: u4-sketch-situation
+// CONTEXT: u4-connect-points
+// CONTEXT: u4-indep-dep
+// CONTEXT: u4-context-problem
+// CONTEXT: u4-domain-decision
+// CONTEXT: u4-graph-story
+// CONTEXT: u4-sketch-points
+// CONTEXT: u4-connect-decide
+// CONTEXT: u4-plot-domain-range
+// CONTEXT: u4-indep-dep-pair
+// CONTEXT: u4-rate-context
+// CONTEXT: u4-model-solve
+// CONTEXT: u4-wcr-context-domain
+// CONTEXT: u4-pk-pattern-word
+// CONTEXT: u4-graph-data
+// CONTEXT: u4-fn-notation-context
+// CONTEXT: u4-pk-interpolate
+// CONTEXT: u4-solve-output
 E("u4-situation-graph",4,["4.1"],1,"var",varset([
   function(){var key="The greenhouse warms through the morning, holds its temperature at midday, then cools later on in the day";
     return mcq("A graph has time in hours on the horizontal axis and the temperature of a greenhouse on the vertical axis. The graph rises steadily, then stays level, then falls steadily. Which situation could this graph represent?",

@@ -19,6 +19,12 @@
 // BIMODAL: u1-convert-choice=a
 // BIMODAL: u1-sa-choice=a
 // BIMODAL: u1-vol-choice=a
+// Conversion registration, December 16, 2026: u2-entire-radical-cr and
+// u5-slope-from-form-cr were converted from typed-number forms under
+// Jason's equivalent-expression standing rule; both keep their CR marks
+// in stripped written form (class a).
+// BIMODAL: u2-entire-radical-cr=a
+// BIMODAL: u5-slope-from-form-cr=a
 /* Unit test pool fix additions, November 9, 2026 (additions only).
    Unit 1: three Level 2 multiple choice generators (the unit's Level 2
    entries were all numeric, so Section A had no Level 2 pool).
@@ -27,6 +33,12 @@
    Unit 5: Level 2 CR at 3, 2 and 2 marks. */
 
 /* U1a. Conversion problem, multiple choice (6.2, L2) */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u2-square-diagonal
+// CONTEXT: u2-root-context
 E("u1-convert-choice",1,["6.2"],2,"gen",function(){
   var modes=[
     {from:"inches",to:"centimetres",f:2.54,how:"multiply",note:"1 inch = 2.54 centimetres",vmin:2,vmax:30,dec:true},
@@ -150,12 +162,24 @@ E("u2-root-context",2,["1.9","1.20"],2,"gen",function(){
 });
 
 /* U2b. Express a mixed radical as an entire radical (1.17, L2, CR 3) */
+/* Converted December 16, 2026 under Jason's equivalent-expression standing
+   rule: the earlier form graded only the value of n, which direct
+   calculation reaches by squaring without the conversion. The item now
+   asks for the entire radical itself, and is registered bimodal (class a,
+   like u2-radical-entire) so its CR marks still serve written papers. */
 E("u2-entire-radical-cr",2,["1.17"],2,"gen",function(){
   var a=ri(2,9),b=pick([2,3,5,6,7,10,11,13,14,15]);
   var ans=a*a*b;
-  return numq("Express \\("+a+"\\sqrt{"+b+"}\\) as an entire radical \\(\\sqrt{n}\\). What is the value of \\(n\\)?",
-    ans,0.001,
-    "The coefficient enters the radicand as a square: \\[ "+a+"\\sqrt{"+b+"} = \\sqrt{"+a+"^2 \\times "+b+"} = \\sqrt{"+(a*a)+" \\times "+b+"} = \\sqrt{"+ans+"} \\] So \\(n\\) is <b>"+ans+"</b>.",
+  var key="\\(\\sqrt{"+ans+"}\\)";
+  var ds=[
+    {t:"\\(\\sqrt{"+(a*b)+"}\\)",fb:"That brings the coefficient inside without squaring it. The coefficient enters as its square."},
+    {t:"\\(\\sqrt{"+(a*a+b)+"}\\)",fb:"That adds the squared coefficient to the radicand. The squared coefficient multiplies the radicand."},
+    {t:"\\("+(a*a)+"\\sqrt{"+b+"}\\)",fb:"That squares the coefficient but leaves it outside the radical. It has to move inside."}
+  ];
+  return mcq("Which entire radical is equivalent to \\("+a+"\\sqrt{"+b+"}\\)?",
+    {t:key,fb:"Correct. The coefficient enters the radicand as a square."},
+    ds,
+    "The coefficient enters the radicand as a square: \\[ "+a+"\\sqrt{"+b+"} = \\sqrt{"+a+"^2 \\times "+b+"} = \\sqrt{"+(a*a)+" \\times "+b+"} = \\sqrt{"+ans+"} \\] So the entire radical is <b>"+key+"</b>.",
     {a:a,b:b,ans:ans});
 });
 
@@ -261,24 +285,43 @@ E("u5-point-from-slope-cr",5,["4.25"],2,"gen",function(){
     {p:p,q:q,x2:x2,ans:y2});
 });
 
-/* U5b. Slope or intercept from general form (4.38, L2, CR 2) */
+/* U5b. General form to slope-intercept form (4.38, L2, CR 2) */
+/* Converted December 16, 2026 under Jason's equivalent-expression standing
+   rule: the earlier form graded only the slope or the intercept read off
+   the rearrangement, so the rearrangement itself went ungraded. The item
+   now asks for the slope-intercept form itself, with distractors from the
+   named rearrangement errors and exclusion recomputed on every deal. It
+   is registered bimodal (class a) so its CR marks still serve written
+   papers in stripped form. */
 E("u5-slope-from-form-cr",5,["4.38"],2,"gen",function(){
-  var mode=ri(1,2),B=pick([2,3,4,5]),m=pick([2,3,-2,-3,4,-4,1,-1]),b0=ri(-6,8);
+  var B=pick([2,3,4,5]),m=pick([2,3,-2,-3,4,-4,1,-1]),b0=ri(-6,8);
   var A=-m*B,C=B*b0;
   function sgn(v,first){if(v<0)return " - "+fmt(-v);return first?fmt(v):" + "+fmt(v);}
+  function form(mm,bb){return "y = "+fmt(mm)+"x"+(bb<0?" - "+fmt(-bb):" + "+fmt(bb));}
   var eq=sgn(A,true)+"x + "+fmt(B)+"y = "+fmt(C);
   var solved=fmt(B)+"y = "+sgn(-A,true)+"x"+(C<0?" - "+fmt(-C):" + "+fmt(C));
-  var finalForm="y = "+fmt(m)+"x"+(b0<0?" - "+fmt(-b0):" + "+fmt(b0));
-  if(mode===1){
-    return numq("The linear relation "+eq+" is rewritten in slope-intercept form. What is the slope of the relation?",
-      m,0.01,
-      "Solve for y: \\[ "+solved+" \\quad\\Rightarrow\\quad "+finalForm+" \\] The slope is <b>"+fmt(m)+"</b>.",
-      {mode:mode,ans:m});
+  var finalForm=form(m,b0);
+  var cands=[
+    {t:form(-m,b0),fb:"That reverses the sign of the slope. Moving the x term across the equals sign changes its sign before the division."},
+    {t:form(m,-b0),fb:"That reverses the sign of the intercept. The constant term keeps its sign when the equation is solved for y."},
+    {t:form(m,C),fb:"That leaves the constant term undivided. Every term is divided by "+B+"."},
+    {t:form(b0,m),fb:"That swaps the slope and the intercept."},
+    {t:form(m,b0+B),fb:"That adjusts the intercept by the divisor instead of dividing by it. Every term is divided by "+B+"."}
+  ];
+  /* The reciprocal-slope error is only available when it differs from
+     the slope itself: for m = 1 or m = -1 the reciprocal is the slope
+     or its negative, which the options above already carry. */
+  if(Math.abs(m)>1){
+    var recip=(m>0?FR(1,m):"-"+FR(1,-m));
+    cands.splice(3,0,{t:"y = "+recip+"x"+(b0<0?" - "+fmt(-b0):" + "+fmt(b0)),fb:"That uses the reciprocal of the slope. The slope is the coefficient of x after dividing, not its reciprocal."});
   }
-  return numq("The linear relation "+eq+" is rewritten in slope-intercept form. What is the y-intercept of the relation?",
-    b0,0.01,
-    "Solve for y: \\[ "+solved+" \\quad\\Rightarrow\\quad "+finalForm+" \\] The y-intercept is <b>"+fmt(b0)+"</b>.",
-    {mode:mode,ans:b0});
+  var ds=[],seenS={}; seenS[finalForm]=1;
+  for(var i=0;i<cands.length&&ds.length<3;i++){ if(!seenS[cands[i].t]){ seenS[cands[i].t]=1; ds.push(cands[i]); } }
+  return mcq("Which equation is the slope-intercept form of "+eq+"?",
+    {t:finalForm,fb:"Correct. Solving for y gives this form, with slope "+fmt(m)+" and y-intercept "+fmt(b0)+"."},
+    ds,
+    "Solve for y: \\[ "+solved+" \\quad\\Rightarrow\\quad "+finalForm+" \\] So the slope-intercept form is <b>"+finalForm+"</b>.",
+    {B:B,m:m,b0:b0,ans:finalForm});
 });
 
 /* U5c. A point on a line from slope and a point (4.24, L2, CR 2) */

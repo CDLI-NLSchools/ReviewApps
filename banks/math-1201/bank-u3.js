@@ -39,6 +39,13 @@
 // BIMODAL: u3-factor-error=b
 // BIMODAL: u3-binomial-expand=b
 // BIMODAL: u3-binom-tri-expand=b
+// Conversion registration, December 16, 2026: u3-special-products and
+// u3-factor-monic were converted from typed-number forms under Jason's
+// equivalent-expression standing rule; both keep their CR marks in
+// stripped written form (class b, like their expansion and factoring
+// siblings above).
+// BIMODAL: u3-special-products=b
+// BIMODAL: u3-factor-monic=b
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // BIMODAL: u3-monomial-expand=b
 // BIMODAL: u3-mult-factor-rel=b
@@ -459,7 +466,13 @@ E("u3-binom-tri-expand", 3, ["3.4"], 2, "gen", function () {
     { t: "expand", P: u3TermsOf(A, "x"), Q: u3TermsOf(B, "x") });
 });
 
-/* ============ 7. special products, coefficient of the linear term (3.4, L2, num) ============ */
+/* ============ 7. special products, expansion (3.4, L2) ============ */
+/* Converted December 16, 2026 under Jason's equivalent-expression standing
+   rule: the earlier form graded only the coefficient of the linear term,
+   a by-product of the expansion. The item now asks for the expansion
+   itself, with distractors from the named special-product errors, and is
+   registered bimodal (class b) so its CR marks still serve written
+   papers in stripped form, like its expansion siblings. */
 E("u3-special-products", 3, ["3.4"], 2, "gen", function () {
   var v = pick(["x", "y"]);
   var a = ri(1, 6), b = ri(1, 9);
@@ -477,14 +490,31 @@ E("u3-special-products", 3, ["3.4"], 2, "gen", function () {
     var parts2 = u3Mul(u3TermsOf(A, v), u3TermsOf(B, v));
     steps = [expr + " &= " + u3StrSeq(parts2), "&= " + u3PC(u3Conv(A, B), v)];
   }
-  var prod = u3Conv(A, B), ans = prod[1];
-  var prompt = "Expand \\(" + expr + "\\). What is the coefficient of \\(" + v + "\\) in the expansion?";
+  var prod = u3Conv(A, B);
+  var keyRaw = u3PC(prod, v);
+  var ds;
+  if (mode === "sq") {
+    ds = [
+      { t: u3M(u3PC([prod[0], 0, prod[2]], v)), fb: "That squares each term but drops the cross products. Squaring a binomial produces a middle term." },
+      { t: u3M(u3PC([prod[0], prod[1] / 2, prod[2]], v)), fb: "That keeps only one of the two cross products. The middle term counts both of them." },
+      { t: u3M(u3PC([prod[0], -prod[1], prod[2]], v)), fb: "That has the sign of the middle term reversed." }
+    ];
+  } else {
+    ds = [
+      { t: u3M(u3PC([prod[0], 0, -prod[2]], v)), fb: "That adds the squares. For conjugates the constant term is the difference of the squares, so it is subtracted." },
+      { t: u3M(u3PC([a * a, 2 * a * b, b * b], v)), fb: "That is the square of the sum. The factors here are conjugates, so the cross products cancel." },
+      { t: u3M(u3PC([a * a, -2 * a * b, b * b], v)), fb: "That is the square of the difference. The factors here are conjugates, so the cross products cancel." }
+    ];
+  }
+  var prompt = "Which expression is the expansion of \\(" + expr + "\\)?";
   var sol = (mode === "sq"
     ? "Squaring a binomial produces three terms; the middle term comes from both cross products together."
     : "The two factors are conjugates, so the two cross products are opposites and cancel.") +
     u3Alg(steps) +
-    "The coefficient of \\(" + v + "\\) in the expansion is <b>" + ans + "</b>.";
-  return numq(prompt, ans, 0.01, sol, { t: "coef", P: A, Q: B, v: v });
+    "So the expansion is <b>" + u3M(keyRaw) + "</b>.";
+  return mcq(prompt,
+    { t: u3M(keyRaw), fb: "Correct. The expansion follows the special product pattern." },
+    ds, sol, { t: "expand", P: A, Q: B, v: v });
 });
 
 /* ============ 8. verify by substitution (3.5, L2, num) ============ */
@@ -550,7 +580,13 @@ E("u3-gcf", 3, ["3.10"], 2, "gen", function () {
     { t: "fac", g: gRaw, parts: [quo], v: "x" });
 });
 
-/* ============ 10. factor a monic trinomial, larger constant (3.12, L2, num) ============ */
+/* ============ 10. factor a monic trinomial (3.12, L2) ============ */
+/* Converted December 16, 2026 under Jason's equivalent-expression standing
+   rule: the earlier form factored the trinomial but graded only the larger
+   constant term, a by-product number. The item now asks for the factored
+   form itself, with the bank's factoring distractor machinery, and is
+   registered bimodal (class b) so its CR marks still serve written
+   papers in stripped form, like its factoring siblings. */
 E("u3-factor-monic", 3, ["3.12"], 2, "gen", function () {
   var v = pick(["x", "y"]);
   var r = u3Nz(-9, 9), s = u3Nz(-9, 9), guard = 0;
@@ -563,12 +599,13 @@ E("u3-factor-monic", 3, ["3.12"], 2, "gen", function () {
   var B = r + s, C = r * s;
   var poly = u3PC([1, B, C], v);
   var facs = [[1, Math.min(r, s)], [1, Math.max(r, s)]];
-  var ans = Math.max(r, s);
-  var prompt = "When the trinomial \\(" + poly + "\\) is factored as a product of two binomials, the two constant terms are two numbers. What is the larger of those two numbers?";
+  var keyRaw = u3FacRaw("", facs, v);
+  var prompt = "Factor the trinomial \\(" + poly + "\\) completely.";
   var sol = "The terms have no common factor. Find two numbers that multiply to \\(" + C + "\\) and add to \\(" + B + "\\): the numbers are \\(" + Math.min(r, s) + "\\) and \\(" + Math.max(r, s) + "\\)." +
-    u3Alg([poly + " &= " + u3FacRaw("", facs, v)]) +
-    "The larger of the two constant terms is <b>" + ans + "</b>.";
-  return numq(prompt, ans, 0.01, sol, { t: "pair", r: r, s: s, B: B, C: C });
+    u3Alg([poly + " &= " + keyRaw]) +
+    "The factored form is <b>" + u3M(keyRaw) + "</b>.";
+  return mcq(prompt, u3M(keyRaw), u3FacDistr("", facs, v, [1, B, C], 3), sol,
+    { t: "fac", parts: facs, v: v });
 });
 
 /* ============ 11. factor a non-monic trinomial (3.12, L2) ============ */
@@ -772,7 +809,7 @@ E("u3-diff-squares", 3, ["3.14"], 1, "gen", function () {
   return u3DiffSquaresQ("pure", a2, b2, v);
 });
 
-/* ============ 15. perfect-square trinomial, find k (3.12, L2, num) ============ */
+/* ============ 15. perfect-square trinomial, factored form (3.12, L1) ============ */
 E("u3-perfect-square", 3, ["3.12"], 1, "gen", function () {
   var v = pick(["x", "y"]);
   /* a and b must be coprime (Dec 10, 2026, Jason's ruling): with a
@@ -788,11 +825,27 @@ E("u3-perfect-square", 3, ["3.12"], 1, "gen", function () {
   var coeffs = [a * a, 2 * a * b * s, b * b];
   var poly = u3PC(coeffs, v);
   var facRaw = u3Par([a, s * b], v) + "^2";
-  var prompt = "The trinomial \\(" + poly + "\\) is a perfect-square trinomial. It factors as the square of a binomial, \\((p" + v + " + k)^2\\), for some numbers \\(p\\) and \\(k\\). What is the value of \\(k\\)?";
-  var sol = "The terms have no common factor. The first term is \\((" + a + v + ")^2\\), so \\(p = " + a + "\\). The last term is \\(" + b + "^2\\), and the middle term checks: \\(2 \\times " + a + " \\times " + b + " = " + (2 * a * b) + "\\), with the sign of the middle term giving the sign of \\(k\\)." +
+  var keyTxt = u3M(facRaw);
+  /* Converted December 16, 2026 under Jason's equivalent-expression
+     standing rule: the earlier form graded only the value of k, a
+     by-product of the factoring. The item now asks for the factored
+     form itself; distractor exclusion is recomputed on every deal. */
+  var cands = [
+    { t: u3M(u3Par([a, -s * b], v) + "^2"), fb: "That reverses the sign of the constant term. The sign comes from the middle term of the trinomial." },
+    { t: u3M(u3Par([b, s * a], v) + "^2"), fb: "That swaps the two numbers. The coefficient of " + v + " comes from the first term, and the constant from the last term." },
+    { t: u3M(u3Par([a * a, s * b * b], v) + "^2"), fb: "That uses the squares themselves as the binomial terms. The binomial terms are the square roots of the first and last terms." },
+    { t: u3M(u3Par([a, s * b], v)), fb: "That is the binomial itself, without the square. The trinomial is its square." },
+    { t: u3M(u3Par([a + 1, s * b], v) + "^2"), fb: "That adds one to the coefficient of " + v + ". Take the square root of the first term." }
+  ];
+  var ds = [], seenP = {}; seenP[keyTxt] = 1;
+  for (var ci = 0; ci < cands.length && ds.length < 3; ci++) {
+    if (!seenP[cands[ci].t]) { seenP[cands[ci].t] = 1; ds.push(cands[ci]); }
+  }
+  var prompt = "The trinomial \\(" + poly + "\\) is a perfect-square trinomial. Which expression is its factored form?";
+  var sol = "The terms have no common factor. The first term is \\((" + a + v + ")^2\\), so the binomial starts with \\(" + a + v + "\\). The last term is \\(" + b + "^2\\), and the middle term checks: \\(2 \\times " + a + " \\times " + b + " = " + (2 * a * b) + "\\), with the sign of the middle term giving the sign of the constant term." +
     u3Alg([poly + " &= " + facRaw]) +
-    "The value of \\(k\\) is <b>" + (s * b) + "</b>.";
-  return numq(prompt, s * b, 0.01, sol, { t: "pst", a: a, b: b, s: s });
+    "The factored form is <b>" + keyTxt + "</b>.";
+  return mcq(prompt, { t: keyTxt, fb: "Correct. The binomial is built from the square roots of the first and last terms, with the sign of the middle term." }, ds, sol, { t: "pst", a: a, b: b, s: s });
 });
 
 /* ============ 16. generalize a multiplication strategy (3.6, L1, var) ============ */

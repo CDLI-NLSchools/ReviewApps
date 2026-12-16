@@ -120,6 +120,40 @@ function balDp(keyStr,ds){
 }
 
 /* 1. Convert within one system */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u1-convert-between
+// CONTEXT: u1-convert-multistep
+// CONTEXT: u1-estimate
+// CONTEXT: u1-linear-problem
+// CONTEXT: u1-sa-basic
+// CONTEXT: u1-vol-basic
+// CONTEXT: u1-sphere
+// CONTEXT: u1-composite
+// CONTEXT: u1-read-instrument
+// CONTEXT: u1-composite-sa
+// CONTEXT: u1-sphere-pair
+// CONTEXT: u1-instrument-problem
+// CONTEXT: u1-estimate-chain
+// CONTEXT: u1-pk-sa-problem
+// CONTEXT: u1-pk-sa-composite
+// CONTEXT: u1-pk-money-decimals
+// CONTEXT: u1-pk-ratio-problem
+// CONTEXT: u1-pk-unit-rate-cost
+// CONTEXT: u1-pk-estimate-count
+// CONTEXT: u1-planter-claim
+// CONTEXT: u1-cone-shortcut
+// CONTEXT: u1-reasonable
+// CONTEXT: u1-reasonable-2
+// CONTEXT: u1-justify-unit
+// CONTEXT: u1-justify-measure
+// CONTEXT: u1-strategy
+// CONTEXT: u1-strategy-measure
+// CONTEXT: u1-pk-overlap
+// CONTEXT: u1-pk-frac-context
+// CONTEXT: u1-convert-chain
 E("u1-convert-si",1,["6.1"],1,"gen",function(){
   var modes=[
     {from:"kilometres",to:"metres",f:1000,alts:[100,10000,10],dec:true,note:"1 kilometre = 1000 metres"},

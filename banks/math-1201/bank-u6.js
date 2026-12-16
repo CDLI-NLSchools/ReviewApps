@@ -77,6 +77,21 @@ function u6meetSol(m1,b1,m2,b2,X,Y,ask){
 }
 
 /* ================= 1. model a situation (4.50, L2, gen mcq) ================= */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u6-model
+// CONTEXT: u6-relate
+// CONTEXT: u6-intersection
+// CONTEXT: u6-problem
+// CONTEXT: u6-break-even
+// CONTEXT: u6-word-problem
+// CONTEXT: u6-mixture
+// CONTEXT: u6-travel
+// CONTEXT: u6-pk-context-equation
+// CONTEXT: u6-add-term-meaning
+// CONTEXT: u6-pk-break-even
 E("u6-model",6,["4.50"],2,"gen",function(){
   var profs=[
     {intro:"A reader shops at a book fair.",n1:"paperback books",n2:"hardcover books",pair:[4,11]},

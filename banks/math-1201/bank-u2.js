@@ -124,6 +124,16 @@ function u2cloneMap(m){var o={};Object.keys(m).forEach(function(k){o[k]=m[k];});
 function u2nextPrime(p){var q=p+1;while(!u2isPrime(q))q++;return q;}
 
 /* ================= 1. prime factorization (1.12, L1) ================= */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u2-gcf-lcm-problem
+// CONTEXT: u2-problem
+// CONTEXT: u2-gcf-lcm-problem-2
+// CONTEXT: u2-problem-powers
+// CONTEXT: u2-pk-sqrt-perfect
+// CONTEXT: u2-pk-square-of-number
 E("u2-prime-factor",2,["1.12"],1,"gen",function(){
   var n=ri(24,600),t=0;
   while((u2isPrime(n)||n<24)&&t<200){n=ri(24,600);t++;}
@@ -1072,29 +1082,67 @@ E("u2-pk-product-law", 2, ["1.6"], 1, "gen", function () {
     "The bases match, so add the exponents: \\[ \\begin{aligned} " + a + "^{" + m + "}\\times " + a + "^{" + n + "} &= " + a + "^{" + m + "+" + n + "} \\\\ &= " + a + "^{" + (m + n) + "} \\end{aligned} \\] So the single power is <b>\\(" + a + "^{" + (m + n) + "}\\)</b>.",
     { mode: "product-law", a: a, m: m, n: n });
 }, ["Check whether the bases match. Matching bases use the product law.", "Add the two exponents and keep the same base."]);
+/* Converted December 16, 2026 under Jason's equivalent-expression standing
+   rule: the earlier form graded only the final value, which direct
+   calculation reaches without the exponent laws. The item now asks for
+   the single power, with distractors from the named exponent errors and
+   exclusion recomputed on every deal. */
 E("u2-pk-two-laws", 2, ["1.6"], 1, "gen", function () {
   var mode = pick(["prod", "quot", "powpow"]);
-  var a, expr, val, steps;
+  var a, expr, keyExp, cands, lawLine;
+  function buildDs(list) {
+    var out = [], seen = {};
+    seen[keyExp] = 1;
+    for (var i = 0; i < list.length && out.length < 3; i++) {
+      var e = list[i].v;
+      if (e >= 0 && !seen[e]) { seen[e] = 1; out.push({ t: "\\(" + a + "^{" + e + "}\\)", fb: list[i].fb }); }
+    }
+    return out;
+  }
   if (mode === "prod") {
     a = ri(2, 6); var m = ri(2, 3), n = ri(2, 3);
-    val = Math.pow(a, m + n);
+    keyExp = m + n;
     expr = a + "^{" + m + "}\\times " + a + "^{" + n + "}";
-    steps = a + "^{" + m + "}\\times " + a + "^{" + n + "} &= " + a + "^{" + (m + n) + "} \\\\ &= " + fmt(val);
+    lawLine = "The product law adds the exponents: \\[ \\begin{aligned} " + expr + " &= " + a + "^{" + keyExp + "} \\end{aligned} \\]";
+    cands = [
+      { v: m * n, fb: "That multiplies the exponents. The product law adds them." },
+      { v: Math.abs(m - n), fb: "That subtracts the exponents. The product law adds them." },
+      { v: keyExp + 1, fb: "That adds one extra. Add the two exponents only." },
+      { v: keyExp - 1, fb: "That is one too small. Add the two exponents only." },
+      { v: m, fb: "That keeps only the first exponent. Both exponents count." }
+    ];
   } else if (mode === "quot") {
     a = ri(2, 7); var n2 = ri(1, 2), m2 = n2 + ri(3, 4);
-    val = Math.pow(a, m2 - n2);
+    keyExp = m2 - n2;
     expr = a + "^{" + m2 + "}\\div " + a + "^{" + n2 + "}";
-    steps = a + "^{" + m2 + "}\\div " + a + "^{" + n2 + "} &= " + a + "^{" + (m2 - n2) + "} \\\\ &= " + fmt(val);
+    lawLine = "The quotient law subtracts the exponents: \\[ \\begin{aligned} " + expr + " &= " + a + "^{" + keyExp + "} \\end{aligned} \\]";
+    cands = [
+      { v: m2 + n2, fb: "That adds the exponents. The quotient law subtracts them." },
+      { v: m2 * n2, fb: "That multiplies the exponents. The quotient law subtracts them." },
+      { v: keyExp + 1, fb: "That is one too large. Subtract the exponents only." },
+      { v: keyExp - 1, fb: "That is one too small, or uses the wrong order." },
+      { v: m2, fb: "That keeps the top exponent. Subtract the bottom exponent." }
+    ];
   } else {
     a = ri(2, 5); var m3 = ri(2, 3), n3 = 2;
-    val = Math.pow(a, m3 * n3);
+    keyExp = m3 * n3;
     expr = "(" + a + "^{" + m3 + "})^{" + n3 + "}";
-    steps = "(" + a + "^{" + m3 + "})^{" + n3 + "} &= " + a + "^{" + (m3 * n3) + "} \\\\ &= " + fmt(val);
+    lawLine = "A power of a power multiplies the exponents: \\[ \\begin{aligned} " + expr + " &= " + a + "^{" + keyExp + "} \\end{aligned} \\]";
+    cands = [
+      { v: m3 + n3, fb: "That adds the exponents. A power of a power multiplies them." },
+      { v: m3 * m3, fb: "That squares the inner exponent. Multiply the two exponents instead." },
+      { v: keyExp + 1, fb: "That is one too large. Multiply the two exponents only." },
+      { v: keyExp - 1, fb: "That is one too small. Multiply the two exponents only." },
+      { v: m3, fb: "That keeps only the inner exponent. The outer exponent counts too." }
+    ];
   }
-  return numq("Evaluate \\(" + expr + "\\) by first writing it as a single power.", val, 0,
-    "Apply the exponent law first, then evaluate: \\[ \\begin{aligned} " + steps + " \\end{aligned} \\] So the value is <b>" + fmt(val) + "</b>.",
-    { mode: "two-laws-" + mode, a: a });
-}, ["Use an exponent law to write the expression as one power first.", "Combine the exponents with the matching law, then evaluate that power."]);
+  var keyTxt = "\\(" + a + "^{" + keyExp + "}\\)";
+  return mcq("Which single power is equivalent to \\(" + expr + "\\)?",
+    { t: keyTxt, fb: "Correct. The matching exponent law combines the exponents into one power." },
+    buildDs(cands),
+    lawLine + " So the single power is <b>" + keyTxt + "</b>. As a check, \\(" + a + "^{" + keyExp + "} = " + fmt(Math.pow(a, keyExp)) + "\\).",
+    { mode: "two-laws-" + mode, a: a, keyExp: keyExp });
+}, ["Use an exponent law to write the expression as one power.", "Combine the exponents with the matching law; the base does not change."]);
 E("u2-pk-sum-of-powers", 2, ["1.4"], 1, "gen", function () {
   var mode = pick(["same", "diff"]);
   var expr, val, steps;

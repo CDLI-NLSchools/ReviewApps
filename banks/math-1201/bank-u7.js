@@ -160,6 +160,21 @@ function u7pairSVG(){
 }
 
 /* ================= 1. label sides (7.1, L1, gen mcq) ================= */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u7-pythagoras
+// CONTEXT: u7-clinometer
+// CONTEXT: u7-two-triangles
+// CONTEXT: u7-elevation-decision
+// CONTEXT: u7-rope-angle
+// CONTEXT: u7-ramp-run
+// CONTEXT: u7-brace-leftover
+// CONTEXT: u7-pk-ladder-context
+// CONTEXT: u7-pk-similar-context
+// CONTEXT: u7-add-ramp-angle
+// CONTEXT: u7-wcr-two-observation-height
 E("u7-label-sides",7,["7.1"],1,"gen",function(){
   var ns=u7names(),X=ns[0],Y=ns[1],R=ns[2];
   var marked=pick([X,Y]),other=(marked===X?Y:X);

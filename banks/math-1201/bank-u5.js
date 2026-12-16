@@ -101,6 +101,19 @@ function u5eqCands(keyT,candTs){
 }
 
 /* ================= 1. problem using an equation: substitute to evaluate (4.17, L1, num, CR 2; the substitution family kept when u5-problem-equation was split under the ruling 8 principle, Nov 13, 2026) ================= */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u5-problem-equation
+// CONTEXT: u5-problem-equation-solve
+// CONTEXT: u5-slope-rate
+// CONTEXT: u5-slope-context
+// CONTEXT: u5-context-line
+// CONTEXT: u5-pk-rate-problem
+// CONTEXT: u5-pk-word-two-step
+// CONTEXT: u5-pk-express-rate
+// CONTEXT: u5-pk-two-term-ratio
 E("u5-problem-equation",5,["4.17"],1,"gen",function(){
   var mode=2;
   if(mode===1){
@@ -390,21 +403,30 @@ E("u5-parallel-perp",5,["4.26"],1,"gen",function(){
 /* ================= 10. contextual slope problem with a decision (4.27, L2, num, CR 3) ================= */
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 4.27 names solving a contextual problem involving slope; the taught routines (compare slopes over a common run; apply the limiting slope, then adjust the length).
 // LEVELBASIS: u5-slope-context=compare or apply slopes in a measurement context (4.27)
+// Bolt-on fix, December 16, 2026 (Jason's ruling on the sweep's grouped
+// items): modes 1 and 2 graded a difference against a manufactured
+// comparator (the ramp's actual rise over the allowed rise; the current
+// run under the needed run). Both modes now grade the quantity the
+// slope work produces: the greatest rise the standard allows and the
+// shortest run the guide allows. Mode 3 grades a produced slope and
+// mode 4 the difference of two produced slopes, an intrinsic
+// comparison, so both stand unchanged. Level, marks and indicator
+// are unchanged.
 E("u5-slope-context",5,["4.27"],2,"gen",function(){
   var mode=ri(1,4);
   if(mode===1){
-    var run=pick([120,144,168,192,216,240,264,288,312,360]),allowed=run/12,extra=pick([3,4,5,6,7,8,9,10,11,12,14,15,16,18,20,22,24]),actual=allowed+extra;
-    return numq("A new access ramp rises "+actual+" cm over a horizontal run of "+run+" cm. A building standard allows a slope of at most \\(1\\) unit of rise for every \\(12\\) units of run. By how many centimetres must the rise of this ramp be reduced so that it meets the standard exactly?",
-      extra,0.001,
-      "The greatest rise the standard allows for this run is found from the limiting slope: \\[ \\begin{aligned} \\text{allowed rise} &= \\frac{"+run+"}{12} \\\\ &= "+allowed+" \\end{aligned} \\] The ramp rises "+actual+" cm, which is over the limit, so it must come down by \\("+actual+" - "+allowed+" = "+extra+"\\). The rise must be reduced by <b>\\("+extra+"\\) cm</b>.",
-      {mode:mode,shape:["reduce the rise","extend the run","steeper slope","slope difference"][mode-1],run:run,allowed:allowed,actual:actual,ans:extra});
+    var run=pick([120,144,168,192,216,240,264,288,312,360]),allowed=run/12;
+    return numq("A new access ramp has a horizontal run of "+run+" cm. A building standard allows a slope of at most \\(1\\) unit of rise for every \\(12\\) units of run. What is the greatest rise, in centimetres, that the standard allows for this ramp?",
+      allowed,0.001,
+      "The greatest rise the standard allows for this run is found from the limiting slope: \\[ \\begin{aligned} \\text{allowed rise} &= \\frac{"+run+"}{12} \\\\ &= "+allowed+" \\end{aligned} \\] The greatest rise the standard allows is <b>\\("+allowed+"\\) cm</b>.",
+      {mode:mode,shape:"allowed rise",run:run,allowed:allowed,ans:allowed});
   }
   if(mode===2){
-    var rise=pick([16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,48]),need=12*rise,short=pick([18,24,30,36,42,48,54,60,72,84,96]),run2=need-short;
-    return numq("A garden ramp must rise "+rise+" cm. Its horizontal run is currently "+run2+" cm. A safety guide allows a slope of at most \\(1\\) unit of rise for every \\(12\\) units of run. By how many centimetres must the run be lengthened so that the ramp meets the guide exactly?",
-      short,0.001,
-      "The shortest run the guide allows for this rise is found from the limiting slope: \\[ \\begin{aligned} \\text{needed run} &= 12 \\times "+rise+" \\\\ &= "+need+" \\end{aligned} \\] The run is "+run2+" cm, which is too short, so it must be lengthened by \\("+need+" - "+run2+" = "+short+"\\). The run must be lengthened by <b>\\("+short+"\\) cm</b>.",
-      {mode:mode,shape:["reduce the rise","extend the run","steeper slope","slope difference"][mode-1],rise:rise,need:need,run:run2,ans:short});
+    var rise=pick([16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,48]),need=12*rise;
+    return numq("A garden ramp must rise "+rise+" cm. A safety guide allows a slope of at most \\(1\\) unit of rise for every \\(12\\) units of run. What is the shortest horizontal run, in centimetres, that the guide allows for this rise?",
+      need,0.001,
+      "The shortest run the guide allows for this rise is found from the limiting slope: \\[ \\begin{aligned} \\text{needed run} &= 12 \\times "+rise+" \\\\ &= "+need+" \\end{aligned} \\] The shortest run the guide allows is <b>\\("+need+"\\) cm</b>.",
+      {mode:mode,shape:"needed run",rise:rise,need:need,ans:need});
   }
   if(mode===3){
     var r1=ri(2,14),r2=ri(2,14),t=0;while(r2===r1&&t<50){r2=ri(2,14);t++;}

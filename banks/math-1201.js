@@ -709,6 +709,40 @@ function balDp(keyStr,ds){
 }
 
 /* 1. Convert within one system */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u1-convert-between
+// CONTEXT: u1-convert-multistep
+// CONTEXT: u1-estimate
+// CONTEXT: u1-linear-problem
+// CONTEXT: u1-sa-basic
+// CONTEXT: u1-vol-basic
+// CONTEXT: u1-sphere
+// CONTEXT: u1-composite
+// CONTEXT: u1-read-instrument
+// CONTEXT: u1-composite-sa
+// CONTEXT: u1-sphere-pair
+// CONTEXT: u1-instrument-problem
+// CONTEXT: u1-estimate-chain
+// CONTEXT: u1-pk-sa-problem
+// CONTEXT: u1-pk-sa-composite
+// CONTEXT: u1-pk-money-decimals
+// CONTEXT: u1-pk-ratio-problem
+// CONTEXT: u1-pk-unit-rate-cost
+// CONTEXT: u1-pk-estimate-count
+// CONTEXT: u1-planter-claim
+// CONTEXT: u1-cone-shortcut
+// CONTEXT: u1-reasonable
+// CONTEXT: u1-reasonable-2
+// CONTEXT: u1-justify-unit
+// CONTEXT: u1-justify-measure
+// CONTEXT: u1-strategy
+// CONTEXT: u1-strategy-measure
+// CONTEXT: u1-pk-overlap
+// CONTEXT: u1-pk-frac-context
+// CONTEXT: u1-convert-chain
 E("u1-convert-si",1,["6.1"],1,"gen",function(){
   var modes=[
     {from:"kilometres",to:"metres",f:1000,alts:[100,10000,10],dec:true,note:"1 kilometre = 1000 metres"},
@@ -2326,6 +2360,16 @@ function u2cloneMap(m){var o={};Object.keys(m).forEach(function(k){o[k]=m[k];});
 function u2nextPrime(p){var q=p+1;while(!u2isPrime(q))q++;return q;}
 
 /* ================= 1. prime factorization (1.12, L1) ================= */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u2-gcf-lcm-problem
+// CONTEXT: u2-problem
+// CONTEXT: u2-gcf-lcm-problem-2
+// CONTEXT: u2-problem-powers
+// CONTEXT: u2-pk-sqrt-perfect
+// CONTEXT: u2-pk-square-of-number
 E("u2-prime-factor",2,["1.12"],1,"gen",function(){
   var n=ri(24,600),t=0;
   while((u2isPrime(n)||n<24)&&t<200){n=ri(24,600);t++;}
@@ -3274,29 +3318,67 @@ E("u2-pk-product-law", 2, ["1.6"], 1, "gen", function () {
     "The bases match, so add the exponents: \\[ \\begin{aligned} " + a + "^{" + m + "}\\times " + a + "^{" + n + "} &= " + a + "^{" + m + "+" + n + "} \\\\ &= " + a + "^{" + (m + n) + "} \\end{aligned} \\] So the single power is <b>\\(" + a + "^{" + (m + n) + "}\\)</b>.",
     { mode: "product-law", a: a, m: m, n: n });
 }, ["Check whether the bases match. Matching bases use the product law.", "Add the two exponents and keep the same base."]);
+/* Converted December 16, 2026 under Jason's equivalent-expression standing
+   rule: the earlier form graded only the final value, which direct
+   calculation reaches without the exponent laws. The item now asks for
+   the single power, with distractors from the named exponent errors and
+   exclusion recomputed on every deal. */
 E("u2-pk-two-laws", 2, ["1.6"], 1, "gen", function () {
   var mode = pick(["prod", "quot", "powpow"]);
-  var a, expr, val, steps;
+  var a, expr, keyExp, cands, lawLine;
+  function buildDs(list) {
+    var out = [], seen = {};
+    seen[keyExp] = 1;
+    for (var i = 0; i < list.length && out.length < 3; i++) {
+      var e = list[i].v;
+      if (e >= 0 && !seen[e]) { seen[e] = 1; out.push({ t: "\\(" + a + "^{" + e + "}\\)", fb: list[i].fb }); }
+    }
+    return out;
+  }
   if (mode === "prod") {
     a = ri(2, 6); var m = ri(2, 3), n = ri(2, 3);
-    val = Math.pow(a, m + n);
+    keyExp = m + n;
     expr = a + "^{" + m + "}\\times " + a + "^{" + n + "}";
-    steps = a + "^{" + m + "}\\times " + a + "^{" + n + "} &= " + a + "^{" + (m + n) + "} \\\\ &= " + fmt(val);
+    lawLine = "The product law adds the exponents: \\[ \\begin{aligned} " + expr + " &= " + a + "^{" + keyExp + "} \\end{aligned} \\]";
+    cands = [
+      { v: m * n, fb: "That multiplies the exponents. The product law adds them." },
+      { v: Math.abs(m - n), fb: "That subtracts the exponents. The product law adds them." },
+      { v: keyExp + 1, fb: "That adds one extra. Add the two exponents only." },
+      { v: keyExp - 1, fb: "That is one too small. Add the two exponents only." },
+      { v: m, fb: "That keeps only the first exponent. Both exponents count." }
+    ];
   } else if (mode === "quot") {
     a = ri(2, 7); var n2 = ri(1, 2), m2 = n2 + ri(3, 4);
-    val = Math.pow(a, m2 - n2);
+    keyExp = m2 - n2;
     expr = a + "^{" + m2 + "}\\div " + a + "^{" + n2 + "}";
-    steps = a + "^{" + m2 + "}\\div " + a + "^{" + n2 + "} &= " + a + "^{" + (m2 - n2) + "} \\\\ &= " + fmt(val);
+    lawLine = "The quotient law subtracts the exponents: \\[ \\begin{aligned} " + expr + " &= " + a + "^{" + keyExp + "} \\end{aligned} \\]";
+    cands = [
+      { v: m2 + n2, fb: "That adds the exponents. The quotient law subtracts them." },
+      { v: m2 * n2, fb: "That multiplies the exponents. The quotient law subtracts them." },
+      { v: keyExp + 1, fb: "That is one too large. Subtract the exponents only." },
+      { v: keyExp - 1, fb: "That is one too small, or uses the wrong order." },
+      { v: m2, fb: "That keeps the top exponent. Subtract the bottom exponent." }
+    ];
   } else {
     a = ri(2, 5); var m3 = ri(2, 3), n3 = 2;
-    val = Math.pow(a, m3 * n3);
+    keyExp = m3 * n3;
     expr = "(" + a + "^{" + m3 + "})^{" + n3 + "}";
-    steps = "(" + a + "^{" + m3 + "})^{" + n3 + "} &= " + a + "^{" + (m3 * n3) + "} \\\\ &= " + fmt(val);
+    lawLine = "A power of a power multiplies the exponents: \\[ \\begin{aligned} " + expr + " &= " + a + "^{" + keyExp + "} \\end{aligned} \\]";
+    cands = [
+      { v: m3 + n3, fb: "That adds the exponents. A power of a power multiplies them." },
+      { v: m3 * m3, fb: "That squares the inner exponent. Multiply the two exponents instead." },
+      { v: keyExp + 1, fb: "That is one too large. Multiply the two exponents only." },
+      { v: keyExp - 1, fb: "That is one too small. Multiply the two exponents only." },
+      { v: m3, fb: "That keeps only the inner exponent. The outer exponent counts too." }
+    ];
   }
-  return numq("Evaluate \\(" + expr + "\\) by first writing it as a single power.", val, 0,
-    "Apply the exponent law first, then evaluate: \\[ \\begin{aligned} " + steps + " \\end{aligned} \\] So the value is <b>" + fmt(val) + "</b>.",
-    { mode: "two-laws-" + mode, a: a });
-}, ["Use an exponent law to write the expression as one power first.", "Combine the exponents with the matching law, then evaluate that power."]);
+  var keyTxt = "\\(" + a + "^{" + keyExp + "}\\)";
+  return mcq("Which single power is equivalent to \\(" + expr + "\\)?",
+    { t: keyTxt, fb: "Correct. The matching exponent law combines the exponents into one power." },
+    buildDs(cands),
+    lawLine + " So the single power is <b>" + keyTxt + "</b>. As a check, \\(" + a + "^{" + keyExp + "} = " + fmt(Math.pow(a, keyExp)) + "\\).",
+    { mode: "two-laws-" + mode, a: a, keyExp: keyExp });
+}, ["Use an exponent law to write the expression as one power.", "Combine the exponents with the matching law; the base does not change."]);
 E("u2-pk-sum-of-powers", 2, ["1.4"], 1, "gen", function () {
   var mode = pick(["same", "diff"]);
   var expr, val, steps;
@@ -4012,6 +4094,13 @@ BANK.forEach(function(e){var t=PKT_U2[e.id];if(t){e.pkFlag=true;e.pkSrc=t.src;e.
 // BIMODAL: u3-factor-error=b
 // BIMODAL: u3-binomial-expand=b
 // BIMODAL: u3-binom-tri-expand=b
+// Conversion registration, December 16, 2026: u3-special-products and
+// u3-factor-monic were converted from typed-number forms under Jason's
+// equivalent-expression standing rule; both keep their CR marks in
+// stripped written form (class b, like their expansion and factoring
+// siblings above).
+// BIMODAL: u3-special-products=b
+// BIMODAL: u3-factor-monic=b
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // BIMODAL: u3-monomial-expand=b
 // BIMODAL: u3-mult-factor-rel=b
@@ -4432,7 +4521,13 @@ E("u3-binom-tri-expand", 3, ["3.4"], 2, "gen", function () {
     { t: "expand", P: u3TermsOf(A, "x"), Q: u3TermsOf(B, "x") });
 });
 
-/* ============ 7. special products, coefficient of the linear term (3.4, L2, num) ============ */
+/* ============ 7. special products, expansion (3.4, L2) ============ */
+/* Converted December 16, 2026 under Jason's equivalent-expression standing
+   rule: the earlier form graded only the coefficient of the linear term,
+   a by-product of the expansion. The item now asks for the expansion
+   itself, with distractors from the named special-product errors, and is
+   registered bimodal (class b) so its CR marks still serve written
+   papers in stripped form, like its expansion siblings. */
 E("u3-special-products", 3, ["3.4"], 2, "gen", function () {
   var v = pick(["x", "y"]);
   var a = ri(1, 6), b = ri(1, 9);
@@ -4450,14 +4545,31 @@ E("u3-special-products", 3, ["3.4"], 2, "gen", function () {
     var parts2 = u3Mul(u3TermsOf(A, v), u3TermsOf(B, v));
     steps = [expr + " &= " + u3StrSeq(parts2), "&= " + u3PC(u3Conv(A, B), v)];
   }
-  var prod = u3Conv(A, B), ans = prod[1];
-  var prompt = "Expand \\(" + expr + "\\). What is the coefficient of \\(" + v + "\\) in the expansion?";
+  var prod = u3Conv(A, B);
+  var keyRaw = u3PC(prod, v);
+  var ds;
+  if (mode === "sq") {
+    ds = [
+      { t: u3M(u3PC([prod[0], 0, prod[2]], v)), fb: "That squares each term but drops the cross products. Squaring a binomial produces a middle term." },
+      { t: u3M(u3PC([prod[0], prod[1] / 2, prod[2]], v)), fb: "That keeps only one of the two cross products. The middle term counts both of them." },
+      { t: u3M(u3PC([prod[0], -prod[1], prod[2]], v)), fb: "That has the sign of the middle term reversed." }
+    ];
+  } else {
+    ds = [
+      { t: u3M(u3PC([prod[0], 0, -prod[2]], v)), fb: "That adds the squares. For conjugates the constant term is the difference of the squares, so it is subtracted." },
+      { t: u3M(u3PC([a * a, 2 * a * b, b * b], v)), fb: "That is the square of the sum. The factors here are conjugates, so the cross products cancel." },
+      { t: u3M(u3PC([a * a, -2 * a * b, b * b], v)), fb: "That is the square of the difference. The factors here are conjugates, so the cross products cancel." }
+    ];
+  }
+  var prompt = "Which expression is the expansion of \\(" + expr + "\\)?";
   var sol = (mode === "sq"
     ? "Squaring a binomial produces three terms; the middle term comes from both cross products together."
     : "The two factors are conjugates, so the two cross products are opposites and cancel.") +
     u3Alg(steps) +
-    "The coefficient of \\(" + v + "\\) in the expansion is <b>" + ans + "</b>.";
-  return numq(prompt, ans, 0.01, sol, { t: "coef", P: A, Q: B, v: v });
+    "So the expansion is <b>" + u3M(keyRaw) + "</b>.";
+  return mcq(prompt,
+    { t: u3M(keyRaw), fb: "Correct. The expansion follows the special product pattern." },
+    ds, sol, { t: "expand", P: A, Q: B, v: v });
 });
 
 /* ============ 8. verify by substitution (3.5, L2, num) ============ */
@@ -4523,7 +4635,13 @@ E("u3-gcf", 3, ["3.10"], 2, "gen", function () {
     { t: "fac", g: gRaw, parts: [quo], v: "x" });
 });
 
-/* ============ 10. factor a monic trinomial, larger constant (3.12, L2, num) ============ */
+/* ============ 10. factor a monic trinomial (3.12, L2) ============ */
+/* Converted December 16, 2026 under Jason's equivalent-expression standing
+   rule: the earlier form factored the trinomial but graded only the larger
+   constant term, a by-product number. The item now asks for the factored
+   form itself, with the bank's factoring distractor machinery, and is
+   registered bimodal (class b) so its CR marks still serve written
+   papers in stripped form, like its factoring siblings. */
 E("u3-factor-monic", 3, ["3.12"], 2, "gen", function () {
   var v = pick(["x", "y"]);
   var r = u3Nz(-9, 9), s = u3Nz(-9, 9), guard = 0;
@@ -4536,12 +4654,13 @@ E("u3-factor-monic", 3, ["3.12"], 2, "gen", function () {
   var B = r + s, C = r * s;
   var poly = u3PC([1, B, C], v);
   var facs = [[1, Math.min(r, s)], [1, Math.max(r, s)]];
-  var ans = Math.max(r, s);
-  var prompt = "When the trinomial \\(" + poly + "\\) is factored as a product of two binomials, the two constant terms are two numbers. What is the larger of those two numbers?";
+  var keyRaw = u3FacRaw("", facs, v);
+  var prompt = "Factor the trinomial \\(" + poly + "\\) completely.";
   var sol = "The terms have no common factor. Find two numbers that multiply to \\(" + C + "\\) and add to \\(" + B + "\\): the numbers are \\(" + Math.min(r, s) + "\\) and \\(" + Math.max(r, s) + "\\)." +
-    u3Alg([poly + " &= " + u3FacRaw("", facs, v)]) +
-    "The larger of the two constant terms is <b>" + ans + "</b>.";
-  return numq(prompt, ans, 0.01, sol, { t: "pair", r: r, s: s, B: B, C: C });
+    u3Alg([poly + " &= " + keyRaw]) +
+    "The factored form is <b>" + u3M(keyRaw) + "</b>.";
+  return mcq(prompt, u3M(keyRaw), u3FacDistr("", facs, v, [1, B, C], 3), sol,
+    { t: "fac", parts: facs, v: v });
 });
 
 /* ============ 11. factor a non-monic trinomial (3.12, L2) ============ */
@@ -4745,7 +4864,7 @@ E("u3-diff-squares", 3, ["3.14"], 1, "gen", function () {
   return u3DiffSquaresQ("pure", a2, b2, v);
 });
 
-/* ============ 15. perfect-square trinomial, find k (3.12, L2, num) ============ */
+/* ============ 15. perfect-square trinomial, factored form (3.12, L1) ============ */
 E("u3-perfect-square", 3, ["3.12"], 1, "gen", function () {
   var v = pick(["x", "y"]);
   /* a and b must be coprime (Dec 10, 2026, Jason's ruling): with a
@@ -4761,11 +4880,27 @@ E("u3-perfect-square", 3, ["3.12"], 1, "gen", function () {
   var coeffs = [a * a, 2 * a * b * s, b * b];
   var poly = u3PC(coeffs, v);
   var facRaw = u3Par([a, s * b], v) + "^2";
-  var prompt = "The trinomial \\(" + poly + "\\) is a perfect-square trinomial. It factors as the square of a binomial, \\((p" + v + " + k)^2\\), for some numbers \\(p\\) and \\(k\\). What is the value of \\(k\\)?";
-  var sol = "The terms have no common factor. The first term is \\((" + a + v + ")^2\\), so \\(p = " + a + "\\). The last term is \\(" + b + "^2\\), and the middle term checks: \\(2 \\times " + a + " \\times " + b + " = " + (2 * a * b) + "\\), with the sign of the middle term giving the sign of \\(k\\)." +
+  var keyTxt = u3M(facRaw);
+  /* Converted December 16, 2026 under Jason's equivalent-expression
+     standing rule: the earlier form graded only the value of k, a
+     by-product of the factoring. The item now asks for the factored
+     form itself; distractor exclusion is recomputed on every deal. */
+  var cands = [
+    { t: u3M(u3Par([a, -s * b], v) + "^2"), fb: "That reverses the sign of the constant term. The sign comes from the middle term of the trinomial." },
+    { t: u3M(u3Par([b, s * a], v) + "^2"), fb: "That swaps the two numbers. The coefficient of " + v + " comes from the first term, and the constant from the last term." },
+    { t: u3M(u3Par([a * a, s * b * b], v) + "^2"), fb: "That uses the squares themselves as the binomial terms. The binomial terms are the square roots of the first and last terms." },
+    { t: u3M(u3Par([a, s * b], v)), fb: "That is the binomial itself, without the square. The trinomial is its square." },
+    { t: u3M(u3Par([a + 1, s * b], v) + "^2"), fb: "That adds one to the coefficient of " + v + ". Take the square root of the first term." }
+  ];
+  var ds = [], seenP = {}; seenP[keyTxt] = 1;
+  for (var ci = 0; ci < cands.length && ds.length < 3; ci++) {
+    if (!seenP[cands[ci].t]) { seenP[cands[ci].t] = 1; ds.push(cands[ci]); }
+  }
+  var prompt = "The trinomial \\(" + poly + "\\) is a perfect-square trinomial. Which expression is its factored form?";
+  var sol = "The terms have no common factor. The first term is \\((" + a + v + ")^2\\), so the binomial starts with \\(" + a + v + "\\). The last term is \\(" + b + "^2\\), and the middle term checks: \\(2 \\times " + a + " \\times " + b + " = " + (2 * a * b) + "\\), with the sign of the middle term giving the sign of the constant term." +
     u3Alg([poly + " &= " + facRaw]) +
-    "The value of \\(k\\) is <b>" + (s * b) + "</b>.";
-  return numq(prompt, s * b, 0.01, sol, { t: "pst", a: a, b: b, s: s });
+    "The factored form is <b>" + keyTxt + "</b>.";
+  return mcq(prompt, { t: keyTxt, fb: "Correct. The binomial is built from the square roots of the first and last terms, with the sign of the middle term." }, ds, sol, { t: "pst", a: a, b: b, s: s });
 });
 
 /* ============ 16. generalize a multiplication strategy (3.6, L1, var) ============ */
@@ -5649,6 +5784,29 @@ function u4pairsS(pairs){return "\\{"+pairs.map(function(p){return u4pairS(p[0],
 function u4interval(v,lo,hi){return "\\("+lo+" \\le "+v+" \\le "+hi+"\\)";}
 
 /* ================= 1. situation for a described graph (4.1, L2, var) ================= */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u4-situation-graph
+// CONTEXT: u4-sketch-situation
+// CONTEXT: u4-connect-points
+// CONTEXT: u4-indep-dep
+// CONTEXT: u4-context-problem
+// CONTEXT: u4-domain-decision
+// CONTEXT: u4-graph-story
+// CONTEXT: u4-sketch-points
+// CONTEXT: u4-connect-decide
+// CONTEXT: u4-plot-domain-range
+// CONTEXT: u4-indep-dep-pair
+// CONTEXT: u4-rate-context
+// CONTEXT: u4-model-solve
+// CONTEXT: u4-wcr-context-domain
+// CONTEXT: u4-pk-pattern-word
+// CONTEXT: u4-graph-data
+// CONTEXT: u4-fn-notation-context
+// CONTEXT: u4-pk-interpolate
+// CONTEXT: u4-solve-output
 E("u4-situation-graph",4,["4.1"],1,"var",varset([
   function(){var key="The greenhouse warms through the morning, holds its temperature at midday, then cools later on in the day";
     return mcq("A graph has time in hours on the horizontal axis and the temperature of a greenhouse on the vertical axis. The graph rises steadily, then stays level, then falls steadily. Which situation could this graph represent?",
@@ -7478,6 +7636,19 @@ function u5eqCands(keyT,candTs){
 }
 
 /* ================= 1. problem using an equation: substitute to evaluate (4.17, L1, num, CR 2; the substitution family kept when u5-problem-equation was split under the ruling 8 principle, Nov 13, 2026) ================= */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u5-problem-equation
+// CONTEXT: u5-problem-equation-solve
+// CONTEXT: u5-slope-rate
+// CONTEXT: u5-slope-context
+// CONTEXT: u5-context-line
+// CONTEXT: u5-pk-rate-problem
+// CONTEXT: u5-pk-word-two-step
+// CONTEXT: u5-pk-express-rate
+// CONTEXT: u5-pk-two-term-ratio
 E("u5-problem-equation",5,["4.17"],1,"gen",function(){
   var mode=2;
   if(mode===1){
@@ -7767,21 +7938,30 @@ E("u5-parallel-perp",5,["4.26"],1,"gen",function(){
 /* ================= 10. contextual slope problem with a decision (4.27, L2, num, CR 3) ================= */
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 4.27 names solving a contextual problem involving slope; the taught routines (compare slopes over a common run; apply the limiting slope, then adjust the length).
 // LEVELBASIS: u5-slope-context=compare or apply slopes in a measurement context (4.27)
+// Bolt-on fix, December 16, 2026 (Jason's ruling on the sweep's grouped
+// items): modes 1 and 2 graded a difference against a manufactured
+// comparator (the ramp's actual rise over the allowed rise; the current
+// run under the needed run). Both modes now grade the quantity the
+// slope work produces: the greatest rise the standard allows and the
+// shortest run the guide allows. Mode 3 grades a produced slope and
+// mode 4 the difference of two produced slopes, an intrinsic
+// comparison, so both stand unchanged. Level, marks and indicator
+// are unchanged.
 E("u5-slope-context",5,["4.27"],2,"gen",function(){
   var mode=ri(1,4);
   if(mode===1){
-    var run=pick([120,144,168,192,216,240,264,288,312,360]),allowed=run/12,extra=pick([3,4,5,6,7,8,9,10,11,12,14,15,16,18,20,22,24]),actual=allowed+extra;
-    return numq("A new access ramp rises "+actual+" cm over a horizontal run of "+run+" cm. A building standard allows a slope of at most \\(1\\) unit of rise for every \\(12\\) units of run. By how many centimetres must the rise of this ramp be reduced so that it meets the standard exactly?",
-      extra,0.001,
-      "The greatest rise the standard allows for this run is found from the limiting slope: \\[ \\begin{aligned} \\text{allowed rise} &= \\frac{"+run+"}{12} \\\\ &= "+allowed+" \\end{aligned} \\] The ramp rises "+actual+" cm, which is over the limit, so it must come down by \\("+actual+" - "+allowed+" = "+extra+"\\). The rise must be reduced by <b>\\("+extra+"\\) cm</b>.",
-      {mode:mode,shape:["reduce the rise","extend the run","steeper slope","slope difference"][mode-1],run:run,allowed:allowed,actual:actual,ans:extra});
+    var run=pick([120,144,168,192,216,240,264,288,312,360]),allowed=run/12;
+    return numq("A new access ramp has a horizontal run of "+run+" cm. A building standard allows a slope of at most \\(1\\) unit of rise for every \\(12\\) units of run. What is the greatest rise, in centimetres, that the standard allows for this ramp?",
+      allowed,0.001,
+      "The greatest rise the standard allows for this run is found from the limiting slope: \\[ \\begin{aligned} \\text{allowed rise} &= \\frac{"+run+"}{12} \\\\ &= "+allowed+" \\end{aligned} \\] The greatest rise the standard allows is <b>\\("+allowed+"\\) cm</b>.",
+      {mode:mode,shape:"allowed rise",run:run,allowed:allowed,ans:allowed});
   }
   if(mode===2){
-    var rise=pick([16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,48]),need=12*rise,short=pick([18,24,30,36,42,48,54,60,72,84,96]),run2=need-short;
-    return numq("A garden ramp must rise "+rise+" cm. Its horizontal run is currently "+run2+" cm. A safety guide allows a slope of at most \\(1\\) unit of rise for every \\(12\\) units of run. By how many centimetres must the run be lengthened so that the ramp meets the guide exactly?",
-      short,0.001,
-      "The shortest run the guide allows for this rise is found from the limiting slope: \\[ \\begin{aligned} \\text{needed run} &= 12 \\times "+rise+" \\\\ &= "+need+" \\end{aligned} \\] The run is "+run2+" cm, which is too short, so it must be lengthened by \\("+need+" - "+run2+" = "+short+"\\). The run must be lengthened by <b>\\("+short+"\\) cm</b>.",
-      {mode:mode,shape:["reduce the rise","extend the run","steeper slope","slope difference"][mode-1],rise:rise,need:need,run:run2,ans:short});
+    var rise=pick([16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,48]),need=12*rise;
+    return numq("A garden ramp must rise "+rise+" cm. A safety guide allows a slope of at most \\(1\\) unit of rise for every \\(12\\) units of run. What is the shortest horizontal run, in centimetres, that the guide allows for this rise?",
+      need,0.001,
+      "The shortest run the guide allows for this rise is found from the limiting slope: \\[ \\begin{aligned} \\text{needed run} &= 12 \\times "+rise+" \\\\ &= "+need+" \\end{aligned} \\] The shortest run the guide allows is <b>\\("+need+"\\) cm</b>.",
+      {mode:mode,shape:"needed run",rise:rise,need:need,ans:need});
   }
   if(mode===3){
     var r1=ri(2,14),r2=ri(2,14),t=0;while(r2===r1&&t<50){r2=ri(2,14);t++;}
@@ -8342,6 +8522,21 @@ function u6meetSol(m1,b1,m2,b2,X,Y,ask){
 }
 
 /* ================= 1. model a situation (4.50, L2, gen mcq) ================= */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u6-model
+// CONTEXT: u6-relate
+// CONTEXT: u6-intersection
+// CONTEXT: u6-problem
+// CONTEXT: u6-break-even
+// CONTEXT: u6-word-problem
+// CONTEXT: u6-mixture
+// CONTEXT: u6-travel
+// CONTEXT: u6-pk-context-equation
+// CONTEXT: u6-add-term-meaning
+// CONTEXT: u6-pk-break-even
 E("u6-model",6,["4.50"],2,"gen",function(){
   var profs=[
     {intro:"A reader shops at a book fair.",n1:"paperback books",n2:"hardcover books",pair:[4,11]},
@@ -9262,6 +9457,21 @@ function u7pairSVG(){
 }
 
 /* ================= 1. label sides (7.1, L1, gen mcq) ================= */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u7-pythagoras
+// CONTEXT: u7-clinometer
+// CONTEXT: u7-two-triangles
+// CONTEXT: u7-elevation-decision
+// CONTEXT: u7-rope-angle
+// CONTEXT: u7-ramp-run
+// CONTEXT: u7-brace-leftover
+// CONTEXT: u7-pk-ladder-context
+// CONTEXT: u7-pk-similar-context
+// CONTEXT: u7-add-ramp-angle
+// CONTEXT: u7-wcr-two-observation-height
 E("u7-label-sides",7,["7.1"],1,"gen",function(){
   var ns=u7names(),X=ns[0],Y=ns[1],R=ns[2];
   var marked=pick([X,Y]),other=(marked===X?Y:X);
@@ -10330,6 +10540,12 @@ BANK.forEach(function(e){var t=PKT_U7[e.id];if(t){e.pkFlag=true;e.pkSrc=t.src;e.
 // BIMODAL: u1-convert-choice=a
 // BIMODAL: u1-sa-choice=a
 // BIMODAL: u1-vol-choice=a
+// Conversion registration, December 16, 2026: u2-entire-radical-cr and
+// u5-slope-from-form-cr were converted from typed-number forms under
+// Jason's equivalent-expression standing rule; both keep their CR marks
+// in stripped written form (class a).
+// BIMODAL: u2-entire-radical-cr=a
+// BIMODAL: u5-slope-from-form-cr=a
 /* Unit test pool fix additions, November 9, 2026 (additions only).
    Unit 1: three Level 2 multiple choice generators (the unit's Level 2
    entries were all numeric, so Section A had no Level 2 pool).
@@ -10338,6 +10554,12 @@ BANK.forEach(function(e){var t=PKT_U7[e.id];if(t){e.pkFlag=true;e.pkSrc=t.src;e.
    Unit 5: Level 2 CR at 3, 2 and 2 marks. */
 
 /* U1a. Conversion problem, multiple choice (6.2, L2) */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u2-square-diagonal
+// CONTEXT: u2-root-context
 E("u1-convert-choice",1,["6.2"],2,"gen",function(){
   var modes=[
     {from:"inches",to:"centimetres",f:2.54,how:"multiply",note:"1 inch = 2.54 centimetres",vmin:2,vmax:30,dec:true},
@@ -10461,12 +10683,24 @@ E("u2-root-context",2,["1.9","1.20"],2,"gen",function(){
 });
 
 /* U2b. Express a mixed radical as an entire radical (1.17, L2, CR 3) */
+/* Converted December 16, 2026 under Jason's equivalent-expression standing
+   rule: the earlier form graded only the value of n, which direct
+   calculation reaches by squaring without the conversion. The item now
+   asks for the entire radical itself, and is registered bimodal (class a,
+   like u2-radical-entire) so its CR marks still serve written papers. */
 E("u2-entire-radical-cr",2,["1.17"],2,"gen",function(){
   var a=ri(2,9),b=pick([2,3,5,6,7,10,11,13,14,15]);
   var ans=a*a*b;
-  return numq("Express \\("+a+"\\sqrt{"+b+"}\\) as an entire radical \\(\\sqrt{n}\\). What is the value of \\(n\\)?",
-    ans,0.001,
-    "The coefficient enters the radicand as a square: \\[ "+a+"\\sqrt{"+b+"} = \\sqrt{"+a+"^2 \\times "+b+"} = \\sqrt{"+(a*a)+" \\times "+b+"} = \\sqrt{"+ans+"} \\] So \\(n\\) is <b>"+ans+"</b>.",
+  var key="\\(\\sqrt{"+ans+"}\\)";
+  var ds=[
+    {t:"\\(\\sqrt{"+(a*b)+"}\\)",fb:"That brings the coefficient inside without squaring it. The coefficient enters as its square."},
+    {t:"\\(\\sqrt{"+(a*a+b)+"}\\)",fb:"That adds the squared coefficient to the radicand. The squared coefficient multiplies the radicand."},
+    {t:"\\("+(a*a)+"\\sqrt{"+b+"}\\)",fb:"That squares the coefficient but leaves it outside the radical. It has to move inside."}
+  ];
+  return mcq("Which entire radical is equivalent to \\("+a+"\\sqrt{"+b+"}\\)?",
+    {t:key,fb:"Correct. The coefficient enters the radicand as a square."},
+    ds,
+    "The coefficient enters the radicand as a square: \\[ "+a+"\\sqrt{"+b+"} = \\sqrt{"+a+"^2 \\times "+b+"} = \\sqrt{"+(a*a)+" \\times "+b+"} = \\sqrt{"+ans+"} \\] So the entire radical is <b>"+key+"</b>.",
     {a:a,b:b,ans:ans});
 });
 
@@ -10572,24 +10806,43 @@ E("u5-point-from-slope-cr",5,["4.25"],2,"gen",function(){
     {p:p,q:q,x2:x2,ans:y2});
 });
 
-/* U5b. Slope or intercept from general form (4.38, L2, CR 2) */
+/* U5b. General form to slope-intercept form (4.38, L2, CR 2) */
+/* Converted December 16, 2026 under Jason's equivalent-expression standing
+   rule: the earlier form graded only the slope or the intercept read off
+   the rearrangement, so the rearrangement itself went ungraded. The item
+   now asks for the slope-intercept form itself, with distractors from the
+   named rearrangement errors and exclusion recomputed on every deal. It
+   is registered bimodal (class a) so its CR marks still serve written
+   papers in stripped form. */
 E("u5-slope-from-form-cr",5,["4.38"],2,"gen",function(){
-  var mode=ri(1,2),B=pick([2,3,4,5]),m=pick([2,3,-2,-3,4,-4,1,-1]),b0=ri(-6,8);
+  var B=pick([2,3,4,5]),m=pick([2,3,-2,-3,4,-4,1,-1]),b0=ri(-6,8);
   var A=-m*B,C=B*b0;
   function sgn(v,first){if(v<0)return " - "+fmt(-v);return first?fmt(v):" + "+fmt(v);}
+  function form(mm,bb){return "y = "+fmt(mm)+"x"+(bb<0?" - "+fmt(-bb):" + "+fmt(bb));}
   var eq=sgn(A,true)+"x + "+fmt(B)+"y = "+fmt(C);
   var solved=fmt(B)+"y = "+sgn(-A,true)+"x"+(C<0?" - "+fmt(-C):" + "+fmt(C));
-  var finalForm="y = "+fmt(m)+"x"+(b0<0?" - "+fmt(-b0):" + "+fmt(b0));
-  if(mode===1){
-    return numq("The linear relation "+eq+" is rewritten in slope-intercept form. What is the slope of the relation?",
-      m,0.01,
-      "Solve for y: \\[ "+solved+" \\quad\\Rightarrow\\quad "+finalForm+" \\] The slope is <b>"+fmt(m)+"</b>.",
-      {mode:mode,ans:m});
+  var finalForm=form(m,b0);
+  var cands=[
+    {t:form(-m,b0),fb:"That reverses the sign of the slope. Moving the x term across the equals sign changes its sign before the division."},
+    {t:form(m,-b0),fb:"That reverses the sign of the intercept. The constant term keeps its sign when the equation is solved for y."},
+    {t:form(m,C),fb:"That leaves the constant term undivided. Every term is divided by "+B+"."},
+    {t:form(b0,m),fb:"That swaps the slope and the intercept."},
+    {t:form(m,b0+B),fb:"That adjusts the intercept by the divisor instead of dividing by it. Every term is divided by "+B+"."}
+  ];
+  /* The reciprocal-slope error is only available when it differs from
+     the slope itself: for m = 1 or m = -1 the reciprocal is the slope
+     or its negative, which the options above already carry. */
+  if(Math.abs(m)>1){
+    var recip=(m>0?FR(1,m):"-"+FR(1,-m));
+    cands.splice(3,0,{t:"y = "+recip+"x"+(b0<0?" - "+fmt(-b0):" + "+fmt(b0)),fb:"That uses the reciprocal of the slope. The slope is the coefficient of x after dividing, not its reciprocal."});
   }
-  return numq("The linear relation "+eq+" is rewritten in slope-intercept form. What is the y-intercept of the relation?",
-    b0,0.01,
-    "Solve for y: \\[ "+solved+" \\quad\\Rightarrow\\quad "+finalForm+" \\] The y-intercept is <b>"+fmt(b0)+"</b>.",
-    {mode:mode,ans:b0});
+  var ds=[],seenS={}; seenS[finalForm]=1;
+  for(var i=0;i<cands.length&&ds.length<3;i++){ if(!seenS[cands[i].t]){ seenS[cands[i].t]=1; ds.push(cands[i]); } }
+  return mcq("Which equation is the slope-intercept form of "+eq+"?",
+    {t:finalForm,fb:"Correct. Solving for y gives this form, with slope "+fmt(m)+" and y-intercept "+fmt(b0)+"."},
+    ds,
+    "Solve for y: \\[ "+solved+" \\quad\\Rightarrow\\quad "+finalForm+" \\] So the slope-intercept form is <b>"+finalForm+"</b>.",
+    {B:B,m:m,b0:b0,ans:finalForm});
 });
 
 /* U5c. A point on a line from slope and a point (4.24, L2, CR 2) */
@@ -10611,7 +10864,7 @@ window.__BANK_CRMARKS={"u1-composite":3,"u1-composite-sa":2,"u1-cone-shortcut":4
    files (Spec-Bimodal-Questions-2026-11-19.md): entries whose
    multiple-choice questions may be stripped to constructed
    response, class a (online-checkable) or b (print/self-check). */
-window.__BANK_BIMODAL={"u1-convert-between":"a","u1-convert-choice":"a","u1-convert-si":"a","u1-estimate":"a","u1-estimate-chain":"a","u1-justify-measure":"b","u1-justify-unit":"b","u1-linear-problem":"a","u1-pk-area-circle":"a","u1-pk-circumference":"a","u1-pk-estimate-count":"a","u1-pk-estimate-reasonable":"a","u1-pk-pythag-model":"b","u1-pk-sa-from-net":"a","u1-pk-vol-rect-prism":"a","u1-read-instrument":"a","u1-reasonable":"b","u1-reasonable-2":"b","u1-referent":"a","u1-referent-measure":"a","u1-relation-compare":"a","u1-sa-choice":"a","u1-strategy":"b","u1-strategy-measure":"b","u1-unit-analysis":"b","u1-unit-analysis-2":"b","u1-vol-choice":"a","u1-vol-relation":"a","u2-approx-locate":"b","u2-gcf-lcm-pair":"b","u2-index":"b","u2-index-match":"a","u2-laws-integral":"b","u2-laws-rational":"b","u2-order-irrational":"b","u2-order-negative":"b","u2-perfect":"a","u2-perfect-factorization":"a","u2-pk-between-two":"a","u2-pk-decimal-to-fraction":"a","u2-pk-divisible-by":"a","u2-pk-estimate-between":"a","u2-pk-factor-list":"b","u2-pk-factors-root":"a","u2-pk-frac-to-decimal":"a","u2-pk-order-four":"a","u2-pk-parentheses-sign":"a","u2-pk-product-law":"a","u2-pk-repeated-mult":"a","u2-pk-root-between":"a","u2-pk-sqrt-perfect":"a","u2-pk-square-of-number":"a","u2-prime-factor":"a","u2-radical-entire":"a","u2-radical-mixed-check":"a","u2-rational-exp":"a","u2-rational-pattern":"b","u2-rational-why":"b","u2-sort-numbers":"a","u2-subsets-gen":"b","u2-zero-one":"b","u2-zero-one-why":"b","u3-area-model":"b","u3-area-model-factors":"b","u3-area-model-record":"b","u3-binom-tri-expand":"b","u3-binomial-expand":"b","u3-diff-squares-gcf":"b","u3-factor-error":"b","u3-factor-error-identify":"b","u3-factor-expand-check":"b","u3-factor-gcf-first":"b","u3-factor-hard":"b","u3-factor-product":"b","u3-factorable-k":"a","u3-gcf":"b","u3-monomial-expand":"b","u3-mult-error":"b","u3-mult-error-identify":"b","u3-mult-factor-rel":"b","u3-pk-add":"b","u3-pk-addsub-xy":"b","u3-pk-degree":"a","u3-pk-divide-monomial":"b","u3-pk-multiply-monomial":"b","u3-pk-parts":"a","u3-pk-subtract":"b","u3-strategy":"b","u3-strategy-coefficient":"b","u3-two-digit":"b","u3-two-digit-missing":"b","u3-verify-verdict":"b","u4-connect-decide":"b","u4-connect-points":"b","u4-desc-table":"b","u4-dr-linear":"a","u4-equation-linear-forms":"b","u4-fn-convert":"b","u4-fn-convert-var":"b","u4-fn-graph-pair":"b","u4-fn-notation":"b","u4-fn-notation-context":"b","u4-graph-data":"a","u4-graph-story":"b","u4-indep-dep":"a","u4-indep-dep-pair":"b","u4-intercept-count":"b","u4-intercept-describe":"b","u4-match-representations":"b","u4-match-slope-intercept":"b","u4-pk-evaluate-expression":"a","u4-pk-graph-describe":"b","u4-pk-pattern-figure":"a","u4-pk-point-on-graph":"a","u4-pk-table-equation":"a","u4-plot-domain-range":"a","u4-points-linear":"b","u4-represent":"b","u4-situation-graph":"b","u4-sketch-fn":"b","u4-sketch-points":"b","u4-sketch-situation":"b","u4-sort-graphs":"a","u4-sort-points":"a","u4-table-match":"b","u4-table-to-equation":"b","u5-another-point":"a","u5-compare-forms":"b","u5-draw-line":"b","u5-eq-parallel-perp":"b","u5-eq-two-points":"b","u5-equivalent":"b","u5-graph-form":"a","u5-graph-strategy":"b","u5-identify-form":"a","u5-match-graphs":"b","u5-pk-construct-graph":"a","u5-pk-express-rate":"a","u5-pk-graph-equation":"a","u5-pk-two-term-ratio":"a","u5-pk-which-is-solution":"a","u5-rewrite-form":"b","u5-slope-any-two":"b","u5-slope-hv":"b","u5-slope-rise-run":"a","u5-slope-sign":"b","u6-add-count-standard":"a","u6-add-strategy-choice":"b","u6-add-term-meaning":"b","u6-intersection":"b","u6-model":"b","u6-pk-balance-model":"a","u6-pk-context-equation":"a","u6-pk-table-equation":"a","u6-pk-which-is-solution":"a","u6-relate":"b","u6-solution-count":"a","u6-strategy":"b","u6-verify":"b","u6-word-problem":"a","u7-add-identify-side":"a","u7-add-ramp-angle":"a","u7-add-ratio-345":"a","u7-add-solve-hypotenuse":"a","u7-choose-ratio":"a","u7-label-sides":"a","u7-pk-is-right":"a","u7-ratio-def":"a","u7-ratio-similar":"b"};
+window.__BANK_BIMODAL={"u1-convert-between":"a","u1-convert-choice":"a","u1-convert-si":"a","u1-estimate":"a","u1-estimate-chain":"a","u1-justify-measure":"b","u1-justify-unit":"b","u1-linear-problem":"a","u1-pk-area-circle":"a","u1-pk-circumference":"a","u1-pk-estimate-count":"a","u1-pk-estimate-reasonable":"a","u1-pk-pythag-model":"b","u1-pk-sa-from-net":"a","u1-pk-vol-rect-prism":"a","u1-read-instrument":"a","u1-reasonable":"b","u1-reasonable-2":"b","u1-referent":"a","u1-referent-measure":"a","u1-relation-compare":"a","u1-sa-choice":"a","u1-strategy":"b","u1-strategy-measure":"b","u1-unit-analysis":"b","u1-unit-analysis-2":"b","u1-vol-choice":"a","u1-vol-relation":"a","u2-approx-locate":"b","u2-entire-radical-cr":"a","u2-gcf-lcm-pair":"b","u2-index":"b","u2-index-match":"a","u2-laws-integral":"b","u2-laws-rational":"b","u2-order-irrational":"b","u2-order-negative":"b","u2-perfect":"a","u2-perfect-factorization":"a","u2-pk-between-two":"a","u2-pk-decimal-to-fraction":"a","u2-pk-divisible-by":"a","u2-pk-estimate-between":"a","u2-pk-factor-list":"b","u2-pk-factors-root":"a","u2-pk-frac-to-decimal":"a","u2-pk-order-four":"a","u2-pk-parentheses-sign":"a","u2-pk-product-law":"a","u2-pk-repeated-mult":"a","u2-pk-root-between":"a","u2-pk-sqrt-perfect":"a","u2-pk-square-of-number":"a","u2-prime-factor":"a","u2-radical-entire":"a","u2-radical-mixed-check":"a","u2-rational-exp":"a","u2-rational-pattern":"b","u2-rational-why":"b","u2-sort-numbers":"a","u2-subsets-gen":"b","u2-zero-one":"b","u2-zero-one-why":"b","u3-area-model":"b","u3-area-model-factors":"b","u3-area-model-record":"b","u3-binom-tri-expand":"b","u3-binomial-expand":"b","u3-diff-squares-gcf":"b","u3-factor-error":"b","u3-factor-error-identify":"b","u3-factor-expand-check":"b","u3-factor-gcf-first":"b","u3-factor-hard":"b","u3-factor-monic":"b","u3-factor-product":"b","u3-factorable-k":"a","u3-gcf":"b","u3-monomial-expand":"b","u3-mult-error":"b","u3-mult-error-identify":"b","u3-mult-factor-rel":"b","u3-pk-add":"b","u3-pk-addsub-xy":"b","u3-pk-degree":"a","u3-pk-divide-monomial":"b","u3-pk-multiply-monomial":"b","u3-pk-parts":"a","u3-pk-subtract":"b","u3-special-products":"b","u3-strategy":"b","u3-strategy-coefficient":"b","u3-two-digit":"b","u3-two-digit-missing":"b","u3-verify-verdict":"b","u4-connect-decide":"b","u4-connect-points":"b","u4-desc-table":"b","u4-dr-linear":"a","u4-equation-linear-forms":"b","u4-fn-convert":"b","u4-fn-convert-var":"b","u4-fn-graph-pair":"b","u4-fn-notation":"b","u4-fn-notation-context":"b","u4-graph-data":"a","u4-graph-story":"b","u4-indep-dep":"a","u4-indep-dep-pair":"b","u4-intercept-count":"b","u4-intercept-describe":"b","u4-match-representations":"b","u4-match-slope-intercept":"b","u4-pk-evaluate-expression":"a","u4-pk-graph-describe":"b","u4-pk-pattern-figure":"a","u4-pk-point-on-graph":"a","u4-pk-table-equation":"a","u4-plot-domain-range":"a","u4-points-linear":"b","u4-represent":"b","u4-situation-graph":"b","u4-sketch-fn":"b","u4-sketch-points":"b","u4-sketch-situation":"b","u4-sort-graphs":"a","u4-sort-points":"a","u4-table-match":"b","u4-table-to-equation":"b","u5-another-point":"a","u5-compare-forms":"b","u5-draw-line":"b","u5-eq-parallel-perp":"b","u5-eq-two-points":"b","u5-equivalent":"b","u5-graph-form":"a","u5-graph-strategy":"b","u5-identify-form":"a","u5-match-graphs":"b","u5-pk-construct-graph":"a","u5-pk-express-rate":"a","u5-pk-graph-equation":"a","u5-pk-two-term-ratio":"a","u5-pk-which-is-solution":"a","u5-rewrite-form":"b","u5-slope-any-two":"b","u5-slope-from-form-cr":"a","u5-slope-hv":"b","u5-slope-rise-run":"a","u5-slope-sign":"b","u6-add-count-standard":"a","u6-add-strategy-choice":"b","u6-add-term-meaning":"b","u6-intersection":"b","u6-model":"b","u6-pk-balance-model":"a","u6-pk-context-equation":"a","u6-pk-table-equation":"a","u6-pk-which-is-solution":"a","u6-relate":"b","u6-solution-count":"a","u6-strategy":"b","u6-verify":"b","u6-word-problem":"a","u7-add-identify-side":"a","u7-add-ramp-angle":"a","u7-add-ratio-345":"a","u7-add-solve-hypotenuse":"a","u7-choose-ratio":"a","u7-label-sides":"a","u7-pk-is-right":"a","u7-ratio-def":"a","u7-ratio-similar":"b"};
 /* ============ Level basis labels (generated) ============ */
 /* Built by assemble-bank.py from the LEVELBASIS comments at each
    audited entry (November 25, 2026): the criterion that decided
@@ -10619,3 +10872,10 @@ window.__BANK_BIMODAL={"u1-convert-between":"a","u1-convert-choice":"a","u1-conv
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
 window.__BANK_LEVELBASIS={"u1-composite":"decompose a composite solid and add or subtract the part volumes (5.9)","u1-composite-sa":"surface area of a composite solid over its exposed faces (5.9)","u1-cone-shortcut":"the one-third relationship for a cone and a cylinder with the same base and height is taught; judging a carried use of it, including a case where it lands on the right number for the wrong reason, is not","u1-convert-chain":"convert within or between systems through a chain of two or three proportional steps (6.1)","u1-estimate-chain":"estimate a linear measure with a referent and carry the estimate through a second step, a unit change or a comparison (5.12)","u1-instrument-problem":"solve a two-step problem involving a linear measure taken with a tape, ruler or caliper (5.14)","u1-justify-measure":"recognize the unit matched to the size of the measure in a problem context (5.13)","u1-justify-unit":"recognize the unit matched to the size of the measure (5.13)","u1-planter-claim":"computing a composite volume is taught; judging a purchase claim against both the capacity total and the whole-bag rounding the situation forces is not","u1-reasonable":"judge a stated conversion against one recalled conversion fact, or estimate with one referent multiplication (6.4)","u1-reasonable-2":"judge a stated conversion against one recalled conversion fact, or estimate with one referent multiplication (6.4)","u1-referent-measure":"provide referents for SI and imperial units and compare the two systems through them (5.10, 5.11)","u1-relation-compare":"apply the one-third volume relationship and then combine or compare the two volumes (5.5)","u1-sketch-solid":"read a described net or sketch, name the solid it folds to, and determine its surface area face by face (5.1, 5.2)","u1-sphere-pair":"work between two sphere measures in two steps, with the given measure stated in exact form in terms of pi: circumference to surface area, surface area to volume, or volume to surface area (5.7, 5.8)","u1-strategy":"select the taught measurement strategy for a hard-to-measure length (5.15)","u1-strategy-measure":"select the taught measurement strategy for a hard-to-measure length (5.15)","u1-unit-analysis-2":"verify a conversion by unit analysis, including two-factor setups and worked conversions (6.3)","u1-vol-unknown-2":"determine an unknown dimension of a cone, triangular prism or square pyramid from its volume in two steps (5.6)","u2-approx-locate":"approximate the location of an irrational number on a number line by bracketing it between consecutive integers and judging which end it is closer to (1.21)","u2-cube-root-strategy":"find the cube root of a perfect cube by bracketing between cubes of tens and matching the units digit (1.10)","u2-error":"identify the first wrong step in a power simplification and give the correct value (1.7)","u2-error-powers":"identify the first wrong step in a power simplification and give the correct simplification (1.7)","u2-gcf-lcm-pair":"determine both the greatest common factor and the least common multiple of a pair of whole numbers from their prime factorizations (1.14)","u2-gcf-lcm-problem-2":"solve a two-step problem that turns on a greatest common factor or a least common multiple (1.15)","u2-index-match":"match a stated index and radicand to the radical that carries them, including the unwritten index 2 (1.1)","u2-negative-pattern":"evaluate negative exponents from the dividing pattern, including fraction bases and sums of powers (1.5)","u2-order-irrational":"estimate each irrational between integers and order the set (1.22)","u2-order-negative":"order a set of irrational numbers that includes negative values by approximating each one (1.22)","u2-perfect-factorization":"classify a whole number as a perfect square, a perfect cube, both or neither from the exponents in its prime factorization (1.8)","u2-problem":"apply one exponent or radical model in context (1.4)","u2-problem-powers":"apply one exponent or radical model in context, with the area or volume given or asked as a power (1.4)","u2-radical-mixed-check":"express an entire radical as a mixed radical in simplest form, rejecting forms that still hide a perfect-power factor under the radical (1.16)","u2-rational-why":"explain, from the pattern in the exponent laws, why a rational exponent is a root then a power, with a numeric check (1.2)","u2-sort-count":"sort a set of numbers into rational and irrational numbers and count the irrational members (1.18)","u2-square-diagonal":"area of a square from its diagonal, by Pythagoras (1.9, 1.20)","u2-subsets-gen":"name the most specific subset of the real numbers for a generated value, including roots that come out whole (1.19)","u2-which-two-same":"simplify each expression with the exponent laws, then recognize the two identical results; the separating evaluation confirms what the simplified forms already show (ruled down from Level 3, December 2, 2026)","u2-zero-one-why":"explain why 0 and 1 have no prime factors, from the definition of a prime number (1.13)","u3-area-model-factors":"relate the four regions of an area model back to the two binomials being multiplied (3.3)","u3-area-model-record":"read the pictured area model and record the multiplication of the two binomials symbolically (3.2)","u3-diff-squares-gcf":"extract a common factor, then factor the difference of squares as the b = 0 case of trinomial factoring (3.14)","u3-factor-error":"factor the polynomial a flawed attempt was attempting (3.13)","u3-factor-error-identify":"name the specific flaw in a shown factorization, judged against the pair that satisfies both the sum and the product (3.13)","u3-factor-expand-check":"expand given factors and compare with the polynomial, using multiplication as the inverse of factoring (3.8)","u3-factorable-k-cr":"factoring a given trinomial is taught; determining every coefficient value for which factoring over the integers is possible, and proving the list complete, inverts the task","u3-mult-error":"expand the product a flawed attempt was attempting (3.7)","u3-mult-error-identify":"name the specific flaw in a shown expansion, judged against the correct product (3.7)","u3-strategy":"recognize the taught generalization for multiplying polynomials (3.6)","u3-strategy-coefficient":"apply the each-term-by-each-term strategy to a binomial by a trinomial and collect the pairings that build one chosen term (3.6)","u3-two-digit-missing":"complete the four partial products of the tens-and-ones split, the numeric form of the binomial multiplication strategy (3.1)","u3-verify-verdict":"carry out the substitution on both sides of a claimed identity and judge the claim from the two values (3.5)","u4-connect-decide":"decide from the scenario whether intermediate values are meaningful (4.3)","u4-connect-points":"decide from the scenario whether intermediate values are meaningful (4.3)","u4-context-problem":"interpret the intercept, rate of change, or sensible domain and range of a stated linear model (4.32)","u4-desc-table":"match a verbal description of a linear relation to its table of values (4.37)","u4-domain-decision":"state the domain and range of a graphed linear relation (4.10, 4.12)","u4-equation-linear-forms":"decide whether an equation in a less familiar form represents a linear relation (4.15)","u4-eval-rep":"determine a range value from a table, from two points on a graph, or from an equation (4.47)","u4-fn-convert-var":"express a function given in function notation as a two-variable equation (4.46)","u4-fn-graph-pair":"describe the graph of a function in function notation by its direction and both intercepts (4.49)","u4-fn-notation-context":"express a contextual two-variable relation using function notation (4.45)","u4-function-error":"correct the canonical wrong claims about functions (4.5, 4.8)","u4-function-repair":"correct the canonical wrong claims about functions (4.6, 4.8)","u4-function-rule":"state and apply the taught function tests (4.8)","u4-graph-story":"describe a possible situation for a graphed journey given by its plotted points (4.1)","u4-indep-dep-pair":"name the independent and dependent variables of a context as a pair (4.11)","u4-intercept-describe":"describe the intercepts of a line given by its equation (4.29)","u4-model-solve":"solve a contextual problem that involves the rate of change and intercept of a stated linear model (4.32)","u4-plot-domain-range":"state the domain or range of a graphed set of data, listing each value once (4.9)","u4-points-linear":"decide whether a graphed relation is linear from the rates between its plotted points (4.14)","u4-rate-context":"determine the rate of change of a graphed linear relation in a context, with units (4.19)","u4-relation-not-function":"apply the function definition to the canonical relation examples (4.6)","u4-sketch-points":"work out the plotted points of a graph for a situation told in words and numbers (4.2)","u4-solve-output":"find the domain value that produces a given range value, from a table, an equation or a context (4.48)","u4-sort-points":"sort sets of plotted points as functions or non-functions by the repeated input test (4.7)","u4-table-match":"identify the table of values that corresponds to a given rate of change and vertical intercept (4.30)","u4-table-to-equation":"represent a table of values by its equation (4.4)","u4-wcr-context-domain":"find where a stated linear model reaches a stated limit (4.10)","u5-context-line":"build a line from two contextual data points and evaluate it (4.36)","u5-eq-parallel-perp":"equation of a line through a point, parallel or perpendicular to a given line (4.44)","u5-slope-any-two":"recognize why the slope is the same for any two points on a line (4.20)","u5-slope-context":"compare or apply slopes in a measurement context (4.27)","u5-slope-error":"compute the slope a flawed attempt was attempting (4.18, 4.43)","u6-break-even":"break-even point of two cost plans (4.54)","u6-problem":"build and solve the two-purchase system (4.54)","u6-solution-count":"classify a system by comparing slopes and intercepts (4.57)","u7-clinometer":"height from a clinometer angle, tangent ratio plus instrument height (7.5)","u7-elevation-decision":"compute a reach or length and judge it against the stated requirement (7.5, 7.7)","u7-two-triangles":"solve the two-right-triangle measurement problem (7.7)","u7-wcr-two-observation-height":"height from two angles of elevation at a known separation (7.7)"};
+/* ============ Contextual story entries (generated) ============ */
+/* Built by assemble-bank.py from the CONTEXT manifests in the unit
+   files (December 16, 2026, Jason's set-composition ruling):
+   entries whose generator deals a story or word-problem stem.
+   The composer deals each of these at most once per set; when
+   they run out the set deals short rather than repeating one. */
+window.__BANK_CONTEXT={"u1-composite":1,"u1-composite-sa":1,"u1-cone-shortcut":1,"u1-convert-between":1,"u1-convert-chain":1,"u1-convert-multistep":1,"u1-estimate":1,"u1-estimate-chain":1,"u1-instrument-problem":1,"u1-justify-measure":1,"u1-justify-unit":1,"u1-linear-problem":1,"u1-pk-estimate-count":1,"u1-pk-frac-context":1,"u1-pk-money-decimals":1,"u1-pk-overlap":1,"u1-pk-ratio-problem":1,"u1-pk-sa-composite":1,"u1-pk-sa-problem":1,"u1-pk-unit-rate-cost":1,"u1-planter-claim":1,"u1-read-instrument":1,"u1-reasonable":1,"u1-reasonable-2":1,"u1-sa-basic":1,"u1-sphere":1,"u1-sphere-pair":1,"u1-strategy":1,"u1-strategy-measure":1,"u1-vol-basic":1,"u2-gcf-lcm-problem":1,"u2-gcf-lcm-problem-2":1,"u2-pk-sqrt-perfect":1,"u2-pk-square-of-number":1,"u2-problem":1,"u2-problem-powers":1,"u2-root-context":1,"u2-square-diagonal":1,"u4-connect-decide":1,"u4-connect-points":1,"u4-context-problem":1,"u4-domain-decision":1,"u4-fn-notation-context":1,"u4-graph-data":1,"u4-graph-story":1,"u4-indep-dep":1,"u4-indep-dep-pair":1,"u4-model-solve":1,"u4-pk-interpolate":1,"u4-pk-pattern-word":1,"u4-plot-domain-range":1,"u4-rate-context":1,"u4-situation-graph":1,"u4-sketch-points":1,"u4-sketch-situation":1,"u4-solve-output":1,"u4-wcr-context-domain":1,"u5-context-line":1,"u5-pk-express-rate":1,"u5-pk-rate-problem":1,"u5-pk-two-term-ratio":1,"u5-pk-word-two-step":1,"u5-problem-equation":1,"u5-problem-equation-solve":1,"u5-slope-context":1,"u5-slope-rate":1,"u6-add-term-meaning":1,"u6-break-even":1,"u6-intersection":1,"u6-mixture":1,"u6-model":1,"u6-pk-break-even":1,"u6-pk-context-equation":1,"u6-problem":1,"u6-relate":1,"u6-travel":1,"u6-word-problem":1,"u7-add-ramp-angle":1,"u7-brace-leftover":1,"u7-clinometer":1,"u7-elevation-decision":1,"u7-pk-ladder-context":1,"u7-pk-similar-context":1,"u7-pythagoras":1,"u7-ramp-run":1,"u7-rope-angle":1,"u7-two-triangles":1,"u7-wcr-two-observation-height":1};
