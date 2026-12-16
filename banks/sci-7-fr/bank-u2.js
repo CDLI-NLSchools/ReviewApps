@@ -136,6 +136,16 @@
 // realisation est un travail de classe.
 
 /* ---------- SC7.4.1 Instruments de mesure de la temperature ---------- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s7f-u2-cr-heating-decision
+// CONTEXT: s7f-u2-cr-thermometre-choix
+// CONTEXT: s7f-u2-cr-rayonnement-expliquer
+// CONTEXT: s7f-u2-cr-instrument-conception
+// CONTEXT: s7f-u2-cr-chaleur-specifique
+// CONTEXT: s7f-u2-cr-instrument-paire
 E("s7f-u2-instrument-match", 2, ["SC7.4.1"], 1, "var", varset([
   function () {
     return mcq("Quel instrument mesure la température du corps en lisant le rayonnement émis par la peau, sans contact?", "Le thermomètre à infrarouge, qui capte le rayonnement émis par la surface", ["Le thermomètre à liquide, qui doit toucher la surface pendant un moment", "Le thermocouple, dont les fils doivent toucher la surface à mesurer", "Le thermomètre à bilame, dont la lame doit toucher la surface chaude"], "Le thermomètre à infrarouge mesure sans contact : il capte le rayonnement infrarouge émis par la surface. Les autres instruments exigent un contact avec l’objet mesuré.", {});

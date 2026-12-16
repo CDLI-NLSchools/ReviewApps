@@ -179,6 +179,22 @@ var S7F_WEB_MEADOW = {
 function s7fWebQ(web) { return foodWebSVG(web.nodes, web.links); }
 
 /* ---------- SC7.1.1 Facteurs biotiques et abiotiques ---------- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s7f-u1-cr-succession-compare
+// CONTEXT: s7f-u1-cr-succession-signs
+// CONTEXT: s7f-u1-cr-harvest-decision
+// CONTEXT: s7f-u1-habitat-tradeoffs
+// CONTEXT: s7f-u1-cr-data-display
+// CONTEXT: s7f-u1-cr-defend-position
+// CONTEXT: s7f-u1-future-predict
+// CONTEXT: s7f-u1-future-predict-2
+// CONTEXT: s7f-u1-cr-marais-changement
+// CONTEXT: s7f-u1-cr-chaine-effets
+// CONTEXT: s7f-u1-succession-donnees
+// CONTEXT: s7f-u1-cr-succession-changement
 E("s7f-u1-factor-classify", 1, ["SC7.1.1"], 1, "var", varset([
   function () {
     return mcq("Une élève énumère les éléments d’une tourbière : mousse de sphaigne, mouches noires, sarracénies et eau acide. Quel élément est un facteur abiotique?", "L’eau acide de la tourbière", ["La mousse de sphaigne verte", "Les mouches noires actives", "Les sarracénies en fleurs"], "Les facteurs abiotiques sont les éléments non vivants d’un écosystème. L’eau acide est non vivante, tandis que la mousse, les mouches et les sarracénies sont des organismes vivants, donc des facteurs biotiques.", {});

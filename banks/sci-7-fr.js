@@ -774,6 +774,22 @@ var S7F_WEB_MEADOW = {
 function s7fWebQ(web) { return foodWebSVG(web.nodes, web.links); }
 
 /* ---------- SC7.1.1 Facteurs biotiques et abiotiques ---------- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s7f-u1-cr-succession-compare
+// CONTEXT: s7f-u1-cr-succession-signs
+// CONTEXT: s7f-u1-cr-harvest-decision
+// CONTEXT: s7f-u1-habitat-tradeoffs
+// CONTEXT: s7f-u1-cr-data-display
+// CONTEXT: s7f-u1-cr-defend-position
+// CONTEXT: s7f-u1-future-predict
+// CONTEXT: s7f-u1-future-predict-2
+// CONTEXT: s7f-u1-cr-marais-changement
+// CONTEXT: s7f-u1-cr-chaine-effets
+// CONTEXT: s7f-u1-succession-donnees
+// CONTEXT: s7f-u1-cr-succession-changement
 E("s7f-u1-factor-classify", 1, ["SC7.1.1"], 1, "var", varset([
   function () {
     return mcq("Une élève énumère les éléments d’une tourbière : mousse de sphaigne, mouches noires, sarracénies et eau acide. Quel élément est un facteur abiotique?", "L’eau acide de la tourbière", ["La mousse de sphaigne verte", "Les mouches noires actives", "Les sarracénies en fleurs"], "Les facteurs abiotiques sont les éléments non vivants d’un écosystème. L’eau acide est non vivante, tandis que la mousse, les mouches et les sarracénies sont des organismes vivants, donc des facteurs biotiques.", {});
@@ -1912,6 +1928,16 @@ E("s7f-u1-cr-succession-changement", 1, ["SC7.1.10"], 2, "var", varset([
 // realisation est un travail de classe.
 
 /* ---------- SC7.4.1 Instruments de mesure de la temperature ---------- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s7f-u2-cr-heating-decision
+// CONTEXT: s7f-u2-cr-thermometre-choix
+// CONTEXT: s7f-u2-cr-rayonnement-expliquer
+// CONTEXT: s7f-u2-cr-instrument-conception
+// CONTEXT: s7f-u2-cr-chaleur-specifique
+// CONTEXT: s7f-u2-cr-instrument-paire
 E("s7f-u2-instrument-match", 2, ["SC7.4.1"], 1, "var", varset([
   function () {
     return mcq("Quel instrument mesure la température du corps en lisant le rayonnement émis par la peau, sans contact?", "Le thermomètre à infrarouge, qui capte le rayonnement émis par la surface", ["Le thermomètre à liquide, qui doit toucher la surface pendant un moment", "Le thermocouple, dont les fils doivent toucher la surface à mesurer", "Le thermomètre à bilame, dont la lame doit toucher la surface chaude"], "Le thermomètre à infrarouge mesure sans contact : il capte le rayonnement infrarouge émis par la surface. Les autres instruments exigent un contact avec l’objet mesuré.", {});
@@ -2929,6 +2955,11 @@ E("s7f-u2-outils-securite", 2, ["SC7.6.7"], 2, "var", varset([
 // exact des instruments; elles n'evaluent pas la manipulation elle-meme.
 
 /* ---------- SC7.7.1 Substances pures et melanges ---------- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s7f-u3-cr-salt-decision
 E("s7f-u3-classify-pure", 3, ["SC7.7.1"], 1, "var", varset([
   function () {
     return mcq("Laquelle de ces substances est une substance pure, selon la théorie particulaire de la matière?", "L’eau distillée, formée d’un seul type de particules identiques entre elles", ["L’eau de mer, formée de particules d’eau et de sels dissous variés", "L’air de la classe, formé de plusieurs gaz mélangés les uns aux autres", "Le jus d’orange, formé d’eau, de sucres et de pulpe en suspension"], "Une substance pure ne contient qu’un seul type de particules. L’eau distillée n’en contient qu’un; l’eau de mer, l’air et le jus sont des mélanges de plusieurs types de particules.", {});
@@ -3854,6 +3885,14 @@ E("s7f-u3-concentration-compare", 3, ["SC7.7.4"], 2, "var", varset([
 // la realisation est un travail de classe.
 
 /* ---------- SC7.10.1 Classifier les mineraux ---------- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s7f-u4-ordre-evenements
+// CONTEXT: s7f-u4-cr-sol-choix
+// CONTEXT: s7f-u4-cr-sol-formation
+// CONTEXT: s7f-u4-catastrophe-effets
 E("s7f-u4-mineral-properties", 4, ["SC7.10.1"], 1, "var", varset([
   function () {
     return mcq("Laquelle de ces propriétés aide à identifier un minéral en frottant un échantillon sur une plaque de porcelaine non émaillée?", "La trace, c’est-à-dire la couleur de la poudre que le minéral laisse sur la plaque", ["L’éclat, c’est-à-dire la façon dont la surface du minéral réfléchit la lumière", "Le clivage, c’est-à-dire la façon dont le minéral se brise en surfaces planes", "La dureté, c’est-à-dire la résistance du minéral à être rayé par d’autres objets"], "La trace est la couleur de la poudre du minéral, obtenue en le frottant sur la porcelaine. C’est une propriété distincte de la couleur de l’échantillon lui-même.", {});
@@ -4580,3 +4619,10 @@ window.__BANK_BIMODAL={"s7f-u1-biotic-abiotic-effect":"b","s7f-u1-biotic-abiotic
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
 window.__BANK_LEVELBASIS={"s7f-u1-cr-boreal-example":"produce a taught boreal ecology harvesting example (SC7.2.5)","s7f-u1-cr-chaine-effets":"run the taught abiotic change and effect chain frame (SC7.1.1, SC7.1.2)","s7f-u1-cr-data-display":"display data, describe its trend, link it to succession (SC7.3.9, SC7.1.10)","s7f-u1-cr-defend-position":"defend a given position from exploration findings (SC7.3.10)","s7f-u1-cr-design-experiment":"assemble a fair test design from named elements (SC7.3.8)","s7f-u1-cr-energy-flow":"produce the taught energy flow and loss account for a food chain (SC7.1.8)","s7f-u1-cr-habitat-defence":"propose and justify a habitat protection plan from an organism's needs (SC7.2.7)","s7f-u1-cr-harvest-decision":"weigh a harvest decision on generated environmental considerations (SC7.2.4)","s7f-u1-cr-web-change":"trace a population change through a food web (SC7.1.7)","s7f-u1-cr-web-interpret":"read a food web: a dual-role organism, one traced effect (SC7.2.2)","s7f-u1-evaluate-next-step":"recognize a useful process evaluation and next step (SC7.3.6)","s7f-u1-future-predict-2":"predict a site's future state from the succession sequence (SC7.3.12)","s7f-u1-graph-interpret":"read a trend from a regrowth graph (SC7.3.9)","s7f-u1-harvest-knowledge":"match a harvest technique to site conditions (SC7.2.4)","s7f-u1-record-plan":"recognize a rigorous data recording plan (SC7.3.3)","s7f-u1-succession-affirmation":"evaluate a succession claim against a described record (SC7.1.10)","s7f-u1-succession-donnees":"read a succession trend from dated data (SC7.1.10)","s7f-u1-web-predict":"trace a population change through a food web figure (SC7.2.2)","s7f-u1-web-removal":"trace direct feeding links in a food web figure (SC7.1.7)","s7f-u2-absorb-lab":"read the absorption conclusion from a heating graph (SC7.4.6)","s7f-u2-cr-conclusion":"state how results stand on each part of a hypothesis (SC7.6.9)","s7f-u2-cr-design-test":"assemble a fair test design from named elements (SC7.6.6)","s7f-u2-cr-heating-decision":"weigh a heating technology against a family's situation into a defended decision (SC7.5.5)","s7f-u2-cr-inquiry":"state and support a conclusion from displayed results (SC7.6.3)","s7f-u2-cr-instrument-conception":"select and justify instruments for described jobs (SC7.4.1)","s7f-u2-cr-plateau":"produce the particle account of a melting plateau (SC7.4.4)","s7f-u2-cr-pump-chain":"produce the evaporation and condensation chain behind the heat pump (SC7.5.7)","s7f-u2-cr-temp-explain":"produce the particle account of heating to equilibrium (SC7.4.2)","s7f-u2-cr-transfer-explain":"place the three heat transfer processes in a scene (SC7.4.5)","s7f-u2-display-absorb":"read values from a graph and apply the absorption principle (SC7.6.8, SC7.6.5)","s7f-u2-experiment-chain":"recognize the complete experimental sequence in order (SC7.6.3)","s7f-u2-graph-choice":"choose the graph type for continuous time data (SC7.6.5)","s7f-u2-instrument-choose":"match instrument properties to a measurement job (SC7.4.1)","s7f-u2-instrument-erreur":"recognize canonical instrument use errors (SC7.4.1)","s7f-u2-instrument-extremes":"match instrument properties to extreme jobs (SC7.4.1)","s7f-u2-particle-speed":"recognize the particle account of temperature (SC7.4.2)","s7f-u2-thermometer-test":"recognize sound thermometer testing practice (SC7.6.1)","s7f-u3-concentration-compare":"compare concentrations at a common volume (SC7.7.4)","s7f-u3-controls-judge":"recognize an uncontrolled comparison (SC7.9.5)","s7f-u3-cr-best-fit":"produce the best-fit method and the treatment of a suspect point (SC7.9.3)","s7f-u3-cr-classify":"classify mixtures by particle distribution (SC7.7.2)","s7f-u3-cr-concentration":"compute a solute total and a dilution to a target concentration (SC7.7.4)","s7f-u3-cr-design-solubility":"assemble a solubility study design from named elements (SC7.9.5)","s7f-u3-cr-dissolving":"produce the particle account of dissolving (SC7.7.3)","s7f-u3-cr-salt-decision":"weigh road salt use on generated considerations into a defended recommendation (SC7.8.6)","s7f-u3-cr-separate":"plan a separation from taught methods and their properties (SC7.7.6)","s7f-u3-cr-three-part":"recall taught separation techniques with their properties (SC7.7.7)","s7f-u3-delimit-plan":"recognize a defined and delimited research problem (SC7.9.2)","s7f-u3-extrapolate":"recognize the caution owed to an extrapolation (SC7.9.3)","s7f-u3-salt-science":"recognize a de-icer freezing point limit (SC7.8.5)","s7f-u3-separation-propriete":"match a recalled property to a separation case (SC7.7.6)","s7f-u4-cr-big-picture":"evaluate a claim against the taught uplift account (SC7.11.3)","s7f-u4-cr-change-explain":"produce an account of how understanding of one Earth force changed (SC7.11.4)","s7f-u4-cr-conclusion":"state a conclusion and its limit from given results (SC7.12.9)","s7f-u4-cr-design-investigation":"assemble a fair test design from named elements (SC7.12.5)","s7f-u4-cr-distribution":"infer plate boundaries from an event distribution (SC7.10.5)","s7f-u4-cr-event-compare":"compare earthquake and eruption causes and effects (SC7.10.4)","s7f-u4-cr-mineral-tests":"select mineral tests from the taught repertoire (SC7.10.1)","s7f-u4-cr-mountain-explain":"produce the collision account of mountain building (SC7.10.6)","s7f-u4-cr-pattern":"describe a measurement pattern and interpret its break (SC7.12.8)","s7f-u4-cr-rock-journey":"produce a rock journey through the cycle (SC7.10.2)","s7f-u4-cr-theory-evolved":"produce the drift to plate tectonics account (SC7.11.1)","s7f-u4-cr-timeline":"scale era lengths and place first appearances (SC7.10.7)","s7f-u4-cr-weathering":"produce the weathering and soil formation account (SC7.10.8)","s7f-u4-new-evidence":"recognize the evidence that transformed drift into plate tectonics (SC7.11.1)","s7f-u4-pattern-infer":"apply an observed pattern to a new case (SC7.12.8)","s7f-u4-question-best":"apply the investigable question criteria (SC7.12.4)","s7f-u4-ring-of-fire":"recall the Ring of Fire and plate boundary association (SC7.10.5)"};
+/* ============ Contextual story entries (generated) ============ */
+/* Built by assemble-bank.py from the CONTEXT manifests in the unit
+   files (December 16, 2026, Jason's set-composition ruling):
+   entries whose generator deals a story or word-problem stem.
+   The composer deals each of these at most once per set; when
+   they run out the set deals short rather than repeating one. */
+window.__BANK_CONTEXT={"s7f-u1-cr-chaine-effets":1,"s7f-u1-cr-data-display":1,"s7f-u1-cr-defend-position":1,"s7f-u1-cr-harvest-decision":1,"s7f-u1-cr-marais-changement":1,"s7f-u1-cr-succession-changement":1,"s7f-u1-cr-succession-compare":1,"s7f-u1-cr-succession-signs":1,"s7f-u1-future-predict":1,"s7f-u1-future-predict-2":1,"s7f-u1-habitat-tradeoffs":1,"s7f-u1-succession-donnees":1,"s7f-u2-cr-chaleur-specifique":1,"s7f-u2-cr-heating-decision":1,"s7f-u2-cr-instrument-conception":1,"s7f-u2-cr-instrument-paire":1,"s7f-u2-cr-rayonnement-expliquer":1,"s7f-u2-cr-thermometre-choix":1,"s7f-u3-cr-salt-decision":1,"s7f-u4-catastrophe-effets":1,"s7f-u4-cr-sol-choix":1,"s7f-u4-cr-sol-formation":1,"s7f-u4-ordre-evenements":1};

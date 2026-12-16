@@ -121,6 +121,11 @@
 // exact des instruments; elles n'evaluent pas la manipulation elle-meme.
 
 /* ---------- SC7.7.1 Substances pures et melanges ---------- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s7f-u3-cr-salt-decision
 E("s7f-u3-classify-pure", 3, ["SC7.7.1"], 1, "var", varset([
   function () {
     return mcq("Laquelle de ces substances est une substance pure, selon la théorie particulaire de la matière?", "L’eau distillée, formée d’un seul type de particules identiques entre elles", ["L’eau de mer, formée de particules d’eau et de sels dissous variés", "L’air de la classe, formé de plusieurs gaz mélangés les uns aux autres", "Le jus d’orange, formé d’eau, de sucres et de pulpe en suspension"], "Une substance pure ne contient qu’un seul type de particules. L’eau distillée n’en contient qu’un; l’eau de mer, l’air et le jus sont des mélanges de plusieurs types de particules.", {});

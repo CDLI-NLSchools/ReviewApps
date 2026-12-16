@@ -157,6 +157,14 @@
 // la realisation est un travail de classe.
 
 /* ---------- SC7.10.1 Classifier les mineraux ---------- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s7f-u4-ordre-evenements
+// CONTEXT: s7f-u4-cr-sol-choix
+// CONTEXT: s7f-u4-cr-sol-formation
+// CONTEXT: s7f-u4-catastrophe-effets
 E("s7f-u4-mineral-properties", 4, ["SC7.10.1"], 1, "var", varset([
   function () {
     return mcq("Laquelle de ces propriétés aide à identifier un minéral en frottant un échantillon sur une plaque de porcelaine non émaillée?", "La trace, c’est-à-dire la couleur de la poudre que le minéral laisse sur la plaque", ["L’éclat, c’est-à-dire la façon dont la surface du minéral réfléchit la lumière", "Le clivage, c’est-à-dire la façon dont le minéral se brise en surfaces planes", "La dureté, c’est-à-dire la résistance du minéral à être rayé par d’autres objets"], "La trace est la couleur de la poudre du minéral, obtenue en le frottant sur la porcelaine. C’est une propriété distincte de la couleur de l’échantillon lui-même.", {});
