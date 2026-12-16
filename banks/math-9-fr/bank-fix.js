@@ -88,21 +88,22 @@ E("u1-gap-two-expr-diff-cr", 1, ["6.1"], 2, "gen", function () {
   return numq(prompt, ans, 0.01, sol, { mode: "gap-two-expr", A: A, B: B });
 }, ["Calcule la valeur de chaque expression séparément avant de soustraire.", "Commence par l'expression A : additionne ses deux fractions avec un dénominateur commun."]);
 
-// PG. L2, 6.1, CR 3: mean of signed decimals, then the distance from a target.
-E("u1-gap-mean-target-cr", 1, ["6.1"], 2, "gen", function () {
+// PG. L1, 6.1, CR 3: mean of four signed decimals. Rewritten December 16, 2026 (French mirror of the
+// English fix under Jason's no-bolt-on ruling): the earlier form graded the distance from the mean
+// to a manufactured target temperature; the graded answer is now the mean itself, and the level
+// drops 2 to 1 because the demand is one taught routine (add four signed decimals, divide by 4).
+E("u1-gap-mean-target-cr", 1, ["6.1"], 1, "gen", function () {
   var t1 = ri(-80, 80), t2 = ri(-80, 80), t3 = ri(-80, 80);
   var rem = (4 - (((t1 + t2 + t3) % 4) + 4) % 4) % 4;
   var t4 = rem + 4 * ri(-18, 18);
   if (t4 < -80 || t4 > 80) t4 = rem;
   var vals = [t1 / 10, t2 / 10, t3 / 10, t4 / 10];
   var mean = (t1 + t2 + t3 + t4) / 40;
-  var target = pick([-4, -2, -1, 0, 1, 2, 3, 5]);
-  if (Math.abs(mean - target) < 0.5) target = target + 3;
-  var ans = Math.round(Math.abs(mean - target) * 100) / 100;
-  var prompt = "Quatre températures du matin en degrés sont " + vals.map(function (v) { return fmtD(v); }).join(" ; ") + ". Trouve la distance entre la moyenne des quatre températures et la température cible de " + fmtD(target) + " degrés.";
-  var sol = "Additionne les températures et divise par 4 pour obtenir la moyenne, puis mesure la distance jusqu'à la cible : \\[ \\begin{aligned} \\text{moyenne} &= \\frac{" + fmtD(vals[0]) + " + " + fmtD(vals[1]) + " + " + fmtD(vals[2]) + " + " + fmtD(vals[3]) + "}{4} = " + fmtD(mean) + " \\\\ \\text{distance} &= |" + fmtD(mean) + " - " + fmtD(target) + "| = " + fmtD(ans) + " \\end{aligned} \\] La réponse est <b>" + fmtD(ans) + "</b>.";
-  return numq(prompt, ans, 0.01, sol, { mode: "gap-mean-target", mean: mean, target: target });
-}, ["La moyenne vient d'abord ; la distance se mesure ensuite de cette moyenne jusqu'à la cible.", "Additionne les quatre températures ensemble comme première étape."]);
+  var ans = Math.round(mean * 100) / 100;
+  var prompt = "Quatre températures du matin en degrés sont " + vals.map(function (v) { return fmtD(v); }).join(" ; ") + ". Trouve la moyenne des quatre températures, en degrés.";
+  var sol = "Additionne les températures et divise par 4 : \\[ \\begin{aligned} \\text{somme} &= " + fmtD(vals[0]) + " + " + fmtD(vals[1]) + " + " + fmtD(vals[2]) + " + " + fmtD(vals[3]) + " = " + fmtD((t1 + t2 + t3 + t4) / 10) + " \\\\ \\text{moyenne} &= \\frac{" + fmtD((t1 + t2 + t3 + t4) / 10) + "}{4} = " + fmtD(mean) + " \\end{aligned} \\] La réponse est <b>" + fmtD(ans) + "</b>.";
+  return numq(prompt, ans, 0.01, sol, { mode: "gap-mean", mean: mean });
+}, ["Additionne les quatre températures ensemble comme première étape.", "Divise la somme par 4, parce qu'il y a quatre températures."]);
 
 // PG. L2, 6.1/6.2, CR 3: fraction division (flip), then an unlike-denominator addition.
 E("u1-gap-div-add-cr", 1, ["6.1", "6.2"], 2, "gen", function () {
@@ -250,18 +251,26 @@ E("u3-gap-sci-product-cr", 3, ["3.12"], 2, "gen", function () {
   return numq(prompt, coeff, 0.01, sol, { mode: "gap-sci-product", coeff: coeff });
 }, ["Multiplie les nombres de devant et les puissances de 10 séparément, puis vérifie la taille du nombre de devant.", "Multiplie les deux coefficients comme première étape."]);
 
-// PG. L2, 3.12, CR 3: doubling growth over k periods, then the excess over a target.
-E("u3-gap-growth-excess-cr", 3, ["3.12"], 2, "gen", function () {
-  var n0 = ri(3, 9) * 10;
-  var k = ri(3, 6);
-  var total = n0 * Math.pow(2, k);
-  var frac = pick([0.6, 0.7, 0.75, 0.8]);
-  var target = Math.round(total * frac / 10) * 10;
-  var ans = total - target;
-  var prompt = "Une culture de bactéries commence avec " + n0 + " bactéries et double chaque heure. Trouve combien de bactéries de plus il y a après " + k + " heures qu'un compte cible de " + fmtD(target) + " bactéries.";
-  var sol = "Applique le doublement " + k + " fois d'abord, puis compare avec la cible : \\[ \\begin{aligned} \\text{après " + k + " heures} &= " + n0 + " \\times 2^{" + k + "} = " + fmtD(total) + " \\\\ \\text{excès} &= " + fmtD(total) + " - " + fmtD(target) + " = " + fmtD(ans) + " \\end{aligned} \\] La réponse est <b>" + fmtD(ans) + "</b>.";
-  return numq(prompt, ans, 0.01, sol, { mode: "gap-growth-excess", total: total, target: target });
-}, ["Calcule d'abord le compte après croissance ; l'excès est une comparaison faite ensuite.", "Multiplie le compte de départ par 2 à la puissance du nombre d'heures comme première étape."]);
+// PG. L2, 3.10, CR 3: doubling or tripling growth across two time points, in three parts.
+// Rewritten December 16, 2026 (French mirror of the English fix under Jason's no-bolt-on ruling):
+// the earlier form graded only the excess over a manufactured target count; the three parts now
+// grade the counts and the increase the growth skill itself produces, and the entry is retagged
+// from 3.12 (model with a given table or rule) to 3.10 (evaluate a power in context).
+E("u3-gap-growth-excess-cr", 3, ["3.10"], 2, "gen", function () {
+  var mult = pick([2, 3]);
+  var start = pick([3, 4, 5, 6, 8, 10, 12]);
+  var h = ri(3, 6);
+  var bigH = h + ri(2, 4);
+  var sTxt = start === 1 ? "1 bactérie" : start + " bactéries";
+  var after = start * Math.pow(mult, h);
+  var increase = after - start;
+  var afterBig = start * Math.pow(mult, bigH);
+  var prompt = "Une culture commence avec " + sTxt + ". Le nombre de bactéries " + (mult === 2 ? "double" : "triple") + " chaque heure. (a) Combien de bactéries y a-t-il après " + h + " heures ? (b) De combien le nombre de bactéries a-t-il augmenté depuis le début ? (c) Combien de bactéries y a-t-il après " + bigH + " heures ?";
+  var sol = "(a) Le nombre est multiplié par " + mult + " à chaque heure, donc après " + h + " heures, il a été multiplié " + h + " fois : \\[ \\begin{aligned} \\text{après " + h + " heures} &= " + start + " \\times " + mult + "^{" + h + "} \\\\ &= " + fmtD(after) + " \\end{aligned} \\] Il y a <b>" + fmtD(after) + "</b> bactéries après " + h + " heures.<br>(b) L'augmentation est le nombre après " + h + " heures moins le nombre de départ : \\[ " + fmtD(after) + " - " + start + " = " + fmtD(increase) + " \\] Il y a <b>" + fmtD(increase) + "</b> bactéries de plus qu'au départ.<br>(c) Le nombre est multiplié par " + mult + " à chaque heure, donc après " + bigH + " heures, il a été multiplié " + bigH + " fois : \\[ \\begin{aligned} \\text{après " + bigH + " heures} &= " + start + " \\times " + mult + "^{" + bigH + "} \\\\ &= " + fmtD(afterBig) + " \\end{aligned} \\] Il y a <b>" + fmtD(afterBig) + "</b> bactéries après " + bigH + " heures.<br><br><b>Points de notation (3 points) :</b> 1 point pour (a), le nombre après " + h + " heures, obtenu en multipliant le nombre de départ par \\(" + mult + "^{" + h + "}\\). 1 point pour (b), l'augmentation par rapport au nombre de départ. 1 point pour (c), le nombre après " + bigH + " heures, obtenu de la même façon avec \\(" + mult + "^{" + bigH + "}\\).";
+  return textq(prompt,
+    ["(a) " + fmtD(after) + " bactéries. (b) " + fmtD(increase) + " bactéries de plus qu'au départ. (c) " + fmtD(afterBig) + " bactéries."],
+    sol, { mode: "gap-growth-parts", start: start, mult: mult, h: h, H: bigH, afterH: after, increase: increase, afterBig: afterBig });
+}, ["Chaque heure multiplie le nombre par le facteur de croissance, donc après un nombre d'heures donné, le nombre est le nombre de départ fois le facteur élevé à cette puissance.", "Calcule le facteur de croissance élevé au nombre d'heures pour la partie (a) comme première étape."]);
 
 // PG. L2, 3.12/3.14, CR 3: power of a power, then the difference of two powers.
 E("u3-gap-power-diff-cr", 3, ["3.12", "3.14"], 2, "gen", function () {
@@ -714,19 +723,20 @@ E("u9-gap-mean-diff-cr", 9, [], 2, "gen", function () {
   return numq(prompt, ans, 0.01, sol, { mode: "gap-mean-diff", mA: mA, mB: mB });
 }, ["Deux moyennes doivent être calculées séparément avant de pouvoir les comparer.", "Additionne les quatre scores de l'équipe A comme première étape."]);
 
-// PG. L2, 11.6, CR 3: sample count scaled to a population, then the excess over a threshold.
+// PG. L2, 11.6, CR 3: sample count scaled to a population. Rewritten December 16, 2026 (French
+// mirror of the English fix under Jason's no-bolt-on ruling): the earlier form graded the excess
+// of the prediction over a manufactured threshold; the graded answer is now the prediction itself,
+// which is the quantity the scaling skill produces.
 E("u9-gap-sample-scale-cr", 9, ["11.6"], 2, "gen", function () {
   var ns = pick([40, 50, 60, 80, 100]);
   var c = ri(6, Math.floor(ns * 0.7));
   var k = ri(6, 15);
   var pop = ns * k, pred = c * k;
-  var T = Math.max(10, (Math.floor(pred / 10) - ri(0, 3)) * 10);
-  if (T >= pred) T = pred - 10;
-  var ans = pred - T;
-  var prompt = "Un sondage auprès de " + ns + " élèves montre que " + c + " d'entre eux marchent pour aller à l'école. L'école entière compte " + fmtD(pop) + " élèves. Prédis combien d'élèves dans toute l'école marchent pour aller à l'école, et trouve de combien cette prédiction dépasse " + fmtD(T) + " élèves. Donne l'excès comme ta réponse.";
-  var sol = "Mets d'abord le compte de l'échantillon à l'échelle de la population : \\[ \\begin{aligned} \\text{échelle} &= " + fmtD(pop) + " \\div " + ns + " = " + k + " \\\\ \\text{prédiction} &= " + c + " \\times " + k + " = " + pred + " \\\\ \\text{excès} &= " + pred + " - " + fmtD(T) + " = " + ans + " \\end{aligned} \\] La réponse est <b>" + ans + "</b>.";
-  return numq(prompt, ans, 0.01, sol, { mode: "gap-sample-scale", pred: pred, T: T });
-}, ["Le résultat de l'échantillon doit être mis à l'échelle de la population entière avant toute comparaison.", "Divise la population par la taille de l'échantillon pour obtenir l'échelle comme première étape."]);
+  var ans = pred;
+  var prompt = "Un sondage auprès de " + ns + " élèves montre que " + c + " d'entre eux marchent pour aller à l'école. L'école entière compte " + fmtD(pop) + " élèves. Prédis combien d'élèves dans toute l'école marchent pour aller à l'école.";
+  var sol = "Mets le compte de l'échantillon à l'échelle de la population : \\[ \\begin{aligned} \\text{échelle} &= " + fmtD(pop) + " \\div " + ns + " = " + k + " \\\\ \\text{prédiction} &= " + c + " \\times " + k + " = " + pred + " \\end{aligned} \\] La réponse est <b>" + ans + "</b>.";
+  return numq(prompt, ans, 0.01, sol, { mode: "gap-sample-scale", pred: pred });
+}, ["Le résultat de l'échantillon doit être mis à l'échelle de la population entière.", "Divise la population par la taille de l'échantillon pour obtenir l'échelle comme première étape."]);
 
 // PG. L2, 12.4, CR 3: expected wins from a probability over many plays, then the total points.
 E("u9-gap-win-points-cr", 9, ["12.4"], 2, "gen", function () {

@@ -395,22 +395,27 @@ E("u4-area-monomial", 4, ["8.12"], 1, "gen", function(){
 }, ["Area of a rectangle is length times width; a missing side is the area divided by the known side.", "First multiply or divide the first term, then do the same to every remaining term."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. The equivalence variant is 8.10's named performance; the two error variants ask only for the correct simplified expression, never for the error to be identified (error-framing principle, November 26, 2026), so as delivered each variant is one taught simplification.
-// LEVELBASIS: u4-error-var=recognize an equivalent expression, or carry out the correct simplification (8.13, 8.10)
-E("u4-error-var", 4, ["8.13","8.10"], 2, "var", varset([
+// LEVELBASIS: u4-error-var=recognize an equivalent expression, or carry out the correct simplification (8.10)
+// December 16, 2026 (Jason's error-frame ruling, flaw sweep): the student-answer frames in the
+// first two variants are stripped to direct simplify instructions; the wrong answers stay on as
+// distractors whose feedback names the error. Retagged 8.13 off the same day: 8.13 names
+// identifying the error(s) in a given simplification, which these variants never asked for;
+// u4-error-step carries 8.13 genuinely.
+E("u4-error-var", 4, ["8.10"], 2, "var", varset([
   function(){
     var corr=u4m(0,3,7);
     var sol="Subtracting changes the sign of \\(-4\\) to \\(+4\\): \\[ \\begin{aligned} (5x+3)-(2x-4) &= 5x+3-2x+4 \\\\ &= 3x+7 \\end{aligned} \\] So the correct expression is <b>"+corr+"</b>.";
-    return mcq("A student simplified \\((5x+3)-(2x-4)\\) and got \\(3x-1\\). What is the correct simplified expression?",{t:corr,fb:"Correct: the sign of the last term flips when the brackets are removed."},[{t:u4m(0,3,-1),fb:"That is the student answer; the last sign was left unchanged."},{t:u4m(0,7,7),fb:"That adds the x terms instead of subtracting them."},{t:u4m(0,3,1),fb:"The constant was combined with the wrong sign change."}],sol,{mode:"var-sub-sign"});
+    return mcq("Simplify \\((5x+3)-(2x-4)\\).",{t:corr,fb:"Correct: the sign of the last term flips when the brackets are removed."},[{t:u4m(0,3,-1),fb:"That leaves the last sign unchanged. Removing the brackets changes the sign of \\(-4\\) to \\(+4\\)."},{t:u4m(0,7,7),fb:"That adds the x terms instead of subtracting them."},{t:u4m(0,3,1),fb:"The constant was combined with the wrong sign change."}],sol,{mode:"var-sub-sign"});
   },
   function(){
     var corr="\\(4x^{2}+3x\\)";
     var sol="The terms \\(4x^{2}\\) and \\(3x\\) are unlike terms, so they cannot be combined. The expression is already simplified: <b>"+corr+"</b>.";
-    return mcq("A student simplified \\(4x^{2}+3x\\) and got \\(7x^{2}\\). What is the correct simplified expression?",{t:corr,fb:"Correct: x squared terms and x terms are unlike and stay separate."},[{t:"\\(7x^{2}\\)",fb:"That is the student answer; it combines unlike terms."},{t:"\\(7x\\)",fb:"That combines unlike terms into a single x term."},{t:"\\(12x^{2}\\)",fb:"That multiplies the coefficients; nothing here is multiplied."}],sol,{mode:"var-unlike"});
+    return mcq("Simplify \\(4x^{2}+3x\\).",{t:corr,fb:"Correct: x squared terms and x terms are unlike and stay separate."},[{t:"\\(7x^{2}\\)",fb:"That combines unlike terms. \\(4x^{2}\\) and \\(3x\\) are unlike terms and stay separate."},{t:"\\(7x\\)",fb:"That combines unlike terms into a single x term."},{t:"\\(12x^{2}\\)",fb:"That multiplies the coefficients; nothing here is multiplied."}],sol,{mode:"var-unlike"});
   },
   function(){
     var corr="\\(2(3x-2)\\)";
     var sol="Multiplying out, \\(2(3x-2)=6x-4\\), which matches the given expression. So an equivalent expression is <b>"+corr+"</b>.";
     return mcq("Which expression is equivalent to \\(6x-4\\)?",{t:corr,fb:"Correct: it multiplies out to exactly 6x minus 4."},[{t:"\\(3(2x-4)\\)",fb:"That multiplies out to 6x minus 12, so the constant differs."},{t:"\\(2(3x+2)\\)",fb:"That multiplies out to 6x plus 4, so the sign differs."},{t:"\\(6(x-4)\\)",fb:"That multiplies out to 6x minus 24, so the constant differs."}],sol,{mode:"var-equiv"});
   }
-]), ["Compare the student result with a careful step by step simplification of your own.", "First redo the first step yourself, watching signs and like terms, then compare."]);
+]), ["Work the simplification step by step, watching signs and like terms.", "Check whether terms are like terms before combining them."]);
 

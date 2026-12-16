@@ -27,6 +27,13 @@
 // BIMODAL: u3-quotient-law=a
 // BIMODAL: u3-power-of-power-law=a
 // BIMODAL: u3-explanations-var=b
+// Bimodal completion, December 16, 2026 (Jason's approval): the
+// Unit 3 bimodal identification is completed by registering the entry
+// the November 20 classification had not covered.
+// u3-growth-power-mc was authored December 16, 2026 and strips to
+// writing the growth factor as a power.
+// CRMARKS: u3-growth-power-mc=2
+// BIMODAL: u3-growth-power-mc=a
 /* Unit 3: Powers and Exponent Laws */
 // Unit 3: Powers and Exponent Laws
 
@@ -108,6 +115,42 @@ E("u3-power-from-repeated", 3, ["3.7"], 1, "gen", function () {
     "Il y a \\(" + nc + "\\) facteurs, et chaque facteur est \\((-" + nb + ")\\), donc la puissance est \\((-" + nb + ")^{" + nc + "}\\). Donc la puissance unique est <b>\\((-" + nb + ")^{" + nc + "}\\)</b>.",
     { mode: "repeated-to-power-neg", b: nb, c: nc });
 }, ["Compte d'abord les facteurs. Ce nombre devient l'exposant.", "Écris le facteur répété comme base, puis utilise ton compte comme exposant."]);
+
+// December 16, 2026 (French mirror of the new English entry): the first part of the former
+// growth item's sketch (read the power that gives the count after h periods) stands on its own
+// here as a Level 1 selected-response entry, so the split-off three-part constructed-response
+// item is not the only carrier of the context.
+E("u3-growth-power-mc", 3, ["3.7"], 1, "gen", function () {
+  var fam = pick(["bacteria", "folding"]);
+  if (fam === "bacteria") {
+    var mult = pick([2, 3]);
+    var start = pick([3, 4, 5, 6, 8, 10]);
+    var h = ri(3, 6);
+    var key = start * Math.pow(mult, h);
+    var prompt = "Une culture de bactéries commence avec " + start + " bactéries. Le nombre " + (mult === 2 ? "double" : "triple") + " chaque heure. Combien de bactéries y a-t-il après " + h + " heures ?";
+    var sol = "Après chaque heure, le nombre est multiplié par " + mult + ", donc après " + h + " heures, il a été multiplié " + h + " fois : \\[ \\begin{aligned} \\text{nombre} &= " + start + "\\times " + mult + "^{" + h + "} \\\\ &= " + key + " \\end{aligned} \\] Donc il y a <b>" + fmtD(key) + "</b> bactéries.";
+    var dsG = u3Pick3(key, [
+      { v: start * Math.pow(mult, h - 1), fb: "Cela utilise " + (h - 1) + " périodes de croissance au lieu de " + h + ". Le nombre est multiplié une fois par heure, pendant " + h + " heures." },
+      { v: start * Math.pow(mult, h + 1), fb: "Cela utilise " + (h + 1) + " périodes de croissance au lieu de " + h + ". Le nombre est multiplié une fois par heure, pendant " + h + " heures." },
+      { v: start * h * mult, fb: "Cela multiplie le nombre de départ par les heures et par le facteur. La croissance répétée est une puissance, pas un produit des trois nombres." },
+      { v: start + Math.pow(mult, h), fb: "Cela additionne la puissance au nombre de départ. Chaque bactérie de départ produit sa propre ligne de croissance, donc le nombre de départ multiplie la puissance." },
+      { v: Math.pow(start * mult, h), fb: "Cela met le produit du nombre de départ et du facteur à la puissance. Seul le facteur de croissance est élevé à la puissance ; le nombre de départ le multiplie une fois." }
+    ]);
+    return mcq(prompt, { t: fmtD(key), fb: "Exact. La croissance répétée est le facteur de croissance élevé au nombre d'heures, multiplié par le nombre de départ." }, dsG, sol, { mode: "growth-power-bacteria", mult: mult, start: start, h: h });
+  }
+  var side0 = pick([2, 4, 8]);
+  var folds = ri(3, 5);
+  var keyF = side0 * Math.pow(2, folds);
+  var promptF = "Une feuille de papier a une aire de " + side0 + " unités carrées. Chaque pli double l'épaisseur, et après " + folds + " plis, la pile se comporte comme une seule feuille dont l'aire effective est multipliée par 2 pour chaque pli. Quelle est l'aire effective après " + folds + " plis ?";
+  var solF = "Chaque pli multiplie l'aire effective par 2, donc après " + folds + " plis, elle a été multipliée " + folds + " fois : \\[ \\begin{aligned} \\text{aire} &= " + side0 + "\\times 2^{" + folds + "} \\\\ &= " + keyF + " \\end{aligned} \\] Donc l'aire effective est <b>" + fmtD(keyF) + "</b> unités carrées.";
+  var dsF = u3Pick3(keyF, [
+    { v: side0 * Math.pow(2, folds - 1), fb: "Cela utilise " + (folds - 1) + " plis au lieu de " + folds + ". L'aire est multipliée une fois par pli." },
+    { v: side0 * Math.pow(2, folds + 1), fb: "Cela utilise " + (folds + 1) + " plis au lieu de " + folds + ". L'aire est multipliée une fois par pli." },
+    { v: side0 * folds * 2, fb: "Cela multiplie l'aire de départ par les plis et par 2. Un doublement répété est une puissance, pas un produit des trois nombres." },
+    { v: side0 + Math.pow(2, folds), fb: "Cela additionne la puissance à l'aire de départ. L'aire de départ multiplie la puissance." }
+  ]);
+  return mcq(promptF, { t: fmtD(keyF), fb: "Exact. Un doublement répété est 2 élevé au nombre de plis, multiplié par l'aire de départ." }, dsF, solF, { mode: "growth-power-folding", side0: side0, folds: folds });
+}, ["Une croissance répétée par le même facteur est une puissance : le facteur, élevé au nombre de périodes.", "Compte combien de fois le facteur de croissance est appliqué, et utilise ce nombre comme exposant."]);
 
 E("u3-evaluate-single-power", 3, ["3.10"], 1, "gen", function () {
   var tuples = [];
@@ -455,9 +498,12 @@ E("u3-law-then-sum-difference", 3, ["3.13", "3.14"], 2, "gen", function () {
    instance: "this is level 2, at best"): each variant asks the
    student to recognize the taught meaning of a power or of the
    base, a set method applied, not a path the student must find. */
+// December 16, 2026 (French mirror of the English stem fix): the two comparison stems ask what
+// explains the relationship between the powers; the earlier difference wording let students
+// eliminate the both-equal options from the stem alone.
 E("u3-explanations-var", 3, ["3.5", "3.8"], 2, "var", varset([
   function () {
-    return mcq("Quelle explication montre pourquoi \\(2^{3}\\) et \\(3^{2}\\) ont des valeurs différentes ?",
+    return mcq("Quel énoncé explique la relation entre \\(2^{3}\\) et \\(3^{2}\\) ?",
       { t: "\\(2^{3}=2\\times 2\\times 2=8\\) alors que \\(3^{2}=3\\times 3=9\\)", fb: "Exact. La multiplication répétée est différente dans chaque puissance." },
       [
         { t: "\\(2^{3}=2\\times 3=6\\) alors que \\(3^{2}=3\\times 2=6\\)", fb: "Cela multiplie la base par l'exposant dans chaque puissance." },
@@ -468,7 +514,7 @@ E("u3-explanations-var", 3, ["3.5", "3.8"], 2, "var", varset([
       { mode: "explain-interchanged" });
   },
   function () {
-    return mcq("Quel énoncé explique la différence entre \\((-3)^{2}\\) et \\(-3^{2}\\) ?",
+    return mcq("Quel énoncé explique la relation entre \\((-3)^{2}\\) et \\(-3^{2}\\) ?",
       { t: "Dans \\((-3)^{2}\\), la base est \\(-3\\), ce qui donne 9 ; dans \\(-3^{2}\\), seul 3 est mis au carré, ce qui donne -9", fb: "Exact. Les parenthèses changent la base." },
       [
         { t: "Les deux valent 9 parce que mettre au carré rend toujours une valeur positive dans tous les cas et pour toutes les bases", fb: "Cela oublie le signe négatif placé à l'extérieur de la deuxième puissance." },

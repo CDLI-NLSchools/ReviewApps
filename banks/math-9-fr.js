@@ -1221,6 +1221,13 @@ E("u2-reasoning-var", 2, ["3.3","6.10"], 2, "var", varset([
 // BIMODAL: u3-quotient-law=a
 // BIMODAL: u3-power-of-power-law=a
 // BIMODAL: u3-explanations-var=b
+// Bimodal completion, December 16, 2026 (Jason's approval): the
+// Unit 3 bimodal identification is completed by registering the entry
+// the November 20 classification had not covered.
+// u3-growth-power-mc was authored December 16, 2026 and strips to
+// writing the growth factor as a power.
+// CRMARKS: u3-growth-power-mc=2
+// BIMODAL: u3-growth-power-mc=a
 /* Unit 3: Powers and Exponent Laws */
 // Unit 3: Powers and Exponent Laws
 
@@ -1302,6 +1309,42 @@ E("u3-power-from-repeated", 3, ["3.7"], 1, "gen", function () {
     "Il y a \\(" + nc + "\\) facteurs, et chaque facteur est \\((-" + nb + ")\\), donc la puissance est \\((-" + nb + ")^{" + nc + "}\\). Donc la puissance unique est <b>\\((-" + nb + ")^{" + nc + "}\\)</b>.",
     { mode: "repeated-to-power-neg", b: nb, c: nc });
 }, ["Compte d'abord les facteurs. Ce nombre devient l'exposant.", "Écris le facteur répété comme base, puis utilise ton compte comme exposant."]);
+
+// December 16, 2026 (French mirror of the new English entry): the first part of the former
+// growth item's sketch (read the power that gives the count after h periods) stands on its own
+// here as a Level 1 selected-response entry, so the split-off three-part constructed-response
+// item is not the only carrier of the context.
+E("u3-growth-power-mc", 3, ["3.7"], 1, "gen", function () {
+  var fam = pick(["bacteria", "folding"]);
+  if (fam === "bacteria") {
+    var mult = pick([2, 3]);
+    var start = pick([3, 4, 5, 6, 8, 10]);
+    var h = ri(3, 6);
+    var key = start * Math.pow(mult, h);
+    var prompt = "Une culture de bactéries commence avec " + start + " bactéries. Le nombre " + (mult === 2 ? "double" : "triple") + " chaque heure. Combien de bactéries y a-t-il après " + h + " heures ?";
+    var sol = "Après chaque heure, le nombre est multiplié par " + mult + ", donc après " + h + " heures, il a été multiplié " + h + " fois : \\[ \\begin{aligned} \\text{nombre} &= " + start + "\\times " + mult + "^{" + h + "} \\\\ &= " + key + " \\end{aligned} \\] Donc il y a <b>" + fmtD(key) + "</b> bactéries.";
+    var dsG = u3Pick3(key, [
+      { v: start * Math.pow(mult, h - 1), fb: "Cela utilise " + (h - 1) + " périodes de croissance au lieu de " + h + ". Le nombre est multiplié une fois par heure, pendant " + h + " heures." },
+      { v: start * Math.pow(mult, h + 1), fb: "Cela utilise " + (h + 1) + " périodes de croissance au lieu de " + h + ". Le nombre est multiplié une fois par heure, pendant " + h + " heures." },
+      { v: start * h * mult, fb: "Cela multiplie le nombre de départ par les heures et par le facteur. La croissance répétée est une puissance, pas un produit des trois nombres." },
+      { v: start + Math.pow(mult, h), fb: "Cela additionne la puissance au nombre de départ. Chaque bactérie de départ produit sa propre ligne de croissance, donc le nombre de départ multiplie la puissance." },
+      { v: Math.pow(start * mult, h), fb: "Cela met le produit du nombre de départ et du facteur à la puissance. Seul le facteur de croissance est élevé à la puissance ; le nombre de départ le multiplie une fois." }
+    ]);
+    return mcq(prompt, { t: fmtD(key), fb: "Exact. La croissance répétée est le facteur de croissance élevé au nombre d'heures, multiplié par le nombre de départ." }, dsG, sol, { mode: "growth-power-bacteria", mult: mult, start: start, h: h });
+  }
+  var side0 = pick([2, 4, 8]);
+  var folds = ri(3, 5);
+  var keyF = side0 * Math.pow(2, folds);
+  var promptF = "Une feuille de papier a une aire de " + side0 + " unités carrées. Chaque pli double l'épaisseur, et après " + folds + " plis, la pile se comporte comme une seule feuille dont l'aire effective est multipliée par 2 pour chaque pli. Quelle est l'aire effective après " + folds + " plis ?";
+  var solF = "Chaque pli multiplie l'aire effective par 2, donc après " + folds + " plis, elle a été multipliée " + folds + " fois : \\[ \\begin{aligned} \\text{aire} &= " + side0 + "\\times 2^{" + folds + "} \\\\ &= " + keyF + " \\end{aligned} \\] Donc l'aire effective est <b>" + fmtD(keyF) + "</b> unités carrées.";
+  var dsF = u3Pick3(keyF, [
+    { v: side0 * Math.pow(2, folds - 1), fb: "Cela utilise " + (folds - 1) + " plis au lieu de " + folds + ". L'aire est multipliée une fois par pli." },
+    { v: side0 * Math.pow(2, folds + 1), fb: "Cela utilise " + (folds + 1) + " plis au lieu de " + folds + ". L'aire est multipliée une fois par pli." },
+    { v: side0 * folds * 2, fb: "Cela multiplie l'aire de départ par les plis et par 2. Un doublement répété est une puissance, pas un produit des trois nombres." },
+    { v: side0 + Math.pow(2, folds), fb: "Cela additionne la puissance à l'aire de départ. L'aire de départ multiplie la puissance." }
+  ]);
+  return mcq(promptF, { t: fmtD(keyF), fb: "Exact. Un doublement répété est 2 élevé au nombre de plis, multiplié par l'aire de départ." }, dsF, solF, { mode: "growth-power-folding", side0: side0, folds: folds });
+}, ["Une croissance répétée par le même facteur est une puissance : le facteur, élevé au nombre de périodes.", "Compte combien de fois le facteur de croissance est appliqué, et utilise ce nombre comme exposant."]);
 
 E("u3-evaluate-single-power", 3, ["3.10"], 1, "gen", function () {
   var tuples = [];
@@ -1649,9 +1692,12 @@ E("u3-law-then-sum-difference", 3, ["3.13", "3.14"], 2, "gen", function () {
    instance: "this is level 2, at best"): each variant asks the
    student to recognize the taught meaning of a power or of the
    base, a set method applied, not a path the student must find. */
+// December 16, 2026 (French mirror of the English stem fix): the two comparison stems ask what
+// explains the relationship between the powers; the earlier difference wording let students
+// eliminate the both-equal options from the stem alone.
 E("u3-explanations-var", 3, ["3.5", "3.8"], 2, "var", varset([
   function () {
-    return mcq("Quelle explication montre pourquoi \\(2^{3}\\) et \\(3^{2}\\) ont des valeurs différentes ?",
+    return mcq("Quel énoncé explique la relation entre \\(2^{3}\\) et \\(3^{2}\\) ?",
       { t: "\\(2^{3}=2\\times 2\\times 2=8\\) alors que \\(3^{2}=3\\times 3=9\\)", fb: "Exact. La multiplication répétée est différente dans chaque puissance." },
       [
         { t: "\\(2^{3}=2\\times 3=6\\) alors que \\(3^{2}=3\\times 2=6\\)", fb: "Cela multiplie la base par l'exposant dans chaque puissance." },
@@ -1662,7 +1708,7 @@ E("u3-explanations-var", 3, ["3.5", "3.8"], 2, "var", varset([
       { mode: "explain-interchanged" });
   },
   function () {
-    return mcq("Quel énoncé explique la différence entre \\((-3)^{2}\\) et \\(-3^{2}\\) ?",
+    return mcq("Quel énoncé explique la relation entre \\((-3)^{2}\\) et \\(-3^{2}\\) ?",
       { t: "Dans \\((-3)^{2}\\), la base est \\(-3\\), ce qui donne 9 ; dans \\(-3^{2}\\), seul 3 est mis au carré, ce qui donne -9", fb: "Exact. Les parenthèses changent la base." },
       [
         { t: "Les deux valent 9 parce que mettre au carré rend toujours une valeur positive dans tous les cas et pour toutes les bases", fb: "Cela oublie le signe négatif placé à l'extérieur de la deuxième puissance." },
@@ -2095,24 +2141,29 @@ E("u4-area-monomial", 4, ["8.12"], 1, "gen", function(){
 }, ["L'aire d'un rectangle est la longueur fois la largeur ; un côté manquant est l'aire divisée par le côté connu.", "Multiplie ou divise d'abord le premier terme, puis fais la même chose à chaque terme restant."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. The equivalence variant is 8.10's named performance; the error variants never ask for the error to be identified, only for the correct simplification, so as delivered each is one taught simplification (error-framing principle).
-// LEVELBASIS: u4-error-var=recognize an equivalent expression, or carry out the correct simplification (8.13, 8.10)
-E("u4-error-var", 4, ["8.13","8.10"], 2, "var", varset([
+// LEVELBASIS: u4-error-var=recognize an equivalent expression, or carry out the correct simplification (8.10)
+// December 16, 2026 (Jason's error-frame ruling, flaw sweep): the student-answer frames in the
+// first two variants are stripped to direct simplify instructions; the wrong answers stay on as
+// distractors whose feedback names the error. Retagged 8.13 off the same day: 8.13 names
+// identifying the error(s) in a given simplification, which these variants never asked for;
+// u4-error-step carries 8.13 genuinely.
+E("u4-error-var", 4, ["8.10"], 2, "var", varset([
   function(){
     var corr=u4m(0,3,7);
     var sol="Soustraire change le signe de \\(-4\\) en \\(+4\\): \\[ \\begin{aligned} (5x+3)-(2x-4) &= 5x+3-2x+4 \\\\ &= 3x+7 \\end{aligned} \\] L'expression correcte est donc <b>"+corr+"</b>.";
-    return mcq("Un élève a simplifié \\((5x+3)-(2x-4)\\) et a obtenu \\(3x-1\\). Quelle est l'expression simplifiée correcte ?",{t:corr,fb:"Exact : le signe du dernier terme s'inverse quand on enlève les parenthèses."},[{t:u4m(0,3,-1),fb:"C'est la réponse de l'élève ; le dernier signe n'a pas été changé."},{t:u4m(0,7,7),fb:"Cela additionne les termes en x au lieu de les soustraire."},{t:u4m(0,3,1),fb:"La constante a été combinée avec le mauvais changement de signe."}],sol,{mode:"var-sub-sign"});
+    return mcq("Simplifie \\((5x+3)-(2x-4)\\).",{t:corr,fb:"Exact : le signe du dernier terme s'inverse quand on enlève les parenthèses."},[{t:u4m(0,3,-1),fb:"Cela laisse le dernier signe inchangé. Enlever les parenthèses change le signe de \\(-4\\) en \\(+4\\)."},{t:u4m(0,7,7),fb:"Cela additionne les termes en x au lieu de les soustraire."},{t:u4m(0,3,1),fb:"La constante a été combinée avec le mauvais changement de signe."}],sol,{mode:"var-sub-sign"});
   },
   function(){
     var corr="\\(4x^{2}+3x\\)";
     var sol="Les termes \\(4x^{2}\\) et \\(3x\\) sont des termes non semblables, donc ils ne peuvent pas se combiner. L'expression est déjà simplifiée : <b>"+corr+"</b>.";
-    return mcq("Un élève a simplifié \\(4x^{2}+3x\\) et a obtenu \\(7x^{2}\\). Quelle est l'expression simplifiée correcte ?",{t:corr,fb:"Exact : les termes en x carré et les termes en x sont non semblables et restent séparés."},[{t:"\\(7x^{2}\\)",fb:"C'est la réponse de l'élève ; elle combine des termes non semblables."},{t:"\\(7x\\)",fb:"Cela combine des termes non semblables en un seul terme en x."},{t:"\\(12x^{2}\\)",fb:"Cela multiplie les coefficients ; rien ici n'est multiplié."}],sol,{mode:"var-unlike"});
+    return mcq("Simplifie \\(4x^{2}+3x\\).",{t:corr,fb:"Exact : les termes en x carré et les termes en x sont non semblables et restent séparés."},[{t:"\\(7x^{2}\\)",fb:"Cela combine des termes non semblables. \\(4x^{2}\\) et \\(3x\\) sont des termes non semblables et restent séparés."},{t:"\\(7x\\)",fb:"Cela combine des termes non semblables en un seul terme en x."},{t:"\\(12x^{2}\\)",fb:"Cela multiplie les coefficients ; rien ici n'est multiplié."}],sol,{mode:"var-unlike"});
   },
   function(){
     var corr="\\(2(3x-2)\\)";
     var sol="En développant, \\(2(3x-2)=6x-4\\), ce qui correspond à l'expression donnée. Une expression équivalente est donc <b>"+corr+"</b>.";
     return mcq("Quelle expression est équivalente à \\(6x-4\\)?",{t:corr,fb:"Exact : elle se développe en exactement 6x moins 4."},[{t:"\\(3(2x-4)\\)",fb:"Elle se développe en 6x moins 12, donc la constante est différente."},{t:"\\(2(3x+2)\\)",fb:"Elle se développe en 6x plus 4, donc le signe est différent."},{t:"\\(6(x-4)\\)",fb:"Elle se développe en 6x moins 24, donc la constante est différente."}],sol,{mode:"var-equiv"});
   }
-]), ["Compare le résultat de l'élève avec ta propre simplification soigneuse, étape par étape.", "Refais d'abord la première étape toi-même, en surveillant les signes et les termes semblables, puis compare."]);
+]), ["Fais la simplification étape par étape, en surveillant les signes et les termes semblables.", "Vérifie si les termes sont semblables avant de les combiner."]);
 
 /* TRANSLATOR NOTES
  * Entries translated: 8 (u1-ooo-brackets-mc, u1-ooo-calc-display, u1-ooo-error-value,
@@ -2249,14 +2300,17 @@ E("u1-ooo-calc-display", 1, ["6.3"], 1, "gen", function () {
     solution, { mode: "ooo-calc-display", a: P.a, b: P.b, c: P.c, d: P.d, e: P.e, f: P.f, places: P.places });
 }, ["Une calculatrice suit la priorité des opérations quand on entre toute l'expression en une seule saisie.", "Calcule d'abord la somme entre parenthèses, et garde la pleine précision jusqu'à l'arrondi final."]);
 
-// T3. L2, 6.4: worked solution with one error, ask for the correct final value, MC.
+// T3. L2, 6.4: evaluate an expression by the order of operations, MC.
+// December 16, 2026 (Jason's error-frame ruling, flaw sweep): the shown student work is stripped;
+// the stem is now a direct evaluation, the wrong-path value stays on as a distractor whose
+// feedback names the misapplied step, and the level stays 2 per the November ruling.
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Error framing without error identification: the shown work is flawed, but the student is asked only for the correct value, never to identify the error; as delivered the item is the taught order of operations routine (error-framing principle, November 26, 2026).
-// LEVELBASIS: u1-ooo-error-value=evaluate the expression by the taught order of operations; the shown error is not the question (6.4)
+// LEVELBASIS: u1-ooo-error-value=evaluate the expression by the taught order of operations (6.4)
 E("u1-ooo-error-value", 1, ["6.4"], 2, "gen", function () {
   var scen = ri(0, 3);
   var R = null;
   for (var tries = 0; tries < 500 && !R; tries++) {
-    var exprM, worked, solSteps, correctVal, wrongVal, e1Val, e2Val, e1fb, e2fb, errText, tag;
+    var exprM, solSteps, correctVal, wrongVal, e1Val, e2Val, e1fb, e2fb, errFb, tag;
     if (scen === 0) {
       var a0 = ri(2, 15), b0 = ri(2, 12), c0 = ri(3, 9), d0 = ri(1, 12);
       var S0 = a0 + b0;
@@ -2265,9 +2319,8 @@ E("u1-ooo-error-value", 1, ["6.4"], 2, "gen", function () {
       e1Val = a0 + b0 * (c0 - d0);
       e2Val = a0 + b0 * c0 + d0;
       exprM = a0 + " + " + b0 + " \\times " + c0 + " - " + d0;
-      worked = exprM + " &= " + S0 + " \\times " + c0 + " - " + d0 + " \\\\ &= " + (S0 * c0) + " - " + d0 + " \\\\ &= " + wrongVal;
       solSteps = exprM + " &= " + a0 + " + " + (b0 * c0) + " - " + d0 + " \\\\ &= " + correctVal;
-      errText = "L'élève a additionné avant de multiplier à la première étape, mais la multiplication se fait avant l'addition.";
+      errFb = "Cette valeur vient de l'addition faite avant la multiplication. La multiplication se fait avant l'addition.";
       e1fb = "Cela regroupe la soustraction avec la multiplication, ce qui change la priorité des opérations.";
       e2fb = "Cela additionne le dernier nombre au lieu de le soustraire.";
       tag = "errval-add-first";
@@ -2280,9 +2333,8 @@ E("u1-ooo-error-value", 1, ["6.4"], 2, "gen", function () {
       e1Val = a1 * b1 + c1 / d1;
       e2Val = a1 * S1 * d1;
       exprM = a1 + " \\times (" + b1 + " + " + c1 + ") \\div " + d1;
-      worked = exprM + " &= (" + (a1 * b1) + " + " + c1 + ") \\div " + d1 + " \\\\ &= " + fmtD(wrongVal);
       solSteps = exprM + " &= " + a1 + " \\times " + S1 + " \\div " + d1 + " \\\\ &= " + correctVal;
-      errText = "L'élève a multiplié avant de calculer les parenthèses, mais les parenthèses se font en premier.";
+      errFb = "Cette valeur vient de la multiplication faite avant le calcul des parenthèses. Les parenthèses se font en premier.";
       e1fb = "Cela enlève complètement les parenthèses, donc seul " + c1 + " est divisé par " + d1 + ".";
       e2fb = "Cela multiplie par " + d1 + " à la fin au lieu de diviser par ce nombre.";
       tag = "errval-mult-first";
@@ -2296,9 +2348,8 @@ E("u1-ooo-error-value", 1, ["6.4"], 2, "gen", function () {
       e1Val = a2 - b2 / dv - d2 * e2;
       e2Val = ((a2 - b2) / dv + d2) * e2;
       exprM = a2 + " - " + b2 + " \\div " + dv + " + " + d2 + " \\times " + e2;
-      worked = exprM + " &= (" + (a2 - b2) + ") \\div " + dv + " + " + d2 + " \\times " + e2 + " \\\\ &= " + ((a2 - b2) / dv) + " + " + (d2 * e2) + " \\\\ &= " + wrongVal;
       solSteps = exprM + " &= " + a2 + " - " + (b2 / dv) + " + " + (d2 * e2) + " \\\\ &= " + correctVal;
-      errText = "L'élève a soustrait avant de diviser, mais la division se fait avant la soustraction.";
+      errFb = "Cette valeur vient de la soustraction faite avant la division. La division se fait avant la soustraction.";
       e1fb = "Cela soustrait aussi le produit, mais l'expression l'additionne.";
       e2fb = "Cela calcule strictement de gauche à droite et multiplie à la fin, au lieu de multiplier avant d'additionner.";
       tag = "errval-sub-first";
@@ -2311,40 +2362,38 @@ E("u1-ooo-error-value", 1, ["6.4"], 2, "gen", function () {
       e1Val = a3 - S3 * d3;
       e2Val = (a3 - S3) + d3;
       exprM = "(" + fmtD(a3) + " - (" + b3 + " + " + c3 + ")) \\times " + d3;
-      worked = exprM + " &= (" + fmtD(a3 - b3) + " + " + c3 + ") \\times " + d3 + " \\\\ &= " + fmtD(a3 - b3 + c3) + " \\times " + d3 + " \\\\ &= " + fmtD(wrongVal);
       solSteps = exprM + " &= (" + fmtD(a3) + " - " + S3 + ") \\times " + d3 + " \\\\ &= " + fmtD(a3 - S3) + " \\times " + d3 + " \\\\ &= " + fmtD(correctVal);
-      errText = "L'élève a commencé la parenthèse extérieure avant de finir les parenthèses intérieures, mais les parenthèses les plus intérieures se font en premier.";
+      errFb = "Cette valeur vient de la parenthèse extérieure commencée avant la fin des parenthèses intérieures. Les parenthèses les plus intérieures se font en premier.";
       e1fb = "Cela enlève les parenthèses extérieures et multiplie la somme intérieure avant de soustraire.";
       e2fb = "Cela additionne le dernier nombre au lieu de multiplier par ce nombre.";
       tag = "errval-outer-first";
     }
     var keys = [correctVal, wrongVal, e1Val, e2Val].map(function (x) { return fmtD(u1round(x, 2)); });
     if (new Set(keys).size < 4) continue;
-    R = { exprM: exprM, worked: worked, solSteps: solSteps, correctVal: correctVal, wrongVal: wrongVal, e1Val: e1Val, e2Val: e2Val, e1fb: e1fb, e2fb: e2fb, errText: errText, tag: tag };
+    R = { exprM: exprM, solSteps: solSteps, correctVal: correctVal, wrongVal: wrongVal, e1Val: e1Val, e2Val: e2Val, e1fb: e1fb, e2fb: e2fb, errFb: errFb, tag: tag };
   }
   if (!R) {
     R = {
       exprM: "4 + 3 \\times 5 - 2",
-      worked: "4 + 3 \\times 5 - 2 &= 7 \\times 5 - 2 \\\\ &= 35 - 2 \\\\ &= 33",
       solSteps: "4 + 3 \\times 5 - 2 &= 4 + 15 - 2 \\\\ &= 17",
       correctVal: 17, wrongVal: 33, e1Val: 13, e2Val: 21,
       e1fb: "Cela regroupe la soustraction avec la multiplication, ce qui change la priorité des opérations.",
       e2fb: "Cela additionne le dernier nombre au lieu de le soustraire.",
-      errText: "L'élève a additionné avant de multiplier à la première étape, mais la multiplication se fait avant l'addition.",
+      errFb: "Cette valeur vient de l'addition faite avant la multiplication. La multiplication se fait avant l'addition.",
       tag: "errval-add-first"
     };
   }
-  var prompt = "Le travail d'un élève pour une expression est montré ci-dessous. \\[ \\begin{aligned} " + R.worked + " \\end{aligned} \\] Quelle est la bonne valeur de l'expression ?";
-  var solution = R.errText + " Fait correctement : \\[ \\begin{aligned} " + R.solSteps + " \\end{aligned} \\] La bonne valeur est donc <b>" + fmtD(R.correctVal) + "</b>.";
+  var prompt = "Évalue \\(" + R.exprM + "\\).";
+  var solution = "Applique la priorité des opérations : \\[ \\begin{aligned} " + R.solSteps + " \\end{aligned} \\] La valeur est donc <b>" + fmtD(R.correctVal) + "</b>.";
   return mcq(prompt,
-    { t: fmtD(R.correctVal), fb: "Exact. Refait dans le bon ordre, l'expression donne cette valeur." },
+    { t: fmtD(R.correctVal), fb: "Exact. Dans le bon ordre, l'expression donne cette valeur." },
     [
-      { t: fmtD(u1round(R.wrongVal, 2)), fb: "C'est la valeur dans le travail de l'élève, qui contient l'erreur de priorité des opérations." },
+      { t: fmtD(u1round(R.wrongVal, 2)), fb: R.errFb },
       { t: fmtD(u1round(R.e1Val, 2)), fb: R.e1fb },
       { t: fmtD(u1round(R.e2Val, 2)), fb: R.e2fb }
     ],
     solution, { mode: R.tag, scen: scen });
-}, ["Compare les étapes de l'élève avec la priorité des opérations pour repérer où l'ordre est faux.", "Refais l'expression toi-même : les parenthèses d'abord, puis les multiplications et les divisions, puis les additions et les soustractions."]);
+}, ["Les parenthèses d'abord, puis les multiplications et les divisions, puis les additions et les soustractions.", "Fais une opération à la fois, dans l'ordre de priorité, et écris chaque nouvelle ligne."]);
 
 /* ----- bank-u2-topup.js ----- */
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
@@ -2590,6 +2639,22 @@ E("u2-overlap-pair", 2, ["9.1"], 2, "gen", function(){
 // BIMODAL: u3-repeated-to-value=b
 // BIMODAL: u3-pattern-then-sum=a
 // BIMODAL: u3-test-the-claim=b
+// December 16, 2026 (Edit H): u3-evaluate-two-bases converted from
+// numeric response to multiple choice and registered class a bimodal
+// the same day, so its CR marks now ride on the twin.
+// BIMODAL: u3-evaluate-two-bases=a
+// Bimodal completion, December 16, 2026 (French mirror): the Unit 3
+// bimodal identification is completed in this file by registering
+// u3-laws-mixed-eval and u3-two-laws-context, both converted from
+// numeric response December 16, 2026 in the flaw sweep's French
+// mirror pass and not covered by the November 20 classification.
+// The split entries and the two entries authored December 16, 2026
+// in English (u3-zero-exponent-arises, u3-error-like-powers) are
+// not yet mirrored in this bank.
+// CRMARKS: u3-laws-mixed-eval=3
+// CRMARKS: u3-two-laws-context=2
+// BIMODAL: u3-laws-mixed-eval=a
+// BIMODAL: u3-two-laws-context=a
 // Math 9 (French) Unit 3 top-up question bank
 // Cut verbatim from the standalone bank source
 // (math-9-review-fr/bank-src.js, lines 1991 to 2471).
@@ -2977,7 +3042,18 @@ E("u3-paren-powers-set", 3, ["3.8"], 1, "gen", function () {
     { mode: "topup-paren-triple", b: b, e: e });
 }, ["Regarde chaque forme séparément et détermine quelle est sa base.", "Calcule la première forme en la développant, puis fais la même chose pour les deux autres."]);
 
+// December 16, 2026 (French mirror of the English conversion, Jason's ruling from the garden plot
+// deal): converted from numeric to selected response; both families now ask for the answer as a
+// single power of the base, so the laws are what is graded, not the final evaluation.
 E("u3-two-laws-context", 3, ["3.12"], 2, "gen", function () {
+  function pickPow(base, keyExp, cands) {
+    var ds = [], seen = {}; seen[String(keyExp)] = 1;
+    for (var i = 0; i < cands.length && ds.length < 3; i++) {
+      var v = cands[i].v;
+      if (v > 0 && !seen[String(v)]) { seen[String(v)] = 1; ds.push({ t: "\\(" + base + "^{" + v + "}\\)", fb: cands[i].fb }); }
+    }
+    return ds;
+  }
   var fam = pick(["prodquot", "powprod"]);
   if (fam === "prodquot") {
     var a = ri(2, 5), m = ri(2, 3), n = ri(2, 3), p = ri(1, 2);
@@ -2987,9 +3063,18 @@ E("u3-two-laws-context", 3, ["3.12"], 2, "gen", function () {
       "Une section de plancher utilise \\(" + a + "^{" + m + "}\\) carreaux dans chaque rangée et a \\(" + a + "^{" + n + "}\\) rangées en tout. Tous les carreaux sont rangés également dans \\(" + a + "^{" + p + "}\\) boîtes. Combien de carreaux y a-t-il dans chaque boîte ?",
       "Une imprimerie fait \\(" + a + "^{" + m + "}\\) cartes sur chaque feuille et imprime \\(" + a + "^{" + n + "}\\) feuilles. Les cartes sont groupées également en \\(" + a + "^{" + p + "}\\) paquets. Combien de cartes y a-t-il dans chaque paquet ?"
     ]);
-    return numq(ctx, val, 0,
-      "Multiplie d'abord avec la loi du produit, puis divise avec la loi du quotient : \\[ \\begin{aligned} " + a + "^{" + m + "}\\times " + a + "^{" + n + "} &= " + a + "^{" + (m + n) + "} \\\\ " + a + "^{" + (m + n) + "}\\div " + a + "^{" + p + "} &= " + a + "^{" + tot + "} \\\\ &= " + fmtD(val) + " \\end{aligned} \\] Donc la réponse est <b>" + fmtD(val) + "</b>.",
-      { mode: "topup-context-prodquot",shape:"topup-context-prodquot", a: a, m: m, n: n, p: p });
+    var dsQ = pickPow(a, tot, [
+      { v: m + n, fb: "Cela arrête avant la division. Diviser par \\(" + a + "^{" + p + "}\\) doit encore être fait, et la loi du quotient soustrait son exposant." },
+      { v: m + n + p, fb: "Cela additionne l'exposant du diviseur. Diviser des puissances de même base soustrait les exposants, cela ne les additionne pas." },
+      { v: m * n - p, fb: "Cela multiplie les exposants à l'étape du produit. Multiplier des puissances de même base additionne les exposants." },
+      { v: (m + n) * p, fb: "Cela multiplie par l'exposant du diviseur. Diviser soustrait l'exposant ; cela ne le multiplie jamais." },
+      { v: tot + 1, fb: "C'est un de trop. Refais les deux étapes de lois avec soin." },
+      { v: tot - 1, fb: "C'est un de moins. Refais les deux étapes de lois avec soin." }
+    ]);
+    return mcq(ctx + " Donne ta réponse comme une seule puissance de \\(" + a + "\\).",
+      { t: "\\(" + a + "^{" + tot + "}\\)", fb: "Exact. La loi du produit additionne les deux premiers exposants, et la loi du quotient soustrait l'exposant du diviseur." }, dsQ,
+      "Multiplie d'abord avec la loi du produit, puis divise avec la loi du quotient : \\[ \\begin{aligned} " + a + "^{" + m + "}\\times " + a + "^{" + n + "} &= " + a + "^{" + (m + n) + "} \\\\ " + a + "^{" + (m + n) + "}\\div " + a + "^{" + p + "} &= " + a + "^{" + tot + "} \\end{aligned} \\] Donc la réponse est <b>\\(" + a + "^{" + tot + "}\\)</b>. Pour vérifier, \\(" + a + "^{" + tot + "} = " + fmtD(val) + "\\).",
+      { mode: "topup-context-prodquot", shape: "topup-context-prodquot", a: a, m: m, n: n, p: p });
   }
   var a2 = ri(2, 4), m2 = ri(2, 3), p2 = ri(1, 3);
   var tot2 = 2 * m2 + p2, val2 = Math.pow(a2, tot2);
@@ -2999,13 +3084,33 @@ E("u3-two-laws-context", 3, ["3.12"], 2, "gen", function () {
     "Chaque autocollant carré a des côtés de \\(" + a2 + "^{" + m2 + "}\\) centimètres, donc l'aire d'un autocollant est le carré de son côté. Une feuille contient \\(" + a2 + "^{" + p2 + "}\\) autocollants identiques. Quelle est l'aire de la surface de tous les autocollants, en centimètres carrés ?",
     "Chaque parcelle de jardin carrée a des côtés de \\(" + a2 + "^{" + m2 + "}\\) mètres, donc l'aire d'une parcelle est le carré de son côté. Une école a \\(" + a2 + "^{" + p2 + "}\\) parcelles identiques. Quelle est l'aire de la surface de toutes les parcelles, en mètres carrés ?"
   ]);
-  return numq(ctx2, val2, 0,
-    "Mets le côté au carré avec la loi de la puissance d'une puissance, puis multiplie avec la loi du produit : \\[ \\begin{aligned} (" + a2 + "^{" + m2 + "})^{2} &= " + a2 + "^{" + (2 * m2) + "} \\\\ " + a2 + "^{" + (2 * m2) + "}\\times " + a2 + "^{" + p2 + "} &= " + a2 + "^{" + tot2 + "} \\\\ &= " + fmtD(val2) + " \\end{aligned} \\] Donc la réponse est <b>" + fmtD(val2) + "</b>.",
-    { mode: "topup-context-powprod",shape:"topup-context-powprod", a: a2, m: m2, p: p2 });
-}, ["Transforme d'abord le contexte en puissances d'une même base, puis choisis les lois.", "Écris le total comme un produit ou un quotient de puissances avant de calculer quoi que ce soit."]);
+  var unit2 = ctx2.indexOf("centimètres") >= 0 ? "centimètres carrés" : "mètres carrés";
+  var stem2 = ctx2.replace(/\s*\?\s*$/, "") + ", écrite comme une seule puissance de \\(" + a2 + "\\) ?";
+  var dsP = pickPow(a2, tot2, [
+    { v: 2 * m2, fb: "Cela arrête à l'aire d'un seul carré. Le nombre de carrés doit encore être multiplié, ce qui additionne son exposant." },
+    { v: 2 * m2 * p2, fb: "Cela multiplie par l'exposant du nombre à l'étape du produit. Multiplier des puissances de même base additionne les exposants." },
+    { v: 2 * (m2 + p2), fb: "Cela additionne d'abord les exposants du côté et du nombre, puis double. Le côté est mis au carré d'abord ; l'exposant du nombre est additionné ensuite." },
+    { v: m2 + 2 + p2, fb: "Cela met au carré en additionnant 2 à l'exposant. Mettre une puissance au carré multiplie son exposant par 2." },
+    { v: m2 + p2, fb: "Cela additionne les exposants du côté et du nombre sans d'abord mettre le côté au carré. Le côté est mis au carré avant que le nombre soit multiplié." },
+    { v: tot2 + 1, fb: "C'est un de trop. Refais les deux étapes de lois avec soin." },
+    { v: tot2 - 1, fb: "C'est un de moins. Refais les deux étapes de lois avec soin." }
+  ]);
+  return mcq(stem2,
+    { t: "\\(" + a2 + "^{" + tot2 + "}\\)", fb: "Exact. Mettre le côté au carré double son exposant, et multiplier par le nombre de carrés additionne l'exposant du nombre." }, dsP,
+    "Mets le côté au carré avec la loi de la puissance d'une puissance, puis multiplie avec la loi du produit : \\[ \\begin{aligned} (" + a2 + "^{" + m2 + "})^{2} &= " + a2 + "^{" + (2 * m2) + "} \\\\ " + a2 + "^{" + (2 * m2) + "}\\times " + a2 + "^{" + p2 + "} &= " + a2 + "^{" + tot2 + "} \\end{aligned} \\] Donc l'aire totale est <b>\\(" + a2 + "^{" + tot2 + "}\\)</b> " + unit2 + ". Pour vérifier, \\(" + a2 + "^{" + tot2 + "} = " + fmtD(val2) + "\\).",
+    { mode: "topup-context-powprod", shape: "topup-context-powprod", a: a2, m: m2, p: p2 });
+}, ["Transforme d'abord le contexte en puissances d'une même base, puis choisis les lois, et laisse la réponse comme une seule puissance.", "Écris le total comme un produit ou un quotient de puissances, et combine les exposants au lieu de calculer les puissances."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. 3.12 names the performance; each deal chains the taught product, quotient and power of a power laws.
-// LEVELBASIS: u3-laws-mixed-eval=evaluate by chaining the product, quotient and power laws (3.12)
+// LEVELBASIS: u3-laws-mixed-eval=simplify by chaining the product, quotient and power laws (3.12)
+/* December 16, 2026 (Jason's ruling on a prodquot deal): converted from
+   numq to mcq in all three kinds; the stem asks which expression is
+   equivalent, since "Evaluate" let students bypass the exponent laws
+   with direct calculation. Distractor exclusion is by symbolic
+   signature (prime-exponent maps), recomputed per deal. One named
+   error is unusable in the powpow kind: a power of a power applied by
+   adding exponents gives (a x b)^(2+2-p), and 2+2 = 2 x 2, so it
+   coincides with the key on every tuple. */
 E("u3-laws-mixed-eval", 3, ["3.12"], 2, "gen", function () {
   var tuples = [];
   var A, B, N, P, Q, val;
@@ -3023,21 +3128,82 @@ E("u3-laws-mixed-eval", 3, ["3.12"], 2, "gen", function () {
     if (val > 1 && val < 100000) tuples.push({ kind: "powpow", a: A, b: B, p: P, val: val });
   }
   var t = pick(tuples);
+  function pfM(num, e) {
+    var map = {}, x = num;
+    for (var pr = 2; pr * pr <= x; pr++) {
+      if (x % pr === 0) { var cnt = 0; while (x % pr === 0) { x /= pr; cnt++; } map[pr] = (map[pr] || 0) + cnt * e; }
+    }
+    if (x > 1) map[x] = (map[x] || 0) + e;
+    return map;
+  }
+  function mergeM(m1, m2) { var o = {}; for (var k in m1) o[k] = m1[k]; for (var k2 in m2) o[k2] = (o[k2] || 0) + m2[k2]; return o; }
+  function sigM(map) { return Object.keys(map).sort(function (u, v) { return u - v; }).map(function (k) { return k + "^" + map[k]; }).join("*"); }
+  function pickExpr(cands, keyText, keySig) {
+    var ds = [], usedS = {}, usedT = {};
+    usedS[keySig] = 1; usedT[keyText] = 1;
+    for (var i = 0; i < cands.length && ds.length < 3; i++) {
+      var ct = "\\(" + cands[i].t + "\\)", cs = sigM(cands[i].map);
+      if (usedS[cs] || usedT[ct]) continue;
+      usedS[cs] = 1; usedT[ct] = 1;
+      ds.push({ t: ct, fb: cands[i].fb });
+    }
+    return ds;
+  }
+  function renderProd(a, b, eA, eB) {
+    var parts = [];
+    if (eA > 0) parts.push(a + "^{" + eA + "}");
+    if (eB > 0) parts.push(b + "^{" + eB + "}");
+    return parts.length ? parts.join("\\times ") : "1";
+  }
+  function prodMap(a, b, eA, eB) { return mergeM(pfM(a, eA), pfM(b, eB)); }
   if (t.kind === "prodquot") {
     var expr = "\\frac{(" + t.a + "\\times " + t.b + ")^{" + t.n + "}}{" + t.a + "^{" + t.p + "}\\times " + t.b + "^{" + t.q + "}}";
-    return numq("Calcule \\(" + expr + "\\).", t.val, 0,
-      "Commence par la puissance d'un produit, puis utilise la loi du quotient sur chaque base : \\[ \\begin{aligned} " + expr + " &= \\frac{" + t.a + "^{" + t.n + "}\\times " + t.b + "^{" + t.n + "}}{" + t.a + "^{" + t.p + "}\\times " + t.b + "^{" + t.q + "}} \\\\ &= " + t.a + "^{" + (t.n - t.p) + "}\\times " + t.b + "^{" + (t.n - t.q) + "} \\\\ &= " + fmtD(t.val) + " \\end{aligned} \\] Donc la valeur est <b>" + fmtD(t.val) + "</b>.",
+    var keyT = renderProd(t.a, t.b, t.n - t.p, t.n - t.q);
+    var cands = [
+      { t: renderProd(t.a, t.b, t.n + t.p, t.n + t.q), map: prodMap(t.a, t.b, t.n + t.p, t.n + t.q), fb: "Cela additionne les exposants lors de la division. La loi du quotient soustrait l'exposant de chaque diviseur." },
+      { t: renderProd(t.a, t.b, t.n - t.p, t.n), map: prodMap(t.a, t.b, t.n - t.p, t.n), fb: "Cela ne divise que la première base. La loi du quotient s'applique à chaque base au dénominateur." },
+      { t: renderProd(t.a, t.b, t.n, t.n), map: prodMap(t.a, t.b, t.n, t.n), fb: "Cela arrête après la puissance d'un produit. La division doit encore être appliquée à chaque base." },
+      { t: renderProd(t.a, t.b, t.n - t.p, t.n + t.q), map: prodMap(t.a, t.b, t.n - t.p, t.n + t.q), fb: "Cela additionne les exposants pour la deuxième base lors de la division. La loi du quotient soustrait pour chaque base." },
+      { t: renderProd(t.a, t.b, t.n - t.q, t.n - t.p), map: prodMap(t.a, t.b, t.n - t.q, t.n - t.p), fb: "Cela soustrait l'exposant de chaque base en utilisant le diviseur de l'autre base. Associe chaque base à son propre diviseur." }
+    ];
+    if (t.n % t.p === 0 && t.n % t.q === 0) cands.splice(1, 0, { t: renderProd(t.a, t.b, t.n / t.p, t.n / t.q), map: prodMap(t.a, t.b, t.n / t.p, t.n / t.q), fb: "Cela divise les exposants lors de la division de puissances. La loi du quotient soustrait les exposants." });
+    return mcq("Quelle expression est équivalente à \\(" + expr + "\\) ?",
+      { t: "\\(" + keyT + "\\)", fb: "Exact. La puissance d'un produit donne à chaque base l'exposant extérieur, et la loi du quotient soustrait l'exposant de chaque diviseur." },
+      pickExpr(cands, "\\(" + keyT + "\\)", sigM(prodMap(t.a, t.b, t.n - t.p, t.n - t.q))),
+      "Commence par la puissance d'un produit, puis utilise la loi du quotient sur chaque base : \\[ \\begin{aligned} " + expr + " &= \\frac{" + t.a + "^{" + t.n + "}\\times " + t.b + "^{" + t.n + "}}{" + t.a + "^{" + t.p + "}\\times " + t.b + "^{" + t.q + "}} \\\\ &= " + keyT + " \\end{aligned} \\] Donc l'expression équivalente est <b>\\(" + keyT + "\\)</b>. Pour vérifier, \\(" + keyT + " = " + fmtD(t.val) + "\\).",
       { mode: "topup-mixed-prodquot",shape:"topup-mixed-prodquot", a: t.a, b: t.b, n: t.n, p: t.p, q: t.q });
   }
   if (t.kind === "quotprod") {
     var expr2 = "\\frac{(" + t.big + "\\div " + t.b + ")^{" + t.n + "}\\times " + t.b + "^{" + t.n + "}}{" + t.big + "^{" + t.p + "}}";
-    return numq("Calcule \\(" + expr2 + "\\).", t.val, 0,
-      "Commence par la puissance d'un quotient, puis termine avec les lois du produit et du quotient : \\[ \\begin{aligned} " + expr2 + " &= \\frac{" + t.big + "^{" + t.n + "}}{" + t.big + "^{" + t.p + "}} \\\\ &= " + t.big + "^{" + (t.n - t.p) + "} \\\\ &= " + fmtD(t.val) + " \\end{aligned} \\] Donc la valeur est <b>" + fmtD(t.val) + "</b>.",
+    var keyT2 = t.big + "^{" + (t.n - t.p) + "}";
+    var cands2 = [
+      { t: t.big + "^{" + (t.n + t.p) + "}", map: pfM(t.big, t.n + t.p), fb: "Cela additionne les exposants lors de la division. La loi du quotient soustrait l'exposant du diviseur." },
+      { t: t.big + "^{" + t.n + "}", map: pfM(t.big, t.n), fb: "Cela arrête avant la division finale. La loi du quotient doit encore être appliquée." },
+      { t: t.big + "^{" + (t.n - t.p) + "}\\times " + t.b + "^{" + (t.n - 1) + "}", map: mergeM(pfM(t.big, t.n - t.p), pfM(t.b, t.n - 1)), fb: "Cela applique la puissance à l'intérieur des parenthèses au numérateur du quotient seulement. Une puissance d'un quotient s'applique au numérateur et au dénominateur." },
+      { t: t.big + "^{" + (t.n - t.p) + "}\\times " + t.b + "^{" + t.n + "}", map: mergeM(pfM(t.big, t.n - t.p), pfM(t.b, t.n)), fb: "Cela ignore la division à l'intérieur des parenthèses. Le quotient fait partie de la base de la première puissance." }
+    ];
+    if (t.n % t.p === 0) cands2.splice(2, 0, { t: t.big + "^{" + (t.n / t.p) + "}", map: pfM(t.big, t.n / t.p), fb: "Cela divise les exposants lors de la division de puissances. La loi du quotient soustrait les exposants." });
+    return mcq("Quelle expression est équivalente à \\(" + expr2 + "\\) ?",
+      { t: "\\(" + keyT2 + "\\)", fb: "Exact. Le quotient et le produit à l'intérieur des parenthèses se combinent pour donner la base elle-même, et la loi du quotient soustrait l'exposant final." },
+      pickExpr(cands2, "\\(" + keyT2 + "\\)", sigM(pfM(t.big, t.n - t.p))),
+      "Commence par la puissance d'un quotient, puis simplifie avec les lois du produit et du quotient : \\[ \\begin{aligned} " + expr2 + " &= \\frac{" + t.big + "^{" + t.n + "}}{" + t.big + "^{" + t.p + "}} \\\\ &= " + t.big + "^{" + (t.n - t.p) + "} \\end{aligned} \\] Donc l'expression équivalente est <b>\\(" + keyT2 + "\\)</b>. Pour vérifier, \\(" + keyT2 + " = " + fmtD(t.val) + "\\).",
       { mode: "topup-mixed-quotprod",shape:"topup-mixed-quotprod", big: t.big, b: t.b, n: t.n, p: t.p });
   }
   var expr3 = "\\frac{((" + t.a + "\\times " + t.b + ")^{2})^{2}}{(" + t.a + "\\times " + t.b + ")^{" + t.p + "}}";
-  return numq("Calcule \\(" + expr3 + "\\).", t.val, 0,
-    "Commence par la puissance d'une puissance sur la base produit, puis utilise la loi du quotient : \\[ \\begin{aligned} " + expr3 + " &= \\frac{(" + t.a + "\\times " + t.b + ")^{4}}{(" + t.a + "\\times " + t.b + ")^{" + t.p + "}} \\\\ &= (" + t.a + "\\times " + t.b + ")^{" + (4 - t.p) + "} \\\\ &= " + fmtD(t.val) + " \\end{aligned} \\] Donc la valeur est <b>" + fmtD(t.val) + "</b>.",
+  var keyT3 = "(" + t.a + "\\times " + t.b + ")^{" + (4 - t.p) + "}";
+  var cands3 = [
+    { t: "(" + t.a + "\\times " + t.b + ")^{" + (4 + t.p) + "}", map: pfM(t.a * t.b, 4 + t.p), fb: "Cela additionne les exposants lors de la division. La loi du quotient soustrait l'exposant du diviseur." },
+    { t: "(" + t.a + "\\times " + t.b + ")^{4}", map: pfM(t.a * t.b, 4), fb: "Cela arrête après la puissance d'une puissance. La division doit encore être appliquée." },
+    { t: t.a + "^{4}\\times " + t.b + "^{" + (4 - t.p) + "}", map: mergeM(pfM(t.a, 4), pfM(t.b, 4 - t.p)), fb: "Cela applique la division à un seul facteur de la base produit. La loi du quotient s'applique à toute la base produit." }
+  ];
+  if (t.p === 2) {
+    cands3.splice(1, 0, { t: "(" + t.a + "\\times " + t.b + ")^{" + (4 / t.p) + "}", map: pfM(t.a * t.b, 4 / t.p), fb: "Cela divise les exposants lors de la division de puissances. La loi du quotient soustrait les exposants." });
+    cands3.push({ t: t.a + "^{" + (4 - t.p) + "}", map: pfM(t.a, 4 - t.p), fb: "Cela applique la puissance d'une puissance extérieure au premier facteur à l'intérieur des parenthèses seulement. Une puissance d'une puissance s'applique à tout le produit entre parenthèses." });
+  }
+  return mcq("Quelle expression est équivalente à \\(" + expr3 + "\\) ?",
+    { t: "\\(" + keyT3 + "\\)", fb: "Exact. La puissance d'une puissance multiplie les exposants, et la loi du quotient soustrait l'exposant du diviseur." },
+    pickExpr(cands3, "\\(" + keyT3 + "\\)", sigM(pfM(t.a * t.b, 4 - t.p))),
+    "Commence par la puissance d'une puissance sur la base produit, puis utilise la loi du quotient : \\[ \\begin{aligned} " + expr3 + " &= \\frac{(" + t.a + "\\times " + t.b + ")^{4}}{(" + t.a + "\\times " + t.b + ")^{" + t.p + "}} \\\\ &= (" + t.a + "\\times " + t.b + ")^{" + (4 - t.p) + "} \\end{aligned} \\] Donc l'expression équivalente est <b>\\(" + keyT3 + "\\)</b>. Pour vérifier, \\(" + keyT3 + " = " + fmtD(t.val) + "\\).",
     { mode: "topup-mixed-powpow",shape:"topup-mixed-powpow", a: t.a, b: t.b, p: t.p });
 }, ["Divise l'expression en étapes : une loi à la fois, en commençant à l'intérieur des parenthèses.", "Applique d'abord la loi de la puissance d'un produit ou de la puissance d'un quotient, puis combine ce qui reste."]);
 
@@ -3045,41 +3211,54 @@ E("u3-laws-mixed-eval", 3, ["3.12"], 2, "gen", function () {
    instance): the question never asks the student to identify or
    explain the error, so the error framing can be ignored and the
    student simply applies the two exponent laws in sequence, a
-   taught procedure; with a calculator allowed, just barely 2. */
-E("u3-error-two-laws", 3, ["3.15"], 2, "gen", function () {
+   taught procedure; with a calculator allowed, just barely 2.
+   December 16, 2026 (Jason's ruling on the (5^4)^2 / 5^4 deal): the
+   error frame is stripped altogether. The stem is a direct
+   simplification, the wrong-path result stays on as a distractor
+   whose feedback names the misapplied law, and the level stays 2
+   per the November ruling. Retagged 3.15 to 3.12 the same day:
+   3.15 names identifying the error(s) in a given simplification,
+   which this entry no longer presents (and the student was never
+   asked to do); the work performed is 3.12, evaluating a given
+   expression by applying the exponent laws. */
+E("u3-error-two-laws", 3, ["3.12"], 2, "gen", function () {
   var fam = pick(["prod", "quot"]);
   var a = ri(2, 6), m = ri(2, 4), n = ri(2, 3), p = ri(2, 4);
   if (m === 2 && n === 2) n = 3;
   var err = ri(1, 2);
   var e1ok = m * n;
   var e1 = (err === 1) ? (m + n) : e1ok;
-  var ec, e2, opSym, errNote;
+  var ec, e2, opSym, wrongPathFb, solLead;
   if (fam === "prod") {
     ec = e1ok + p;
     e2 = (err === 1) ? (e1 + p) : (e1ok * p);
     opSym = "\\times ";
-    errNote = (err === 1)
-      ? "À l'étape 1, les exposants ont été additionnés, mais une puissance d'une puissance multiplie les exposants."
-      : "À l'étape 2, les exposants ont été multipliés, mais la loi du produit additionne les exposants.";
+    solLead = "Utilise d'abord la loi de la puissance d'une puissance, puis la loi du produit :";
+    wrongPathFb = (err === 1)
+      ? "Cela additionne les exposants dans la puissance d'une puissance. Une puissance d'une puissance multiplie ses exposants, ce qui donne \\(" + a + "^{" + e1ok + "}\\) à cette étape."
+      : "Cela multiplie les exposants lors de la multiplication de puissances. La loi du produit les additionne, ce qui donne \\(" + a + "^{" + ec + "}\\).";
   } else {
     if (p >= e1ok) p = e1ok - 1;
     if (err === 1 && p >= e1) p = Math.max(1, e1 - 1);
     ec = e1ok - p;
     e2 = (err === 1) ? (e1 - p) : (e1ok + p);
     opSym = "\\div ";
-    errNote = (err === 1)
-      ? "À l'étape 1, les exposants ont été additionnés, mais une puissance d'une puissance multiplie les exposants."
-      : "À l'étape 2, les exposants ont été additionnés, mais la loi du quotient soustrait les exposants.";
+    solLead = "Utilise d'abord la loi de la puissance d'une puissance, puis la loi du quotient :";
+    wrongPathFb = (err === 1)
+      ? "Cela additionne les exposants dans la puissance d'une puissance. Une puissance d'une puissance multiplie ses exposants, ce qui donne \\(" + a + "^{" + e1ok + "}\\) à cette étape."
+      : "Cela additionne les exposants lors de la division ; la loi du quotient les soustrait, ce qui donne \\(" + a + "^{" + ec + "}\\).";
   }
   var expr = "((" + a + "^{" + m + "})^{" + n + "}" + opSym + a + "^{" + p + "})";
-  var prompt = "Un élève simplifie \\(" + expr + "\\) en deux étapes. Le calcul contient une erreur.<br>Étape 1 : \\((" + a + "^{" + m + "})^{" + n + "} = " + a + "^{" + e1 + "}\\)<br>Étape 2 : \\(" + a + "^{" + e1 + "}" + opSym + a + "^{" + p + "} = " + a + "^{" + e2 + "}\\)<br>Quel est le résultat simplifié correct, comme une seule puissance ?";
+  var prompt = "Simplifie \\(" + expr + "\\). Écris le résultat comme une seule puissance.";
   var pool = [
-    { v: e2, fb: "C'est le résultat du calcul montré, qui contient l'erreur." },
-    { v: (fam === "prod") ? (e1ok - p) : (e1ok + p), fb: "Cela utilise la mauvaise loi à la deuxième étape. Vérifie si l'expression multiplie ou divise." },
+    { v: e2, fb: wrongPathFb },
+    { v: (fam === "prod") ? (e1ok - p) : (e1ok + p), fb: (fam === "prod")
+      ? "Cela soustrait les exposants à l'étape du produit. Multiplier des puissances de même base additionne les exposants."
+      : "Cela additionne les exposants lors de la division ; la loi du quotient les soustrait." },
     { v: m + n + p, fb: "Cela additionne tous les exposants. Une puissance d'une puissance multiplie ses exposants." },
     { v: ec + 1, fb: "C'est un de trop. Refais les deux étapes de lois avec soin." },
     { v: ec - 1, fb: "C'est un de moins. Refais les deux étapes de lois avec soin." },
-    { v: e1ok, fb: "Cela arrête après la première étape. La deuxième loi doit encore être appliquée." }
+    { v: e1ok, fb: "Cela arrête après la puissance d'une puissance. La deuxième loi doit encore être appliquée pour terminer." }
   ];
   var ds = [], seen = {}; seen[String(ec)] = 1;
   for (var i = 0; i < pool.length && ds.length < 3; i++) {
@@ -3087,10 +3266,10 @@ E("u3-error-two-laws", 3, ["3.15"], 2, "gen", function () {
   }
   var step2ok = a + "^{" + e1ok + "}" + opSym + a + "^{" + p + "} &= " + a + "^{" + ec + "}";
   return mcq(prompt,
-    { t: "\\(" + a + "^{" + ec + "}\\)", fb: "Exact. Tu as refait les deux étapes de lois et corrigé la loi mal appliquée." }, ds,
-    errNote + " Le calcul correct est \\[ \\begin{aligned} ((" + a + "^{" + m + "})^{" + n + "}) &= " + a + "^{" + e1ok + "} \\\\ " + step2ok + " \\end{aligned} \\] Donc le résultat simplifié correct est <b>\\(" + a + "^{" + ec + "}\\)</b>.",
+    { t: "\\(" + a + "^{" + ec + "}\\)", fb: "Exact. La puissance d'une puissance multiplie ses exposants, et " + (fam === "prod" ? "la loi du produit additionne" : "la loi du quotient soustrait") + " le dernier exposant." }, ds,
+    solLead + " \\[ \\begin{aligned} ((" + a + "^{" + m + "})^{" + n + "} &= " + a + "^{" + e1ok + "} \\\\ " + step2ok + " \\end{aligned} \\] Donc le résultat simplifié est <b>\\(" + a + "^{" + ec + "}\\)</b>.",
     { mode: "topup-error-" + fam + "-" + err,shape:({"topup-error-prod-1":"product law","topup-error-prod-2":"product law","topup-error-quot-1":"quotient law","topup-error-quot-2":"quotient law"})[("topup-error-" + fam + "-" + err)], a: a, m: m, n: n, p: p });
-}, ["Refais la simplification toi-même, une loi à la fois, avant de regarder les choix.", "Commence par la puissance d'une puissance, puis applique la deuxième loi à ton propre résultat."]);
+}, ["Applique une loi à la fois : la puissance d'une puissance d'abord, puis la loi du produit ou du quotient.", "Commence par la puissance d'une puissance, puis applique la deuxième loi à ton résultat."]);
 
 
 /* Level 2 lane build, December 3, 2026 (Unit 3 deepening): one new
@@ -3098,20 +3277,25 @@ E("u3-error-two-laws", 3, ["3.15"], 2, "gen", function () {
    (3.4, 3.6, 3.7, 3.9, 3.10, 3.11). Each entry works the code's
    taught treatment in two steps, at Level 2. */
 // LEVELBASIS: u3-cube-volume-face=read one power model two ways (the cube power for the volume, the square power for one face) and evaluate both readings (3.4)
+// December 16, 2026 (French mirror of the English fix): the options now give the two answers as
+// powers of the edge (cube for the volume, square for the face), and the values move into the
+// solution as the check.
 E("u3-cube-volume-face", 3, ["3.4"], 2, "gen", function () {
   var b = ri(2, 4);
   var vol = b * b * b, face = b * b;
   var volFirst = Math.random() < 0.5;
+  var volPow = "\\(" + b + "^{3}\\)", facePow = "\\(" + b + "^{2}\\)";
+  var swapVolPow = "\\(3^{" + b + "}\\)", swapFacePow = "\\(2^{" + b + "}\\)";
   function pair(v, f) { return volFirst ? v + " unités cubes et " + f + " unités carrées" : f + " unités carrées et " + v + " unités cubes"; }
   var prompt = "Le modèle montre un cube d'arête " + b + " unités. " + (volFirst ? "Quel est le volume du cube, et quelle est l'aire d'une face ?" : "Quelle est l'aire d'une face du cube, et quel est le volume du cube ?");
   var q = mcq(prompt,
-    { t: pair(vol, face), fb: "Exact. L'arête est la base : trois dimensions donnent le volume et deux donnent l'aire d'une face." },
+    { t: pair(volPow, facePow), fb: "Exact. L'arête est la base : trois dimensions donnent le volume comme la puissance cube, et deux donnent l'aire d'une face comme la puissance carrée." },
     [
-      { t: pair(face, vol), fb: "Cela échange les deux valeurs. Le volume utilise l'arête trois fois, et l'aire d'une face l'utilise deux fois." },
-      { t: pair(3 * b, face), fb: "Cela additionne l'arête trois fois pour le volume. Le volume multiplie l'arête par elle-même trois fois." },
-      { t: pair(vol, b * (b - 1)), fb: "Cela calcule mal l'aire d'une face. Une face est une région carrée, donc multiplie l'arête par elle-même." }
+      { t: pair(facePow, volPow), fb: "Cela échange les deux puissances. Le volume utilise l'arête trois fois, donc son exposant est 3 ; l'aire d'une face l'utilise deux fois, donc son exposant est 2." },
+      { t: pair(swapVolPow, swapFacePow), fb: "Cela intervertit la base et l'exposant. L'arête est la base ; le nombre de dimensions est l'exposant." },
+      { t: pair(volPow, volPow), fb: "Cela utilise la puissance cube pour les deux. Une face est un carré plat, donc sa puissance a l'exposant 2, pas 3." }
     ],
-    "Lis la base à partir de l'arête et l'exposant à partir des dimensions : \\[ \\begin{aligned} \\text{volume} &= " + b + "\\times " + b + "\\times " + b + " = " + vol + " \\\\ \\text{aire d'une face} &= " + b + "\\times " + b + " = " + face + " \\end{aligned} \\] Le volume est la puissance cube \\(" + b + "^{3}\\) et l'aire d'une face est la puissance carrée \\(" + b + "^{2}\\). Donc les deux valeurs sont <b>" + pair(vol, face) + "</b>.",
+    "Lis la base à partir de l'arête et l'exposant à partir des dimensions, et vérifie en développant : \\[ \\begin{aligned} \\text{volume} &= " + b + "\\times " + b + "\\times " + b + " = " + vol + " \\\\ \\text{aire d'une face} &= " + b + "\\times " + b + " = " + face + " \\end{aligned} \\] Le volume est la puissance cube \\(" + b + "^{3}\\) et l'aire d'une face est la puissance carrée \\(" + b + "^{2}\\). Donc les deux réponses sont <b>" + pair(volPow, facePow) + "</b>.",
     { mode: "cube-volume-face", b: b, volFirst: volFirst });
   return u3tFig(q, u3tCube(b, "unités"));
 }, ["Lis d'abord l'arête du cube. Cette arête est la base des deux puissances.", "Compte les dimensions : trois pour le volume du cube, deux pour l'aire d'une face."]);
@@ -3160,41 +3344,80 @@ E("u3-repeated-to-value", 3, ["3.7"], 2, "gen", function () {
     { mode: "repeated-to-value-" + (neg ? "neg" : "pos"), b: b, c: c });
 }, ["Compte d'abord les facteurs. Ce nombre devient l'exposant.", "Écris le facteur répété comme base, puis multiplie les facteurs pour obtenir la valeur."]);
 
-// LEVELBASIS: u3-pattern-then-sum=continue the division pattern to show a0 = 1, then combine with the square value from the pattern (3.9)
-E("u3-pattern-then-sum", 3, ["3.9"], 2, "gen", function () {
-  var neg = Math.random() < 0.5;
-  var a = neg ? ri(2, 6) : ri(2, 9);
-  var base = neg ? -a : a;
-  var baseTxt = neg ? "(-" + a + ")" : "" + a;
-  var v3 = Math.pow(base, 3), v2 = Math.pow(base, 2), v1 = base;
-  var key = 1 + v2;
+// December 16, 2026 (French mirror of the English fix under Jason's pattern-preamble ruling): the
+// pattern preamble is removed. The preamble walked the student through the values of descending
+// powers, so the division pattern did the reasoning the question then asked for; the stem now asks
+// directly, and the level drops 2 to 1.
+// LEVELBASIS: u3-pattern-then-sum=recall that a nonzero base to the power 0 is 1, evaluate the square, and add the two values (3.9)
+E("u3-pattern-then-sum", 3, ["3.9"], 1, "gen", function () {
+  var a = pick([2, 3, 4, 5, 6, 7, 8, 9, 10, -2, -3, -4, -5]);
+  var neg = a < 0;
+  var baseTxt = neg ? "(" + a + ")" : "" + a;
+  var v2 = a * a, key = 1 + v2;
   var ds = u3Pick3(key, [
-    { v: v2, fb: "Cela oublie la puissance d'exposant zéro. La régularité donne \\(" + baseTxt + "^{0}=1\\), et elle compte quand même." },
-    { v: v2 + a, fb: "Cela utilise la base pour la puissance d'exposant zéro. Continue la régularité : la puissance d'exposant 1 divisée par la base donne 1." },
-    { v: v2 - 1, fb: "Cela soustrait la valeur de la puissance d'exposant zéro. La régularité donne 1, et la question additionne les deux valeurs." },
-    { v: 2 * v2, fb: "Cela utilise la valeur au carré pour les deux puissances. La puissance d'exposant zéro vaut 1, pas la valeur au carré." }
+    { v: v2, fb: "Cela omet la puissance zéro. \\(" + baseTxt + "^{0}\\) vaut 1, et elle compte quand même." },
+    { v: v2 + a, fb: "Cela donne à la puissance zéro la mauvaise valeur. Pour toute base non nulle, la puissance 0 vaut 1." },
+    { v: v2 - 1, fb: "Cela soustrait la valeur de la puissance zéro. La puissance zéro vaut 1, et la question additionne les deux valeurs." },
+    { v: 2 * v2, fb: "Cela utilise la valeur du carré pour les deux puissances. La puissance zéro vaut 1, pas la valeur du carré." }
   ]);
-  return mcq("Une régularité montre \\(" + baseTxt + "^{3}=" + fmtD(v3) + "\\), \\(" + baseTxt + "^{2}=" + fmtD(v2) + "\\) et \\(" + baseTxt + "^{1}=" + fmtD(v1) + "\\). Chaque étape vers le bas divise par \\(" + baseTxt + "\\). Quelle est la valeur de \\(" + baseTxt + "^{0}+" + baseTxt + "^{2}\\) ?",
-    { t: fmtD(key), fb: "Exact. La régularité donne la puissance d'exposant zéro comme 1, et l'addition de la valeur au carré donne le total." }, ds,
-    "Continue la régularité une étape de plus : \\[ \\begin{aligned} " + baseTxt + "^{1}\\div " + baseTxt + " &= " + fmtD(v1) + "\\div " + baseTxt + " \\\\ &= 1 \\end{aligned} \\] Donc \\(" + baseTxt + "^{0}=1\\). Additionne la valeur au carré de la régularité : \\[ \\begin{aligned} " + baseTxt + "^{0}+" + baseTxt + "^{2} &= 1+" + fmtD(v2) + " \\\\ &= " + fmtD(key) + " \\end{aligned} \\] Donc la somme est <b>" + fmtD(key) + "</b>.",
+  return mcq("Que vaut \\(" + baseTxt + "^{0}+" + baseTxt + "^{2}\\) ?",
+    { t: fmtD(key), fb: "Exact. Une base non nulle à la puissance 0 vaut 1, et l'addition de la valeur du carré donne le total." }, ds,
+    "Évalue chaque puissance directement. Toute base non nulle à la puissance 0 vaut 1 : \\[ \\begin{aligned} " + baseTxt + "^{0} &= 1 \\\\ " + baseTxt + "^{2} &= " + fmtD(v2) + " \\\\ " + baseTxt + "^{0}+" + baseTxt + "^{2} &= 1+" + fmtD(v2) + " \\\\ &= " + fmtD(key) + " \\end{aligned} \\] Donc la somme est <b>" + fmtD(key) + "</b>.",
     { mode: "pattern-then-sum-" + (neg ? "neg" : "pos"), a: a });
-}, ["Continue la régularité une étape après la puissance d'exposant 1 pour trouver la puissance d'exposant zéro.", "Trouve d'abord la puissance d'exposant zéro, puis additionne la valeur au carré montrée dans la régularité."]);
+}, ["Toute base non nulle à la puissance 0 vaut 1.", "Trouve d'abord la valeur de chaque puissance, puis additionne les deux valeurs."]);
 
-// LEVELBASIS: u3-evaluate-two-bases=evaluate two powers with different bases, then multiply their values (3.10)
+// LEVELBASIS: u3-evaluate-two-bases=expand two powers with different bases as repeated multiplication and multiply the two expansions (3.10)
+/* December 16, 2026 (French mirror of the English conversion under Jason's ruling): converted
+   from numq to mcq. The key is the repeated-multiplication expansion (the form chosen for this
+   entry, used on every deal), never the evaluated value and never the combined single-power
+   shortcut, which is equivalent on every deal and so is also barred from the distractors.
+   Equivalence is judged symbolically, by factor structure and sign. The entry keeps its CR marks
+   through a class a bimodal twin registered the same day (see the header lists): the stripped
+   form asks for the expansion in writing. */
 E("u3-evaluate-two-bases", 3, ["3.10"], 2, "gen", function () {
-  var tuples = [];
-  for (var a = 2; a <= 6; a++) for (var m = 2; m <= 3; m++) for (var b = 2; b <= 6; b++) for (var n = 2; n <= 3; n++) {
-    if (a === b) continue;
-    if (Math.pow(a, m) * Math.pow(b, n) <= 20000) { tuples.push([a, m, b, n, 1]); tuples.push([a, m, b, n, -1]); }
+  function reps(base, n) {
+    var out = [];
+    for (var i = 0; i < n; i++) out.push(base < 0 ? "(" + base + ")" : "" + base);
+    return out.join("\\times ");
   }
-  var t = pick(tuples), a2 = t[0], mm = t[1], b2 = t[2], nn = t[3], sgn = t[4];
-  var A = sgn * a2, v1 = Math.pow(A, mm), v2 = Math.pow(b2, nn), val = v1 * v2;
-  var aTxt = sgn < 0 ? "(-" + a2 + ")" : "" + a2;
-  function expOf(f, c) { var parts = []; for (var i = 0; i < c; i++) parts.push(f); return parts.join("\\times "); }
-  return numq("Calcule \\(" + aTxt + "^{" + mm + "}\\times " + b2 + "^{" + nn + "}\\).", val, 0,
-    "Les bases sont différentes, donc aucune loi des exposants ne les combine. Calcule chaque puissance séparément d'abord : \\[ \\begin{aligned} " + aTxt + "^{" + mm + "} &= " + expOf(aTxt, mm) + " = " + fmtD(v1) + " \\\\ " + b2 + "^{" + nn + "} &= " + expOf("" + b2, nn) + " = " + fmtD(v2) + " \\\\ " + fmtD(v1) + "\\times " + fmtD(v2) + " &= " + fmtD(val) + " \\end{aligned} \\] Donc la valeur est <b>" + fmtD(val) + "</b>.",
-    { mode: "evaluate-two-bases", a: A, m: mm, b: b2, n: nn });
-}, ["Les bases sont différentes, donc calcule chaque puissance séparément.", "Développe la première puissance, puis la deuxième, puis multiplie les deux valeurs."]);
+  function powVal(base, n) { var v = 1; for (var i = 0; i < n; i++) v *= base; return v; }
+  var kind = pick(["pos", "negf"]);
+  var b1, e1, b2, e2;
+  if (kind === "pos") {
+    var pr = pick([[2, 3], [3, 2], [2, 4], [4, 2], [3, 3], [5, 2], [2, 5]]);
+    b1 = pr[0]; e1 = pr[1]; b2 = pr[0] + ri(1, 3); e2 = pr[1];
+    if (b2 === b1) b2 = b1 + 1;
+  } else {
+    b1 = -ri(2, 4); e1 = pick([2, 3]); b2 = ri(2, 4); e2 = e1;
+  }
+  var expr = (b1 < 0 ? "(" + b1 + ")" : "" + b1) + "^{" + e1 + "}\\times " + b2 + "^{" + e2 + "}";
+  var keyForm = reps(b1, e1) + "\\times " + reps(b2, e2);
+  var swappedForm = reps(b2, e2) + "\\times " + reps(b1, e1);
+  var combinedForm = reps(b1 * b2, e1);
+  function shortRep(base, n, keep) {
+    var out = [];
+    for (var i = 0; i < keep; i++) out.push(base < 0 ? "(" + base + ")" : "" + base);
+    if (n > keep) out.push(base < 0 ? "(" + base + ")^{" + (n - keep) + "}" : "" + base + "^{" + (n - keep) + "}");
+    return out.join("\\times ");
+  }
+  var cands = [
+    { f: swappedForm, fb: "Cela intervertit les deux bases. Chaque base garde son propre nombre de facteurs." },
+    { f: reps(b1, e1) + "\\times " + reps(b2, e2 + 1), fb: "Cela compte un facteur " + b2 + " de trop. \\(" + b2 + "^{" + e2 + "}\\) a exactement " + e2 + " facteurs." },
+    { f: reps(b1, e1 + 1) + "\\times " + reps(b2, e2), fb: "Cela compte un facteur " + (b1 < 0 ? "(" + b1 + ")" : b1) + " de trop. La première puissance a exactement " + e1 + " facteurs." },
+    { f: shortRep(b1, e1, e1 - 1) + "\\times " + reps(b2, e2), fb: "Cela laisse le dernier facteur de la première puissance sous forme de puissance. Le développement complet écrit chaque facteur." },
+    { f: reps(b1, e1) + "\\times " + shortRep(b2, e2, e2 - 1), fb: "Cela laisse le dernier facteur de la deuxième puissance sous forme de puissance. Le développement complet écrit chaque facteur." },
+    { f: reps(Math.abs(b1), e1) + "\\times " + reps(b2, e2), fb: "Cela enlève le signe négatif de la première base. La base négative reste dans chaque facteur." },
+    { f: combinedForm, fb: "Cela combine les deux puissances en une seule avant de développer. Les deux bases sont différentes, donc chaque puissance se développe séparément." }
+  ];
+  var ds = [], seenF = {};
+  seenF[keyForm] = 1;
+  for (var i = 0; i < cands.length && ds.length < 3; i++) {
+    if (!seenF[cands[i].f]) { seenF[cands[i].f] = 1; ds.push({ t: "\\(" + cands[i].f + "\\)", fb: cands[i].fb }); }
+  }
+  var v1 = powVal(b1, e1), v2 = powVal(b2, e2), val = v1 * v2;
+  var sol = "Développe chaque puissance comme une multiplication répétée, puis multiplie les deux développements : \\[ \\begin{aligned} " + expr + " &= (" + reps(b1, e1) + ")\\times (" + reps(b2, e2) + ") \\\\ &= " + fmtD(v1) + "\\times " + fmtD(v2) + " \\\\ &= " + fmtD(val) + " \\end{aligned} \\] Donc l'expression équivalente est <b>\\(" + keyForm + "\\)</b>.";
+  return mcq("Quelle expression est équivalente à \\(" + expr + "\\) ?", { t: "\\(" + keyForm + "\\)", fb: "Exact. Chaque puissance se développe en ses propres facteurs répétés." }, ds, sol, { mode: "eval-two-bases-" + kind, shape: "eval-two-bases-" + kind });
+}, ["Un exposant indique combien de fois la base apparaît comme facteur.", "Développe chaque puissance séparément, puis joins les deux développements par une multiplication."]);
 
 // LEVELBASIS: u3-test-the-claim=explain an exponent law from the count of factors in its repeated multiplication expansion (3.11)
 E("u3-test-the-claim", 3, ["3.11"], 2, "gen", function () {
@@ -8187,21 +8410,22 @@ E("u1-gap-two-expr-diff-cr", 1, ["6.1"], 2, "gen", function () {
   return numq(prompt, ans, 0.01, sol, { mode: "gap-two-expr", A: A, B: B });
 }, ["Calcule la valeur de chaque expression séparément avant de soustraire.", "Commence par l'expression A : additionne ses deux fractions avec un dénominateur commun."]);
 
-// PG. L2, 6.1, CR 3: mean of signed decimals, then the distance from a target.
-E("u1-gap-mean-target-cr", 1, ["6.1"], 2, "gen", function () {
+// PG. L1, 6.1, CR 3: mean of four signed decimals. Rewritten December 16, 2026 (French mirror of the
+// English fix under Jason's no-bolt-on ruling): the earlier form graded the distance from the mean
+// to a manufactured target temperature; the graded answer is now the mean itself, and the level
+// drops 2 to 1 because the demand is one taught routine (add four signed decimals, divide by 4).
+E("u1-gap-mean-target-cr", 1, ["6.1"], 1, "gen", function () {
   var t1 = ri(-80, 80), t2 = ri(-80, 80), t3 = ri(-80, 80);
   var rem = (4 - (((t1 + t2 + t3) % 4) + 4) % 4) % 4;
   var t4 = rem + 4 * ri(-18, 18);
   if (t4 < -80 || t4 > 80) t4 = rem;
   var vals = [t1 / 10, t2 / 10, t3 / 10, t4 / 10];
   var mean = (t1 + t2 + t3 + t4) / 40;
-  var target = pick([-4, -2, -1, 0, 1, 2, 3, 5]);
-  if (Math.abs(mean - target) < 0.5) target = target + 3;
-  var ans = Math.round(Math.abs(mean - target) * 100) / 100;
-  var prompt = "Quatre températures du matin en degrés sont " + vals.map(function (v) { return fmtD(v); }).join(" ; ") + ". Trouve la distance entre la moyenne des quatre températures et la température cible de " + fmtD(target) + " degrés.";
-  var sol = "Additionne les températures et divise par 4 pour obtenir la moyenne, puis mesure la distance jusqu'à la cible : \\[ \\begin{aligned} \\text{moyenne} &= \\frac{" + fmtD(vals[0]) + " + " + fmtD(vals[1]) + " + " + fmtD(vals[2]) + " + " + fmtD(vals[3]) + "}{4} = " + fmtD(mean) + " \\\\ \\text{distance} &= |" + fmtD(mean) + " - " + fmtD(target) + "| = " + fmtD(ans) + " \\end{aligned} \\] La réponse est <b>" + fmtD(ans) + "</b>.";
-  return numq(prompt, ans, 0.01, sol, { mode: "gap-mean-target", mean: mean, target: target });
-}, ["La moyenne vient d'abord ; la distance se mesure ensuite de cette moyenne jusqu'à la cible.", "Additionne les quatre températures ensemble comme première étape."]);
+  var ans = Math.round(mean * 100) / 100;
+  var prompt = "Quatre températures du matin en degrés sont " + vals.map(function (v) { return fmtD(v); }).join(" ; ") + ". Trouve la moyenne des quatre températures, en degrés.";
+  var sol = "Additionne les températures et divise par 4 : \\[ \\begin{aligned} \\text{somme} &= " + fmtD(vals[0]) + " + " + fmtD(vals[1]) + " + " + fmtD(vals[2]) + " + " + fmtD(vals[3]) + " = " + fmtD((t1 + t2 + t3 + t4) / 10) + " \\\\ \\text{moyenne} &= \\frac{" + fmtD((t1 + t2 + t3 + t4) / 10) + "}{4} = " + fmtD(mean) + " \\end{aligned} \\] La réponse est <b>" + fmtD(ans) + "</b>.";
+  return numq(prompt, ans, 0.01, sol, { mode: "gap-mean", mean: mean });
+}, ["Additionne les quatre températures ensemble comme première étape.", "Divise la somme par 4, parce qu'il y a quatre températures."]);
 
 // PG. L2, 6.1/6.2, CR 3: fraction division (flip), then an unlike-denominator addition.
 E("u1-gap-div-add-cr", 1, ["6.1", "6.2"], 2, "gen", function () {
@@ -8349,18 +8573,26 @@ E("u3-gap-sci-product-cr", 3, ["3.12"], 2, "gen", function () {
   return numq(prompt, coeff, 0.01, sol, { mode: "gap-sci-product", coeff: coeff });
 }, ["Multiplie les nombres de devant et les puissances de 10 séparément, puis vérifie la taille du nombre de devant.", "Multiplie les deux coefficients comme première étape."]);
 
-// PG. L2, 3.12, CR 3: doubling growth over k periods, then the excess over a target.
-E("u3-gap-growth-excess-cr", 3, ["3.12"], 2, "gen", function () {
-  var n0 = ri(3, 9) * 10;
-  var k = ri(3, 6);
-  var total = n0 * Math.pow(2, k);
-  var frac = pick([0.6, 0.7, 0.75, 0.8]);
-  var target = Math.round(total * frac / 10) * 10;
-  var ans = total - target;
-  var prompt = "Une culture de bactéries commence avec " + n0 + " bactéries et double chaque heure. Trouve combien de bactéries de plus il y a après " + k + " heures qu'un compte cible de " + fmtD(target) + " bactéries.";
-  var sol = "Applique le doublement " + k + " fois d'abord, puis compare avec la cible : \\[ \\begin{aligned} \\text{après " + k + " heures} &= " + n0 + " \\times 2^{" + k + "} = " + fmtD(total) + " \\\\ \\text{excès} &= " + fmtD(total) + " - " + fmtD(target) + " = " + fmtD(ans) + " \\end{aligned} \\] La réponse est <b>" + fmtD(ans) + "</b>.";
-  return numq(prompt, ans, 0.01, sol, { mode: "gap-growth-excess", total: total, target: target });
-}, ["Calcule d'abord le compte après croissance ; l'excès est une comparaison faite ensuite.", "Multiplie le compte de départ par 2 à la puissance du nombre d'heures comme première étape."]);
+// PG. L2, 3.10, CR 3: doubling or tripling growth across two time points, in three parts.
+// Rewritten December 16, 2026 (French mirror of the English fix under Jason's no-bolt-on ruling):
+// the earlier form graded only the excess over a manufactured target count; the three parts now
+// grade the counts and the increase the growth skill itself produces, and the entry is retagged
+// from 3.12 (model with a given table or rule) to 3.10 (evaluate a power in context).
+E("u3-gap-growth-excess-cr", 3, ["3.10"], 2, "gen", function () {
+  var mult = pick([2, 3]);
+  var start = pick([3, 4, 5, 6, 8, 10, 12]);
+  var h = ri(3, 6);
+  var bigH = h + ri(2, 4);
+  var sTxt = start === 1 ? "1 bactérie" : start + " bactéries";
+  var after = start * Math.pow(mult, h);
+  var increase = after - start;
+  var afterBig = start * Math.pow(mult, bigH);
+  var prompt = "Une culture commence avec " + sTxt + ". Le nombre de bactéries " + (mult === 2 ? "double" : "triple") + " chaque heure. (a) Combien de bactéries y a-t-il après " + h + " heures ? (b) De combien le nombre de bactéries a-t-il augmenté depuis le début ? (c) Combien de bactéries y a-t-il après " + bigH + " heures ?";
+  var sol = "(a) Le nombre est multiplié par " + mult + " à chaque heure, donc après " + h + " heures, il a été multiplié " + h + " fois : \\[ \\begin{aligned} \\text{après " + h + " heures} &= " + start + " \\times " + mult + "^{" + h + "} \\\\ &= " + fmtD(after) + " \\end{aligned} \\] Il y a <b>" + fmtD(after) + "</b> bactéries après " + h + " heures.<br>(b) L'augmentation est le nombre après " + h + " heures moins le nombre de départ : \\[ " + fmtD(after) + " - " + start + " = " + fmtD(increase) + " \\] Il y a <b>" + fmtD(increase) + "</b> bactéries de plus qu'au départ.<br>(c) Le nombre est multiplié par " + mult + " à chaque heure, donc après " + bigH + " heures, il a été multiplié " + bigH + " fois : \\[ \\begin{aligned} \\text{après " + bigH + " heures} &= " + start + " \\times " + mult + "^{" + bigH + "} \\\\ &= " + fmtD(afterBig) + " \\end{aligned} \\] Il y a <b>" + fmtD(afterBig) + "</b> bactéries après " + bigH + " heures.<br><br><b>Points de notation (3 points) :</b> 1 point pour (a), le nombre après " + h + " heures, obtenu en multipliant le nombre de départ par \\(" + mult + "^{" + h + "}\\). 1 point pour (b), l'augmentation par rapport au nombre de départ. 1 point pour (c), le nombre après " + bigH + " heures, obtenu de la même façon avec \\(" + mult + "^{" + bigH + "}\\).";
+  return textq(prompt,
+    ["(a) " + fmtD(after) + " bactéries. (b) " + fmtD(increase) + " bactéries de plus qu'au départ. (c) " + fmtD(afterBig) + " bactéries."],
+    sol, { mode: "gap-growth-parts", start: start, mult: mult, h: h, H: bigH, afterH: after, increase: increase, afterBig: afterBig });
+}, ["Chaque heure multiplie le nombre par le facteur de croissance, donc après un nombre d'heures donné, le nombre est le nombre de départ fois le facteur élevé à cette puissance.", "Calcule le facteur de croissance élevé au nombre d'heures pour la partie (a) comme première étape."]);
 
 // PG. L2, 3.12/3.14, CR 3: power of a power, then the difference of two powers.
 E("u3-gap-power-diff-cr", 3, ["3.12", "3.14"], 2, "gen", function () {
@@ -8813,19 +9045,20 @@ E("u9-gap-mean-diff-cr", 9, [], 2, "gen", function () {
   return numq(prompt, ans, 0.01, sol, { mode: "gap-mean-diff", mA: mA, mB: mB });
 }, ["Deux moyennes doivent être calculées séparément avant de pouvoir les comparer.", "Additionne les quatre scores de l'équipe A comme première étape."]);
 
-// PG. L2, 11.6, CR 3: sample count scaled to a population, then the excess over a threshold.
+// PG. L2, 11.6, CR 3: sample count scaled to a population. Rewritten December 16, 2026 (French
+// mirror of the English fix under Jason's no-bolt-on ruling): the earlier form graded the excess
+// of the prediction over a manufactured threshold; the graded answer is now the prediction itself,
+// which is the quantity the scaling skill produces.
 E("u9-gap-sample-scale-cr", 9, ["11.6"], 2, "gen", function () {
   var ns = pick([40, 50, 60, 80, 100]);
   var c = ri(6, Math.floor(ns * 0.7));
   var k = ri(6, 15);
   var pop = ns * k, pred = c * k;
-  var T = Math.max(10, (Math.floor(pred / 10) - ri(0, 3)) * 10);
-  if (T >= pred) T = pred - 10;
-  var ans = pred - T;
-  var prompt = "Un sondage auprès de " + ns + " élèves montre que " + c + " d'entre eux marchent pour aller à l'école. L'école entière compte " + fmtD(pop) + " élèves. Prédis combien d'élèves dans toute l'école marchent pour aller à l'école, et trouve de combien cette prédiction dépasse " + fmtD(T) + " élèves. Donne l'excès comme ta réponse.";
-  var sol = "Mets d'abord le compte de l'échantillon à l'échelle de la population : \\[ \\begin{aligned} \\text{échelle} &= " + fmtD(pop) + " \\div " + ns + " = " + k + " \\\\ \\text{prédiction} &= " + c + " \\times " + k + " = " + pred + " \\\\ \\text{excès} &= " + pred + " - " + fmtD(T) + " = " + ans + " \\end{aligned} \\] La réponse est <b>" + ans + "</b>.";
-  return numq(prompt, ans, 0.01, sol, { mode: "gap-sample-scale", pred: pred, T: T });
-}, ["Le résultat de l'échantillon doit être mis à l'échelle de la population entière avant toute comparaison.", "Divise la population par la taille de l'échantillon pour obtenir l'échelle comme première étape."]);
+  var ans = pred;
+  var prompt = "Un sondage auprès de " + ns + " élèves montre que " + c + " d'entre eux marchent pour aller à l'école. L'école entière compte " + fmtD(pop) + " élèves. Prédis combien d'élèves dans toute l'école marchent pour aller à l'école.";
+  var sol = "Mets le compte de l'échantillon à l'échelle de la population : \\[ \\begin{aligned} \\text{échelle} &= " + fmtD(pop) + " \\div " + ns + " = " + k + " \\\\ \\text{prédiction} &= " + c + " \\times " + k + " = " + pred + " \\end{aligned} \\] La réponse est <b>" + ans + "</b>.";
+  return numq(prompt, ans, 0.01, sol, { mode: "gap-sample-scale", pred: pred });
+}, ["Le résultat de l'échantillon doit être mis à l'échelle de la population entière.", "Divise la population par la taille de l'échantillon pour obtenir l'échelle comme première étape."]);
 
 // PG. L2, 12.4, CR 3: expected wins from a probability over many plays, then the total points.
 E("u9-gap-win-points-cr", 9, ["12.4"], 2, "gen", function () {
@@ -8913,17 +9146,24 @@ BANK.forEach(function(e){if(({"u7-complete-new-rules":1})[e.id])e.noExample=true
 /* ============ Constructed-response marks (generated) ============ */
 /* Built by assemble-bank.py from the CRMARKS manifests at the top of
    each unit file. Exam Section B draws only from these entries. */
-window.__BANK_CRMARKS={"u1-add-calculatrice-arrondi":2,"u1-add-solde-argent":2,"u1-between-two":2,"u1-frac-context":3,"u1-gap-brackets-cr":3,"u1-gap-div-add-cr":3,"u1-gap-mean-target-cr":3,"u1-gap-order-ops-cr":2,"u1-gap-total-change-cr":3,"u1-gap-two-expr-diff-cr":2,"u1-money-decimals":3,"u1-multistep-rational":3,"u1-ooo-brackets-mc":2,"u1-ooo-calc-display":2,"u1-ooo-calculator":2,"u1-ooo-error-value":3,"u1-ooo-evaluate-mc":3,"u1-ordering-reasoning-var":2,"u2-approx-explain-gen":2,"u2-best-estimate-side":2,"u2-calc-root-round":2,"u2-estimate-between":2,"u2-gap-composite-sa-mc":2,"u2-gap-estimate-gap-cr":2,"u2-gap-pyramid-slant-cr":3,"u2-identify-square":2,"u2-number-from-root":2,"u2-overlap":2,"u2-overlap-hidden":2,"u2-root-between":2,"u2-sa-composite-rect":3,"u2-sa-cyl-on-prism":3,"u2-sa-problem":2,"u2-sa-single":3,"u2-sa-tri-context":3,"u2-spot-error":3,"u2-sqrt-fraction":2,"u2-sqrt-perfect":2,"u2-square-from-root":2,"u2-why-approx":2,"u3-cube-volume-face":2,"u3-difference-of-powers":2,"u3-error-two-laws":3,"u3-evaluate-power-neg":2,"u3-evaluate-two-bases":3,"u3-expansion-value":2,"u3-explanations-var":3,"u3-gap-growth-excess-cr":3,"u3-gap-laws-eval-cr":2,"u3-gap-laws-mc":3,"u3-gap-power-diff-cr":3,"u3-gap-sci-product-cr":3,"u3-gap-simplify-sub-cr":2,"u3-gap-solve-exponent-cr":3,"u3-interchanged-base-exponent":2,"u3-law-then-sum-difference":2,"u3-paren-powers-set":2,"u3-parentheses-sign":2,"u3-pattern-then-sum":2,"u3-power-from-product":2,"u3-power-from-repeated":2,"u3-power-model-var":2,"u3-power-of-power-law":2,"u3-power-of-product-quotient":3,"u3-product-law":2,"u3-quotient-law":2,"u3-repeated-multiplication":2,"u3-repeated-product-form":2,"u3-repeated-to-value":2,"u3-sum-of-powers":3,"u3-test-the-claim":3,"u3-three-laws-evaluate":3,"u3-two-laws-evaluate":3,"u3-zero-exponent":2,"u3-zero-pattern":2,"u4-add":3,"u4-addsub-xy":3,"u4-area-monomial":2,"u4-degree":2,"u4-divide-missing-term":3,"u4-divide-monomial":2,"u4-equiv-var":3,"u4-equivalent":2,"u4-error-var":3,"u4-expr-to-tiles":2,"u4-gap-add-eval-cr":2,"u4-gap-area-eval-cr":3,"u4-gap-div-eval-cr":3,"u4-gap-mono-coeff-cr":2,"u4-gap-perimeter-eval-cr":3,"u4-gap-sub-eval-neg-cr":3,"u4-match-equivalent":3,"u4-missing":3,"u4-mult-div-mixed":2,"u4-mult-monomial-area":3,"u4-multiply-monomial":3,"u4-parts":2,"u4-subtract":3,"u4-tiles-addsub":2,"u4-tiles-figure-build":2,"u4-tiles-figure-expr":2,"u4-tiles-to-expr":2,"u5-balance-model":2,"u5-compare-eq-ineq-process":3,"u5-compare-eq-ineq-solutions":2,"u5-context-graph":2,"u5-gap-both-sides-cr":2,"u5-gap-ineq-boundary-cr":2,"u5-gap-min-items-cr":3,"u5-gap-solve-eval-cr":3,"u5-graph-to-ineq":2,"u5-ineq-substitution-check":3,"u5-ineq-to-words":2,"u5-inspection-basic":2,"u5-list-satisfies":2,"u5-meaning-of-solution":2,"u5-possible-solution":2,"u5-solve-brackets-both":3,"u5-solve-ineq-addsub":3,"u5-solve-ineq-addsub-choose":2,"u5-solve-ineq-neg-flip":3,"u5-solve-ineq-pos-div":2,"u5-solve-ineq-two-step-choose":2,"u5-solve-two-step":3,"u5-translate-inequality":2,"u5-trial-table":2,"u5-verify-error":2,"u5-which-is-solution":2,"u5-word-brackets":2,"u5-word-two-step":3,"u6-add-interpolation-choix":2,"u6-add-seuil-rentabilite":3,"u6-context-equation":2,"u6-equation-context":2,"u6-extrapolate-graph":3,"u6-gap-break-even-cr":3,"u6-gap-inverse-cr":3,"u6-gap-missing-coord-cr":2,"u6-gap-pattern-far-cr":3,"u6-gap-slope-table-cr":2,"u6-graph-describe":3,"u6-graph-equation":3,"u6-interpolate-graph":3,"u6-pattern-figure-expr":3,"u6-pattern-large":2,"u6-pattern-solve-n":3,"u6-pattern-word-total":2,"u6-point-on-graph":2,"u6-table-equation":3,"u6-table-extend":3,"u6-two-plans-graph":3,"u7-arising-symmetry":2,"u7-artwork-symmetry-var":2,"u7-artwork-types-var":2,"u7-blades-rotation":2,"u7-both-symmetry-var":2,"u7-choose-similar-drawing":3,"u7-classify-lines":2,"u7-complete-half":2,"u7-complete-new-rules":3,"u7-complete-pair":3,"u7-complete-transformation":3,"u7-draw-similar-num":3,"u7-gap-area-scale-cr":3,"u7-gap-map-time-cr":2,"u7-gap-perimeter-scale-cr":3,"u7-gap-scale-apply-cr":2,"u7-gap-shadow-diff-cr":3,"u7-indirect-measure-num":2,"u7-lines-symmetry":2,"u7-medallion-symmetry":3,"u7-mirror-line":2,"u7-plan-dimensions":2,"u7-proportional-triangles":3,"u7-related-shapes":2,"u7-rotate-pair":3,"u7-rotate-vertex":2,"u7-rotation-symmetry-var":2,"u7-scale-draw-num":3,"u7-scale-media-var":2,"u7-similar-context-num":3,"u7-similar-pair":3,"u7-similar-two-step-num":3,"u7-tessellation-turns-var":2,"u7-tessellation-var":2,"u7-transformation-symmetry":2,"u7-translation-rule":2,"u7-translation-set":2,"u8-add-angle-inscrit-centre-choix":2,"u8-add-angles-meme-arc":2,"u8-add-corde-longueur-choix":2,"u8-add-demi-cercle-angle":2,"u8-add-tangente-angle-centre":2,"u8-chord-length":3,"u8-chord-perp-bisects":2,"u8-chord-two-step":3,"u8-gap-chord-bisect-cr":3,"u8-gap-cyclic-diag-cr":2,"u8-gap-reflex-arc-cr":2,"u8-gap-semicircle-pyth-cr":3,"u8-gap-tangent-central-cr":3,"u8-gap-two-theorems-mc":2,"u8-inscribed-reflex":3,"u8-same-arc-angles":2,"u8-semicircle-angle":2,"u8-tangent-central-inscribed":2,"u8-tangent-length":3,"u8-tangent-right-angle":2,"u9-assumption-check":2,"u9-collection-biggest-threat":3,"u9-collection-problem":3,"u9-combined-decision":3,"u9-gap-complement-pct-cr":3,"u9-gap-expected-freq-cr":2,"u9-gap-freq-mean-cr":2,"u9-gap-freq-mean-mc":2,"u9-gap-mean-diff-cr":3,"u9-gap-sample-scale-cr":3,"u9-gap-win-points-cr":3,"u9-influence-pair":3,"u9-limitation-cost":2,"u9-match-influence":3,"u9-media-convert":2,"u9-population-limitation":2,"u9-population-plan":2,"u9-prob-in-media":2,"u9-same-number-two-sides":3,"u9-sample-share":2,"u9-two-sides-percent":3,"u9-use-whole-population":2};
+window.__BANK_CRMARKS={"u1-add-calculatrice-arrondi":2,"u1-add-solde-argent":2,"u1-between-two":2,"u1-frac-context":3,"u1-gap-brackets-cr":3,"u1-gap-div-add-cr":3,"u1-gap-mean-target-cr":3,"u1-gap-order-ops-cr":2,"u1-gap-total-change-cr":3,"u1-gap-two-expr-diff-cr":2,"u1-money-decimals":3,"u1-multistep-rational":3,"u1-ooo-brackets-mc":2,"u1-ooo-calc-display":2,"u1-ooo-calculator":2,"u1-ooo-error-value":3,"u1-ooo-evaluate-mc":3,"u1-ordering-reasoning-var":2,"u2-approx-explain-gen":2,"u2-best-estimate-side":2,"u2-calc-root-round":2,"u2-estimate-between":2,"u2-gap-composite-sa-mc":2,"u2-gap-estimate-gap-cr":2,"u2-gap-pyramid-slant-cr":3,"u2-identify-square":2,"u2-number-from-root":2,"u2-overlap":2,"u2-overlap-hidden":2,"u2-root-between":2,"u2-sa-composite-rect":3,"u2-sa-cyl-on-prism":3,"u2-sa-problem":2,"u2-sa-single":3,"u2-sa-tri-context":3,"u2-spot-error":3,"u2-sqrt-fraction":2,"u2-sqrt-perfect":2,"u2-square-from-root":2,"u2-why-approx":2,"u3-cube-volume-face":2,"u3-difference-of-powers":2,"u3-error-two-laws":3,"u3-evaluate-power-neg":2,"u3-evaluate-two-bases":3,"u3-expansion-value":2,"u3-explanations-var":3,"u3-gap-growth-excess-cr":3,"u3-gap-laws-eval-cr":2,"u3-gap-laws-mc":3,"u3-gap-power-diff-cr":3,"u3-gap-sci-product-cr":3,"u3-gap-simplify-sub-cr":2,"u3-gap-solve-exponent-cr":3,"u3-growth-power-mc":2,"u3-interchanged-base-exponent":2,"u3-law-then-sum-difference":2,"u3-laws-mixed-eval":3,"u3-paren-powers-set":2,"u3-parentheses-sign":2,"u3-pattern-then-sum":2,"u3-power-from-product":2,"u3-power-from-repeated":2,"u3-power-model-var":2,"u3-power-of-power-law":2,"u3-power-of-product-quotient":3,"u3-product-law":2,"u3-quotient-law":2,"u3-repeated-multiplication":2,"u3-repeated-product-form":2,"u3-repeated-to-value":2,"u3-sum-of-powers":3,"u3-test-the-claim":3,"u3-three-laws-evaluate":3,"u3-two-laws-context":2,"u3-two-laws-evaluate":3,"u3-zero-exponent":2,"u3-zero-pattern":2,"u4-add":3,"u4-addsub-xy":3,"u4-area-monomial":2,"u4-degree":2,"u4-divide-missing-term":3,"u4-divide-monomial":2,"u4-equiv-var":3,"u4-equivalent":2,"u4-error-var":3,"u4-expr-to-tiles":2,"u4-gap-add-eval-cr":2,"u4-gap-area-eval-cr":3,"u4-gap-div-eval-cr":3,"u4-gap-mono-coeff-cr":2,"u4-gap-perimeter-eval-cr":3,"u4-gap-sub-eval-neg-cr":3,"u4-match-equivalent":3,"u4-missing":3,"u4-mult-div-mixed":2,"u4-mult-monomial-area":3,"u4-multiply-monomial":3,"u4-parts":2,"u4-subtract":3,"u4-tiles-addsub":2,"u4-tiles-figure-build":2,"u4-tiles-figure-expr":2,"u4-tiles-to-expr":2,"u5-balance-model":2,"u5-compare-eq-ineq-process":3,"u5-compare-eq-ineq-solutions":2,"u5-context-graph":2,"u5-gap-both-sides-cr":2,"u5-gap-ineq-boundary-cr":2,"u5-gap-min-items-cr":3,"u5-gap-solve-eval-cr":3,"u5-graph-to-ineq":2,"u5-ineq-substitution-check":3,"u5-ineq-to-words":2,"u5-inspection-basic":2,"u5-list-satisfies":2,"u5-meaning-of-solution":2,"u5-possible-solution":2,"u5-solve-brackets-both":3,"u5-solve-ineq-addsub":3,"u5-solve-ineq-addsub-choose":2,"u5-solve-ineq-neg-flip":3,"u5-solve-ineq-pos-div":2,"u5-solve-ineq-two-step-choose":2,"u5-solve-two-step":3,"u5-translate-inequality":2,"u5-trial-table":2,"u5-verify-error":2,"u5-which-is-solution":2,"u5-word-brackets":2,"u5-word-two-step":3,"u6-add-interpolation-choix":2,"u6-add-seuil-rentabilite":3,"u6-context-equation":2,"u6-equation-context":2,"u6-extrapolate-graph":3,"u6-gap-break-even-cr":3,"u6-gap-inverse-cr":3,"u6-gap-missing-coord-cr":2,"u6-gap-pattern-far-cr":3,"u6-gap-slope-table-cr":2,"u6-graph-describe":3,"u6-graph-equation":3,"u6-interpolate-graph":3,"u6-pattern-figure-expr":3,"u6-pattern-large":2,"u6-pattern-solve-n":3,"u6-pattern-word-total":2,"u6-point-on-graph":2,"u6-table-equation":3,"u6-table-extend":3,"u6-two-plans-graph":3,"u7-arising-symmetry":2,"u7-artwork-symmetry-var":2,"u7-artwork-types-var":2,"u7-blades-rotation":2,"u7-both-symmetry-var":2,"u7-choose-similar-drawing":3,"u7-classify-lines":2,"u7-complete-half":2,"u7-complete-new-rules":3,"u7-complete-pair":3,"u7-complete-transformation":3,"u7-draw-similar-num":3,"u7-gap-area-scale-cr":3,"u7-gap-map-time-cr":2,"u7-gap-perimeter-scale-cr":3,"u7-gap-scale-apply-cr":2,"u7-gap-shadow-diff-cr":3,"u7-indirect-measure-num":2,"u7-lines-symmetry":2,"u7-medallion-symmetry":3,"u7-mirror-line":2,"u7-plan-dimensions":2,"u7-proportional-triangles":3,"u7-related-shapes":2,"u7-rotate-pair":3,"u7-rotate-vertex":2,"u7-rotation-symmetry-var":2,"u7-scale-draw-num":3,"u7-scale-media-var":2,"u7-similar-context-num":3,"u7-similar-pair":3,"u7-similar-two-step-num":3,"u7-tessellation-turns-var":2,"u7-tessellation-var":2,"u7-transformation-symmetry":2,"u7-translation-rule":2,"u7-translation-set":2,"u8-add-angle-inscrit-centre-choix":2,"u8-add-angles-meme-arc":2,"u8-add-corde-longueur-choix":2,"u8-add-demi-cercle-angle":2,"u8-add-tangente-angle-centre":2,"u8-chord-length":3,"u8-chord-perp-bisects":2,"u8-chord-two-step":3,"u8-gap-chord-bisect-cr":3,"u8-gap-cyclic-diag-cr":2,"u8-gap-reflex-arc-cr":2,"u8-gap-semicircle-pyth-cr":3,"u8-gap-tangent-central-cr":3,"u8-gap-two-theorems-mc":2,"u8-inscribed-reflex":3,"u8-same-arc-angles":2,"u8-semicircle-angle":2,"u8-tangent-central-inscribed":2,"u8-tangent-length":3,"u8-tangent-right-angle":2,"u9-assumption-check":2,"u9-collection-biggest-threat":3,"u9-collection-problem":3,"u9-combined-decision":3,"u9-gap-complement-pct-cr":3,"u9-gap-expected-freq-cr":2,"u9-gap-freq-mean-cr":2,"u9-gap-freq-mean-mc":2,"u9-gap-mean-diff-cr":3,"u9-gap-sample-scale-cr":3,"u9-gap-win-points-cr":3,"u9-influence-pair":3,"u9-limitation-cost":2,"u9-match-influence":3,"u9-media-convert":2,"u9-population-limitation":2,"u9-population-plan":2,"u9-prob-in-media":2,"u9-same-number-two-sides":3,"u9-sample-share":2,"u9-two-sides-percent":3,"u9-use-whole-population":2};
 /* ============ Bimodal entries (generated) ============ */
 /* Built by assemble-bank.py from the BIMODAL manifests in the unit
    files (Spec-Bimodal-Questions-2026-11-19.md): entries whose
    multiple-choice questions may be stripped to constructed
    response, class a (online-checkable) or b (print/self-check). */
-window.__BANK_BIMODAL={"u1-add-calculatrice-arrondi":"a","u1-add-solde-argent":"a","u1-between-two":"a","u1-ooo-brackets-mc":"a","u1-ooo-calc-display":"a","u1-ooo-error-value":"a","u1-ooo-evaluate-mc":"a","u1-ordering-reasoning-var":"a","u2-approx-explain-gen":"b","u2-best-estimate-side":"a","u2-calc-root-round":"a","u2-estimate-between":"a","u2-gap-composite-sa-mc":"a","u2-identify-square":"a","u2-number-from-root":"a","u2-root-between":"a","u2-spot-error":"b","u2-sqrt-fraction":"a","u2-sqrt-perfect":"a","u2-square-from-root":"a","u2-why-approx":"b","u3-cube-volume-face":"b","u3-error-two-laws":"a","u3-evaluate-power-neg":"a","u3-expansion-value":"b","u3-explanations-var":"b","u3-gap-laws-mc":"b","u3-interchanged-base-exponent":"a","u3-paren-powers-set":"a","u3-parentheses-sign":"a","u3-pattern-then-sum":"a","u3-power-from-product":"a","u3-power-from-repeated":"a","u3-power-model-var":"b","u3-power-of-power-law":"a","u3-product-law":"a","u3-quotient-law":"a","u3-repeated-multiplication":"b","u3-repeated-product-form":"b","u3-repeated-to-value":"b","u3-test-the-claim":"b","u3-zero-exponent":"a","u3-zero-pattern":"a","u4-addsub-xy":"b","u4-area-monomial":"b","u4-degree":"a","u4-divide-missing-term":"b","u4-equiv-var":"b","u4-equivalent":"b","u4-error-var":"b","u4-expr-to-tiles":"b","u4-match-equivalent":"b","u4-missing":"b","u4-mult-monomial-area":"b","u4-parts":"a","u4-subtract":"b","u4-tiles-addsub":"b","u4-tiles-figure-build":"a","u4-tiles-figure-expr":"b","u4-tiles-to-expr":"b","u5-balance-model":"b","u5-compare-eq-ineq-process":"b","u5-compare-eq-ineq-solutions":"a","u5-context-graph":"a","u5-graph-to-ineq":"a","u5-ineq-substitution-check":"b","u5-ineq-to-words":"a","u5-inspection-basic":"a","u5-meaning-of-solution":"a","u5-possible-solution":"a","u5-solve-ineq-addsub-choose":"a","u5-solve-ineq-neg-flip":"a","u5-solve-ineq-pos-div":"a","u5-solve-ineq-two-step-choose":"a","u5-translate-inequality":"a","u5-trial-table":"a","u5-verify-error":"b","u5-which-is-solution":"a","u6-add-interpolation-choix":"a","u6-add-seuil-rentabilite":"a","u6-context-equation":"b","u6-equation-context":"b","u6-extrapolate-graph":"a","u6-graph-describe":"b","u6-graph-equation":"b","u6-pattern-figure-expr":"b","u6-table-equation":"b","u7-arising-symmetry":"a","u7-artwork-symmetry-var":"a","u7-artwork-types-var":"a","u7-blades-rotation":"a","u7-both-symmetry-var":"b","u7-choose-similar-drawing":"b","u7-classify-lines":"b","u7-complete-new-rules":"b","u7-complete-pair":"b","u7-complete-transformation":"b","u7-lines-symmetry":"a","u7-medallion-symmetry":"b","u7-mirror-line":"a","u7-plan-dimensions":"b","u7-proportional-triangles":"b","u7-related-shapes":"a","u7-rotate-pair":"b","u7-rotate-vertex":"a","u7-rotation-symmetry-var":"a","u7-scale-media-var":"a","u7-similar-pair":"a","u7-tessellation-turns-var":"a","u7-tessellation-var":"a","u7-transformation-symmetry":"a","u7-translation-set":"b","u8-add-angle-inscrit-centre-choix":"a","u8-add-angles-meme-arc":"a","u8-add-corde-longueur-choix":"a","u8-add-demi-cercle-angle":"a","u8-add-tangente-angle-centre":"a","u8-chord-perp-bisects":"a","u8-gap-two-theorems-mc":"a","u8-tangent-central-inscribed":"a","u8-tangent-right-angle":"a","u9-assumption-check":"b","u9-collection-biggest-threat":"b","u9-gap-freq-mean-mc":"a","u9-influence-pair":"b","u9-limitation-cost":"b","u9-media-convert":"b","u9-population-limitation":"b","u9-population-plan":"b","u9-prob-in-media":"b","u9-same-number-two-sides":"b","u9-sample-share":"b","u9-two-sides-percent":"b","u9-use-whole-population":"b"};
+window.__BANK_BIMODAL={"u1-add-calculatrice-arrondi":"a","u1-add-solde-argent":"a","u1-between-two":"a","u1-ooo-brackets-mc":"a","u1-ooo-calc-display":"a","u1-ooo-error-value":"a","u1-ooo-evaluate-mc":"a","u1-ordering-reasoning-var":"a","u2-approx-explain-gen":"b","u2-best-estimate-side":"a","u2-calc-root-round":"a","u2-estimate-between":"a","u2-gap-composite-sa-mc":"a","u2-identify-square":"a","u2-number-from-root":"a","u2-root-between":"a","u2-spot-error":"b","u2-sqrt-fraction":"a","u2-sqrt-perfect":"a","u2-square-from-root":"a","u2-why-approx":"b","u3-cube-volume-face":"b","u3-error-two-laws":"a","u3-evaluate-power-neg":"a","u3-evaluate-two-bases":"a","u3-expansion-value":"b","u3-explanations-var":"b","u3-gap-laws-mc":"b","u3-growth-power-mc":"a","u3-interchanged-base-exponent":"a","u3-laws-mixed-eval":"a","u3-paren-powers-set":"a","u3-parentheses-sign":"a","u3-pattern-then-sum":"a","u3-power-from-product":"a","u3-power-from-repeated":"a","u3-power-model-var":"b","u3-power-of-power-law":"a","u3-product-law":"a","u3-quotient-law":"a","u3-repeated-multiplication":"b","u3-repeated-product-form":"b","u3-repeated-to-value":"b","u3-test-the-claim":"b","u3-two-laws-context":"a","u3-zero-exponent":"a","u3-zero-pattern":"a","u4-addsub-xy":"b","u4-area-monomial":"b","u4-degree":"a","u4-divide-missing-term":"b","u4-equiv-var":"b","u4-equivalent":"b","u4-error-var":"b","u4-expr-to-tiles":"b","u4-match-equivalent":"b","u4-missing":"b","u4-mult-monomial-area":"b","u4-parts":"a","u4-subtract":"b","u4-tiles-addsub":"b","u4-tiles-figure-build":"a","u4-tiles-figure-expr":"b","u4-tiles-to-expr":"b","u5-balance-model":"b","u5-compare-eq-ineq-process":"b","u5-compare-eq-ineq-solutions":"a","u5-context-graph":"a","u5-graph-to-ineq":"a","u5-ineq-substitution-check":"b","u5-ineq-to-words":"a","u5-inspection-basic":"a","u5-meaning-of-solution":"a","u5-possible-solution":"a","u5-solve-ineq-addsub-choose":"a","u5-solve-ineq-neg-flip":"a","u5-solve-ineq-pos-div":"a","u5-solve-ineq-two-step-choose":"a","u5-translate-inequality":"a","u5-trial-table":"a","u5-verify-error":"b","u5-which-is-solution":"a","u6-add-interpolation-choix":"a","u6-add-seuil-rentabilite":"a","u6-context-equation":"b","u6-equation-context":"b","u6-extrapolate-graph":"a","u6-graph-describe":"b","u6-graph-equation":"b","u6-pattern-figure-expr":"b","u6-table-equation":"b","u7-arising-symmetry":"a","u7-artwork-symmetry-var":"a","u7-artwork-types-var":"a","u7-blades-rotation":"a","u7-both-symmetry-var":"b","u7-choose-similar-drawing":"b","u7-classify-lines":"b","u7-complete-new-rules":"b","u7-complete-pair":"b","u7-complete-transformation":"b","u7-lines-symmetry":"a","u7-medallion-symmetry":"b","u7-mirror-line":"a","u7-plan-dimensions":"b","u7-proportional-triangles":"b","u7-related-shapes":"a","u7-rotate-pair":"b","u7-rotate-vertex":"a","u7-rotation-symmetry-var":"a","u7-scale-media-var":"a","u7-similar-pair":"a","u7-tessellation-turns-var":"a","u7-tessellation-var":"a","u7-transformation-symmetry":"a","u7-translation-set":"b","u8-add-angle-inscrit-centre-choix":"a","u8-add-angles-meme-arc":"a","u8-add-corde-longueur-choix":"a","u8-add-demi-cercle-angle":"a","u8-add-tangente-angle-centre":"a","u8-chord-perp-bisects":"a","u8-gap-two-theorems-mc":"a","u8-tangent-central-inscribed":"a","u8-tangent-right-angle":"a","u9-assumption-check":"b","u9-collection-biggest-threat":"b","u9-gap-freq-mean-mc":"a","u9-influence-pair":"b","u9-limitation-cost":"b","u9-media-convert":"b","u9-population-limitation":"b","u9-population-plan":"b","u9-prob-in-media":"b","u9-same-number-two-sides":"b","u9-sample-share":"b","u9-two-sides-percent":"b","u9-use-whole-population":"b"};
 /* ============ Level basis labels (generated) ============ */
 /* Built by assemble-bank.py from the LEVELBASIS comments at each
    audited entry (November 25, 2026): the criterion that decided
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={"u1-multistep-rational":"apply a sequence of signed rational additions and subtractions in order (6.1)","u1-ooo-error-value":"evaluate the expression by the taught order of operations; the shown error is not the question (6.4)","u1-ordering-reasoning-var":"order or compare rationals, then add, average or step the equal spacing (3.1, 3.2)","u2-best-estimate-side":"estimate a square root from perfect square benchmarks (6.5, 6.8)","u2-overlap-pair":"composite surface area from the faces, overlap subtracted twice (9.1)","u2-reasoning-var":"judge a square number or square root claim by the taught check (3.3, 6.10)","u2-sa-cyl-on-prism":"composite surface area: each solid in full, overlap subtracted twice (9.3)","u3-cube-volume-face":"read one power model two ways (the cube power for the volume, the square power for one face) and evaluate both readings (3.4)","u3-evaluate-two-bases":"evaluate two powers with different bases, then multiply their values (3.10)","u3-expansion-value":"express a power as repeated multiplication, then evaluate the expansion (3.6)","u3-law-then-sum-difference":"simplify a power of a power, evaluate, then add or subtract the powers (3.13, 3.14)","u3-laws-mixed-eval":"evaluate by chaining the product, quotient and power laws (3.12)","u3-pattern-then-sum":"continue the division pattern to show a0 = 1, then combine with the square value from the pattern (3.9)","u3-repeated-to-value":"express repeated multiplication as a single power, then evaluate the power (3.7)","u3-test-the-claim":"explain an exponent law from the count of factors in its repeated multiplication expansion (3.11)","u3-three-laws-evaluate":"evaluate an expression by applying the exponent laws in sequence (3.12)","u4-area-monomial":"multiply or divide a binomial by a monomial in one step (8.12)","u4-divide-missing-term":"find a missing dividend term by multiplying the paired quotient term by the divisor (8.9)","u4-error-var":"recognize an equivalent expression, or carry out the correct simplification (8.13, 8.10)","u4-missing":"find a missing addend polynomial by subtracting the known part from the total (8.11)","u4-mult-monomial-area":"area model for a monomial times a binomial, recorded symbolically (8.8)","u5-compare-eq-ineq-process":"recognize the taught comparison of the equation and inequality processes (8.28)","u5-solve-brackets-both":"solve a bracket equation with variables on both sides (8.18)","u5-solve-ineq-multistep-neg":"solve a multistep inequality with a negative coefficient and give the boundary value (8.27)","u5-solve-ineq-neg-flip":"solve a two-step inequality with a negative coefficient, flipping the sign (8.26)","u5-word-brackets":"model a two-plan or grouped-rows problem with a linear equation and solve (8.22)","u6-add-seuil-rentabilite":"break-even of two plans whose fees and rates are stated: equate the costs and solve (7.10)","u6-extrapolate-graph":"extrapolate a linear graph beyond its drawn range (7.9)","u6-pattern-large":"solve a linear pattern at a large stage, or for the stage reaching a value (8.23)","u6-two-plans-graph":"analyze two graphed plans: difference at a point or the break-even value (7.10)","u7-arising-symmetry":"identifier la symétrie d'une forme combinée à son image sous une réflexion par rapport à y = x, une réflexion par rapport à une droite verticale, un demi-tour autour d'un point, ou un quart de tour (10.6)","u7-artwork-types-var":"identifier les types de symétrie dans une œuvre décrite : les deux, linéaire seulement, rotation seulement, ou ni l'un ni l'autre (10.4)","u7-blades-rotation":"énoncer l'ordre et l'angle de symétrie de rotation d'un moulinet illustré (10.2)","u7-choose-similar-drawing":"choisir lequel de quatre triangles illustrés est semblable à l'original et énoncer son facteur d'échelle (10.14)","u7-classify-lines":"classer trois motifs illustrés selon leurs nombres d'axes de symétrie (10.1)","u7-complete-new-rules":"compléter une transformation selon la règle (x, y) à (y, x), un demi-tour autour d'un point, ou un quart de tour autour de l'origine, et énoncer la symétrie de l'ensemble (10.12)","u7-complete-pair":"compléter une forme par rapport à un axe de symétrie en donnant les images miroirs de deux sommets (10.9)","u7-complete-transformation":"complete a reflection or half turn and name the resulting symmetry (10.12)","u7-indirect-measure-num":"indirect measurement by similar triangles, or one scale conversion (10.19)","u7-medallion-symmetry":"énoncer les axes de symétrie et l'ordre et l'angle de symétrie de rotation d'un médaillon en polygone régulier (10.11)","u7-mirror-line":"identifier la droite miroir reliant deux formes sur une grille à partir d'un sommet et de son image (10.5)","u7-plan-dimensions":"utiliser une échelle énoncée pour donner les deux dimensions réelles d'un rectangle à partir de son diagramme à l'échelle (10.16)","u7-proportional-triangles":"décider si un deuxième triangle est proportionnel à l'original et énoncer le facteur d'échelle (10.18)","u7-rotate-pair":"tourner un triangle de 90 degrés autour d'un sommet et donner les images des deux autres sommets (10.10)","u7-similar-pair":"determine the similar pair by the equal-ratio check (10.7)","u7-similar-two-step-num":"solve with similar polygons: chained scale factors or a scaled perimeter (10.15)","u7-tessellation-turns-var":"identifier un axe de symétrie ou l'ordre et l'angle de symétrie de rotation dans un dallage décrit (10.3)","u7-translation-set":"translater une forme selon une règle en flèches et donner l'ensemble complet des sommets images (10.13)","u8-chord-two-step":"chord length from the radius and sagitta by Pythagoras (9.5)","u8-tangent-central-inscribed":"inscribed angle from a tangent configuration: right angle, central angle, halve (9.5)","u9-assumption-check":"identify the assumption behind a stated probability in an applied setting and the limitation that breaks it (12.2)","u9-collection-biggest-threat":"identify the data collection problem that most threatens validity (11.1)","u9-generalization-critique":"recognize the sound critique of a generalization from a sample (11.6)","u9-influence-pair":"identify the two influences acting on one data collection from a single scenario (11.2)","u9-limitation-cost":"compute the total cost or time of testing a whole population to name the limitation that rules it out (11.5)","u9-media-convert":"restate a probability given in one form in the media as a percent and apply it to a stated number of cases (12.1)","u9-population-plan":"choose a whole-population plan for a small reachable group and justify the choice (11.4)","u9-sample-share":"classify a study as a sample or a population and compute the share of the group that took part (11.3)","u9-two-sides-percent":"compute the complementary count and percent of a reported result to frame the opposing position (12.3)"};
+window.__BANK_LEVELBASIS={"u1-multistep-rational":"apply a sequence of signed rational additions and subtractions in order (6.1)","u1-ooo-error-value":"evaluate the expression by the taught order of operations (6.4)","u1-ordering-reasoning-var":"order or compare rationals, then add, average or step the equal spacing (3.1, 3.2)","u2-best-estimate-side":"estimate a square root from perfect square benchmarks (6.5, 6.8)","u2-overlap-pair":"composite surface area from the faces, overlap subtracted twice (9.1)","u2-reasoning-var":"judge a square number or square root claim by the taught check (3.3, 6.10)","u2-sa-cyl-on-prism":"composite surface area: each solid in full, overlap subtracted twice (9.3)","u3-cube-volume-face":"read one power model two ways (the cube power for the volume, the square power for one face) and evaluate both readings (3.4)","u3-evaluate-two-bases":"expand two powers with different bases as repeated multiplication and multiply the two expansions (3.10)","u3-expansion-value":"express a power as repeated multiplication, then evaluate the expansion (3.6)","u3-law-then-sum-difference":"simplify a power of a power, evaluate, then add or subtract the powers (3.13, 3.14)","u3-laws-mixed-eval":"simplify by chaining the product, quotient and power laws (3.12)","u3-pattern-then-sum":"recall that a nonzero base to the power 0 is 1, evaluate the square, and add the two values (3.9)","u3-repeated-to-value":"express repeated multiplication as a single power, then evaluate the power (3.7)","u3-test-the-claim":"explain an exponent law from the count of factors in its repeated multiplication expansion (3.11)","u3-three-laws-evaluate":"evaluate an expression by applying the exponent laws in sequence (3.12)","u4-area-monomial":"multiply or divide a binomial by a monomial in one step (8.12)","u4-divide-missing-term":"find a missing dividend term by multiplying the paired quotient term by the divisor (8.9)","u4-error-var":"recognize an equivalent expression, or carry out the correct simplification (8.10)","u4-missing":"find a missing addend polynomial by subtracting the known part from the total (8.11)","u4-mult-monomial-area":"area model for a monomial times a binomial, recorded symbolically (8.8)","u5-compare-eq-ineq-process":"recognize the taught comparison of the equation and inequality processes (8.28)","u5-solve-brackets-both":"solve a bracket equation with variables on both sides (8.18)","u5-solve-ineq-multistep-neg":"solve a multistep inequality with a negative coefficient and give the boundary value (8.27)","u5-solve-ineq-neg-flip":"solve a two-step inequality with a negative coefficient, flipping the sign (8.26)","u5-word-brackets":"model a two-plan or grouped-rows problem with a linear equation and solve (8.22)","u6-add-seuil-rentabilite":"break-even of two plans whose fees and rates are stated: equate the costs and solve (7.10)","u6-extrapolate-graph":"extrapolate a linear graph beyond its drawn range (7.9)","u6-pattern-large":"solve a linear pattern at a large stage, or for the stage reaching a value (8.23)","u6-two-plans-graph":"analyze two graphed plans: difference at a point or the break-even value (7.10)","u7-arising-symmetry":"identifier la symétrie d'une forme combinée à son image sous une réflexion par rapport à y = x, une réflexion par rapport à une droite verticale, un demi-tour autour d'un point, ou un quart de tour (10.6)","u7-artwork-types-var":"identifier les types de symétrie dans une œuvre décrite : les deux, linéaire seulement, rotation seulement, ou ni l'un ni l'autre (10.4)","u7-blades-rotation":"énoncer l'ordre et l'angle de symétrie de rotation d'un moulinet illustré (10.2)","u7-choose-similar-drawing":"choisir lequel de quatre triangles illustrés est semblable à l'original et énoncer son facteur d'échelle (10.14)","u7-classify-lines":"classer trois motifs illustrés selon leurs nombres d'axes de symétrie (10.1)","u7-complete-new-rules":"compléter une transformation selon la règle (x, y) à (y, x), un demi-tour autour d'un point, ou un quart de tour autour de l'origine, et énoncer la symétrie de l'ensemble (10.12)","u7-complete-pair":"compléter une forme par rapport à un axe de symétrie en donnant les images miroirs de deux sommets (10.9)","u7-complete-transformation":"complete a reflection or half turn and name the resulting symmetry (10.12)","u7-indirect-measure-num":"indirect measurement by similar triangles, or one scale conversion (10.19)","u7-medallion-symmetry":"énoncer les axes de symétrie et l'ordre et l'angle de symétrie de rotation d'un médaillon en polygone régulier (10.11)","u7-mirror-line":"identifier la droite miroir reliant deux formes sur une grille à partir d'un sommet et de son image (10.5)","u7-plan-dimensions":"utiliser une échelle énoncée pour donner les deux dimensions réelles d'un rectangle à partir de son diagramme à l'échelle (10.16)","u7-proportional-triangles":"décider si un deuxième triangle est proportionnel à l'original et énoncer le facteur d'échelle (10.18)","u7-rotate-pair":"tourner un triangle de 90 degrés autour d'un sommet et donner les images des deux autres sommets (10.10)","u7-similar-pair":"determine the similar pair by the equal-ratio check (10.7)","u7-similar-two-step-num":"solve with similar polygons: chained scale factors or a scaled perimeter (10.15)","u7-tessellation-turns-var":"identifier un axe de symétrie ou l'ordre et l'angle de symétrie de rotation dans un dallage décrit (10.3)","u7-translation-set":"translater une forme selon une règle en flèches et donner l'ensemble complet des sommets images (10.13)","u8-chord-two-step":"chord length from the radius and sagitta by Pythagoras (9.5)","u8-tangent-central-inscribed":"inscribed angle from a tangent configuration: right angle, central angle, halve (9.5)","u9-assumption-check":"identify the assumption behind a stated probability in an applied setting and the limitation that breaks it (12.2)","u9-collection-biggest-threat":"identify the data collection problem that most threatens validity (11.1)","u9-generalization-critique":"recognize the sound critique of a generalization from a sample (11.6)","u9-influence-pair":"identify the two influences acting on one data collection from a single scenario (11.2)","u9-limitation-cost":"compute the total cost or time of testing a whole population to name the limitation that rules it out (11.5)","u9-media-convert":"restate a probability given in one form in the media as a percent and apply it to a stated number of cases (12.1)","u9-population-plan":"choose a whole-population plan for a small reachable group and justify the choice (11.4)","u9-sample-share":"classify a study as a sample or a population and compute the share of the group that took part (11.3)","u9-two-sides-percent":"compute the complementary count and percent of a reported result to frame the opposing position (12.3)"};
+/* ============ Contextual story entries (generated) ============ */
+/* Built by assemble-bank.py from the CONTEXT manifests in the unit
+   files (December 16, 2026, Jason's set-composition ruling):
+   entries whose generator deals a story or word-problem stem.
+   The composer deals each of these at most once per set; when
+   they run out the set deals short rather than repeating one. */
+window.__BANK_CONTEXT={};

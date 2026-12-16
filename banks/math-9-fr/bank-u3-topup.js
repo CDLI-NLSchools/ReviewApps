@@ -30,6 +30,22 @@
 // BIMODAL: u3-repeated-to-value=b
 // BIMODAL: u3-pattern-then-sum=a
 // BIMODAL: u3-test-the-claim=b
+// December 16, 2026 (Edit H): u3-evaluate-two-bases converted from
+// numeric response to multiple choice and registered class a bimodal
+// the same day, so its CR marks now ride on the twin.
+// BIMODAL: u3-evaluate-two-bases=a
+// Bimodal completion, December 16, 2026 (French mirror): the Unit 3
+// bimodal identification is completed in this file by registering
+// u3-laws-mixed-eval and u3-two-laws-context, both converted from
+// numeric response December 16, 2026 in the flaw sweep's French
+// mirror pass and not covered by the November 20 classification.
+// The split entries and the two entries authored December 16, 2026
+// in English (u3-zero-exponent-arises, u3-error-like-powers) are
+// not yet mirrored in this bank.
+// CRMARKS: u3-laws-mixed-eval=3
+// CRMARKS: u3-two-laws-context=2
+// BIMODAL: u3-laws-mixed-eval=a
+// BIMODAL: u3-two-laws-context=a
 // Math 9 (French) Unit 3 top-up question bank
 // Cut verbatim from the standalone bank source
 // (math-9-review-fr/bank-src.js, lines 1991 to 2471).
@@ -417,7 +433,18 @@ E("u3-paren-powers-set", 3, ["3.8"], 1, "gen", function () {
     { mode: "topup-paren-triple", b: b, e: e });
 }, ["Regarde chaque forme séparément et détermine quelle est sa base.", "Calcule la première forme en la développant, puis fais la même chose pour les deux autres."]);
 
+// December 16, 2026 (French mirror of the English conversion, Jason's ruling from the garden plot
+// deal): converted from numeric to selected response; both families now ask for the answer as a
+// single power of the base, so the laws are what is graded, not the final evaluation.
 E("u3-two-laws-context", 3, ["3.12"], 2, "gen", function () {
+  function pickPow(base, keyExp, cands) {
+    var ds = [], seen = {}; seen[String(keyExp)] = 1;
+    for (var i = 0; i < cands.length && ds.length < 3; i++) {
+      var v = cands[i].v;
+      if (v > 0 && !seen[String(v)]) { seen[String(v)] = 1; ds.push({ t: "\\(" + base + "^{" + v + "}\\)", fb: cands[i].fb }); }
+    }
+    return ds;
+  }
   var fam = pick(["prodquot", "powprod"]);
   if (fam === "prodquot") {
     var a = ri(2, 5), m = ri(2, 3), n = ri(2, 3), p = ri(1, 2);
@@ -427,9 +454,18 @@ E("u3-two-laws-context", 3, ["3.12"], 2, "gen", function () {
       "Une section de plancher utilise \\(" + a + "^{" + m + "}\\) carreaux dans chaque rangée et a \\(" + a + "^{" + n + "}\\) rangées en tout. Tous les carreaux sont rangés également dans \\(" + a + "^{" + p + "}\\) boîtes. Combien de carreaux y a-t-il dans chaque boîte ?",
       "Une imprimerie fait \\(" + a + "^{" + m + "}\\) cartes sur chaque feuille et imprime \\(" + a + "^{" + n + "}\\) feuilles. Les cartes sont groupées également en \\(" + a + "^{" + p + "}\\) paquets. Combien de cartes y a-t-il dans chaque paquet ?"
     ]);
-    return numq(ctx, val, 0,
-      "Multiplie d'abord avec la loi du produit, puis divise avec la loi du quotient : \\[ \\begin{aligned} " + a + "^{" + m + "}\\times " + a + "^{" + n + "} &= " + a + "^{" + (m + n) + "} \\\\ " + a + "^{" + (m + n) + "}\\div " + a + "^{" + p + "} &= " + a + "^{" + tot + "} \\\\ &= " + fmtD(val) + " \\end{aligned} \\] Donc la réponse est <b>" + fmtD(val) + "</b>.",
-      { mode: "topup-context-prodquot",shape:"topup-context-prodquot", a: a, m: m, n: n, p: p });
+    var dsQ = pickPow(a, tot, [
+      { v: m + n, fb: "Cela arrête avant la division. Diviser par \\(" + a + "^{" + p + "}\\) doit encore être fait, et la loi du quotient soustrait son exposant." },
+      { v: m + n + p, fb: "Cela additionne l'exposant du diviseur. Diviser des puissances de même base soustrait les exposants, cela ne les additionne pas." },
+      { v: m * n - p, fb: "Cela multiplie les exposants à l'étape du produit. Multiplier des puissances de même base additionne les exposants." },
+      { v: (m + n) * p, fb: "Cela multiplie par l'exposant du diviseur. Diviser soustrait l'exposant ; cela ne le multiplie jamais." },
+      { v: tot + 1, fb: "C'est un de trop. Refais les deux étapes de lois avec soin." },
+      { v: tot - 1, fb: "C'est un de moins. Refais les deux étapes de lois avec soin." }
+    ]);
+    return mcq(ctx + " Donne ta réponse comme une seule puissance de \\(" + a + "\\).",
+      { t: "\\(" + a + "^{" + tot + "}\\)", fb: "Exact. La loi du produit additionne les deux premiers exposants, et la loi du quotient soustrait l'exposant du diviseur." }, dsQ,
+      "Multiplie d'abord avec la loi du produit, puis divise avec la loi du quotient : \\[ \\begin{aligned} " + a + "^{" + m + "}\\times " + a + "^{" + n + "} &= " + a + "^{" + (m + n) + "} \\\\ " + a + "^{" + (m + n) + "}\\div " + a + "^{" + p + "} &= " + a + "^{" + tot + "} \\end{aligned} \\] Donc la réponse est <b>\\(" + a + "^{" + tot + "}\\)</b>. Pour vérifier, \\(" + a + "^{" + tot + "} = " + fmtD(val) + "\\).",
+      { mode: "topup-context-prodquot", shape: "topup-context-prodquot", a: a, m: m, n: n, p: p });
   }
   var a2 = ri(2, 4), m2 = ri(2, 3), p2 = ri(1, 3);
   var tot2 = 2 * m2 + p2, val2 = Math.pow(a2, tot2);
@@ -439,13 +475,33 @@ E("u3-two-laws-context", 3, ["3.12"], 2, "gen", function () {
     "Chaque autocollant carré a des côtés de \\(" + a2 + "^{" + m2 + "}\\) centimètres, donc l'aire d'un autocollant est le carré de son côté. Une feuille contient \\(" + a2 + "^{" + p2 + "}\\) autocollants identiques. Quelle est l'aire de la surface de tous les autocollants, en centimètres carrés ?",
     "Chaque parcelle de jardin carrée a des côtés de \\(" + a2 + "^{" + m2 + "}\\) mètres, donc l'aire d'une parcelle est le carré de son côté. Une école a \\(" + a2 + "^{" + p2 + "}\\) parcelles identiques. Quelle est l'aire de la surface de toutes les parcelles, en mètres carrés ?"
   ]);
-  return numq(ctx2, val2, 0,
-    "Mets le côté au carré avec la loi de la puissance d'une puissance, puis multiplie avec la loi du produit : \\[ \\begin{aligned} (" + a2 + "^{" + m2 + "})^{2} &= " + a2 + "^{" + (2 * m2) + "} \\\\ " + a2 + "^{" + (2 * m2) + "}\\times " + a2 + "^{" + p2 + "} &= " + a2 + "^{" + tot2 + "} \\\\ &= " + fmtD(val2) + " \\end{aligned} \\] Donc la réponse est <b>" + fmtD(val2) + "</b>.",
-    { mode: "topup-context-powprod",shape:"topup-context-powprod", a: a2, m: m2, p: p2 });
-}, ["Transforme d'abord le contexte en puissances d'une même base, puis choisis les lois.", "Écris le total comme un produit ou un quotient de puissances avant de calculer quoi que ce soit."]);
+  var unit2 = ctx2.indexOf("centimètres") >= 0 ? "centimètres carrés" : "mètres carrés";
+  var stem2 = ctx2.replace(/\s*\?\s*$/, "") + ", écrite comme une seule puissance de \\(" + a2 + "\\) ?";
+  var dsP = pickPow(a2, tot2, [
+    { v: 2 * m2, fb: "Cela arrête à l'aire d'un seul carré. Le nombre de carrés doit encore être multiplié, ce qui additionne son exposant." },
+    { v: 2 * m2 * p2, fb: "Cela multiplie par l'exposant du nombre à l'étape du produit. Multiplier des puissances de même base additionne les exposants." },
+    { v: 2 * (m2 + p2), fb: "Cela additionne d'abord les exposants du côté et du nombre, puis double. Le côté est mis au carré d'abord ; l'exposant du nombre est additionné ensuite." },
+    { v: m2 + 2 + p2, fb: "Cela met au carré en additionnant 2 à l'exposant. Mettre une puissance au carré multiplie son exposant par 2." },
+    { v: m2 + p2, fb: "Cela additionne les exposants du côté et du nombre sans d'abord mettre le côté au carré. Le côté est mis au carré avant que le nombre soit multiplié." },
+    { v: tot2 + 1, fb: "C'est un de trop. Refais les deux étapes de lois avec soin." },
+    { v: tot2 - 1, fb: "C'est un de moins. Refais les deux étapes de lois avec soin." }
+  ]);
+  return mcq(stem2,
+    { t: "\\(" + a2 + "^{" + tot2 + "}\\)", fb: "Exact. Mettre le côté au carré double son exposant, et multiplier par le nombre de carrés additionne l'exposant du nombre." }, dsP,
+    "Mets le côté au carré avec la loi de la puissance d'une puissance, puis multiplie avec la loi du produit : \\[ \\begin{aligned} (" + a2 + "^{" + m2 + "})^{2} &= " + a2 + "^{" + (2 * m2) + "} \\\\ " + a2 + "^{" + (2 * m2) + "}\\times " + a2 + "^{" + p2 + "} &= " + a2 + "^{" + tot2 + "} \\end{aligned} \\] Donc l'aire totale est <b>\\(" + a2 + "^{" + tot2 + "}\\)</b> " + unit2 + ". Pour vérifier, \\(" + a2 + "^{" + tot2 + "} = " + fmtD(val2) + "\\).",
+    { mode: "topup-context-powprod", shape: "topup-context-powprod", a: a2, m: m2, p: p2 });
+}, ["Transforme d'abord le contexte en puissances d'une même base, puis choisis les lois, et laisse la réponse comme une seule puissance.", "Écris le total comme un produit ou un quotient de puissances, et combine les exposants au lieu de calculer les puissances."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. 3.12 names the performance; each deal chains the taught product, quotient and power of a power laws.
-// LEVELBASIS: u3-laws-mixed-eval=evaluate by chaining the product, quotient and power laws (3.12)
+// LEVELBASIS: u3-laws-mixed-eval=simplify by chaining the product, quotient and power laws (3.12)
+/* December 16, 2026 (Jason's ruling on a prodquot deal): converted from
+   numq to mcq in all three kinds; the stem asks which expression is
+   equivalent, since "Evaluate" let students bypass the exponent laws
+   with direct calculation. Distractor exclusion is by symbolic
+   signature (prime-exponent maps), recomputed per deal. One named
+   error is unusable in the powpow kind: a power of a power applied by
+   adding exponents gives (a x b)^(2+2-p), and 2+2 = 2 x 2, so it
+   coincides with the key on every tuple. */
 E("u3-laws-mixed-eval", 3, ["3.12"], 2, "gen", function () {
   var tuples = [];
   var A, B, N, P, Q, val;
@@ -463,21 +519,82 @@ E("u3-laws-mixed-eval", 3, ["3.12"], 2, "gen", function () {
     if (val > 1 && val < 100000) tuples.push({ kind: "powpow", a: A, b: B, p: P, val: val });
   }
   var t = pick(tuples);
+  function pfM(num, e) {
+    var map = {}, x = num;
+    for (var pr = 2; pr * pr <= x; pr++) {
+      if (x % pr === 0) { var cnt = 0; while (x % pr === 0) { x /= pr; cnt++; } map[pr] = (map[pr] || 0) + cnt * e; }
+    }
+    if (x > 1) map[x] = (map[x] || 0) + e;
+    return map;
+  }
+  function mergeM(m1, m2) { var o = {}; for (var k in m1) o[k] = m1[k]; for (var k2 in m2) o[k2] = (o[k2] || 0) + m2[k2]; return o; }
+  function sigM(map) { return Object.keys(map).sort(function (u, v) { return u - v; }).map(function (k) { return k + "^" + map[k]; }).join("*"); }
+  function pickExpr(cands, keyText, keySig) {
+    var ds = [], usedS = {}, usedT = {};
+    usedS[keySig] = 1; usedT[keyText] = 1;
+    for (var i = 0; i < cands.length && ds.length < 3; i++) {
+      var ct = "\\(" + cands[i].t + "\\)", cs = sigM(cands[i].map);
+      if (usedS[cs] || usedT[ct]) continue;
+      usedS[cs] = 1; usedT[ct] = 1;
+      ds.push({ t: ct, fb: cands[i].fb });
+    }
+    return ds;
+  }
+  function renderProd(a, b, eA, eB) {
+    var parts = [];
+    if (eA > 0) parts.push(a + "^{" + eA + "}");
+    if (eB > 0) parts.push(b + "^{" + eB + "}");
+    return parts.length ? parts.join("\\times ") : "1";
+  }
+  function prodMap(a, b, eA, eB) { return mergeM(pfM(a, eA), pfM(b, eB)); }
   if (t.kind === "prodquot") {
     var expr = "\\frac{(" + t.a + "\\times " + t.b + ")^{" + t.n + "}}{" + t.a + "^{" + t.p + "}\\times " + t.b + "^{" + t.q + "}}";
-    return numq("Calcule \\(" + expr + "\\).", t.val, 0,
-      "Commence par la puissance d'un produit, puis utilise la loi du quotient sur chaque base : \\[ \\begin{aligned} " + expr + " &= \\frac{" + t.a + "^{" + t.n + "}\\times " + t.b + "^{" + t.n + "}}{" + t.a + "^{" + t.p + "}\\times " + t.b + "^{" + t.q + "}} \\\\ &= " + t.a + "^{" + (t.n - t.p) + "}\\times " + t.b + "^{" + (t.n - t.q) + "} \\\\ &= " + fmtD(t.val) + " \\end{aligned} \\] Donc la valeur est <b>" + fmtD(t.val) + "</b>.",
+    var keyT = renderProd(t.a, t.b, t.n - t.p, t.n - t.q);
+    var cands = [
+      { t: renderProd(t.a, t.b, t.n + t.p, t.n + t.q), map: prodMap(t.a, t.b, t.n + t.p, t.n + t.q), fb: "Cela additionne les exposants lors de la division. La loi du quotient soustrait l'exposant de chaque diviseur." },
+      { t: renderProd(t.a, t.b, t.n - t.p, t.n), map: prodMap(t.a, t.b, t.n - t.p, t.n), fb: "Cela ne divise que la première base. La loi du quotient s'applique à chaque base au dénominateur." },
+      { t: renderProd(t.a, t.b, t.n, t.n), map: prodMap(t.a, t.b, t.n, t.n), fb: "Cela arrête après la puissance d'un produit. La division doit encore être appliquée à chaque base." },
+      { t: renderProd(t.a, t.b, t.n - t.p, t.n + t.q), map: prodMap(t.a, t.b, t.n - t.p, t.n + t.q), fb: "Cela additionne les exposants pour la deuxième base lors de la division. La loi du quotient soustrait pour chaque base." },
+      { t: renderProd(t.a, t.b, t.n - t.q, t.n - t.p), map: prodMap(t.a, t.b, t.n - t.q, t.n - t.p), fb: "Cela soustrait l'exposant de chaque base en utilisant le diviseur de l'autre base. Associe chaque base à son propre diviseur." }
+    ];
+    if (t.n % t.p === 0 && t.n % t.q === 0) cands.splice(1, 0, { t: renderProd(t.a, t.b, t.n / t.p, t.n / t.q), map: prodMap(t.a, t.b, t.n / t.p, t.n / t.q), fb: "Cela divise les exposants lors de la division de puissances. La loi du quotient soustrait les exposants." });
+    return mcq("Quelle expression est équivalente à \\(" + expr + "\\) ?",
+      { t: "\\(" + keyT + "\\)", fb: "Exact. La puissance d'un produit donne à chaque base l'exposant extérieur, et la loi du quotient soustrait l'exposant de chaque diviseur." },
+      pickExpr(cands, "\\(" + keyT + "\\)", sigM(prodMap(t.a, t.b, t.n - t.p, t.n - t.q))),
+      "Commence par la puissance d'un produit, puis utilise la loi du quotient sur chaque base : \\[ \\begin{aligned} " + expr + " &= \\frac{" + t.a + "^{" + t.n + "}\\times " + t.b + "^{" + t.n + "}}{" + t.a + "^{" + t.p + "}\\times " + t.b + "^{" + t.q + "}} \\\\ &= " + keyT + " \\end{aligned} \\] Donc l'expression équivalente est <b>\\(" + keyT + "\\)</b>. Pour vérifier, \\(" + keyT + " = " + fmtD(t.val) + "\\).",
       { mode: "topup-mixed-prodquot",shape:"topup-mixed-prodquot", a: t.a, b: t.b, n: t.n, p: t.p, q: t.q });
   }
   if (t.kind === "quotprod") {
     var expr2 = "\\frac{(" + t.big + "\\div " + t.b + ")^{" + t.n + "}\\times " + t.b + "^{" + t.n + "}}{" + t.big + "^{" + t.p + "}}";
-    return numq("Calcule \\(" + expr2 + "\\).", t.val, 0,
-      "Commence par la puissance d'un quotient, puis termine avec les lois du produit et du quotient : \\[ \\begin{aligned} " + expr2 + " &= \\frac{" + t.big + "^{" + t.n + "}}{" + t.big + "^{" + t.p + "}} \\\\ &= " + t.big + "^{" + (t.n - t.p) + "} \\\\ &= " + fmtD(t.val) + " \\end{aligned} \\] Donc la valeur est <b>" + fmtD(t.val) + "</b>.",
+    var keyT2 = t.big + "^{" + (t.n - t.p) + "}";
+    var cands2 = [
+      { t: t.big + "^{" + (t.n + t.p) + "}", map: pfM(t.big, t.n + t.p), fb: "Cela additionne les exposants lors de la division. La loi du quotient soustrait l'exposant du diviseur." },
+      { t: t.big + "^{" + t.n + "}", map: pfM(t.big, t.n), fb: "Cela arrête avant la division finale. La loi du quotient doit encore être appliquée." },
+      { t: t.big + "^{" + (t.n - t.p) + "}\\times " + t.b + "^{" + (t.n - 1) + "}", map: mergeM(pfM(t.big, t.n - t.p), pfM(t.b, t.n - 1)), fb: "Cela applique la puissance à l'intérieur des parenthèses au numérateur du quotient seulement. Une puissance d'un quotient s'applique au numérateur et au dénominateur." },
+      { t: t.big + "^{" + (t.n - t.p) + "}\\times " + t.b + "^{" + t.n + "}", map: mergeM(pfM(t.big, t.n - t.p), pfM(t.b, t.n)), fb: "Cela ignore la division à l'intérieur des parenthèses. Le quotient fait partie de la base de la première puissance." }
+    ];
+    if (t.n % t.p === 0) cands2.splice(2, 0, { t: t.big + "^{" + (t.n / t.p) + "}", map: pfM(t.big, t.n / t.p), fb: "Cela divise les exposants lors de la division de puissances. La loi du quotient soustrait les exposants." });
+    return mcq("Quelle expression est équivalente à \\(" + expr2 + "\\) ?",
+      { t: "\\(" + keyT2 + "\\)", fb: "Exact. Le quotient et le produit à l'intérieur des parenthèses se combinent pour donner la base elle-même, et la loi du quotient soustrait l'exposant final." },
+      pickExpr(cands2, "\\(" + keyT2 + "\\)", sigM(pfM(t.big, t.n - t.p))),
+      "Commence par la puissance d'un quotient, puis simplifie avec les lois du produit et du quotient : \\[ \\begin{aligned} " + expr2 + " &= \\frac{" + t.big + "^{" + t.n + "}}{" + t.big + "^{" + t.p + "}} \\\\ &= " + t.big + "^{" + (t.n - t.p) + "} \\end{aligned} \\] Donc l'expression équivalente est <b>\\(" + keyT2 + "\\)</b>. Pour vérifier, \\(" + keyT2 + " = " + fmtD(t.val) + "\\).",
       { mode: "topup-mixed-quotprod",shape:"topup-mixed-quotprod", big: t.big, b: t.b, n: t.n, p: t.p });
   }
   var expr3 = "\\frac{((" + t.a + "\\times " + t.b + ")^{2})^{2}}{(" + t.a + "\\times " + t.b + ")^{" + t.p + "}}";
-  return numq("Calcule \\(" + expr3 + "\\).", t.val, 0,
-    "Commence par la puissance d'une puissance sur la base produit, puis utilise la loi du quotient : \\[ \\begin{aligned} " + expr3 + " &= \\frac{(" + t.a + "\\times " + t.b + ")^{4}}{(" + t.a + "\\times " + t.b + ")^{" + t.p + "}} \\\\ &= (" + t.a + "\\times " + t.b + ")^{" + (4 - t.p) + "} \\\\ &= " + fmtD(t.val) + " \\end{aligned} \\] Donc la valeur est <b>" + fmtD(t.val) + "</b>.",
+  var keyT3 = "(" + t.a + "\\times " + t.b + ")^{" + (4 - t.p) + "}";
+  var cands3 = [
+    { t: "(" + t.a + "\\times " + t.b + ")^{" + (4 + t.p) + "}", map: pfM(t.a * t.b, 4 + t.p), fb: "Cela additionne les exposants lors de la division. La loi du quotient soustrait l'exposant du diviseur." },
+    { t: "(" + t.a + "\\times " + t.b + ")^{4}", map: pfM(t.a * t.b, 4), fb: "Cela arrête après la puissance d'une puissance. La division doit encore être appliquée." },
+    { t: t.a + "^{4}\\times " + t.b + "^{" + (4 - t.p) + "}", map: mergeM(pfM(t.a, 4), pfM(t.b, 4 - t.p)), fb: "Cela applique la division à un seul facteur de la base produit. La loi du quotient s'applique à toute la base produit." }
+  ];
+  if (t.p === 2) {
+    cands3.splice(1, 0, { t: "(" + t.a + "\\times " + t.b + ")^{" + (4 / t.p) + "}", map: pfM(t.a * t.b, 4 / t.p), fb: "Cela divise les exposants lors de la division de puissances. La loi du quotient soustrait les exposants." });
+    cands3.push({ t: t.a + "^{" + (4 - t.p) + "}", map: pfM(t.a, 4 - t.p), fb: "Cela applique la puissance d'une puissance extérieure au premier facteur à l'intérieur des parenthèses seulement. Une puissance d'une puissance s'applique à tout le produit entre parenthèses." });
+  }
+  return mcq("Quelle expression est équivalente à \\(" + expr3 + "\\) ?",
+    { t: "\\(" + keyT3 + "\\)", fb: "Exact. La puissance d'une puissance multiplie les exposants, et la loi du quotient soustrait l'exposant du diviseur." },
+    pickExpr(cands3, "\\(" + keyT3 + "\\)", sigM(pfM(t.a * t.b, 4 - t.p))),
+    "Commence par la puissance d'une puissance sur la base produit, puis utilise la loi du quotient : \\[ \\begin{aligned} " + expr3 + " &= \\frac{(" + t.a + "\\times " + t.b + ")^{4}}{(" + t.a + "\\times " + t.b + ")^{" + t.p + "}} \\\\ &= (" + t.a + "\\times " + t.b + ")^{" + (4 - t.p) + "} \\end{aligned} \\] Donc l'expression équivalente est <b>\\(" + keyT3 + "\\)</b>. Pour vérifier, \\(" + keyT3 + " = " + fmtD(t.val) + "\\).",
     { mode: "topup-mixed-powpow",shape:"topup-mixed-powpow", a: t.a, b: t.b, p: t.p });
 }, ["Divise l'expression en étapes : une loi à la fois, en commençant à l'intérieur des parenthèses.", "Applique d'abord la loi de la puissance d'un produit ou de la puissance d'un quotient, puis combine ce qui reste."]);
 
@@ -485,41 +602,54 @@ E("u3-laws-mixed-eval", 3, ["3.12"], 2, "gen", function () {
    instance): the question never asks the student to identify or
    explain the error, so the error framing can be ignored and the
    student simply applies the two exponent laws in sequence, a
-   taught procedure; with a calculator allowed, just barely 2. */
-E("u3-error-two-laws", 3, ["3.15"], 2, "gen", function () {
+   taught procedure; with a calculator allowed, just barely 2.
+   December 16, 2026 (Jason's ruling on the (5^4)^2 / 5^4 deal): the
+   error frame is stripped altogether. The stem is a direct
+   simplification, the wrong-path result stays on as a distractor
+   whose feedback names the misapplied law, and the level stays 2
+   per the November ruling. Retagged 3.15 to 3.12 the same day:
+   3.15 names identifying the error(s) in a given simplification,
+   which this entry no longer presents (and the student was never
+   asked to do); the work performed is 3.12, evaluating a given
+   expression by applying the exponent laws. */
+E("u3-error-two-laws", 3, ["3.12"], 2, "gen", function () {
   var fam = pick(["prod", "quot"]);
   var a = ri(2, 6), m = ri(2, 4), n = ri(2, 3), p = ri(2, 4);
   if (m === 2 && n === 2) n = 3;
   var err = ri(1, 2);
   var e1ok = m * n;
   var e1 = (err === 1) ? (m + n) : e1ok;
-  var ec, e2, opSym, errNote;
+  var ec, e2, opSym, wrongPathFb, solLead;
   if (fam === "prod") {
     ec = e1ok + p;
     e2 = (err === 1) ? (e1 + p) : (e1ok * p);
     opSym = "\\times ";
-    errNote = (err === 1)
-      ? "À l'étape 1, les exposants ont été additionnés, mais une puissance d'une puissance multiplie les exposants."
-      : "À l'étape 2, les exposants ont été multipliés, mais la loi du produit additionne les exposants.";
+    solLead = "Utilise d'abord la loi de la puissance d'une puissance, puis la loi du produit :";
+    wrongPathFb = (err === 1)
+      ? "Cela additionne les exposants dans la puissance d'une puissance. Une puissance d'une puissance multiplie ses exposants, ce qui donne \\(" + a + "^{" + e1ok + "}\\) à cette étape."
+      : "Cela multiplie les exposants lors de la multiplication de puissances. La loi du produit les additionne, ce qui donne \\(" + a + "^{" + ec + "}\\).";
   } else {
     if (p >= e1ok) p = e1ok - 1;
     if (err === 1 && p >= e1) p = Math.max(1, e1 - 1);
     ec = e1ok - p;
     e2 = (err === 1) ? (e1 - p) : (e1ok + p);
     opSym = "\\div ";
-    errNote = (err === 1)
-      ? "À l'étape 1, les exposants ont été additionnés, mais une puissance d'une puissance multiplie les exposants."
-      : "À l'étape 2, les exposants ont été additionnés, mais la loi du quotient soustrait les exposants.";
+    solLead = "Utilise d'abord la loi de la puissance d'une puissance, puis la loi du quotient :";
+    wrongPathFb = (err === 1)
+      ? "Cela additionne les exposants dans la puissance d'une puissance. Une puissance d'une puissance multiplie ses exposants, ce qui donne \\(" + a + "^{" + e1ok + "}\\) à cette étape."
+      : "Cela additionne les exposants lors de la division ; la loi du quotient les soustrait, ce qui donne \\(" + a + "^{" + ec + "}\\).";
   }
   var expr = "((" + a + "^{" + m + "})^{" + n + "}" + opSym + a + "^{" + p + "})";
-  var prompt = "Un élève simplifie \\(" + expr + "\\) en deux étapes. Le calcul contient une erreur.<br>Étape 1 : \\((" + a + "^{" + m + "})^{" + n + "} = " + a + "^{" + e1 + "}\\)<br>Étape 2 : \\(" + a + "^{" + e1 + "}" + opSym + a + "^{" + p + "} = " + a + "^{" + e2 + "}\\)<br>Quel est le résultat simplifié correct, comme une seule puissance ?";
+  var prompt = "Simplifie \\(" + expr + "\\). Écris le résultat comme une seule puissance.";
   var pool = [
-    { v: e2, fb: "C'est le résultat du calcul montré, qui contient l'erreur." },
-    { v: (fam === "prod") ? (e1ok - p) : (e1ok + p), fb: "Cela utilise la mauvaise loi à la deuxième étape. Vérifie si l'expression multiplie ou divise." },
+    { v: e2, fb: wrongPathFb },
+    { v: (fam === "prod") ? (e1ok - p) : (e1ok + p), fb: (fam === "prod")
+      ? "Cela soustrait les exposants à l'étape du produit. Multiplier des puissances de même base additionne les exposants."
+      : "Cela additionne les exposants lors de la division ; la loi du quotient les soustrait." },
     { v: m + n + p, fb: "Cela additionne tous les exposants. Une puissance d'une puissance multiplie ses exposants." },
     { v: ec + 1, fb: "C'est un de trop. Refais les deux étapes de lois avec soin." },
     { v: ec - 1, fb: "C'est un de moins. Refais les deux étapes de lois avec soin." },
-    { v: e1ok, fb: "Cela arrête après la première étape. La deuxième loi doit encore être appliquée." }
+    { v: e1ok, fb: "Cela arrête après la puissance d'une puissance. La deuxième loi doit encore être appliquée pour terminer." }
   ];
   var ds = [], seen = {}; seen[String(ec)] = 1;
   for (var i = 0; i < pool.length && ds.length < 3; i++) {
@@ -527,10 +657,10 @@ E("u3-error-two-laws", 3, ["3.15"], 2, "gen", function () {
   }
   var step2ok = a + "^{" + e1ok + "}" + opSym + a + "^{" + p + "} &= " + a + "^{" + ec + "}";
   return mcq(prompt,
-    { t: "\\(" + a + "^{" + ec + "}\\)", fb: "Exact. Tu as refait les deux étapes de lois et corrigé la loi mal appliquée." }, ds,
-    errNote + " Le calcul correct est \\[ \\begin{aligned} ((" + a + "^{" + m + "})^{" + n + "}) &= " + a + "^{" + e1ok + "} \\\\ " + step2ok + " \\end{aligned} \\] Donc le résultat simplifié correct est <b>\\(" + a + "^{" + ec + "}\\)</b>.",
+    { t: "\\(" + a + "^{" + ec + "}\\)", fb: "Exact. La puissance d'une puissance multiplie ses exposants, et " + (fam === "prod" ? "la loi du produit additionne" : "la loi du quotient soustrait") + " le dernier exposant." }, ds,
+    solLead + " \\[ \\begin{aligned} ((" + a + "^{" + m + "})^{" + n + "} &= " + a + "^{" + e1ok + "} \\\\ " + step2ok + " \\end{aligned} \\] Donc le résultat simplifié est <b>\\(" + a + "^{" + ec + "}\\)</b>.",
     { mode: "topup-error-" + fam + "-" + err,shape:({"topup-error-prod-1":"product law","topup-error-prod-2":"product law","topup-error-quot-1":"quotient law","topup-error-quot-2":"quotient law"})[("topup-error-" + fam + "-" + err)], a: a, m: m, n: n, p: p });
-}, ["Refais la simplification toi-même, une loi à la fois, avant de regarder les choix.", "Commence par la puissance d'une puissance, puis applique la deuxième loi à ton propre résultat."]);
+}, ["Applique une loi à la fois : la puissance d'une puissance d'abord, puis la loi du produit ou du quotient.", "Commence par la puissance d'une puissance, puis applique la deuxième loi à ton résultat."]);
 
 
 /* Level 2 lane build, December 3, 2026 (Unit 3 deepening): one new
@@ -538,20 +668,25 @@ E("u3-error-two-laws", 3, ["3.15"], 2, "gen", function () {
    (3.4, 3.6, 3.7, 3.9, 3.10, 3.11). Each entry works the code's
    taught treatment in two steps, at Level 2. */
 // LEVELBASIS: u3-cube-volume-face=read one power model two ways (the cube power for the volume, the square power for one face) and evaluate both readings (3.4)
+// December 16, 2026 (French mirror of the English fix): the options now give the two answers as
+// powers of the edge (cube for the volume, square for the face), and the values move into the
+// solution as the check.
 E("u3-cube-volume-face", 3, ["3.4"], 2, "gen", function () {
   var b = ri(2, 4);
   var vol = b * b * b, face = b * b;
   var volFirst = Math.random() < 0.5;
+  var volPow = "\\(" + b + "^{3}\\)", facePow = "\\(" + b + "^{2}\\)";
+  var swapVolPow = "\\(3^{" + b + "}\\)", swapFacePow = "\\(2^{" + b + "}\\)";
   function pair(v, f) { return volFirst ? v + " unités cubes et " + f + " unités carrées" : f + " unités carrées et " + v + " unités cubes"; }
   var prompt = "Le modèle montre un cube d'arête " + b + " unités. " + (volFirst ? "Quel est le volume du cube, et quelle est l'aire d'une face ?" : "Quelle est l'aire d'une face du cube, et quel est le volume du cube ?");
   var q = mcq(prompt,
-    { t: pair(vol, face), fb: "Exact. L'arête est la base : trois dimensions donnent le volume et deux donnent l'aire d'une face." },
+    { t: pair(volPow, facePow), fb: "Exact. L'arête est la base : trois dimensions donnent le volume comme la puissance cube, et deux donnent l'aire d'une face comme la puissance carrée." },
     [
-      { t: pair(face, vol), fb: "Cela échange les deux valeurs. Le volume utilise l'arête trois fois, et l'aire d'une face l'utilise deux fois." },
-      { t: pair(3 * b, face), fb: "Cela additionne l'arête trois fois pour le volume. Le volume multiplie l'arête par elle-même trois fois." },
-      { t: pair(vol, b * (b - 1)), fb: "Cela calcule mal l'aire d'une face. Une face est une région carrée, donc multiplie l'arête par elle-même." }
+      { t: pair(facePow, volPow), fb: "Cela échange les deux puissances. Le volume utilise l'arête trois fois, donc son exposant est 3 ; l'aire d'une face l'utilise deux fois, donc son exposant est 2." },
+      { t: pair(swapVolPow, swapFacePow), fb: "Cela intervertit la base et l'exposant. L'arête est la base ; le nombre de dimensions est l'exposant." },
+      { t: pair(volPow, volPow), fb: "Cela utilise la puissance cube pour les deux. Une face est un carré plat, donc sa puissance a l'exposant 2, pas 3." }
     ],
-    "Lis la base à partir de l'arête et l'exposant à partir des dimensions : \\[ \\begin{aligned} \\text{volume} &= " + b + "\\times " + b + "\\times " + b + " = " + vol + " \\\\ \\text{aire d'une face} &= " + b + "\\times " + b + " = " + face + " \\end{aligned} \\] Le volume est la puissance cube \\(" + b + "^{3}\\) et l'aire d'une face est la puissance carrée \\(" + b + "^{2}\\). Donc les deux valeurs sont <b>" + pair(vol, face) + "</b>.",
+    "Lis la base à partir de l'arête et l'exposant à partir des dimensions, et vérifie en développant : \\[ \\begin{aligned} \\text{volume} &= " + b + "\\times " + b + "\\times " + b + " = " + vol + " \\\\ \\text{aire d'une face} &= " + b + "\\times " + b + " = " + face + " \\end{aligned} \\] Le volume est la puissance cube \\(" + b + "^{3}\\) et l'aire d'une face est la puissance carrée \\(" + b + "^{2}\\). Donc les deux réponses sont <b>" + pair(volPow, facePow) + "</b>.",
     { mode: "cube-volume-face", b: b, volFirst: volFirst });
   return u3tFig(q, u3tCube(b, "unités"));
 }, ["Lis d'abord l'arête du cube. Cette arête est la base des deux puissances.", "Compte les dimensions : trois pour le volume du cube, deux pour l'aire d'une face."]);
@@ -600,41 +735,80 @@ E("u3-repeated-to-value", 3, ["3.7"], 2, "gen", function () {
     { mode: "repeated-to-value-" + (neg ? "neg" : "pos"), b: b, c: c });
 }, ["Compte d'abord les facteurs. Ce nombre devient l'exposant.", "Écris le facteur répété comme base, puis multiplie les facteurs pour obtenir la valeur."]);
 
-// LEVELBASIS: u3-pattern-then-sum=continue the division pattern to show a0 = 1, then combine with the square value from the pattern (3.9)
-E("u3-pattern-then-sum", 3, ["3.9"], 2, "gen", function () {
-  var neg = Math.random() < 0.5;
-  var a = neg ? ri(2, 6) : ri(2, 9);
-  var base = neg ? -a : a;
-  var baseTxt = neg ? "(-" + a + ")" : "" + a;
-  var v3 = Math.pow(base, 3), v2 = Math.pow(base, 2), v1 = base;
-  var key = 1 + v2;
+// December 16, 2026 (French mirror of the English fix under Jason's pattern-preamble ruling): the
+// pattern preamble is removed. The preamble walked the student through the values of descending
+// powers, so the division pattern did the reasoning the question then asked for; the stem now asks
+// directly, and the level drops 2 to 1.
+// LEVELBASIS: u3-pattern-then-sum=recall that a nonzero base to the power 0 is 1, evaluate the square, and add the two values (3.9)
+E("u3-pattern-then-sum", 3, ["3.9"], 1, "gen", function () {
+  var a = pick([2, 3, 4, 5, 6, 7, 8, 9, 10, -2, -3, -4, -5]);
+  var neg = a < 0;
+  var baseTxt = neg ? "(" + a + ")" : "" + a;
+  var v2 = a * a, key = 1 + v2;
   var ds = u3Pick3(key, [
-    { v: v2, fb: "Cela oublie la puissance d'exposant zéro. La régularité donne \\(" + baseTxt + "^{0}=1\\), et elle compte quand même." },
-    { v: v2 + a, fb: "Cela utilise la base pour la puissance d'exposant zéro. Continue la régularité : la puissance d'exposant 1 divisée par la base donne 1." },
-    { v: v2 - 1, fb: "Cela soustrait la valeur de la puissance d'exposant zéro. La régularité donne 1, et la question additionne les deux valeurs." },
-    { v: 2 * v2, fb: "Cela utilise la valeur au carré pour les deux puissances. La puissance d'exposant zéro vaut 1, pas la valeur au carré." }
+    { v: v2, fb: "Cela omet la puissance zéro. \\(" + baseTxt + "^{0}\\) vaut 1, et elle compte quand même." },
+    { v: v2 + a, fb: "Cela donne à la puissance zéro la mauvaise valeur. Pour toute base non nulle, la puissance 0 vaut 1." },
+    { v: v2 - 1, fb: "Cela soustrait la valeur de la puissance zéro. La puissance zéro vaut 1, et la question additionne les deux valeurs." },
+    { v: 2 * v2, fb: "Cela utilise la valeur du carré pour les deux puissances. La puissance zéro vaut 1, pas la valeur du carré." }
   ]);
-  return mcq("Une régularité montre \\(" + baseTxt + "^{3}=" + fmtD(v3) + "\\), \\(" + baseTxt + "^{2}=" + fmtD(v2) + "\\) et \\(" + baseTxt + "^{1}=" + fmtD(v1) + "\\). Chaque étape vers le bas divise par \\(" + baseTxt + "\\). Quelle est la valeur de \\(" + baseTxt + "^{0}+" + baseTxt + "^{2}\\) ?",
-    { t: fmtD(key), fb: "Exact. La régularité donne la puissance d'exposant zéro comme 1, et l'addition de la valeur au carré donne le total." }, ds,
-    "Continue la régularité une étape de plus : \\[ \\begin{aligned} " + baseTxt + "^{1}\\div " + baseTxt + " &= " + fmtD(v1) + "\\div " + baseTxt + " \\\\ &= 1 \\end{aligned} \\] Donc \\(" + baseTxt + "^{0}=1\\). Additionne la valeur au carré de la régularité : \\[ \\begin{aligned} " + baseTxt + "^{0}+" + baseTxt + "^{2} &= 1+" + fmtD(v2) + " \\\\ &= " + fmtD(key) + " \\end{aligned} \\] Donc la somme est <b>" + fmtD(key) + "</b>.",
+  return mcq("Que vaut \\(" + baseTxt + "^{0}+" + baseTxt + "^{2}\\) ?",
+    { t: fmtD(key), fb: "Exact. Une base non nulle à la puissance 0 vaut 1, et l'addition de la valeur du carré donne le total." }, ds,
+    "Évalue chaque puissance directement. Toute base non nulle à la puissance 0 vaut 1 : \\[ \\begin{aligned} " + baseTxt + "^{0} &= 1 \\\\ " + baseTxt + "^{2} &= " + fmtD(v2) + " \\\\ " + baseTxt + "^{0}+" + baseTxt + "^{2} &= 1+" + fmtD(v2) + " \\\\ &= " + fmtD(key) + " \\end{aligned} \\] Donc la somme est <b>" + fmtD(key) + "</b>.",
     { mode: "pattern-then-sum-" + (neg ? "neg" : "pos"), a: a });
-}, ["Continue la régularité une étape après la puissance d'exposant 1 pour trouver la puissance d'exposant zéro.", "Trouve d'abord la puissance d'exposant zéro, puis additionne la valeur au carré montrée dans la régularité."]);
+}, ["Toute base non nulle à la puissance 0 vaut 1.", "Trouve d'abord la valeur de chaque puissance, puis additionne les deux valeurs."]);
 
-// LEVELBASIS: u3-evaluate-two-bases=evaluate two powers with different bases, then multiply their values (3.10)
+// LEVELBASIS: u3-evaluate-two-bases=expand two powers with different bases as repeated multiplication and multiply the two expansions (3.10)
+/* December 16, 2026 (French mirror of the English conversion under Jason's ruling): converted
+   from numq to mcq. The key is the repeated-multiplication expansion (the form chosen for this
+   entry, used on every deal), never the evaluated value and never the combined single-power
+   shortcut, which is equivalent on every deal and so is also barred from the distractors.
+   Equivalence is judged symbolically, by factor structure and sign. The entry keeps its CR marks
+   through a class a bimodal twin registered the same day (see the header lists): the stripped
+   form asks for the expansion in writing. */
 E("u3-evaluate-two-bases", 3, ["3.10"], 2, "gen", function () {
-  var tuples = [];
-  for (var a = 2; a <= 6; a++) for (var m = 2; m <= 3; m++) for (var b = 2; b <= 6; b++) for (var n = 2; n <= 3; n++) {
-    if (a === b) continue;
-    if (Math.pow(a, m) * Math.pow(b, n) <= 20000) { tuples.push([a, m, b, n, 1]); tuples.push([a, m, b, n, -1]); }
+  function reps(base, n) {
+    var out = [];
+    for (var i = 0; i < n; i++) out.push(base < 0 ? "(" + base + ")" : "" + base);
+    return out.join("\\times ");
   }
-  var t = pick(tuples), a2 = t[0], mm = t[1], b2 = t[2], nn = t[3], sgn = t[4];
-  var A = sgn * a2, v1 = Math.pow(A, mm), v2 = Math.pow(b2, nn), val = v1 * v2;
-  var aTxt = sgn < 0 ? "(-" + a2 + ")" : "" + a2;
-  function expOf(f, c) { var parts = []; for (var i = 0; i < c; i++) parts.push(f); return parts.join("\\times "); }
-  return numq("Calcule \\(" + aTxt + "^{" + mm + "}\\times " + b2 + "^{" + nn + "}\\).", val, 0,
-    "Les bases sont différentes, donc aucune loi des exposants ne les combine. Calcule chaque puissance séparément d'abord : \\[ \\begin{aligned} " + aTxt + "^{" + mm + "} &= " + expOf(aTxt, mm) + " = " + fmtD(v1) + " \\\\ " + b2 + "^{" + nn + "} &= " + expOf("" + b2, nn) + " = " + fmtD(v2) + " \\\\ " + fmtD(v1) + "\\times " + fmtD(v2) + " &= " + fmtD(val) + " \\end{aligned} \\] Donc la valeur est <b>" + fmtD(val) + "</b>.",
-    { mode: "evaluate-two-bases", a: A, m: mm, b: b2, n: nn });
-}, ["Les bases sont différentes, donc calcule chaque puissance séparément.", "Développe la première puissance, puis la deuxième, puis multiplie les deux valeurs."]);
+  function powVal(base, n) { var v = 1; for (var i = 0; i < n; i++) v *= base; return v; }
+  var kind = pick(["pos", "negf"]);
+  var b1, e1, b2, e2;
+  if (kind === "pos") {
+    var pr = pick([[2, 3], [3, 2], [2, 4], [4, 2], [3, 3], [5, 2], [2, 5]]);
+    b1 = pr[0]; e1 = pr[1]; b2 = pr[0] + ri(1, 3); e2 = pr[1];
+    if (b2 === b1) b2 = b1 + 1;
+  } else {
+    b1 = -ri(2, 4); e1 = pick([2, 3]); b2 = ri(2, 4); e2 = e1;
+  }
+  var expr = (b1 < 0 ? "(" + b1 + ")" : "" + b1) + "^{" + e1 + "}\\times " + b2 + "^{" + e2 + "}";
+  var keyForm = reps(b1, e1) + "\\times " + reps(b2, e2);
+  var swappedForm = reps(b2, e2) + "\\times " + reps(b1, e1);
+  var combinedForm = reps(b1 * b2, e1);
+  function shortRep(base, n, keep) {
+    var out = [];
+    for (var i = 0; i < keep; i++) out.push(base < 0 ? "(" + base + ")" : "" + base);
+    if (n > keep) out.push(base < 0 ? "(" + base + ")^{" + (n - keep) + "}" : "" + base + "^{" + (n - keep) + "}");
+    return out.join("\\times ");
+  }
+  var cands = [
+    { f: swappedForm, fb: "Cela intervertit les deux bases. Chaque base garde son propre nombre de facteurs." },
+    { f: reps(b1, e1) + "\\times " + reps(b2, e2 + 1), fb: "Cela compte un facteur " + b2 + " de trop. \\(" + b2 + "^{" + e2 + "}\\) a exactement " + e2 + " facteurs." },
+    { f: reps(b1, e1 + 1) + "\\times " + reps(b2, e2), fb: "Cela compte un facteur " + (b1 < 0 ? "(" + b1 + ")" : b1) + " de trop. La première puissance a exactement " + e1 + " facteurs." },
+    { f: shortRep(b1, e1, e1 - 1) + "\\times " + reps(b2, e2), fb: "Cela laisse le dernier facteur de la première puissance sous forme de puissance. Le développement complet écrit chaque facteur." },
+    { f: reps(b1, e1) + "\\times " + shortRep(b2, e2, e2 - 1), fb: "Cela laisse le dernier facteur de la deuxième puissance sous forme de puissance. Le développement complet écrit chaque facteur." },
+    { f: reps(Math.abs(b1), e1) + "\\times " + reps(b2, e2), fb: "Cela enlève le signe négatif de la première base. La base négative reste dans chaque facteur." },
+    { f: combinedForm, fb: "Cela combine les deux puissances en une seule avant de développer. Les deux bases sont différentes, donc chaque puissance se développe séparément." }
+  ];
+  var ds = [], seenF = {};
+  seenF[keyForm] = 1;
+  for (var i = 0; i < cands.length && ds.length < 3; i++) {
+    if (!seenF[cands[i].f]) { seenF[cands[i].f] = 1; ds.push({ t: "\\(" + cands[i].f + "\\)", fb: cands[i].fb }); }
+  }
+  var v1 = powVal(b1, e1), v2 = powVal(b2, e2), val = v1 * v2;
+  var sol = "Développe chaque puissance comme une multiplication répétée, puis multiplie les deux développements : \\[ \\begin{aligned} " + expr + " &= (" + reps(b1, e1) + ")\\times (" + reps(b2, e2) + ") \\\\ &= " + fmtD(v1) + "\\times " + fmtD(v2) + " \\\\ &= " + fmtD(val) + " \\end{aligned} \\] Donc l'expression équivalente est <b>\\(" + keyForm + "\\)</b>.";
+  return mcq("Quelle expression est équivalente à \\(" + expr + "\\) ?", { t: "\\(" + keyForm + "\\)", fb: "Exact. Chaque puissance se développe en ses propres facteurs répétés." }, ds, sol, { mode: "eval-two-bases-" + kind, shape: "eval-two-bases-" + kind });
+}, ["Un exposant indique combien de fois la base apparaît comme facteur.", "Développe chaque puissance séparément, puis joins les deux développements par une multiplication."]);
 
 // LEVELBASIS: u3-test-the-claim=explain an exponent law from the count of factors in its repeated multiplication expansion (3.11)
 E("u3-test-the-claim", 3, ["3.11"], 2, "gen", function () {

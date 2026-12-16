@@ -399,24 +399,29 @@ E("u4-area-monomial", 4, ["8.12"], 1, "gen", function(){
 }, ["L'aire d'un rectangle est la longueur fois la largeur ; un côté manquant est l'aire divisée par le côté connu.", "Multiplie ou divise d'abord le premier terme, puis fais la même chose à chaque terme restant."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. The equivalence variant is 8.10's named performance; the error variants never ask for the error to be identified, only for the correct simplification, so as delivered each is one taught simplification (error-framing principle).
-// LEVELBASIS: u4-error-var=recognize an equivalent expression, or carry out the correct simplification (8.13, 8.10)
-E("u4-error-var", 4, ["8.13","8.10"], 2, "var", varset([
+// LEVELBASIS: u4-error-var=recognize an equivalent expression, or carry out the correct simplification (8.10)
+// December 16, 2026 (Jason's error-frame ruling, flaw sweep): the student-answer frames in the
+// first two variants are stripped to direct simplify instructions; the wrong answers stay on as
+// distractors whose feedback names the error. Retagged 8.13 off the same day: 8.13 names
+// identifying the error(s) in a given simplification, which these variants never asked for;
+// u4-error-step carries 8.13 genuinely.
+E("u4-error-var", 4, ["8.10"], 2, "var", varset([
   function(){
     var corr=u4m(0,3,7);
     var sol="Soustraire change le signe de \\(-4\\) en \\(+4\\): \\[ \\begin{aligned} (5x+3)-(2x-4) &= 5x+3-2x+4 \\\\ &= 3x+7 \\end{aligned} \\] L'expression correcte est donc <b>"+corr+"</b>.";
-    return mcq("Un élève a simplifié \\((5x+3)-(2x-4)\\) et a obtenu \\(3x-1\\). Quelle est l'expression simplifiée correcte ?",{t:corr,fb:"Exact : le signe du dernier terme s'inverse quand on enlève les parenthèses."},[{t:u4m(0,3,-1),fb:"C'est la réponse de l'élève ; le dernier signe n'a pas été changé."},{t:u4m(0,7,7),fb:"Cela additionne les termes en x au lieu de les soustraire."},{t:u4m(0,3,1),fb:"La constante a été combinée avec le mauvais changement de signe."}],sol,{mode:"var-sub-sign"});
+    return mcq("Simplifie \\((5x+3)-(2x-4)\\).",{t:corr,fb:"Exact : le signe du dernier terme s'inverse quand on enlève les parenthèses."},[{t:u4m(0,3,-1),fb:"Cela laisse le dernier signe inchangé. Enlever les parenthèses change le signe de \\(-4\\) en \\(+4\\)."},{t:u4m(0,7,7),fb:"Cela additionne les termes en x au lieu de les soustraire."},{t:u4m(0,3,1),fb:"La constante a été combinée avec le mauvais changement de signe."}],sol,{mode:"var-sub-sign"});
   },
   function(){
     var corr="\\(4x^{2}+3x\\)";
     var sol="Les termes \\(4x^{2}\\) et \\(3x\\) sont des termes non semblables, donc ils ne peuvent pas se combiner. L'expression est déjà simplifiée : <b>"+corr+"</b>.";
-    return mcq("Un élève a simplifié \\(4x^{2}+3x\\) et a obtenu \\(7x^{2}\\). Quelle est l'expression simplifiée correcte ?",{t:corr,fb:"Exact : les termes en x carré et les termes en x sont non semblables et restent séparés."},[{t:"\\(7x^{2}\\)",fb:"C'est la réponse de l'élève ; elle combine des termes non semblables."},{t:"\\(7x\\)",fb:"Cela combine des termes non semblables en un seul terme en x."},{t:"\\(12x^{2}\\)",fb:"Cela multiplie les coefficients ; rien ici n'est multiplié."}],sol,{mode:"var-unlike"});
+    return mcq("Simplifie \\(4x^{2}+3x\\).",{t:corr,fb:"Exact : les termes en x carré et les termes en x sont non semblables et restent séparés."},[{t:"\\(7x^{2}\\)",fb:"Cela combine des termes non semblables. \\(4x^{2}\\) et \\(3x\\) sont des termes non semblables et restent séparés."},{t:"\\(7x\\)",fb:"Cela combine des termes non semblables en un seul terme en x."},{t:"\\(12x^{2}\\)",fb:"Cela multiplie les coefficients ; rien ici n'est multiplié."}],sol,{mode:"var-unlike"});
   },
   function(){
     var corr="\\(2(3x-2)\\)";
     var sol="En développant, \\(2(3x-2)=6x-4\\), ce qui correspond à l'expression donnée. Une expression équivalente est donc <b>"+corr+"</b>.";
     return mcq("Quelle expression est équivalente à \\(6x-4\\)?",{t:corr,fb:"Exact : elle se développe en exactement 6x moins 4."},[{t:"\\(3(2x-4)\\)",fb:"Elle se développe en 6x moins 12, donc la constante est différente."},{t:"\\(2(3x+2)\\)",fb:"Elle se développe en 6x plus 4, donc le signe est différent."},{t:"\\(6(x-4)\\)",fb:"Elle se développe en 6x moins 24, donc la constante est différente."}],sol,{mode:"var-equiv"});
   }
-]), ["Compare le résultat de l'élève avec ta propre simplification soigneuse, étape par étape.", "Refais d'abord la première étape toi-même, en surveillant les signes et les termes semblables, puis compare."]);
+]), ["Fais la simplification étape par étape, en surveillant les signes et les termes semblables.", "Vérifie si les termes sont semblables avant de les combiner."]);
 
 /* TRANSLATOR NOTES
  * Entries translated: 8 (u1-ooo-brackets-mc, u1-ooo-calc-display, u1-ooo-error-value,

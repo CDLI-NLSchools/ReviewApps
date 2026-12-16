@@ -106,14 +106,17 @@ E("u1-ooo-calc-display", 1, ["6.3"], 1, "gen", function () {
     solution, { mode: "ooo-calc-display", a: P.a, b: P.b, c: P.c, d: P.d, e: P.e, f: P.f, places: P.places });
 }, ["A calculator follows the order of operations when the whole expression is keyed in as one entry.", "Work out the bracketed sum first, and keep full precision until the final rounding."]);
 
-// T3. L2, 6.4: worked solution with one error, ask for the correct final value, MC.
+// T3. L2, 6.4: evaluate an expression by the order of operations, MC.
+// December 16, 2026 (Jason's error-frame ruling, flaw sweep): the shown student work is stripped;
+// the stem is now a direct evaluation, the wrong-path value stays on as a distractor whose
+// feedback names the misapplied step, and the level stays 2 per the November ruling.
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Error-framing principle (November 26, 2026): the flawed work is shown, but the student is asked only for the correct value, never to identify the error; as delivered the item is the taught order of operations routine under 6.4.
-// LEVELBASIS: u1-ooo-error-value=evaluate the expression by the taught order of operations; the shown error is not the question (6.4)
+// LEVELBASIS: u1-ooo-error-value=evaluate the expression by the taught order of operations (6.4)
 E("u1-ooo-error-value", 1, ["6.4"], 2, "gen", function () {
   var scen = ri(0, 3);
   var R = null;
   for (var tries = 0; tries < 500 && !R; tries++) {
-    var exprM, worked, solSteps, correctVal, wrongVal, e1Val, e2Val, e1fb, e2fb, errText, tag;
+    var exprM, solSteps, correctVal, wrongVal, e1Val, e2Val, e1fb, e2fb, errFb, tag;
     if (scen === 0) {
       var a0 = ri(2, 15), b0 = ri(2, 12), c0 = ri(3, 9), d0 = ri(1, 12);
       var S0 = a0 + b0;
@@ -122,9 +125,8 @@ E("u1-ooo-error-value", 1, ["6.4"], 2, "gen", function () {
       e1Val = a0 + b0 * (c0 - d0);
       e2Val = a0 + b0 * c0 + d0;
       exprM = a0 + " + " + b0 + " \\times " + c0 + " - " + d0;
-      worked = exprM + " &= " + S0 + " \\times " + c0 + " - " + d0 + " \\\\ &= " + (S0 * c0) + " - " + d0 + " \\\\ &= " + wrongVal;
       solSteps = exprM + " &= " + a0 + " + " + (b0 * c0) + " - " + d0 + " \\\\ &= " + correctVal;
-      errText = "The student added before multiplying in the first step, but multiplication is done before addition.";
+      errFb = "That value comes from adding before multiplying. Multiplication is done before addition.";
       e1fb = "This groups the subtraction with the multiplication, which changes the order of operations.";
       e2fb = "This adds the last number instead of subtracting it.";
       tag = "errval-add-first";
@@ -137,9 +139,8 @@ E("u1-ooo-error-value", 1, ["6.4"], 2, "gen", function () {
       e1Val = a1 * b1 + c1 / d1;
       e2Val = a1 * S1 * d1;
       exprM = a1 + " \\times (" + b1 + " + " + c1 + ") \\div " + d1;
-      worked = exprM + " &= (" + (a1 * b1) + " + " + c1 + ") \\div " + d1 + " \\\\ &= " + fmt(wrongVal);
       solSteps = exprM + " &= " + a1 + " \\times " + S1 + " \\div " + d1 + " \\\\ &= " + correctVal;
-      errText = "The student multiplied before evaluating the brackets, but brackets are done first.";
+      errFb = "That value comes from multiplying before evaluating the brackets. Brackets are done first.";
       e1fb = "This drops the brackets entirely, so only " + c1 + " is divided by " + d1 + ".";
       e2fb = "This multiplies by " + d1 + " at the end instead of dividing by it.";
       tag = "errval-mult-first";
@@ -153,9 +154,8 @@ E("u1-ooo-error-value", 1, ["6.4"], 2, "gen", function () {
       e1Val = a2 - b2 / dv - d2 * e2;
       e2Val = ((a2 - b2) / dv + d2) * e2;
       exprM = a2 + " - " + b2 + " \\div " + dv + " + " + d2 + " \\times " + e2;
-      worked = exprM + " &= (" + (a2 - b2) + ") \\div " + dv + " + " + d2 + " \\times " + e2 + " \\\\ &= " + ((a2 - b2) / dv) + " + " + (d2 * e2) + " \\\\ &= " + wrongVal;
       solSteps = exprM + " &= " + a2 + " - " + (b2 / dv) + " + " + (d2 * e2) + " \\\\ &= " + correctVal;
-      errText = "The student subtracted before dividing, but division is done before subtraction.";
+      errFb = "That value comes from subtracting before dividing. Division is done before subtraction.";
       e1fb = "This subtracts the product as well, but the expression adds it.";
       e2fb = "This works strictly from left to right, multiplying at the end instead of multiplying before adding.";
       tag = "errval-sub-first";
@@ -168,38 +168,36 @@ E("u1-ooo-error-value", 1, ["6.4"], 2, "gen", function () {
       e1Val = a3 - S3 * d3;
       e2Val = (a3 - S3) + d3;
       exprM = "(" + fmt(a3) + " - (" + b3 + " + " + c3 + ")) \\times " + d3;
-      worked = exprM + " &= (" + fmt(a3 - b3) + " + " + c3 + ") \\times " + d3 + " \\\\ &= " + fmt(a3 - b3 + c3) + " \\times " + d3 + " \\\\ &= " + fmt(wrongVal);
       solSteps = exprM + " &= (" + fmt(a3) + " - " + S3 + ") \\times " + d3 + " \\\\ &= " + fmt(a3 - S3) + " \\times " + d3 + " \\\\ &= " + fmt(correctVal);
-      errText = "The student started the outer bracket before finishing the inner brackets, but the innermost brackets are done first.";
+      errFb = "That value comes from starting the outer bracket before finishing the inner brackets. The innermost brackets are done first.";
       e1fb = "This drops the outer brackets and multiplies the inner sum before subtracting.";
       e2fb = "This adds the last number instead of multiplying by it.";
       tag = "errval-outer-first";
     }
     var keys = [correctVal, wrongVal, e1Val, e2Val].map(function (x) { return fmt(u1round(x, 2)); });
     if (new Set(keys).size < 4) continue;
-    R = { exprM: exprM, worked: worked, solSteps: solSteps, correctVal: correctVal, wrongVal: wrongVal, e1Val: e1Val, e2Val: e2Val, e1fb: e1fb, e2fb: e2fb, errText: errText, tag: tag };
+    R = { exprM: exprM, solSteps: solSteps, correctVal: correctVal, wrongVal: wrongVal, e1Val: e1Val, e2Val: e2Val, e1fb: e1fb, e2fb: e2fb, errFb: errFb, tag: tag };
   }
   if (!R) {
     R = {
       exprM: "4 + 3 \\times 5 - 2",
-      worked: "4 + 3 \\times 5 - 2 &= 7 \\times 5 - 2 \\\\ &= 35 - 2 \\\\ &= 33",
       solSteps: "4 + 3 \\times 5 - 2 &= 4 + 15 - 2 \\\\ &= 17",
       correctVal: 17, wrongVal: 33, e1Val: 13, e2Val: 21,
       e1fb: "This groups the subtraction with the multiplication, which changes the order of operations.",
       e2fb: "This adds the last number instead of subtracting it.",
-      errText: "The student added before multiplying in the first step, but multiplication is done before addition.",
+      errFb: "That value comes from adding before multiplying. Multiplication is done before addition.",
       tag: "errval-add-first"
     };
   }
-  var prompt = "A student's work for an expression is shown below. \\[ \\begin{aligned} " + R.worked + " \\end{aligned} \\] What is the correct value of the expression?";
-  var solution = R.errText + " Done correctly: \\[ \\begin{aligned} " + R.solSteps + " \\end{aligned} \\] So the correct value is <b>" + fmt(R.correctVal) + "</b>.";
+  var prompt = "Evaluate \\(" + R.exprM + "\\).";
+  var solution = "Apply the order of operations: \\[ \\begin{aligned} " + R.solSteps + " \\end{aligned} \\] So the value is <b>" + fmt(R.correctVal) + "</b>.";
   return mcq(prompt,
-    { t: fmt(R.correctVal), fb: "Correct. Redone in the proper order, the expression gives this value." },
+    { t: fmt(R.correctVal), fb: "Correct. In the proper order, the expression gives this value." },
     [
-      { t: fmt(u1round(R.wrongVal, 2)), fb: "That is the value in the student's work, which contains the order of operations error." },
+      { t: fmt(u1round(R.wrongVal, 2)), fb: R.errFb },
       { t: fmt(u1round(R.e1Val, 2)), fb: R.e1fb },
       { t: fmt(u1round(R.e2Val, 2)), fb: R.e2fb }
     ],
     solution, { mode: R.tag, scen: scen });
-}, ["Compare the student's steps with the order of operations to spot where the order went wrong.", "Redo the expression yourself: brackets first, then multiplication and division, then addition and subtraction."]);
+}, ["Brackets first, then multiplication and division, then addition and subtraction.", "Do one operation at a time, in the order of operations, and write each new line."]);
 

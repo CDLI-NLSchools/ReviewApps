@@ -2205,24 +2205,29 @@ E("u4-area-monomial", 4, ["8.12"], 1, "gen", function(){
 }, ["Area of a rectangle is length times width; a missing side is the area divided by the known side.", "First multiply or divide the first term, then do the same to every remaining term."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. The equivalence variant is 8.10's named performance; the two error variants ask only for the correct simplified expression, never for the error to be identified (error-framing principle, November 26, 2026), so as delivered each variant is one taught simplification.
-// LEVELBASIS: u4-error-var=recognize an equivalent expression, or carry out the correct simplification (8.13, 8.10)
-E("u4-error-var", 4, ["8.13","8.10"], 2, "var", varset([
+// LEVELBASIS: u4-error-var=recognize an equivalent expression, or carry out the correct simplification (8.10)
+// December 16, 2026 (Jason's error-frame ruling, flaw sweep): the student-answer frames in the
+// first two variants are stripped to direct simplify instructions; the wrong answers stay on as
+// distractors whose feedback names the error. Retagged 8.13 off the same day: 8.13 names
+// identifying the error(s) in a given simplification, which these variants never asked for;
+// u4-error-step carries 8.13 genuinely.
+E("u4-error-var", 4, ["8.10"], 2, "var", varset([
   function(){
     var corr=u4m(0,3,7);
     var sol="Subtracting changes the sign of \\(-4\\) to \\(+4\\): \\[ \\begin{aligned} (5x+3)-(2x-4) &= 5x+3-2x+4 \\\\ &= 3x+7 \\end{aligned} \\] So the correct expression is <b>"+corr+"</b>.";
-    return mcq("A student simplified \\((5x+3)-(2x-4)\\) and got \\(3x-1\\). What is the correct simplified expression?",{t:corr,fb:"Correct: the sign of the last term flips when the brackets are removed."},[{t:u4m(0,3,-1),fb:"That is the student answer; the last sign was left unchanged."},{t:u4m(0,7,7),fb:"That adds the x terms instead of subtracting them."},{t:u4m(0,3,1),fb:"The constant was combined with the wrong sign change."}],sol,{mode:"var-sub-sign"});
+    return mcq("Simplify \\((5x+3)-(2x-4)\\).",{t:corr,fb:"Correct: the sign of the last term flips when the brackets are removed."},[{t:u4m(0,3,-1),fb:"That leaves the last sign unchanged. Removing the brackets changes the sign of \\(-4\\) to \\(+4\\)."},{t:u4m(0,7,7),fb:"That adds the x terms instead of subtracting them."},{t:u4m(0,3,1),fb:"The constant was combined with the wrong sign change."}],sol,{mode:"var-sub-sign"});
   },
   function(){
     var corr="\\(4x^{2}+3x\\)";
     var sol="The terms \\(4x^{2}\\) and \\(3x\\) are unlike terms, so they cannot be combined. The expression is already simplified: <b>"+corr+"</b>.";
-    return mcq("A student simplified \\(4x^{2}+3x\\) and got \\(7x^{2}\\). What is the correct simplified expression?",{t:corr,fb:"Correct: x squared terms and x terms are unlike and stay separate."},[{t:"\\(7x^{2}\\)",fb:"That is the student answer; it combines unlike terms."},{t:"\\(7x\\)",fb:"That combines unlike terms into a single x term."},{t:"\\(12x^{2}\\)",fb:"That multiplies the coefficients; nothing here is multiplied."}],sol,{mode:"var-unlike"});
+    return mcq("Simplify \\(4x^{2}+3x\\).",{t:corr,fb:"Correct: x squared terms and x terms are unlike and stay separate."},[{t:"\\(7x^{2}\\)",fb:"That combines unlike terms. \\(4x^{2}\\) and \\(3x\\) are unlike terms and stay separate."},{t:"\\(7x\\)",fb:"That combines unlike terms into a single x term."},{t:"\\(12x^{2}\\)",fb:"That multiplies the coefficients; nothing here is multiplied."}],sol,{mode:"var-unlike"});
   },
   function(){
     var corr="\\(2(3x-2)\\)";
     var sol="Multiplying out, \\(2(3x-2)=6x-4\\), which matches the given expression. So an equivalent expression is <b>"+corr+"</b>.";
     return mcq("Which expression is equivalent to \\(6x-4\\)?",{t:corr,fb:"Correct: it multiplies out to exactly 6x minus 4."},[{t:"\\(3(2x-4)\\)",fb:"That multiplies out to 6x minus 12, so the constant differs."},{t:"\\(2(3x+2)\\)",fb:"That multiplies out to 6x plus 4, so the sign differs."},{t:"\\(6(x-4)\\)",fb:"That multiplies out to 6x minus 24, so the constant differs."}],sol,{mode:"var-equiv"});
   }
-]), ["Compare the student result with a careful step by step simplification of your own.", "First redo the first step yourself, watching signs and like terms, then compare."]);
+]), ["Work the simplification step by step, watching signs and like terms.", "Check whether terms are like terms before combining them."]);
 
 /* ----- bank-u1-topup.js ----- */
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
@@ -2333,14 +2338,17 @@ E("u1-ooo-calc-display", 1, ["6.3"], 1, "gen", function () {
     solution, { mode: "ooo-calc-display", a: P.a, b: P.b, c: P.c, d: P.d, e: P.e, f: P.f, places: P.places });
 }, ["A calculator follows the order of operations when the whole expression is keyed in as one entry.", "Work out the bracketed sum first, and keep full precision until the final rounding."]);
 
-// T3. L2, 6.4: worked solution with one error, ask for the correct final value, MC.
+// T3. L2, 6.4: evaluate an expression by the order of operations, MC.
+// December 16, 2026 (Jason's error-frame ruling, flaw sweep): the shown student work is stripped;
+// the stem is now a direct evaluation, the wrong-path value stays on as a distractor whose
+// feedback names the misapplied step, and the level stays 2 per the November ruling.
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Error-framing principle (November 26, 2026): the flawed work is shown, but the student is asked only for the correct value, never to identify the error; as delivered the item is the taught order of operations routine under 6.4.
-// LEVELBASIS: u1-ooo-error-value=evaluate the expression by the taught order of operations; the shown error is not the question (6.4)
+// LEVELBASIS: u1-ooo-error-value=evaluate the expression by the taught order of operations (6.4)
 E("u1-ooo-error-value", 1, ["6.4"], 2, "gen", function () {
   var scen = ri(0, 3);
   var R = null;
   for (var tries = 0; tries < 500 && !R; tries++) {
-    var exprM, worked, solSteps, correctVal, wrongVal, e1Val, e2Val, e1fb, e2fb, errText, tag;
+    var exprM, solSteps, correctVal, wrongVal, e1Val, e2Val, e1fb, e2fb, errFb, tag;
     if (scen === 0) {
       var a0 = ri(2, 15), b0 = ri(2, 12), c0 = ri(3, 9), d0 = ri(1, 12);
       var S0 = a0 + b0;
@@ -2349,9 +2357,8 @@ E("u1-ooo-error-value", 1, ["6.4"], 2, "gen", function () {
       e1Val = a0 + b0 * (c0 - d0);
       e2Val = a0 + b0 * c0 + d0;
       exprM = a0 + " + " + b0 + " \\times " + c0 + " - " + d0;
-      worked = exprM + " &= " + S0 + " \\times " + c0 + " - " + d0 + " \\\\ &= " + (S0 * c0) + " - " + d0 + " \\\\ &= " + wrongVal;
       solSteps = exprM + " &= " + a0 + " + " + (b0 * c0) + " - " + d0 + " \\\\ &= " + correctVal;
-      errText = "The student added before multiplying in the first step, but multiplication is done before addition.";
+      errFb = "That value comes from adding before multiplying. Multiplication is done before addition.";
       e1fb = "This groups the subtraction with the multiplication, which changes the order of operations.";
       e2fb = "This adds the last number instead of subtracting it.";
       tag = "errval-add-first";
@@ -2364,9 +2371,8 @@ E("u1-ooo-error-value", 1, ["6.4"], 2, "gen", function () {
       e1Val = a1 * b1 + c1 / d1;
       e2Val = a1 * S1 * d1;
       exprM = a1 + " \\times (" + b1 + " + " + c1 + ") \\div " + d1;
-      worked = exprM + " &= (" + (a1 * b1) + " + " + c1 + ") \\div " + d1 + " \\\\ &= " + fmt(wrongVal);
       solSteps = exprM + " &= " + a1 + " \\times " + S1 + " \\div " + d1 + " \\\\ &= " + correctVal;
-      errText = "The student multiplied before evaluating the brackets, but brackets are done first.";
+      errFb = "That value comes from multiplying before evaluating the brackets. Brackets are done first.";
       e1fb = "This drops the brackets entirely, so only " + c1 + " is divided by " + d1 + ".";
       e2fb = "This multiplies by " + d1 + " at the end instead of dividing by it.";
       tag = "errval-mult-first";
@@ -2380,9 +2386,8 @@ E("u1-ooo-error-value", 1, ["6.4"], 2, "gen", function () {
       e1Val = a2 - b2 / dv - d2 * e2;
       e2Val = ((a2 - b2) / dv + d2) * e2;
       exprM = a2 + " - " + b2 + " \\div " + dv + " + " + d2 + " \\times " + e2;
-      worked = exprM + " &= (" + (a2 - b2) + ") \\div " + dv + " + " + d2 + " \\times " + e2 + " \\\\ &= " + ((a2 - b2) / dv) + " + " + (d2 * e2) + " \\\\ &= " + wrongVal;
       solSteps = exprM + " &= " + a2 + " - " + (b2 / dv) + " + " + (d2 * e2) + " \\\\ &= " + correctVal;
-      errText = "The student subtracted before dividing, but division is done before subtraction.";
+      errFb = "That value comes from subtracting before dividing. Division is done before subtraction.";
       e1fb = "This subtracts the product as well, but the expression adds it.";
       e2fb = "This works strictly from left to right, multiplying at the end instead of multiplying before adding.";
       tag = "errval-sub-first";
@@ -2395,40 +2400,38 @@ E("u1-ooo-error-value", 1, ["6.4"], 2, "gen", function () {
       e1Val = a3 - S3 * d3;
       e2Val = (a3 - S3) + d3;
       exprM = "(" + fmt(a3) + " - (" + b3 + " + " + c3 + ")) \\times " + d3;
-      worked = exprM + " &= (" + fmt(a3 - b3) + " + " + c3 + ") \\times " + d3 + " \\\\ &= " + fmt(a3 - b3 + c3) + " \\times " + d3 + " \\\\ &= " + fmt(wrongVal);
       solSteps = exprM + " &= (" + fmt(a3) + " - " + S3 + ") \\times " + d3 + " \\\\ &= " + fmt(a3 - S3) + " \\times " + d3 + " \\\\ &= " + fmt(correctVal);
-      errText = "The student started the outer bracket before finishing the inner brackets, but the innermost brackets are done first.";
+      errFb = "That value comes from starting the outer bracket before finishing the inner brackets. The innermost brackets are done first.";
       e1fb = "This drops the outer brackets and multiplies the inner sum before subtracting.";
       e2fb = "This adds the last number instead of multiplying by it.";
       tag = "errval-outer-first";
     }
     var keys = [correctVal, wrongVal, e1Val, e2Val].map(function (x) { return fmt(u1round(x, 2)); });
     if (new Set(keys).size < 4) continue;
-    R = { exprM: exprM, worked: worked, solSteps: solSteps, correctVal: correctVal, wrongVal: wrongVal, e1Val: e1Val, e2Val: e2Val, e1fb: e1fb, e2fb: e2fb, errText: errText, tag: tag };
+    R = { exprM: exprM, solSteps: solSteps, correctVal: correctVal, wrongVal: wrongVal, e1Val: e1Val, e2Val: e2Val, e1fb: e1fb, e2fb: e2fb, errFb: errFb, tag: tag };
   }
   if (!R) {
     R = {
       exprM: "4 + 3 \\times 5 - 2",
-      worked: "4 + 3 \\times 5 - 2 &= 7 \\times 5 - 2 \\\\ &= 35 - 2 \\\\ &= 33",
       solSteps: "4 + 3 \\times 5 - 2 &= 4 + 15 - 2 \\\\ &= 17",
       correctVal: 17, wrongVal: 33, e1Val: 13, e2Val: 21,
       e1fb: "This groups the subtraction with the multiplication, which changes the order of operations.",
       e2fb: "This adds the last number instead of subtracting it.",
-      errText: "The student added before multiplying in the first step, but multiplication is done before addition.",
+      errFb: "That value comes from adding before multiplying. Multiplication is done before addition.",
       tag: "errval-add-first"
     };
   }
-  var prompt = "A student's work for an expression is shown below. \\[ \\begin{aligned} " + R.worked + " \\end{aligned} \\] What is the correct value of the expression?";
-  var solution = R.errText + " Done correctly: \\[ \\begin{aligned} " + R.solSteps + " \\end{aligned} \\] So the correct value is <b>" + fmt(R.correctVal) + "</b>.";
+  var prompt = "Evaluate \\(" + R.exprM + "\\).";
+  var solution = "Apply the order of operations: \\[ \\begin{aligned} " + R.solSteps + " \\end{aligned} \\] So the value is <b>" + fmt(R.correctVal) + "</b>.";
   return mcq(prompt,
-    { t: fmt(R.correctVal), fb: "Correct. Redone in the proper order, the expression gives this value." },
+    { t: fmt(R.correctVal), fb: "Correct. In the proper order, the expression gives this value." },
     [
-      { t: fmt(u1round(R.wrongVal, 2)), fb: "That is the value in the student's work, which contains the order of operations error." },
+      { t: fmt(u1round(R.wrongVal, 2)), fb: R.errFb },
       { t: fmt(u1round(R.e1Val, 2)), fb: R.e1fb },
       { t: fmt(u1round(R.e2Val, 2)), fb: R.e2fb }
     ],
     solution, { mode: R.tag, scen: scen });
-}, ["Compare the student's steps with the order of operations to spot where the order went wrong.", "Redo the expression yourself: brackets first, then multiplication and division, then addition and subtraction."]);
+}, ["Brackets first, then multiplication and division, then addition and subtraction.", "Do one operation at a time, in the order of operations, and write each new line."]);
 
 /* ----- bank-u2-topup.js ----- */
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
@@ -12295,7 +12298,7 @@ window.__BANK_BIMODAL={"u1-ooo-brackets-mc":"a","u1-ooo-calc-display":"a","u1-oo
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={"u1-multistep-rational":"apply a sequence of signed rational additions and subtractions in order (6.1)","u1-ooo-error-value":"evaluate the expression by the taught order of operations; the shown error is not the question (6.4)","u1-ordering-reasoning-var":"order or compare rationals, then add, average or step the equal spacing (3.1, 3.2)","u2-best-estimate-side":"estimate a square root from perfect square benchmarks (6.5, 6.8)","u2-gap-pyramid-roof-mc":"composite surface area with a slant height found by Pythagoras (9.2)","u2-overlap-pair":"composite surface area from the faces, overlap subtracted twice (9.1)","u2-reasoning-var":"judge a square number or square root claim by the taught check (3.3, 6.10)","u2-sa-cyl-on-prism":"composite surface area: each solid in full, overlap subtracted twice (9.3)","u3-combined-laws-evaluate":"simplify two compound groups by chaining the exponent laws, then combine the simplified groups with the given sign (3.12, 3.13, 3.14); the base -1 mode still evaluates, since powers of -1 collapse to a sign","u3-cube-volume-face":"read one power model two ways (the cube power for the volume, the square power for one face) and evaluate both readings (3.4)","u3-error-like-powers":"identify why collapsing a sum or difference of like powers with a product or quotient law is wrong, then evaluate each power on its own (3.15)","u3-evaluate-two-bases":"expand two powers with different bases as repeated multiplication and multiply the two expansions (3.10)","u3-expansion-value":"express a power as repeated multiplication, then evaluate the expansion (3.6)","u3-law-then-sum-difference":"simplify a power of a power, evaluate, then add or subtract the powers (3.13, 3.14)","u3-laws-mixed-eval":"simplify by chaining the product, quotient and power laws (3.12)","u3-pattern-then-sum":"recall that a nonzero base to the power 0 is 1, evaluate the square, and add the two values (3.9)","u3-repeated-to-value":"express repeated multiplication as a single power, then evaluate the power (3.7)","u3-test-the-claim":"explain an exponent law from the count of factors in its repeated multiplication expansion (3.11)","u3-three-laws-evaluate":"evaluate an expression by applying the exponent laws in sequence (3.12)","u3-zero-exponent-arises":"produce a^0 at the final quotient step and evaluate it (3.9); the product and quotient laws carry the working (3.11)","u4-area-monomial":"multiply or divide a binomial by a constant in one step (8.12)","u4-divide-missing-term":"find a missing dividend term by multiplying the paired quotient term by the divisor (8.9)","u4-error-var":"recognize an equivalent expression, or carry out the correct simplification (8.13, 8.10)","u4-missing":"find a missing addend polynomial by subtracting the known part from the total (8.11)","u4-mult-monomial-area":"area model for a monomial times a binomial, recorded symbolically (8.8)","u5-compare-eq-ineq-process":"recognize the taught comparison of the equation and inequality processes (8.28)","u5-solve-brackets-both":"solve a bracket equation with variables on both sides (8.18)","u5-solve-ineq-multistep-neg":"solve a multistep inequality with a negative coefficient and give the boundary value (8.27)","u5-solve-ineq-neg-flip":"solve a two-step inequality with a negative coefficient, flipping the sign (8.26)","u5-word-brackets":"model a two-plan or grouped-rows problem with a linear equation and solve (8.22)","u6-extrapolate-graph":"extrapolate a linear graph beyond its drawn range (7.9)","u6-pattern-large":"solve a linear pattern at a large stage, or for the stage reaching a value (8.23)","u6-two-plans-graph":"analyze two graphed plans: difference at a point or the break-even value (7.10)","u7-arising-symmetry":"identify the symmetry of a shape combined with its image under a reflection in y = x, a reflection in a vertical line, a half turn about a point, or a quarter turn (10.6)","u7-artwork-types-var":"identify the types of symmetry in described artwork: both, line only, rotation only, or neither (10.4)","u7-blades-rotation":"state the order and angle of rotation symmetry of a pictured pinwheel design (10.2)","u7-choose-similar-drawing":"choose which of four pictured triangles is similar to the original and state its scale factor (10.14)","u7-classify-lines":"classify three pictured designs by their numbers of lines of symmetry (10.1)","u7-complete-new-rules":"complete a transformation under the rule (x, y) to (y, x), a half turn about a point, or a quarter turn about the origin, and state the symmetry of the combined picture (10.12)","u7-complete-pair":"complete a shape across a line of symmetry by giving the mirror images of two vertices (10.9)","u7-complete-transformation":"complete a reflection or half turn and name the resulting symmetry (10.12)","u7-indirect-measure-num":"indirect measurement by similar triangles, or one scale conversion (10.19)","u7-medallion-symmetry":"state the lines of symmetry and the order and angle of rotation symmetry of a regular polygon medallion (10.11)","u7-mirror-line":"identify the mirror line relating two shapes on a grid from a vertex and its image (10.5)","u7-plan-dimensions":"use a stated scale to give both real dimensions of a rectangular room or garden from its scale diagram (10.16)","u7-proportional-triangles":"decide whether a second triangle is proportional to the original and state the scale factor (10.18)","u7-rotate-pair":"rotate a triangle 90 degrees about a vertex and give the images of both other vertices (10.10)","u7-similar-pair":"determine the similar pair by the equal-ratio check (10.7)","u7-similar-two-step-num":"solve with similar polygons: chained scale factors or a scaled perimeter (10.15)","u7-tessellation-turns-var":"identify a line of symmetry or the order and angle of rotation symmetry in a described tessellation (10.3)","u7-translation-set":"translate a shape by an arrow rule and give the full set of image vertices (10.13)","u8-chord-two-step":"chord length from the radius and sagitta by Pythagoras (9.5)","u8-tangent-central-inscribed":"inscribed angle from a tangent configuration: right angle, central angle, halve (9.5)","u9-assumption-check":"identify the assumption behind a stated probability in an applied setting and the limitation that breaks it (12.2)","u9-collection-biggest-threat":"identify the data collection problem that most threatens validity (11.1)","u9-generalization-critique":"recognize the sound critique of a generalization from a sample (11.6)","u9-generalization-written-cr":"critique a generalization in writing: judgement, the sample flaw, who is missing (11.6)","u9-influence-pair":"identify the two influences acting on one data collection from a single scenario (11.2)","u9-limitation-cost":"compute the total cost or time of testing a whole population to name the limitation that rules it out (11.5)","u9-media-convert":"restate a probability given in one form in the media as a percent and apply it to a stated number of cases (12.1)","u9-population-plan":"choose a whole-population plan for a small reachable group and justify the choice (11.4)","u9-sample-share":"classify a study as a sample or a population and compute the share of the group that took part (11.3)","u9-two-sides-percent":"compute the complementary count and percent of a reported result to frame the opposing position (12.3)"};
+window.__BANK_LEVELBASIS={"u1-multistep-rational":"apply a sequence of signed rational additions and subtractions in order (6.1)","u1-ooo-error-value":"evaluate the expression by the taught order of operations (6.4)","u1-ordering-reasoning-var":"order or compare rationals, then add, average or step the equal spacing (3.1, 3.2)","u2-best-estimate-side":"estimate a square root from perfect square benchmarks (6.5, 6.8)","u2-gap-pyramid-roof-mc":"composite surface area with a slant height found by Pythagoras (9.2)","u2-overlap-pair":"composite surface area from the faces, overlap subtracted twice (9.1)","u2-reasoning-var":"judge a square number or square root claim by the taught check (3.3, 6.10)","u2-sa-cyl-on-prism":"composite surface area: each solid in full, overlap subtracted twice (9.3)","u3-combined-laws-evaluate":"simplify two compound groups by chaining the exponent laws, then combine the simplified groups with the given sign (3.12, 3.13, 3.14); the base -1 mode still evaluates, since powers of -1 collapse to a sign","u3-cube-volume-face":"read one power model two ways (the cube power for the volume, the square power for one face) and evaluate both readings (3.4)","u3-error-like-powers":"identify why collapsing a sum or difference of like powers with a product or quotient law is wrong, then evaluate each power on its own (3.15)","u3-evaluate-two-bases":"expand two powers with different bases as repeated multiplication and multiply the two expansions (3.10)","u3-expansion-value":"express a power as repeated multiplication, then evaluate the expansion (3.6)","u3-law-then-sum-difference":"simplify a power of a power, evaluate, then add or subtract the powers (3.13, 3.14)","u3-laws-mixed-eval":"simplify by chaining the product, quotient and power laws (3.12)","u3-pattern-then-sum":"recall that a nonzero base to the power 0 is 1, evaluate the square, and add the two values (3.9)","u3-repeated-to-value":"express repeated multiplication as a single power, then evaluate the power (3.7)","u3-test-the-claim":"explain an exponent law from the count of factors in its repeated multiplication expansion (3.11)","u3-three-laws-evaluate":"evaluate an expression by applying the exponent laws in sequence (3.12)","u3-zero-exponent-arises":"produce a^0 at the final quotient step and evaluate it (3.9); the product and quotient laws carry the working (3.11)","u4-area-monomial":"multiply or divide a binomial by a constant in one step (8.12)","u4-divide-missing-term":"find a missing dividend term by multiplying the paired quotient term by the divisor (8.9)","u4-error-var":"recognize an equivalent expression, or carry out the correct simplification (8.10)","u4-missing":"find a missing addend polynomial by subtracting the known part from the total (8.11)","u4-mult-monomial-area":"area model for a monomial times a binomial, recorded symbolically (8.8)","u5-compare-eq-ineq-process":"recognize the taught comparison of the equation and inequality processes (8.28)","u5-solve-brackets-both":"solve a bracket equation with variables on both sides (8.18)","u5-solve-ineq-multistep-neg":"solve a multistep inequality with a negative coefficient and give the boundary value (8.27)","u5-solve-ineq-neg-flip":"solve a two-step inequality with a negative coefficient, flipping the sign (8.26)","u5-word-brackets":"model a two-plan or grouped-rows problem with a linear equation and solve (8.22)","u6-extrapolate-graph":"extrapolate a linear graph beyond its drawn range (7.9)","u6-pattern-large":"solve a linear pattern at a large stage, or for the stage reaching a value (8.23)","u6-two-plans-graph":"analyze two graphed plans: difference at a point or the break-even value (7.10)","u7-arising-symmetry":"identify the symmetry of a shape combined with its image under a reflection in y = x, a reflection in a vertical line, a half turn about a point, or a quarter turn (10.6)","u7-artwork-types-var":"identify the types of symmetry in described artwork: both, line only, rotation only, or neither (10.4)","u7-blades-rotation":"state the order and angle of rotation symmetry of a pictured pinwheel design (10.2)","u7-choose-similar-drawing":"choose which of four pictured triangles is similar to the original and state its scale factor (10.14)","u7-classify-lines":"classify three pictured designs by their numbers of lines of symmetry (10.1)","u7-complete-new-rules":"complete a transformation under the rule (x, y) to (y, x), a half turn about a point, or a quarter turn about the origin, and state the symmetry of the combined picture (10.12)","u7-complete-pair":"complete a shape across a line of symmetry by giving the mirror images of two vertices (10.9)","u7-complete-transformation":"complete a reflection or half turn and name the resulting symmetry (10.12)","u7-indirect-measure-num":"indirect measurement by similar triangles, or one scale conversion (10.19)","u7-medallion-symmetry":"state the lines of symmetry and the order and angle of rotation symmetry of a regular polygon medallion (10.11)","u7-mirror-line":"identify the mirror line relating two shapes on a grid from a vertex and its image (10.5)","u7-plan-dimensions":"use a stated scale to give both real dimensions of a rectangular room or garden from its scale diagram (10.16)","u7-proportional-triangles":"decide whether a second triangle is proportional to the original and state the scale factor (10.18)","u7-rotate-pair":"rotate a triangle 90 degrees about a vertex and give the images of both other vertices (10.10)","u7-similar-pair":"determine the similar pair by the equal-ratio check (10.7)","u7-similar-two-step-num":"solve with similar polygons: chained scale factors or a scaled perimeter (10.15)","u7-tessellation-turns-var":"identify a line of symmetry or the order and angle of rotation symmetry in a described tessellation (10.3)","u7-translation-set":"translate a shape by an arrow rule and give the full set of image vertices (10.13)","u8-chord-two-step":"chord length from the radius and sagitta by Pythagoras (9.5)","u8-tangent-central-inscribed":"inscribed angle from a tangent configuration: right angle, central angle, halve (9.5)","u9-assumption-check":"identify the assumption behind a stated probability in an applied setting and the limitation that breaks it (12.2)","u9-collection-biggest-threat":"identify the data collection problem that most threatens validity (11.1)","u9-generalization-critique":"recognize the sound critique of a generalization from a sample (11.6)","u9-generalization-written-cr":"critique a generalization in writing: judgement, the sample flaw, who is missing (11.6)","u9-influence-pair":"identify the two influences acting on one data collection from a single scenario (11.2)","u9-limitation-cost":"compute the total cost or time of testing a whole population to name the limitation that rules it out (11.5)","u9-media-convert":"restate a probability given in one form in the media as a percent and apply it to a stated number of cases (12.1)","u9-population-plan":"choose a whole-population plan for a small reachable group and justify the choice (11.4)","u9-sample-share":"classify a study as a sample or a population and compute the share of the group that took part (11.3)","u9-two-sides-percent":"compute the complementary count and percent of a reported result to frame the opposing position (12.3)"};
 /* ============ Contextual story entries (generated) ============ */
 /* Built by assemble-bank.py from the CONTEXT manifests in the unit
    files (December 16, 2026, Jason's set-composition ruling):

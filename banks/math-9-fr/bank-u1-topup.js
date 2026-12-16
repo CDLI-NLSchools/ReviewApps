@@ -106,14 +106,17 @@ E("u1-ooo-calc-display", 1, ["6.3"], 1, "gen", function () {
     solution, { mode: "ooo-calc-display", a: P.a, b: P.b, c: P.c, d: P.d, e: P.e, f: P.f, places: P.places });
 }, ["Une calculatrice suit la priorité des opérations quand on entre toute l'expression en une seule saisie.", "Calcule d'abord la somme entre parenthèses, et garde la pleine précision jusqu'à l'arrondi final."]);
 
-// T3. L2, 6.4: worked solution with one error, ask for the correct final value, MC.
+// T3. L2, 6.4: evaluate an expression by the order of operations, MC.
+// December 16, 2026 (Jason's error-frame ruling, flaw sweep): the shown student work is stripped;
+// the stem is now a direct evaluation, the wrong-path value stays on as a distractor whose
+// feedback names the misapplied step, and the level stays 2 per the November ruling.
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Error framing without error identification: the shown work is flawed, but the student is asked only for the correct value, never to identify the error; as delivered the item is the taught order of operations routine (error-framing principle, November 26, 2026).
-// LEVELBASIS: u1-ooo-error-value=evaluate the expression by the taught order of operations; the shown error is not the question (6.4)
+// LEVELBASIS: u1-ooo-error-value=evaluate the expression by the taught order of operations (6.4)
 E("u1-ooo-error-value", 1, ["6.4"], 2, "gen", function () {
   var scen = ri(0, 3);
   var R = null;
   for (var tries = 0; tries < 500 && !R; tries++) {
-    var exprM, worked, solSteps, correctVal, wrongVal, e1Val, e2Val, e1fb, e2fb, errText, tag;
+    var exprM, solSteps, correctVal, wrongVal, e1Val, e2Val, e1fb, e2fb, errFb, tag;
     if (scen === 0) {
       var a0 = ri(2, 15), b0 = ri(2, 12), c0 = ri(3, 9), d0 = ri(1, 12);
       var S0 = a0 + b0;
@@ -122,9 +125,8 @@ E("u1-ooo-error-value", 1, ["6.4"], 2, "gen", function () {
       e1Val = a0 + b0 * (c0 - d0);
       e2Val = a0 + b0 * c0 + d0;
       exprM = a0 + " + " + b0 + " \\times " + c0 + " - " + d0;
-      worked = exprM + " &= " + S0 + " \\times " + c0 + " - " + d0 + " \\\\ &= " + (S0 * c0) + " - " + d0 + " \\\\ &= " + wrongVal;
       solSteps = exprM + " &= " + a0 + " + " + (b0 * c0) + " - " + d0 + " \\\\ &= " + correctVal;
-      errText = "L'élève a additionné avant de multiplier à la première étape, mais la multiplication se fait avant l'addition.";
+      errFb = "Cette valeur vient de l'addition faite avant la multiplication. La multiplication se fait avant l'addition.";
       e1fb = "Cela regroupe la soustraction avec la multiplication, ce qui change la priorité des opérations.";
       e2fb = "Cela additionne le dernier nombre au lieu de le soustraire.";
       tag = "errval-add-first";
@@ -137,9 +139,8 @@ E("u1-ooo-error-value", 1, ["6.4"], 2, "gen", function () {
       e1Val = a1 * b1 + c1 / d1;
       e2Val = a1 * S1 * d1;
       exprM = a1 + " \\times (" + b1 + " + " + c1 + ") \\div " + d1;
-      worked = exprM + " &= (" + (a1 * b1) + " + " + c1 + ") \\div " + d1 + " \\\\ &= " + fmtD(wrongVal);
       solSteps = exprM + " &= " + a1 + " \\times " + S1 + " \\div " + d1 + " \\\\ &= " + correctVal;
-      errText = "L'élève a multiplié avant de calculer les parenthèses, mais les parenthèses se font en premier.";
+      errFb = "Cette valeur vient de la multiplication faite avant le calcul des parenthèses. Les parenthèses se font en premier.";
       e1fb = "Cela enlève complètement les parenthèses, donc seul " + c1 + " est divisé par " + d1 + ".";
       e2fb = "Cela multiplie par " + d1 + " à la fin au lieu de diviser par ce nombre.";
       tag = "errval-mult-first";
@@ -153,9 +154,8 @@ E("u1-ooo-error-value", 1, ["6.4"], 2, "gen", function () {
       e1Val = a2 - b2 / dv - d2 * e2;
       e2Val = ((a2 - b2) / dv + d2) * e2;
       exprM = a2 + " - " + b2 + " \\div " + dv + " + " + d2 + " \\times " + e2;
-      worked = exprM + " &= (" + (a2 - b2) + ") \\div " + dv + " + " + d2 + " \\times " + e2 + " \\\\ &= " + ((a2 - b2) / dv) + " + " + (d2 * e2) + " \\\\ &= " + wrongVal;
       solSteps = exprM + " &= " + a2 + " - " + (b2 / dv) + " + " + (d2 * e2) + " \\\\ &= " + correctVal;
-      errText = "L'élève a soustrait avant de diviser, mais la division se fait avant la soustraction.";
+      errFb = "Cette valeur vient de la soustraction faite avant la division. La division se fait avant la soustraction.";
       e1fb = "Cela soustrait aussi le produit, mais l'expression l'additionne.";
       e2fb = "Cela calcule strictement de gauche à droite et multiplie à la fin, au lieu de multiplier avant d'additionner.";
       tag = "errval-sub-first";
@@ -168,38 +168,36 @@ E("u1-ooo-error-value", 1, ["6.4"], 2, "gen", function () {
       e1Val = a3 - S3 * d3;
       e2Val = (a3 - S3) + d3;
       exprM = "(" + fmtD(a3) + " - (" + b3 + " + " + c3 + ")) \\times " + d3;
-      worked = exprM + " &= (" + fmtD(a3 - b3) + " + " + c3 + ") \\times " + d3 + " \\\\ &= " + fmtD(a3 - b3 + c3) + " \\times " + d3 + " \\\\ &= " + fmtD(wrongVal);
       solSteps = exprM + " &= (" + fmtD(a3) + " - " + S3 + ") \\times " + d3 + " \\\\ &= " + fmtD(a3 - S3) + " \\times " + d3 + " \\\\ &= " + fmtD(correctVal);
-      errText = "L'élève a commencé la parenthèse extérieure avant de finir les parenthèses intérieures, mais les parenthèses les plus intérieures se font en premier.";
+      errFb = "Cette valeur vient de la parenthèse extérieure commencée avant la fin des parenthèses intérieures. Les parenthèses les plus intérieures se font en premier.";
       e1fb = "Cela enlève les parenthèses extérieures et multiplie la somme intérieure avant de soustraire.";
       e2fb = "Cela additionne le dernier nombre au lieu de multiplier par ce nombre.";
       tag = "errval-outer-first";
     }
     var keys = [correctVal, wrongVal, e1Val, e2Val].map(function (x) { return fmtD(u1round(x, 2)); });
     if (new Set(keys).size < 4) continue;
-    R = { exprM: exprM, worked: worked, solSteps: solSteps, correctVal: correctVal, wrongVal: wrongVal, e1Val: e1Val, e2Val: e2Val, e1fb: e1fb, e2fb: e2fb, errText: errText, tag: tag };
+    R = { exprM: exprM, solSteps: solSteps, correctVal: correctVal, wrongVal: wrongVal, e1Val: e1Val, e2Val: e2Val, e1fb: e1fb, e2fb: e2fb, errFb: errFb, tag: tag };
   }
   if (!R) {
     R = {
       exprM: "4 + 3 \\times 5 - 2",
-      worked: "4 + 3 \\times 5 - 2 &= 7 \\times 5 - 2 \\\\ &= 35 - 2 \\\\ &= 33",
       solSteps: "4 + 3 \\times 5 - 2 &= 4 + 15 - 2 \\\\ &= 17",
       correctVal: 17, wrongVal: 33, e1Val: 13, e2Val: 21,
       e1fb: "Cela regroupe la soustraction avec la multiplication, ce qui change la priorité des opérations.",
       e2fb: "Cela additionne le dernier nombre au lieu de le soustraire.",
-      errText: "L'élève a additionné avant de multiplier à la première étape, mais la multiplication se fait avant l'addition.",
+      errFb: "Cette valeur vient de l'addition faite avant la multiplication. La multiplication se fait avant l'addition.",
       tag: "errval-add-first"
     };
   }
-  var prompt = "Le travail d'un élève pour une expression est montré ci-dessous. \\[ \\begin{aligned} " + R.worked + " \\end{aligned} \\] Quelle est la bonne valeur de l'expression ?";
-  var solution = R.errText + " Fait correctement : \\[ \\begin{aligned} " + R.solSteps + " \\end{aligned} \\] La bonne valeur est donc <b>" + fmtD(R.correctVal) + "</b>.";
+  var prompt = "Évalue \\(" + R.exprM + "\\).";
+  var solution = "Applique la priorité des opérations : \\[ \\begin{aligned} " + R.solSteps + " \\end{aligned} \\] La valeur est donc <b>" + fmtD(R.correctVal) + "</b>.";
   return mcq(prompt,
-    { t: fmtD(R.correctVal), fb: "Exact. Refait dans le bon ordre, l'expression donne cette valeur." },
+    { t: fmtD(R.correctVal), fb: "Exact. Dans le bon ordre, l'expression donne cette valeur." },
     [
-      { t: fmtD(u1round(R.wrongVal, 2)), fb: "C'est la valeur dans le travail de l'élève, qui contient l'erreur de priorité des opérations." },
+      { t: fmtD(u1round(R.wrongVal, 2)), fb: R.errFb },
       { t: fmtD(u1round(R.e1Val, 2)), fb: R.e1fb },
       { t: fmtD(u1round(R.e2Val, 2)), fb: R.e2fb }
     ],
     solution, { mode: R.tag, scen: scen });
-}, ["Compare les étapes de l'élève avec la priorité des opérations pour repérer où l'ordre est faux.", "Refais l'expression toi-même : les parenthèses d'abord, puis les multiplications et les divisions, puis les additions et les soustractions."]);
+}, ["Les parenthèses d'abord, puis les multiplications et les divisions, puis les additions et les soustractions.", "Fais une opération à la fois, dans l'ordre de priorité, et écris chaque nouvelle ligne."]);
 
