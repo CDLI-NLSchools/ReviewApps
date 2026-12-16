@@ -91,6 +91,14 @@ function u8invSVG(c){
 }
 
 // LEVELBASIS: u8-convert-form=direct recall
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u8-growth-time
+// CONTEXT: u8-finance-periods
+// CONTEXT: u8-log-scales
+// CONTEXT: u8-model-log
 E("u8-convert-form",8,["1.1","1.2"],1,"gen",function(){
   var neg = Math.random() < 0.3;
   var mode = neg ? pick(["toExp","toLog"]) : pick(["toExp","toLog","meaning"]);

@@ -64,6 +64,18 @@ function u7expStr(a,base,exp,k){ /* content of y = a * base^{exp} + k, no delimi
   return s;}
 
 // LEVELBASIS: u7-common-base-linear=taught procedure, multi-step
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u7-growth-decay-amount
+// CONTEXT: u7-growth-decay-time
+// CONTEXT: u7-model-equation
+// CONTEXT: u7-compound-amount
+// CONTEXT: u7-compare-models
+// CONTEXT: u7-model-from-data
+// CONTEXT: u7-wcr-log-time
+// CONTEXT: u7-compound-setup
 E("u7-common-base-linear",7,["4.27"],2,"gen",function(){
   var fam=pick(["num","num","pow","pow","frac","coef"]);
   if(fam==="num"){

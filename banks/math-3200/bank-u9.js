@@ -87,6 +87,22 @@ function u9pickSpec(allowMinus){
 
 /* ---------- 3.15: the next row of Pascal's triangle (L1) ---------- */
 // LEVELBASIS: u9-pascal-next-row=one cued step
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u9-perm-constraints
+// CONTEXT: u9-pathways-context
+// CONTEXT: u9-counting-organizers
+// CONTEXT: u9-fcp-apply
+// CONTEXT: u9-fcp-meal-mc
+// CONTEXT: u9-perm-basic
+// CONTEXT: u9-identical-elements
+// CONTEXT: u9-perm-or-comb
+// CONTEXT: u9-comb-basic
+// CONTEXT: u9-comb-two-group
+// CONTEXT: u9-two-group-cr
+// CONTEXT: u9-not-adjacent-cr
 E("u9-pascal-next-row",9,["3.15"],1,"gen",function(){
   var mode=pick(["miss","full","kth","miss","kth"]);
   var n=ri(3,8), row=u9row(n), next=u9row(n+1);

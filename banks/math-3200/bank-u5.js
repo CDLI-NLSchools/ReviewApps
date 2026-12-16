@@ -96,6 +96,16 @@ function u5SetStr(xs){
 }
 
 // LEVELBASIS: u5-base-graph=direct recall
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u5-model-build
+// CONTEXT: u5-model-conditions
+// CONTEXT: u5-graph-problem
+// CONTEXT: u5-first-maximum-cr
+// CONTEXT: u5-model-explain
+// CONTEXT: u5-model-determine
 E("u5-base-graph",5,["7.20","7.21"],1,"var",varset([
   function(){
     var q=mcq("What is the <b>period</b> of the function shown?",

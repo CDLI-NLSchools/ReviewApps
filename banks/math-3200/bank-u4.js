@@ -536,6 +536,12 @@ E("u4-other-ratios", 4, ["7.18"], 2, "gen", function () {
 
 /* ---- 7.19, 7.15: problems in the standard-position and unit-circle setting, each with its diagram ---- */
 // LEVELBASIS: u4-ratio-problem=taught procedure, multi-step
+// Contextual story entries, December 16, 2026 (Jason's set-composition ruling:
+// a contextual story entry deals at most once per set, bare symbolic entries
+// keep cycling). Registered in the landing pass phase 2 on Jason's ruling
+// that a borderline context which could repeat in a set is registered.
+// CONTEXT: u4-ratio-problem
+
 E("u4-ratio-problem", 4, ["7.19", "7.15"], 2, "gen", function () {
   var QN = ["I", "II", "III", "IV"];
   var DEFS = { sin: "\\frac{y}{r}", cos: "\\frac{x}{r}", tan: "\\frac{y}{x}", csc: "\\frac{r}{y}", sec: "\\frac{r}{x}", cot: "\\frac{x}{y}" };

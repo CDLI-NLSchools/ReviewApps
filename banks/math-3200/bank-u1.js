@@ -127,6 +127,12 @@ function balDp(keyStr,ds){
 }
 
 // LEVELBASIS: u1-divide-quotient=taught procedure, multi-step
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u1-modelling
+// CONTEXT: u1-model-return-level
 E("u1-divide-quotient",1,["3.2"],2,"gen",function(){
   var att=0, cf, a, sy;
   while(att<200){
