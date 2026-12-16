@@ -96,7 +96,10 @@ function msRecord(code,meta,origin){
   if(!fresh)return null;
   if(old){
     /* Refresh what the set is; never touch the teacher's words,
-       provenance, or first date. */
+       provenance, or first date. A view-switched landing (Dec 16,
+       2026) is the same set rendered the other way, not a set
+       remade in that kind, so its stored kind stands. */
+    if(meta.viewSwitch)fresh.kind=old.kind;
     ["course","kind","units","indicators","preset","testSel","count","marks","seeded","teacherCode"].forEach(function(k){
       if(fresh[k]!==null&&fresh[k]!==undefined&&!(Array.isArray(fresh[k])&&!fresh[k].length&&old[k]&&old[k].length))old[k]=fresh[k];
     });
@@ -139,7 +142,8 @@ function msMeta(kindHint,url){
     kind:kind,units:(s.units||[]).slice(),indicators:(s.inds||[]).slice(),
     preset:preset,testSel:s.testSel||null,count:count,marks:marks,
     seeded:!!((p&&p.get("seed"))||s.seed||(typeof sessionSeed!=="undefined"&&sessionSeed)),
-    teacherCode:!!((p&&p.get("teacher")==="1")||(!url&&window.__QPAYLOAD&&new URLSearchParams(window.__QPAYLOAD).get("teacher")==="1"&&!new URLSearchParams(window.__QPAYLOAD).get("ocode")))
+    teacherCode:!!((p&&p.get("teacher")==="1")||(!url&&window.__QPAYLOAD&&new URLSearchParams(window.__QPAYLOAD).get("teacher")==="1"&&!new URLSearchParams(window.__QPAYLOAD).get("ocode"))),
+    viewSwitch:!!(typeof tViewChoice==="function"&&tViewChoice())
   };
 }
 function msOpenedCode(){
@@ -266,6 +270,19 @@ function msDate(v){
 }
 function msOpenURL(x,edit){
   return location.pathname+"?course="+encodeURIComponent(x.course)+"&codeopen="+encodeURIComponent(x.code)+(edit?"&msedit=1":"");
+}
+function msViewURL(x,view){
+  /* One code, either rendering (Dec 16, 2026): the row offers
+     the online practice view and the sheet view of the same
+     frozen set through the view choice on the codeopen
+     address. The sheet is the teacher print or edit route, so
+     it carries teacher=1 and the row code as ocode, and the
+     unchanged sheet prints under that code. The online view
+     is the student front door, exactly as Open always was,
+     unless the code itself is a teacher code, whose payload
+     keeps the editing controls on as it always has. */
+  return location.pathname+"?course="+encodeURIComponent(x.course)+"&codeopen="+encodeURIComponent(x.code)
+    +"&view="+view+(view==="sheet"?"&teacher=1&ocode="+encodeURIComponent(x.code):"");
 }
 function msTouch(code){
   var s=msLoad();s.sets.forEach(function(x){if(x.code===code)x.lastUsed=msNow();});msSave(s);
@@ -451,10 +468,19 @@ function msRenderPanel(){
       head.appendChild(msEl("span","mscode",x.code.slice(0,3)+" "+x.code.slice(3)));
       row.appendChild(head);
       var actions=msEl("div","msactions");
-      var open=msEl("a","",msT("Open","Ouvrir"));open.href=msOpenURL(x,false);
+      var open=msEl("a","",msT("Online practice","Pratique en ligne"));open.href=msViewURL(x,"online");
       open.addEventListener("click",function(){msTouch(x.code);});actions.appendChild(open);
-      var edit=msEl("a","",msT("Print or edit","Imprimer ou modifier"));edit.href=msOpenURL(x,true);
-      edit.addEventListener("click",function(){msTouch(x.code);});actions.appendChild(edit);
+      var sheet=msEl("a","",msT("Sheet","Feuille"));sheet.href=msViewURL(x,"sheet");
+      sheet.addEventListener("click",function(){msTouch(x.code);});actions.appendChild(sheet);
+      /* A test or exam paper is its own format, sections and
+         marks and all: the sheet view flattens it, so those
+         rows keep the print or edit route to the paper itself
+         beside the two views. Every other kind's sheet action
+         already is its print or edit route. */
+      if(x.kind==="exam"||x.kind==="test"){
+        var edit=msEl("a","",msT("Print or edit","Imprimer ou modifier"));edit.href=msOpenURL(x,true);
+        edit.addEventListener("click",function(){msTouch(x.code);});actions.appendChild(edit);
+      }
       actions.appendChild(msButton(msT("Copy link","Copier le lien"),function(){
         msTouch(x.code);msCopy(location.origin+msOpenURL(x,false),status,msT("Link copied.","Lien copié."));
       }));
@@ -639,8 +665,13 @@ function msInit(){
       msTeacherLanding();msExistingPrint();msSaveButton();
       try{
         var p=new URLSearchParams(location.search);
-        if(p.get("msedit")==="1"&&!editDone){
-          var link=document.querySelector(".codeteach a");
+        if(p.get("msedit")==="1"&&!p.get("view")&&document.getElementById("againBtn")&&!editDone){
+          /* Print or edit means the paper in its own format:
+             the exam paper route when the bar carries one,
+             otherwise the sheet route (Dec 16, 2026). */
+          var link=document.querySelector(".codeteach a[data-teacher-paper]")
+            ||document.querySelector(".codeteach a[data-view-sheet]")
+            ||document.querySelector(".codeteach a");
           if(link){editDone=true;link.click();}
         }
         var banner=document.getElementById("codeopen-banner");

@@ -437,13 +437,16 @@ async function part3() {
   ok(cev(d, "typeof TEACHER!=='undefined'&&TEACHER") === true, "teacher route, pack exam code: the teacher view opens");
   ok(cev(d, "!!examState&&!!examState.ex") && cev(d, "examState.ex.srItems.length+examState.ex.crItems.length") === EXP.sets["J3RQAU"].canons.length,
      "teacher route, pack exam code: the same frozen set is on the exam paper");
-  ok(!d.window.document.querySelector(".codeteach"), "teacher route, pack exam code: no student-facing teacher bar in the teacher view");
+  ok(!!d.window.document.querySelector(".codeteach a[data-view-online]")
+     && !!d.window.document.querySelector(".codeteach a[data-view-sheet]"),
+     "teacher route, pack exam code: the view switch bar offers online practice and sheet (Dec 16, 2026)");
   d.window.close();
   /* the same pack exam address without the via flag keeps the exam view */
   d = await bootCourse(REG["J3RQAU"].q);
   ok(cev(d, "!!examState&&!!examState.ex") && cev(d, "examState.ex.srItems.length+examState.ex.crItems.length") === EXP.sets["J3RQAU"].canons.length,
      "shared link control, pack exam address: the exam view still opens without via");
-  ok(!d.window.document.querySelector(".codeteach"), "shared link control, pack exam address: no teacher bar without via");
+  ok(!!d.window.document.querySelector(".codeteach a[data-view-online]"),
+     "shared link control, pack exam address: the view switch bar offers online practice (Dec 16, 2026)");
   d.window.close();
   /* a sheet-valued code (the teacher-minted shape) */
   const pSet = new URLSearchParams(REG["THX2JE"].q).get("set");
@@ -465,8 +468,8 @@ async function part3() {
   ok(cev(d, "current.length") === 8, "code arrival, pack practice code: the practice view carries the 8 questions");
   href = teacherHrefOf(d);
   hp = new URLSearchParams(href.split("?")[1] || "");
-  ok(hp.get("teacher") === "1" && !hp.get("mode") && hp.get("set") === pSet,
-     "code arrival, pack practice code: the teacher route names the same frozen set with no print mode");
+  ok(hp.get("teacher") === "1" && hp.get("mode") === "sheet" && hp.get("view") === "sheet" && hp.get("set") === pSet,
+     "code arrival, pack practice code: the sheet route names the same frozen set in the sheet view (Dec 16, 2026)");
   d.window.close();
   /* a seed-derived code: the seeded set drawn as practice */
   d = await bootCourse("course=math-2201&unit=1&mc=4&nc=2&seed=apple&via=code&tmode=sheet");

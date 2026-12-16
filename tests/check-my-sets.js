@@ -426,9 +426,10 @@ function buttonIn(scope, text) {
 
   const ghjRow = d.querySelector('.msrow[data-code="GHJ789"]');
   const ghjLinks = Array.from(ghjRow.querySelectorAll("a")).map(a => a.getAttribute("href"));
-  ok(ghjLinks.some(h => /course=math-3208&codeopen=GHJ789$/.test(h))
+  ok(ghjLinks.some(h => /course=math-3208&codeopen=GHJ789&view=online$/.test(h))
+    && ghjLinks.some(h => /course=math-3208&codeopen=GHJ789&view=sheet&teacher=1&ocode=GHJ789$/.test(h))
     && ghjLinks.some(h => /course=math-3208&codeopen=GHJ789&msedit=1$/.test(h)),
-    "panel: Open is the code route, Print or edit carries the edit flag (" + ghjLinks + ")");
+    "panel: Online practice and Sheet are the two views of the code, Print or edit carries the edit flag (Dec 16, 2026) (" + ghjLinks + ")");
   buttonIn(d.querySelector('.msrow[data-code="ABC234"]'), "Copy code").click();
   await sleep(60);
   ok(dom.window.__clips[dom.window.__clips.length - 1] === "ABC 234", "panel: Copy code copies the spaced form");
@@ -462,8 +463,8 @@ function buttonIn(scope, text) {
   ok(!!dialog && /Export 1 set/.test(dialog.textContent)
     && /1 chosen set has no description yet/.test(dialog.textContent)
     && d.getElementById("msIncludeNotes") && !d.getElementById("msIncludeNotes").checked
-    && Array.from(dialog.querySelectorAll("input")).some(i => /Math 9 sets - \d{4}-\d{2}-\d{2}\.json/.test(i.value)),
-    "export dialog: the count, the gentle no-description word, private notes off by default, a plain dated .json name");
+    && Array.from(dialog.querySelectorAll("input")).some(i => /Math 9 - DEF567 - \d{4}-\d{2}-\d{2}\.json/.test(i.value)),
+    "export dialog: the count, the gentle no-description word, private notes off by default, a plain dated .json name carrying the set code");
   buttonIn(dialog, "Cancel").click();
   buttonIn(d.getElementById("mySets"), "Remove chosen").click();
   ok(sets(dom).length === 3 && !byCode(dom, "DEF567")

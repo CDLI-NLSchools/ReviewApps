@@ -7410,13 +7410,22 @@ window.__QPAYLOAD=null;window.__QCODE=null;
   }catch(e){}
 })();
 function tCodeOpenVia(q,sp){
-  try{var via=sp.get("via");if(via){var p=new URLSearchParams(q);if(!p.get("via")){p.set("via",via);return p.toString();}}}catch(e){}
+  try{
+    var p=new URLSearchParams(q),changed=false,via=sp.get("via");
+    if(via&&!p.get("via")){p.set("via",via);changed=true;}
+    var vw=sp.get("view");
+    if((vw==="sheet"||vw==="online")&&p.get("view")!==vw){p.set("view",vw);changed=true;}
+    if(sp.get("teacher")==="1"&&p.get("teacher")!=="1"){p.set("teacher","1");changed=true;}
+    var oc=String(sp.get("ocode")||"").toUpperCase();
+    if(/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(oc)&&p.get("ocode")!==oc){p.set("ocode",oc);changed=true;}
+    if(changed)return p.toString();
+  }catch(e){}
   return q;
 }
 function tCodeOpenBoot(){
   tCodeOpenBanner("off");
   /* Seed-alias payloads (Nov 27, 2026): a code that resolves to a settings plus seed address is a student front-door arrival, the same as a code typed in the home page box, so its print mode moves aside to tmode and the seeded set draws as practice. The fetch path used to dispatch mode=sheet straight to the sheet builder, and the applied scope was then clobbered (below), so a seeded code resolved and landed on an empty picker; seeded codes only began resolving at all when the registry validation admitted seed aliases the same day. */
-  try{var qp=new URLSearchParams(window.__QPAYLOAD||"");if(qp.get("seed")&&!qp.get("set")){var qm=qp.get("mode");if(qm==="sheet"||qm==="exam"){qp.set("tmode",qm);qp.delete("mode");window.__QPAYLOAD=qp.toString();}}}catch(e){}
+  try{var qp=new URLSearchParams(window.__QPAYLOAD||"");if(qp.get("seed")&&!qp.get("set")){var qm=qp.get("mode");var qv=(typeof tViewChoice==="function")?tViewChoice():"";if(qv==="sheet"&&!window.__LOCAL_COURSE){if(qm==="sheet"||qm==="exam")qp.set("tmode",qm);qp.set("mode","sheet");window.__QPAYLOAD=qp.toString();}else if(qm==="sheet"||qm==="exam"){qp.set("tmode",qm);qp.delete("mode");window.__QPAYLOAD=qp.toString();}}}catch(e){}
   var touched=applyURL();
   /* The start functions read their scope back from the picker form (readUnits and readInds inside settings), which the normal boot syncs from state right after applyURL. This boot runs at fetch resolution, after the picker was rendered, so sync the form here or the applied units are overwritten by the unchecked boxes and the dispatch deals nothing. */
   try{if(typeof unitCheckboxes==="function")unitCheckboxes();if(typeof renderIndicators==="function")renderIndicators();}catch(e){}
@@ -8139,7 +8148,17 @@ function tSeedCodeTaken(code,query){
    second, older code printed on it would only send students to
    the wrong set. A set arrived at by a full QR address knows no
    code to carry (the address is the set, not its alias), so that
-   path prints as it always has. */
+   path prints as it always has.
+   View switch (Dec 16, 2026): a practice-valued or exam-valued
+   set opened as a sheet (view=sheet, below) is the same frozen
+   questions in the same order under a sheet set value, so the
+   expected value here is that sheet value built from the address
+   set value, token for token (an exam value's two sections join
+   in order, the same flattening the practice view uses). The
+   sheet then prints under the opened code with no mint, exactly
+   as a sheet-valued set does. The sheet action in the
+   teacher drawer and the view switch bar write ocode the
+   same way the teacher bar does. */
 var _openedPrint=null;
 function tOpenedPrintHere(view,salt){
   if(_openedPrint)return (_openedPrint.view===view&&_openedPrint.salt===salt)?_openedPrint:null;
@@ -8152,8 +8171,15 @@ function tOpenedPrintHere(view,salt){
     var parts=set.split(":");
     if(parts.length<3)return null;
     var want=parts[0].charAt(0)==="s"?"sheet":(parts[0].charAt(0)==="e"?"exam":"");
-    if(want!==view||parts[1]!==salt)return null;
-    sv=set;
+    if(parts[1]!==salt)return null;
+    if(want===view)sv=set;
+    else if(view==="sheet"&&(want==="exam"||parts[0].charAt(0)==="p")){
+      /* The sheet rendering of a practice or exam set value:
+         same salt, same tokens, same order, sheet tag. */
+      var body=parts.slice(2).join(":");
+      var toks=body.split(/[;,]/).filter(function(t){return !!t;});
+      sv="s"+(parts[0].indexOf("*")>=0?"*":"")+":"+salt+":"+toks.join(",");
+    }else return null;
     /* A registry copy already in hand outranks the address: if it
        says this code names a different set value, the code is not
        trusted at all. Absence says nothing (the fetches may not
@@ -8326,9 +8352,60 @@ function tPrintCodeBlock(view){
    they always have. An edited set re-mints when it is printed;
    the printed code keeps pointing at the original set, which is
    why the editable view sits one click deep rather than at the
-   code's front door. */
+   code's front door.
+   ---- practice or sheet, one loaded set (Dec 16, 2026) ----
+   Jason's question: when a set is loaded, can a teacher click
+   into either the online practice or the sheet version? The
+   frozen set behind a code is one list of questions either way;
+   the rendering is a choice, so the address gains one: view=
+   online or view=sheet, on a codeopen address or on a direct
+   set address. A new parameter, not mode: mode already
+   dispatches fresh deals from settings and is deleted or moved
+   aside by code entry, while view only ever chooses how a
+   loaded frozen set renders, and no address carried it before.
+   With no view choice every route behaves exactly as before:
+   code entry lands on practice, a shared set link keeps the
+   view its set value names, play.html is untouched. With a
+   choice, tRebuildFromURL routes the frozen tokens into the
+   practice render or the sheet render, same tokens, same
+   order, either way: the fresh-sheet default sort runs only in
+   startSheet at creation and never here, and nothing re-deals.
+   An exam set value flattens the way the practice view already
+   flattens it, selected response first, then constructed
+   response; the exam paper route stays beside the switch for
+   the paper in its own format. A seed-derived code has no
+   frozen tokens: view=sheet on its codeopen address keeps the
+   seeded sheet dispatch instead of moving the mode aside, and
+   view=online draws the seeded practice set, the two seeded
+   renders the teacher link already moved between. The local
+   Assessment Builder ignores the choice whole: online practice
+   is off there and its registry surface is unchanged.
+   The bar (tCodeTeacherBar, name kept for its call sites) now
+   offers both views on a loaded set: Online practice and
+   Sheet, the current one marked, the other a link. The sheet
+   link is the teacher print or edit route and says so, because
+   the sheet carries the answer key: it keeps the one-click-deep
+   standing the teacher route always had, and it carries the
+   opened code so the unchanged sheet prints under that code.
+   A direct student practice link gains no bar, exactly as
+   before; code arrivals, teacher views, and sheet or exam
+   landings carry it. */
 function tCodeVia(){
   try{var v=new URLSearchParams(window.__QPAYLOAD||location.search).get("via");return v==="code"||v==="qr";}catch(e){return false;}
+}
+function tViewChoice(){
+  /* The outer address first: on a codeopen address the choice
+     rides outside the registered payload, and the payload
+     propagation (tCodeOpenVia in the shell builder) copies it
+     in for the rest of the boot. window.location.search is the
+     true outer address; a plain location.search read in this
+     snippet is rewritten by the builder to consult the code
+     payload first. */
+  try{
+    var v=new URLSearchParams(window.location.search).get("view");
+    if(v!=="sheet"&&v!=="online")v=new URLSearchParams(window.__QPAYLOAD||location.search).get("view");
+    return (v==="sheet"||v==="online")?v:"";
+  }catch(e){return "";}
 }
 function tCodePracticeFromSet(view,salt,body,edited,s){
   /* The practice render of a sheet or exam set value: the same
@@ -8338,7 +8415,7 @@ function tCodePracticeFromSet(view,salt,body,edited,s){
      "p" branch sets up. */
   var avoid={},items=[];
   var push=function(tok){if(tok){var q=tBuildTok(tok,avoid,salt);if(q)items.push(q);}};
-  if(view==="s"){body.split(",").forEach(push);}
+  if(view==="s"||view==="p"){body.split(",").forEach(push);}
   else if(view==="e"){var segs=body.split(";");(segs[0]?segs[0].split(","):[]).forEach(push);(segs[1]?segs[1].split(","):[]).forEach(push);}
   else return false;
   if(!items.length)return false;
@@ -8351,12 +8428,41 @@ function tCodePracticeFromSet(view,salt,body,edited,s){
   $("session").scrollIntoView({behavior:scrollBehavior()});
   return true;
 }
+function tCodeSheetFromSet(view,salt,body,edited,s){
+  /* The sheet render of a practice, sheet or exam set value
+     (Dec 16, 2026): the mirror of tCodePracticeFromSet, and of
+     the sheet branch of tRebuildFromURL. The tokens build in
+     their frozen order and the items go to the sheet renderer
+     in that order: no fresh-sheet default sort, no re-deal, so
+     the sheet and the practice view of one code carry the
+     identical questions in the identical order. The teacher
+     context is the sheet branch's own, salt included, so
+     editing, printing and the opened-code reuse all behave as
+     they do on a sheet-valued set. */
+  var avoid={},items=[];
+  var push=function(tok){if(tok){var q=tBuildTok(tok,avoid,salt);if(q)items.push(q);}};
+  if(view==="s"||view==="p"){body.split(",").forEach(push);}
+  else if(view==="e"){var segs=body.split(";");(segs[0]?segs[0].split(","):[]).forEach(push);(segs[1]?segs[1].split(","):[]).forEach(push);}
+  else return false;
+  if(!items.length)return false;
+  stopExamTimer();
+  sessionSeed="";
+  T=null;
+  sheetState={items:items,s:s,thin:false};
+  if(TEACHER)T={view:"sheet",salt:salt,scope:{units:s.units.slice(),inds:s.inds.slice(),midCap:!!s.midCap,finalCap:!!s.finalCap},edited:edited,textEdited:false,picker:null};
+  if(!TEACHER&&SHUFFLE_OPTS){sheetState.items=sheetState.items.map(shufQ);}
+  renderSheet();
+  var sess=$("session");if(sess)sess.scrollIntoView({behavior:scrollBehavior()});
+  return true;
+}
 function tCodeTeacherURL(){
   var p=new URLSearchParams(window.__QPAYLOAD||location.search);
   var tmode=p.get("tmode")||"";
   var set=p.get("set");
   if(set){var vt=set.split(":")[0].charAt(0);tmode=(vt==="s")?"sheet":((vt==="e")?"exam":"");}
-  p.delete("via");p.delete("tmode");p.delete("ocode");p.set("teacher","1");
+  var ocodeIn=String(p.get("ocode")||"").toUpperCase();
+  if(!/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(ocodeIn))ocodeIn="";
+  p.delete("via");p.delete("tmode");p.delete("ocode");p.delete("view");p.set("teacher","1");
   if(tmode)p.set("mode",tmode);else p.delete("mode");
   /* Carry the code this set was opened under (Dec 11, 2026), so
      an unchanged set prints under its own code instead of minting
@@ -8364,63 +8470,127 @@ function tCodeTeacherURL(){
      decides whether it may be shown. The code is the one the boot
      recorded for the set on screen, or, for a seeded arrival the
      boot records no fingerprint for, the code the arrival itself
-     names. This bar only stands on a code-arrived student page,
-     so the code carried is always a student front-door code. A
-     practice-valued set has no paper to keep a code on, and a
-     full QR address knows no code at all: both links go exactly
-     as they always have. */
-  if(tmode==="sheet"||tmode==="exam"){
-    var code="";
-    try{
-      if(typeof _openedSet!=="undefined"&&_openedSet&&_openedSet.code){if(tSetFingerprint()===_openedSet.fp)code=_openedSet.code;}
-      else if(typeof tOpenedCodeHere==="function")code=tOpenedCodeHere();
-    }catch(e){}
-    code=String(code||"").toUpperCase();
-    if(/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(code))p.set("ocode",code);
-  }
+     names. A practice-valued set carries it too since Dec 16,
+     2026: the view switch gives it a sheet paper to keep the
+     code on, and tOpenedPrintHere accepts the sheet rendering
+     of its set value. A full QR address knows no code at all
+     and its link goes exactly as it always has. */
+  var code="";
+  try{
+    if(typeof _openedSet!=="undefined"&&_openedSet&&_openedSet.code){if(tSetFingerprint()===_openedSet.fp)code=_openedSet.code;}
+    else if(typeof tOpenedCodeHere==="function")code=tOpenedCodeHere();
+  }catch(e){}
+  code=String(code||ocodeIn||"").toUpperCase();
+  if(/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(code))p.set("ocode",code);
   return location.pathname+"?"+p.toString();
 }
-function tCodeTeacherBar(){
-  if(!tCodeVia()||TEACHER)return;
-  var sess=$("session");if(!sess)return;
-  if(!current||!current.length)return;
-  if(!document.getElementById("againBtn"))return;
-  if(sess.querySelector(".codeteach"))return;
-  var bar=document.createElement("div");bar.className="codeteach";
-  var a=document.createElement("a");
-  var url=tCodeTeacherURL();
-  if(url.length>7000){
-    /* The teacher address of an over-long set cannot be opened
-       as a URL either (URI Too Long, Nov 24, 2026, the same wall
-       the code opening hit). The link mints a registry code for
-       the teacher address on click, stores it as the code
-       payload, and follows the short code address instead, so
-       the print and edit view opens exactly as it does for an
-       ordinary set. If minting fails the direct address is
-       followed, as before. When the address carries the opened
-       code (Dec 11, 2026), no mint is needed at all: the opened
-       code itself keys the session payload, the landing boot
-       reads the teacher address out of the payload before any
-       registry fetch, and if the payload is ever lost the short
-       address simply resolves the original student code, which
-       is the safe door to land on. */
-    a.href="#";
-    a.addEventListener("click",function(ev){
-      ev.preventDefault();
-      var code="";
-      try{code=String(new URLSearchParams(url.split("?")[1]||"").get("ocode")||"").toUpperCase();}catch(e){}
-      if(!/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(code))code=tLinkCodeFor(url);
-      if(!code){location.href=url;return;}
-      var q=url.split("?")[1]||"";
-      try{sessionStorage.setItem("raCodePayload",JSON.stringify({code:code,q:q}));}catch(e){}
-      var course=new URLSearchParams(q).get("course")||"";
-      location.href=location.pathname+"?course="+encodeURIComponent(course)+"&codeopen="+encodeURIComponent(code);
-    });
-  }else{
-    a.href=url;
+function tViewSwitchURL(target){
+  /* The other view of the set on screen (Dec 16, 2026), as a
+     full address built from the loaded address, the teacher
+     bar's own pattern: the frozen set value rides unchanged,
+     only the rendering choice and the teacher flag move. The
+     sheet target is the teacher print or edit address with
+     view=sheet on it; the online target keeps the teacher flag
+     only when the teacher is already in a teacher view. A
+     seeded set has no set value: its sheet target is the
+     seeded sheet dispatch (mode=sheet) and its online target
+     the seeded practice dispatch, with view=sheet left on so
+     the landing bar knows the choice was made. */
+  if(target==="sheet"){
+    var p=new URLSearchParams(tCodeTeacherURL().split("?")[1]||"");
+    p.set("mode","sheet");p.set("view","sheet");
+    return location.pathname+"?"+p.toString();
   }
-  a.textContent=T9("Teacher: print or edit this set","Enseignant : imprimer ou modifier cet ensemble");
-  bar.appendChild(a);
+  var q=new URLSearchParams(window.__QPAYLOAD||location.search);
+  if(tCodeVia())q.set("via","code");else q.delete("via");
+  q.delete("mode");
+  q.set("view","online");
+  if(TEACHER)q.set("teacher","1");
+  else{q.delete("teacher");q.delete("ocode");}
+  return location.pathname+"?"+q.toString();
+}
+function tWireSetLink(a,url){
+  /* A set link as a real href, unless the address is over-long:
+     then the click stores it as the code payload and follows
+     the short code address, the teacher bar's route since
+     Nov 24, 2026. The outer address keeps the view, teacher
+     and ocode choices, so the landing reads them whether the
+     payload is still in session storage or the code resolves
+     through the registry. */
+  if(url.length<=7000){a.href=url;return;}
+  a.href="#";
+  a.addEventListener("click",function(ev){
+    ev.preventDefault();
+    var q=url.split("?")[1]||"",qp=new URLSearchParams(q);
+    var code=String(qp.get("ocode")||"").toUpperCase();
+    if(!/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(code))code=tLinkCodeFor(url);
+    if(!code){location.href=url;return;}
+    try{sessionStorage.setItem("raCodePayload",JSON.stringify({code:code,q:q}));}catch(e){}
+    var out=new URLSearchParams();
+    out.set("course",qp.get("course")||"");out.set("codeopen",code);
+    ["view","teacher","ocode"].forEach(function(k){if(qp.get(k))out.set(k,qp.get(k));});
+    location.href=location.pathname+"?"+out.toString();
+  });
+}
+function tCodeTeacherBar(){
+  /* The view switch bar on a loaded set (Dec 16, 2026; the
+     routing comment above carries the design). Name and call
+     sites kept from the teacher bar it grew from. It stands
+     only while the loaded set is the set on screen: any edit
+     re-renders the session and the bar goes with it, so it can
+     never offer the original set beside an edited one. */
+  if(window.__LOCAL_COURSE)return;
+  var sess=$("session");if(!sess)return;
+  if(sess.querySelector(".codeteach"))return;
+  var p,outer;
+  try{p=new URLSearchParams(window.__QPAYLOAD||location.search);outer=new URLSearchParams(window.location.search);}catch(e){return;}
+  var setVal=p.get("set"),seed=p.get("seed");
+  var codeArrival=tCodeVia()||!!outer.get("codeopen")||!!window.__QOPENED;
+  if(!setVal&&!(seed&&(codeArrival||TEACHER||tViewChoice())))return;
+  var cur="";
+  if(current&&current.length&&document.getElementById("againBtn"))cur="online";
+  else if(typeof sheetState!=="undefined"&&sheetState&&sheetState.items&&sheetState.items.length&&document.getElementById("printBtn"))cur="sheet";
+  else if(typeof examState!=="undefined"&&examState&&examState.ex&&document.getElementById("printPaperBtn"))cur="exam";
+  if(!cur)return;
+  /* A direct student practice link gains no bar, exactly as
+     before: the sheet link is a teacher route and is not
+     advertised on the student front door unless the set
+     arrived by code, a view choice was made, or the teacher
+     view is already on. Sheet and exam landings already carry
+     the paper and its key, so the switch back stands there. */
+  if(cur==="online"&&!TEACHER&&!codeArrival&&!tViewChoice())return;
+  var origin=setVal?setVal.split(":")[0].charAt(0):((p.get("tmode")==="exam"||p.get("mode")==="exam")?"e":"s");
+  var bar=document.createElement("div");bar.className="codeteach viewswitch";
+  var lead=document.createElement("span");
+  lead.textContent=T9("Open this set as: ","Ouvrir cet ensemble : ");
+  bar.appendChild(lead);
+  var first=true;
+  var addItem=function(label,url,current,dataKey){
+    if(!first)bar.appendChild(document.createTextNode(" \u00B7 "));
+    first=false;
+    if(current){
+      var st=document.createElement("strong");
+      st.setAttribute("aria-current","page");st.textContent=label;
+      bar.appendChild(st);return;
+    }
+    var a=document.createElement("a");
+    if(dataKey)a.setAttribute(dataKey,"1");
+    a.textContent=label;
+    tWireSetLink(a,url);
+    bar.appendChild(a);
+  };
+  addItem(T9("Online practice","Pratique en ligne"),
+    cur==="online"?"":tViewSwitchURL("online"),cur==="online","data-view-online");
+  /* An exam-valued set keeps its own paper route beside the
+     switch: the sheet rendering flattens the sections, and a
+     teacher who wants the exam paper in its own format should
+     not have to go looking for it. It stands first among the
+     links, where the teacher route has always stood. */
+  if(origin==="e"&&cur!=="exam")
+    addItem(T9("Teacher: print or edit this set","Enseignant : imprimer ou modifier cet ensemble"),
+      tCodeTeacherURL(),false,"data-teacher-paper");
+  addItem(T9("Sheet (teacher: print or edit)","Feuille (enseignant : imprimer ou modifier)"),
+    cur==="sheet"?"":tViewSwitchURL("sheet"),cur==="sheet","data-view-sheet");
   sess.insertBefore(bar,sess.firstChild);
 }
 /* ---- set file names: course, kind, scope, code (Nov 18, 2026) ---- */
@@ -9731,6 +9901,9 @@ function tRebuildFromURL(){
   var view=vtag.charAt(0),edited=vtag.indexOf("*")>=0;
   var s=settings();
   if(window.__LOCAL_COURSE&&!(TEACHER&&(view==="e"||view==="s"))){tLocalPracticeOff();return false;}
+  var _vc=window.__LOCAL_COURSE?"":tViewChoice();
+  if(_vc==="sheet")return tCodeSheetFromSet(view,salt,body,edited,s);
+  if(_vc==="online"&&view!=="p")return tCodePracticeFromSet(view,salt,body,edited,s);
   if(tCodeVia()&&view!=="p")return tCodePracticeFromSet(view,salt,body,edited,s);
   if(view==="p"){
     var avoid={},items=[];
@@ -14613,7 +14786,7 @@ else if(new URLSearchParams(window.__QPAYLOAD||location.search).get("set")&&tReb
   countEvent("practice_start",[analyticsCourse(),(_lu&&_lu.length===1)?("u"+_lu[0]):"all",TEACHER?"teacher":"student"]);
 }
 else if(urlTouched&&new URLSearchParams(window.__QPAYLOAD||location.search).get("nostart")!=="1"&&(new URLSearchParams(window.__QPAYLOAD||location.search).get("unit")||new URLSearchParams(window.__QPAYLOAD||location.search).get("preset")||new URLSearchParams(window.__QPAYLOAD||location.search).get("indicator"))){
-  var _m=(new URLSearchParams(window.__QPAYLOAD||location.search).get("mode"));if(window.__LOCAL_COURSE&&!TEACHER&&(_m==="sheet"||_m==="worksheet"||_m==="exam")){tLocalPracticeOff();}else if(_m==="sheet"||_m==="worksheet"){startSheet();}else if(_m==="exam"){startExam();}else{startOnline();}
+  var _m=(new URLSearchParams(window.__QPAYLOAD||location.search).get("mode"));if(!window.__LOCAL_COURSE&&tViewChoice()==="sheet"&&new URLSearchParams(window.__QPAYLOAD||location.search).get("seed")&&!new URLSearchParams(window.__QPAYLOAD||location.search).get("set")){startSheet();}else if(window.__LOCAL_COURSE&&!TEACHER&&(_m==="sheet"||_m==="worksheet"||_m==="exam")){tLocalPracticeOff();}else if(_m==="sheet"||_m==="worksheet"){startSheet();}else if(_m==="exam"){startExam();}else{startOnline();}
 }
 /* The builder language toggle (Jason, Dec 10, 2026), local
    course pages only, beside All courses, labelled in the other

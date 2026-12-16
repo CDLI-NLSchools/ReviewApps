@@ -6896,8 +6896,8 @@ rep('    +\' <label class="hint">\'+L9("Worked examples in student links:","Exem
     '    +\' <label class="hint">\'+T9("Worked examples in student links:","Exemples travaillés dans les liens des élèves :")+\' <select id="tExSel"><option value="on"\'+(ep==="on"?" selected":"")+\'>\'+T9("On","Activés")+\'</option><option value="off"\'+(ep==="off"?" selected":"")+\'>\'+T9("Off","Désactivés")+\'</option></select></label>\'', count=1)  # chrome re-key
 rep('    +\' <label class="hint">\'+L9("Retry checking in student links:","Correction des reprises dans les liens des élèves :")+\' <select id="tRetrySel"><option value="switch"\'+(rp==="switch"?" selected":"")+\'>\'+L9("Switch to as-you-go","Passer à la correction au fur et à mesure")+\'</option><option value="keep"\'+(rp==="keep"?" selected":"")+\'>\'+L9("Keep the first set\'s mode","Garder le mode de la première série")+\'</option></select></label>\';',
     '    +\' <label class="hint">\'+T9("Retry checking in student links:","Correction des reprises dans les liens des élèves :")+\' <select id="tRetrySel"><option value="switch"\'+(rp==="switch"?" selected":"")+\'>\'+T9("Switch to as-you-go","Passer à la correction au fur et à mesure")+\'</option><option value="keep"\'+(rp==="keep"?" selected":"")+\'>\'+T9("Keep the first set\'s mode","Garder le mode de la première série")+\'</option></select></label>\';', count=1)  # chrome re-key
-rep('  a.textContent=L9("Teacher: print or edit this set","Enseignant : imprimer ou modifier cet ensemble");',
-    '  a.textContent=T9("Teacher: print or edit this set","Enseignant : imprimer ou modifier cet ensemble");', count=1)  # chrome re-key
+rep('    addItem(L9("Teacher: print or edit this set","Enseignant : imprimer ou modifier cet ensemble"),',
+    '    addItem(T9("Teacher: print or edit this set","Enseignant : imprimer ou modifier cet ensemble"),', count=1)  # chrome re-key; the view switch bar (Dec 16, 2026) carries the label in its addItem call
 rep('    if(statusEl)statusEl.textContent=L9("Selections link copied: everyone who opens it gets a different set of questions from the same selections.","Lien des sélections copié : chaque personne qui l\'ouvre reçoit une série de questions différente tirée des mêmes sélections.");',
     '    if(statusEl)statusEl.textContent=T9("Selections link copied: everyone who opens it gets a different set of questions from the same selections.","Lien des sélections copié : chaque personne qui l\'ouvre reçoit une série de questions différente tirée des mêmes sélections.");', count=1)  # chrome re-key
 rep('      if(statusEl)statusEl.textContent=L9("Word file downloaded (","Fichier Word téléchargé (")+wordName+L9("). Open it in Word: every equation in it is a native Word equation, ready to edit or print.","). Ouvre-le dans Word : chaque équation est une équation Word native, prête à modifier ou à imprimer.");',
@@ -8155,6 +8155,69 @@ rep('(exSuppressed()?L9("Work out the first step',
 # similar example where a close one exists.
 rep('d=FR9?(n+" questions de pratique, "+chk+", avec un indice, un exemple travaillé et une solution détaillée complète pour chaque question."):(n+" practice questions, "+chk+". Every question has "+(window.__COURSE&&window.__COURSE.hints?"a hint, ":"")+"a worked example and a full worked solution.");',
     'd=FR9?(n+" questions de pratique, "+chk+". Chaque question a un indice et une solution détaillée complète, et un exemple similaire quand il en existe un de vraiment semblable."):(n+" practice questions, "+chk+". Every question has "+(window.__COURSE&&window.__COURSE.hints?"a hint and ":"")+"a full worked solution, and a similar example where a truly similar one exists.");', count=1)
+
+
+# ---------- practice or sheet: one loaded set, either view (Dec 16, 2026) ----------
+# Jason's question, queued as this shell pass: when a set is
+# loaded, can a teacher click into either the online practice or
+# the sheet version? The frozen set behind a code is one list of
+# questions either way, so the rendering becomes a choice the
+# address carries: view=online or view=sheet, on a codeopen
+# address or a direct set address. The helpers, the sheet
+# conversion, the switch bar and the opened-code reuse for a
+# sheet rendering of a practice or exam set live in
+# snippets/printcode.js.txt; the My Sets row actions live in
+# snippets/mysets.js.txt. The reps here are the wiring into
+# machinery the snippets cannot reach: the set rebuild routing,
+# the codeopen payload propagation, and the seeded dispatch.
+# With no view choice every route is byte for byte the behaviour
+# it was: code entry lands on practice, a shared set link keeps
+# the view its set value names, the player is untouched. The
+# local Assessment Builder ignores the choice whole.
+rep('  if(window.__LOCAL_COURSE&&!(TEACHER&&(view==="e"||view==="s"))){tLocalPracticeOff();return false;}\n  if(tCodeVia()&&view!=="p")return tCodePracticeFromSet(view,salt,body,edited,s);',
+    '  if(window.__LOCAL_COURSE&&!(TEACHER&&(view==="e"||view==="s"))){tLocalPracticeOff();return false;}\n'
+    '  var _vc=window.__LOCAL_COURSE?"":tViewChoice();\n'
+    '  if(_vc==="sheet")return tCodeSheetFromSet(view,salt,body,edited,s);\n'
+    '  if(_vc==="online"&&view!=="p")return tCodePracticeFromSet(view,salt,body,edited,s);\n'
+    '  if(tCodeVia()&&view!=="p")return tCodePracticeFromSet(view,salt,body,edited,s);', count=1)
+# The codeopen address carries the choice outside the registered
+# payload, so the payload propagation copies view, teacher=1 and
+# ocode in beside via: the landing boot then reads one address,
+# whether the payload came from session storage or the registry
+# fetch. Only a valid view and a code-shaped ocode propagate,
+# and teacher only ever propagates on, never off: a teacher
+# code's payload keeps its flag whatever the outer address says.
+rep('''function tCodeOpenVia(q,sp){
+  try{var via=sp.get("via");if(via){var p=new URLSearchParams(q);if(!p.get("via")){p.set("via",via);return p.toString();}}}catch(e){}
+  return q;
+}''',
+    '''function tCodeOpenVia(q,sp){
+  try{
+    var p=new URLSearchParams(q),changed=false,via=sp.get("via");
+    if(via&&!p.get("via")){p.set("via",via);changed=true;}
+    var vw=sp.get("view");
+    if((vw==="sheet"||vw==="online")&&p.get("view")!==vw){p.set("view",vw);changed=true;}
+    if(sp.get("teacher")==="1"&&p.get("teacher")!=="1"){p.set("teacher","1");changed=true;}
+    var oc=String(sp.get("ocode")||"").toUpperCase();
+    if(/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(oc)&&p.get("ocode")!==oc){p.set("ocode",oc);changed=true;}
+    if(changed)return p.toString();
+  }catch(e){}
+  return q;
+}''', count=1)
+# A seed-derived code under a view choice: view=sheet keeps the
+# seeded sheet dispatch (the mode is set, not moved aside) and
+# view=online draws the seeded practice set, in both the
+# codeopen boot and the direct boot dispatch. No choice keeps
+# the Nov 27, 2026 rule exactly: a seeded code is a student
+# front-door arrival and draws as practice.
+rep('if(qp.get("seed")&&!qp.get("set")){var qm=qp.get("mode");if(qm==="sheet"||qm==="exam"){qp.set("tmode",qm);qp.delete("mode");window.__QPAYLOAD=qp.toString();}}',
+    'if(qp.get("seed")&&!qp.get("set")){var qm=qp.get("mode");var qv=(typeof tViewChoice==="function")?tViewChoice():"";'
+    'if(qv==="sheet"&&!window.__LOCAL_COURSE){if(qm==="sheet"||qm==="exam")qp.set("tmode",qm);qp.set("mode","sheet");window.__QPAYLOAD=qp.toString();}'
+    'else if(qm==="sheet"||qm==="exam"){qp.set("tmode",qm);qp.delete("mode");window.__QPAYLOAD=qp.toString();}}', count=1)
+rep('  var _m=(new URLSearchParams(window.__QPAYLOAD||location.search).get("mode"));if(window.__LOCAL_COURSE&&!TEACHER&&(_m==="sheet"||_m==="worksheet"||_m==="exam")){tLocalPracticeOff();}else if(_m==="sheet"||_m==="worksheet"){startSheet();}else if(_m==="exam"){startExam();}else{startOnline();}',
+    '  var _m=(new URLSearchParams(window.__QPAYLOAD||location.search).get("mode"));'
+    'if(!window.__LOCAL_COURSE&&tViewChoice()==="sheet"&&new URLSearchParams(window.__QPAYLOAD||location.search).get("seed")&&!new URLSearchParams(window.__QPAYLOAD||location.search).get("set")){startSheet();}'
+    'else if(window.__LOCAL_COURSE&&!TEACHER&&(_m==="sheet"||_m==="worksheet"||_m==="exam")){tLocalPracticeOff();}else if(_m==="sheet"||_m==="worksheet"){startSheet();}else if(_m==="exam"){startExam();}else{startOnline();}', count=1)
 
 
 # ---------- em dash sweep (Jason's global rule: no em dashes anywhere) ----------
