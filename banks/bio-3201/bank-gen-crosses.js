@@ -160,6 +160,18 @@ function bxgCrossSentence(t, tpl1, tpl2) {
 
 /* ---------- 6.2 monohybrid: dominant phenotype probability ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: bio-u2-62-g01
+// CONTEXT: bio-u2-62-g02
+// CONTEXT: bio-u2-62-g03
+// CONTEXT: bio-u2-62-g04
+// CONTEXT: bio-u2-63-g01
+// CONTEXT: bio-u2-63-g02
+// CONTEXT: bio-u2-63-g03
+// CONTEXT: bio-u2-63-g04
 E("bio-u2-62-g01", 2, ["6.2"], 2, "gen", function () {
   var t = pick(BXG_MONO), tpl = pick([["Aa", "Aa"], ["Aa", "aa"]]);
   var g1 = bxgTG(t, tpl[0]), g2 = bxgTG(t, tpl[1]);

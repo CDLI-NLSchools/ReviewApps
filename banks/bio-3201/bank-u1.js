@@ -216,6 +216,29 @@
 // blueprint's 12 CR marks).
 
 /* ---------- 5.1 Mitosis and the Cell Cycle ---------- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: bio-u1-52-q02
+// CONTEXT: bio-u1-53-q01
+// CONTEXT: bio-u1-57-q05
+// CONTEXT: bio-u1-57-q08
+// CONTEXT: bio-u1-57-q09
+// CONTEXT: bio-u1-57-q13
+// CONTEXT: bio-u1-58-q04
+// CONTEXT: bio-u1-59-q09
+// CONTEXT: bio-u1-59-q18
+// CONTEXT: bio-u1-59-q19
+// CONTEXT: bio-u1-84-q01
+// CONTEXT: bio-u1-510-q04
+// CONTEXT: bio-u1-510-q06
+// CONTEXT: bio-u1-510-q07
+// CONTEXT: bio-u1-510-q08
+// CONTEXT: bio-u1-85-q02
+// CONTEXT: bio-u1-85-q04
+// CONTEXT: bio-u1-cr-q02
+// CONTEXT: bio-u1-cr-q03
 E("bio-u1-51-q01",1,["5.1"],1,"var",varset([
   function(){
     return mcq("How is genetic material organized in a eukaryotic nucleus when the cell is not actively dividing?",

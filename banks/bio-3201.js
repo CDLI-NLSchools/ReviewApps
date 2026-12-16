@@ -222,6 +222,29 @@
 // blueprint's 12 CR marks).
 
 /* ---------- 5.1 Mitosis and the Cell Cycle ---------- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: bio-u1-52-q02
+// CONTEXT: bio-u1-53-q01
+// CONTEXT: bio-u1-57-q05
+// CONTEXT: bio-u1-57-q08
+// CONTEXT: bio-u1-57-q09
+// CONTEXT: bio-u1-57-q13
+// CONTEXT: bio-u1-58-q04
+// CONTEXT: bio-u1-59-q09
+// CONTEXT: bio-u1-59-q18
+// CONTEXT: bio-u1-59-q19
+// CONTEXT: bio-u1-84-q01
+// CONTEXT: bio-u1-510-q04
+// CONTEXT: bio-u1-510-q06
+// CONTEXT: bio-u1-510-q07
+// CONTEXT: bio-u1-510-q08
+// CONTEXT: bio-u1-85-q02
+// CONTEXT: bio-u1-85-q04
+// CONTEXT: bio-u1-cr-q02
+// CONTEXT: bio-u1-cr-q03
 E("bio-u1-51-q01",1,["5.1"],1,"var",varset([
   function(){
     return mcq("How is genetic material organized in a eukaryotic nucleus when the cell is not actively dividing?",
@@ -1728,6 +1751,42 @@ E("bio-u1-cr-q03",1,["8.4"],2,"var",varset([
 
 /* ---------- 6.1 Mendel and the Concept of the Gene ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: bio-u2-62-q04
+// CONTEXT: bio-u2-62-q05
+// CONTEXT: bio-u2-62-q06
+// CONTEXT: bio-u2-62-q07
+// CONTEXT: bio-u2-62-q08
+// CONTEXT: bio-u2-62-q09
+// CONTEXT: bio-u2-62-q11
+// CONTEXT: bio-u2-62-q13
+// CONTEXT: bio-u2-62-q14
+// CONTEXT: bio-u2-62-q15
+// CONTEXT: bio-u2-62-q16
+// CONTEXT: bio-u2-62-q17
+// CONTEXT: bio-u2-62-q19
+// CONTEXT: bio-u2-63-q04
+// CONTEXT: bio-u2-63-q05
+// CONTEXT: bio-u2-63-q06
+// CONTEXT: bio-u2-63-q08
+// CONTEXT: bio-u2-63-q10
+// CONTEXT: bio-u2-63-q12
+// CONTEXT: bio-u2-63-q13
+// CONTEXT: bio-u2-63-q14
+// CONTEXT: bio-u2-63-q15
+// CONTEXT: bio-u2-63-q18
+// CONTEXT: bio-u2-64-q02
+// CONTEXT: bio-u2-64-q03
+// CONTEXT: bio-u2-64-q05
+// CONTEXT: bio-u2-64-q06
+// CONTEXT: bio-u2-64-q07
+// CONTEXT: bio-u2-62-cr1
+// CONTEXT: bio-u2-64-cr2
+// CONTEXT: bio-u2-68-q02
+// CONTEXT: bio-u2-68-cr1
 E("bio-u2-61-q01",2,["6.1"],1,"var",varset([
   function(){
     return mcq("Which observation from Mendel's pea plant experiments led him to propose the idea of dominant and recessive traits?",
@@ -3018,6 +3077,22 @@ BANK.forEach(function(e){if(e.unit===2&&e.indicators.some(function(c){return ["6
 
 /* ---------- 7.1 Natural Selection & Biodiversity ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: bio-u3-71-q08
+// CONTEXT: bio-u3-71-q09
+// CONTEXT: bio-u3-72-q09
+// CONTEXT: bio-u3-72-q12
+// CONTEXT: bio-u3-73-q07
+// CONTEXT: bio-u3-78-q03
+// CONTEXT: bio-u3-78-q04
+// CONTEXT: bio-u3-78-q09
+// CONTEXT: bio-u3-78-q11
+// CONTEXT: bio-u3-71-cr1
+// CONTEXT: bio-u3-75-cr1
+// CONTEXT: bio-u3-78-cr1
 E("bio-u3-71-q01",3,["7.1"],2,"var",varset([
   function(){
     return mcq("Charles Darwin was heavily influenced by Charles Lyell’s principles of geology. Which of the following best describes their relationship?",
@@ -4117,6 +4192,18 @@ function bxgCrossSentence(t, tpl1, tpl2) {
 
 /* ---------- 6.2 monohybrid: dominant phenotype probability ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: bio-u2-62-g01
+// CONTEXT: bio-u2-62-g02
+// CONTEXT: bio-u2-62-g03
+// CONTEXT: bio-u2-62-g04
+// CONTEXT: bio-u2-63-g01
+// CONTEXT: bio-u2-63-g02
+// CONTEXT: bio-u2-63-g03
+// CONTEXT: bio-u2-63-g04
 E("bio-u2-62-g01", 2, ["6.2"], 2, "gen", function () {
   var t = pick(BXG_MONO), tpl = pick([["Aa", "Aa"], ["Aa", "aa"]]);
   var g1 = bxgTG(t, tpl[0]), g2 = bxgTG(t, tpl[1]);
@@ -5720,6 +5807,13 @@ function toBank(q) {
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. The taught two-step pedigree diagnosis applied to a freshly generated pedigree each deal; the checklist (does it skip generations, who is affected, is there father-to-son transmission) is the same however the pedigree is drawn.
 // LEVELBASIS: bio-u2-64-gen-mode=pedigree pattern from the taught two-step diagnosis on a generated pedigree
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: bio-u2-64-gen-mode
+// CONTEXT: bio-u2-64-gen-genotype
+// CONTEXT: bio-u2-64-gen-probability
 E("bio-u2-64-gen-mode", 2, ["6.4"], 2, "gen", function () {
   var q = null;
   for (var k = 0; k < 30 && !q; k++) q = PED64.make(Math.random, "mode");
@@ -5769,3 +5863,10 @@ window.__BANK_BIMODAL={"bio-gen-66-mrna":"a","bio-gen-66-rep":"a","bio-gen-67-aa
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
 window.__BANK_LEVELBASIS={"bio-gen-68-aa":"translation of the mutated sequence with the codon table","bio-gen-68-indel":"one recalled rule: a single-base insertion or deletion is a frameshift","bio-u1-58-q06":"graph interpretation: hormone levels high at day 28 point to implantation maintaining the corpus luteum","bio-u1-86-q02":"argument evaluation where the overclaiming options eliminate themselves","bio-u1-87-q01":"argument evaluation where the overclaiming options eliminate themselves","bio-u1-88-q03":"argument evaluation where the impossible and opposite options eliminate themselves","bio-u1-cr-q02":"identification of the canonical hormone patterns plus the taught explanation of the progesterone fall","bio-u1-cr-q03":"evaluation built from the taught screening-versus-diagnostic comparison","bio-u2-62-q09":"genotype inferred from a parent, then a test cross","bio-u2-63-g04":"test-cross genotype inference from the offspring phenotypes","bio-u2-63-q08":"carrier inferred from her mother, then an X-linked cross","bio-u2-63-q15":"parental genotypes deduced from offspring blood types by the taught routine","bio-u2-63-q18":"two-gene cross worked through the supplied genotype table","bio-u2-64-cr2":"pedigree analysis assembled from the taught pattern, carrier and risk moves","bio-u2-64-gen-genotype":"genotype forced by an affected relative, the taught pedigree deduction","bio-u2-64-gen-mode":"pedigree pattern from the taught two-step diagnosis on a generated pedigree","bio-u2-64-gen-probability":"forced parental genotypes, then a Punnett-square probability","bio-u2-64-q02":"pedigree pattern from the taught two-step diagnosis","bio-u2-64-q03":"genotype forced by an affected child, the taught pedigree deduction","bio-u2-64-q06":"pedigree pattern from the taught two-step diagnosis","bio-u2-67-cr1":"transcription and translation chain with the stop-codon explanation","bio-u2-67-q09":"reverse translation checked against the codon table, the section's standard exercise","bio-u2-68-q03":"silent mutation identified by translating the changed codon in each option","bio-u3-710-q10":"cladogram relatedness read from the recency of shared nodes","bio-u3-77-cr1":"the Hardy-Weinberg calculation chain in its standard form","bio-u3-77-g02":"Hardy-Weinberg carrier frequency by the taught chain","bio-u3-77-g03":"Hardy-Weinberg genotype counts by the taught chain"};
+/* ============ Contextual story entries (generated) ============ */
+/* Built by assemble-bank.py from the CONTEXT manifests in the unit
+   files (December 16, 2026, Jason's set-composition ruling):
+   entries whose generator deals a story or word-problem stem.
+   The composer deals each of these at most once per set; when
+   they run out the set deals short rather than repeating one. */
+window.__BANK_CONTEXT={"bio-u1-510-q04":1,"bio-u1-510-q06":1,"bio-u1-510-q07":1,"bio-u1-510-q08":1,"bio-u1-52-q02":1,"bio-u1-53-q01":1,"bio-u1-57-q05":1,"bio-u1-57-q08":1,"bio-u1-57-q09":1,"bio-u1-57-q13":1,"bio-u1-58-q04":1,"bio-u1-59-q09":1,"bio-u1-59-q18":1,"bio-u1-59-q19":1,"bio-u1-84-q01":1,"bio-u1-85-q02":1,"bio-u1-85-q04":1,"bio-u1-cr-q02":1,"bio-u1-cr-q03":1,"bio-u2-62-cr1":1,"bio-u2-62-g01":1,"bio-u2-62-g02":1,"bio-u2-62-g03":1,"bio-u2-62-g04":1,"bio-u2-62-q04":1,"bio-u2-62-q05":1,"bio-u2-62-q06":1,"bio-u2-62-q07":1,"bio-u2-62-q08":1,"bio-u2-62-q09":1,"bio-u2-62-q11":1,"bio-u2-62-q13":1,"bio-u2-62-q14":1,"bio-u2-62-q15":1,"bio-u2-62-q16":1,"bio-u2-62-q17":1,"bio-u2-62-q19":1,"bio-u2-63-g01":1,"bio-u2-63-g02":1,"bio-u2-63-g03":1,"bio-u2-63-g04":1,"bio-u2-63-q04":1,"bio-u2-63-q05":1,"bio-u2-63-q06":1,"bio-u2-63-q08":1,"bio-u2-63-q10":1,"bio-u2-63-q12":1,"bio-u2-63-q13":1,"bio-u2-63-q14":1,"bio-u2-63-q15":1,"bio-u2-63-q18":1,"bio-u2-64-cr2":1,"bio-u2-64-gen-genotype":1,"bio-u2-64-gen-mode":1,"bio-u2-64-gen-probability":1,"bio-u2-64-q02":1,"bio-u2-64-q03":1,"bio-u2-64-q05":1,"bio-u2-64-q06":1,"bio-u2-64-q07":1,"bio-u2-68-cr1":1,"bio-u2-68-q02":1,"bio-u3-71-cr1":1,"bio-u3-71-q08":1,"bio-u3-71-q09":1,"bio-u3-72-q09":1,"bio-u3-72-q12":1,"bio-u3-73-q07":1,"bio-u3-75-cr1":1,"bio-u3-78-cr1":1,"bio-u3-78-q03":1,"bio-u3-78-q04":1,"bio-u3-78-q09":1,"bio-u3-78-q11":1};

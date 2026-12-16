@@ -906,6 +906,13 @@ function toBank(q) {
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. The taught two-step pedigree diagnosis applied to a freshly generated pedigree each deal; the checklist (does it skip generations, who is affected, is there father-to-son transmission) is the same however the pedigree is drawn.
 // LEVELBASIS: bio-u2-64-gen-mode=pedigree pattern from the taught two-step diagnosis on a generated pedigree
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: bio-u2-64-gen-mode
+// CONTEXT: bio-u2-64-gen-genotype
+// CONTEXT: bio-u2-64-gen-probability
 E("bio-u2-64-gen-mode", 2, ["6.4"], 2, "gen", function () {
   var q = null;
   for (var k = 0; k < 30 && !q; k++) q = PED64.make(Math.random, "mode");

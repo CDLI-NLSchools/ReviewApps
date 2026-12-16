@@ -205,6 +205,42 @@
 
 /* ---------- 6.1 Mendel and the Concept of the Gene ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: bio-u2-62-q04
+// CONTEXT: bio-u2-62-q05
+// CONTEXT: bio-u2-62-q06
+// CONTEXT: bio-u2-62-q07
+// CONTEXT: bio-u2-62-q08
+// CONTEXT: bio-u2-62-q09
+// CONTEXT: bio-u2-62-q11
+// CONTEXT: bio-u2-62-q13
+// CONTEXT: bio-u2-62-q14
+// CONTEXT: bio-u2-62-q15
+// CONTEXT: bio-u2-62-q16
+// CONTEXT: bio-u2-62-q17
+// CONTEXT: bio-u2-62-q19
+// CONTEXT: bio-u2-63-q04
+// CONTEXT: bio-u2-63-q05
+// CONTEXT: bio-u2-63-q06
+// CONTEXT: bio-u2-63-q08
+// CONTEXT: bio-u2-63-q10
+// CONTEXT: bio-u2-63-q12
+// CONTEXT: bio-u2-63-q13
+// CONTEXT: bio-u2-63-q14
+// CONTEXT: bio-u2-63-q15
+// CONTEXT: bio-u2-63-q18
+// CONTEXT: bio-u2-64-q02
+// CONTEXT: bio-u2-64-q03
+// CONTEXT: bio-u2-64-q05
+// CONTEXT: bio-u2-64-q06
+// CONTEXT: bio-u2-64-q07
+// CONTEXT: bio-u2-62-cr1
+// CONTEXT: bio-u2-64-cr2
+// CONTEXT: bio-u2-68-q02
+// CONTEXT: bio-u2-68-cr1
 E("bio-u2-61-q01",2,["6.1"],1,"var",varset([
   function(){
     return mcq("Which observation from Mendel's pea plant experiments led him to propose the idea of dominant and recessive traits?",

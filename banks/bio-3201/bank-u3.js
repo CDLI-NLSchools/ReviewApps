@@ -159,6 +159,22 @@
 
 /* ---------- 7.1 Natural Selection & Biodiversity ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: bio-u3-71-q08
+// CONTEXT: bio-u3-71-q09
+// CONTEXT: bio-u3-72-q09
+// CONTEXT: bio-u3-72-q12
+// CONTEXT: bio-u3-73-q07
+// CONTEXT: bio-u3-78-q03
+// CONTEXT: bio-u3-78-q04
+// CONTEXT: bio-u3-78-q09
+// CONTEXT: bio-u3-78-q11
+// CONTEXT: bio-u3-71-cr1
+// CONTEXT: bio-u3-75-cr1
+// CONTEXT: bio-u3-78-cr1
 E("bio-u3-71-q01",3,["7.1"],2,"var",varset([
   function(){
     return mcq("Charles Darwin was heavily influenced by Charles Lyell’s principles of geology. Which of the following best describes their relationship?",
