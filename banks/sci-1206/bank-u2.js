@@ -127,6 +127,16 @@ function s6ionFormula(cat, an) { return s6fsub(s6formula(cat, an)); }
 
 /* ---------- SC10.8.1 Naming and formulas ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: sci-u2-neut-apps
+// CONTEXT: sci-u2-neut-reason
+// CONTEXT: sci-u2-rate-scenarios
+// CONTEXT: sci-u2-cr-rates
+// CONTEXT: sci-u2-cr-neutral
+// CONTEXT: sci-u2-cr-identify-solutions
 E("sci-u2-name-simple", 2, ["SC10.8.1"], 1, "gen", function () {
   var cat = s6pick(S6_CATIONS), an = s6pick(S6_ANIONS);
   var f = s6ionFormula(cat, an), nm = s6ionName(cat, an);

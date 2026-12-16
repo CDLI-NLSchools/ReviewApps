@@ -64,6 +64,22 @@
 
 /* ---------- SC10.10.1 Ecological organization, biotic and abiotic ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: sci-u4-limiting
+// CONTEXT: sci-u4-bioaccum-table
+// CONTEXT: sci-u4-symbiosis
+// CONTEXT: sci-u4-adaptations
+// CONTEXT: sci-u4-external
+// CONTEXT: sci-u4-cr-cycle
+// CONTEXT: sci-u4-cr-bioaccum
+// CONTEXT: sci-u4-cr-scene
+// CONTEXT: sci-u4-cr-soil
+// CONTEXT: sci-u4-cr-biodiv
+// CONTEXT: sci-u4-cr-pesticide-chain
+// CONTEXT: sci-u4-cr-fragmentation
 E("sci-u4-organization", 4, ["SC10.10.1"], 1, "var", varset([
   function () {
     return mcq("All the caribou in the George River herd form a",

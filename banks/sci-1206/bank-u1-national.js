@@ -26,6 +26,32 @@
 // LEVELBASIS: sci-u1-jetchart-07-l2=two-part chart read in selected response: combine the temperature scale with the legend symbols, or identify the centre and apply its usual weather (SC10.6.5)
 // LEVELBASIS: sci-u1-jetchart-10-l2=two-part chart read in selected response: combine the temperature scale with the legend symbols, or identify the centre and apply its usual weather (SC10.6.5)
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: sci-u1-jetchart-01
+// CONTEXT: sci-u1-jetchart-01-l2
+// CONTEXT: sci-u1-jetchart-02
+// CONTEXT: sci-u1-jetchart-03
+// CONTEXT: sci-u1-jetchart-03-l2
+// CONTEXT: sci-u1-jetchart-04
+// CONTEXT: sci-u1-jetchart-04-l2
+// CONTEXT: sci-u1-jetchart-05
+// CONTEXT: sci-u1-jetchart-05-l2
+// CONTEXT: sci-u1-jetchart-06
+// CONTEXT: sci-u1-jetchart-06-l2
+// CONTEXT: sci-u1-jetchart-07
+// CONTEXT: sci-u1-jetchart-07-l2
+// CONTEXT: sci-u1-jetchart-08
+// CONTEXT: sci-u1-jetchart-09
+// CONTEXT: sci-u1-jetchart-10
+// CONTEXT: sci-u1-jetchart-10-l2
+// CONTEXT: sci-u1-goes-01
+// CONTEXT: sci-u1-goes-02
+// CONTEXT: sci-u1-goes-03
+// CONTEXT: sci-u1-goes-04
+// CONTEXT: sci-u1-goes-05
 E("sci-u1-jetchart-01", 1, ["SC10.6.5"], 1, "var", varset([
   function () {
     return mcq("Which lettered area has the lowest temperatures on the jet stream map valid for February 3, 2025?",

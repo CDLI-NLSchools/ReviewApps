@@ -170,6 +170,25 @@
 
 /* ---------- SC10.6.1 Heat sinks ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: sci-u1-specific-heat
+// CONTEXT: sci-u1-heatsink-app
+// CONTEXT: sci-u1-albedo-effect
+// CONTEXT: sci-u1-transfer-id
+// CONTEXT: sci-u1-transfer-homes
+// CONTEXT: sci-u1-sea-breeze
+// CONTEXT: sci-u1-current-effects
+// CONTEXT: sci-u1-airmass-source
+// CONTEXT: sci-u1-front-passage
+// CONTEXT: sci-u1-isobars
+// CONTEXT: sci-u1-forecast-reason
+// CONTEXT: sci-u1-heatsink-data
+// CONTEXT: sci-u1-cr-climate
+// CONTEXT: sci-u1-cr-frontpass
+// CONTEXT: sci-u1-cr-forecast
 E("sci-u1-heatsink-def", 1, ["SC10.6.1"], 1, "var", varset([
   function () {
     return mcq("Why is the ocean described as a heat sink for coastal regions?",

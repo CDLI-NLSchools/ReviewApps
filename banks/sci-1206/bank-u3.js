@@ -83,6 +83,15 @@ var S6_SFNUMS = [
   { s: "9.80", n: 3, why: "The trailing zero counts because the decimal point is present: 9, 8, 0 = 3." },
   { s: "0.0007", n: 1, why: "All the zeros are leading placeholders: only the 7 counts = 1." }
 ];
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: sci-u3-dist-disp
+// CONTEXT: sci-u3-avgvelocity
+// CONTEXT: sci-u3-dt-story
+// CONTEXT: sci-u3-cr-trip
+// CONTEXT: sci-u3-cr-two-leg-journey
 E("sci-u3-sigfigs-count", 3, ["SC10.8.7"], 1, "gen", function () {
   var it = s6pick(S6_SFNUMS);
   var opts = [it.n];

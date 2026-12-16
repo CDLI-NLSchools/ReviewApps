@@ -638,6 +638,25 @@ function s6TableSVG(headers, colW, rows) {
 
 /* ---------- SC10.6.1 Heat sinks ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: sci-u1-specific-heat
+// CONTEXT: sci-u1-heatsink-app
+// CONTEXT: sci-u1-albedo-effect
+// CONTEXT: sci-u1-transfer-id
+// CONTEXT: sci-u1-transfer-homes
+// CONTEXT: sci-u1-sea-breeze
+// CONTEXT: sci-u1-current-effects
+// CONTEXT: sci-u1-airmass-source
+// CONTEXT: sci-u1-front-passage
+// CONTEXT: sci-u1-isobars
+// CONTEXT: sci-u1-forecast-reason
+// CONTEXT: sci-u1-heatsink-data
+// CONTEXT: sci-u1-cr-climate
+// CONTEXT: sci-u1-cr-frontpass
+// CONTEXT: sci-u1-cr-forecast
 E("sci-u1-heatsink-def", 1, ["SC10.6.1"], 1, "var", varset([
   function () {
     return mcq("Why is the ocean described as a heat sink for coastal regions?",
@@ -3017,6 +3036,16 @@ function s6mInterp(t) {
 
 /* ---------- Selected response: synoptic map items ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: sci-u1-map-read
+// CONTEXT: sci-u1-map-fronts
+// CONTEXT: sci-u1-map-conditions
+// CONTEXT: sci-u1-map-predict
+// CONTEXT: sci-u1-cr-mapdescribe
+// CONTEXT: sci-u1-cr-airmass
 E("sci-u1-map-read", 1, ["SC10.6.5"], 1, "gen", function () {
   return s6mDraw(["cyclone", "coldonly", "high"], ["read"]);
 }, ["Temperature is plotted at the upper left of the station circle, dewpoint at the lower left and the coded pressure at the upper right. The wind shaft points out along the direction the wind comes FROM, and the barbs add up to its speed."]);
@@ -3227,6 +3256,32 @@ E("sci-u1-radar-read", 1, ["SC10.6.5"], 1, "gen", function () {
 // LEVELBASIS: sci-u1-jetchart-07-l2=two-part chart read in selected response: combine the temperature scale with the legend symbols, or identify the centre and apply its usual weather (SC10.6.5)
 // LEVELBASIS: sci-u1-jetchart-10-l2=two-part chart read in selected response: combine the temperature scale with the legend symbols, or identify the centre and apply its usual weather (SC10.6.5)
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: sci-u1-jetchart-01
+// CONTEXT: sci-u1-jetchart-01-l2
+// CONTEXT: sci-u1-jetchart-02
+// CONTEXT: sci-u1-jetchart-03
+// CONTEXT: sci-u1-jetchart-03-l2
+// CONTEXT: sci-u1-jetchart-04
+// CONTEXT: sci-u1-jetchart-04-l2
+// CONTEXT: sci-u1-jetchart-05
+// CONTEXT: sci-u1-jetchart-05-l2
+// CONTEXT: sci-u1-jetchart-06
+// CONTEXT: sci-u1-jetchart-06-l2
+// CONTEXT: sci-u1-jetchart-07
+// CONTEXT: sci-u1-jetchart-07-l2
+// CONTEXT: sci-u1-jetchart-08
+// CONTEXT: sci-u1-jetchart-09
+// CONTEXT: sci-u1-jetchart-10
+// CONTEXT: sci-u1-jetchart-10-l2
+// CONTEXT: sci-u1-goes-01
+// CONTEXT: sci-u1-goes-02
+// CONTEXT: sci-u1-goes-03
+// CONTEXT: sci-u1-goes-04
+// CONTEXT: sci-u1-goes-05
 E("sci-u1-jetchart-01", 1, ["SC10.6.5"], 1, "var", varset([
   function () {
     return mcq("Which lettered area has the lowest temperatures on the jet stream map valid for February 3, 2025?",
@@ -3791,6 +3846,16 @@ function s6ionFormula(cat, an) { return s6fsub(s6formula(cat, an)); }
 
 /* ---------- SC10.8.1 Naming and formulas ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: sci-u2-neut-apps
+// CONTEXT: sci-u2-neut-reason
+// CONTEXT: sci-u2-rate-scenarios
+// CONTEXT: sci-u2-cr-rates
+// CONTEXT: sci-u2-cr-neutral
+// CONTEXT: sci-u2-cr-identify-solutions
 E("sci-u2-name-simple", 2, ["SC10.8.1"], 1, "gen", function () {
   var cat = s6pick(S6_CATIONS), an = s6pick(S6_ANIONS);
   var f = s6ionFormula(cat, an), nm = s6ionName(cat, an);
@@ -5430,6 +5495,15 @@ var S6_SFNUMS = [
   { s: "9.80", n: 3, why: "The trailing zero counts because the decimal point is present: 9, 8, 0 = 3." },
   { s: "0.0007", n: 1, why: "All the zeros are leading placeholders: only the 7 counts = 1." }
 ];
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: sci-u3-dist-disp
+// CONTEXT: sci-u3-avgvelocity
+// CONTEXT: sci-u3-dt-story
+// CONTEXT: sci-u3-cr-trip
+// CONTEXT: sci-u3-cr-two-leg-journey
 E("sci-u3-sigfigs-count", 3, ["SC10.8.7"], 1, "gen", function () {
   var it = s6pick(S6_SFNUMS);
   var opts = [it.n];
@@ -6389,6 +6463,22 @@ E("sci-u3-cr-vt-deceleration", 3, ["SC10.8.11", "SC10.8.12"], 2, "var", varset([
 
 /* ---------- SC10.10.1 Ecological organization, biotic and abiotic ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: sci-u4-limiting
+// CONTEXT: sci-u4-bioaccum-table
+// CONTEXT: sci-u4-symbiosis
+// CONTEXT: sci-u4-adaptations
+// CONTEXT: sci-u4-external
+// CONTEXT: sci-u4-cr-cycle
+// CONTEXT: sci-u4-cr-bioaccum
+// CONTEXT: sci-u4-cr-scene
+// CONTEXT: sci-u4-cr-soil
+// CONTEXT: sci-u4-cr-biodiv
+// CONTEXT: sci-u4-cr-pesticide-chain
+// CONTEXT: sci-u4-cr-fragmentation
 E("sci-u4-organization", 4, ["SC10.10.1"], 1, "var", varset([
   function () {
     return mcq("All the caribou in the George River herd form a",
@@ -7179,3 +7269,10 @@ window.__BANK_BIMODAL={"sci-u1-airmass-id":"a","sci-u1-airmass-source":"b","sci-
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
 window.__BANK_LEVELBASIS={"sci-u1-airmass-regions":"two-step source read in selected response: the surface (land or ocean) sets the first letter of the code, the latitude band sets the second (SC10.6.4)","sci-u1-cr-airmass":"classify air masses from station-plot evidence against the taught criteria (SC10.6.4)","sci-u1-cr-forecast":"chart routine and taught trend forecast from station data (SC10.6.5)","sci-u1-cr-frontpass":"identify a front from its canonical passage record and restate the taught model (SC10.6.4, SC10.6.5)","sci-u1-current-effects":"apply the taught current-to-air mechanism to a stated case (SC10.6.3)","sci-u1-forecast-reason":"recognize the taught approach-signals principle of forecasting (SC10.6.5, SC10.6.4)","sci-u1-front-passage":"recognize the textbook frontal-passage signature in an instrument sequence (SC10.6.4)","sci-u1-heatsink-data":"compute two temperature ranges and apply the taught heat-sink signature (SC10.6.1)","sci-u1-jetchart-01-l2":"two-part chart read in selected response: combine the temperature scale with the legend symbols, or identify the centre and apply its usual weather (SC10.6.5)","sci-u1-jetchart-03-l2":"identify the marked centre and apply the weather a low pressure centre brings (SC10.6.5)","sci-u1-jetchart-04-l2":"two-part chart read in selected response: temperature band from the scale plus absence of precipitation symbols near a high (SC10.6.5)","sci-u1-jetchart-05-l2":"identify the marked centre and apply the weather a low pressure centre brings (SC10.6.5)","sci-u1-jetchart-06-l2":"identify the marked centre and apply the weather a high pressure centre brings (SC10.6.5)","sci-u1-jetchart-07-l2":"two-part chart read in selected response: combine the temperature scale with the legend symbols, or identify the centre and apply its usual weather (SC10.6.5)","sci-u1-jetchart-10-l2":"two-part chart read in selected response: combine the temperature scale with the legend symbols, or identify the centre and apply its usual weather (SC10.6.5)","sci-u1-map-predict":"read the taught frontal-passage pattern for a stated map position (SC10.6.4, SC10.6.5)","sci-u1-psychro-chart":"two-step chart routine: compute the depression, then read the chart (SC10.6.5)","sci-u1-psychro-read":"two-step chart routine in selected response: compute the depression, then read the chart (SC10.6.5)","sci-u1-sea-breeze":"run the taught sea and land breeze mechanism once (SC10.6.3, SC10.6.2)","sci-u1-stse-explain-judge":"recognize the taught testability criterion for explanations (SC10.5.1)","sci-u1-stse-interdisciplinary-why":"recognize the taught rationale for interdisciplinary work (SC10.5.6)","sci-u1-stse-new-evidence":"recognize revision on new evidence as the taught norm (SC10.5.5)","sci-u1-stse-tech-judge":"recognize that new instruments revise earlier estimates (SC10.5.3)","sci-u1-table-airmass":"completion of taught air mass properties in the assessed table format (SC10.6.4)","sci-u1-table-instruments":"completion of taught instrument pairings in the assessed table format (SC10.6.5)","sci-u1-wxdata-front":"read a data table for the taught frontal-passage signature (SC10.6.5)","sci-u2-acid-rain":"recognize the taught buffering account for acid rain (SC10.8.5)","sci-u2-catalyst-curve":"read the catalyst energy diagram's taught features (SC10.8.6)","sci-u2-cr-balance":"balance, classify and verify conservation (SC10.8.2, SC10.8.3)","sci-u2-cr-neutral":"word equation plus the taught neutralization mechanism in context (SC10.8.5)","sci-u2-cr-rates":"apply the taught rate factors and collision story in context (SC10.8.6)","sci-u2-eq-atoms":"count one element's atoms on one side of a balanced equation (SC10.8.2)","sci-u2-neut-reason":"run the taught neutralization mechanism on a stated case (SC10.8.5)","sci-u2-rates-curve":"read rate curves by slope and plateau (SC10.8.6)","sci-u2-rates-experiment":"taught denaturation account and fair-test comparison (SC10.8.6)","sci-u2-stse-antacid-equation":"read one fact off a given equation: product gas, or charge balance (SC10.7.3)","sci-u2-stse-integral-judge":"recognize the science-based argument among non-science distractors (SC10.7.1)","sci-u2-stse-nomenclature-case":"recognize the taught point of systematic nomenclature (SC10.7.2)","sci-u2-stse-oven-cleaner":"the taught weak-acid neutralization of a basic residue (SC10.7.3)","sci-u3-avgvelocity":"two-leg average velocity from total displacement and time (SC10.8.8)","sci-u3-cr-dtgraph":"position-time graph routine: sections, slopes, average velocity (SC10.8.9)","sci-u3-cr-two-leg-journey":"chained distance, displacement and average quantities for two legs (SC10.8.8, SC10.8.10)","sci-u3-cr-vtgraph":"velocity-time graph routine: area, slope, why area (SC10.8.11, SC10.8.12)","sci-u3-dt-instant":"read instantaneous velocity as the tangent's slope (SC10.8.10)","sci-u3-dt-slope":"one slope computation from two coordinates printed in the stem (SC10.8.9)","sci-u3-round-trip":"round-trip average speed from the two leg times (SC10.8.8)","sci-u3-vt-accel":"acceleration as one section's slope on a velocity-time graph (SC10.8.11, SC10.8.12)","sci-u3-vt-area":"displacement as the area under a velocity-time graph, in three shapes (SC10.8.11)","sci-u4-bioaccum-table":"biomagnification account and the times-ten pattern in a printed chain (SC10.10.5)","sci-u4-cr-bioaccum":"magnification factor plus the taught persistence mechanism (SC10.10.5)","sci-u4-cr-energy-transfer":"two steps of the ten percent law plus the taught loss account (SC10.10.2)","sci-u4-cr-scene":"classify scene elements and interactions by the taught categories (SC10.10.1, SC10.10.2)","sci-u4-cycle-reason":"recognize the taught carbon store and flux accounts (SC10.10.3)","sci-u4-external":"recognize the taught population-balance accounts (SC10.10.6)"};
+/* ============ Contextual story entries (generated) ============ */
+/* Built by assemble-bank.py from the CONTEXT manifests in the unit
+   files (December 16, 2026, Jason's set-composition ruling):
+   entries whose generator deals a story or word-problem stem.
+   The composer deals each of these at most once per set; when
+   they run out the set deals short rather than repeating one. */
+window.__BANK_CONTEXT={"sci-u1-airmass-source":1,"sci-u1-albedo-effect":1,"sci-u1-cr-airmass":1,"sci-u1-cr-climate":1,"sci-u1-cr-forecast":1,"sci-u1-cr-frontpass":1,"sci-u1-cr-mapdescribe":1,"sci-u1-current-effects":1,"sci-u1-forecast-reason":1,"sci-u1-front-passage":1,"sci-u1-goes-01":1,"sci-u1-goes-02":1,"sci-u1-goes-03":1,"sci-u1-goes-04":1,"sci-u1-goes-05":1,"sci-u1-heatsink-app":1,"sci-u1-heatsink-data":1,"sci-u1-isobars":1,"sci-u1-jetchart-01":1,"sci-u1-jetchart-01-l2":1,"sci-u1-jetchart-02":1,"sci-u1-jetchart-03":1,"sci-u1-jetchart-03-l2":1,"sci-u1-jetchart-04":1,"sci-u1-jetchart-04-l2":1,"sci-u1-jetchart-05":1,"sci-u1-jetchart-05-l2":1,"sci-u1-jetchart-06":1,"sci-u1-jetchart-06-l2":1,"sci-u1-jetchart-07":1,"sci-u1-jetchart-07-l2":1,"sci-u1-jetchart-08":1,"sci-u1-jetchart-09":1,"sci-u1-jetchart-10":1,"sci-u1-jetchart-10-l2":1,"sci-u1-map-conditions":1,"sci-u1-map-fronts":1,"sci-u1-map-predict":1,"sci-u1-map-read":1,"sci-u1-sea-breeze":1,"sci-u1-specific-heat":1,"sci-u1-transfer-homes":1,"sci-u1-transfer-id":1,"sci-u2-cr-identify-solutions":1,"sci-u2-cr-neutral":1,"sci-u2-cr-rates":1,"sci-u2-neut-apps":1,"sci-u2-neut-reason":1,"sci-u2-rate-scenarios":1,"sci-u3-avgvelocity":1,"sci-u3-cr-trip":1,"sci-u3-cr-two-leg-journey":1,"sci-u3-dist-disp":1,"sci-u3-dt-story":1,"sci-u4-adaptations":1,"sci-u4-bioaccum-table":1,"sci-u4-cr-bioaccum":1,"sci-u4-cr-biodiv":1,"sci-u4-cr-cycle":1,"sci-u4-cr-fragmentation":1,"sci-u4-cr-pesticide-chain":1,"sci-u4-cr-scene":1,"sci-u4-cr-soil":1,"sci-u4-external":1,"sci-u4-limiting":1,"sci-u4-symbiosis":1};

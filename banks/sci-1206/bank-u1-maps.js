@@ -483,6 +483,16 @@ function s6mInterp(t) {
 
 /* ---------- Selected response: synoptic map items ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: sci-u1-map-read
+// CONTEXT: sci-u1-map-fronts
+// CONTEXT: sci-u1-map-conditions
+// CONTEXT: sci-u1-map-predict
+// CONTEXT: sci-u1-cr-mapdescribe
+// CONTEXT: sci-u1-cr-airmass
 E("sci-u1-map-read", 1, ["SC10.6.5"], 1, "gen", function () {
   return s6mDraw(["cyclone", "coldonly", "high"], ["read"]);
 }, ["Temperature is plotted at the upper left of the station circle, dewpoint at the lower left and the coded pressure at the upper right. The wind shaft points out along the direction the wind comes FROM, and the barbs add up to its speed."]);
