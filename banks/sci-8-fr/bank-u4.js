@@ -183,6 +183,19 @@ function s8fdis(key, cand) {
 
 /* ---------- SC8.10.1 Théorie cellulaire et caractéristiques de la vie ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s8f-u4-cr-decision
+// CONTEXT: s8f-u4-cr-propose
+// CONTEXT: s8f-u4-cr-decision-personal
+// CONTEXT: s8f-u4-besoins-appliques
+// CONTEXT: s8f-u4-cr-besoins-experience
+// CONTEXT: s8f-u4-cr-systemes-reponse
+// CONTEXT: s8f-u4-cr-cellule-vivante
+// CONTEXT: s8f-u4-systemes-facteurs
+// CONTEXT: s8f-u4-systemes-efficacite
 E("s8f-u4-theory-parts", 4, ["SC8.10.1"], 1, "var", varset([
   function () { return mcq("Quelle affirmation fait partie de la théorie cellulaire?",
     "Toutes les cellules viennent d'autres cellules préexistantes",

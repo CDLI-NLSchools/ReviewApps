@@ -147,6 +147,16 @@
 
 /* ---------- SC8.7.1 Propriétés de la lumière ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s8f-u3-cr-refraction
+// CONTEXT: s8f-u3-cr-conclusion
+// CONTEXT: s8f-u3-cr-identify-medium
+// CONTEXT: s8f-u3-cr-refraction-expliquer
+// CONTEXT: s8f-u3-cr-refraction-bol
+// CONTEXT: s8f-u3-refraction-nouveau
 E("s8f-u3-properties", 3, ["SC8.7.1"], 1, "gen", function () {
   var cases = [
     { q: "Une main tenue devant le faisceau d'un projecteur projette une ombre nette avec des détails clairs, jusqu'à la bague à un doigt. Quelle propriété de la lumière l'ombre nette démontre-t-elle?", k: "La lumière voyage en ligne droite (la propagation rectiligne)", w: ["La lumière se disperse en ses couleurs constituantes", "La lumière se réfracte quand elle passe dans un nouveau milieu", "La lumière voyage seulement à travers un vide"] },
@@ -342,7 +352,7 @@ E("s8f-u3-law", 3, ["SC8.7.3"], 1, "var", varset([
       "L'angle d'incidence est égal à l'angle de réflexion, les deux mesurés à partir de la normale",
       ["L'angle d'incidence est égal à l'angle de réflexion, les deux mesurés à partir de la surface du miroir",
        "L'angle de réflexion est toujours le double de l'angle d'incidence mesuré à partir de la normale",
-       "La lumière se réfléchit sur une surface au même angle qu'elle y arrive, mesuré à partir de la surface"],
+       "La lumière se réfléchit toujours sur une surface le long de la normale, quel que soit l'angle auquel elle arrive"],
       "La loi de la réflexion : l'angle d'incidence est égal à l'angle de réflexion. Les deux angles se mesurent à partir de la normale, la ligne perpendiculaire à la surface au point où le rayon la frappe, et non à partir de la surface elle-même. Le laboratoire de base sur la réflexion existe pour laisser les élèves arriver à cette loi à partir de leurs propres mesures.",
       {});
   }
@@ -370,12 +380,18 @@ E("s8f-u3-angle-calc", 3, ["SC8.7.3"], 2, "gen", function () {
     sol = "Les " + ang + " degrés du diagramme sont mesurés à partir de la surface du miroir. Les angles d'incidence se mesurent à partir de la normale, et la normale est à 90 degrés de la surface, donc l'angle d'incidence est 90 - " + ang + " = " + (90 - ang) + " degrés.";
     q = mcq("Un rayon frappe un miroir plan de sorte que le rayon fait un angle de " + ang + " degrés avec la surface du miroir, comme montré. Quel est l'angle d'incidence?", key, dis, sol, { shape: mode === "reflect" ? "angle of reflection" : mode === "surface" ? "from surface to incidence" : "between the rays" });
   } else {
-    key = (180 - 2 * ang) + " degrés";
-    dis = dis3(180 - 2 * ang, [2 * ang, 90 - ang, 180 - ang, 180 - 2 * ang + 10, 180 - 2 * ang - 10]);
-    sol = "L'angle de réflexion est égal à l'angle d'incidence, " + ang + " degrés. Sur la ligne droite du côté de la normale, l'angle entre le rayon incident et le rayon réfléchi est 180 - " + ang + " - " + ang + " = " + (180 - 2 * ang) + " degrés.";
+    /* The two rays sit either side of the normal, each at the angle
+       of incidence, so the angle between them is twice it. (This
+       keyed 180 - 2 * ang until Dec 11, 2026, which is the sum of
+       the two surface angles, and agreed with the truth only at 45
+       degrees. That value is kept as the first distractor; dis3
+       drops it at 45 degrees, where it equals the key.) */
+    key = (2 * ang) + " degrés";
+    dis = dis3(2 * ang, [180 - 2 * ang, ang, 90 - ang, 180 - ang, 2 * ang + 10, 2 * ang - 10]);
+    sol = "L'angle de réflexion est égal à l'angle d'incidence, " + ang + " degrés, et le rayon réfléchi se trouve de l'autre côté de la normale. L'angle entre les deux rayons est donc " + ang + " + " + ang + " = " + (2 * ang) + " degrés.";
     q = mcq("Un rayon se réfléchit sur un miroir plan avec un angle d'incidence de " + ang + " degrés, comme montré. Quel est l'angle entre le rayon incident et le rayon réfléchi?", key, dis, sol, { shape: mode === "reflect" ? "angle of reflection" : mode === "surface" ? "from surface to incidence" : "between the rays" });
   }
-  q.figure = s8fReflectSVG(ang, false);
+  q.figure = s8fReflectSVG(ang, false, mode === "surface");
   return q;
 }, ["Les deux angles se mesurent à partir de la normale. Lis l'angle du diagramme attentivement : est-il à partir de la normale ou de la surface?", "La loi donne l'angle de réflexion directement; les angles à partir de la surface demandent d'abord une conversion de 90 degrés."]);
 

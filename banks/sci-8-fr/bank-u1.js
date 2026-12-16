@@ -157,6 +157,34 @@
 
 /* ---------- SC8.1.1 Le cycle de l'eau et l'eau de la Terre ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s8f-u1-cr-glacier
+// CONTEXT: s8f-u1-productivity
+// CONTEXT: s8f-u1-abiotic
+// CONTEXT: s8f-u1-cr-abiotic
+// CONTEXT: s8f-u1-cr-coastal-climate
+// CONTEXT: s8f-u1-iceberg
+// CONTEXT: s8f-u1-wave-size
+// CONTEXT: s8f-u1-rock-resistance
+// CONTEXT: s8f-u1-cr-headland
+// CONTEXT: s8f-u1-protection-choice
+// CONTEXT: s8f-u1-cr-protect
+// CONTEXT: s8f-u1-invasive
+// CONTEXT: s8f-u1-sustain-aspects
+// CONTEXT: s8f-u1-cr-decision
+// CONTEXT: s8f-u1-data-relationship
+// CONTEXT: s8f-u1-cr-results-summary
+// CONTEXT: s8f-u1-conclusion-judge
+// CONTEXT: s8f-u1-cr-pond-data
+// CONTEXT: s8f-u1-temp-population
+// CONTEXT: s8f-u1-research-judge
+// CONTEXT: s8f-u1-distribution-abiotique
+// CONTEXT: s8f-u1-cr-distribution-deplacement
+// CONTEXT: s8f-u1-cr-bassin-versant
+// CONTEXT: s8f-u1-cr-deplacement-aire
 E("s8f-u1-cycle-process", 1, ["SC8.1.1"], 1, "gen", function () {
   var cases = [
     { d: "le Soleil chauffe un lac et de la vapeur d'eau s'élève de sa surface", k: "Évaporation", w: ["Condensation", "Précipitation", "Ruissellement"] },

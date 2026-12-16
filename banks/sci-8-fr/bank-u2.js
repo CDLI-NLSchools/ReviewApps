@@ -168,6 +168,23 @@ function s8fdis(key, cand) {
 
 /* ---------- SC8.4.1 Comparer la viscosité ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s8f-u2-cr-temp-situations
+// CONTEXT: s8f-u2-cr-raise-ship
+// CONTEXT: s8f-u2-cr-piggyback
+// CONTEXT: s8f-u2-winter-oil
+// CONTEXT: s8f-u2-cr-cleaning-claim
+// CONTEXT: s8f-u2-discrepancy-flow
+// CONTEXT: s8f-u2-discrepancy-density
+// CONTEXT: s8f-u2-cr-data-infer
+// CONTEXT: s8f-u2-displacement-error
+// CONTEXT: s8f-u2-densite-quotidien
+// CONTEXT: s8f-u2-cr-viscosite-test
+// CONTEXT: s8f-u2-cr-viscosite-experience
+// CONTEXT: s8f-u2-cr-ballon
 E("s8f-u2-viscosity-def", 2, ["SC8.4.1"], 1, "var", varset([
   function () {
     return mcq("Qu'est-ce que la viscosité?",
