@@ -91,6 +91,14 @@ function u6Plot(fn,x0,x1,o){ /* axes-and-curve SVG; segments break when the curv
 }
 
 /* ---------- 1.5, 1.6 and 1.10: evaluate a numerical absolute-value expression (L1) ---------- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u6-distance
+// CONTEXT: u6-abs-context
+// CONTEXT: u6-pk-graph-data
+// CONTEXT: u6-wcr-drone-height
 E("u6-evaluate-abs",6,["1.5","1.6","1.10"],1,"gen",function(){
   var fam=pick(["a","b","c"]);
   if(fam==="a"){

@@ -169,6 +169,15 @@ function u3SignCands(r1,r2){ /* distractor solution-set options for integer root
 }
 
 /* ---------- 3.14: factor out a common factor (L1) ---------- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u3-problem-model
+// CONTEXT: u3-problem-revenue
+// CONTEXT: u3-problem-projectile-height
+// CONTEXT: u3-problem-path
+// CONTEXT: u3-problem-designs
 E("u3-factor-common",3,["3.14"],1,"gen",function(){
   var att=0, d, k, A2, A1, A0, inside, origP;
   while(att<300){
@@ -1138,19 +1147,27 @@ E("u3-pk-gcf",3,["3.14"], 2, "gen", function () {
 });
 
 /* u3-pk-factor-monic: borrowed verbatim from math-1201 entry u3-factor-monic (math-1201:3.12). */
+/* Converted December 16, 2026 under Jason's equivalent-expression standing
+   rule, in the same form as the math-1201 source entry fixed the same day:
+   the earlier form factored the trinomial but graded only the larger
+   constant term, a by-product number. The item now asks for the factored
+   form itself. The r + s guard from the source entry's December 10, 2026
+   fix is also carried over: opposite constants deal a difference of
+   squares, not a trinomial. */
 E("u3-pk-factor-monic",3,["3.15"], 2, "gen", function () {
   var v = pick(["x", "y"]);
   var r = u3Nz(-9, 9), s = u3Nz(-9, 9), guard = 0;
-  while (r === s && guard < 40) { guard++; s = u3Nz(-9, 9); }
+  while ((r === s || r + s === 0) && guard < 400) { guard++; s = u3Nz(-9, 9); }
   var B = r + s, C = r * s;
   var poly = u3PC([1, B, C], v);
   var facs = [[1, Math.min(r, s)], [1, Math.max(r, s)]];
-  var ans = Math.max(r, s);
-  var prompt = "When the trinomial \\(" + poly + "\\) is factored as a product of two binomials, the two constant terms are two numbers. What is the larger of those two numbers?";
+  var keyRaw = u3FacRaw("", facs, v);
+  var prompt = "Factor the trinomial \\(" + poly + "\\) completely.";
   var sol = "Find two numbers that multiply to \\(" + C + "\\) and add to \\(" + B + "\\): the numbers are \\(" + Math.min(r, s) + "\\) and \\(" + Math.max(r, s) + "\\)." +
-    u3Alg([poly + " &= " + u3FacRaw("", facs, v)]) +
-    "The larger of the two constant terms is <b>" + ans + "</b>.";
-  return numq(prompt, ans, 0.01, sol, { t: "pair", r: r, s: s, B: B, C: C });
+    u3Alg([poly + " &= " + keyRaw]) +
+    "The factored form is <b>" + u3M(keyRaw) + "</b>.";
+  return mcq(prompt, u3M(keyRaw), u3FacDistr("", facs, v, [1, B, C], 3), sol,
+    { t: "fac", parts: facs, v: v });
 });
 
 /* u3-pk-diff-squares: borrowed from math-1201 entry u3-diff-squares (math-1201:3.14); GCF-first complete factorization added Dec 10, 2026. */

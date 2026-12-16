@@ -144,6 +144,16 @@ function u7wrongPts(solves, yOn, roots, n) { /* points on one curve (via yOn) th
 }
 
 /* ---------- 4.50, 4.48: read the solutions of a system from its graph (L2) ---------- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u7-context-projectile
+// CONTEXT: u7-context-area
+// CONTEXT: u7-inadmissible-root
+// CONTEXT: u7-pk-relate
+// CONTEXT: u7-pk-intersection
+// CONTEXT: u7-add-model-tickets
 E("u7-graph-solutions", 7, ["4.50", "4.48"], 1, "gen", function () {
   var S = u7makeLQ2(), q = S.quad;
   var f = function (x) { return q[0] * x * x + q[1] * x + q[2]; }, g = function (x) { return S.m * x + S.b; };

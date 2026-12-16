@@ -62,6 +62,11 @@ function u4wrap(s){return "\\("+s+"\\)";}
 
 /* ---------- 1.1 + 1.2: convert between entire and mixed radicals, numerical (L1) ---------- */
 /* Math span fix (Nov 21, 2026): bold answer restatements in this file's solutions moved outside the TeX spans (a tag inside a span defeats KaTeX auto-render and shows raw TeX); guarded by tests/gate-mathspan.js. */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u4-model-radical
 E("u4-convert-numeric",4,["1.1","1.2"],1,"gen",function(){
   var shape=pick(["toMixed","toMixed","toEntire"]);
   if(shape==="toMixed"){

@@ -22,6 +22,7 @@
 // CRMARKS: u5-pk-factor-product=3
 // CRMARKS: u5-pk-npv-numerical=2
 // BIMODAL: u5-simplify-trinomial=b
+// BIMODAL: u5-simplify-evaluate=b
 // BIMODAL: u5-npv-quadratic=a
 // BIMODAL: u5-multiply=b
 // BIMODAL: u5-error-cancel=b
@@ -69,6 +70,14 @@ var U5NZ=[-6,-5,-4,-3,-2,-1,1,2,3,4,5,6];
 function u5twoRoots(){var r1=pick(U5NZ),r2=pick(U5NZ),t=0;while(r2===r1&&t<60){r2=pick(U5NZ);t++;}return [r1,r2];}
 
 /* ---------- 3.1 + 3.2: non-permissible values, monomial/binomial/factored denominators (L1) ---------- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u5-word-problem
+// CONTEXT: u5-meeting-problem
+// CONTEXT: u5-pk-multistep-rational
+// CONTEXT: u5-pk-frac-context
 E("u5-npv-basic",5,["3.1","3.2"],1,"gen",function(){
   var shape=pick(["mono","binom","factored","factored3"]);
   if(shape==="mono"){
@@ -259,26 +268,32 @@ E("u5-simplify-trinomial",5,["3.5","3.6"],2,"gen",function(){
     {mode:mode,r:r,s:s,t:tt,k:k});
 });
 
-/* ---------- 3.6: simplify, then evaluate (L2, numeric) ---------- */
+/* Converted December 16, 2026 under Jason's equivalent-expression standing
+   rule: the earlier form graded the value at a chosen x, which direct
+   substitution into the unsimplified expression reaches without the
+   simplification. The item now asks for the simplification itself, with
+   distractors from the named cancelling errors, and is registered
+   bimodal (class b) so its CR marks still serve written papers. */
 E("u5-simplify-evaluate",5,["3.6"],2,"gen",function(){
   var mode=pick(["trinomial","monomial"]);
   if(mode==="trinomial"){
     var rs=u5twoRoots(),r=rs[0],s=rs[1];
-    var k0=ri(-3,6),t=0;while((k0===r||k0===s)&&t<60){k0=ri(-3,6);t++;}
     var expr=u5frac(u5quad(1,-(r+s),r*s),u5lin(1,-r));
-    var val=k0-s;
-    return numq("What is the value of \\("+expr+"\\) when \\(x = "+k0+"\\)?",
-      val,0.01,
-      "Simplify first. The numerator factors as \\("+u5par(1,-r)+u5par(1,-s)+"\\), and the factor \\("+u5par(1,-r)+"\\) divides out, leaving \\("+u5lin(1,-s)+"\\) (for \\(x \\ne "+r+"\\)). Substituting \\(x = "+k0+"\\): \\[ \\begin{aligned} "+u5lin(1,-s)+" &= "+k0+u5sgn(-s)+" \\\\ &= "+val+" \\end{aligned} \\] The value is <b>"+val+"</b>.",
-      {mode:mode,r:r,s:s,k0:k0});
+    var cor=u5lin(1,-s);
+    var cands=[u5lin(1,-r),u5lin(1,s),u5lin(1,-(r+s)),u5quad(1,-(r+s),r*s),u5lin(1,-s+1)];
+    return mcq("Which expression is the simplification of \\("+expr+"\\)?",
+      u5wrap(cor),u5dis(cor,cands,3).map(u5wrap),
+      "Factor the numerator: \\("+u5quad(1,-(r+s),r*s)+" = "+u5par(1,-r)+u5par(1,-s)+"\\). The factor \\("+u5par(1,-r)+"\\) is common to the numerator and the denominator, so it divides out, leaving \\("+cor+"\\) (for \\(x \\ne "+r+"\\). The simplification is <b>\\("+cor+"\\)</b>.",
+      {mode:mode,r:r,s:s});
   }
-  var a=pick([2,3]),p=ri(2,6),k1=ri(2,5);
+  var a=pick([2,3]),p=ri(2,6);
   var expr2=u5frac(u5quad(a,a*p,0),""+a+"x");
-  var val2=k1+p;
-  return numq("What is the value of \\("+expr2+"\\) when \\(x = "+k1+"\\)?",
-    val2,0.01,
-    "Simplify first: factor the numerator and divide out the common factor \\("+a+"x\\) (for \\(x \\ne 0\\)): \\[ \\begin{aligned} "+expr2+" &= \\frac{"+a+"x"+u5par(1,p)+"}{"+a+"x} \\\\ &= "+u5lin(1,p)+" \\end{aligned} \\] Substituting \\(x = "+k1+"\\) gives \\("+k1+" + "+p+" = "+val2+"\\). The value is <b>"+val2+"</b>.",
-    {mode:mode,a:a,p:p,k0:k1});
+  var cor2=u5lin(1,p);
+  var cands2=[u5lin(1,-p),u5lin(a,p),u5quad(a,a*p,0),u5lin(1,p+1),"x"];
+  return mcq("Which expression is the simplification of \\("+expr2+"\\)?",
+    u5wrap(cor2),u5dis(cor2,cands2,3).map(u5wrap),
+    "Factor the numerator and divide out the common factor \\("+a+"x\\) (for \\(x \\ne 0\\)): \\[ \\begin{aligned} "+expr2+" &= \\frac{"+a+"x"+u5par(1,p)+"}{"+a+"x} \\\\ &= "+cor2+" \\end{aligned} \\] The simplification is <b>\\("+cor2+"\\)</b>.",
+    {mode:mode,a:a,p:p});
 });
 
 /* ---------- 3.7: a shown simplification cancels terms, not factors (L2) ---------- */

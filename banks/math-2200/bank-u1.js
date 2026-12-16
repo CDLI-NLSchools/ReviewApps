@@ -170,6 +170,20 @@ function u1ptSVG(x, y) { /* axes with the terminal arm to the point P(x, y) and 
 }
 
 /* ---- 7.1: match a described situation to the labels of its diagram ---- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u1-diagram-choice
+// CONTEXT: u1-context-distance
+// CONTEXT: u1-ambiguous-limit
+// CONTEXT: u1-diagram-derive
+// CONTEXT: u1-perimeter-asa
+// CONTEXT: u1-point-distance-scale
+// CONTEXT: u1-pk-pythagoras
+// CONTEXT: u1-pk-grid-distance
+// CONTEXT: u1-pk-rope-angle
+// CONTEXT: u1-pk-ramp-run
 E("u1-diagram-choice", 1, ["7.1"], 1, "gen", function () {
   var ctxs = [
     { name: "surveyor", open: "A surveyor is mapping a triangular plot of land with corners " },

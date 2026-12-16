@@ -153,6 +153,14 @@ function u8Para(h, k, a, dashed, shadeAbove) {
 }
 
 /* ---------- 4.16, 4.17: solve a two-step linear inequality (L1) ---------- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u8-model-context
+// CONTEXT: u8-scenario-solve
+// CONTEXT: u8-pk-context-graph
+// CONTEXT: u8-wcr-ticket-fundraiser
 E("u8-solve-linear-basic", 8, ["4.16", "4.17"], 1, "gen", function () {
   var a = ri(2, 9), b = ri(-9, 9), k = ri(-6, 8);
   if (k === 0) k = 3;

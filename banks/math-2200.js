@@ -859,6 +859,20 @@ function u1ptSVG(x, y) { /* axes with the terminal arm to the point P(x, y) and 
 }
 
 /* ---- 7.1: match a described situation to the labels of its diagram ---- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u1-diagram-choice
+// CONTEXT: u1-context-distance
+// CONTEXT: u1-ambiguous-limit
+// CONTEXT: u1-diagram-derive
+// CONTEXT: u1-perimeter-asa
+// CONTEXT: u1-point-distance-scale
+// CONTEXT: u1-pk-pythagoras
+// CONTEXT: u1-pk-grid-distance
+// CONTEXT: u1-pk-rope-angle
+// CONTEXT: u1-pk-ramp-run
 E("u1-diagram-choice", 1, ["7.1"], 1, "gen", function () {
   var ctxs = [
     { name: "surveyor", open: "A surveyor is mapping a triangular plot of land with corners " },
@@ -2477,6 +2491,15 @@ function u2EffectPanels(items){ /* parPanelsSVG panels for y = v x^2 items, at a
 }
 
 /* ---------- 4.29: effect of a on the width of y = ax^2 (L1) ---------- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u2-model-situation
+// CONTEXT: u2-model-situation-evaluate
+// CONTEXT: u2-analyze-problem
+// CONTEXT: u2-evaluate-claim
+// CONTEXT: u2-pk-graph-data
 E("u2-effect-of-a",2,["4.29"],1,"gen",function(){
   var pool=[{d:"2",v:2},{d:"3",v:3},{d:"4",v:4},{d:"5",v:5},{d:"-2",v:-2},{d:"-3",v:-3},
             {d:"\\frac{1}{2}",v:0.5},{d:"\\frac{1}{3}",v:1/3},{d:"\\frac{1}{4}",v:0.25},
@@ -3524,19 +3547,27 @@ E("u2-pk-eval-function",2,["4.41"],1,"gen",function(){
 });
 
 /* u2-pk-factor-monic: borrowed verbatim from math-1201 entry u3-factor-monic (math-1201:3.12). */
+/* Converted December 16, 2026 under Jason's equivalent-expression standing
+   rule, in the same form as the math-1201 source entry fixed the same day:
+   the earlier form factored the trinomial but graded only the larger
+   constant term, a by-product number. The item now asks for the factored
+   form itself. The r + s guard from the source entry's December 10, 2026
+   fix is also carried over: opposite constants deal a difference of
+   squares, not a trinomial. */
 E("u2-pk-factor-monic",2,["4.41"], 2, "gen", function () {
   var v = pick(["x", "y"]);
   var r = u3Nz(-9, 9), s = u3Nz(-9, 9), guard = 0;
-  while (r === s && guard < 40) { guard++; s = u3Nz(-9, 9); }
+  while ((r === s || r + s === 0) && guard < 400) { guard++; s = u3Nz(-9, 9); }
   var B = r + s, C = r * s;
   var poly = u3PC([1, B, C], v);
   var facs = [[1, Math.min(r, s)], [1, Math.max(r, s)]];
-  var ans = Math.max(r, s);
-  var prompt = "When the trinomial \\(" + poly + "\\) is factored as a product of two binomials, the two constant terms are two numbers. What is the larger of those two numbers?";
+  var keyRaw = u3FacRaw("", facs, v);
+  var prompt = "Factor the trinomial \\(" + poly + "\\) completely.";
   var sol = "Find two numbers that multiply to \\(" + C + "\\) and add to \\(" + B + "\\): the numbers are \\(" + Math.min(r, s) + "\\) and \\(" + Math.max(r, s) + "\\)." +
-    u3Alg([poly + " &= " + u3FacRaw("", facs, v)]) +
-    "The larger of the two constant terms is <b>" + ans + "</b>.";
-  return numq(prompt, ans, 0.01, sol, { t: "pair", r: r, s: s, B: B, C: C });
+    u3Alg([poly + " &= " + keyRaw]) +
+    "The factored form is <b>" + u3M(keyRaw) + "</b>.";
+  return mcq(prompt, u3M(keyRaw), u3FacDistr("", facs, v, [1, B, C], 3), sol,
+    { t: "fac", parts: facs, v: v });
 });
 
 /* u2-pk-binom-expand: borrowed verbatim from math-1201 entry u3-binom-tri-expand (math-1201:3.4). */
@@ -3741,6 +3772,15 @@ function u3SignCands(r1,r2){ /* distractor solution-set options for integer root
 }
 
 /* ---------- 3.14: factor out a common factor (L1) ---------- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u3-problem-model
+// CONTEXT: u3-problem-revenue
+// CONTEXT: u3-problem-projectile-height
+// CONTEXT: u3-problem-path
+// CONTEXT: u3-problem-designs
 E("u3-factor-common",3,["3.14"],1,"gen",function(){
   var att=0, d, k, A2, A1, A0, inside, origP;
   while(att<300){
@@ -4710,19 +4750,27 @@ E("u3-pk-gcf",3,["3.14"], 2, "gen", function () {
 });
 
 /* u3-pk-factor-monic: borrowed verbatim from math-1201 entry u3-factor-monic (math-1201:3.12). */
+/* Converted December 16, 2026 under Jason's equivalent-expression standing
+   rule, in the same form as the math-1201 source entry fixed the same day:
+   the earlier form factored the trinomial but graded only the larger
+   constant term, a by-product number. The item now asks for the factored
+   form itself. The r + s guard from the source entry's December 10, 2026
+   fix is also carried over: opposite constants deal a difference of
+   squares, not a trinomial. */
 E("u3-pk-factor-monic",3,["3.15"], 2, "gen", function () {
   var v = pick(["x", "y"]);
   var r = u3Nz(-9, 9), s = u3Nz(-9, 9), guard = 0;
-  while (r === s && guard < 40) { guard++; s = u3Nz(-9, 9); }
+  while ((r === s || r + s === 0) && guard < 400) { guard++; s = u3Nz(-9, 9); }
   var B = r + s, C = r * s;
   var poly = u3PC([1, B, C], v);
   var facs = [[1, Math.min(r, s)], [1, Math.max(r, s)]];
-  var ans = Math.max(r, s);
-  var prompt = "When the trinomial \\(" + poly + "\\) is factored as a product of two binomials, the two constant terms are two numbers. What is the larger of those two numbers?";
+  var keyRaw = u3FacRaw("", facs, v);
+  var prompt = "Factor the trinomial \\(" + poly + "\\) completely.";
   var sol = "Find two numbers that multiply to \\(" + C + "\\) and add to \\(" + B + "\\): the numbers are \\(" + Math.min(r, s) + "\\) and \\(" + Math.max(r, s) + "\\)." +
-    u3Alg([poly + " &= " + u3FacRaw("", facs, v)]) +
-    "The larger of the two constant terms is <b>" + ans + "</b>.";
-  return numq(prompt, ans, 0.01, sol, { t: "pair", r: r, s: s, B: B, C: C });
+    u3Alg([poly + " &= " + keyRaw]) +
+    "The factored form is <b>" + u3M(keyRaw) + "</b>.";
+  return mcq(prompt, u3M(keyRaw), u3FacDistr("", facs, v, [1, B, C], 3), sol,
+    { t: "fac", parts: facs, v: v });
 });
 
 /* u3-pk-diff-squares: borrowed from math-1201 entry u3-diff-squares (math-1201:3.14); GCF-first complete factorization added Dec 10, 2026. */
@@ -6774,6 +6822,11 @@ function u4wrap(s){return "\\("+s+"\\)";}
 
 /* ---------- 1.1 + 1.2: convert between entire and mixed radicals, numerical (L1) ---------- */
 /* Math span fix (Nov 21, 2026): bold answer restatements in this file's solutions moved outside the TeX spans (a tag inside a span defeats KaTeX auto-render and shows raw TeX); guarded by tests/gate-mathspan.js. */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u4-model-radical
 E("u4-convert-numeric",4,["1.1","1.2"],1,"gen",function(){
   var shape=pick(["toMixed","toMixed","toEntire"]);
   if(shape==="toMixed"){
@@ -7695,6 +7748,7 @@ BANK.forEach(function(e){var t=PKT_U4[e.id];if(t){e.pkFlag=true;e.pkSrc=t.src;e.
 // CRMARKS: u5-pk-factor-product=3
 // CRMARKS: u5-pk-npv-numerical=2
 // BIMODAL: u5-simplify-trinomial=b
+// BIMODAL: u5-simplify-evaluate=b
 // BIMODAL: u5-npv-quadratic=a
 // BIMODAL: u5-multiply=b
 // BIMODAL: u5-error-cancel=b
@@ -7742,6 +7796,14 @@ var U5NZ=[-6,-5,-4,-3,-2,-1,1,2,3,4,5,6];
 function u5twoRoots(){var r1=pick(U5NZ),r2=pick(U5NZ),t=0;while(r2===r1&&t<60){r2=pick(U5NZ);t++;}return [r1,r2];}
 
 /* ---------- 3.1 + 3.2: non-permissible values, monomial/binomial/factored denominators (L1) ---------- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u5-word-problem
+// CONTEXT: u5-meeting-problem
+// CONTEXT: u5-pk-multistep-rational
+// CONTEXT: u5-pk-frac-context
 E("u5-npv-basic",5,["3.1","3.2"],1,"gen",function(){
   var shape=pick(["mono","binom","factored","factored3"]);
   if(shape==="mono"){
@@ -7932,26 +7994,32 @@ E("u5-simplify-trinomial",5,["3.5","3.6"],2,"gen",function(){
     {mode:mode,r:r,s:s,t:tt,k:k});
 });
 
-/* ---------- 3.6: simplify, then evaluate (L2, numeric) ---------- */
+/* Converted December 16, 2026 under Jason's equivalent-expression standing
+   rule: the earlier form graded the value at a chosen x, which direct
+   substitution into the unsimplified expression reaches without the
+   simplification. The item now asks for the simplification itself, with
+   distractors from the named cancelling errors, and is registered
+   bimodal (class b) so its CR marks still serve written papers. */
 E("u5-simplify-evaluate",5,["3.6"],2,"gen",function(){
   var mode=pick(["trinomial","monomial"]);
   if(mode==="trinomial"){
     var rs=u5twoRoots(),r=rs[0],s=rs[1];
-    var k0=ri(-3,6),t=0;while((k0===r||k0===s)&&t<60){k0=ri(-3,6);t++;}
     var expr=u5frac(u5quad(1,-(r+s),r*s),u5lin(1,-r));
-    var val=k0-s;
-    return numq("What is the value of \\("+expr+"\\) when \\(x = "+k0+"\\)?",
-      val,0.01,
-      "Simplify first. The numerator factors as \\("+u5par(1,-r)+u5par(1,-s)+"\\), and the factor \\("+u5par(1,-r)+"\\) divides out, leaving \\("+u5lin(1,-s)+"\\) (for \\(x \\ne "+r+"\\)). Substituting \\(x = "+k0+"\\): \\[ \\begin{aligned} "+u5lin(1,-s)+" &= "+k0+u5sgn(-s)+" \\\\ &= "+val+" \\end{aligned} \\] The value is <b>"+val+"</b>.",
-      {mode:mode,r:r,s:s,k0:k0});
+    var cor=u5lin(1,-s);
+    var cands=[u5lin(1,-r),u5lin(1,s),u5lin(1,-(r+s)),u5quad(1,-(r+s),r*s),u5lin(1,-s+1)];
+    return mcq("Which expression is the simplification of \\("+expr+"\\)?",
+      u5wrap(cor),u5dis(cor,cands,3).map(u5wrap),
+      "Factor the numerator: \\("+u5quad(1,-(r+s),r*s)+" = "+u5par(1,-r)+u5par(1,-s)+"\\). The factor \\("+u5par(1,-r)+"\\) is common to the numerator and the denominator, so it divides out, leaving \\("+cor+"\\) (for \\(x \\ne "+r+"\\). The simplification is <b>\\("+cor+"\\)</b>.",
+      {mode:mode,r:r,s:s});
   }
-  var a=pick([2,3]),p=ri(2,6),k1=ri(2,5);
+  var a=pick([2,3]),p=ri(2,6);
   var expr2=u5frac(u5quad(a,a*p,0),""+a+"x");
-  var val2=k1+p;
-  return numq("What is the value of \\("+expr2+"\\) when \\(x = "+k1+"\\)?",
-    val2,0.01,
-    "Simplify first: factor the numerator and divide out the common factor \\("+a+"x\\) (for \\(x \\ne 0\\)): \\[ \\begin{aligned} "+expr2+" &= \\frac{"+a+"x"+u5par(1,p)+"}{"+a+"x} \\\\ &= "+u5lin(1,p)+" \\end{aligned} \\] Substituting \\(x = "+k1+"\\) gives \\("+k1+" + "+p+" = "+val2+"\\). The value is <b>"+val2+"</b>.",
-    {mode:mode,a:a,p:p,k0:k1});
+  var cor2=u5lin(1,p);
+  var cands2=[u5lin(1,-p),u5lin(a,p),u5quad(a,a*p,0),u5lin(1,p+1),"x"];
+  return mcq("Which expression is the simplification of \\("+expr2+"\\)?",
+    u5wrap(cor2),u5dis(cor2,cands2,3).map(u5wrap),
+    "Factor the numerator and divide out the common factor \\("+a+"x\\) (for \\(x \\ne 0\\)): \\[ \\begin{aligned} "+expr2+" &= \\frac{"+a+"x"+u5par(1,p)+"}{"+a+"x} \\\\ &= "+cor2+" \\end{aligned} \\] The simplification is <b>\\("+cor2+"\\)</b>.",
+    {mode:mode,a:a,p:p});
 });
 
 /* ---------- 3.7: a shown simplification cancels terms, not factors (L2) ---------- */
@@ -8810,6 +8878,14 @@ function u6Plot(fn,x0,x1,o){ /* axes-and-curve SVG; segments break when the curv
 }
 
 /* ---------- 1.5, 1.6 and 1.10: evaluate a numerical absolute-value expression (L1) ---------- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u6-distance
+// CONTEXT: u6-abs-context
+// CONTEXT: u6-pk-graph-data
+// CONTEXT: u6-wcr-drone-height
 E("u6-evaluate-abs",6,["1.5","1.6","1.10"],1,"gen",function(){
   var fam=pick(["a","b","c"]);
   if(fam==="a"){
@@ -9849,6 +9925,16 @@ function u7wrongPts(solves, yOn, roots, n) { /* points on one curve (via yOn) th
 }
 
 /* ---------- 4.50, 4.48: read the solutions of a system from its graph (L2) ---------- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u7-context-projectile
+// CONTEXT: u7-context-area
+// CONTEXT: u7-inadmissible-root
+// CONTEXT: u7-pk-relate
+// CONTEXT: u7-pk-intersection
+// CONTEXT: u7-add-model-tickets
 E("u7-graph-solutions", 7, ["4.50", "4.48"], 1, "gen", function () {
   var S = u7makeLQ2(), q = S.quad;
   var f = function (x) { return q[0] * x * x + q[1] * x + q[2]; }, g = function (x) { return S.m * x + S.b; };
@@ -10623,6 +10709,14 @@ function u8Para(h, k, a, dashed, shadeAbove) {
 }
 
 /* ---------- 4.16, 4.17: solve a two-step linear inequality (L1) ---------- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u8-model-context
+// CONTEXT: u8-scenario-solve
+// CONTEXT: u8-pk-context-graph
+// CONTEXT: u8-wcr-ticket-fundraiser
 E("u8-solve-linear-basic", 8, ["4.16", "4.17"], 1, "gen", function () {
   var a = ri(2, 9), b = ri(-9, 9), k = ri(-6, 8);
   if (k === 0) k = 3;
@@ -11304,6 +11398,19 @@ function u9geoTerms(t1, rn, rd, count) { /* formatted first `count` terms of a g
 }
 
 /* ---- 4.55, 4.57: common difference of an arithmetic sequence ---- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u9-arith-series-context
+// CONTEXT: u9-evaluate-offers
+// CONTEXT: u9-crossover
+// CONTEXT: u9-pk-pattern-word
+// CONTEXT: u9-pk-context-equation
+// CONTEXT: u9-pk-growth
+// CONTEXT: u9-wcr-geo-series-views
+// CONTEXT: u9-add-bounce-total
+// CONTEXT: u9-geo-sum-finite
 E("u9-arith-diff", 9, ["4.55", "4.57"], 1, "gen", function () {
   var D = [[2, 1], [3, 1], [4, 1], [5, 1], [6, 1], [7, 1], [8, 1], [-2, 1], [-3, 1], [-4, 1], [-5, 1], [-6, 1],
            [1, 2], [3, 2], [5, 2], [7, 2], [-1, 2], [-3, 2], [-5, 2]];
@@ -12080,6 +12187,12 @@ BANK.forEach(function(e){var t=PKT_U9[e.id];if(t){e.pkFlag=true;e.pkSrc=t.src;e.
 /* U8a. Build and solve a quadratic inequality from a situation (4.23, 4.25, L3, CR 3) */
 // Level 3 audit Nov 29, 2026: retagged 3 to 2. As delivered it is the canonical 4.23 problem (for how long is the projectile above a height): build the inequality, solve the boundary equation, take the span between the roots, the identical assembly every deal.
 // LEVELBASIS: u8-inequality-design=solve the projectile-above-a-height problem: inequality, boundary roots, span
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u8-inequality-design
+// CONTEXT: u7-context-roots-cr
 E("u8-inequality-design",8,["4.23","4.25"], 2,"gen",function(){
   var mode=ri(1,3);
   if(mode===1){
@@ -12195,7 +12308,7 @@ window.__BANK_CRMARKS={"u1-ambiguous-case":3,"u1-ambiguous-limit":4,"u1-ambiguou
    files (Spec-Bimodal-Questions-2026-11-19.md): entries whose
    multiple-choice questions may be stripped to constructed
    response, class a (online-checkable) or b (print/self-check). */
-window.__BANK_BIMODAL={"u1-ambiguous-case":"a","u1-axis-ratio-pair":"a","u1-diagram-choice":"a","u1-diagram-derive":"a","u1-exact-values":"a","u1-exact-values-pair":"b","u1-pk-label-sides":"a","u1-pk-pythagoras":"a","u1-pk-ratio-def":"a","u1-pk-ratio-similar":"b","u1-point-describe":"a","u1-point-ratios":"a","u1-point-ratios-radical":"a","u1-quadrant-coterminal":"a","u1-sketch-describe":"a","u1-solve-equation":"a","u1-solve-equation-dec":"a","u2-complete-square":"b","u2-effect-of-a":"b","u2-error-complete-square":"b","u2-error-cts-new":"b","u2-graph-features":"b","u2-graph-range":"a","u2-model-situation":"b","u2-pk-binom-expand":"b","u2-pk-dr-linear":"a","u2-pk-graph-data":"a","u2-range-standard":"a","u2-translations-reverse":"b","u2-vertex-rule":"a","u2-vertex-rule-a":"a","u2-vertex-standard":"a","u2-vertex-table":"a","u2-write-from-characteristics":"b","u2-write-from-xint":"b","u3-derive-apply":"b","u3-derive-late-steps":"b","u3-discriminant-range":"b","u3-factor-completely":"b","u3-factor-diff-squares-gcf":"b","u3-factor-func-diff":"b","u3-factor-negative":"b","u3-factor-pst":"b","u3-factor-trinomial-nonmonic":"b","u3-factor-trinomial-two-var":"b","u3-factor-two-var":"b","u3-func-diff-completely":"b","u3-func-diff-functions":"b","u3-func-diff-quad-inner":"b","u3-method-choice":"b","u3-pk-diff-squares":"b","u3-pk-gcf":"a","u3-pk-graph-form":"a","u3-pk-graph-strategy":"b","u3-pk-monomial-expand":"b","u3-pk-sqrt-eval":"a","u3-roots-from-graph":"a","u3-solve-formula-radical":"b","u3-solve-fraction-roots":"a","u3-solve-nature-roots":"a","u3-solve-strategies":"b","u4-conjugate-why":"b","u4-extraneous-why":"b","u4-order-radicals":"a","u4-pk-laws-integral":"b","u4-pk-laws-rational":"b","u4-pk-radical-entire":"a","u4-pk-radical-mixed":"a","u4-pk-sort-numbers":"a","u4-pk-which-is-solution":"a","u4-rationalize-binomial":"b","u4-simplify-ops":"b","u4-var-to-mixed":"b","u5-add-subtract":"b","u5-divide":"b","u5-equivalent-restrictions":"b","u5-error-cancel":"b","u5-multiply":"b","u5-npv-quadratic":"a","u5-pk-equiv-fractions":"a","u5-pk-factor-product":"b","u5-pk-gcf":"b","u5-pk-npv-numerical":"a","u5-simplify-trinomial":"b","u6-equation-from-graph":"b","u6-graph-features":"b","u6-invariant-points":"a","u6-no-solution":"a","u6-original-from-reciprocal":"b","u6-piecewise":"b","u6-pk-fn-notation":"b","u6-pk-graph-data":"a","u6-pk-reciprocal-values":"a","u6-pk-sort-numbers":"a","u6-recip-features":"b","u6-solve-linear":"a","u6-solve-quadratic":"a","u7-add-model-tickets":"b","u7-add-solution-count":"a","u7-classify-algebraic":"a","u7-context-area":"b","u7-context-projectile":"a","u7-inadmissible-root":"b","u7-model-two-numbers":"a","u7-pk-intersection":"b","u7-pk-relate":"b","u7-pk-strategy":"b","u7-pk-verify":"b","u7-solve-linquad":"a","u7-solve-quadquad":"a","u7-tangent-param":"a","u8-add-boundary-shading":"b","u8-both-hold":"a","u8-graph-linear-desc":"b","u8-numberline-quad":"b","u8-pk-context-graph":"a","u8-pk-graph-to-ineq":"a","u8-pk-solve-ineq-pos-div":"a","u8-pk-solve-ineq-two-step":"a","u8-point-test":"a","u8-quad-solve-inside":"a","u8-solve-linear-flip":"a","u9-add-bounce-total":"a","u9-arith-general-term":"b","u9-arith-graph-link":"b","u9-converge-check":"a","u9-infinite-sum":"a","u9-pk-context-equation":"a","u9-pk-fn-notation":"b","u9-pk-laws-integral":"b","u9-pk-pattern-figure":"a","u9-pk-table-equation":"a"};
+window.__BANK_BIMODAL={"u1-ambiguous-case":"a","u1-axis-ratio-pair":"a","u1-diagram-choice":"a","u1-diagram-derive":"a","u1-exact-values":"a","u1-exact-values-pair":"b","u1-pk-label-sides":"a","u1-pk-pythagoras":"a","u1-pk-ratio-def":"a","u1-pk-ratio-similar":"b","u1-point-describe":"a","u1-point-ratios":"a","u1-point-ratios-radical":"a","u1-quadrant-coterminal":"a","u1-sketch-describe":"a","u1-solve-equation":"a","u1-solve-equation-dec":"a","u2-complete-square":"b","u2-effect-of-a":"b","u2-error-complete-square":"b","u2-error-cts-new":"b","u2-graph-features":"b","u2-graph-range":"a","u2-model-situation":"b","u2-pk-binom-expand":"b","u2-pk-dr-linear":"a","u2-pk-graph-data":"a","u2-range-standard":"a","u2-translations-reverse":"b","u2-vertex-rule":"a","u2-vertex-rule-a":"a","u2-vertex-standard":"a","u2-vertex-table":"a","u2-write-from-characteristics":"b","u2-write-from-xint":"b","u3-derive-apply":"b","u3-derive-late-steps":"b","u3-discriminant-range":"b","u3-factor-completely":"b","u3-factor-diff-squares-gcf":"b","u3-factor-func-diff":"b","u3-factor-negative":"b","u3-factor-pst":"b","u3-factor-trinomial-nonmonic":"b","u3-factor-trinomial-two-var":"b","u3-factor-two-var":"b","u3-func-diff-completely":"b","u3-func-diff-functions":"b","u3-func-diff-quad-inner":"b","u3-method-choice":"b","u3-pk-diff-squares":"b","u3-pk-gcf":"a","u3-pk-graph-form":"a","u3-pk-graph-strategy":"b","u3-pk-monomial-expand":"b","u3-pk-sqrt-eval":"a","u3-roots-from-graph":"a","u3-solve-formula-radical":"b","u3-solve-fraction-roots":"a","u3-solve-nature-roots":"a","u3-solve-strategies":"b","u4-conjugate-why":"b","u4-extraneous-why":"b","u4-order-radicals":"a","u4-pk-laws-integral":"b","u4-pk-laws-rational":"b","u4-pk-radical-entire":"a","u4-pk-radical-mixed":"a","u4-pk-sort-numbers":"a","u4-pk-which-is-solution":"a","u4-rationalize-binomial":"b","u4-simplify-ops":"b","u4-var-to-mixed":"b","u5-add-subtract":"b","u5-divide":"b","u5-equivalent-restrictions":"b","u5-error-cancel":"b","u5-multiply":"b","u5-npv-quadratic":"a","u5-pk-equiv-fractions":"a","u5-pk-factor-product":"b","u5-pk-gcf":"b","u5-pk-npv-numerical":"a","u5-simplify-evaluate":"b","u5-simplify-trinomial":"b","u6-equation-from-graph":"b","u6-graph-features":"b","u6-invariant-points":"a","u6-no-solution":"a","u6-original-from-reciprocal":"b","u6-piecewise":"b","u6-pk-fn-notation":"b","u6-pk-graph-data":"a","u6-pk-reciprocal-values":"a","u6-pk-sort-numbers":"a","u6-recip-features":"b","u6-solve-linear":"a","u6-solve-quadratic":"a","u7-add-model-tickets":"b","u7-add-solution-count":"a","u7-classify-algebraic":"a","u7-context-area":"b","u7-context-projectile":"a","u7-inadmissible-root":"b","u7-model-two-numbers":"a","u7-pk-intersection":"b","u7-pk-relate":"b","u7-pk-strategy":"b","u7-pk-verify":"b","u7-solve-linquad":"a","u7-solve-quadquad":"a","u7-tangent-param":"a","u8-add-boundary-shading":"b","u8-both-hold":"a","u8-graph-linear-desc":"b","u8-numberline-quad":"b","u8-pk-context-graph":"a","u8-pk-graph-to-ineq":"a","u8-pk-solve-ineq-pos-div":"a","u8-pk-solve-ineq-two-step":"a","u8-point-test":"a","u8-quad-solve-inside":"a","u8-solve-linear-flip":"a","u9-add-bounce-total":"a","u9-arith-general-term":"b","u9-arith-graph-link":"b","u9-converge-check":"a","u9-infinite-sum":"a","u9-pk-context-equation":"a","u9-pk-fn-notation":"b","u9-pk-laws-integral":"b","u9-pk-pattern-figure":"a","u9-pk-table-equation":"a"};
 /* ============ Level basis labels (generated) ============ */
 /* Built by assemble-bank.py from the LEVELBASIS comments at each
    audited entry (November 25, 2026): the criterion that decided
@@ -12203,3 +12316,10 @@ window.__BANK_BIMODAL={"u1-ambiguous-case":"a","u1-axis-ratio-pair":"a","u1-diag
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
 window.__BANK_LEVELBASIS={"u1-ambiguous-case":"the taught height comparison: b sin A against a and b","u1-ambiguous-limit":"the taught table says two triangles exist but does not decide between them; the deciding step is testing each completed sine-law solution against the limit stated in the situation","u1-ambiguous-range":"the taught height comparison: b sin A against a and b, asked in the inverse (range) form in writing","u1-axis-ratio-pair":"taught procedure, multi-step: both axis ratio values from the point's coordinates","u1-cosine-law-chain":"taught procedure, multi-step: cosine law for a side, then the rearranged cosine law for an angle","u1-diagram-derive":"taught procedure, multi-step: derive the interior angle from its supplement, then place each label","u1-exact-values-pair":"taught procedure, multi-step: exact values at two angles, then combining them","u1-law-proof-steps":"explain the steps of the given proof of the sine or cosine law (7.3)","u1-law-proof-steps-2":"steps and facts of the taught derivations of the sine law and cosine law","u1-pattern-compare":"patterns in the values of the ratios under a half turn, a supplement and a reflection","u1-perimeter-asa":"taught procedure, multi-step: angle sum, then two sine law applications, then the perimeter","u1-point-describe":"taught procedure, multi-step: distance from the origin, then the reference angle from the point","u1-point-distance-scale":"taught procedure, multi-step: Pythagorean theorem in grid units, then the scale conversion","u1-point-ratios-radical":"taught procedure, multi-step: distance from the origin, the ratio, then rationalizing the denominator","u1-quadrant-coterminal":"taught procedure, multi-step: coterminal reduction, then the quadrant range","u1-reference-coterminal":"taught procedure, multi-step: coterminal reduction, then the reference angle formula","u1-reference-transfer":"taught procedure, multi-step: reference angle of the given angle, then construction in the target quadrant by reflection","u1-reflection-points":"one recalled fact per deal: the quadrant sign pattern for the same reference angle","u1-sign-tan":"taught procedure, multi-step: coordinate signs, then the signs of cosine and tangent","u1-sine-law-second":"taught procedure, multi-step: sine law, then rejection of the supplement by the angle sum","u1-sketch-describe":"taught procedure, multi-step: coterminal reduction, then quadrant and reference angle","u1-solve-equation-dec":"taught procedure, multi-step: reference angle from the inverse ratio, then the quadrant pair (decimal form, tangent included)","u2-cts-balance":"taught procedure, multi-step: the amount added inside the brackets is scaled by the factored-out coefficient","u2-cts-extremum":"taught procedure, multi-step: complete the square, then read the extreme value from the vertex form","u2-effect-point":"taught procedure, multi-step: track a point through the vertical stretch by a","u2-error-complete-square":"complete the square to vertex form; the error framing does not have to be identified","u2-error-cts-new":"complete the square to vertex form; the error framing does not have to be identified","u2-evaluate-claim":"compute the vertex of a revenue quadratic and compare it with the claim","u2-graph-range":"taught procedure, multi-step: vertex read from the graph, opening direction, then the range","u2-intercepts-count-num":"taught procedure, multi-step: vertex and opening direction from a and q, then the crossing count","u2-not-quadratic":"expand each candidate and check for an x^2 term with a nonzero coefficient","u2-range-standard":"taught procedure, multi-step: vertex from the axis of symmetry and substitution, opening direction, then the range","u2-sketch-mirror":"taught procedure, multi-step: axis of symmetry from standard form, then the mirror point at the same distance","u2-translations-reverse":"taught procedure, multi-step: reverse the shift description into the signs of p and q","u2-verify-evaluate":"evaluate both forms at one value of x and compare","u2-vertex-rule":"read the vertex from vertex form; the rule is stated by the stem's examples and applied once","u2-vertex-rule-a":"generalize the vertex rule from examples with a not equal to 1, then apply it","u2-vertex-table":"taught procedure, multi-step: symmetry of the table values, then the unpaired value at the vertex","u2-write-from-xint":"taught procedure, multi-step: substitute the intercept point into vertex form and solve for a","u3-derive-discriminant-origin":"recall the scope and conditions of the quadratic formula's derivation (4.11)","u3-derive-formula":"the steps and reasons of the taught derivation of the quadratic formula (4.11)","u3-error-cts-nonmonic":"audit three lines of nonmonic completing the square against its standard error menu","u3-error-graph-read":"one taught graph distinction per variant (intercepts, vertex, zeros as values)","u3-factor-diff-squares-gcf":"extract the greatest common factor first, then factor the difference of squares (3.15); Level 2 under Jason's December 10, 2026 criterion that a GCF step before a difference of squares moves the item out of Level 1","u3-factor-pst":"recognize and factor a perfect square trinomial (3.15)","u3-factor-test-explain":"apply the factor and remainder theorems to a claimed factor (3.16)","u3-factor-two-var":"extract the monomial common factor from a two-variable polynomial (3.14)","u3-func-diff-completely":"factor a^2(f(x))^2 - b^2(g(y))^2 completely: difference of squares twice, with the GCF (3.17)","u3-intercepts-find-a":"substitute a known point into the given factored form and solve for a","u3-method-choice":"select the method 4.13 names, by the equation's form","u3-method-flawed-why":"assess a method claim against the one taught criterion it turns on (4.13)","u3-problem-designs":"setting up and solving the quadratic is taught; the untaught step is adjudicating both designs against the wall length the situation allows, including the verdict that none can be built","u3-problem-path":"assemble the path-area model (outer dimensions minus the garden) and solve; the canonical template","u3-problem-sum-squares":"model two numbers differing by d with a sum of squares; reject the negative root","u3-solve-fraction-roots":"solve a nonmonic quadratic by factoring (4.10)","u3-verify-methods":"recognize the correct statement of the verification doctrine (4.13)","u4-conjugate-why":"the difference-of-squares relationship behind rationalizing with the conjugate (1.15)","u4-extraneous-why":"the standard extraneous-root explanation, checked against the specific candidate","u4-model-radical":"substitute into the given radical model and evaluate, or solve it for the other variable","u4-roots-survive":"solving a given radical equation is taught; determining the parameter values for which both candidate roots survive is a family analysis over the two boundary conditions","u5-error-cancel":"simplify by the factors-not-terms check; the error does not have to be identified","u5-meeting-problem":"the combined-speed meeting and separation template","u5-pk-multistep-rational":"prior knowledge: multi-step addition and subtraction of rationals and decimals in context","u5-solve-first-error":"audit four lines of a rational-equation solution in order for the first error","u5-word-problem":"model with a rational equation from the standard templates (cost-share, work rate, reciprocal)","u6-error-analysis":"name the standard absolute-value caution a summarized solution violates","u6-no-solution":"one recalled fact: an absolute value is never negative","u6-original-from-reciprocal":"assemble f from the reciprocal graph: asymptotes give the zeros, a marked point gives the coefficient","u7-context-roots-cr":"solve the context quadratic and apply the standard closing interpretation of the roots","u7-inadmissible-root":"solve the context system and reject the root that is negative on its face","u8-both-hold":"solve two quadratic inequalities by sign analysis and intersect the intervals","u8-error-analysis":"name the standard caution a one-line inequality solution violates","u8-inequality-design":"solve the projectile-above-a-height problem: inequality, boundary roots, span","u8-sign-analysis-cr":"sign analysis of a quadratic inequality, then count the integers in the interval (4.24)","u9-add-bounce-total":"total distance of a bouncing ball: two infinite geometric series, the first drop counted once","u9-crossover":"first strict crossing of two arithmetic sequences, with the boundary month checked","u9-derive-formulas":"the taught derivation steps, and the sum of two arithmetic general terms","u9-evaluate-offers":"apply the arithmetic series sum to two offers and subtract"};
+/* ============ Contextual story entries (generated) ============ */
+/* Built by assemble-bank.py from the CONTEXT manifests in the unit
+   files (December 16, 2026, Jason's set-composition ruling):
+   entries whose generator deals a story or word-problem stem.
+   The composer deals each of these at most once per set; when
+   they run out the set deals short rather than repeating one. */
+window.__BANK_CONTEXT={"u1-ambiguous-limit":1,"u1-context-distance":1,"u1-diagram-choice":1,"u1-diagram-derive":1,"u1-perimeter-asa":1,"u1-pk-grid-distance":1,"u1-pk-pythagoras":1,"u1-pk-ramp-run":1,"u1-pk-rope-angle":1,"u1-point-distance-scale":1,"u2-analyze-problem":1,"u2-evaluate-claim":1,"u2-model-situation":1,"u2-model-situation-evaluate":1,"u2-pk-graph-data":1,"u3-problem-designs":1,"u3-problem-model":1,"u3-problem-path":1,"u3-problem-projectile-height":1,"u3-problem-revenue":1,"u4-model-radical":1,"u5-meeting-problem":1,"u5-pk-frac-context":1,"u5-pk-multistep-rational":1,"u5-word-problem":1,"u6-abs-context":1,"u6-distance":1,"u6-pk-graph-data":1,"u6-wcr-drone-height":1,"u7-add-model-tickets":1,"u7-context-area":1,"u7-context-projectile":1,"u7-context-roots-cr":1,"u7-inadmissible-root":1,"u7-pk-intersection":1,"u7-pk-relate":1,"u8-inequality-design":1,"u8-model-context":1,"u8-pk-context-graph":1,"u8-scenario-solve":1,"u8-wcr-ticket-fundraiser":1,"u9-add-bounce-total":1,"u9-arith-series-context":1,"u9-crossover":1,"u9-evaluate-offers":1,"u9-geo-sum-finite":1,"u9-pk-context-equation":1,"u9-pk-growth":1,"u9-pk-pattern-word":1,"u9-wcr-geo-series-views":1};

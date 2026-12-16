@@ -17,6 +17,12 @@
 /* U8a. Build and solve a quadratic inequality from a situation (4.23, 4.25, L3, CR 3) */
 // Level 3 audit Nov 29, 2026: retagged 3 to 2. As delivered it is the canonical 4.23 problem (for how long is the projectile above a height): build the inequality, solve the boundary equation, take the span between the roots, the identical assembly every deal.
 // LEVELBASIS: u8-inequality-design=solve the projectile-above-a-height problem: inequality, boundary roots, span
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u8-inequality-design
+// CONTEXT: u7-context-roots-cr
 E("u8-inequality-design",8,["4.23","4.25"], 2,"gen",function(){
   var mode=ri(1,3);
   if(mode===1){

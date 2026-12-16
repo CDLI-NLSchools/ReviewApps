@@ -93,6 +93,19 @@ function u9geoTerms(t1, rn, rd, count) { /* formatted first `count` terms of a g
 }
 
 /* ---- 4.55, 4.57: common difference of an arithmetic sequence ---- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u9-arith-series-context
+// CONTEXT: u9-evaluate-offers
+// CONTEXT: u9-crossover
+// CONTEXT: u9-pk-pattern-word
+// CONTEXT: u9-pk-context-equation
+// CONTEXT: u9-pk-growth
+// CONTEXT: u9-wcr-geo-series-views
+// CONTEXT: u9-add-bounce-total
+// CONTEXT: u9-geo-sum-finite
 E("u9-arith-diff", 9, ["4.55", "4.57"], 1, "gen", function () {
   var D = [[2, 1], [3, 1], [4, 1], [5, 1], [6, 1], [7, 1], [8, 1], [-2, 1], [-3, 1], [-4, 1], [-5, 1], [-6, 1],
            [1, 2], [3, 2], [5, 2], [7, 2], [-1, 2], [-3, 2], [-5, 2]];
