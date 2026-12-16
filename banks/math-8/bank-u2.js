@@ -48,6 +48,17 @@ function u2dist(ans, cands) {
 }
 
 // 1. L1, 6.17: model multiplication with integer chips, described in words.
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u2-identify-operation
+// CONTEXT: u2-mult-problem
+// CONTEXT: u2-div-2by1
+// CONTEXT: u2-sign-product-problem
+// CONTEXT: u2-mixed-problem
+// CONTEXT: u2-div-share-change
+// CONTEXT: u2-context-reasoning-var
 E("u2-mult-model-chips", 2, ["6.17"], 1, "gen", function () {
   var g = ri(2, 6), m = ri(2, 7);
   if (Math.random() < 0.5) {

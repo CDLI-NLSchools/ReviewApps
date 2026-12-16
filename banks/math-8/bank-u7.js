@@ -51,6 +51,21 @@ function u7bars(labels, vals, base, top) {
   return out + '</svg>';
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u7-same-data-two-graphs
+// CONTEXT: u7-choose-graph-basic
+// CONTEXT: u7-advantages-disadvantages
+// CONTEXT: u7-misleading-format
+// CONTEXT: u7-name-the-trick
+// CONTEXT: u7-false-conclusion
+// CONTEXT: u7-fix-the-graph
+// CONTEXT: u7-two-spinners-decimal
+// CONTEXT: u7-apparent-height-ratio
+// CONTEXT: u7-deep-critique
+// CONTEXT: u7-add-choose-graph-gen
 E("u7-same-data-two-graphs", 7, ["11.1"], 1, "var", varset([
   function(){
     return mcq("Sixty students chose a hot lunch. The same results are shown in a circle graph and in a bar graph. Which statement compares the two graphs correctly?",

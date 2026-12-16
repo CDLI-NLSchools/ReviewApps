@@ -91,6 +91,33 @@ function u5gridSVG(shaded) {
 }
 
 // 1. L1, 3.1, var: contexts where a percent is over 100% or between 0% and 1%.
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u5-express-rate
+// CONTEXT: u5-percent-of-number
+// CONTEXT: u5-find-the-whole
+// CONTEXT: u5-discount-then-tax
+// CONTEXT: u5-percent-of-percent
+// CONTEXT: u5-identify-ratio-simplest
+// CONTEXT: u5-ratio-problem-solve
+// CONTEXT: u5-identify-rate-example
+// CONTEXT: u5-rate-problem-solve
+// CONTEXT: u5-percent-change
+// CONTEXT: u5-successive-percents
+// CONTEXT: u5-percent-of-percent-quantity
+// CONTEXT: u5-ratio-problem-advanced
+// CONTEXT: u5-better-buy
+// CONTEXT: u5-decimal-forms-pair
+// CONTEXT: u5-identify-describe-ratio
+// CONTEXT: u5-express-rate-pair
+// CONTEXT: u5-identify-rate-record
+// CONTEXT: u5-two-term-ratio
+// CONTEXT: u5-three-term-ratio
+// CONTEXT: u5-two-term-forms-pair
+// CONTEXT: u5-three-term-simplest
+// CONTEXT: u5-percent-check-context
 E("u5-context-extreme-percent", 5, ["3.1"], 1, "var", varset([
   function () {
     var sol = "A percent over 100% compares a new amount with an earlier whole amount, and the new amount is larger: \\[ \\begin{aligned} 145\\% &> 100\\% \\end{aligned} \\] So a fitting context is <b>the ferry carried 145% as many passengers this July as it carried last July</b>.";

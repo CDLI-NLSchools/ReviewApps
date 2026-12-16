@@ -64,6 +64,15 @@ function u1numLineSVG(lo,hi){
   return out+'</svg>';
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u1-ladder-context
+// CONTEXT: u1-diagonal-square
+// CONTEXT: u1-square-plot-perimeter
+// CONTEXT: u1-two-squares-area
+// CONTEXT: u1-square-of-number
 E("u1-square-of-number", 1, ["5.3"], 1, "gen", function(){
   var n=ri(3,25); var sq=n*n;
   var ds=u1d3(sq,[2*n,sq+n,sq-n,(n+1)*(n+1),(n-1)*(n-1),sq+10]);

@@ -312,6 +312,15 @@ function u1numLineSVG(lo,hi){
   return out+'</svg>';
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u1-ladder-context
+// CONTEXT: u1-diagonal-square
+// CONTEXT: u1-square-plot-perimeter
+// CONTEXT: u1-two-squares-area
+// CONTEXT: u1-square-of-number
 E("u1-square-of-number", 1, ["5.3"], 1, "gen", function(){
   var n=ri(3,25); var sq=n*n;
   var ds=u1d3(sq,[2*n,sq+n,sq-n,(n+1)*(n+1),(n-1)*(n-1),sq+10]);
@@ -862,6 +871,17 @@ function u2dist(ans, cands) {
 }
 
 // 1. L1, 6.17: model multiplication with integer chips, described in words.
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u2-identify-operation
+// CONTEXT: u2-mult-problem
+// CONTEXT: u2-div-2by1
+// CONTEXT: u2-sign-product-problem
+// CONTEXT: u2-mixed-problem
+// CONTEXT: u2-div-share-change
+// CONTEXT: u2-context-reasoning-var
 E("u2-mult-model-chips", 2, ["6.17"], 1, "gen", function () {
   var g = ri(2, 6), m = ri(2, 7);
   if (Math.random() < 0.5) {
@@ -1425,6 +1445,19 @@ function u3pizzaSVG(w, d) {
 }
 
 // 1. L1, 6.4: model fraction times whole (equal groups).
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u3-context-multiply-expression
+// CONTEXT: u3-multiply-mixed-cr
+// CONTEXT: u3-divide-mixed-cr
+// CONTEXT: u3-context-divide-expression
+// CONTEXT: u3-identify-operation
+// CONTEXT: u3-divide-word-cr
+// CONTEXT: u3-successive-fractions
+// CONTEXT: u3-mixed-multistep-cr
+// CONTEXT: u3-model-whole-div-frac
 E("u3-model-frac-times-whole", 3, ["6.4"], 1, "gen", function () {
   var P = null;
   for (var t = 0; t < 200 && !P; t++) {
@@ -2006,6 +2039,19 @@ function u4mini(kind,ox){
   return s;
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u4-sa-problem-wrap
+// CONTEXT: u4-holds-most
+// CONTEXT: u4-position-volume
+// CONTEXT: u4-sa-open-tank
+// CONTEXT: u4-vol-cylinder-diam
+// CONTEXT: u4-vol-fill-added
+// CONTEXT: u4-position-claim
+// CONTEXT: u4-net-build-parts
+// CONTEXT: u4-net-draw-dims
 E("u4-net-match", 4, ["10.1"], 1, "gen", function(){
   var kind=pick(["rect","tri","cyl"]);
   var v1=ri(3,14), v2=ri(3,14), v3=ri(3,14);
@@ -2703,6 +2749,33 @@ function u5gridSVG(shaded) {
 }
 
 // 1. L1, 3.1, var: contexts where a percent is over 100% or between 0% and 1%.
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u5-express-rate
+// CONTEXT: u5-percent-of-number
+// CONTEXT: u5-find-the-whole
+// CONTEXT: u5-discount-then-tax
+// CONTEXT: u5-percent-of-percent
+// CONTEXT: u5-identify-ratio-simplest
+// CONTEXT: u5-ratio-problem-solve
+// CONTEXT: u5-identify-rate-example
+// CONTEXT: u5-rate-problem-solve
+// CONTEXT: u5-percent-change
+// CONTEXT: u5-successive-percents
+// CONTEXT: u5-percent-of-percent-quantity
+// CONTEXT: u5-ratio-problem-advanced
+// CONTEXT: u5-better-buy
+// CONTEXT: u5-decimal-forms-pair
+// CONTEXT: u5-identify-describe-ratio
+// CONTEXT: u5-express-rate-pair
+// CONTEXT: u5-identify-rate-record
+// CONTEXT: u5-two-term-ratio
+// CONTEXT: u5-three-term-ratio
+// CONTEXT: u5-two-term-forms-pair
+// CONTEXT: u5-three-term-simplest
+// CONTEXT: u5-percent-check-context
 E("u5-context-extreme-percent", 5, ["3.1"], 1, "var", varset([
   function () {
     var sol = "A percent over 100% compares a new amount with an earlier whole amount, and the new amount is larger: \\[ \\begin{aligned} 145\\% &> 100\\% \\end{aligned} \\] So a fitting context is <b>the ferry carried 145% as many passengers this July as it carried last July</b>.";
@@ -4031,6 +4104,13 @@ function u6graphPts(o) {
 }
 
 // 1. L1, 8.4: solve a one-step equation, ax = b or x/a = b.
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u6-model-equation
+// CONTEXT: u6-solve-context-problem
+// CONTEXT: u6-solve-group-problem
 E("u6-solve-one-step", 6, ["8.4"], 1, "gen", function () {
   for (var att = 0; att < 300; att++) {
     var form = pick(["ax", "xa"]);
@@ -4497,6 +4577,21 @@ function u7bars(labels, vals, base, top) {
   return out + '</svg>';
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u7-same-data-two-graphs
+// CONTEXT: u7-choose-graph-basic
+// CONTEXT: u7-advantages-disadvantages
+// CONTEXT: u7-misleading-format
+// CONTEXT: u7-name-the-trick
+// CONTEXT: u7-false-conclusion
+// CONTEXT: u7-fix-the-graph
+// CONTEXT: u7-two-spinners-decimal
+// CONTEXT: u7-apparent-height-ratio
+// CONTEXT: u7-deep-critique
+// CONTEXT: u7-add-choose-graph-gen
 E("u7-same-data-two-graphs", 7, ["11.1"], 1, "var", varset([
   function(){
     return mcq("Sixty students chose a hot lunch. The same results are shown in a circle graph and in a bar graph. Which statement compares the two graphs correctly?",
@@ -5214,6 +5309,13 @@ E("u8-top-view-choice", 8, ["10.15"], 1, "gen", function () {
 }, ["The top view cares only about which squares hold cubes, not how tall each stack is.", "Work through the back row first, marking each square filled or empty."]);
 
 // 2. 10.18 L1 var: views of objects in the environment.
+// Contextual story entries, December 16, 2026 (Jason's set-composition ruling:
+// a contextual story entry deals at most once per set, bare symbolic entries
+// keep cycling). Registered in the landing pass phase 2 on Jason's ruling
+// that a borderline context which could repeat in a set is registered.
+// CONTEXT: u8-env-views-var
+// CONTEXT: u8-env-tess-var
+
 E("u8-env-views-var", 8, ["10.18"], 1, "var", varset([
   function () {
     var q=mcq("Sofia sketches a cereal box standing on a kitchen table. From directly above, what shape does she draw for the top view?",
@@ -5908,6 +6010,29 @@ BANK.forEach(function(e){if(e.id==="u8-irregular-angle-num"){e.pkFlag=true;}});
    are tagged in CR_MARKS; the four SR entries always return mcq. */
 
 /* Unit 1: Square Roots and the Pythagorean Theorem */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u1-garden-diagonal-gap
+// CONTEXT: u1-grid-distance-gap
+// CONTEXT: u1-fence-perimeter-gap
+// CONTEXT: u1-square-side-perimeter-gap
+// CONTEXT: u1-two-ladders-gap
+// CONTEXT: u1-shortcut-saving-gap
+// CONTEXT: u1-diagonal-mc-gap
+// CONTEXT: u2-fifth-day-temp-gap
+// CONTEXT: u2-two-divers-gap
+// CONTEXT: u3-area-decimal-gap
+// CONTEXT: u3-bottles-roundup-gap
+// CONTEXT: u4-tank-litres-gap
+// CONTEXT: u4-open-box-sa-gap
+// CONTEXT: u5-down-then-up-gap
+// CONTEXT: u5-unit-rate-cost-gap
+// CONTEXT: u5-ratio-part-percent-gap
+// CONTEXT: u5-find-whole-mc-gap
+// CONTEXT: u7-critique-the-claim
+// CONTEXT: u8-tiles-at-point-gap
 E("u1-garden-diagonal-gap", 1, ["9.12", "9.14"], 2, "gen", function(){
   var base=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25],[9,40,41],[12,35,37],[20,21,29]]);
   var kk=ri(1,3); var a=base[0]*kk, b=base[1]*kk, c=base[2]*kk;
@@ -6730,6 +6855,38 @@ function u7tableSVG(rowHead,colHead,rows){
   return out+'</svg>';
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u1-pk-square-area
+// CONTEXT: u6-pk-solve-two-step
+// CONTEXT: u2-pk-add-context
+// CONTEXT: u2-pk-missing-start
+// CONTEXT: u3-pk-add-unlike
+// CONTEXT: u3-pk-sub-unlike
+// CONTEXT: u3-pk-add-mixed
+// CONTEXT: u3-pk-sub-mixed
+// CONTEXT: u3-pk-problem-add
+// CONTEXT: u4-pk-area-mix
+// CONTEXT: u4-pk-area-diameter
+// CONTEXT: u4-pk-add-sub-decimals
+// CONTEXT: u4-pk-mult-decimals
+// CONTEXT: u5-pk-percent-of
+// CONTEXT: u5-pk-discount-total
+// CONTEXT: u5-pk-simplify-solution
+// CONTEXT: u5-pk-div-decimals
+// CONTEXT: u3-pkf-add-like
+// CONTEXT: u3-pkf-sub-like
+// CONTEXT: u3-pkf-problem-sub-mixed
+// CONTEXT: u5-pkf-find-whole
+// CONTEXT: u5-pkf-hst-total
+// CONTEXT: u6-pkf-model-problem
+// CONTEXT: u6-pkf-problem-two-step
+// CONTEXT: u6-pkf-gap-two-step
+// CONTEXT: u3-pk-simplify-fraction
+// CONTEXT: u5-pk-simplify-fraction
+// CONTEXT: u7-pk-two-event-pct
 E("u1-pk-divisible-by", 1, ["5.1"], 1, "gen", function(){
   var d=pick([2,3,4,5,6,8,9,10]);
   var n=ri(12,140)*d;
@@ -8580,3 +8737,10 @@ window.__BANK_BIMODAL={"u1-best-estimate":"a","u1-diagonal-mc-gap":"a","u1-estim
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
 window.__BANK_LEVELBASIS={"u1-best-estimate":"estimate a square root to one decimal place using perfect square benchmarks (6.30)","u1-diagonal-square":"find the diagonal of a square with the Pythagorean theorem (9.12)","u1-factor-count":"count the factor pairs of a perfect square, the self-pair counted once (5.1)","u1-not-right-check":"apply the square test to show the theorem does not apply (9.2)","u1-prime-factor-square":"prime factorization with even exponents decides a perfect square (3.20)","u1-right-test-decide":"apply the converse Pythagorean test, or recognize why a partial check proves nothing (9.13)","u1-root-between-conditions":"square the endpoints, then test the two stated conditions (6.31)","u1-rounded-root-check":"square the rounded value and compare it with the number under the root (6.33)","u1-square-plot-perimeter":"take the square root of the area, then multiply by four for the perimeter (5.2)","u1-squares-on-sides":"add the areas of the squares on the legs, then take the square root (9.1)","u1-two-squares-area":"square both side lengths, then subtract the areas (5.3)","u2-context-reasoning-var":"match an integer product or quotient to the context it represents (6.19, 6.23)","u2-mixed-problem":"model a short integer problem as one product inside additions and evaluate (6.26, 6.27)","u2-ooo-brackets-num":"evaluate an integer expression with brackets using order of operations (6.27)","u2-pk-order-ops-dec":"evaluate a decimal expression in two operations using order of operations (6.27)","u3-estimate-reasoning-var":"estimate a fraction product or quotient against whole number benchmarks (6.7, 6.11)","u3-mixed-multistep-cr":"work a three-step fraction problem: part used, subtract, add (6.15, 6.16)","u3-mult-div-chain-cr":"evaluate a bracketed fraction chain using order of operations (6.16)","u3-successive-fractions":"take a fraction of an amount, then a fraction of the remainder (6.15, 6.16)","u4-net-draw-dims":"state the dimensions a drawn net must have: rectangle length equals circumference, or the rectangle row matches the three sides (10.11)","u4-net-fold-check":"test four 6-rectangle arrangements and pick the one that folds to a right rectangular prism (10.1)","u4-net-missing-dims":"work out the size of the piece still needed to complete a net (10.12)","u4-net-opposite-face":"predict which face of the folded prism sits opposite a given face of the net (10.2)","u4-position-claim":"judge a claim about tipping a 3-D object, showing the volume is the same in both positions (9.10)","u4-position-volume":"compute the volume of a right rectangular prism from its three dimensions (9.10)","u4-sa-missing-edge":"build the surface area expression from the faces and solve for the missing dimension (9.5)","u4-sa-open-tank":"find the surface area of an open-topped right cylinder from its net (9.5, 9.6)","u4-vol-cylinder-diam":"halve the diameter, then apply the cylinder volume formula (9.9, 9.11)","u4-vol-fill-added":"find the added volume from the base area and the change in height (9.7)","u4-vol-scale-change":"scale the base area and the height and track the effect on the volume through V = B x h (9.8)","u5-better-buy":"compare two packs by their unit rates (6.29)","u5-decimal-forms-pair":"express a decimal in percent and fraction form together (3.6)","u5-express-rate-pair":"express a rate with symbols and state the amount for one unit (3.16)","u5-grid-forms-pair":"record a shaded grid part in decimal and fraction form (3.4)","u5-grid-partial-read":"read a fractional percent from full squares and part of one more square (3.2)","u5-grid-two-grids-read":"read a percent over 100 from two hundred grids (3.3)","u5-identify-describe-ratio":"identify a ratio in a real-life example, record it in simplest form and describe it (3.12)","u5-identify-rate-record":"identify a rate in a real-life example, record it with symbols and state the amount for one unit (3.17)","u5-meaning-scaled-batch":"explain the meaning of a/b for a scaled batch in a context (3.13)","u5-mixed-forms-order":"convert a percent, a fraction and a decimal to one form and order them (3.5, 3.7)","u5-part-whole-pair":"express both parts of a part-to-part ratio as part-to-whole fractions (3.10)","u5-percent-change":"find a percent increase or decrease as change over the original amount (6.1)","u5-percent-check-context":"judge whether a stated percent over 100 or under 1 fits its context, with the reason (3.1)","u5-percent-of-percent-quantity":"take a percent of a quantity, then a percent of the result (6.3)","u5-rate-context-unit":"provide a context for a/b as a rate and state the amount for one unit (3.14)","u5-rate-percent-meaning":"explain why writing a rate as a percent changes its meaning (3.18)","u5-ratio-context-equivalent":"provide a context for a/b as a ratio and give the same comparison in smaller numbers (3.15)","u5-ratio-problem-advanced":"solve a ratio problem by the value of one part or an equivalent ratio scale (6.28)","u5-successive-percents":"apply two percents in sequence, each to the running amount (6.2)","u5-three-term-simplest":"express a three-term ratio in simplest form from counted amounts (3.9)","u5-two-term-forms-pair":"record a two-term ratio in colon form and in word form (3.8)","u6-graph-extend-pair":"extend a graphed linear pattern to a missing ordered pair value (7.3)","u6-solve-group-problem":"model a groups problem as a(x + b) = c and solve (8.7)","u6-verify-conclusion":"verify a claimed solution by substitution and state the correct solution (8.3)","u7-apparent-height-ratio":"measure two bar heights from a truncated axis start and take their ratio (11.4)","u7-deep-critique":"critique a data claim on both its numbers and its graph format (11.6, 11.5)","u7-same-colour-twice":"add the two-draw probabilities for each matching colour (12.4, 12.1)","u8-build-max-num":"greatest possible cube count consistent with the three views (10.17)","u8-combo-transform":"identify a glide reflection in a tessellation (10.8)","u8-mixed-point-num":"use angles around a point to complete a tessellation vertex (10.13)","u8-new-shape-var":"apply the cut-and-move construction and conservation of area to a modified tessellating shape (10.14)"};
+/* ============ Contextual story entries (generated) ============ */
+/* Built by assemble-bank.py from the CONTEXT manifests in the unit
+   files (December 16, 2026, Jason's set-composition ruling):
+   entries whose generator deals a story or word-problem stem.
+   The composer deals each of these at most once per set; when
+   they run out the set deals short rather than repeating one. */
+window.__BANK_CONTEXT={"u1-diagonal-mc-gap":1,"u1-diagonal-square":1,"u1-fence-perimeter-gap":1,"u1-garden-diagonal-gap":1,"u1-grid-distance-gap":1,"u1-ladder-context":1,"u1-pk-square-area":1,"u1-shortcut-saving-gap":1,"u1-square-of-number":1,"u1-square-plot-perimeter":1,"u1-square-side-perimeter-gap":1,"u1-two-ladders-gap":1,"u1-two-squares-area":1,"u2-context-reasoning-var":1,"u2-div-2by1":1,"u2-div-share-change":1,"u2-fifth-day-temp-gap":1,"u2-identify-operation":1,"u2-mixed-problem":1,"u2-mult-problem":1,"u2-pk-add-context":1,"u2-pk-missing-start":1,"u2-sign-product-problem":1,"u2-two-divers-gap":1,"u3-area-decimal-gap":1,"u3-bottles-roundup-gap":1,"u3-context-divide-expression":1,"u3-context-multiply-expression":1,"u3-divide-mixed-cr":1,"u3-divide-word-cr":1,"u3-identify-operation":1,"u3-mixed-multistep-cr":1,"u3-model-whole-div-frac":1,"u3-multiply-mixed-cr":1,"u3-pk-add-mixed":1,"u3-pk-add-unlike":1,"u3-pk-problem-add":1,"u3-pk-simplify-fraction":1,"u3-pk-sub-mixed":1,"u3-pk-sub-unlike":1,"u3-pkf-add-like":1,"u3-pkf-problem-sub-mixed":1,"u3-pkf-sub-like":1,"u3-successive-fractions":1,"u4-holds-most":1,"u4-net-build-parts":1,"u4-net-draw-dims":1,"u4-open-box-sa-gap":1,"u4-pk-add-sub-decimals":1,"u4-pk-area-diameter":1,"u4-pk-area-mix":1,"u4-pk-mult-decimals":1,"u4-position-claim":1,"u4-position-volume":1,"u4-sa-open-tank":1,"u4-sa-problem-wrap":1,"u4-tank-litres-gap":1,"u4-vol-cylinder-diam":1,"u4-vol-fill-added":1,"u5-better-buy":1,"u5-decimal-forms-pair":1,"u5-discount-then-tax":1,"u5-down-then-up-gap":1,"u5-express-rate":1,"u5-express-rate-pair":1,"u5-find-the-whole":1,"u5-find-whole-mc-gap":1,"u5-identify-describe-ratio":1,"u5-identify-rate-example":1,"u5-identify-rate-record":1,"u5-identify-ratio-simplest":1,"u5-percent-change":1,"u5-percent-check-context":1,"u5-percent-of-number":1,"u5-percent-of-percent":1,"u5-percent-of-percent-quantity":1,"u5-pk-discount-total":1,"u5-pk-div-decimals":1,"u5-pk-percent-of":1,"u5-pk-simplify-fraction":1,"u5-pk-simplify-solution":1,"u5-pkf-find-whole":1,"u5-pkf-hst-total":1,"u5-rate-problem-solve":1,"u5-ratio-part-percent-gap":1,"u5-ratio-problem-advanced":1,"u5-ratio-problem-solve":1,"u5-successive-percents":1,"u5-three-term-ratio":1,"u5-three-term-simplest":1,"u5-two-term-forms-pair":1,"u5-two-term-ratio":1,"u5-unit-rate-cost-gap":1,"u6-model-equation":1,"u6-pk-solve-two-step":1,"u6-pkf-gap-two-step":1,"u6-pkf-model-problem":1,"u6-pkf-problem-two-step":1,"u6-solve-context-problem":1,"u6-solve-group-problem":1,"u7-add-choose-graph-gen":1,"u7-advantages-disadvantages":1,"u7-apparent-height-ratio":1,"u7-choose-graph-basic":1,"u7-critique-the-claim":1,"u7-deep-critique":1,"u7-false-conclusion":1,"u7-fix-the-graph":1,"u7-misleading-format":1,"u7-name-the-trick":1,"u7-pk-two-event-pct":1,"u7-same-data-two-graphs":1,"u7-two-spinners-decimal":1,"u8-env-tess-var":1,"u8-env-views-var":1,"u8-tiles-at-point-gap":1};

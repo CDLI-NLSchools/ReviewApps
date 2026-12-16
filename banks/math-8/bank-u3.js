@@ -109,6 +109,19 @@ function u3pizzaSVG(w, d) {
 }
 
 // 1. L1, 6.4: model fraction times whole (equal groups).
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u3-context-multiply-expression
+// CONTEXT: u3-multiply-mixed-cr
+// CONTEXT: u3-divide-mixed-cr
+// CONTEXT: u3-context-divide-expression
+// CONTEXT: u3-identify-operation
+// CONTEXT: u3-divide-word-cr
+// CONTEXT: u3-successive-fractions
+// CONTEXT: u3-mixed-multistep-cr
+// CONTEXT: u3-model-whole-div-frac
 E("u3-model-frac-times-whole", 3, ["6.4"], 1, "gen", function () {
   var P = null;
   for (var t = 0; t < 200 && !P; t++) {

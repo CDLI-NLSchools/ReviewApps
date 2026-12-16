@@ -341,6 +341,38 @@ function u7tableSVG(rowHead,colHead,rows){
   return out+'</svg>';
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u1-pk-square-area
+// CONTEXT: u6-pk-solve-two-step
+// CONTEXT: u2-pk-add-context
+// CONTEXT: u2-pk-missing-start
+// CONTEXT: u3-pk-add-unlike
+// CONTEXT: u3-pk-sub-unlike
+// CONTEXT: u3-pk-add-mixed
+// CONTEXT: u3-pk-sub-mixed
+// CONTEXT: u3-pk-problem-add
+// CONTEXT: u4-pk-area-mix
+// CONTEXT: u4-pk-area-diameter
+// CONTEXT: u4-pk-add-sub-decimals
+// CONTEXT: u4-pk-mult-decimals
+// CONTEXT: u5-pk-percent-of
+// CONTEXT: u5-pk-discount-total
+// CONTEXT: u5-pk-simplify-solution
+// CONTEXT: u5-pk-div-decimals
+// CONTEXT: u3-pkf-add-like
+// CONTEXT: u3-pkf-sub-like
+// CONTEXT: u3-pkf-problem-sub-mixed
+// CONTEXT: u5-pkf-find-whole
+// CONTEXT: u5-pkf-hst-total
+// CONTEXT: u6-pkf-model-problem
+// CONTEXT: u6-pkf-problem-two-step
+// CONTEXT: u6-pkf-gap-two-step
+// CONTEXT: u3-pk-simplify-fraction
+// CONTEXT: u5-pk-simplify-fraction
+// CONTEXT: u7-pk-two-event-pct
 E("u1-pk-divisible-by", 1, ["5.1"], 1, "gen", function(){
   var d=pick([2,3,4,5,6,8,9,10]);
   var n=ri(12,140)*d;

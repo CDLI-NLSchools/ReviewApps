@@ -67,6 +67,13 @@ function u6graphPts(o) {
 }
 
 // 1. L1, 8.4: solve a one-step equation, ax = b or x/a = b.
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u6-model-equation
+// CONTEXT: u6-solve-context-problem
+// CONTEXT: u6-solve-group-problem
 E("u6-solve-one-step", 6, ["8.4"], 1, "gen", function () {
   for (var att = 0; att < 300; att++) {
     var form = pick(["ax", "xa"]);

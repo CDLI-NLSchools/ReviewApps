@@ -156,6 +156,13 @@ E("u8-top-view-choice", 8, ["10.15"], 1, "gen", function () {
 }, ["The top view cares only about which squares hold cubes, not how tall each stack is.", "Work through the back row first, marking each square filled or empty."]);
 
 // 2. 10.18 L1 var: views of objects in the environment.
+// Contextual story entries, December 16, 2026 (Jason's set-composition ruling:
+// a contextual story entry deals at most once per set, bare symbolic entries
+// keep cycling). Registered in the landing pass phase 2 on Jason's ruling
+// that a borderline context which could repeat in a set is registered.
+// CONTEXT: u8-env-views-var
+// CONTEXT: u8-env-tess-var
+
 E("u8-env-views-var", 8, ["10.18"], 1, "var", varset([
   function () {
     var q=mcq("Sofia sketches a cereal box standing on a kitchen table. From directly above, what shape does she draw for the top view?",
