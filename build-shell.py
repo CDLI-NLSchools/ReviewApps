@@ -155,6 +155,7 @@ bank_loader = ('<script>\n'
                'if(window.__COURSE){document.write(\'<script src="banks/\'+window.__COURSE.bankFile+\'"><\\/script>\');\n'
                '  document.write(\'<script>window.CR_MARKS=window.__BANK_CRMARKS||{};<\\/script>\');\n'
                '  document.write(\'<script>window.BIMODAL=window.__BANK_BIMODAL||{};<\\/script>\');\n'
+               '  document.write(\'<script>window.CONTEXT=window.__BANK_CONTEXT||{};<\\/script>\');\n'
                '  document.write(\'<script>window.LEVELBASIS=window.__BANK_LEVELBASIS||{};<\\/script>\');}\n'
                '</script>\n\n')
 html = html[:bs] + bank_loader + html[main_start:]
@@ -188,6 +189,15 @@ html = html[:s] + ('/* ============ Constructed-response fit ============ */\n'
                    '   class; see Spec-Bimodal-Questions-2026-11-19.md.\n'
                    '   bimodalClass and stripQ live with the composer. */\n'
                    'var BIMODAL=window.__BANK_BIMODAL||{};\n'
+                   '/* Contextual story manifest (Dec 16, 2026): the entries\n'
+                   '   whose generator deals a story or word-problem stem,\n'
+                   '   registered per bank by assemble-bank.py from the\n'
+                   '   CONTEXT comments in the unit files. Jason\'s\n'
+                   '   set-composition ruling: a registered entry deals at\n'
+                   '   most once per set; the draw deals short rather than\n'
+                   '   repeating one. isContextual lives with the\n'
+                   '   composer, beside bimodalClass. */\n'
+                   'var CONTEXT=window.__BANK_CONTEXT||{};\n'
                    '/* Level basis manifest (Nov 25, 2026): for each audited\n'
                    '   entry, the short phrase naming the criterion that\n'
                    '   decided its level under the adopted criteria card\n'
@@ -4311,6 +4321,31 @@ rep('  if(n===1){\n'
 rep('function drawSet(units,inds,n,mix,orderMode,cap,pred){',
     'function drawSet(units,inds,n,mix,orderMode,cap,pred,floorCodes){',
     count=1)  # drawSet: optional floor order from the split draws
+# Context cap in the drawSet reuse loops (Dec 16, 2026, Jason's
+# set-composition ruling): a registered story entry (CONTEXT manifest,
+# isContextual beside bimodalClass in the composer) that is already in
+# the set is removed from the reuse sources in both loops. Bare
+# entries keep cycling with fresh numbers. If filtering empties the
+# source, the loop breaks and the set deals short; the existing thin
+# flag (items.length<nAsked) reports the shortfall. First-pass takes
+# (floor reservations, level bands, loose backfill) already deal each
+# entry at most once, so only the reuse loops need the guard.
+rep('    var src=pref.length?pref:gens;\n'
+    '    var ec={};chosen.forEach(function(e){ec[e.id]=(ec[e.id]||0)+1;});\n'
+    '    var minUse=Math.min.apply(null,src.map(function(e){return ec[e.id]||0;}));',
+    '    var src=pref.length?pref:gens;\n'
+    '    var ec={};chosen.forEach(function(e){ec[e.id]=(ec[e.id]||0)+1;});\n'
+    '    src=src.filter(function(e){return !(ec[e.id]&&typeof isContextual==="function"&&isContextual(e));});\n'
+    '    if(!src.length)break;\n'
+    '    var minUse=Math.min.apply(null,src.map(function(e){return ec[e.id]||0;}));',
+    count=1)  # drawSet reuse loop 1: story entries are not reuse sources
+rep('    var ec2={};chosen.forEach(function(e){ec2[e.id]=(ec2[e.id]||0)+1;});\n'
+    '    var minUse2=Math.min.apply(null,src.map(function(e){return ec2[e.id]||0;}));',
+    '    var ec2={};chosen.forEach(function(e){ec2[e.id]=(ec2[e.id]||0)+1;});\n'
+    '    src=src.filter(function(e){return !(ec2[e.id]&&typeof isContextual==="function"&&isContextual(e));});\n'
+    '    if(!src.length)break;\n'
+    '    var minUse2=Math.min.apply(null,src.map(function(e){return ec2[e.id]||0;}));',
+    count=1)  # drawSet reuse loop 2: story entries are not reuse sources
 rep('  var pool=poolFor(units,inds,cap,pred);\n'
     '  if(typeof pkIncluded==="function"&&!pkIncluded())pool=pool.filter(function(e){return !(typeof isPK==="function"&&isPK(e));});\n'
     '  if(!pool.length||n<1)return{items:[],short:0,pool:0,thin:false};\n'
@@ -8200,6 +8235,7 @@ _local_block = (
     '  document.write(\'<script>\' + ' + json.dumps(_local_reg_apply) + ' + \'<\\/script>\');\n'
     '  document.write(\'<script>window.CR_MARKS=window.__BANK_CRMARKS||{};<\\/script>\');\n'
     '  document.write(\'<script>window.BIMODAL=window.__BANK_BIMODAL||{};<\\/script>\');\n'
+    '  document.write(\'<script>window.CONTEXT=window.__BANK_CONTEXT||{};<\\/script>\');\n'
     '  document.write(\'<script>window.LEVELBASIS=window.__BANK_LEVELBASIS||{};<\\/script>\');\n'
     '  document.write(\'<script>if(window.__COURSE&&!window.__COURSE.unitInd){var __lui={};BANK.forEach(function(e){var __u=String(e.unit);var __l=(__lui[__u]=__lui[__u]||[]);(e.indicators||[]).forEach(function(x){if(__l.indexOf(x)<0)__l.push(x);});});window.__COURSE.unitInd=__lui;UNIT_IND=__lui;}<\\/script>\');\n'
     '}else ' + _orig_block)

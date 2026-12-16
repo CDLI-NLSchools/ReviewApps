@@ -50,7 +50,7 @@ function extractFn(src, name) {
    ramp ordering (rampSortItems, grainIndexFor, spreadOrder, with
    topicGrainList for the topic grain), so the extraction list
    carries them too. */
-for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "probeTypeSet", "subsetSumMarks", "bimodalClass", "stripQ", "composeExam", "testMapList", "testPlanFor", "isPK", "drawSet", "drawOnlineSet", "drawSheetSet", "drawOnlineSet3", "drawSheetSet3", "floorListFor", "floorCodesFor", "pkIncluded", "enrichIncluded", "spreadOrder", "grainIndexFor", "rampSortItems", "topicGrainList", "topicMapOf", "topicInds", "extraKindOf", "splitSelectedExtras"]) eval(extractFn(html, n));
+for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "probeTypeSet", "subsetSumMarks", "bimodalClass", "isContextual", "stripQ", "composeExam", "testMapList", "testPlanFor", "isPK", "drawSet", "drawOnlineSet", "drawSheetSet", "drawOnlineSet3", "drawSheetSet3", "floorListFor", "floorCodesFor", "pkIncluded", "enrichIncluded", "spreadOrder", "grainIndexFor", "rampSortItems", "topicGrainList", "topicMapOf", "topicInds", "extraKindOf", "splitSelectedExtras"]) eval(extractFn(html, n));
 
 function loadBank(cid) {
   window.__COURSE = COURSES[cid];

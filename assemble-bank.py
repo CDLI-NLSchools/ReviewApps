@@ -7,8 +7,10 @@ comments in the unit files, the bimodal map (window.__BANK_BIMODAL)
 from the // BIMODAL: id=class comments, and the level basis map
 (window.__BANK_LEVELBASIS) from the // LEVELBASIS: id=phrase comments
 (November 25, 2026: the audit basis labels, shown in teacher mode
-beside each audited entry's level). Classic script, no modules: the
-shell loads it with a plain script tag.
+beside each audited entry's level), and the contextual story set
+(window.__BANK_CONTEXT) from the // CONTEXT: id comments
+(December 16, 2026: entries that deal at most once per set).
+Classic script, no modules: the shell loads it with a plain script tag.
 
 Usage: python3 assemble-bank.py [course-id]   (default: physics-3204)
 """
@@ -215,6 +217,7 @@ parts = []
 crmarks = {}
 bimodal = {}
 levelbasis = {}
+context = {}
 for name in files:
     text = (SRC / name).read_text(encoding="utf-8")
     for m in re.finditer(r'//\s*CRMARKS:\s*([A-Za-z0-9\-]+)=(\d+)', text):
@@ -223,11 +226,14 @@ for name in files:
         bimodal[m.group(1)] = m.group(2)
     for m in re.finditer(r'//\s*LEVELBASIS:\s*([A-Za-z0-9\-]+)=([^\n]+)', text):
         levelbasis[m.group(1)] = m.group(2).strip()
+    for m in re.finditer(r'//\s*CONTEXT:\s*([A-Za-z0-9\-]+)\s*$', text, re.M):
+        context[m.group(1)] = 1
     parts.append(f"/* ----- {name} ----- */\n" + text.strip())
 
 cr_items = ",".join(f'"{k}":{v}' for k, v in sorted(crmarks.items()))
 bi_items = ",".join(f'"{k}":"{v}"' for k, v in sorted(bimodal.items()))
 lb_items = ",".join(f'"{k}":"{v}"' for k, v in sorted(levelbasis.items()))
+ctx_items = ",".join(f'"{k}":1' for k in sorted(context))
 tail = ("/* ============ Constructed-response marks (generated) ============ */\n"
         "/* Built by assemble-bank.py from the CRMARKS manifests at the top of\n"
         "   each unit file. Exam Section B draws only from these entries. */\n"
@@ -244,7 +250,14 @@ tail = ("/* ============ Constructed-response marks (generated) ============ */\
         "   the entry's level under the adopted criteria card, shown in\n"
         "   teacher mode beside the level on the question card. Entries\n"
         "   no audit has covered have no label. */\n"
-        f"window.__BANK_LEVELBASIS={{{lb_items}}};")
+        f"window.__BANK_LEVELBASIS={{{lb_items}}};\n"
+        "/* ============ Contextual story entries (generated) ============ */\n"
+        "/* Built by assemble-bank.py from the CONTEXT manifests in the unit\n"
+        "   files (December 16, 2026, Jason's set-composition ruling):\n"
+        "   entries whose generator deals a story or word-problem stem.\n"
+        "   The composer deals each of these at most once per set; when\n"
+        "   they run out the set deals short rather than repeating one. */\n"
+        f"window.__BANK_CONTEXT={{{ctx_items}}};")
 
 header = (f"/* {display} bank module for the unified review app shell.\n"
           f"   Assembled by assemble-bank.py from banks/{course_id}/; edit the\n"
@@ -254,4 +267,4 @@ header = (f"/* {display} bank module for the unified review app shell.\n"
 out = header + "\n\n" + "\n\n".join(parts) + "\n\n" + tail + "\n"
 dest = ROOT / "banks" / f"{course_id}.js"
 dest.write_text(out, encoding="utf-8")
-print(f"wrote {dest} ({len(out)} chars); CR_MARKS entries: {len(crmarks)}; LEVELBASIS entries: {len(levelbasis)}")
+print(f"wrote {dest} ({len(out)} chars); CR_MARKS entries: {len(crmarks)}; LEVELBASIS entries: {len(levelbasis)}; CONTEXT entries: {len(context)}")

@@ -6136,11 +6136,13 @@ if(window.__COURSE&&window.__LOCAL_BANKTEXT){
   document.write('<script>' + "/* Comment registrations, applied (Dec 10, 2026). This runs on a\n   local course page right after the staged bank files and right\n   before the window.CR_MARKS / BIMODAL / LEVELBASIS assignments,\n   so it sees exactly what the bank code itself registered.\n   The rule is fill if absent, per question: a comment registers\n   marks, a dual-form class or a level basis only where the code\n   registered nothing for that question. CODE WINS every\n   disagreement. That deliberately differs from assemble-bank.py,\n   whose generated maps replace whatever the source files set,\n   because the assembler is the last word on a hosted bank it is\n   building, while here the bank files in a teacher's folder are\n   the finished article: a code map in them was put there on\n   purpose, and a stale comment must never quietly overrule it.\n   Nothing is written back into the folder. Every disagreement,\n   every comment naming a question the bank does not hold, and\n   the parse diagnostics from the folder read (duplicates and\n   malformed lines) are stashed on window.__LOCAL_REG_DIAGNOSTICS\n   for Check this bank to report in plain words. A comment naming\n   an unknown question registers nothing: it is a typo to fix,\n   not a registration to keep. A staged record from before this\n   pass carries no comment registrations and behaves exactly as\n   it did. */\n(function(){\n  var parse=window.__LOCAL_COMMENT_DIAG||{};\n  var out={duplicates:parse.duplicates||[],malformed:parse.malformed||[],\n    conflicts:[],unknown:[],hasComments:false,\n    counts:{crmarks:{comments:0,applied:0,agreed:0},\n            bimodal:{comments:0,applied:0,agreed:0},\n            levelbasis:{comments:0,applied:0,agreed:0}}};\n  window.__LOCAL_REG_DIAGNOSTICS=out;\n  var regs=window.__LOCAL_COMMENT_REGS;\n  if(!regs)return;\n  var ids={};\n  if(typeof BANK!==\"undefined\"&&BANK)BANK.forEach(function(e){if(e&&e.id)ids[e.id]=1;});\n  [[\"crmarks\",\"__BANK_CRMARKS\"],[\"bimodal\",\"__BANK_BIMODAL\"],[\"levelbasis\",\"__BANK_LEVELBASIS\"]].forEach(function(pair){\n    var kind=pair[0],key=pair[1],from=regs[kind]||{};\n    var keys=Object.keys(from);\n    if(!keys.length)return;\n    out.hasComments=true;\n    if(!window[key]||typeof window[key]!==\"object\")window[key]={};\n    var map=window[key];\n    keys.forEach(function(id){\n      out.counts[kind].comments++;\n      if(!ids[id]){out.unknown.push({kind:kind,id:id,value:from[id]});return;}\n      if(Object.prototype.hasOwnProperty.call(map,id)){\n        if(String(map[id])===String(from[id]))out.counts[kind].agreed++;\n        else out.conflicts.push({kind:kind,id:id,comment:from[id],code:map[id]});\n        return;   /* code wins, agreed or not */\n      }\n      map[id]=from[id];\n      out.counts[kind].applied++;\n    });\n  });\n})();" + '<\/script>');
   document.write('<script>window.CR_MARKS=window.__BANK_CRMARKS||{};<\/script>');
   document.write('<script>window.BIMODAL=window.__BANK_BIMODAL||{};<\/script>');
+  document.write('<script>window.CONTEXT=window.__BANK_CONTEXT||{};<\/script>');
   document.write('<script>window.LEVELBASIS=window.__BANK_LEVELBASIS||{};<\/script>');
   document.write('<script>if(window.__COURSE&&!window.__COURSE.unitInd){var __lui={};BANK.forEach(function(e){var __u=String(e.unit);var __l=(__lui[__u]=__lui[__u]||[]);(e.indicators||[]).forEach(function(x){if(__l.indexOf(x)<0)__l.push(x);});});window.__COURSE.unitInd=__lui;UNIT_IND=__lui;}<\/script>');
 }else if(window.__COURSE){document.write('<script src="banks/'+window.__COURSE.bankFile+'"><\/script>');
   document.write('<script>window.CR_MARKS=window.__BANK_CRMARKS||{};<\/script>');
   document.write('<script>window.BIMODAL=window.__BANK_BIMODAL||{};<\/script>');
+  document.write('<script>window.CONTEXT=window.__BANK_CONTEXT||{};<\/script>');
   document.write('<script>window.LEVELBASIS=window.__BANK_LEVELBASIS||{};<\/script>');}
 </script>
 
@@ -6164,6 +6166,15 @@ var CR_MARKS=window.__BANK_CRMARKS||{};
    class; see Spec-Bimodal-Questions-2026-11-19.md.
    bimodalClass and stripQ live with the composer. */
 var BIMODAL=window.__BANK_BIMODAL||{};
+/* Contextual story manifest (Dec 16, 2026): the entries
+   whose generator deals a story or word-problem stem,
+   registered per bank by assemble-bank.py from the
+   CONTEXT comments in the unit files. Jason's
+   set-composition ruling: a registered entry deals at
+   most once per set; the draw deals short rather than
+   repeating one. isContextual lives with the
+   composer, beside bimodalClass. */
+var CONTEXT=window.__BANK_CONTEXT||{};
 /* Level basis manifest (Nov 25, 2026): for each audited
    entry, the short phrase naming the criterion that
    decided its level under the adopted criteria card
@@ -6731,6 +6742,8 @@ function drawSet(units,inds,n,mix,orderMode,cap,pred,floorCodes){
     if(shortLevels.length&&!pref.length)break; // no generator can serve the short levels; fall through to other entries
     var src=pref.length?pref:gens;
     var ec={};chosen.forEach(function(e){ec[e.id]=(ec[e.id]||0)+1;});
+    src=src.filter(function(e){return !(ec[e.id]&&typeof isContextual==="function"&&isContextual(e));});
+    if(!src.length)break;
     var minUse=Math.min.apply(null,src.map(function(e){return ec[e.id]||0;}));
     chosen.push(pick(src.filter(function(e){return (ec[e.id]||0)===minUse;})));missing--;short++;
   }
@@ -6743,6 +6756,8 @@ function drawSet(units,inds,n,mix,orderMode,cap,pred,floorCodes){
     if(!src.length)src=pool.slice(); // no generators in the pool: reuse variant sets (the dedupe guard below prefers unused statics)
     if(!src.length)break;
     var ec2={};chosen.forEach(function(e){ec2[e.id]=(ec2[e.id]||0)+1;});
+    src=src.filter(function(e){return !(ec2[e.id]&&typeof isContextual==="function"&&isContextual(e));});
+    if(!src.length)break;
     var minUse2=Math.min.apply(null,src.map(function(e){return ec2[e.id]||0;}));
     chosen.push(pick(src.filter(function(e){return (ec2[e.id]||0)===minUse2;})));missing--;short++;
   }
@@ -11048,6 +11063,18 @@ function bimodalClass(e){
   var c=B[e.id];
   return (c==="a"||c==="b")?c:null;
 }
+function isContextual(e){
+  /* Contextual story registration (Dec 16, 2026, Jason's
+     set-composition ruling): the bank module's CONTEXT manifest
+     names the entries whose generator deals a story or
+     word-problem stem. A registered entry deals at most once
+     per set, in every composer path; bare entries keep the
+     cycling behaviour. Banks with no CONTEXT manifest (not yet
+     seeded) register nothing, so their draws are unchanged. */
+  if(!e||!e.id)return false;
+  var C=(typeof CONTEXT!=="undefined"&&CONTEXT)||(typeof window!=="undefined"&&window.__BANK_CONTEXT)||{};
+  return !!C[e.id];
+}
 function stripQ(q){
   /* The stripped form of a bimodal entry's multiple-choice draw:
      same stem, figure and worked solution, options removed, the
@@ -11444,6 +11471,7 @@ function composeExam(units,inds,_retiredIncludePK,plan){
       var triedA={},guard=0;
       while(count>0&&guard++<600&&cands.length){
         var eA=pickFreshA(cands,triedA);triedA[eA.id]=(triedA[eA.id]||0)+1;
+        if(isContextual(eA)&&dealtA[eA.id])continue; // story entries deal once per paper (Dec 16, 2026)
         var q=genFromA(eA);var c=canonQ(q);
         if(q.type!=="mc"||seenA[c])continue;seenA[c]=1;srA.push({q:q,marks:1});dealtA[eA.id]=(dealtA[eA.id]||0)+1;count--;
       }
@@ -11453,7 +11481,7 @@ function composeExam(units,inds,_retiredIncludePK,plan){
     var missA=0;for(var LA=1;LA<=3;LA++){missA+=takeSRA(LA,srTP[LA-1]);}
     if(missA>0){
       var extraA=pool.filter(function(e){return probeType(e)==="mc";});var triedB={},g2A=0;
-      while(missA>0&&g2A++<600&&extraA.length){var eB2=pickFreshA(extraA,triedB);triedB[eB2.id]=(triedB[eB2.id]||0)+1;var qA=genFromA(eB2);var cA=canonQ(qA);if(qA.type!=="mc"||seenA[cA])continue;seenA[cA]=1;srA.push({q:qA,marks:1});dealtA[eB2.id]=(dealtA[eB2.id]||0)+1;missA--;}
+      while(missA>0&&g2A++<600&&extraA.length){var eB2=pickFreshA(extraA,triedB);triedB[eB2.id]=(triedB[eB2.id]||0)+1;if(isContextual(eB2)&&dealtA[eB2.id])continue;var qA=genFromA(eB2);var cA=canonQ(qA);if(qA.type!=="mc"||seenA[cA])continue;seenA[cA]=1;srA.push({q:qA,marks:1});dealtA[eB2.id]=(dealtA[eB2.id]||0)+1;missA--;}
     }
     var chosenA=null,crWantA=2,crTargetA=targetP;
     if(ut.pairCr){
@@ -11925,10 +11953,10 @@ function composeExam(units,inds,_retiredIncludePK,plan){
            dealt Level 3 since, and the shortfall is then carried
            by Level 2 in the top-up below, never past the ceiling. */
         if(part.srLevels&&level===3&&scopeL3Tgt!==null&&l3Dealt()>=scopeL3Tgt)return count;
-        var cands=ppool.filter(function(e){return e.level===level&&probeType(e)==="mc"&&(!bmSRoff||!bimodalClass(e))&&(!testScope||!claimedCR[e.id]);});
+        var cands=ppool.filter(function(e){return e.level===level&&probeType(e)==="mc"&&(!bmSRoff||!bimodalClass(e))&&(!testScope||!claimedCR[e.id])&&(!isContextual(e)||useScore(e)===0);});
         var tried={},guard=0;
         while(count>0&&guard++<600&&cands.length){
-          cands=cands.filter(function(e){return indRoom(part,e);});
+          cands=cands.filter(function(e){return indRoom(part,e)&&(!isContextual(e)||useScore(e)===0);});
           if(!cands.length)break;
           var eSR=pickFresh(cands,tried);tried[eSR.id]=(tried[eSR.id]||0)+1;
           var q=genFrom(eSR);var c=canonQ(q);
@@ -12020,8 +12048,8 @@ function composeExam(units,inds,_retiredIncludePK,plan){
       }
       var miss=0;for(var L=1;L<=3;L++){miss+=takeSR(L,plan[L-1]);}
       if(miss>0){
-        var allC=ppool.filter(function(e){return probeType(e)==="mc"&&(!bmSRoff||!bimodalClass(e))&&(!testScope||!claimedCR[e.id]);});var triedT={},guard2=0;
-        while(miss>0&&guard2++<900&&allC.length){allC=allC.filter(function(e){return indRoom(part,e);});if(!allC.length)break;var pickC=allC;if(scopeL3Tgt!==null&&l3Dealt()>=scopeL3Tgt){var under=allC.filter(function(e){return e.level<3;});if(under.length)pickC=under;}if(part.srLevels){var l2C=pickC.filter(function(e){return e.level===2;});if(l2C.length)pickC=l2C;}var eB=pickFresh(pickC,triedT);triedT[eB.id]=(triedT[eB.id]||0)+1;var qb=genFrom(eB);var cb=canonQ(qb);if(qb.type!=="mc"||seen[cb])continue;seen[cb]=1;srItems.push({q:qb,marks:1});indTake(eB);noteDealt(eB);miss--;}
+        var allC=ppool.filter(function(e){return probeType(e)==="mc"&&(!bmSRoff||!bimodalClass(e))&&(!testScope||!claimedCR[e.id])&&(!isContextual(e)||useScore(e)===0);});var triedT={},guard2=0;
+        while(miss>0&&guard2++<900&&allC.length){allC=allC.filter(function(e){return indRoom(part,e)&&(!isContextual(e)||useScore(e)===0);});if(!allC.length)break;var pickC=allC;if(scopeL3Tgt!==null&&l3Dealt()>=scopeL3Tgt){var under=allC.filter(function(e){return e.level<3;});if(under.length)pickC=under;}if(part.srLevels){var l2C=pickC.filter(function(e){return e.level===2;});if(l2C.length)pickC=l2C;}var eB=pickFresh(pickC,triedT);triedT[eB.id]=(triedT[eB.id]||0)+1;var qb=genFrom(eB);var cb=canonQ(qb);if(qb.type!=="mc"||seen[cb])continue;seen[cb]=1;srItems.push({q:qb,marks:1});indTake(eB);noteDealt(eB);miss--;}
       }
       if(miss>0)short=true;
       var cp=crPoolFor(part);
@@ -12030,7 +12058,7 @@ function composeExam(units,inds,_retiredIncludePK,plan){
         var q=null,c=null,tries=0;
         do{q=genFrom(x.e);if(bimodalClass(x.e))q=stripQ(q);c=canonQ(q);tries++;}while(seen[c]&&tries<25);
         if(seen[c]){
-          var subs=cp.filter(function(y){return y.e.level===x.e.level&&y.marks===x.marks&&y.e!==x.e&&(!part.indCap||indKeyOf(y.e)===indKeyOf(x.e)||(indCount[indKeyOf(y.e)]||0)<part.indCap);});
+          var subs=cp.filter(function(y){return y.e.level===x.e.level&&y.marks===x.marks&&y.e!==x.e&&(!isContextual(y.e)||useScore(y.e)===0)&&(!part.indCap||indKeyOf(y.e)===indKeyOf(x.e)||(indCount[indKeyOf(y.e)]||0)<part.indCap);});
           /* Per-entry limit (Nov 19, 2026): substitutes are tried
              least-dealt first, so a collision moves the item to
              an entry the paper has not used yet when it can. */
@@ -12052,7 +12080,7 @@ function composeExam(units,inds,_retiredIncludePK,plan){
       if(partCR.length===0&&cp.length&&pmarks<part.cr){ // greedy fallback for this part, flagged short; gated on the part still owing written marks (Nov 20, 2026): a zero written target with a legitimately empty chosen set no longer enters the fallback or takes its flag
         var rest=cp.slice().sort(function(a,b){return b.e.level-a.e.level||Math.random()-0.5;});
         var sm=0;
-        for(var gi=0;gi<rest.length;gi++){var gx=rest[gi];if(sm+gx.marks>part.cr)continue;if(!indRoom(part,gx))continue;if(drawCR(gx)){sm+=gx.marks;indTake(partCR[partCR.length-1].q._entry);}}
+        for(var gi=0;gi<rest.length;gi++){var gx=rest[gi];if(isContextual(gx.e)&&useScore(gx.e)>0)continue;if(sm+gx.marks>part.cr)continue;if(!indRoom(part,gx))continue;if(drawCR(gx)){sm+=gx.marks;indTake(partCR[partCR.length-1].q._entry);}}
         pmarks=partCR.reduce(function(a,it){return a+it.marks;},0);
         short=true;
       }

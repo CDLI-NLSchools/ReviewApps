@@ -313,6 +313,13 @@ function u1frac(n, d) { var r = u1red(n, d); n = r[0]; d = r[1]; if (d === 1) re
 function u1round(x, p) { var m = Math.pow(10, p); return Math.round(x * m) / m; }
 
 // 1. L1, 3.1: order four rational numbers, least to greatest.
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u1-frac-context
+// CONTEXT: u1-money-decimals
+// CONTEXT: u1-multistep-rational
 E("u1-order-four", 1, ["3.1"], 1, "gen", function () {
   var negPool = [
     { v: -2.5, f: "-" + FR(5, 2) }, { v: -1.75, f: "-" + FR(7, 4) }, { v: -1.5, f: "-" + FR(3, 2) },
@@ -650,6 +657,17 @@ function u2r2(x){return Math.round(x*100)/100;}
 function u2d3(val,cands){var out=[];for(var i=0;i<cands.length;i++){var c=cands[i];if(c!==val&&c>0&&out.indexOf(c)<0){out.push(c);}if(out.length===3){break;}}return out;}
 function u2nonSquare(lo,hi){var n=ri(lo,hi);var t=0;while(Math.floor(Math.sqrt(n))*Math.floor(Math.sqrt(n))===n&&t<60){n=ri(lo,hi);t++;}return n;}
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u2-sa-tri-context
+// CONTEXT: u2-overlap
+// CONTEXT: u2-overlap-hidden
+// CONTEXT: u2-sa-composite-rect
+// CONTEXT: u2-sa-problem
+// CONTEXT: u2-sa-cyl-on-prism
+// CONTEXT: u2-best-estimate-side
 E("u2-sqrt-perfect", 2, ["6.9"], 1, "gen", function(){
   var mode=pick(["whole","decimal","fraction"]);
   if(mode==="whole"){
@@ -1071,6 +1089,11 @@ function u3MultStr(factor, count) {
   return "\\(" + parts.join("\\times ") + "\\)";
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u3-growth-power-mc
 E("u3-repeated-multiplication", 3, ["3.6"], 1, "gen", function () {
   var b = ri(2, 12), e = ri(2, 6);
   var correct = u3MultStr(b, e);
@@ -2408,6 +2431,11 @@ E("u1-ooo-error-value", 1, ["6.4"], 2, "gen", function () {
 /* Unit 2 top-up tranche: five companion entries. Helpers u2gcd, u2r1, u2r2,
    u2d3 and u2nonSquare are defined in unit2.js and the assembled bank. */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u2-overlap-pair
 E("u2-sqrt-fraction", 2, ["6.9"], 1, "gen", function(){
   if(pick(["fraction","decimal"])==="fraction"){
     var a=ri(2,15), b=ri(2,15), g=0;
@@ -2624,6 +2652,11 @@ function u3tFracInner(n, d) { return "\\frac{" + n + "}{" + d + "}"; }
 var u3tFracs = [[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5], [1, 6], [5, 6], [2, 7], [3, 7], [1, 8], [3, 8]];
 var u3tFracsSmall = [[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [2, 5], [1, 5], [3, 5]];
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u3-two-laws-context
 E("u3-repeated-product-form", 3, ["3.6"], 1, "gen", function () {
   var mode = "neg"; /* Nov 26, 2026 (Jason's ruling, Math 9 guide audit 1b): fraction base modes removed. The guide's Unit 3 work uses integral bases; rational bases are a Mathematics 1201 extension. */
   var factor, powerInner, altFactor, altFb;
@@ -3687,6 +3720,16 @@ function u5line(k, closed, dir) {
 }
 
 // 1. L1, 8.17: balance model shows an equation.
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u5-meaning-of-solution
+// CONTEXT: u5-word-two-step
+// CONTEXT: u5-word-brackets
+// CONTEXT: u5-context-graph
+// CONTEXT: u5-context-boundary
+// CONTEXT: u5-ineq-to-words
 E("u5-balance-model", 5, ["8.17"], 1, "gen", function () {
   var a = ri(1, 3), b = ri(1, 4), c = ri(b + 2, 10);
   function eq(x, y, z) { return "\\(" + u5lin(x, y) + "=" + fmt(z) + "\\)"; }
@@ -4384,6 +4427,17 @@ function u6stageFig(counts, item) {
 // BIMODAL: u6-graph-describe=b
 // BIMODAL: u6-graph-equation=b
 // BIMODAL: u6-extrapolate-graph=a
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u6-pattern-word-total
+// CONTEXT: u6-context-equation
+// CONTEXT: u6-equation-context
+// CONTEXT: u6-interpolate-graph
+// CONTEXT: u6-extrapolate-graph
+// CONTEXT: u6-two-plans-graph
+// CONTEXT: u6-pattern-large
 E("u6-pattern-figure-expr", 6, ["7.1"], 2, "gen", function () {
   var item = pick(["tiles", "dots", "blocks", "counters"]);
   var m = ri(2, 6), b = ri(1, 8), att = 0;
@@ -4914,6 +4968,18 @@ function u7Coord(p) { return "(" + fmt(p[0]) + ", " + fmt(p[1]) + ")"; }
 // BIMODAL: u7-choose-similar-drawing=b
 // BIMODAL: u7-plan-dimensions=b
 // BIMODAL: u7-proportional-triangles=b
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u7-scale-media-var
+// CONTEXT: u7-scale-factor-num
+// CONTEXT: u7-similar-context-num
+// CONTEXT: u7-indirect-measure-num
+// CONTEXT: u7-tessellation-var
+// CONTEXT: u7-artwork-symmetry-var
+// CONTEXT: u7-artwork-types-var
+// CONTEXT: u7-plan-dimensions
 E("u7-scale-media-var", 7, ["10.8"], 1, "var", varset([
   function () {
     return mcq("A trail map in a park guide uses the scale 1 cm represents 5 km. What does this scale mean?",
@@ -7087,6 +7153,29 @@ E("u8-add-chord-length-mc", 8, ["9.6"], 2, "gen", function () {
 // BIMODAL: u9-sample-share=b
 // BIMODAL: u9-population-plan=b
 // BIMODAL: u9-limitation-cost=b
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u9-prob-in-media
+// CONTEXT: u9-assumption-limit
+// CONTEXT: u9-same-number-two-sides
+// CONTEXT: u9-combined-decision
+// CONTEXT: u9-classify-probability
+// CONTEXT: u9-collection-problem
+// CONTEXT: u9-collection-biggest-threat
+// CONTEXT: u9-match-influence
+// CONTEXT: u9-sample-or-population
+// CONTEXT: u9-population-limitation
+// CONTEXT: u9-generalization-critique
+// CONTEXT: u9-generalization-written-cr
+// CONTEXT: u9-media-convert
+// CONTEXT: u9-assumption-check
+// CONTEXT: u9-two-sides-percent
+// CONTEXT: u9-influence-pair
+// CONTEXT: u9-sample-share
+// CONTEXT: u9-population-plan
+// CONTEXT: u9-limitation-cost
 E("u9-prob-in-media", 9, ["12.1"], 1, "var", varset([
   function(){
     return mcq("Four short items appear in a school newsletter. Which item uses probability?",
@@ -8094,6 +8183,31 @@ E("u9-limitation-cost", 9, ["11.5"], 2, "gen", function(){
 /* Unit 1: Rational Numbers */
 
 // PG. L2, 6.2, CR 2: signed fraction times a negative decimal, then an addition.
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u1-gap-total-change-cr
+// CONTEXT: u2-gap-pyramid-slant-cr
+// CONTEXT: u2-gap-composite-sa-mc
+// CONTEXT: u2-gap-hidden-area-mc
+// CONTEXT: u2-gap-sa-cans-mc
+// CONTEXT: u2-gap-pyramid-roof-mc
+// CONTEXT: u3-gap-growth-excess-cr
+// CONTEXT: u4-gap-area-eval-cr
+// CONTEXT: u5-gap-min-items-cr
+// CONTEXT: u6-gap-break-even-cr
+// CONTEXT: u6-gap-inverse-cr
+// CONTEXT: u7-gap-scale-apply-cr
+// CONTEXT: u7-gap-map-time-cr
+// CONTEXT: u7-gap-shadow-diff-cr
+// CONTEXT: u8-gap-chord-bisect-cr
+// CONTEXT: u8-gap-semicircle-pyth-cr
+// CONTEXT: u9-gap-sample-scale-cr
+// CONTEXT: u9-gap-win-points-cr
+// CONTEXT: u9-gap-complement-pct-cr
+// CONTEXT: u9-gap-fix-the-survey-cr
+// CONTEXT: u9-gap-decision-evidence-cr
 E("u1-gap-order-ops-cr", 1, ["6.2"], 2, "gen", function () {
   var q = pick([2, 4, 5, 8, 10]);
   var p = ri(1, 9);
@@ -9453,6 +9567,33 @@ function u7pieSVG(parts){
   return out+'</svg>';
 }
 function u7fracStr(n,d){if(d<0){n=-n;d=-d;}var g=u7gcd(n,d);n/=g;d/=g;if(d===1)return String(n);return n+"/"+d;}
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u1-pk-identify-operation
+// CONTEXT: u1-pk-add-context
+// CONTEXT: u1-pk-add-unlike
+// CONTEXT: u1-pk-sub-unlike
+// CONTEXT: u1-pk-add-sub-decimals
+// CONTEXT: u1-pk-mult-decimals
+// CONTEXT: u1-pkf-mult-problem
+// CONTEXT: u1-pkf-div-2by1
+// CONTEXT: u1-pkf-context-divide-expression
+// CONTEXT: u1-pkf-div-decimals
+// CONTEXT: u2-pk-sqrt-perfect
+// CONTEXT: u2-pk-square-of-number
+// CONTEXT: u2-pk-sa-problem
+// CONTEXT: u4-pk-variable-meaning
+// CONTEXT: u5-pk-model-equation
+// CONTEXT: u5-pkf-solve-context-problem
+// CONTEXT: u6-pk-solve-context
+// CONTEXT: u7-pk-two-term-ratio
+// CONTEXT: u7-pk-ratio-simplest
+// CONTEXT: u7-pk-ratio-problem
+// CONTEXT: u7-pk-rate-problem
+// CONTEXT: u8-pk-pi-ratio
+// CONTEXT: u9-pk-misleading-format
 E("u1-pk-ooo-evaluate", 1, ["6.2"], 2, "gen", function () {
   var R = null;
   for (var tries = 0; tries < 300 && !R; tries++) {
@@ -11932,3 +12073,10 @@ window.__BANK_BIMODAL={"u1-ooo-brackets-mc":"a","u1-ooo-calc-display":"a","u1-oo
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
 window.__BANK_LEVELBASIS={"u1-multistep-rational":"apply a sequence of signed rational additions and subtractions in order (6.1)","u1-ooo-error-value":"evaluate the expression by the taught order of operations; the shown error is not the question (6.4)","u1-ordering-reasoning-var":"order or compare rationals, then add, average or step the equal spacing (3.1, 3.2)","u2-best-estimate-side":"estimate a square root from perfect square benchmarks (6.5, 6.8)","u2-gap-pyramid-roof-mc":"composite surface area with a slant height found by Pythagoras (9.2)","u2-overlap-pair":"composite surface area from the faces, overlap subtracted twice (9.1)","u2-reasoning-var":"judge a square number or square root claim by the taught check (3.3, 6.10)","u2-sa-cyl-on-prism":"composite surface area: each solid in full, overlap subtracted twice (9.3)","u3-combined-laws-evaluate":"simplify two compound groups by chaining the exponent laws, then combine the simplified groups with the given sign (3.12, 3.13, 3.14); the base -1 mode still evaluates, since powers of -1 collapse to a sign","u3-cube-volume-face":"read one power model two ways (the cube power for the volume, the square power for one face) and evaluate both readings (3.4)","u3-evaluate-two-bases":"expand two powers with different bases as repeated multiplication and multiply the two expansions (3.10)","u3-expansion-value":"express a power as repeated multiplication, then evaluate the expansion (3.6)","u3-law-then-sum-difference":"simplify a power of a power, evaluate, then add or subtract the powers (3.13, 3.14)","u3-laws-mixed-eval":"simplify by chaining the product, quotient and power laws (3.12)","u3-pattern-then-sum":"recall that a nonzero base to the power 0 is 1, evaluate the square, and add the two values (3.9)","u3-repeated-to-value":"express repeated multiplication as a single power, then evaluate the power (3.7)","u3-test-the-claim":"explain an exponent law from the count of factors in its repeated multiplication expansion (3.11)","u3-three-laws-evaluate":"evaluate an expression by applying the exponent laws in sequence (3.12)","u4-area-monomial":"multiply or divide a binomial by a constant in one step (8.12)","u4-divide-missing-term":"find a missing dividend term by multiplying the paired quotient term by the divisor (8.9)","u4-error-var":"recognize an equivalent expression, or carry out the correct simplification (8.13, 8.10)","u4-missing":"find a missing addend polynomial by subtracting the known part from the total (8.11)","u4-mult-monomial-area":"area model for a monomial times a binomial, recorded symbolically (8.8)","u5-compare-eq-ineq-process":"recognize the taught comparison of the equation and inequality processes (8.28)","u5-solve-brackets-both":"solve a bracket equation with variables on both sides (8.18)","u5-solve-ineq-multistep-neg":"solve a multistep inequality with a negative coefficient and give the boundary value (8.27)","u5-solve-ineq-neg-flip":"solve a two-step inequality with a negative coefficient, flipping the sign (8.26)","u5-word-brackets":"model a two-plan or grouped-rows problem with a linear equation and solve (8.22)","u6-extrapolate-graph":"extrapolate a linear graph beyond its drawn range (7.9)","u6-pattern-large":"solve a linear pattern at a large stage, or for the stage reaching a value (8.23)","u6-two-plans-graph":"analyze two graphed plans: difference at a point or the break-even value (7.10)","u7-arising-symmetry":"identify the symmetry of a shape combined with its image under a reflection in y = x, a reflection in a vertical line, a half turn about a point, or a quarter turn (10.6)","u7-artwork-types-var":"identify the types of symmetry in described artwork: both, line only, rotation only, or neither (10.4)","u7-blades-rotation":"state the order and angle of rotation symmetry of a pictured pinwheel design (10.2)","u7-choose-similar-drawing":"choose which of four pictured triangles is similar to the original and state its scale factor (10.14)","u7-classify-lines":"classify three pictured designs by their numbers of lines of symmetry (10.1)","u7-complete-new-rules":"complete a transformation under the rule (x, y) to (y, x), a half turn about a point, or a quarter turn about the origin, and state the symmetry of the combined picture (10.12)","u7-complete-pair":"complete a shape across a line of symmetry by giving the mirror images of two vertices (10.9)","u7-complete-transformation":"complete a reflection or half turn and name the resulting symmetry (10.12)","u7-indirect-measure-num":"indirect measurement by similar triangles, or one scale conversion (10.19)","u7-medallion-symmetry":"state the lines of symmetry and the order and angle of rotation symmetry of a regular polygon medallion (10.11)","u7-mirror-line":"identify the mirror line relating two shapes on a grid from a vertex and its image (10.5)","u7-plan-dimensions":"use a stated scale to give both real dimensions of a rectangular room or garden from its scale diagram (10.16)","u7-proportional-triangles":"decide whether a second triangle is proportional to the original and state the scale factor (10.18)","u7-rotate-pair":"rotate a triangle 90 degrees about a vertex and give the images of both other vertices (10.10)","u7-similar-pair":"determine the similar pair by the equal-ratio check (10.7)","u7-similar-two-step-num":"solve with similar polygons: chained scale factors or a scaled perimeter (10.15)","u7-tessellation-turns-var":"identify a line of symmetry or the order and angle of rotation symmetry in a described tessellation (10.3)","u7-translation-set":"translate a shape by an arrow rule and give the full set of image vertices (10.13)","u8-chord-two-step":"chord length from the radius and sagitta by Pythagoras (9.5)","u8-tangent-central-inscribed":"inscribed angle from a tangent configuration: right angle, central angle, halve (9.5)","u9-assumption-check":"identify the assumption behind a stated probability in an applied setting and the limitation that breaks it (12.2)","u9-collection-biggest-threat":"identify the data collection problem that most threatens validity (11.1)","u9-generalization-critique":"recognize the sound critique of a generalization from a sample (11.6)","u9-generalization-written-cr":"critique a generalization in writing: judgement, the sample flaw, who is missing (11.6)","u9-influence-pair":"identify the two influences acting on one data collection from a single scenario (11.2)","u9-limitation-cost":"compute the total cost or time of testing a whole population to name the limitation that rules it out (11.5)","u9-media-convert":"restate a probability given in one form in the media as a percent and apply it to a stated number of cases (12.1)","u9-population-plan":"choose a whole-population plan for a small reachable group and justify the choice (11.4)","u9-sample-share":"classify a study as a sample or a population and compute the share of the group that took part (11.3)","u9-two-sides-percent":"compute the complementary count and percent of a reported result to frame the opposing position (12.3)"};
+/* ============ Contextual story entries (generated) ============ */
+/* Built by assemble-bank.py from the CONTEXT manifests in the unit
+   files (December 16, 2026, Jason's set-composition ruling):
+   entries whose generator deals a story or word-problem stem.
+   The composer deals each of these at most once per set; when
+   they run out the set deals short rather than repeating one. */
+window.__BANK_CONTEXT={"u1-frac-context":1,"u1-gap-total-change-cr":1,"u1-money-decimals":1,"u1-multistep-rational":1,"u1-pk-add-context":1,"u1-pk-add-sub-decimals":1,"u1-pk-add-unlike":1,"u1-pk-identify-operation":1,"u1-pk-mult-decimals":1,"u1-pk-sub-unlike":1,"u1-pkf-context-divide-expression":1,"u1-pkf-div-2by1":1,"u1-pkf-div-decimals":1,"u1-pkf-mult-problem":1,"u2-best-estimate-side":1,"u2-gap-composite-sa-mc":1,"u2-gap-hidden-area-mc":1,"u2-gap-pyramid-roof-mc":1,"u2-gap-pyramid-slant-cr":1,"u2-gap-sa-cans-mc":1,"u2-overlap":1,"u2-overlap-hidden":1,"u2-overlap-pair":1,"u2-pk-sa-problem":1,"u2-pk-sqrt-perfect":1,"u2-pk-square-of-number":1,"u2-sa-composite-rect":1,"u2-sa-cyl-on-prism":1,"u2-sa-problem":1,"u2-sa-tri-context":1,"u3-gap-growth-excess-cr":1,"u3-growth-power-mc":1,"u3-two-laws-context":1,"u4-gap-area-eval-cr":1,"u4-pk-variable-meaning":1,"u5-context-boundary":1,"u5-context-graph":1,"u5-gap-min-items-cr":1,"u5-ineq-to-words":1,"u5-meaning-of-solution":1,"u5-pk-model-equation":1,"u5-pkf-solve-context-problem":1,"u5-word-brackets":1,"u5-word-two-step":1,"u6-context-equation":1,"u6-equation-context":1,"u6-extrapolate-graph":1,"u6-gap-break-even-cr":1,"u6-gap-inverse-cr":1,"u6-interpolate-graph":1,"u6-pattern-large":1,"u6-pattern-word-total":1,"u6-pk-solve-context":1,"u6-two-plans-graph":1,"u7-artwork-symmetry-var":1,"u7-artwork-types-var":1,"u7-gap-map-time-cr":1,"u7-gap-scale-apply-cr":1,"u7-gap-shadow-diff-cr":1,"u7-indirect-measure-num":1,"u7-pk-rate-problem":1,"u7-pk-ratio-problem":1,"u7-pk-ratio-simplest":1,"u7-pk-two-term-ratio":1,"u7-plan-dimensions":1,"u7-scale-factor-num":1,"u7-scale-media-var":1,"u7-similar-context-num":1,"u7-tessellation-var":1,"u8-gap-chord-bisect-cr":1,"u8-gap-semicircle-pyth-cr":1,"u8-pk-pi-ratio":1,"u9-assumption-check":1,"u9-assumption-limit":1,"u9-classify-probability":1,"u9-collection-biggest-threat":1,"u9-collection-problem":1,"u9-combined-decision":1,"u9-gap-complement-pct-cr":1,"u9-gap-decision-evidence-cr":1,"u9-gap-fix-the-survey-cr":1,"u9-gap-sample-scale-cr":1,"u9-gap-win-points-cr":1,"u9-generalization-critique":1,"u9-generalization-written-cr":1,"u9-influence-pair":1,"u9-limitation-cost":1,"u9-match-influence":1,"u9-media-convert":1,"u9-pk-misleading-format":1,"u9-population-limitation":1,"u9-population-plan":1,"u9-prob-in-media":1,"u9-same-number-two-sides":1,"u9-sample-or-population":1,"u9-sample-share":1,"u9-two-sides-percent":1};

@@ -31,7 +31,7 @@ eval(fs.readFileSync(ROOT+"/banks/"+window.__COURSE.bankFile,"utf8"));
 var CR_MARKS=window.__BANK_CRMARKS,_probeCache={},UNITS=window.__COURSE.units;
 function L9(a,b){return a} function esc(s){return String(s)}
 function extractFn(src,name){const s=src.indexOf("function "+name+"(");if(s<0)throw Error(name);let i=src.indexOf("{",s),d=0;for(let j=i;j<src.length;j++){if(src[j]==="{")d++;else if(src[j]==="}"){d--;if(!d)return src.slice(s,j+1);}}}
-for(const n of ["poolFor","scopeCap","levelTargets","canonQ","probeType","subsetSumMarks","bimodalClass","stripQ","composeExam","isPK","drawSet","extraKindOf","splitSelectedExtras","specsTableHtml"])eval(extractFn(html,n));
+for(const n of ["poolFor","scopeCap","levelTargets","canonQ","probeType","subsetSumMarks","bimodalClass","isContextual","stripQ","composeExam","isPK","drawSet","extraKindOf","splitSelectedExtras","specsTableHtml"])eval(extractFn(html,n));
 var PKONLY_DRAW=false,PKONLY_GROUPS=null,PICKER_SCOPE=false,examState=null;
 let PKIN=false,ENR=false;function rampSortItems(x){return x}function pkIncluded(){return PKIN}function enrichIncluded(){return PICKER_SCOPE||ENR}function cptOnlyActive(){return false}
 const C=window.__COURSE,pk=BANK.filter(isPK),en=BANK.filter(e=>e.enrich&&!isPK(e));

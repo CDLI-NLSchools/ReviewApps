@@ -76,7 +76,7 @@ function extractFn(src, name) {
   throw new Error("unbalanced " + name);
 }
 /* December 2, 2026: drawSet ends in the ramp ordering; its helpers join the list. */
-const SHELL_FNS = ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "isPK", "drawSet", "bimodalClass", "stripQ", "composeExam", "spreadOrder", "grainIndexFor", "rampSortItems", "topicGrainList", "topicMapOf", "topicInds", "extraKindOf", "splitSelectedExtras"];
+const SHELL_FNS = ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "isPK", "drawSet", "bimodalClass", "isContextual", "stripQ", "composeExam", "spreadOrder", "grainIndexFor", "rampSortItems", "topicGrainList", "topicMapOf", "topicInds", "extraKindOf", "splitSelectedExtras"];
 
 function loadCourse(id) {
   const sb = { console };

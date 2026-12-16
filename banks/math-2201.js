@@ -1132,6 +1132,28 @@ function splitTriSVG(a, b, c, t, o) {
    duplicates and the option count falls short. */
 
 /* --- measures of centre (prior knowledge, Section 1) --- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u5-choosing-measure
+// CONTEXT: u5-ad-claim
+// CONTEXT: u5-polygon-compare
+// CONTEXT: u5-sd-decisions
+// CONTEXT: u5-ci-count
+// CONTEXT: u5-ci-samplesize
+// CONTEXT: u5-ci-majority
+// CONTEXT: u5-media
+// CONTEXT: u5-interpret-ci
+// CONTEXT: u5-pk-sample-or-population
+// CONTEXT: u5-pk-generalization-critique
+// CONTEXT: u5-pk-sample-scale
+// CONTEXT: u5-pk-supported-conclusion
+// CONTEXT: u5-media-ratio-claim
+// CONTEXT: u5-position-argument
+// CONTEXT: u5-ci-significance
+// CONTEXT: u5-media-position
+// CONTEXT: u5-ci-significance-gen
 E("u5-centre-mean",5,["PK.1"],1,"gen",function(){
   var c=pick([{w:"quiz marks",u:""},{w:"daily high temperatures",u:"\u00B0C"},{w:"goals per game",u:""},{w:"pages read each day",u:""}]);
   var n=ri(5,7),base=ri(4,14),data=[],i;for(i=0;i<n;i++)data.push(base+ri(-4,6));
@@ -2585,6 +2607,82 @@ E("u5-media-position",5,["8.22"],2,"var",varset([
 // CRMARKS: u1-two-triangles=4
 /* ============ Unit 1: Acute Triangle Trigonometry ============ */
 function angFmt(x){return fmt(x,1)+"\u00B0";}
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u1-two-triangles
+// CONTEXT: u1-pk-pythagoras
+// CONTEXT: u1-pk-rope-angle
+// CONTEXT: u1-pk-ramp-run
+// CONTEXT: u1-diagram-match
+// CONTEXT: u1-diagram-unknown
+// CONTEXT: u1-angle-placement
+// CONTEXT: u1-diagram-first-step
+// CONTEXT: u1-mislabeled-diagram
+// CONTEXT: u1-diagram-read-value
+// CONTEXT: u1-sketch-values
+// CONTEXT: u1-diagram-supplement
+// CONTEXT: u1-diagram-chain-setup
+// CONTEXT: u1-ferry-distance
+// CONTEXT: u1-sail-angle
+// CONTEXT: u1-survey-baseline
+// CONTEXT: u1-fence-angle
+// CONTEXT: u1-crane-spread
+// CONTEXT: u1-orchard-tree
+// CONTEXT: u1-lighthouse-bearing
+// CONTEXT: u1-pipeline-angle
+// CONTEXT: u1-gate-diagonal
+// CONTEXT: u1-panel-perimeter
+// CONTEXT: u1-raft-crossing
+// CONTEXT: u1-harbour-second-side
+// CONTEXT: u1-rafter-span
+// CONTEXT: u1-kite-spar
+// CONTEXT: u1-corner-check
+// CONTEXT: u1-lock-gates
+// CONTEXT: u1-meadow-angle
+// CONTEXT: u1-regatta-choice
+// CONTEXT: u1-perimeter-angles
+// CONTEXT: u1-isosceles-span
+// CONTEXT: u1-ambiguous-design
+// CONTEXT: u1-two-lamps
+// CONTEXT: u1-scaffold-bay
+// CONTEXT: u1-shared-side-intro
+// CONTEXT: u1-kite-frame-chain
+// CONTEXT: u1-double-plot
+// CONTEXT: u1-river-chain
+// CONTEXT: u1-headland-boats
+// CONTEXT: u1-bisector-post
+// CONTEXT: u1-truss-diagonal
+// CONTEXT: u1-island-route
+// CONTEXT: u1-drone-split
+// CONTEXT: u1-farm-lanes
+// CONTEXT: u1-race-course
+// CONTEXT: u1-survey-network
+// CONTEXT: u1-two-stage-height
+// CONTEXT: u1-regatta-chain
+// CONTEXT: u1-quad-perimeter
+// CONTEXT: u1-harbour-chain
+// CONTEXT: u1-pk-role-value
+// CONTEXT: u1-pk-role-words
+// CONTEXT: u1-pk-diag-num
+// CONTEXT: u1-pk-leg-num
+// CONTEXT: u1-pk-screen-size
+// CONTEXT: u1-pk-shortcut-saving
+// CONTEXT: u1-pk-solve-scene
+// CONTEXT: u1-pk-elevation-height
+// CONTEXT: u1-pk-depression-distance
+// CONTEXT: u1-pk-shadow-angle
+// CONTEXT: u1-pk-ramp-length
+// CONTEXT: u1-pk-ladder-reach
+// CONTEXT: u1-pk-wire-length
+// CONTEXT: u1-pk-tree-distance
+// CONTEXT: u1-pk-slide-angle
+// CONTEXT: u1-cosine-largest-angle
+// CONTEXT: u1-cosine-bridge-span
+// CONTEXT: u1-cosine-side-mc
+// CONTEXT: u1-diagram-complete-plan
+// CONTEXT: u1-sine-supplement-side
 E("u1-law-choice",1,["7.1","7.2"],1,"var",varset([
   function(){return mcq("In triangle ABC you know two angles and the side between them. Which law starts the solution?",
     "The sine law \u2014 an angle and its opposite side form a complete pair",
@@ -5605,6 +5703,19 @@ function vertB(a,h,k){var s=(a===1?"":a===-1?"-":""+a)+(h===0?"x^2":"(x "+(h>0?"
 function vertT(a,h,k){return "\\(y = "+vertB(a,h,k)+"\\)";}
 function factB(a,r1,r2){function f(r){return r===0?"x":(r>0?"(x - "+r+")":"(x + "+(-r)+")");}return (a===1?"":a===-1?"-":""+a)+f(r1)+f(r2);}
 function factT(a,r1,r2){return "\\(y = "+factB(a,r1,r2)+"\\)";}
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u2-max-context
+// CONTEXT: u2-domain-context
+// CONTEXT: u2-range-context-mc
+// CONTEXT: u2-perimeter-max-area
+// CONTEXT: u2-profit-max
+// CONTEXT: u2-revenue-max-price
+// CONTEXT: u2-min-cost
+// CONTEXT: u2-vertex-interpret
+// CONTEXT: u2-parabola-fence
 E("u2-vertex-x",2,["4.12"],1,"var",varset([
   function(){
   var a=pick([1,1,2,-1]),h=ri(-5,6)||2;var b=-2*a*h;var c=a*h*h+ri(-6,6);
@@ -6819,6 +6930,12 @@ E("u2-parabola-fence",2,["4.16","4.2"],3,"gen",function(){
 // BIMODAL: u3-pk-expand-square=b
 // BIMODAL: u3-pk-radical-coefficient=a
 /* ============ Unit 3: Quadratic Equations ============ */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u3-context-area
+// CONTEXT: u3-formula-ground
 E("u3-factor-solve",3,["4.8"],2,"gen",function(){
   var p=ri(-8,-1),q=ri(1,9);var b=-(p+q),c=p*q;var askBig=Math.random()<0.5;
   return numq("Solve by factoring: "+"\\("+quadB(1,b,c)+" = 0\\)"+". Give the "+(askBig?"larger":"smaller")+" root.",
@@ -7338,6 +7455,12 @@ function radT(a,b){return "\\("+(a===1?"":a)+"\\sqrt{"+b+"}\\)";}
 function sqrtT(x){return "\\(\\sqrt{"+x+"}\\)";}
 function rad3T(a,b){return "\\("+(a===1?"":a)+"\\sqrt[3]{"+b+"}\\)";}
 function cbrtT(x){return "\\(\\sqrt[3]{"+x+"}\\)";}
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u4-model-solve-variable
+// CONTEXT: u4-model-equation-two-step
 E("u4-mixed-to-entire",4,["1.1"],1,"gen",function(){
   var a=ri(2,9),b=pick([2,3,5,6,7,10,11,13,14,15]);var inside=a*a*b;
   var frame=pick(["Express "+radT(a,b)+" as an entire radical.","Which entire radical is equal to "+radT(a,b)+"?"]);
@@ -8432,6 +8555,80 @@ E("u4-radical-error-analysis",4,["1.8","1.9"],3,"gen",function(){
 // CRMARKS: u6-sheet-rate=3
 // CRMARKS: u6-sheet-quantity=3
 // CRMARKS: u6-sheet-fuel-error=3
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u6-unknown-dimension
+// CONTEXT: u6-area-scale
+// CONTEXT: u6-volume-scale
+// CONTEXT: u6-unit-rate
+// CONTEXT: u6-better-buy
+// CONTEXT: u6-rate-solve
+// CONTEXT: u6-slope-rate
+// CONTEXT: u6-poster-cost
+// CONTEXT: u6-work-rate-solo
+// CONTEXT: u6-justify-consistency
+// CONTEXT: u6-breakeven-plans
+// CONTEXT: u6-sail-scale-mc
+// CONTEXT: u6-unit-price-mc
+// CONTEXT: u6-pk-scale-factor
+// CONTEXT: u6-pk-sa-basic
+// CONTEXT: u6-pk-vol-basic
+// CONTEXT: u6-pk-convert-multistep
+// CONTEXT: u6-pk-unit-rate
+// CONTEXT: u6-wcr-better-buy-savings
+// CONTEXT: u6-add-area-effect
+// CONTEXT: u6-add-photo-dimension
+// CONTEXT: u6-add-model-height
+// CONTEXT: u6-add-slope-rate
+// CONTEXT: u6-sf2d-num
+// CONTEXT: u6-sf2d-mc
+// CONTEXT: u6-sf2d-rep
+// CONTEXT: u6-area2d-num
+// CONTEXT: u6-area2d-mc
+// CONTEXT: u6-area2d-tri
+// CONTEXT: u6-sf3d-num
+// CONTEXT: u6-sf3d-mc
+// CONTEXT: u6-sf3d-rep
+// CONTEXT: u6-model-vol
+// CONTEXT: u6-model-sa-mc
+// CONTEXT: u6-model-sa
+// CONTEXT: u6-map-trail
+// CONTEXT: u6-plan-room-mc
+// CONTEXT: u6-diagram-cost
+// CONTEXT: u6-interpret-var
+// CONTEXT: u6-interpret-gen
+// CONTEXT: u6-interpret-compare
+// CONTEXT: u6-rate-solve-context
+// CONTEXT: u6-rate-context-mc
+// CONTEXT: u6-rate-travel
+// CONTEXT: u6-model2d-explain
+// CONTEXT: u6-model2d-pick
+// CONTEXT: u6-model2d-gen
+// CONTEXT: u6-draw-dims
+// CONTEXT: u6-draw-pick
+// CONTEXT: u6-draw-enlarge
+// CONTEXT: u6-model3d-explain
+// CONTEXT: u6-model3d-pick
+// CONTEXT: u6-model3d-gen
+// CONTEXT: u6-rate-graph-write
+// CONTEXT: u6-rate-graph-pick
+// CONTEXT: u6-rate-graph-sketch
+// CONTEXT: u6-rate-context-match
+// CONTEXT: u6-rate-factors-pick
+// CONTEXT: u6-rate-factors-explain
+// CONTEXT: u6-rate-factors-why
+// CONTEXT: u6-sheet-unit-rates
+// CONTEXT: u6-sheet-hose-compare
+// CONTEXT: u6-sheet-better-buy
+// CONTEXT: u6-sheet-cups-packs
+// CONTEXT: u6-sheet-juice-cases
+// CONTEXT: u6-sheet-painter
+// CONTEXT: u6-sheet-total
+// CONTEXT: u6-sheet-rate
+// CONTEXT: u6-sheet-quantity
+// CONTEXT: u6-sheet-fuel-error
 E("u6-scale-factor",6,["6.9"],1,"gen",function(){
   var k=pick([8,9,10,12,15,18,20,24,25,30,40,50,60]);var model=pick([3,4,5,6,7,8,9,10,12,14]);var real=model*k;
   var frame=pick([
@@ -10102,6 +10299,14 @@ BANK.forEach(function(e){var t=PKT_U6[e.id];if(t){e.pkFlag=true;e.pkSrc=t.src;e.
 // BIMODAL: u7-proof-order=b
 // BIMODAL: u7-trick-valid=b
 // BIMODAL: u7-trick-step=b
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u7-pk-pattern-word
+// CONTEXT: u7-tables-guests
+// CONTEXT: u7-logic-var
+// CONTEXT: u7-cycle-mc
 E("u7-pattern-next",7,["2.1"],2,"gen",function(){
   var a=ri(2,6),b=ri(1,9);var terms=[1,2,3,4].map(function(n){return a*n+b;});
   var askN=pick([8,10,12]);var ans=a*askN+b;
@@ -10851,6 +11056,18 @@ BANK.forEach(function(e){var t=PKT_U7[e.id];if(t){e.pkFlag=true;e.pkSrc=t.src;e.
 // CRMARKS: u8-construct-protractor=3
 // CRMARKS: u8-construct-order=2
 // BIMODAL: u8-construct-order=b
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u5-ci-level-from-report
+// CONTEXT: u5-poll-position
+// CONTEXT: u6-compare-rates
+// CONTEXT: u6-rate-isolate
+// CONTEXT: u7-valid-chains
+// CONTEXT: u8-co-interior
+// CONTEXT: u8-add-gable-angle
+// CONTEXT: u8-construct-protractor
 E("u8-triangle-sum",8,["5.3"],1,"gen",function(){
   var a=ri(35,75),b=ri(35,75);while(a+b>160){b=ri(30,60);}
   var c=180-a-b;
@@ -11952,6 +12169,40 @@ BANK.forEach(function(e){var t=PKT_U8[e.id];if(t){e.pkFlag=true;e.pkSrc=t.src;e.
    1.4 but it multiplies radicals (an operation, 1.6). */
 
 /* --- Unit 1: Acute Triangle Trigonometry --- */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u1-crossing-distance
+// CONTEXT: u1-cosine-context
+// CONTEXT: u1-two-station-height
+// CONTEXT: u1-angle-between-paths
+// CONTEXT: u1-guy-wire
+// CONTEXT: u1-median-length
+// CONTEXT: u2-revenue-model
+// CONTEXT: u2-revenue-build
+// CONTEXT: u2-max-area
+// CONTEXT: u2-vertex-time
+// CONTEXT: u2-fence-max
+// CONTEXT: u2-max-height
+// CONTEXT: u2-factored-max-height
+// CONTEXT: u3-solve-height
+// CONTEXT: u3-border
+// CONTEXT: u3-setup-equation
+// CONTEXT: u3-model-number
+// CONTEXT: u3-squares-area
+// CONTEXT: u4-model-equation
+// CONTEXT: u4-model-evaluate
+// CONTEXT: u4-conjugate-area
+// CONTEXT: u4-diagonal-radical
+// CONTEXT: u6-pack-cost
+// CONTEXT: u6-rate-difference
+// CONTEXT: u6-poster-dimensions
+// CONTEXT: u6-tile-cost
+// CONTEXT: u6-map-distance
+// CONTEXT: u7-race-order
+// CONTEXT: u7-chain-conclusion
+// CONTEXT: u7-triangular-total
 E("u1-sine-side-mc",1,["7.2"],2,"gen",function(){
   var A=0,B=0,a=0,key=0,d1=0,d2=0,d3=0,tries=0,ok=false;
   while(!ok&&tries<400){tries++;
@@ -13822,3 +14073,10 @@ window.__BANK_BIMODAL={"u1-ambiguous-count":"a","u1-ambiguous-design":"b","u1-an
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
 window.__BANK_LEVELBASIS={"u1-ambiguous-count":"ambiguous-case count by the taught height comparison","u1-ambiguous-design":"ambiguous-case count by the taught height comparison","u1-diagram-both-laws":"which law can start, judged from the givens","u1-diagram-chain-setup":"law and start-point selection by the taught applicability checks","u1-diagram-complete-plan":"sequence the cosine law, sine law and angle sum in a workable order","u1-diagram-flaw-hunt":"audit a worked setup against the standard three-flaw menu","u1-harbour-chain":"two-triangle chain, sine law then cosine law","u1-isosceles-span":"cosine law for the base of an isosceles triangle","u1-median-length":"median length by decomposing into sub-triangles and applying the laws","u1-offset-angle":"two law applications plus the supplementary angle on a straight line","u1-quad-perimeter":"cosine law then sine law, then sum the outside sides","u1-regatta-chain":"two-triangle chain with the ambiguous case resolved in the stem","u1-regatta-choice":"sine-law chain with the ambiguous-case choice stated in the stem","u1-scaffold-bay":"sine law, angle sum, sine law in a fixed chain","u1-survey-network":"quadrilateral angle as a sum of two triangle angles, each found by the laws","u1-two-lamps":"cosine law for the third side, then sine law for the angle","u1-two-stage-height":"sine law for the distance, then the tangent ratio for the height","u1-two-triangles":"cosine law then sine law across a shared side; the taught two-triangle chain","u2-a-from-intercepts-point":"substitute a point into the given factored form and solve","u2-eq-from-table":"read vertex, direction and stretch from a table and match","u2-fence-max":"fenced area product maximized at the vertex","u2-function-from-vertex-point":"vertex form from a vertex and a point","u2-max-area":"area product maximized at the vertex","u2-parabola-fence":"the function must be built from the two conditions before the fence verdict can be decided, and the verdict is a threshold comparison against the built function, not a taught evaluation and not an equation solve (part (b) in Jason's fence form, December 1, 2026)","u2-revenue-build":"build the revenue model from a price-change scenario","u2-revenue-max-price":"revenue as price times quantity, maximized at the vertex","u2-vertex-fraction-y":"vertex routine with fractional coefficients","u3-border":"border area model from outer minus inner dimensions","u4-defined-count":"intersect the radicand conditions and count the integers","u4-extraneous":"name why a root is extraneous; the standard reason, found by one sign check","u4-no-solution-equation":"recall that a principal square root is never negative","u4-radical-error-analysis":"identify and explain a substantive procedural error in a full shown solution (the restrictions never considered, or a squaring error), then complete the solve; an error is present on every deal, on Jason's specification of December 1, 2026. Section 4.4 content, flagged postMid: it serves Unit 4 practice and deals on neither the mid-course nor the final exam, by design","u4-repair-simplify":"simplify a radical; the error framing needs no diagnosis","u5-ad-claim":"recognize the misleading mean in an advertising claim","u5-ci-majority":"test a majority claim against a confidence interval","u5-media-position":"judge a media position from the statistics supplied","u5-media-ratio-claim":"check a ratio claim against the computed benchmark","u5-pk-generalization-critique":"recognize the sound critique of a generalization","u5-pk-supported-conclusion":"match a conclusion's scope to the sample described","u5-poll-position":"convert a poll interval to counts and test the claim","u5-position-argument":"test a position against a confidence interval","u5-sd-decisions":"compare distances to a threshold in standard-deviation units","u6-breakeven-plans":"break-even point of two cost plans","u6-diagram-cost":"scale diagram measurements, then cost from perimeter or area","u6-formula-sa":"solve a given surface area formula for the missing dimension","u6-justify-consistency":"compare two sets' ranges to judge consistency","u6-model-sa":"scale the dimensions, apply the surface area formulas, convert units","u6-model-vol":"scale the dimensions, apply the volume formula, convert units","u6-rate-travel":"travel time, average speed or fuel cost by the rate routines","u6-sail-scale-mc":"area scale factor k squared, then square centimetres to square metres","u6-work-rate-solo":"work backwards from a combined time and a rate ratio to a solo time","u7-counterexample-name":"name a standard counterexample shape","u7-proof-error":"spot the flaw in a short proof","u7-proof-repair":"read the lost root off the cancelled factor","u7-smallest-counterexample":"the first candidate in the family disproves the claim","u8-correspondence":"match corresponding parts from three givens","u8-isosceles-exterior":"isosceles base angles, then the exterior angle","u8-parallel-x-value":"parallel-line angle theorems in fixed order, then solve"};
+/* ============ Contextual story entries (generated) ============ */
+/* Built by assemble-bank.py from the CONTEXT manifests in the unit
+   files (December 16, 2026, Jason's set-composition ruling):
+   entries whose generator deals a story or word-problem stem.
+   The composer deals each of these at most once per set; when
+   they run out the set deals short rather than repeating one. */
+window.__BANK_CONTEXT={"u1-ambiguous-design":1,"u1-angle-between-paths":1,"u1-angle-placement":1,"u1-bisector-post":1,"u1-corner-check":1,"u1-cosine-bridge-span":1,"u1-cosine-context":1,"u1-cosine-largest-angle":1,"u1-cosine-side-mc":1,"u1-crane-spread":1,"u1-crossing-distance":1,"u1-diagram-chain-setup":1,"u1-diagram-complete-plan":1,"u1-diagram-first-step":1,"u1-diagram-match":1,"u1-diagram-read-value":1,"u1-diagram-supplement":1,"u1-diagram-unknown":1,"u1-double-plot":1,"u1-drone-split":1,"u1-farm-lanes":1,"u1-fence-angle":1,"u1-ferry-distance":1,"u1-gate-diagonal":1,"u1-guy-wire":1,"u1-harbour-chain":1,"u1-harbour-second-side":1,"u1-headland-boats":1,"u1-island-route":1,"u1-isosceles-span":1,"u1-kite-frame-chain":1,"u1-kite-spar":1,"u1-lighthouse-bearing":1,"u1-lock-gates":1,"u1-meadow-angle":1,"u1-median-length":1,"u1-mislabeled-diagram":1,"u1-orchard-tree":1,"u1-panel-perimeter":1,"u1-perimeter-angles":1,"u1-pipeline-angle":1,"u1-pk-depression-distance":1,"u1-pk-diag-num":1,"u1-pk-elevation-height":1,"u1-pk-ladder-reach":1,"u1-pk-leg-num":1,"u1-pk-pythagoras":1,"u1-pk-ramp-length":1,"u1-pk-ramp-run":1,"u1-pk-role-value":1,"u1-pk-role-words":1,"u1-pk-rope-angle":1,"u1-pk-screen-size":1,"u1-pk-shadow-angle":1,"u1-pk-shortcut-saving":1,"u1-pk-slide-angle":1,"u1-pk-solve-scene":1,"u1-pk-tree-distance":1,"u1-pk-wire-length":1,"u1-quad-perimeter":1,"u1-race-course":1,"u1-raft-crossing":1,"u1-rafter-span":1,"u1-regatta-chain":1,"u1-regatta-choice":1,"u1-river-chain":1,"u1-sail-angle":1,"u1-scaffold-bay":1,"u1-shared-side-intro":1,"u1-sine-supplement-side":1,"u1-sketch-values":1,"u1-survey-baseline":1,"u1-survey-network":1,"u1-truss-diagonal":1,"u1-two-lamps":1,"u1-two-stage-height":1,"u1-two-station-height":1,"u1-two-triangles":1,"u2-domain-context":1,"u2-factored-max-height":1,"u2-fence-max":1,"u2-max-area":1,"u2-max-context":1,"u2-max-height":1,"u2-min-cost":1,"u2-parabola-fence":1,"u2-perimeter-max-area":1,"u2-profit-max":1,"u2-range-context-mc":1,"u2-revenue-build":1,"u2-revenue-max-price":1,"u2-revenue-model":1,"u2-vertex-interpret":1,"u2-vertex-time":1,"u3-border":1,"u3-context-area":1,"u3-formula-ground":1,"u3-model-number":1,"u3-setup-equation":1,"u3-solve-height":1,"u3-squares-area":1,"u4-conjugate-area":1,"u4-diagonal-radical":1,"u4-model-equation":1,"u4-model-equation-two-step":1,"u4-model-evaluate":1,"u4-model-solve-variable":1,"u5-ad-claim":1,"u5-choosing-measure":1,"u5-ci-count":1,"u5-ci-level-from-report":1,"u5-ci-majority":1,"u5-ci-samplesize":1,"u5-ci-significance":1,"u5-ci-significance-gen":1,"u5-interpret-ci":1,"u5-media":1,"u5-media-position":1,"u5-media-ratio-claim":1,"u5-pk-generalization-critique":1,"u5-pk-sample-or-population":1,"u5-pk-sample-scale":1,"u5-pk-supported-conclusion":1,"u5-poll-position":1,"u5-polygon-compare":1,"u5-position-argument":1,"u5-sd-decisions":1,"u6-add-area-effect":1,"u6-add-model-height":1,"u6-add-photo-dimension":1,"u6-add-slope-rate":1,"u6-area-scale":1,"u6-area2d-mc":1,"u6-area2d-num":1,"u6-area2d-tri":1,"u6-better-buy":1,"u6-breakeven-plans":1,"u6-compare-rates":1,"u6-diagram-cost":1,"u6-draw-dims":1,"u6-draw-enlarge":1,"u6-draw-pick":1,"u6-interpret-compare":1,"u6-interpret-gen":1,"u6-interpret-var":1,"u6-justify-consistency":1,"u6-map-distance":1,"u6-map-trail":1,"u6-model-sa":1,"u6-model-sa-mc":1,"u6-model-vol":1,"u6-model2d-explain":1,"u6-model2d-gen":1,"u6-model2d-pick":1,"u6-model3d-explain":1,"u6-model3d-gen":1,"u6-model3d-pick":1,"u6-pack-cost":1,"u6-pk-convert-multistep":1,"u6-pk-sa-basic":1,"u6-pk-scale-factor":1,"u6-pk-unit-rate":1,"u6-pk-vol-basic":1,"u6-plan-room-mc":1,"u6-poster-cost":1,"u6-poster-dimensions":1,"u6-rate-context-match":1,"u6-rate-context-mc":1,"u6-rate-difference":1,"u6-rate-factors-explain":1,"u6-rate-factors-pick":1,"u6-rate-factors-why":1,"u6-rate-graph-pick":1,"u6-rate-graph-sketch":1,"u6-rate-graph-write":1,"u6-rate-isolate":1,"u6-rate-solve":1,"u6-rate-solve-context":1,"u6-rate-travel":1,"u6-sail-scale-mc":1,"u6-sf2d-mc":1,"u6-sf2d-num":1,"u6-sf2d-rep":1,"u6-sf3d-mc":1,"u6-sf3d-num":1,"u6-sf3d-rep":1,"u6-sheet-better-buy":1,"u6-sheet-cups-packs":1,"u6-sheet-fuel-error":1,"u6-sheet-hose-compare":1,"u6-sheet-juice-cases":1,"u6-sheet-painter":1,"u6-sheet-quantity":1,"u6-sheet-rate":1,"u6-sheet-total":1,"u6-sheet-unit-rates":1,"u6-slope-rate":1,"u6-tile-cost":1,"u6-unit-price-mc":1,"u6-unit-rate":1,"u6-unknown-dimension":1,"u6-volume-scale":1,"u6-wcr-better-buy-savings":1,"u6-work-rate-solo":1,"u7-chain-conclusion":1,"u7-cycle-mc":1,"u7-logic-var":1,"u7-pk-pattern-word":1,"u7-race-order":1,"u7-tables-guests":1,"u7-triangular-total":1,"u7-valid-chains":1,"u8-add-gable-angle":1,"u8-co-interior":1,"u8-construct-protractor":1};

@@ -458,6 +458,9 @@ function msRenderPanel(){
       actions.appendChild(msButton(msT("Copy link","Copier le lien"),function(){
         msTouch(x.code);msCopy(location.origin+msOpenURL(x,false),status,msT("Link copied.","Lien copié."));
       }));
+      actions.appendChild(msButton(msT("Copy play link","Copier le lien du lecteur"),function(){
+        msTouch(x.code);msCopy(location.origin+location.pathname.replace(/[^/]*$/,"")+"play.html?set="+encodeURIComponent(x.code),status,msT("Play link copied.","Lien du lecteur copié."));
+      }));
       actions.appendChild(msButton(msT("Copy code","Copier le code"),function(){
         msCopy(x.code.slice(0,3)+" "+x.code.slice(3),status,msT("Code copied.","Code copié."));
       }));
@@ -523,11 +526,19 @@ function msExportDialog(box,codes,status){
     bare===1?"ensemble choisi n'a pas encore de description. Les descriptions rendent un fichier partagé utile, mais vous pouvez exporter tel quel.":"ensembles choisis n'ont pas encore de description. Les descriptions rendent un fichier partagé utile, mais vous pouvez exporter tel quel.")));
   var teacherCodes=chosen.filter(function(x){return x.teacherCode;}).length;
   if(teacherCodes)d.appendChild(msEl("p","mswarn",teacherCodes+" "+msT(teacherCodes===1?"chosen set is a teacher link: it opens with the editing controls on. Share it with teachers, not students.":"chosen sets are teacher links: they open with the editing controls on. Share them with teachers, not students.",teacherCodes===1?"ensemble choisi est un lien enseignant : il s'ouvre avec les contrôles de modification activés. Partagez-le avec des enseignants, pas avec des élèves.":"ensembles choisis sont des liens enseignants : ils s'ouvrent avec les contrôles de modification activés. Partagez-les avec des enseignants, pas avec des élèves.")));
+  d.appendChild(msEl("p","",msT("To use this file on another computer, or for a colleague receiving it: open My Sets there and choose 'Import a sets file', beside 'Export all'.",
+    "Pour utiliser ce fichier sur un autre ordinateur, ou pour un collègue qui le reçoit : ouvrez Mes ensembles là-bas et choisissez « Importer un fichier d'ensembles », à côté de « Tout exporter ».")));
   var nameF=msField(msT("Your name, as colleagues should see it (optional)","Votre nom, tel que vos collègues devraient le voir (facultatif)"),store.shareName);
   var noteF=msField(msT("A note for the whole file (optional)","Un mot pour tout le fichier (facultatif)"),"",true);
   var courses=[];chosen.forEach(function(x){if(courses.indexOf(x.course)<0)courses.push(x.course);});
   var today=new Date().toISOString().slice(0,10);
-  var suggested=(courses.length===1&&msCourse(courses[0])?(msCourse(courses[0]).shortName+" "+msT("sets","ensembles")):msT("Review Apps sets","Ensembles des Review Apps"))+" - "+today+".json";
+  var suggested;
+  if(chosen.length===1){
+    var singleBase=(courses.length===1&&msCourse(courses[0]))?msCourse(courses[0]).shortName:msT("Review Apps sets","Ensembles des Review Apps");
+    suggested=singleBase+" - "+chosen[0].code+" - "+today+".json";
+  }else{
+    suggested=(courses.length===1&&msCourse(courses[0])?(msCourse(courses[0]).shortName+" "+msT("sets","ensembles")):msT("Review Apps sets","Ensembles des Review Apps"))+" - "+today+".json";
+  }
   var fileF=msField(msT("File name","Nom du fichier"),suggested);
   var inc=document.createElement("label"),tick=document.createElement("input");tick.type="checkbox";tick.id="msIncludeNotes";
   inc.appendChild(tick);inc.appendChild(document.createTextNode(" "+msT("Include my private notes (for your own backup or carrying sets home)","Inclure mes notes privées (pour votre copie de sécurité ou pour transporter vos ensembles à la maison)")));

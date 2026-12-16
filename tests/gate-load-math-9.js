@@ -132,20 +132,31 @@ ok(placements === 104, "UNIT_IND has 104 placements, saw " + placements);
    10.10, 10.11, 10.12, 10.13, 10.14, 10.16, 10.18): bank 346 to 360, Unit 7 34
    to 48, CR manifest 273 to 287, split 180/93 to 188/99. No bank content was
    changed to fit this gate. */
-ok(BANK.length === 360, "bank registers 360 entries, saw " + BANK.length);
+/* Pin update, December 8, 2026 (combined-laws build, Jason's commission from
+   Math Makes Sense 9 Example 5): one new Level 2 entry in Unit 3
+   (u3-combined-laws-evaluate, 3 marks): bank 360 to 361, Unit 3 47 to 48,
+   CR manifest 287 to 288, split 188/99 to 188/100. No bank content was
+   changed to fit this gate. */
+/* Pin update, December 16, 2026 (no-bolt-on rewrite, Jason's ruling): one new
+   Level 1 entry in Unit 3 (u3-growth-power-mc, split off the rewritten
+   u3-gap-growth-excess-cr): bank 361 to 362, Unit 3 48 to 49. The same pass
+   rewrote four entries in place and changed two levels (u1-gap-mean-target-cr
+   and u3-pattern-then-sum, each 2 to 1); the CR manifest is unchanged at 288
+   keys, split 188/100. No bank content was changed to fit this gate. */
+ok(BANK.length === 362, "bank registers 362 entries, saw " + BANK.length);
 const perUnit = {};
 BANK.forEach(e => { perUnit[e.unit] = (perUnit[e.unit] || 0) + 1; });
-const wantPerUnit = { 1: 51, 2: 41, 3: 47, 4: 35, 5: 44, 6: 27, 7: 48, 8: 25, 9: 42 };
+const wantPerUnit = { 1: 51, 2: 41, 3: 49, 4: 35, 5: 44, 6: 27, 7: 48, 8: 25, 9: 42 };
 Object.keys(wantPerUnit).forEach(u =>
   ok(perUnit[u] === wantPerUnit[u], "Unit " + u + " has " + wantPerUnit[u] + " entries, saw " + perUnit[u]));
 
 /* Pin update, November 20, 2026 (reverse bimodal registration, Grade 9): census pins updated to the bank after the registration of the 156 strippable entries (122 class a, 34 class b, 336 marks) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathematics 9: CR manifest 265 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-ok(Object.keys(CR).length === 287, "CR_MARKS manifest has 287 keys, saw " + Object.keys(CR).length);
+ok(Object.keys(CR).length === 288, "CR_MARKS manifest has 288 keys, saw " + Object.keys(CR).length);
 const ids = new Set(BANK.map(e => e.id));
 ok(Object.keys(CR).every(k => ids.has(k)), "every CR key is a bank entry id");
 const at2 = Object.values(CR).filter(v => v === 2).length;
 const at3 = Object.values(CR).filter(v => v === 3).length;
-ok(at2 === 188 && at3 === 99, "CR marks split 188 at 2 and 99 at 3 (the standalone literal's own split plus the Option 1 pair at 3 each, less the three entries the bimodal build moved out of the manifest at 2 marks each, plus the Phase B backfill entry at 2 marks, plus the Level 2 lane's four 2-mark and two 3-mark Unit 3 entries of December 3, 2026, plus its five 2-mark and two 3-mark Unit 9 entries of December 4, 2026, plus its eight 2-mark and six 3-mark Unit 7 entries of December 4, 2026), saw " + at2 + "/" + at3);
+ok(at2 === 188 && at3 === 100, "CR marks split 188 at 2 and 100 at 3 (the standalone literal's own split plus the Option 1 pair at 3 each, less the three entries the bimodal build moved out of the manifest at 2 marks each, plus the Phase B backfill entry at 2 marks, plus the Level 2 lane's four 2-mark and two 3-mark Unit 3 entries of December 3, 2026, plus its five 2-mark and two 3-mark Unit 9 entries of December 4, 2026, plus its eight 2-mark and six 3-mark Unit 7 entries of December 4, 2026, plus the combined-laws entry at 3 marks of December 8, 2026), saw " + at2 + "/" + at3);
 
 const noHint = BANK.filter(e => !e.hint1 || e.hint1.length <= 3 || !e.hint2 || e.hint2.length <= 3).length;
 ok(noHint === 0, "every entry carries a non-empty hint1 and hint2, saw " + noHint + " without");

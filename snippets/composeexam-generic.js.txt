@@ -8,6 +8,18 @@ function bimodalClass(e){
   var c=B[e.id];
   return (c==="a"||c==="b")?c:null;
 }
+function isContextual(e){
+  /* Contextual story registration (Dec 16, 2026, Jason's
+     set-composition ruling): the bank module's CONTEXT manifest
+     names the entries whose generator deals a story or
+     word-problem stem. A registered entry deals at most once
+     per set, in every composer path; bare entries keep the
+     cycling behaviour. Banks with no CONTEXT manifest (not yet
+     seeded) register nothing, so their draws are unchanged. */
+  if(!e||!e.id)return false;
+  var C=(typeof CONTEXT!=="undefined"&&CONTEXT)||(typeof window!=="undefined"&&window.__BANK_CONTEXT)||{};
+  return !!C[e.id];
+}
 function stripQ(q){
   /* The stripped form of a bimodal entry's multiple-choice draw:
      same stem, figure and worked solution, options removed, the
@@ -403,6 +415,7 @@ function composeExam(units,inds,_retiredIncludePK,plan){
       var triedA={},guard=0;
       while(count>0&&guard++<600&&cands.length){
         var eA=pickFreshA(cands,triedA);triedA[eA.id]=(triedA[eA.id]||0)+1;
+        if(isContextual(eA)&&dealtA[eA.id])continue; // story entries deal once per paper (Dec 16, 2026)
         var q=genFromA(eA);var c=canonQ(q);
         if(q.type!=="mc"||seenA[c])continue;seenA[c]=1;srA.push({q:q,marks:1});dealtA[eA.id]=(dealtA[eA.id]||0)+1;count--;
       }
@@ -412,7 +425,7 @@ function composeExam(units,inds,_retiredIncludePK,plan){
     var missA=0;for(var LA=1;LA<=3;LA++){missA+=takeSRA(LA,srTP[LA-1]);}
     if(missA>0){
       var extraA=pool.filter(function(e){return probeType(e)==="mc";});var triedB={},g2A=0;
-      while(missA>0&&g2A++<600&&extraA.length){var eB2=pickFreshA(extraA,triedB);triedB[eB2.id]=(triedB[eB2.id]||0)+1;var qA=genFromA(eB2);var cA=canonQ(qA);if(qA.type!=="mc"||seenA[cA])continue;seenA[cA]=1;srA.push({q:qA,marks:1});dealtA[eB2.id]=(dealtA[eB2.id]||0)+1;missA--;}
+      while(missA>0&&g2A++<600&&extraA.length){var eB2=pickFreshA(extraA,triedB);triedB[eB2.id]=(triedB[eB2.id]||0)+1;if(isContextual(eB2)&&dealtA[eB2.id])continue;var qA=genFromA(eB2);var cA=canonQ(qA);if(qA.type!=="mc"||seenA[cA])continue;seenA[cA]=1;srA.push({q:qA,marks:1});dealtA[eB2.id]=(dealtA[eB2.id]||0)+1;missA--;}
     }
     var chosenA=null,crWantA=2,crTargetA=targetP;
     if(ut.pairCr){
@@ -817,10 +830,10 @@ function composeExam(units,inds,_retiredIncludePK,plan){
            dealt Level 3 since, and the shortfall is then carried
            by Level 2 in the top-up below, never past the ceiling. */
         if(part.srLevels&&level===3&&scopeL3Tgt!==null&&l3Dealt()>=scopeL3Tgt)return count;
-        var cands=ppool.filter(function(e){return e.level===level&&probeType(e)==="mc"&&(!bmSRoff||!bimodalClass(e))&&(!testScope||!claimedCR[e.id]);});
+        var cands=ppool.filter(function(e){return e.level===level&&probeType(e)==="mc"&&(!bmSRoff||!bimodalClass(e))&&(!testScope||!claimedCR[e.id])&&(!isContextual(e)||useScore(e)===0);});
         var tried={},guard=0;
         while(count>0&&guard++<600&&cands.length){
-          cands=cands.filter(function(e){return indRoom(part,e);});
+          cands=cands.filter(function(e){return indRoom(part,e)&&(!isContextual(e)||useScore(e)===0);});
           if(!cands.length)break;
           var eSR=pickFresh(cands,tried);tried[eSR.id]=(tried[eSR.id]||0)+1;
           var q=genFrom(eSR);var c=canonQ(q);
@@ -830,8 +843,8 @@ function composeExam(units,inds,_retiredIncludePK,plan){
       }
       var miss=0;for(var L=1;L<=3;L++){miss+=takeSR(L,plan[L-1]);}
       if(miss>0){
-        var allC=ppool.filter(function(e){return probeType(e)==="mc"&&(!bmSRoff||!bimodalClass(e))&&(!testScope||!claimedCR[e.id]);});var triedT={},guard2=0;
-        while(miss>0&&guard2++<900&&allC.length){allC=allC.filter(function(e){return indRoom(part,e);});if(!allC.length)break;var pickC=allC;if(scopeL3Tgt!==null&&l3Dealt()>=scopeL3Tgt){var under=allC.filter(function(e){return e.level<3;});if(under.length)pickC=under;}if(part.srLevels){var l2C=pickC.filter(function(e){return e.level===2;});if(l2C.length)pickC=l2C;}var eB=pickFresh(pickC,triedT);triedT[eB.id]=(triedT[eB.id]||0)+1;var qb=genFrom(eB);var cb=canonQ(qb);if(qb.type!=="mc"||seen[cb])continue;seen[cb]=1;srItems.push({q:qb,marks:1});indTake(eB);noteDealt(eB);miss--;}
+        var allC=ppool.filter(function(e){return probeType(e)==="mc"&&(!bmSRoff||!bimodalClass(e))&&(!testScope||!claimedCR[e.id])&&(!isContextual(e)||useScore(e)===0);});var triedT={},guard2=0;
+        while(miss>0&&guard2++<900&&allC.length){allC=allC.filter(function(e){return indRoom(part,e)&&(!isContextual(e)||useScore(e)===0);});if(!allC.length)break;var pickC=allC;if(scopeL3Tgt!==null&&l3Dealt()>=scopeL3Tgt){var under=allC.filter(function(e){return e.level<3;});if(under.length)pickC=under;}if(part.srLevels){var l2C=pickC.filter(function(e){return e.level===2;});if(l2C.length)pickC=l2C;}var eB=pickFresh(pickC,triedT);triedT[eB.id]=(triedT[eB.id]||0)+1;var qb=genFrom(eB);var cb=canonQ(qb);if(qb.type!=="mc"||seen[cb])continue;seen[cb]=1;srItems.push({q:qb,marks:1});indTake(eB);noteDealt(eB);miss--;}
       }
       if(miss>0)short=true;
       var cp=crPoolFor(part);
@@ -840,7 +853,7 @@ function composeExam(units,inds,_retiredIncludePK,plan){
         var q=null,c=null,tries=0;
         do{q=genFrom(x.e);if(bimodalClass(x.e))q=stripQ(q);c=canonQ(q);tries++;}while(seen[c]&&tries<25);
         if(seen[c]){
-          var subs=cp.filter(function(y){return y.e.level===x.e.level&&y.marks===x.marks&&y.e!==x.e&&(!part.indCap||indKeyOf(y.e)===indKeyOf(x.e)||(indCount[indKeyOf(y.e)]||0)<part.indCap);});
+          var subs=cp.filter(function(y){return y.e.level===x.e.level&&y.marks===x.marks&&y.e!==x.e&&(!isContextual(y.e)||useScore(y.e)===0)&&(!part.indCap||indKeyOf(y.e)===indKeyOf(x.e)||(indCount[indKeyOf(y.e)]||0)<part.indCap);});
           /* Per-entry limit (Nov 19, 2026): substitutes are tried
              least-dealt first, so a collision moves the item to
              an entry the paper has not used yet when it can. */
@@ -862,7 +875,7 @@ function composeExam(units,inds,_retiredIncludePK,plan){
       if(partCR.length===0&&cp.length&&pmarks<part.cr){ // greedy fallback for this part, flagged short; gated on the part still owing written marks (Nov 20, 2026): a zero written target with a legitimately empty chosen set no longer enters the fallback or takes its flag
         var rest=cp.slice().sort(function(a,b){return b.e.level-a.e.level||Math.random()-0.5;});
         var sm=0;
-        for(var gi=0;gi<rest.length;gi++){var gx=rest[gi];if(sm+gx.marks>part.cr)continue;if(!indRoom(part,gx))continue;if(drawCR(gx)){sm+=gx.marks;indTake(partCR[partCR.length-1].q._entry);}}
+        for(var gi=0;gi<rest.length;gi++){var gx=rest[gi];if(isContextual(gx.e)&&useScore(gx.e)>0)continue;if(sm+gx.marks>part.cr)continue;if(!indRoom(part,gx))continue;if(drawCR(gx)){sm+=gx.marks;indTake(partCR[partCR.length-1].q._entry);}}
         pmarks=partCR.reduce(function(a,it){return a+it.marks;},0);
         short=true;
       }
