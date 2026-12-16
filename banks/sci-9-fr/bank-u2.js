@@ -178,6 +178,18 @@ function s9fu2TableSVG() {
     + "<text x=\"20\" y=\"218\" fill=\"#555555\">Tableau de données : trois échantillons comparés (aucune classification donnée)</text></svg>";
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s9f-u2-need-drives
+// CONTEXT: s9f-u2-cr-materials-decision
+// CONTEXT: s9f-u2-cr-design-change
+// CONTEXT: s9f-u2-cr-conclusion
+// CONTEXT: s9f-u2-cr-classify-change
+// CONTEXT: s9f-u2-changement-preuves
+// CONTEXT: s9f-u2-feuille-scenario
+// CONTEXT: s9f-u2-cr-changement-preuves
 E("s9f-u2-property-sort", 2, ["SC9.4.1"], 1, "var", varset([
   function () { return mcq("Laquelle des propriétés suivantes est une propriété chimique d'une substance?", "Son inflammabilité, c'est-à-dire sa capacité de brûler au contact d'une flamme", ["Sa masse volumique, c'est-à-dire sa capacité de brûler au contact d'une flamme", "Son point de fusion, c'est-à-dire sa capacité de brûler au contact d'une flamme", "Sa couleur propre, c'est-à-dire sa capacité de brûler au contact d'une flamme"], "Une propriété chimique décrit comment une substance réagit ou se transforme en une autre substance. L'inflammabilité décrit une réaction avec une flamme. La masse volumique, le point de fusion et la couleur se mesurent sans transformer la substance : ce sont des propriétés physiques.", {}); }
 ]), ["Demande-toi si la mesure transforme la substance en une autre.", "Brûler crée de nouvelles substances."]);

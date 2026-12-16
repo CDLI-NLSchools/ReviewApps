@@ -167,6 +167,22 @@ function s9fu4YeastSVG() {
     + "<text x=\"320\" y=\"292\" text-anchor=\"middle\" fill=\"#555555\">Graphique : croissance de deux populations de levures (courbes A et B)</text></svg>";
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s9f-u4-cr-methods
+// CONTEXT: s9f-u4-cr-reproduction-choice
+// CONTEXT: s9f-u4-cr-reproduction-maladie
+// CONTEXT: s9f-u4-cr-trends
+// CONTEXT: s9f-u4-cr-communicate
+// CONTEXT: s9f-u4-mutagene-scenario
+// CONTEXT: s9f-u4-reproduction-compromis
+// CONTEXT: s9f-u4-cr-mutagene-expliquer
+// CONTEXT: s9f-u4-cr-info-genetique
+// CONTEXT: s9f-u4-cr-propagation
+// CONTEXT: s9f-u4-cr-noyau-information
+// CONTEXT: s9f-u4-reproduction-type
 E("s9f-u4-nucleus-role", 4, ["SC9.10.1"], 1, "var", varset([
   function () { return mcq("Quel énoncé décrit correctement le rôle du noyau d'une cellule?", "Il contient l'information génétique de la cellule et détermine ses processus et ses caractéristiques propres", ["Il contient l'énergie chimique de la cellule et détermine ses processus et ses caractéristiques propres", "Il produit les protéines de la cellule et détermine ses processus et ses caractéristiques propres", "Il protège la cellule des microbes et détermine ses processus et ses caractéristiques propres"], "Le noyau contient l'ADN, qui porte l'information génétique : les instructions qui déterminent les processus cellulaires et les caractères de l'organisme. L'énergie vient des réactions cellulaires et les protéines sont assemblées ailleurs dans la cellule.", {}); }
 ]), ["Le noyau est le centre d'information de la cellule.", "L'ADN se trouve dans le noyau."]);

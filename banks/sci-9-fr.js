@@ -189,6 +189,25 @@ function s9fu1DistanceSVG() {
     + "<text x=\"20\" y=\"225\" fill=\"#555555\">Les longueurs des barres sont schématiques et montrent l'échelle relative seulement</text></svg>";
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s9f-u1-comms-effect
+// CONTEXT: s9f-u1-stakeholder
+// CONTEXT: s9f-u1-cr-method
+// CONTEXT: s9f-u1-design-judge
+// CONTEXT: s9f-u1-materials-gen
+// CONTEXT: s9f-u1-act-on-idea
+// CONTEXT: s9f-u1-alternatives
+// CONTEXT: s9f-u1-cr-design-mission
+// CONTEXT: s9f-u1-cr-process
+// CONTEXT: s9f-u1-cr-modele-preuves
+// CONTEXT: s9f-u1-cr-nebulaire
+// CONTEXT: s9f-u1-cr-expansion-preuves
+// CONTEXT: s9f-u1-systeme-formation
+// CONTEXT: s9f-u1-phenomenes-solaires
+// CONTEXT: s9f-u1-univers-origine
 E("s9f-u1-constellation-figure", 1, ["SC9.1.1"], 1, "var", varset([
   function () { var q = mcq("Le schéma montre un motif d'étoiles familier : sept étoiles brillantes qui forment une louche, avec un manche courbé qui s'éloigne d'un bol. Quel énoncé au sujet de ce motif est exact?", "C'est un astérisme appelé la Grande Casserole, situé dans la constellation de la Grande Ourse", ["C'est une constellation appelée la Grande Casserole, distincte de la Grande Ourse", "C'est un astérisme appelé la Petite Casserole, situé dans la constellation de la Petite Ourse", "C'est la ceinture d'Orion, un astérisme situé dans la constellation d'Orion"], "Une constellation est une région reconnue du ciel, tandis qu'un astérisme est un motif plus petit et bien connu à l'intérieur d'une constellation. Le motif en louche est la Grande Casserole, un astérisme dans la Grande Ourse. La Petite Casserole se trouve dans la Petite Ourse, et la ceinture d'Orion est un alignement de trois étoiles, pas une louche.", {}); q.figure = s9fu1ConstellationSVG(); return q; }
 ]), ["Décide d'abord si le motif nommé est une constellation entière ou un motif à l'intérieur d'une constellation.", "La forme de louche appartient à la Grande Ourse."]);
@@ -755,6 +774,18 @@ function s9fu2TableSVG() {
     + "<text x=\"20\" y=\"218\" fill=\"#555555\">Tableau de données : trois échantillons comparés (aucune classification donnée)</text></svg>";
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s9f-u2-need-drives
+// CONTEXT: s9f-u2-cr-materials-decision
+// CONTEXT: s9f-u2-cr-design-change
+// CONTEXT: s9f-u2-cr-conclusion
+// CONTEXT: s9f-u2-cr-classify-change
+// CONTEXT: s9f-u2-changement-preuves
+// CONTEXT: s9f-u2-feuille-scenario
+// CONTEXT: s9f-u2-cr-changement-preuves
 E("s9f-u2-property-sort", 2, ["SC9.4.1"], 1, "var", varset([
   function () { return mcq("Laquelle des propriétés suivantes est une propriété chimique d'une substance?", "Son inflammabilité, c'est-à-dire sa capacité de brûler au contact d'une flamme", ["Sa masse volumique, c'est-à-dire sa capacité de brûler au contact d'une flamme", "Son point de fusion, c'est-à-dire sa capacité de brûler au contact d'une flamme", "Sa couleur propre, c'est-à-dire sa capacité de brûler au contact d'une flamme"], "Une propriété chimique décrit comment une substance réagit ou se transforme en une autre substance. L'inflammabilité décrit une réaction avec une flamme. La masse volumique, le point de fusion et la couleur se mesurent sans transformer la substance : ce sont des propriétés physiques.", {}); }
 ]), ["Demande-toi si la mesure transforme la substance en une autre.", "Brûler crée de nouvelles substances."]);
@@ -1477,6 +1508,20 @@ function s9fu3ParallelSVG() {
     + "<text x=\"320\" y=\"228\" text-anchor=\"middle\" fill=\"#555555\">Schéma de circuit : deux ampoules sur deux trajets distincts (lettres seulement)</text></svg>";
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s9f-u3-cells-lighthouse
+// CONTEXT: s9f-u3-criteria-apply
+// CONTEXT: s9f-u3-decision-evidence
+// CONTEXT: s9f-u3-cr-energy-decision
+// CONTEXT: s9f-u3-source-region
+// CONTEXT: s9f-u3-constraint-case
+// CONTEXT: s9f-u3-cr-proprietes-charge
+// CONTEXT: s9f-u3-cr-statique-courant
+// CONTEXT: s9f-u3-statique-courant
+// CONTEXT: s9f-u3-statique-courant-appli
 E("s9f-u3-static-def", 3, ["SC9.7.1"], 1, "var", varset([
   function () { return mcq("Comment une charge statique se produit-elle sur un ballon frotté contre un chandail de laine?", "Des électrons passent du chandail au ballon, qui devient chargé négativement par ce transfert", ["Des protons passent du chandail au ballon, qui devient chargé négativement par ce transfert", "Des électrons passent du ballon au chandail, qui devient chargé négativement par ce transfert", "Des neutrons passent du chandail au ballon, qui devient chargé négativement par ce transfert"], "Le frottement transfère des électrons, les seules particules qui se déplacent facilement entre matériaux. Le ballon reçoit des électrons supplémentaires : il devient négatif. Le chandail, qui en a perdu, devient positif. Les protons et les neutrons restent dans les noyaux.", {}); }
 ]), ["Seule une particule peut passer d'un matériau à l'autre par frottement.", "Recevoir des électrons rend un objet négatif."]);
@@ -2255,6 +2300,22 @@ function s9fu4YeastSVG() {
     + "<text x=\"320\" y=\"292\" text-anchor=\"middle\" fill=\"#555555\">Graphique : croissance de deux populations de levures (courbes A et B)</text></svg>";
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s9f-u4-cr-methods
+// CONTEXT: s9f-u4-cr-reproduction-choice
+// CONTEXT: s9f-u4-cr-reproduction-maladie
+// CONTEXT: s9f-u4-cr-trends
+// CONTEXT: s9f-u4-cr-communicate
+// CONTEXT: s9f-u4-mutagene-scenario
+// CONTEXT: s9f-u4-reproduction-compromis
+// CONTEXT: s9f-u4-cr-mutagene-expliquer
+// CONTEXT: s9f-u4-cr-info-genetique
+// CONTEXT: s9f-u4-cr-propagation
+// CONTEXT: s9f-u4-cr-noyau-information
+// CONTEXT: s9f-u4-reproduction-type
 E("s9f-u4-nucleus-role", 4, ["SC9.10.1"], 1, "var", varset([
   function () { return mcq("Quel énoncé décrit correctement le rôle du noyau d'une cellule?", "Il contient l'information génétique de la cellule et détermine ses processus et ses caractéristiques propres", ["Il contient l'énergie chimique de la cellule et détermine ses processus et ses caractéristiques propres", "Il produit les protéines de la cellule et détermine ses processus et ses caractéristiques propres", "Il protège la cellule des microbes et détermine ses processus et ses caractéristiques propres"], "Le noyau contient l'ADN, qui porte l'information génétique : les instructions qui déterminent les processus cellulaires et les caractères de l'organisme. L'énergie vient des réactions cellulaires et les protéines sont assemblées ailleurs dans la cellule.", {}); }
 ]), ["Le noyau est le centre d'information de la cellule.", "L'ADN se trouve dans le noyau."]);
@@ -2717,3 +2778,10 @@ window.__BANK_BIMODAL={"s9f-u1-act-on-idea":"b","s9f-u1-alternatives":"b","s9f-u
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
 window.__BANK_LEVELBASIS={"s9f-u1-comet-period":"apply the taught periodicity account to Halley's return interval (SC9.1.3)","s9f-u1-comms-effect":"recognize the taught charged-particle chain from a solar eruption to radio and grid effects (SC9.1.4)","s9f-u1-cr-design-mission":"generate two different solutions to a stated space problem, compare them on two criteria, choose one and plan it (SC9.3.7)","s9f-u1-cr-expansion-preuves":"run the taught redshift and expansion account in four cued parts (SC9.1.5, SC9.1.7)","s9f-u1-cr-modele-preuves":"produce the canonical heliocentric evidence account for two named observations in cued parts (SC9.1.1, SC9.1.2)","s9f-u1-cr-nebulaire":"produce the canonical nebular against collision comparison in two cued parts (SC9.1.6)","s9f-u1-cr-space-decision":"defend an open position on funding crewed exploration with two factual arguments and a reply to the opposing camp (SC9.2.8)","s9f-u1-design-judge":"recognize the taught multi-criteria evaluation of two prototypes among single-criterion verdicts (SC9.3.4)","s9f-u1-distance-chart-figure":"recognize the taught unit fits the scale account for the nearest star's distance (SC9.2.6)","s9f-u1-expansion-evidence":"recognize the taught redshift and expansion account (SC9.1.5)","s9f-u1-models-judgement":"recognize the taught simplicity and prediction criterion for preferring a model (SC9.1.2)","s9f-u1-moon-motion":"explain the Moon's nightly delay by the taught Moon revolution and Earth rotation account (SC9.1.1)","s9f-u1-planet-data-gen":"draw the conclusion or reading the organized data present, a trend in one variant and an ordering in the other (SC9.3.3)","s9f-u1-propulsion-science":"recognize the taught action and reaction account of rocket propulsion (SC9.2.2)","s9f-u1-quasar":"identify a quasar from the signature the stem itself states (SC9.1.7)","s9f-u1-small-bodies":"apply the taught stage names météoroïde, météore, météorite to one described fall (SC9.1.3)","s9f-u1-star-life":"apply the taught mass to lifetime mapping to two described stars (SC9.1.7)","s9f-u1-theories-change":"recognize the taught account of why the stellar collision theory was set aside (SC9.1.6)","s9f-u2-atom-figure":"identify the electron on the canonical Bohr diagram from its place and charge (SC9.4.2)","s9f-u2-cr-atom-model":"run the taught Bohr construction for lithium and name the model's taught limit (SC9.4.2)","s9f-u2-cr-changement-preuves":"run the taught new substance test on three described events and count one formula's atoms (SC9.4.6, SC9.4.7)","s9f-u2-cr-commercial-material":"assemble the strand's taught STSE pattern around a self-chosen material (SC9.5.8)","s9f-u2-cr-gold-foil":"produce the canonical gold foil account in the stem's three cued parts (SC9.5.4)","s9f-u2-cr-materials-decision":"take and defend an open municipal decision on compostable packaging, weighing two advantages and two disadvantages (SC9.5.11)","s9f-u2-cr-trends":"read a family's density trend off given values and extrapolate once with caution (SC9.6.7)","s9f-u2-earlier-ideas":"recognize the taught evidence account of why Democritus's idea was not retained (SC9.5.1)","s9f-u2-energy-level-def":"reproduce the taught definition of an energy level against corrupted versions (SC9.4.5)","s9f-u2-family-props":"apply the taught family organization to the sodium, potassium and magnesium contrast (SC9.4.4)","s9f-u2-function-basis":"select the one option resting on the material's properties for a heating element (SC9.5.10)","s9f-u2-gaps":"recognize the taught prediction and confirmation account of Mendeleev's table (SC9.5.7)","s9f-u2-model-change-why":"recognize the taught new evidence account of the atomic model's changes (SC9.5.3)","s9f-u2-new-substance":"match the taught new substance criterion to two cases whose deciding facts the stem states (SC9.4.7)","s9f-u2-plastics-need":"recognize the taught need meeting chemistry pattern (SC9.5.9)","s9f-u2-plastics-tradeoff":"recognize the taught balanced trade-off against absolutist versions (SC9.5.11)","s9f-u2-recognize-names":"recall the written formula of magnesium chloride, the combining ratio being stated in every option (SC9.4.6)","s9f-u2-same-family-why":"recognize the taught single valence electron account of a family's shared behaviour (SC9.4.5)","s9f-u3-applications":"recognize the canonical taught application of a finding on nichrome heating (SC9.9.12)","s9f-u3-approaches":"recognize the taught criteria and evidence approach among scrambled versions of its own steps (SC9.8.11)","s9f-u3-careers-range":"recognize the strand's taught range of electricity careers (SC9.8.2)","s9f-u3-charge-interactions":"apply the taught charge laws, including the attraction ambiguity, to three tested spheres (SC9.7.2)","s9f-u3-constraint-case":"apply the taught constraint categories to a described fuel cell project (SC9.8.15)","s9f-u3-coulomb":"one multiplication by the relation every option states in worked form (SC9.7.4)","s9f-u3-cr-bulb-removed":"identify series and parallel from the taught behaviour signatures and explain by the current's path (SC9.7.5)","s9f-u3-cr-courant-serie":"produce two cued explanations of canonical series content (SC9.7.4)","s9f-u3-cr-design-circuit":"assemble the taught investigation frame whose every element the stem lists (SC9.9.7)","s9f-u3-cr-discrepancy":"produce the taught measurement cause families, each with its standard check (SC9.9.5)","s9f-u3-cr-efficiency-compare":"run the taught efficiency calculation twice plus the taught heat accounting (SC9.7.8)","s9f-u3-cr-efficiency-evaluate":"produce the taught evaluation of incandescent lighting, its standard figure and its taught replacement (SC9.8.8)","s9f-u3-cr-energy-path":"reproduce the taught generation to lamp energy chain in order (SC9.7.9)","s9f-u3-cr-graph-interpret":"run the taught voltage against current graph routine, slope, constant ratio and scatter (SC9.9.6)","s9f-u3-cr-statique-courant":"produce the canonical static against current contrast pair for a rotated claim (SC9.7.3)","s9f-u3-criteria-apply":"recognize the taught criterion analysis conclusion for two dryers (SC9.8.12)","s9f-u3-discrepancy-cause":"recognize the taught reading error account of two teams' differing measurements (SC9.9.5)","s9f-u3-electroscope-detect":"recognize the taught induction mechanism and what leaf spread shows (SC9.7.1)","s9f-u3-energuide":"apply the taught energy to cost relation to two Energuide consumptions (SC9.7.7)","s9f-u3-gen-ohm-voltage":"select and apply the unit's one Ohm's law relation once (SC9.9.3)","s9f-u3-parallel-voltage-rule":"apply the taught parallel voltage rule where differing resistances tempt the series rule (SC9.7.5)","s9f-u3-precise-terms-bill":"recall the single taught distinction, watt a rate and energy in kilowatt-hours, that blocks the comparison (SC9.8.7)","s9f-u3-precise-terms-cost":"recall the single taught distinction, watt a rate and energy in kilowatt-hours, that corrects the statement (SC9.8.7)","s9f-u3-statique-courant-appli":"apply the taught static against current distinction to described applications (SC9.7.3)","s9f-u4-allderdice":"recognize the taught chromosomal anomaly in every cell account of two syndromes (SC9.11.3)","s9f-u4-condition-examples":"recall the taught account of why cystic fibrosis cannot yet be cured (SC9.11.3)","s9f-u4-cr-canadian":"produce one contribution from the taught Canadian list with its heredity idea (SC9.11.6)","s9f-u4-cr-communicate":"apply the taught communication frame to given values (SC9.12.5)","s9f-u4-cr-design-yeast":"assemble the taught investigation frame whose every element the stem lists (SC9.12.3)","s9f-u4-cr-evaluate":"apply the taught source and evidence evaluation criteria to an online claim (SC9.12.10)","s9f-u4-cr-graph-reading":"continue the doubling pattern and assign the two taught labels, interpolation and extrapolation (SC9.12.2)","s9f-u4-cr-info-genetique":"run the canonical body cell change account in four cued parts (SC9.10.1, SC9.10.2)","s9f-u4-cr-meiose-variation":"state the taught gamete number reasoning and the two taught variation events of meiosis (SC9.10.5)","s9f-u4-cr-propagation":"apply the taught one parent or two parents criterion to three described plant cases (SC9.10.4)","s9f-u4-cr-shifts":"produce any two of the taught genetics shifts with their taught before and after (SC9.11.4)","s9f-u4-cr-trends":"state the data's trend and infer the taught limiting conditions account (SC9.12.4)","s9f-u4-hgp-shift":"recognize the Human Genome Project's taught contribution (SC9.11.4)","s9f-u4-mendel-shift":"recognize Mendel's taught shift among the unit's other shifts (SC9.11.4)","s9f-u4-tech-example":"recall the one taught association, insulin from modified bacteria (SC9.11.2)","s9f-u4-tech-medicine":"recall the taught cell culture application of cell division knowledge (SC9.11.2)"};
+/* ============ Contextual story entries (generated) ============ */
+/* Built by assemble-bank.py from the CONTEXT manifests in the unit
+   files (December 16, 2026, Jason's set-composition ruling):
+   entries whose generator deals a story or word-problem stem.
+   The composer deals each of these at most once per set; when
+   they run out the set deals short rather than repeating one. */
+window.__BANK_CONTEXT={"s9f-u1-act-on-idea":1,"s9f-u1-alternatives":1,"s9f-u1-comms-effect":1,"s9f-u1-cr-design-mission":1,"s9f-u1-cr-expansion-preuves":1,"s9f-u1-cr-method":1,"s9f-u1-cr-modele-preuves":1,"s9f-u1-cr-nebulaire":1,"s9f-u1-cr-process":1,"s9f-u1-design-judge":1,"s9f-u1-materials-gen":1,"s9f-u1-phenomenes-solaires":1,"s9f-u1-stakeholder":1,"s9f-u1-systeme-formation":1,"s9f-u1-univers-origine":1,"s9f-u2-changement-preuves":1,"s9f-u2-cr-changement-preuves":1,"s9f-u2-cr-classify-change":1,"s9f-u2-cr-conclusion":1,"s9f-u2-cr-design-change":1,"s9f-u2-cr-materials-decision":1,"s9f-u2-feuille-scenario":1,"s9f-u2-need-drives":1,"s9f-u3-cells-lighthouse":1,"s9f-u3-constraint-case":1,"s9f-u3-cr-energy-decision":1,"s9f-u3-cr-proprietes-charge":1,"s9f-u3-cr-statique-courant":1,"s9f-u3-criteria-apply":1,"s9f-u3-decision-evidence":1,"s9f-u3-source-region":1,"s9f-u3-statique-courant":1,"s9f-u3-statique-courant-appli":1,"s9f-u4-cr-communicate":1,"s9f-u4-cr-info-genetique":1,"s9f-u4-cr-methods":1,"s9f-u4-cr-mutagene-expliquer":1,"s9f-u4-cr-noyau-information":1,"s9f-u4-cr-propagation":1,"s9f-u4-cr-reproduction-choice":1,"s9f-u4-cr-reproduction-maladie":1,"s9f-u4-cr-trends":1,"s9f-u4-mutagene-scenario":1,"s9f-u4-reproduction-compromis":1,"s9f-u4-reproduction-type":1};

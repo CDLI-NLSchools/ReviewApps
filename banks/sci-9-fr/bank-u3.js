@@ -215,6 +215,20 @@ function s9fu3ParallelSVG() {
     + "<text x=\"320\" y=\"228\" text-anchor=\"middle\" fill=\"#555555\">Schéma de circuit : deux ampoules sur deux trajets distincts (lettres seulement)</text></svg>";
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s9f-u3-cells-lighthouse
+// CONTEXT: s9f-u3-criteria-apply
+// CONTEXT: s9f-u3-decision-evidence
+// CONTEXT: s9f-u3-cr-energy-decision
+// CONTEXT: s9f-u3-source-region
+// CONTEXT: s9f-u3-constraint-case
+// CONTEXT: s9f-u3-cr-proprietes-charge
+// CONTEXT: s9f-u3-cr-statique-courant
+// CONTEXT: s9f-u3-statique-courant
+// CONTEXT: s9f-u3-statique-courant-appli
 E("s9f-u3-static-def", 3, ["SC9.7.1"], 1, "var", varset([
   function () { return mcq("Comment une charge statique se produit-elle sur un ballon frotté contre un chandail de laine?", "Des électrons passent du chandail au ballon, qui devient chargé négativement par ce transfert", ["Des protons passent du chandail au ballon, qui devient chargé négativement par ce transfert", "Des électrons passent du ballon au chandail, qui devient chargé négativement par ce transfert", "Des neutrons passent du chandail au ballon, qui devient chargé négativement par ce transfert"], "Le frottement transfère des électrons, les seules particules qui se déplacent facilement entre matériaux. Le ballon reçoit des électrons supplémentaires : il devient négatif. Le chandail, qui en a perdu, devient positif. Les protons et les neutrons restent dans les noyaux.", {}); }
 ]), ["Seule une particule peut passer d'un matériau à l'autre par frottement.", "Recevoir des électrons rend un objet négatif."]);

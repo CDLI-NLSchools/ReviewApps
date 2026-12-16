@@ -183,6 +183,25 @@ function s9fu1DistanceSVG() {
     + "<text x=\"20\" y=\"225\" fill=\"#555555\">Les longueurs des barres sont schématiques et montrent l'échelle relative seulement</text></svg>";
 }
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: s9f-u1-comms-effect
+// CONTEXT: s9f-u1-stakeholder
+// CONTEXT: s9f-u1-cr-method
+// CONTEXT: s9f-u1-design-judge
+// CONTEXT: s9f-u1-materials-gen
+// CONTEXT: s9f-u1-act-on-idea
+// CONTEXT: s9f-u1-alternatives
+// CONTEXT: s9f-u1-cr-design-mission
+// CONTEXT: s9f-u1-cr-process
+// CONTEXT: s9f-u1-cr-modele-preuves
+// CONTEXT: s9f-u1-cr-nebulaire
+// CONTEXT: s9f-u1-cr-expansion-preuves
+// CONTEXT: s9f-u1-systeme-formation
+// CONTEXT: s9f-u1-phenomenes-solaires
+// CONTEXT: s9f-u1-univers-origine
 E("s9f-u1-constellation-figure", 1, ["SC9.1.1"], 1, "var", varset([
   function () { var q = mcq("Le schéma montre un motif d'étoiles familier : sept étoiles brillantes qui forment une louche, avec un manche courbé qui s'éloigne d'un bol. Quel énoncé au sujet de ce motif est exact?", "C'est un astérisme appelé la Grande Casserole, situé dans la constellation de la Grande Ourse", ["C'est une constellation appelée la Grande Casserole, distincte de la Grande Ourse", "C'est un astérisme appelé la Petite Casserole, situé dans la constellation de la Petite Ourse", "C'est la ceinture d'Orion, un astérisme situé dans la constellation d'Orion"], "Une constellation est une région reconnue du ciel, tandis qu'un astérisme est un motif plus petit et bien connu à l'intérieur d'une constellation. Le motif en louche est la Grande Casserole, un astérisme dans la Grande Ourse. La Petite Casserole se trouve dans la Petite Ourse, et la ceinture d'Orion est un alignement de trois étoiles, pas une louche.", {}); q.figure = s9fu1ConstellationSVG(); return q; }
 ]), ["Décide d'abord si le motif nommé est une constellation entière ou un motif à l'intérieur d'une constellation.", "La forme de louche appartient à la Grande Ourse."]);
