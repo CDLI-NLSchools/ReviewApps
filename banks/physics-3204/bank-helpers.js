@@ -28,7 +28,7 @@ var PHYS_H = 6.63e-34;      // J s
 var PHYS_ME = 9.11e-31;     // kg, electron mass
 var PHYS_MP = 1.67e-27;     // kg, proton mass
 var PHYS_C = 3.00e8;        // m/s
-var PHYS_G = 9.8;           // m/s^2
+var PHYS_G = 9.81;           // m/s^2
 
 // ============================================================================
 // Physics 3204 diagram figures (Phase C pass, Nov 2026)

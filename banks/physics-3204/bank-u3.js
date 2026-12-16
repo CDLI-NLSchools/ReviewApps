@@ -94,6 +94,16 @@ var MU0 = 4 * Math.PI * 1e-7;   // T m/A, permeability of free space
 
 /* ---------- PH12.7.1 Gravitational field described ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u3-75-energy-cost
+// CONTEXT: u3-75-fuse-rating
+// CONTEXT: u3-79-transmission
+// CONTEXT: u3-710-device-job
+// CONTEXT: u3-710-energy-conversion
+// CONTEXT: u3-710-armature
 E("u3-71-field-equation", 3, ["PH12.7.1"], 1, "var", varset([
   function(){
     return mcq("The gravitational field strength at a point near a planet is best defined as",
@@ -117,7 +127,7 @@ E("u3-71-field-equation", 3, ["PH12.7.1"], 1, "var", varset([
       ["The joule per kilogram (J/kg)",
        "The newton metre (N m)",
        "The kilogram per cubic metre (kg/m\u00B3)"],
-      "Since g = F/m and also g is the acceleration a mass experiences in free fall, N/kg and m/s\u00B2 are the same unit written two ways. Near Earth's surface g = 9.8 N/kg = 9.8 m/s\u00B2. The unit of gravitational field strength is equivalent to the unit of acceleration.", {});
+      "Since g = F/m and also g is the acceleration a mass experiences in free fall, N/kg and m/s\u00B2 are the same unit written two ways. Near Earth's surface g = 9.81 N/kg = 9.81 m/s\u00B2. The unit of gravitational field strength is equivalent to the unit of acceleration.", {});
   },
   function(){
     return mcq("At a point above a planet's surface, the direction of the gravitational field is",
@@ -172,7 +182,7 @@ E("u3-71-field-radii", 3, ["PH12.7.1"], 2, "gen", function(){
 
 E("u3-71-weight-moon", 3, ["PH12.7.1"], 2, "gen", function(){
   var m = sfR(rf(45, 95), 3);
-  var wE = m * 9.8, wM = m * 1.62;
+  var wE = m * 9.81, wM = m * 1.62;
   var key = F3(wM) + " N";
   return mcq("An astronaut has mass " + gF(m) + " kg. On the Moon the gravitational field strength is 1.62 N/kg. What is the astronaut's weight on the Moon?",
     key, [F3(wE) + " N", F3(m) + " N", F3(wM / 2) + " N"],
@@ -1594,6 +1604,6 @@ E("u3-710-lift-motor", 3, ["PH12.7.10"], 2, "gen", function(){
   var ans = sfR(I, 3);
   return numq("An electric hoist motor connected to a " + V + " V supply lifts a crate of mass " + gR(m) + " kg at a steady " + gF(v) + " m/s. Treat the motor as ideal, so all the electrical power becomes lifting power. Calculate the current the motor draws. Give your answer in A.",
     ans, Math.max(0.02 * Math.abs(ans), 1e-9),
-    "Equate the mechanical power needed to the electrical power supplied. Step 1: the lifting power is the rate of gain of potential energy: P = mgv = " + gR(m) + " kg \u00D7 9.8 m/s\u00B2 \u00D7 " + gF(v) + " m/s = " + iF(Pmech) + " W. Step 2: electrical power is P = VI, so I = P/V = " + iF(Pmech) + " W \u00F7 " + V + " V = " + F3(ans) + " A. A real motor would draw more, because some power is lost as heat. The current drawn is " + F3(ans) + " A.",
+    "Equate the mechanical power needed to the electrical power supplied. Step 1: the lifting power is the rate of gain of potential energy: P = mgv = " + gR(m) + " kg \u00D7 9.81 m/s\u00B2 \u00D7 " + gF(v) + " m/s = " + iF(Pmech) + " W. Step 2: electrical power is P = VI, so I = P/V = " + iF(Pmech) + " W \u00F7 " + V + " V = " + F3(ans) + " A. A real motor would draw more, because some power is lost as heat. The current drawn is " + F3(ans) + " A.",
     {V: V, m: m, v: v});
 });

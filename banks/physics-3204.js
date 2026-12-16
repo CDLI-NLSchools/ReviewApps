@@ -740,6 +740,34 @@ function p32figTwoWires(I1,I2,d,midway,x){
 
 /* ---------- PH12.5.1 Vectors ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u1-51-collinear-net
+// CONTEXT: u1-51-resultant-magnitude
+// CONTEXT: u1-51-avg-vel-vs-speed
+// CONTEXT: u1-51-resultant-cr
+// CONTEXT: u1-51-claims
+// CONTEXT: u1-52-largest-speed
+// CONTEXT: u1-52-dropped-ball
+// CONTEXT: u1-52-who-is-right
+// CONTEXT: u1-53-drift-cr
+// CONTEXT: u1-53-heading-cr
+// CONTEXT: u1-53-aircraft-heading-cr
+// CONTEXT: u1-53-round-trip
+// CONTEXT: u1-54-horiz-range
+// CONTEXT: u1-54-cliff-height-cr
+// CONTEXT: u1-54-launch-speed
+// CONTEXT: u1-54-max-height
+// CONTEXT: u1-54-angled-range
+// CONTEXT: u1-54-hit-or-miss-cr
+// CONTEXT: u1-55-stick-1d
+// CONTEXT: u1-55-perp-direction
+// CONTEXT: u1-55-recoil
+// CONTEXT: u1-55-unknown-mass
+// CONTEXT: u1-55-stick-2d-cr
+// CONTEXT: u1-55-third-piece-cr
 E("u1-51-components",1,["PH12.5.1"],1,"gen",function(){
   var v=ri(8,30), th=pick([24,28,32,38,42,48,52,58,64,68]);
   var rad=th*Math.PI/180, c4=sfR(Math.cos(rad),4), s4=sfR(Math.sin(rad),4);
@@ -1203,6 +1231,16 @@ E("u1-55-third-piece-cr",1,["PH12.5.5"],2,"gen",function(){
 
 /* ---------- PH12.6.1 Uniform circular motion described ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u2-62-effective-weight
+// CONTEXT: u2-62-claim-judge
+// CONTEXT: u2-64-wires-cr
+// CONTEXT: u2-64-seesaw
+// CONTEXT: u2-64-beam-cr
+// CONTEXT: u2-64-ladder-cr
 E("u2-61-period-frequency",2,["PH12.6.1"],1,"gen",function(){
   var N,t,T,f,opts;
   do {
@@ -1931,6 +1969,16 @@ var MU0 = 4 * Math.PI * 1e-7;   // T m/A, permeability of free space
 
 /* ---------- PH12.7.1 Gravitational field described ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u3-75-energy-cost
+// CONTEXT: u3-75-fuse-rating
+// CONTEXT: u3-79-transmission
+// CONTEXT: u3-710-device-job
+// CONTEXT: u3-710-energy-conversion
+// CONTEXT: u3-710-armature
 E("u3-71-field-equation", 3, ["PH12.7.1"], 1, "var", varset([
   function(){
     return mcq("The gravitational field strength at a point near a planet is best defined as",
@@ -3508,6 +3556,12 @@ var PH4CTX=["in a hydrogen discharge tube in the school lab","in a low-pressure 
 
 /* ---------- PH12.8.1 Quantum energy ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u4-86-glow-applications
+// CONTEXT: u4-86-identify-phenomenon
 E("u4-81-energy-from-frequency",4,["PH12.8.1"],2,"gen",function(){
   var f=sfR(rf(3.20,9.50),3)*1e14;
   var E=PHYS_H*f;
@@ -4354,3 +4408,10 @@ window.__BANK_BIMODAL={"u1-51-avg-vel-vs-speed":"a","u1-51-claims":"b","u1-51-co
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
 window.__BANK_LEVELBASIS={"u1-51-claims":"recognition of the taught scalar-addition error; one Pythagoras to evaluate the claim","u1-52-who-is-right":"one recalled fact: motion is relative to the chosen frame of reference","u1-53-aircraft-heading-cr":"the taught heading routine, sin of the angle = wind over airspeed","u1-53-heading-cr":"the taught heading routine, sin of the angle = current over boat speed","u1-54-hit-or-miss-cr":"the standard projectile routine ending in a height comparison","u1-55-stick-2d-cr":"the taught component-wise momentum routine for a 2D sticking collision","u1-55-third-piece-cr":"the taught zero-total-momentum explosion routine, component by component","u2-61-claim-judge":"claim judgements each decided by one taught circular-motion relationship","u2-62-banked-cr":"the taught banked-curve routine, tan of the angle = v^2/(r g)","u2-62-claim-judge":"claim judgements each decided by one taught loop or curve relationship","u2-62-minspeed-cr":"the taught minimum-speed condition at the top of a loop, v = sqrt(g r)","u2-63-judge":"claim judgements each decided by one taught dynamics relationship","u2-63-pulley-cr":"the taught system method for connected masses with friction on a slope","u2-64-ladder-cr":"the taught ladder equilibrium routine, torques about the foot","u3-71-field-radii":"one rearrangement of g = GM/r^2, answered in Earth radii","u3-710-lift-motor":"mechanical power mgv equated to electrical power VI","u3-72-compare-fields":"one ratio from g proportional to M/R^2","u3-72-planet-mass-moon":"the taught orbit routine, M = 4 pi^2 r^3 / (G T^2)","u3-72-separation-from-force":"one rearrangement of F = G m1 m2 / r^2 for the separation","u3-73-field-two-charges-point":"the taught superposition routine for two charges on a line","u3-73-zero-field-point":"the taught zero-field-point setup; charge ratios are perfect squares","u3-74-charge-from-force":"one rearrangement of Coulomb's law for equal charges","u3-74-net-force-collinear":"two Coulomb forces subtracted on a line","u3-74-separation-from-force":"one rearrangement of Coulomb's law for the separation","u3-75-combination-circuit":"the taught series-parallel reduction routine","u3-75-fuse-rating":"total power over voltage, compared with the breaker rating","u3-77-net-field-two-wires":"the taught two-wire field superposition routine","u3-78-circular-speed":"one rearrangement of qvB = mv^2/r","u3-78-particle-id":"one ratio from r proportional to m/q","u3-79-transmission":"the taught transmission scaling: current down tenfold, losses down a hundredfold","u4-82-threshold-cr":"one application of threshold wavelength = hc/work function; the lamp comparison is decoration","u4-85-greatest-transitions":"level gaps from E_n = -13.6 eV/n^2 compared; the series variant is a recalled band fact","u4-85-transition-cr":"the taught transition chain: level difference into wavelength = hc/E","u4-86-energy-account":"one division from photon energy inverse in wavelength","u4-87-duality-judgement":"the taught classification of wave and particle evidence","u4-87-single-photon-doubleslit":"the taught single-photon double-slit account, recognized across four stages","u4-88-accelerating-cr":"the taught chain from accelerating voltage to de Broglie wavelength","u4-88-compare-particles":"de Broglie wavelength from h/p under the standard momentum conditions"};
+/* ============ Contextual story entries (generated) ============ */
+/* Built by assemble-bank.py from the CONTEXT manifests in the unit
+   files (December 16, 2026, Jason's set-composition ruling):
+   entries whose generator deals a story or word-problem stem.
+   The composer deals each of these at most once per set; when
+   they run out the set deals short rather than repeating one. */
+window.__BANK_CONTEXT={"u1-51-avg-vel-vs-speed":1,"u1-51-claims":1,"u1-51-collinear-net":1,"u1-51-resultant-cr":1,"u1-51-resultant-magnitude":1,"u1-52-dropped-ball":1,"u1-52-largest-speed":1,"u1-52-who-is-right":1,"u1-53-aircraft-heading-cr":1,"u1-53-drift-cr":1,"u1-53-heading-cr":1,"u1-53-round-trip":1,"u1-54-angled-range":1,"u1-54-cliff-height-cr":1,"u1-54-hit-or-miss-cr":1,"u1-54-horiz-range":1,"u1-54-launch-speed":1,"u1-54-max-height":1,"u1-55-perp-direction":1,"u1-55-recoil":1,"u1-55-stick-1d":1,"u1-55-stick-2d-cr":1,"u1-55-third-piece-cr":1,"u1-55-unknown-mass":1,"u2-62-claim-judge":1,"u2-62-effective-weight":1,"u2-64-beam-cr":1,"u2-64-ladder-cr":1,"u2-64-seesaw":1,"u2-64-wires-cr":1,"u3-710-armature":1,"u3-710-device-job":1,"u3-710-energy-conversion":1,"u3-75-energy-cost":1,"u3-75-fuse-rating":1,"u3-79-transmission":1,"u4-86-glow-applications":1,"u4-86-identify-phenomenon":1};

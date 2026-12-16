@@ -43,10 +43,38 @@
    printed with gF(); intermediates are chained at 4 sf with iF() so every
    printed arithmetic line reproduces at printed precision; final answers
    are stored and printed at 3 sf with F3(). Helpers (sfR, sfF, F3, iF, gF)
-   and constants (PHYS_G = 9.8 m/s^2, PHYS_C) come from bank-helpers.js. */
+   and constants (PHYS_G = 9.81 m/s^2, PHYS_C) come from bank-helpers.js. */
 
 /* ---------- PH12.5.1 Vectors ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u1-51-collinear-net
+// CONTEXT: u1-51-resultant-magnitude
+// CONTEXT: u1-51-avg-vel-vs-speed
+// CONTEXT: u1-51-resultant-cr
+// CONTEXT: u1-51-claims
+// CONTEXT: u1-52-largest-speed
+// CONTEXT: u1-52-dropped-ball
+// CONTEXT: u1-52-who-is-right
+// CONTEXT: u1-53-drift-cr
+// CONTEXT: u1-53-heading-cr
+// CONTEXT: u1-53-aircraft-heading-cr
+// CONTEXT: u1-53-round-trip
+// CONTEXT: u1-54-horiz-range
+// CONTEXT: u1-54-cliff-height-cr
+// CONTEXT: u1-54-launch-speed
+// CONTEXT: u1-54-max-height
+// CONTEXT: u1-54-angled-range
+// CONTEXT: u1-54-hit-or-miss-cr
+// CONTEXT: u1-55-stick-1d
+// CONTEXT: u1-55-perp-direction
+// CONTEXT: u1-55-recoil
+// CONTEXT: u1-55-unknown-mass
+// CONTEXT: u1-55-stick-2d-cr
+// CONTEXT: u1-55-third-piece-cr
 E("u1-51-components",1,["PH12.5.1"],1,"gen",function(){
   var v=ri(8,30), th=pick([24,28,32,38,42,48,52,58,64,68]);
   var rad=th*Math.PI/180, c4=sfR(Math.cos(rad),4), s4=sfR(Math.sin(rad),4);
@@ -276,7 +304,7 @@ E("u1-54-fall-time",1,["PH12.5.4"],1,"gen",function(){
   var q4=sfR(2*h/PHYS_G,4), t=sfR(Math.sqrt(q4),4), ans=sfR(t,3);
   var qq3204 = numq("A stone is projected horizontally from the top of a cliff "+gF(h)+" m above the water. How long does the stone take to reach the water? Give your answer in s.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "The vertical motion is free fall from rest, so h = (1/2) g t² and t² = 2h / g. Twice the height is "+(2*h)+" m, and "+(2*h)+" / 9.8 = "+iF(q4)+" s². The square root of "+iF(q4)+" is "+F3(t)+" s. The stone takes "+F3(ans)+" s to reach the water, whatever its horizontal speed.",
+    "The vertical motion is free fall from rest, so h = (1/2) g t² and t² = 2h / g. Twice the height is "+(2*h)+" m, and "+(2*h)+" / 9.81 = "+iF(q4)+" s². The square root of "+iF(q4)+" is "+F3(t)+" s. The stone takes "+F3(ans)+" s to reach the water, whatever its horizontal speed.",
     {h:h}); qq3204.figure = p32figCliff(gF(h)+" m",null,null,true); return qq3204;
 });
 
@@ -296,7 +324,7 @@ E("u1-54-horiz-range",1,["PH12.5.4"],2,"gen",function(){
   var q4=sfR(2*h/PHYS_G,4), t4=sfR(Math.sqrt(q4),4), r4=sfR(v*t4,4), ans=sfR(r4,3);
   var qq3204 = numq("A ball is projected horizontally at "+gF(v)+" m/s from the top of a cliff "+gF(h)+" m high. How far from the base of the cliff does the ball land? Give your answer in m.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "The fall time comes from the vertical motion: t² = 2h / g = "+(2*h)+" / 9.8 = "+iF(q4)+" s², so t = "+iF(t4)+" s. Horizontally the ball keeps its launch speed for the whole fall: range = "+gF(v)+" × "+iF(t4)+" = "+iF(r4)+" m. The ball lands "+F3(ans)+" m from the base of the cliff.",
+    "The fall time comes from the vertical motion: t² = 2h / g = "+(2*h)+" / 9.81 = "+iF(q4)+" s², so t = "+iF(t4)+" s. Horizontally the ball keeps its launch speed for the whole fall: range = "+gF(v)+" × "+iF(t4)+" = "+iF(r4)+" m. The ball lands "+F3(ans)+" m from the base of the cliff.",
     {v:v,h:h}); qq3204.figure = p32figCliff(gF(h)+" m",gF(v)+" m/s","?",true); return qq3204;
 });
 
@@ -318,7 +346,7 @@ E("u1-54-launch-speed",1,["PH12.5.4"],2,"gen",function(){
   var opts=raw.map(function(d){var s=F3(d)+" m/s",k=0;while(seen[s]&&k<50){d=d*1.21+0.3;s=F3(d)+" m/s";k++;}seen[s]=1;return s;});
   var qq3204 = mcq("A ball is projected horizontally from a cliff "+gF(h)+" m high and lands "+gF(R)+" m from the base of the cliff. What was the launch speed of the ball?",
     key, opts,
-    "The fall time comes from the height: t² = 2h / g = "+(2*h)+" / 9.8 = "+iF(q4)+" s², so t = "+iF(t4)+" s. The launch speed is the horizontal distance covered in that time: "+gF(R)+" / "+iF(t4)+" = "+iF(v4)+" m/s. The launch speed was "+F3(v4)+" m/s.",
+    "The fall time comes from the height: t² = 2h / g = "+(2*h)+" / 9.81 = "+iF(q4)+" s², so t = "+iF(t4)+" s. The launch speed is the horizontal distance covered in that time: "+gF(R)+" / "+iF(t4)+" = "+iF(v4)+" m/s. The launch speed was "+F3(v4)+" m/s.",
     {h:h,R:R}); qq3204.figure = p32figCliff(gF(h)+" m","?",gF(R)+" m",true); return qq3204;
 });
 
@@ -339,7 +367,7 @@ E("u1-54-angled-range",1,["PH12.5.4"],2,"gen",function(){
   var num4=sfR(2*vy4,4), T4=sfR(num4/PHYS_G,4), R4=sfR(vx4*T4,4), ans=sfR(R4,3);
   var qq3204 = numq("A soccer ball is kicked at "+gF(v)+" m/s at an angle of "+th+"° above the horizontal and lands on level ground. How far from the kick does the ball land? Give your answer in m.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "Split the launch velocity into components: vx = "+gF(v)+" × "+iF(c4)+" = "+iF(vx4)+" m/s and vy = "+gF(v)+" × "+iF(s4)+" = "+iF(vy4)+" m/s. The flight time is the time for the vertical motion to go up and come back down: 2 × "+iF(vy4)+" = "+iF(num4)+" m/s, and "+iF(num4)+" / 9.8 = "+iF(T4)+" s. Range = "+iF(vx4)+" × "+iF(T4)+" = "+iF(R4)+" m. The ball lands "+F3(ans)+" m from the kick.",
+    "Split the launch velocity into components: vx = "+gF(v)+" × "+iF(c4)+" = "+iF(vx4)+" m/s and vy = "+gF(v)+" × "+iF(s4)+" = "+iF(vy4)+" m/s. The flight time is the time for the vertical motion to go up and come back down: 2 × "+iF(vy4)+" = "+iF(num4)+" m/s, and "+iF(num4)+" / 9.81 = "+iF(T4)+" s. Range = "+iF(vx4)+" × "+iF(T4)+" = "+iF(R4)+" m. The ball lands "+F3(ans)+" m from the kick.",
     {v:v,th:th}); qq3204.figure = p32figLaunch(v,th,"range"); return qq3204;
 });
 

@@ -70,6 +70,12 @@ var PH4CTX=["in a hydrogen discharge tube in the school lab","in a low-pressure 
 
 /* ---------- PH12.8.1 Quantum energy ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u4-86-glow-applications
+// CONTEXT: u4-86-identify-phenomenon
 E("u4-81-energy-from-frequency",4,["PH12.8.1"],2,"gen",function(){
   var f=sfR(rf(3.20,9.50),3)*1e14;
   var E=PHYS_H*f;
