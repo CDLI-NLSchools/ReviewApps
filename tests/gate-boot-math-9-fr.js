@@ -84,10 +84,12 @@ function findFbQuestion(dom) {
   /* Pin update, December 4, 2026 (Level 2 lane, post-midterm queue, Math 9 Unit 9 deepening, French mirror): bank 232 to 239, CR manifest 209 to 216, Final pool 111 to 118, All pool 219 to 226 (Unit 9 is post-midterm, so the Mid pool is unchanged at 108). No bank content was changed to fit this gate. */
   /* Pin update, December 4, 2026 (Level 2 lane, post-midterm queue, Math 9 Unit 7 deepening, French mirror): bank 239 to 253, CR manifest 216 to 230, Final pool 118 to 132, All pool 226 to 240 (Unit 7 is post-midterm, so the Mid pool is unchanged at 108). No bank content was changed to fit this gate. */
   /* Pin update, December 16, 2026 (Math 9 flaw sweep, French mirror): bank 253 to 254, CR manifest 230 to 233, Mid pool 108 to 109, All pool 240 to 241 (Final pool unchanged at 132). One new entry (u3-growth-power-mc, Unit 3, Level 1, mid scope) plus CR manifest registrations for it and for two entries converted from numeric response the same day (u3-laws-mixed-eval, u3-two-laws-context). No bank content was changed to fit this gate. */
-  ok(ev(r.dom, "BANK.length") === 254, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
+  /* Pin update, December 16, 2026 (G4 French follow-up to the Unit 3 bimodal completion): bank 254 to 258, CR manifest 233 to 235, Mid pool 109 to 113, All pool 241 to 245 (Final pool unchanged at 132). Four new entries, all Unit 3 and mid scope: the two entries authored in English the same day and mirrored here (u3-zero-exponent-arises and u3-error-like-powers, both Level 2, the two CR manifest additions) and the two choice halves of the bimodal splits (u3-repeated-product-form-choice and u3-power-from-product-choice, both Level 1, unregistered). No bank content was changed to fit this gate. */
+  /* Pin update, December 16, 2026 (G3 French port, Jason's commission): bank 258 to 259, CR manifest 235 to 236, Mid pool 113 to 114, All pool 245 to 246 (Final pool unchanged at 132). One new entry, u3-combined-laws-evaluate (Unit 3, Level 2, mid scope, CR 3), ported from the English bank under the standing mirror rule. No bank content was changed to fit this gate. */
+  ok(ev(r.dom, "BANK.length") === 259, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
 /* Pin update, November 20, 2026 (reverse bimodal registration, Grade 9): census pins updated to the bank after the registration of the 100 strippable entries (65 class a, 35 class b, 223 marks) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathématiques 9: CR manifest 206 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
 /* Pin update, November 26, 2026 (Math 9 guide audit rulings ported from the English bank the same day): census and pool pins updated to the bank after ruling 5 removed the four project-spine entries (226 entries, CR manifest 203 keys) and the enrichment and PK flags landed: Mid 107 to 102 (four Unit 3 enrichment flags, one new Unit 1 PK flag), Final 120 to 111 (four Unit 8 enrichment flags, one new Unit 9 PK flag, the four removed entries), All 227 to 213. Values verified from the booted page the same day. No bank content was changed to fit this gate. */
-  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 233, "course: CR_MARKS wired from the bank module");
+  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 236, "course: CR_MARKS wired from the bank module");
   ok(ev(r.dom, "BANK.every(function(e){return !!e.hint1 && !!e.hint2;})") === true, "course: every bank entry carries both hint stages");
   ok(ev(r.dom, "FR9") === true, "course: the French layer is active (FR9)");
   const labels = Array.prototype.slice.call(d.querySelectorAll("#unitGrid label")).map(l => l.textContent.trim());
@@ -102,7 +104,7 @@ function findFbQuestion(dom) {
   ok(d.getElementById("presetMid").textContent === "Révision de mi-parcours (unités 1 à 4)", "course: Mid preset label in French, saw " + d.getElementById("presetMid").textContent);
   ok(d.getElementById("presetFinal").textContent === "Révision finale (unités 5 à 9)", "course: Final preset label in French, saw " + d.getElementById("presetFinal").textContent);
   ev(r.dom, "document.getElementById('presetMid').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("109 modèles de questions"), "course: pool after Mid preset is 109, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("114 modèles de questions"), "course: pool after Mid preset is 114, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ok((d.getElementById("poolInfo").textContent || "").startsWith("Banque de questions pour cette sélection : "), "course: the pool line is French");
   ev(r.dom, "refreshFace()");
   ok(d.getElementById("faceScope").textContent === "Révision de mi-parcours : unités 1 à 4", "course: face scope for the mid selection, saw: " + d.getElementById("faceScope").textContent);
@@ -113,7 +115,7 @@ function findFbQuestion(dom) {
   ev(r.dom, "refreshFace()");
   ok(d.getElementById("faceScope").textContent === "Révision de fin de cours : unités 5 à 9", "course: face scope for the final selection, saw: " + d.getElementById("faceScope").textContent);
   ev(r.dom, "document.getElementById('presetAll').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("241 modèles de questions"), "course: pool after All preset is the whole bank");
+  ok((d.getElementById("poolInfo").textContent || "").includes("246 modèles de questions"), "course: pool after All preset is the whole bank");
   ok(ev(r.dom, "refPanelsHtml([1])").includes("Formules et notions pour l'unité 1 : Les nombres rationnels"), "course: the Unit 1 panel heads in French");
   ok(ev(r.dom, "frParseNum('7,2')") === 7.2, "parse: the decimal comma parses (7,2 -> 7.2)");
   ok(ev(r.dom, "frParseNum('1 234,5')") === 1234.5, "parse: spaced thousands with a decimal comma parse (1 234,5 -> 1234.5)");

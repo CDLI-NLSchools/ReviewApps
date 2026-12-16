@@ -17,10 +17,10 @@
 // CRMARKS: u3-gap-power-diff-cr=3
 // CRMARKS: u4-gap-add-eval-cr=2
 // CRMARKS: u4-gap-mono-coeff-cr=2
-// CRMARKS: u4-gap-area-eval-cr=3
+// CRMARKS: u4-gap-area-eval-cr=2
 // CRMARKS: u4-gap-sub-eval-neg-cr=3
-// CRMARKS: u4-gap-perimeter-eval-cr=3
-// CRMARKS: u4-gap-div-eval-cr=3
+// CRMARKS: u4-gap-perimeter-eval-cr=2
+// CRMARKS: u4-gap-div-eval-cr=2
 // CRMARKS: u5-gap-ineq-boundary-cr=2
 // CRMARKS: u5-gap-both-sides-cr=2
 // CRMARKS: u5-gap-min-items-cr=3
@@ -213,16 +213,18 @@ E("u3-gap-laws-eval-cr", 3, ["3.12"], 2, "gen", function () {
   return numq(prompt, val, 0.01, sol, { mode: "gap-laws-eval", a: a, tot: tot });
 }, ["Les puissances de même base se combinent avec les lois des exposants avant tout calcul.", "Additionne les exposants pour la multiplication au numérateur comme première étape."]);
 
-// PG. L2, 3.12, CR 2: simplify in x with the laws, then substitute a value.
+// PG. L2, 3.12, CR 2: simplify in x with the laws; the simplified
+// expression is the graded product. Rewritten December 16, 2026
+// (French mirror of the English rewrite under Jason's G1 ruling):
+// the substitution step is removed because substituting first
+// reaches the same number without applying the laws.
 E("u3-gap-simplify-sub-cr", 3, ["3.12"], 2, "gen", function () {
   var a = ri(2, 4), b = ri(2, 4), c = ri(1, 2);
   var e = a + b - c;
-  var v = pick([2, 3, -2]);
-  var val = Math.pow(v, e);
-  var prompt = "Simplifie \\(\\frac{x^{" + a + "} \\times x^{" + b + "}}{x^{" + c + "}}\\), puis évalue l'expression simplifiée quand \\(x = " + v + "\\).";
-  var sol = "Simplifie d'abord avec les lois du produit et du quotient, puis remplace : \\[ \\begin{aligned} \\frac{x^{" + a + "} \\times x^{" + b + "}}{x^{" + c + "}} &= x^{" + e + "} \\\\ (" + v + ")^{" + e + "} &= " + fmtD(val) + " \\end{aligned} \\] La réponse est <b>" + fmtD(val) + "</b>.";
-  return numq(prompt, val, 0.01, sol, { mode: "gap-simplify-sub", e: e, v: v });
-}, ["L'expression doit être simplifiée en une seule puissance avant d'y mettre la valeur.", "Additionne les exposants au numérateur comme première étape."]);
+  var prompt = "Simplifie \\(\\frac{x^{" + a + "} \\times x^{" + b + "}}{x^{" + c + "}}\\). Donne l'expression simplifiée comme une seule puissance.";
+  var sol = "Simplifie avec les lois du produit et du quotient : \\[ \\begin{aligned} \\frac{x^{" + a + "} \\times x^{" + b + "}}{x^{" + c + "}} &= \\frac{x^{" + (a + b) + "}}{x^{" + c + "}} \\\\ &= x^{" + e + "} \\end{aligned} \\] L'expression simplifiée est <b>\\(x^{" + e + "}\\)</b>.<br><br><b>Points de notation (2 points) :</b> 1 point pour appliquer la loi du produit au numérateur, ce qui donne \\(x^{" + (a + b) + "}\\). 1 point pour appliquer la loi du quotient pour arriver à la seule puissance \\(x^{" + e + "}\\).";
+  return textq(prompt, ["x^{" + e + "}"], sol, { mode: "gap-simplify-sub", e: e });
+}, ["L'expression doit être simplifiée en une seule puissance ; ce sont les lois des exposants qui font le travail.", "Additionne les exposants au numérateur comme première étape."]);
 
 // PG. L2, 3.11/3.12, CR 3: solve for the exponent by writing the target as a power of the base.
 E("u3-gap-solve-exponent-cr", 3, ["3.11", "3.12"], 2, "gen", function () {
@@ -305,17 +307,19 @@ E("u3-gap-laws-mc", 3, ["3.12"], 2, "gen", function () {
 
 /* Unit 4: Polynomials */
 
-// PG. L2, 8.6/8.11, CR 2: add two polynomials, then evaluate at a given x.
+// PG. L2, 8.6/8.11, CR 2: add two polynomials; the simplified sum
+// is the graded product. Rewritten December 16, 2026 (French
+// mirror of the English rewrite under Jason's G1 ruling): the
+// evaluation step is removed, because substituting first reaches
+// the same value without adding the polynomials.
 E("u4-gap-add-eval-cr", 4, ["8.6", "8.11"], 2, "gen", function () {
   var a1 = u4nz(-5, 5), b1 = u4nz(-6, 6), c1 = ri(-6, 6);
   var a2 = u4nz(-5, 5), b2 = u4nz(-6, 6), c2 = ri(-6, 6);
   var sa = a1 + a2, sb = b1 + b2, sc = c1 + c2;
-  var v = ri(2, 4);
-  var ans = sa * v * v + sb * v + sc;
-  var prompt = "Additionne les polynômes \\((" + u4p(a1, b1, c1) + ") + (" + u4p(a2, b2, c2) + ")\\), puis évalue la somme quand \\(x = " + v + "\\).";
-  var sol = "Combine d'abord les termes semblables, puis remplace : \\[ \\begin{aligned} (" + u4p(a1, b1, c1) + ") + (" + u4p(a2, b2, c2) + ") &= " + u4p(sa, sb, sc) + " \\\\ " + u4p(sa, sb, sc) + "\\text{ à } x = " + v + " &= " + fmtD(ans) + " \\end{aligned} \\] La réponse est <b>" + fmtD(ans) + "</b>.";
-  return numq(prompt, ans, 0.01, sol, { mode: "gap-add-eval", sa: sa, sb: sb, sc: sc, v: v });
-}, ["La somme doit être simplifiée avant de pouvoir y mettre la valeur de x.", "Additionne les coefficients de x carré ensemble comme première étape."]);
+  var prompt = "Additionne les polynômes \\((" + u4p(a1, b1, c1) + ") + (" + u4p(a2, b2, c2) + ")\\). Donne la somme sous forme simplifiée.";
+  var sol = "Combine les termes semblables, degré par degré : \\[ \\begin{aligned} (" + u4p(a1, b1, c1) + ") + (" + u4p(a2, b2, c2) + ") &= " + u4p(sa, sb, sc) + " \\end{aligned} \\] La somme simplifiée est <b>\\(" + u4p(sa, sb, sc) + "\\)</b>.<br><br><b>Points de notation (2 points) :</b> 1 point pour combiner les termes en \\(x^{2}\\) et les termes en \\(x\\). 1 point pour le terme constant et la somme simplifiée finale.";
+  return textq(prompt, [u4p(sa, sb, sc)], sol, { mode: "gap-add-simplify", sa: sa, sb: sb, sc: sc });
+}, ["Les termes semblables doivent être regroupés avant que la somme soit terminée : x carré avec x carré, x avec x, constantes avec constantes.", "Additionne les coefficients de x carré ensemble comme première étape."]);
 
 // PG. L2, 8.8/8.12, CR 2: multiply a monomial through a polynomial, give a named coefficient.
 E("u4-gap-mono-coeff-cr", 4, ["8.8", "8.12"], 2, "gen", function () {
@@ -329,58 +333,76 @@ E("u4-gap-mono-coeff-cr", 4, ["8.8", "8.12"], 2, "gen", function () {
   return numq(prompt, ans, 0.01, sol, { mode: "gap-mono-coeff", m: m, b: b });
 }, ["Chaque terme dans les parenthèses est multiplié, et le terme nommé se lit ensuite.", "Multiplie le monôme par le terme en x dans les parenthèses comme première étape."]);
 
-// PG. L2, 8.12, CR 3: area of a rectangle with binomial sides, evaluated at a given x.
+// PG. L2, 8.12, CR 2: area of a rectangle, length a binomial and
+// width a monomial; the simplified area expression is the graded
+// product. Rewritten December 16, 2026 (French mirror of the
+// English rewrite under Jason's G1 ruling): the evaluation step
+// is removed, and the width is a monomial because the guide's
+// multiplication work (MA9.8.8, MA9.8.12) covers monomial
+// multipliers only.
 E("u4-gap-area-eval-cr", 4, ["8.12"], 2, "gen", function () {
-  var a = ri(2, 9), b = ri(2, 9), v = ri(2, 6);
-  var s1 = v + a, s2 = v + b, ans = s1 * s2;
-  var prompt = "Un jardin rectangulaire a une longueur de \\((x + " + a + ")\\) mètres et une largeur de \\((x + " + b + ")\\) mètres. Trouve l'aire du jardin, en mètres carrés, quand \\(x = " + v + "\\).";
-  var sol = "Évalue d'abord chaque côté, puis multiplie les côtés pour l'aire : \\[ \\begin{aligned} \\text{longueur} &= " + v + " + " + a + " = " + s1 + " \\\\ \\text{largeur} &= " + v + " + " + b + " = " + s2 + " \\\\ \\text{aire} &= " + s1 + " \\times " + s2 + " = " + ans + " \\end{aligned} \\] La réponse est <b>" + ans + " m\\(^{2}\\)</b>.";
-  return numq(prompt, ans, 0.01, sol, { mode: "gap-area-eval", s1: s1, s2: s2 });
-}, ["L'aire est un produit des deux longueurs de côté, et chaque côté doit être évalué d'abord.", "Remplace la valeur de x dans la longueur comme première étape."]);
+  var a = ri(2, 9), c = ri(2, 5);
+  var area = u4p(c, c * a, 0);
+  var prompt = "Un jardin rectangulaire a une longueur de \\((x + " + a + ")\\) mètres et une largeur de \\((" + u4expr([[c, "x"]]) + ")\\) mètres. Écris une expression simplifiée pour l'aire du jardin, en mètres carrés.";
+  var sol = "L'aire est la longueur fois la largeur. Multiplie le monôme par les deux termes du binôme : \\[ \\begin{aligned} \\text{aire} &= " + u4expr([[c, "x"]]) + "(x + " + a + ") \\\\ &= " + area + " \\end{aligned} \\] L'aire simplifiée est <b>\\(" + area + "\\)</b> mètres carrés.<br><br><b>Points de notation (2 points) :</b> 1 point pour multiplier le monôme par le terme en \\(x\\), ce qui donne \\(" + u4expr([[c, "x^{2}"]]) + "\\). 1 point pour multiplier le monôme par le terme constant et écrire l'aire simplifiée.";
+  return textq(prompt, [area], sol, { mode: "gap-area-simplify", a: a, c: c });
+}, ["L'aire est la longueur fois la largeur, et le monôme multiplie chaque terme du binôme.", "Multiplie le monôme par le terme en x du binôme comme première étape."]);
 
-// PG. L2, 8.7/8.11, CR 3: subtract polynomials (distribute the negative), then evaluate at a negative x.
+// PG. L2, 8.7/8.11, CR 3: subtract polynomials (distribute the
+// negative); the simplified difference is the graded product.
+// Rewritten December 16, 2026 (French mirror of the English
+// rewrite under Jason's G1 ruling): the evaluation step is
+// removed, because substituting first reaches the same value
+// without subtracting the polynomials. The entry id keeps its
+// historical name.
 E("u4-gap-sub-eval-neg-cr", 4, ["8.7", "8.11"], 2, "gen", function () {
   var a1 = u4nz(-5, 5), b1 = u4nz(-6, 6), c1 = ri(-6, 6);
   var a2 = u4nz(-5, 5), b2 = u4nz(-6, 6), c2 = ri(-6, 6);
   var sa = a1 - a2, sb = b1 - b2, sc = c1 - c2;
-  var v = -ri(1, 3);
-  var ans = sa * v * v + sb * v + sc;
-  var prompt = "Soustrais \\((" + u4p(a1, b1, c1) + ") - (" + u4p(a2, b2, c2) + ")\\), puis évalue la différence quand \\(x = " + v + "\\).";
-  var sol = "Change d'abord chaque signe dans le deuxième polynôme, puis combine et remplace : \\[ \\begin{aligned} (" + u4p(a1, b1, c1) + ") - (" + u4p(a2, b2, c2) + ") &= " + u4p(sa, sb, sc) + " \\\\ " + u4p(sa, sb, sc) + "\\text{ à } x = " + v + " &= " + fmtD(ans) + " \\end{aligned} \\] La réponse est <b>" + fmtD(ans) + "</b>.";
-  return numq(prompt, ans, 0.01, sol, { mode: "gap-sub-eval-neg", sa: sa, sb: sb, sc: sc, v: v });
+  var prompt = "Soustrais \\((" + u4p(a1, b1, c1) + ") - (" + u4p(a2, b2, c2) + ")\\). Donne la différence sous forme simplifiée.";
+  var sol = "Change d'abord chaque signe dans le deuxième polynôme, puis combine les termes semblables : \\[ \\begin{aligned} (" + u4p(a1, b1, c1) + ") - (" + u4p(a2, b2, c2) + ") &= (" + u4p(a1, b1, c1) + ") + (" + u4p(-a2, -b2, -c2) + ") \\\\ &= " + u4p(sa, sb, sc) + " \\end{aligned} \\] La différence simplifiée est <b>\\(" + u4p(sa, sb, sc) + "\\)</b>.<br><br><b>Points de notation (3 points) :</b> 1 point pour changer chaque signe dans le deuxième polynôme. 1 point pour combiner les termes en \\(x^{2}\\) et les termes en \\(x\\). 1 point pour le terme constant et la différence simplifiée finale.";
+  return textq(prompt, [u4p(sa, sb, sc)], sol, { mode: "gap-sub-simplify", sa: sa, sb: sb, sc: sc });
 }, ["La soustraction inverse chaque signe dans le deuxième polynôme avant de combiner les termes semblables.", "Réécris le deuxième polynôme avec chaque signe changé comme première étape."]);
 
-// PG. L2, 8.5/8.6, CR 3: simplify a polynomial perimeter, then evaluate.
-E("u4-gap-perimeter-eval-cr", 4, ["8.5", "8.6"], 2, "gen", function () {
-  /* Constraint, November 26, 2026 (Jason's ruling 8 on the Math 9 guide audit):
-     the draw is rejection-sampled until every side length at the given x is
-     positive. Unconstrained, about half the draws dealt a negative or zero
-     side or perimeter (dealt keys of -32, -25, -9, -1 and 0 cm). */
-  var a1, b1, a2, b2, a3, b3, v;
+// PG. L2, 8.6/8.11, CR 2: simplify a polynomial perimeter; the
+// simplified expression is the graded product. Rewritten
+// December 16, 2026 (French mirror of the English rewrite under
+// Jason's G1 ruling): the evaluation step is removed, and the
+// entry is retagged from 8.5/8.6 to 8.6/8.11, matching the
+// English tagging for the addition the solution performs. The
+// draw is still rejection-sampled so every side length is
+// positive at x = 3 (the November 26, 2026 sanity constraint,
+// kept as a draw condition now that no value is given).
+E("u4-gap-perimeter-eval-cr", 4, ["8.6", "8.11"], 2, "gen", function () {
+  var a1, b1, a2, b2, a3, b3;
   for (var att = 0; att < 500; att++) {
     a1 = u4nz(-4, 4); b1 = ri(-5, 5); a2 = u4nz(-4, 4); b2 = ri(-5, 5); a3 = u4nz(-4, 4); b3 = ri(-5, 5);
-    v = ri(2, 5);
-    if (a1 * v + b1 > 0 && a2 * v + b2 > 0 && a3 * v + b3 > 0) break;
+    if (a1 * 3 + b1 > 0 && a2 * 3 + b2 > 0 && a3 * 3 + b3 > 0) break;
   }
   var sx = a1 + a2 + a3, sk = b1 + b2 + b3;
-  var ans = sx * v + sk;
   function side(a, b) { return u4expr([[a, "x"], [b, ""]]); }
-  var prompt = "Un triangle a des côtés de longueurs \\((" + side(a1, b1) + ")\\), \\((" + side(a2, b2) + ")\\) et \\((" + side(a3, b3) + ")\\), en centimètres. Trouve le périmètre du triangle, en centimètres, quand \\(x = " + v + "\\).";
-  var sol = "Additionne les trois côtés et simplifie d'abord, puis remplace : \\[ \\begin{aligned} P &= (" + side(a1, b1) + ") + (" + side(a2, b2) + ") + (" + side(a3, b3) + ") \\\\ &= " + side(sx, sk) + " \\\\ &= " + fmtD(ans) + "\\text{ à } x = " + v + " \\end{aligned} \\] La réponse est <b>" + fmtD(ans) + " cm</b>.";
-  return numq(prompt, ans, 0.01, sol, { mode: "gap-perimeter-eval", sx: sx, sk: sk, v: v });
-}, ["Un périmètre est une somme de tous les côtés, simplifiée avant d'y mettre la valeur.", "Additionne les coefficients de x des trois côtés comme première étape."]);
+  var prompt = "Un triangle a des côtés de longueurs \\((" + side(a1, b1) + ")\\), \\((" + side(a2, b2) + ")\\) et \\((" + side(a3, b3) + ")\\), en centimètres. Trouve une expression simplifiée pour le périmètre du triangle, en centimètres.";
+  var sol = "Additionne les trois côtés et combine les termes semblables : \\[ \\begin{aligned} P &= (" + side(a1, b1) + ") + (" + side(a2, b2) + ") + (" + side(a3, b3) + ") \\\\ &= " + side(sx, sk) + " \\end{aligned} \\] Le périmètre simplifié est <b>\\(" + side(sx, sk) + "\\)</b> cm.<br><br><b>Points de notation (2 points) :</b> 1 point pour additionner les coefficients de \\(x\\) des trois côtés. 1 point pour les termes constants et l'expression simplifiée finale.";
+  return textq(prompt, [side(sx, sk)], sol, { mode: "gap-perimeter-simplify", sx: sx, sk: sk });
+}, ["Un périmètre est une somme de tous les côtés, et la somme n'est terminée que lorsque les termes semblables sont combinés.", "Additionne les coefficients de x des trois côtés comme première étape."]);
 
-// PG. L2, 8.9/8.12, CR 3: divide a polynomial by a monomial, then evaluate the quotient.
+// PG. L2, 8.9/8.12, CR 2: divide a polynomial by a monomial; the
+// simplified quotient is the graded product. Rewritten
+// December 16, 2026 (French mirror of the English rewrite under
+// Jason's G1 ruling): the evaluation step is removed, and the
+// rewrite repairs the same key fault found in the English entry
+// (the stated quotient was the quotient of the matching cubic,
+// not of the dealt quadratic dividend). The dividend is now
+// built from the quotient, with no constant term.
 E("u4-gap-div-eval-cr", 4, ["8.9", "8.12"], 2, "gen", function () {
   var m = pick([2, 3, 4]);
-  var qa = u4nz(-5, 5), qb = u4nz(-6, 6), qc = ri(-5, 5);
-  var A = m * qa, B = m * qb, C = m * qc;
-  var v = ri(2, 4);
-  var ans = qa * v * v + qb * v + qc;
-  var prompt = "Divise \\((" + u4p(A, B, C) + ") \\div " + m + "x\\), puis évalue le quotient quand \\(x = " + v + "\\).";
-  var sol = "Divise chaque terme par le monôme d'abord, puis remplace : \\[ \\begin{aligned} (" + u4p(A, B, C) + ") \\div " + m + "x &= " + u4p(qa, qb, qc) + " \\\\ " + u4p(qa, qb, qc) + "\\text{ à } x = " + v + " &= " + fmtD(ans) + " \\end{aligned} \\] La réponse est <b>" + fmtD(ans) + "</b>.";
-  return numq(prompt, ans, 0.01, sol, { mode: "gap-div-eval", qa: qa, qb: qb, qc: qc, v: v });
-}, ["Chaque terme du polynôme est divisé séparément avant d'y mettre la valeur.", "Divise le terme en x carré par le monôme comme première étape."]);
+  var qa = u4nz(-5, 5), qb = u4nz(-6, 6);
+  var A = m * qa, B = m * qb;
+  var quot = u4expr([[qa, "x"], [qb, ""]]);
+  var prompt = "Divise \\((" + u4p(A, B, 0) + ") \\div " + m + "x\\). Donne le quotient sous forme simplifiée.";
+  var sol = "Divise chaque terme par le monôme : " + fmtD(A) + "x^{2} \\div " + m + "x = " + u4expr([[qa, "x"]]) + ", et " + fmtD(B) + "x \\div " + m + "x = " + fmtD(qb) + ". \\[ \\begin{aligned} (" + u4p(A, B, 0) + ") \\div " + m + "x &= " + quot + " \\end{aligned} \\] Le quotient simplifié est <b>\\(" + quot + "\\)</b>.<br><br><b>Points de notation (2 points) :</b> 1 point pour diviser le terme en \\(x^{2}\\) par le monôme. 1 point pour diviser le terme en \\(x\\) et écrire le quotient simplifié.";
+  return textq(prompt, [quot], sol, { mode: "gap-div-simplify", qa: qa, qb: qb });
+}, ["Chaque terme du polynôme est divisé par le monôme séparément.", "Divise le terme en x carré par le monôme comme première étape."]);
 
 
 /* Unit 5: Linear Equations and Inequalities */

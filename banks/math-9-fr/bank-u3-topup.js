@@ -15,7 +15,7 @@
 // CRMARKS: u3-evaluate-two-bases=3
 // CRMARKS: u3-test-the-claim=3
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
-// BIMODAL: u3-repeated-product-form=b
+// BIMODAL: u3-repeated-product-form=a
 // BIMODAL: u3-power-from-product=a
 // BIMODAL: u3-evaluate-power-neg=a
 // BIMODAL: u3-power-model-var=b
@@ -39,13 +39,30 @@
 // u3-laws-mixed-eval and u3-two-laws-context, both converted from
 // numeric response December 16, 2026 in the flaw sweep's French
 // mirror pass and not covered by the November 20 classification.
-// The split entries and the two entries authored December 16, 2026
-// in English (u3-zero-exponent-arises, u3-error-like-powers) are
-// not yet mirrored in this bank.
 // CRMARKS: u3-laws-mixed-eval=3
 // CRMARKS: u3-two-laws-context=2
 // BIMODAL: u3-laws-mixed-eval=a
 // BIMODAL: u3-two-laws-context=a
+// Bimodal completion follow-up, December 16, 2026 (G4, under
+// Jason's standing mirror rule): the split entries are now
+// implemented in this bank (u3-repeated-product-form and
+// u3-power-from-product deal only their strippable stems, and new
+// -choice entries carry the two choice-referencing stems), the
+// u3-repeated-product-form registration above moves from class b
+// to class a to match the English end state, and the two entries
+// authored December 16, 2026 in English (u3-zero-exponent-arises,
+// u3-error-like-powers) are mirrored below and registered from
+// birth.
+// CRMARKS: u3-zero-exponent-arises=3
+// CRMARKS: u3-error-like-powers=3
+// BIMODAL: u3-zero-exponent-arises=a
+// BIMODAL: u3-error-like-powers=b
+// French port, December 16, 2026 (G3, Jason's commission):
+// u3-combined-laws-evaluate, the one Unit 3 entry the English bank
+// carried and this bank lacked, is ported below beside the other
+// combined-laws entries and registered identically to the English.
+// CRMARKS: u3-combined-laws-evaluate=3
+// BIMODAL: u3-combined-laws-evaluate=a
 // Math 9 (French) Unit 3 top-up question bank
 // Cut verbatim from the standalone bank source
 // (math-9-review-fr/bank-src.js, lines 1991 to 2471).
@@ -69,6 +86,15 @@ function u3tFracInner(n, d) { return "\\frac{" + n + "}{" + d + "}"; }
 var u3tFracs = [[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5], [1, 6], [5, 6], [2, 7], [3, 7], [1, 8], [3, 8]];
 var u3tFracsSmall = [[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [2, 5], [1, 5], [3, 5]];
 
+// Division, 16 décembre 2026 (miroir français de la division
+// anglaise, décision sur les résidus de la classification du
+// 20 novembre 2026) : des trois énoncés de cette question, seul
+// l'énoncé « Comment écrit-on... » peut être dépouillé de ses
+// choix, donc cette question ne donne plus que cet énoncé et est
+// enregistrée bimodale de classe a (voir le manifeste en en-tête).
+// Les deux énoncés qui renvoient aux choix passent à
+// u3-repeated-product-form-choice, juste en dessous, qui n'a aucun
+// enregistrement bimodal.
 E("u3-repeated-product-form", 3, ["3.6"], 1, "gen", function () {
   var mode = "neg"; /* Nov 26, 2026 (Jason's ruling, Math 9 guide audit 1b): fraction base modes removed. The guide's Unit 3 work uses integral bases; rational bases are a Mathematics 1201 extension. */
   var factor, powerInner, altFactor, altFb;
@@ -102,17 +128,70 @@ E("u3-repeated-product-form", 3, ["3.6"], 1, "gen", function () {
   ];
   var ds = [], seen = {}; seen[correct] = 1;
   for (var i = 0; i < pool.length && ds.length < 3; i++) { if (!seen[pool[i].t]) { seen[pool[i].t] = 1; ds.push(pool[i]); } }
-  var stem = pick([
-    "Comment écrit-on \\(" + powerInner + "\\) comme multiplication répétée ?",
-    "Quelle multiplication répétée est égale à \\(" + powerInner + "\\)?",
-    "Exprime \\(" + powerInner + "\\) comme multiplication répétée. Quel choix le montre ?"
-  ]);
+  var stem = "Comment écrit-on \\(" + powerInner + "\\) comme multiplication répétée ?";
   return mcq(stem,
     { t: correct, fb: "Exact. Toute la base, signe compris, se répète autant de fois que l'exposant l'indique." }, ds,
     "La base est \\(" + factor + "\\) et l'exposant est \\(" + e + "\\), donc écris la base comme facteur \\(" + e + "\\) fois : \\[ \\begin{aligned} " + powerInner + " &= " + correct.replace("\\(", "").replace("\\)", "") + " \\end{aligned} \\] Donc la multiplication répétée est <b>" + correct + "</b>.",
     { mode: "topup-repeated-" + mode, e: e });
 }, ["L'exposant te dit combien de fois toute la base apparaît comme facteur.", "Écris la base exactement comme elle apparaît, parenthèses et signe compris, puis répète-la."]);
 
+// La moitié qui renvoie aux choix de la division du
+// 16 décembre 2026 de u3-repeated-product-form (décision sur les
+// résidus de la classification du 20 novembre 2026) : le même
+// générateur, qui ne donne que les deux énoncés qui renvoient aux
+// choix. Aucun enregistrement bimodal.
+E("u3-repeated-product-form-choice", 3, ["3.6"], 1, "gen", function () {
+  var mode = "neg"; /* Nov 26, 2026 (Jason's ruling, Math 9 guide audit 1b): fraction base modes removed. The guide's Unit 3 work uses integral bases; rational bases are a Mathematics 1201 extension. */
+  var factor, powerInner, altFactor, altFb;
+  var e = ri(2, 4);
+  if (mode === "neg") {
+    var b = ri(2, 9);
+    factor = "(-" + b + ")";
+    powerInner = "(-" + b + ")^{" + e + "}";
+    altFactor = "(" + b + ")";
+    altFb = "Cela enlève le signe négatif de chaque facteur. La base est négative.";
+  } else if (mode === "frac") {
+    var f = pick(u3tFracs);
+    factor = "(" + u3tFracInner(f[0], f[1]) + ")";
+    powerInner = "(" + u3tFracInner(f[0], f[1]) + ")^{" + e + "}";
+    altFactor = "(" + u3tFracInner(f[1], f[0]) + ")";
+    altFb = "Cela échange le numérateur et le dénominateur de la base.";
+  } else {
+    var f2 = pick(u3tFracsSmall);
+    e = ri(2, 3);
+    factor = "(-" + u3tFracInner(f2[0], f2[1]) + ")";
+    powerInner = "(-" + u3tFracInner(f2[0], f2[1]) + ")^{" + e + "}";
+    altFactor = "(" + u3tFracInner(f2[0], f2[1]) + ")";
+    altFb = "Cela enlève le signe négatif de chaque facteur. La base est négative.";
+  }
+  var correct = u3tMult(factor, e);
+  var pool = [
+    { t: u3tMult(factor, e + 1), fb: "Cela utilise un facteur de trop. Compte l'exposant." },
+    { t: u3tMult(factor, e - 1), fb: "Cela utilise un facteur de moins. Compte l'exposant." },
+    { t: u3tMult(altFactor, e), fb: altFb },
+    { t: "\\(" + factor + "\\times " + e + "\\)", fb: "Cela multiplie la base par l'exposant une seule fois. Une puissance répète la base comme facteur." }
+  ];
+  var ds = [], seen = {}; seen[correct] = 1;
+  for (var i = 0; i < pool.length && ds.length < 3; i++) { if (!seen[pool[i].t]) { seen[pool[i].t] = 1; ds.push(pool[i]); } }
+  var stem = pick([
+    "Quelle multiplication répétée est égale à \\(" + powerInner + "\\)?",
+    "Exprime \\(" + powerInner + "\\) comme multiplication répétée. Quel choix le montre ?"
+  ]);
+  return mcq(stem,
+    { t: correct, fb: "Exact. Toute la base, signe compris, se répète autant de fois que l'exposant l'indique." }, ds,
+    "La base est \\(" + factor + "\\) et l'exposant est \\(" + e + "\\), donc écris la base comme facteur \\(" + e + "\\) fois : \\[ \\begin{aligned} " + powerInner + " &= " + correct.replace("\\(", "").replace("\\)", "") + " \\end{aligned} \\] Donc la multiplication répétée est <b>" + correct + "</b>.",
+    { mode: "topup-repeated-choice-" + mode, e: e });
+}, ["L'exposant te dit combien de fois toute la base apparaît comme facteur.", "Écris la base exactement comme elle apparaît, parenthèses et signe compris, puis répète-la."]);
+
+// Division, 16 décembre 2026 (miroir français de la division
+// anglaise, décision sur les résidus de la classification du
+// 20 novembre 2026) : des trois énoncés de cette question, seul
+// l'énoncé « Comment écrit-on... » peut être dépouillé de ses
+// choix, donc cette question ne donne plus que cet énoncé et est
+// enregistrée bimodale de classe a (voir le manifeste en en-tête).
+// Les deux énoncés qui renvoient aux choix passent à
+// u3-power-from-product-choice, juste en dessous de sa question,
+// qui n'a aucun enregistrement bimodal.
 E("u3-power-from-product", 3, ["3.7"], 1, "gen", function () {
   var mode = "neg"; /* Nov 26, 2026 (Jason's ruling, Math 9 guide audit 1b): fraction base modes removed. The guide's Unit 3 work uses integral bases; rational bases are a Mathematics 1201 extension. */
   var factor, correctInner, ds;
@@ -149,16 +228,150 @@ E("u3-power-from-product", 3, ["3.7"], 1, "gen", function () {
   }
   var count = (mode === "neg") ? c : (mode === "frac" ? cc : cc2);
   var shown = u3tMult(factor, count);
+  var stem = "Comment écrit-on " + shown + " comme une seule puissance ?";
+  return mcq(stem,
+    { t: "\\(" + correctInner + "\\)", fb: "Exact. Le facteur répété est la base et le nombre de facteurs est l'exposant." }, ds,
+    "Il y a \\(" + count + "\\) facteurs, et chaque facteur est \\(" + factor + "\\), donc la puissance est \\(" + correctInner + "\\). \\[ \\begin{aligned} " + shown.replace("\\(", "").replace("\\)", "") + " &= " + correctInner + " \\end{aligned} \\] Donc la puissance unique est <b>\\(" + correctInner + "\\)</b>.",
+    { mode: "topup-from-product-" + mode, count: count });
+}, ["Compte d'abord les facteurs. Ce nombre devient l'exposant.", "Écris le facteur répété exactement comme base, signe compris, puis utilise ton nombre comme exposant."]);
+
+// La moitié qui renvoie aux choix de la division du
+// 16 décembre 2026 de u3-power-from-product (décision sur les
+// résidus de la classification du 20 novembre 2026) : le même
+// générateur, qui ne donne que les deux énoncés qui renvoient aux
+// choix. Aucun enregistrement bimodal.
+E("u3-power-from-product-choice", 3, ["3.7"], 1, "gen", function () {
+  var mode = "neg"; /* Nov 26, 2026 (Jason's ruling, Math 9 guide audit 1b): fraction base modes removed. The guide's Unit 3 work uses integral bases; rational bases are a Mathematics 1201 extension. */
+  var factor, correctInner, ds;
+  if (mode === "neg") {
+    var b = ri(2, 9), c = ri(2, 5);
+    while (b === c) { b = ri(2, 9); }
+    factor = "(-" + b + ")";
+    correctInner = "(-" + b + ")^{" + c + "}";
+    ds = [
+      { t: "\\((-" + c + ")^{" + b + "}\\)", fb: "Cela échange la valeur de la base et le nombre de facteurs." },
+      { t: "\\(" + b + "^{" + c + "}\\)", fb: "Cela enlève le signe négatif de la base." },
+      { t: "\\((-" + b + ")^{" + (c + 1) + "}\\)", fb: "Cela ajoute un à l'exposant. Compte les facteurs montrés." }
+    ];
+  } else if (mode === "frac") {
+    var f = pick(u3tFracs), c2 = ri(2, 4);
+    factor = "(" + u3tFracInner(f[0], f[1]) + ")";
+    correctInner = "(" + u3tFracInner(f[0], f[1]) + ")^{" + c2 + "}";
+    ds = [
+      { t: "\\((" + u3tFracInner(f[1], f[0]) + ")^{" + c2 + "}\\)", fb: "Cela échange le numérateur et le dénominateur de la base." },
+      { t: "\\((" + u3tFracInner(f[0], f[1]) + ")^{" + (c2 + 1) + "}\\)", fb: "Cela ajoute un à l'exposant. Compte les facteurs montrés." },
+      { t: "\\((" + u3tFracInner(f[0], f[1]) + ")^{" + (c2 - 1) + "}\\)", fb: "Cela soustrait un de l'exposant. Compte les facteurs montrés." }
+    ];
+    var cc = c2;
+  } else {
+    var f2 = pick(u3tFracsSmall), c3 = ri(2, 3);
+    factor = "(-" + u3tFracInner(f2[0], f2[1]) + ")";
+    correctInner = "(-" + u3tFracInner(f2[0], f2[1]) + ")^{" + c3 + "}";
+    ds = [
+      { t: "\\((" + u3tFracInner(f2[0], f2[1]) + ")^{" + c3 + "}\\)", fb: "Cela enlève le signe négatif de la base." },
+      { t: "\\((-" + u3tFracInner(f2[0], f2[1]) + ")^{" + (c3 + 1) + "}\\)", fb: "Cela ajoute un à l'exposant. Compte les facteurs montrés." },
+      { t: "\\((-" + u3tFracInner(f2[1], f2[0]) + ")^{" + c3 + "}\\)", fb: "Cela échange le numérateur et le dénominateur de la base." }
+    ];
+    var cc2 = c3;
+  }
+  var count = (mode === "neg") ? c : (mode === "frac" ? cc : cc2);
+  var shown = u3tMult(factor, count);
   var stem = pick([
-    "Comment écrit-on " + shown + " comme une seule puissance ?",
     "Quelle puissance unique est égale à " + shown + " ?",
     "Exprime " + shown + " comme une seule puissance. Quel choix le montre ?"
   ]);
   return mcq(stem,
     { t: "\\(" + correctInner + "\\)", fb: "Exact. Le facteur répété est la base et le nombre de facteurs est l'exposant." }, ds,
     "Il y a \\(" + count + "\\) facteurs, et chaque facteur est \\(" + factor + "\\), donc la puissance est \\(" + correctInner + "\\). \\[ \\begin{aligned} " + shown.replace("\\(", "").replace("\\)", "") + " &= " + correctInner + " \\end{aligned} \\] Donc la puissance unique est <b>\\(" + correctInner + "\\)</b>.",
-    { mode: "topup-from-product-" + mode, count: count });
+    { mode: "topup-from-product-choice-" + mode, count: count });
 }, ["Compte d'abord les facteurs. Ce nombre devient l'exposant.", "Écris le facteur répété exactement comme base, signe compris, puis utilise ton nombre comme exposant."]);
+
+// Porteuse de niveau 2 pour 3.9, 16 décembre 2026 (miroir
+// français de la question anglaise, esquisse et décision de
+// Jason) : u3-pattern-then-sum est descendue au niveau 1 le même
+// jour, laissant 3.9 sans porteuse de niveau 2. L'exposant zéro
+// n'est pas donné ici : il apparaît seulement à la dernière étape
+// du quotient, quand la somme des exposants du numérateur
+// rencontre l'exposant correspondant du dénominateur, donc la
+// question ne peut pas se terminer sans réaliser 3.9. Enregistrée
+// bimodale de classe a dès la naissance (manifeste en en-tête).
+// LEVELBASIS: u3-zero-exponent-arises=produire a^0 à l'étape finale du quotient et l'évaluer (3.9) ; les lois du produit et du quotient portent la démarche (3.11)
+E("u3-zero-exponent-arises", 3, ["3.9", "3.11"], 2, "gen", function () {
+  var tuples = [];
+  for (var a = 2; a <= 6; a++) for (var m = 2; m <= 9; m++) for (var n = 2; n <= 9; n++) {
+    var e2 = m * n - (m + n);
+    if (e2 < 2) continue;
+    if (Math.pow(a, m + n) >= 100000) continue;
+    if (Math.pow(a, e2) >= 100000) continue;
+    tuples.push([a, m, n, e2]);
+  }
+  var t = pick(tuples), a = t[0], m = t[1], n = t[2], e2 = t[3];
+  return mcq("Que vaut \\(\\frac{" + a + "^{" + m + "}\\times " + a + "^{" + n + "}}{" + a + "^{" + (m + n) + "}}\\) ?",
+    { t: fmtD(1), fb: "Exact. Les exposants se soustraient jusqu'à zéro, et une base non nulle élevée à la puissance zéro donne 1." },
+    [
+      { t: fmtD(0), fb: "Un exposant de zéro ne rend pas la valeur nulle. Une base non nulle élevée à la puissance zéro donne 1." },
+      { t: fmtD(a), fb: "C'est la valeur de la base à la puissance un. Les exposants se soustraient jusqu'à zéro, pas jusqu'à un." },
+      { t: fmtD(Math.pow(a, e2)), fb: "Cela multiplie les exposants à l'étape du produit. Multiplier des puissances de même base additionne les exposants." }
+    ],
+    "(a) Écris l'expression comme une seule puissance. La loi du produit additionne les exposants au numérateur, et la loi du quotient soustrait l'exposant du dénominateur : \\[ \\begin{aligned} \\frac{" + a + "^{" + m + "}\\times " + a + "^{" + n + "}}{" + a + "^{" + (m + n) + "}} &= \\frac{" + a + "^{" + (m + n) + "}}{" + a + "^{" + (m + n) + "}} \\\\ &= " + a + "^{(" + (m + n) + ")-(" + (m + n) + ")} \\\\ &= " + a + "^{0} \\end{aligned} \\] (b) Évalue la puissance zéro : \\(" + a + "^{0} = 1\\), parce que toute base non nulle élevée à la puissance zéro donne un. Donc la valeur est <b>1</b>.",
+    { mode: "topup-zero-arises", a: a, m: m, n: n });
+}, ["Additionne d'abord les exposants au numérateur, puis soustrais l'exposant du dénominateur.", "Surveille ce que la soustraction laisse derrière : l'exposant lui-même est le point de cette question."]);
+
+// Analyse d'erreur, 16 décembre 2026 (miroir français de la
+// question anglaise, commande et famille d'erreurs de Jason) :
+// une deuxième porteuse authentique de 3.15, construite parce que
+// l'élève doit identifier l'erreur, ce qui rend un cadre d'erreur
+// légitime selon le principe de Jason du 26 novembre 2026. La
+// famille d'erreurs est celle de Jason : réduire une somme ou une
+// différence de puissances semblables avec une loi faite pour les
+// produits ou les quotients. Aucune erreur de distribution n'est
+// utilisée : distribuer un monôme sur un polynôme est le résultat
+// MA9.8.8, qui n'est pas enseigné à l'unité 3. Enregistrée
+// bimodale de classe b dès la naissance (manifeste en en-tête).
+// LEVELBASIS: u3-error-like-powers=identifier pourquoi réduire une somme ou une différence de puissances semblables avec une loi du produit ou du quotient est faux, puis évaluer chaque puissance séparément (3.15)
+E("u3-error-like-powers", 3, ["3.15"], 2, "gen", function () {
+  var tuples = [];
+  for (var a = 2; a <= 5; a++) {
+    for (var m = 3; m <= 5; m++) for (var n = 1; n < m; n++) tuples.push({ mode: "diff", a: a, m: m, n: n });
+    for (var m2 = 2; m2 <= 5; m2++) for (var n2 = 1; n2 < m2; n2++) tuples.push({ mode: "sum", a: a, m: m2, n: n2 });
+  }
+  var t = pick(tuples), a = t.a, m = t.m, n = t.n;
+  var va = Math.pow(a, m), vb = Math.pow(a, n);
+  var expr, collapsed, shownVal, correctVal, keyT, keyFb, oppT, oppFb, solErr, solSteps;
+  if (t.mode === "diff") {
+    expr = a + "^{" + m + "}-" + a + "^{" + n + "}";
+    collapsed = a + "^{" + (m - n) + "}";
+    shownVal = Math.pow(a, m - n);
+    correctVal = va - vb;
+    keyT = "L'élève a combiné les puissances en soustrayant les exposants.";
+    keyFb = "Exact. Soustraire les exposants est la loi du quotient, et la loi du quotient s'applique à un quotient de puissances. Ici, c'est une différence de puissances, donc aucune loi des exposants ne la combine.";
+    oppT = "L'élève aurait dû additionner les exposants à la place.";
+    oppFb = "Additionner les exposants est la loi du produit, qui s'applique à un produit de puissances. Une différence de puissances ne peut pas se combiner en une seule puissance du tout ; chaque puissance s'évalue séparément.";
+    solErr = "l'élève a soustrait les exposants pour combiner les puissances. Soustraire les exposants est la loi du quotient, et les lois des exposants s'appliquent aux produits et aux quotients de puissances, pas à une différence de puissances. Une différence de puissances ne peut pas s'écrire comme une seule puissance.";
+    solSteps = expr + " &= " + fmtD(va) + "-" + fmtD(vb) + " \\\\ &= " + fmtD(correctVal);
+  } else {
+    expr = a + "^{" + m + "}+" + a + "^{" + n + "}";
+    collapsed = a + "^{" + (m + n) + "}";
+    shownVal = Math.pow(a, m + n);
+    correctVal = va + vb;
+    keyT = "L'élève a combiné les puissances en additionnant les exposants.";
+    keyFb = "Exact. Additionner les exposants est la loi du produit, et la loi du produit s'applique à un produit de puissances. Ici, c'est une somme de puissances, donc aucune loi des exposants ne la combine.";
+    oppT = "L'élève aurait dû soustraire les exposants à la place.";
+    oppFb = "Soustraire les exposants est la loi du quotient, qui s'applique à un quotient de puissances. Une somme de puissances ne peut pas se combiner en une seule puissance du tout ; chaque puissance s'évalue séparément.";
+    solErr = "l'élève a additionné les exposants pour combiner les puissances. Additionner les exposants est la loi du produit, et les lois des exposants s'appliquent aux produits et aux quotients de puissances, pas à une somme de puissances. Une somme de puissances ne peut pas s'écrire comme une seule puissance.";
+    solSteps = expr + " &= " + fmtD(va) + "+" + fmtD(vb) + " \\\\ &= " + fmtD(correctVal);
+  }
+  var prompt = "Un élève simplifie \\(" + expr + "\\).<br>Travail de l'élève : \\(" + expr + " = " + collapsed + " = " + fmtD(shownVal) + "\\)<br>Quelle erreur l'élève a-t-il faite ? Indique l'erreur et donne la simplification correcte.";
+  return mcq(prompt,
+    { t: keyT, fb: keyFb },
+    [
+      { t: "L'élève a mal évalué l'une des puissances.", fb: "Chaque valeur dans le travail montré est exacte : \\(" + collapsed + "\\) vaut bien " + fmtD(shownVal) + ". L'erreur est l'étape qui a produit cette puissance, pas une évaluation." },
+      { t: oppT, fb: oppFb },
+      { t: "Il n'y a aucune erreur ; la simplification est correcte.", fb: "Il y a une erreur. Évaluer chaque puissance séparément donne \\(" + expr + " = " + fmtD(correctVal) + "\\), pas " + fmtD(shownVal) + "." }
+    ],
+    "(a) L'erreur : " + solErr + " (b) La simplification correcte : évalue chaque puissance séparément, puis " + (t.mode === "diff" ? "soustrais" : "additionne") + " : \\[ \\begin{aligned} " + solSteps + " \\end{aligned} \\] Donc la valeur correcte est <b>" + fmtD(correctVal) + "</b>.",
+    { mode: "topup-error-like-" + t.mode, a: a, m: m, n: n });
+}, ["Regarde l'opération entre les deux puissances. Les lois des exposants travaillent sur les produits et les quotients de puissances.", "Évalue d'abord chaque puissance séparément, puis combine les deux valeurs."]);
 
 E("u3-evaluate-power-neg", 3, ["3.10"], 1, "gen", function () {
   var mode = pick(["neg", "neg", "one", "negone"]); /* Nov 26, 2026 (Jason's ruling, Math 9 guide audit 1b): fraction base modes removed. The guide's Unit 3 work uses integral bases; rational bases are a Mathematics 1201 extension. */
@@ -597,6 +810,246 @@ E("u3-laws-mixed-eval", 3, ["3.12"], 2, "gen", function () {
     "Commence par la puissance d'une puissance sur la base produit, puis utilise la loi du quotient : \\[ \\begin{aligned} " + expr3 + " &= \\frac{(" + t.a + "\\times " + t.b + ")^{4}}{(" + t.a + "\\times " + t.b + ")^{" + t.p + "}} \\\\ &= (" + t.a + "\\times " + t.b + ")^{" + (4 - t.p) + "} \\end{aligned} \\] Donc l'expression équivalente est <b>\\(" + keyT3 + "\\)</b>. Pour vérifier, \\(" + keyT3 + " = " + fmtD(t.val) + "\\).",
     { mode: "topup-mixed-powpow",shape:"topup-mixed-powpow", a: t.a, b: t.b, p: t.p });
 }, ["Divise l'expression en étapes : une loi à la fois, en commençant à l'intérieur des parenthèses.", "Applique d'abord la loi de la puissance d'un produit ou de la puissance d'un quotient, puis combine ce qui reste."]);
+
+// French port, December 16, 2026 (G3, Jason's commission): the
+// u3-combined-laws-evaluate entry the English bank has carried since
+// the combined-laws build of December 8, 2026 (two compound groups are
+// each simplified with the exponent laws, then combined by addition
+// or subtraction), ported here under the standing mirror rule. The
+// generator block was extracted programmatically from the English
+// bank and only the prose was translated (stems, option feedback,
+// worked solutions, hints), so the tuple spaces, the three modes
+// (prodQuot, zeroTerm, negOne), the distractor rules and the
+// signature exclusion behave identically. The negOne mode keeps its
+// evaluate form, per the standing policy exception: powers of -1
+// collapse to a sign and cannot carry four honest expression
+// options.
+// LEVELBASIS: u3-combined-laws-evaluate=simplify two compound groups by chaining the exponent laws, then combine the simplified groups with the given sign (3.12, 3.13, 3.14); the base -1 mode still evaluates, since powers of -1 collapse to a sign
+/* December 16, 2026 (Jason's ruling, same pass as the u3-laws-mixed-eval
+   conversion): the prodQuot and zeroTerm modes now ask which expression
+   is equivalent, with the key the two groups simplified by the laws and
+   combined with the given sign, not a number; an "Evaluate" stem let
+   students bypass the laws by evaluating each group directly. The
+   negOne mode stays in evaluate form: powers of -1 collapse to a sign,
+   so an expression there takes only the values -2, 0 and 2 and cannot
+   carry four non-colliding expression options honestly. Distractor
+   exclusion is by symbolic signature (prime-exponent maps per group),
+   so an error form that coincides with the simplified form on a deal
+   is dropped for that deal. */
+E("u3-combined-laws-evaluate", 3, ["3.12", "3.13", "3.14"], 2, "gen", function () {
+  var mode = pick(["prodQuot", "zeroTerm", "negOne"]);
+  if (mode === "prodQuot") {
+    var list1 = [];
+    for (var a = 2; a <= 5; a++) for (var b = 2; b <= 5; b++) {
+      if (a === b) continue;
+      for (var m = 1; m <= 3; m++) for (var n = 1; n <= 3; n++) for (var p = 2; p <= 3; p++) {
+        var g1 = Math.pow(Math.pow(a, m) * Math.pow(b, n), p);
+        if (g1 <= 390000) list1.push({ kind: "prod", a: a, b: b, m: m, n: n, p: p, v: g1 });
+      }
+    }
+    var list2 = [];
+    for (var c = 2; c <= 7; c++) for (var r = 2; r <= 6; r++) for (var s = 1; s < r; s++) for (var q = 2; q <= 3; q++) {
+      var g2 = Math.pow(c, (r - s) * q);
+      if (g2 <= 390000) list2.push({ kind: "quot", c: c, r: r, s: s, q: q, v: g2 });
+    }
+    function pf(num, e) {
+      var map = {}, x = num;
+      for (var pr = 2; pr * pr <= x; pr++) {
+        if (x % pr === 0) { var cnt = 0; while (x % pr === 0) { x /= pr; cnt++; } map[pr] = (map[pr] || 0) + cnt * e; }
+      }
+      if (x > 1) map[x] = (map[x] || 0) + e;
+      return map;
+    }
+    function mergeMap(m1, m2) { var o = {}; for (var k in m1) o[k] = m1[k]; for (var k2 in m2) o[k2] = (o[k2] || 0) + m2[k2]; return o; }
+    function sigOf(map) { return Object.keys(map).sort(function (u, v) { return u - v; }).map(function (k) { return k + "^" + map[k]; }).join("*"); }
+    function origG(t) {
+      return t.kind === "prod"
+        ? "(" + t.a + "^{" + t.m + "}\\times " + t.b + "^{" + t.n + "})^{" + t.p + "}"
+        : "(" + t.c + "^{" + t.r + "}\\div " + t.c + "^{" + t.s + "})^{" + t.q + "}";
+    }
+    function stageG(t) {
+      return t.kind === "prod"
+        ? "(" + t.a + "^{" + (t.m * t.p) + "}\\times " + t.b + "^{" + (t.n * t.p) + "})"
+        : "(" + t.c + "^{" + (t.r - t.s) + "})^{" + t.q + "}";
+    }
+    function simpG(t) {
+      return t.kind === "prod"
+        ? "(" + t.a + "^{" + (t.m * t.p) + "}\\times " + t.b + "^{" + (t.n * t.p) + "})"
+        : t.c + "^{" + ((t.r - t.s) * t.q) + "}";
+    }
+    function keyMapG(t) {
+      return t.kind === "prod" ? mergeMap(pf(t.a, t.m * t.p), pf(t.b, t.n * t.p)) : pf(t.c, (t.r - t.s) * t.q);
+    }
+    function errG(t, rule) {
+      if (t.kind === "prod") {
+        if (rule === "powAdd") return { text: "(" + t.a + "^{" + (t.m + t.p) + "}\\times " + t.b + "^{" + (t.n + t.p) + "})", map: mergeMap(pf(t.a, t.m + t.p), pf(t.b, t.n + t.p)) };
+        if (rule === "outerOne") return { text: "(" + t.a + "^{" + (t.m * t.p) + "}\\times " + t.b + "^{" + t.n + "})", map: mergeMap(pf(t.a, t.m * t.p), pf(t.b, t.n)) };
+        if (rule === "outerDrop") return { text: "(" + t.a + "^{" + t.m + "}\\times " + t.b + "^{" + t.n + "})", map: mergeMap(pf(t.a, t.m), pf(t.b, t.n)) };
+        return { text: "(" + t.a + "\\times " + t.b + ")^{" + (t.m * t.n * t.p) + "}", map: pf(t.a * t.b, t.m * t.n * t.p) };
+      }
+      if (rule === "powAdd") return { text: t.c + "^{" + ((t.r - t.s) + t.q) + "}", map: pf(t.c, (t.r - t.s) + t.q) };
+      if (rule === "outerOne") { if (t.r % t.s !== 0) return null; return { text: t.c + "^{" + ((t.r / t.s) * t.q) + "}", map: pf(t.c, (t.r / t.s) * t.q) }; }
+      if (rule === "outerDrop") return { text: t.c + "^{" + (t.r - t.s) + "}", map: pf(t.c, t.r - t.s) };
+      return { text: t.c + "^{" + (t.r * t.s * t.q) + "}", map: pf(t.c, t.r * t.s * t.q) };
+    }
+    var t1, t2, isSum, valA, tries = 0;
+    do {
+      t1 = pick(list1); t2 = pick(list2); isSum = pick([true, false]);
+      valA = isSum ? t1.v + t2.v : Math.abs(t1.v - t2.v);
+      tries++;
+    } while (valA > 400000 && tries < 30);
+    if (valA > 400000) { isSum = false; valA = Math.abs(t1.v - t2.v); }
+    var F = t1, S = t2;
+    if (!isSum && t2.v > t1.v) { F = t2; S = t1; }
+    var opA = isSum ? "+" : "-";
+    var exprA = origG(F) + opA + origG(S);
+    var keyExprA = simpG(F) + opA + simpG(S);
+    var keySigA = sigOf(keyMapG(F)) + "|" + opA + "|" + sigOf(keyMapG(S));
+    var stepsA = exprA + " &= " + stageG(F) + opA + stageG(S) + " \\\\ &= " + keyExprA;
+    /* Expression distractors (December 16, 2026, replacing the December
+       8, 2026 value distractors): each one applies a named error rule
+       to one group (or to the combining step) and leaves the rest of
+       the work correct. A candidate is dropped for the deal when its
+       symbolic signature matches the key's or another taken option. */
+    var candsA = [];
+    function pushExprA(g1, g2, op, fb) {
+      candsA.push({ t: g1.text + op + g2.text, sig: sigOf(g1.map) + "|" + op + "|" + sigOf(g2.map), fb: fb });
+    }
+    function grpForm(t, form) { return form === "key" ? { text: simpG(t), map: keyMapG(t) } : errG(t, form); }
+    var kF = grpForm(F, "key"), kS = grpForm(S, "key");
+    var eTmp;
+    eTmp = grpForm(F, "powAdd"); if (eTmp) pushExprA(eTmp, kS, opA, "Cela additionne les exposants pour une puissance d'une puissance dans le premier groupe. Une puissance d'une puissance multiplie les exposants.");
+    eTmp = grpForm(S, "powAdd"); if (eTmp) pushExprA(kF, eTmp, opA, "Cela additionne les exposants pour une puissance d'une puissance dans le deuxième groupe. Une puissance d'une puissance multiplie les exposants.");
+    eTmp = grpForm(F, "outerOne"); if (eTmp) pushExprA(eTmp, kS, opA, F.kind === "prod" ? "Cela applique la puissance extérieure au premier facteur seulement du premier groupe. La puissance extérieure s'applique à chaque facteur à l'intérieur des parenthèses." : "Cela divise les exposants dans le premier groupe. Diviser des puissances soustrait les exposants.");
+    eTmp = grpForm(S, "outerOne"); if (eTmp) pushExprA(kF, eTmp, opA, S.kind === "prod" ? "Cela applique la puissance extérieure au premier facteur seulement du deuxième groupe. La puissance extérieure s'applique à chaque facteur à l'intérieur des parenthèses." : "Cela divise les exposants dans le deuxième groupe. Diviser des puissances soustrait les exposants.");
+    var prodT = F.kind === "prod" ? F : S, prodIsF = prodT === F;
+    eTmp = grpForm(prodT, "innerMult"); if (eTmp) pushExprA(prodIsF ? eTmp : kF, prodIsF ? kS : eTmp, opA, "Cela fusionne les deux facteurs du groupe produit en une seule base et multiplie les exposants. Garde les deux bases séparées et applique la puissance extérieure à chaque exposant.");
+    var quotT = F.kind === "quot" ? F : S, quotIsF = quotT === F;
+    eTmp = grpForm(quotT, "innerMult"); if (eTmp) pushExprA(quotIsF ? eTmp : kF, quotIsF ? kS : eTmp, opA, "Cela multiplie les exposants dans le groupe quotient. Diviser des puissances soustrait les exposants.");
+    eTmp = grpForm(F, "outerDrop"); if (eTmp) pushExprA(eTmp, kS, opA, "Cela laisse tomber la puissance extérieure du premier groupe, donc ce groupe n'est pas simplifié.");
+    eTmp = grpForm(S, "outerDrop"); if (eTmp) pushExprA(kF, eTmp, opA, "Cela laisse tomber la puissance extérieure du deuxième groupe, donc ce groupe n'est pas simplifié.");
+    pushExprA(kF, kS, isSum ? "-" : "+", isSum ? "Cela soustrait les deux groupes. L'expression les additionne." : "Cela additionne les deux groupes. L'expression soustrait le deuxième groupe du premier.");
+    var paF2 = grpForm(F, "powAdd"), paS2 = grpForm(S, "powAdd");
+    if (paF2 && paS2) pushExprA(paF2, paS2, opA, "Cela additionne les exposants pour une puissance d'une puissance dans les deux groupes. Une puissance d'une puissance multiplie les exposants.");
+    var dsA = [], usedSigA = {}, usedTxtA = {};
+    usedSigA[keySigA] = 1; usedTxtA["\\(" + keyExprA + "\\)"] = 1;
+    for (var ci = 0; ci < candsA.length && dsA.length < 3; ci++) {
+      var cd = candsA[ci], ct = "\\(" + cd.t + "\\)";
+      if (usedSigA[cd.sig] || usedTxtA[ct]) continue;
+      usedSigA[cd.sig] = 1; usedTxtA[ct] = 1;
+      dsA.push({ t: ct, fb: cd.fb });
+    }
+    return mcq("Quelle expression est équivalente à \\(" + exprA + "\\) ?",
+      { t: "\\(" + keyExprA + "\\)", fb: "Exact. Chaque groupe se simplifie avec les lois des exposants, et les groupes simplifiés se combinent avec le signe indiqué." }, dsA,
+      "Simplifie chaque groupe entre parenthèses avec les lois des exposants : \\[ \\begin{aligned} " + stepsA + " \\end{aligned} \\] Donc l'expression équivalente est <b>\\(" + keyExprA + "\\)</b>.",
+      { mode: "combined-prod-quot", first: F.kind, second: S.kind, sum: isSum });
+  }
+  if (mode === "zeroTerm") {
+    var tuples = [];
+    for (var a2 = 2; a2 <= 6; a2++) for (var p2 = 2; p2 <= 3; p2++) {
+      for (var r2 = 2; r2 <= 6; r2++) for (var s2 = 1; s2 < r2; s2++) {
+        var vq = Math.pow(a2, (r2 - s2) * p2);
+        if (vq >= 4 && vq <= 20000) tuples.push({ kind: "quot", a: a2, x: r2, y: s2, e: r2 - s2, p: p2, v: vq });
+      }
+      for (var m2 = 1; m2 <= 3; m2++) for (var n2 = 1; n2 <= 3; n2++) {
+        var vp = Math.pow(a2, (m2 + n2) * p2);
+        if (vp >= 4 && vp <= 20000) tuples.push({ kind: "prod", a: a2, x: m2, y: n2, e: m2 + n2, p: p2, v: vp });
+      }
+    }
+    var g = pick(tuples);
+    var g1orig = g.kind === "quot"
+      ? "(" + g.a + "^{" + g.x + "}\\div " + g.a + "^{" + g.y + "})^{" + g.p + "}"
+      : "(" + g.a + "^{" + g.x + "}\\times " + g.a + "^{" + g.y + "})^{" + g.p + "}";
+    var g1simp = "(" + g.a + "^{" + g.e + "})^{" + g.p + "}";
+    var d = ri(2, 9), zkind = pick(["prod", "quot"]), zu, zv, g2orig;
+    if (zkind === "prod") {
+      zu = ri(1, 4); zv = ri(1, 4);
+      g2orig = "(" + d + "^{" + zu + "}\\times " + d + "^{" + zv + "})^{0}";
+    } else {
+      zu = ri(2, 5); zv = ri(1, zu - 1);
+      g2orig = "(" + d + "^{" + zu + "}\\div " + d + "^{" + zv + "})^{0}";
+    }
+    var isSumB = pick([true, false]);
+    var opB = isSumB ? "+" : "-";
+    var exprB = g1orig + opB + g2orig;
+    var g1fin = g.a + "^{" + (g.e * g.p) + "}";
+    var keyExprB = g1fin + opB + d + "^{0}";
+    var stepsB = exprB + " &= " + g1simp + opB + g2orig + " \\\\ &= " + keyExprB;
+    /* Expression distractors (December 16, 2026, replacing the December
+       8, 2026 value distractors): the zero group read as 0, the zero
+       group read as its inside value, and the main group's laws
+       misapplied. Signatures are per group (the first group's exponent,
+       the combining sign, the second group's form), and a candidate
+       matching the key's signature is dropped for the deal. */
+    var zIn = zkind === "prod" ? (zu + zv) : (zu - zv);
+    var keySigB = (g.e * g.p) + "|" + opB + "|POW0";
+    var candsB = [
+      { t: g1fin + opB + "0", sig: (g.e * g.p) + "|" + opB + "|ZERO", fb: "Cela traite le groupe avec la puissance 0 comme s'il donnait 0. Une base non nulle à la puissance 0 égale 1, donc ce groupe se simplifie en \\(" + d + "^{0}\\)." },
+      { t: g1fin + opB + d + "^{" + zIn + "}", sig: (g.e * g.p) + "|" + opB + "|POW" + zIn, fb: "Cela laisse tomber la puissance 0 et garde la valeur à l'intérieur du deuxième groupe. Tout le deuxième groupe est élevé à la puissance 0, donc il se simplifie en \\(" + d + "^{0}\\)." },
+      { t: g.a + "^{" + (g.e + g.p) + "}" + opB + d + "^{0}", sig: (g.e + g.p) + "|" + opB + "|POW0", fb: "Cela additionne les exposants pour une puissance d'une puissance dans le premier groupe. Une puissance d'une puissance multiplie les exposants." },
+      { t: g.a + "^{" + (g.e) + "}" + opB + d + "^{0}", sig: g.e + "|" + opB + "|POW0", fb: "Cela laisse tomber la puissance extérieure du premier groupe, donc ce groupe n'est pas simplifié." },
+      { t: g1fin + (isSumB ? "-" : "+") + d + "^{0}", sig: (g.e * g.p) + "|" + (isSumB ? "-" : "+") + "|POW0", fb: isSumB ? "Cela soustrait le deuxième groupe. L'expression additionne les deux groupes." : "Cela additionne le deuxième groupe. L'expression le soustrait." }
+    ];
+    if (g.kind === "quot") candsB.splice(3, 0, { t: g.a + "^{" + (g.x * g.y * g.p) + "}" + opB + d + "^{0}", sig: (g.x * g.y * g.p) + "|" + opB + "|POW0", fb: "Cela multiplie les exposants en divisant des puissances dans le premier groupe. Diviser des puissances soustrait les exposants." });
+    else if (g.x > g.y) candsB.splice(3, 0, { t: g.a + "^{" + ((g.x - g.y) * g.p) + "}" + opB + d + "^{0}", sig: ((g.x - g.y) * g.p) + "|" + opB + "|POW0", fb: "Cela soustrait les exposants en multipliant des puissances dans le premier groupe. Multiplier des puissances additionne les exposants." });
+    var dsB = [], usedSigB = {}, usedTxtB = {};
+    usedSigB[keySigB] = 1; usedTxtB["\\(" + keyExprB + "\\)"] = 1;
+    for (var cj = 0; cj < candsB.length && dsB.length < 3; cj++) {
+      var cdb = candsB[cj], ctb = "\\(" + cdb.t + "\\)";
+      if (usedSigB[cdb.sig] || usedTxtB[ctb]) continue;
+      usedSigB[cdb.sig] = 1; usedTxtB[ctb] = 1;
+      dsB.push({ t: ctb, fb: cdb.fb });
+    }
+    return mcq("Quelle expression est équivalente à \\(" + exprB + "\\) ?",
+      { t: "\\(" + keyExprB + "\\)", fb: "Exact. Le premier groupe se simplifie avec les lois des exposants, et le deuxième groupe est une valeur non nulle à la puissance 0, écrite \\(" + d + "^{0}\\)." }, dsB,
+      "Simplifie le premier groupe avec les lois des exposants. Le deuxième groupe est une valeur non nulle élevée à la puissance 0, donc il se simplifie en \\(" + d + "^{0}\\): \\[ \\begin{aligned} " + stepsB + " \\end{aligned} \\] Donc l'expression équivalente est <b>\\(" + keyExprB + "\\)</b>.",
+      { mode: "combined-zero-term", first: g.kind, zero: zkind, sum: isSumB, a: g.a, e: g.e, p: g.p });
+  }
+  var mC = ri(2, 5), nC = ri(2, 4);
+  var e1 = mC * nC, v1 = (e1 % 2 === 0) ? 1 : -1;
+  var kind2 = pick(["quot", "prod"]), rC, sC, pC = ri(2, 3), e2, g2mid;
+  if (kind2 === "quot") {
+    rC = ri(2, 5); sC = ri(1, rC - 1);
+    e2 = (rC - sC) * pC;
+    g2mid = "[(-1)^{" + (rC - sC) + "}]^{" + pC + "}";
+  } else {
+    rC = ri(1, 4); sC = ri(1, 4);
+    e2 = (rC + sC) * pC;
+    g2mid = "[(-1)^{" + (rC + sC) + "}]^{" + pC + "}";
+  }
+  var v2 = (Math.abs(e2) % 2 === 0) ? 1 : -1;
+  var isSumC = pick([true, false]);
+  var opC = isSumC ? "+" : "-";
+  var valC = isSumC ? v1 + v2 : v1 - v2;
+  var g1origC = "[(-1)^{" + mC + "}]^{" + nC + "}";
+  var g2origC = kind2 === "quot"
+    ? "[(-1)^{" + rC + "}\\div (-1)^{" + sC + "}]^{" + pC + "}"
+    : "[(-1)^{" + rC + "}\\times (-1)^{" + sC + "}]^{" + pC + "}";
+  var exprC = g1origC + opC + g2origC;
+  var v2str = v2 < 0 ? "(" + v2 + ")" : String(v2);
+  var stepsC = exprC + " &= (-1)^{" + e1 + "}" + opC + g2mid + " \\\\ &= (-1)^{" + e1 + "}" + opC + "(-1)^{" + e2 + "} \\\\ &= " + v1 + opC + v2str + " \\\\ &= " + fmt(valC);
+  /* Bimodal twin distractors (December 8, 2026): sign slips on either
+     group or both, and the inside exponents multiplied where the law
+     combines them first. Any value of -2, -1, 0, 1 or 2 left over is
+     itself a sign-error outcome in this mode, so the remaining values
+     fill any gaps. */
+  function combC(x, y) { return isSumC ? x + y : x - y; }
+  var e2b = rC * sC * pC, v2b = (e2b % 2 === 0) ? 1 : -1;
+  var e1b = mC + nC, v1b = (e1b % 2 === 0) ? 1 : -1;
+  var candsC = [
+    { v: combC(-v1, v2), fb: "Cela donne le mauvais signe pour le premier groupe. Vérifie si son exposant final est impair ou pair." },
+    { v: combC(v1, -v2), fb: "Cela donne le mauvais signe pour le deuxième groupe. Vérifie si son exposant final est impair ou pair." },
+    { v: combC(-v1, -v2), fb: "Cela donne le mauvais signe pour les deux groupes. Une puissance de -1 vaut -1 seulement quand l'exposant final est impair." },
+    { v: combC(v1, v2b), fb: kind2 === "quot" ? "Cela multiplie les exposants intérieurs dans le deuxième groupe au lieu de les soustraire d'abord. Combine les exposants intérieurs avec la loi du quotient, puis applique la puissance extérieure." : "Cela multiplie les exposants intérieurs dans le deuxième groupe au lieu de les additionner d'abord. Combine les exposants intérieurs avec la loi du produit, puis applique la puissance extérieure." },
+    { v: combC(v1b, v2), fb: "Cela additionne les exposants pour une puissance d'une puissance dans le premier groupe. Une puissance d'une puissance multiplie les exposants, et le signe suit la parité du résultat." }
+  ];
+  [2, 1, 0, -1, -2].forEach(function (fv) { candsC.push({ v: fv, fb: "C'est une erreur de signe avec une puissance de -1. Vérifie chaque exposant final : impair donne -1, pair donne 1." }); });
+  var dsC = u3Pick3(valC, candsC);
+  return mcq("Évalue \\(" + exprC + "\\). Simplifie d'abord chaque groupe entre parenthèses avec les lois des exposants, puis combine.",
+    { t: fmt(valC), fb: "Exact. Une puissance de -1 vaut 1 quand l'exposant final est pair et -1 quand il est impair." }, dsC,
+    "Une puissance de -1 vaut 1 quand l'exposant est pair et -1 quand l'exposant est impair. Ici, \\((-1)^{" + e1 + " a un exposant " + (e1 % 2 === 0 ? "pair" : "impair") + ", donc il égale " + v1 + ", and \\((-1)^{" + e2 + " a un exposant " + (Math.abs(e2) % 2 === 0 ? "pair" : "impair") + ", donc il égale " + v2 + ". Simplifie d'abord chaque groupe entre parenthèses avec les lois : \\[ \\begin{aligned} " + stepsC + " \\end{aligned} \\] Donc la valeur est <b>" + fmt(valC) + "</b>.",
+    { mode: "combined-neg-one", second: kind2, sum: isSumC, m: mC, n: nC, r: rC, s: sC, p: pC });
+}, ["Travaille sur un groupe entre parenthèses à la fois.", "Simplifie d'abord chaque groupe avec les lois des exposants, puis combine les deux groupes."]);
 
 /* Level retagged 3 to 2, Nov 26, 2026 (Jason's ruling on a dealt
    instance): the question never asks the student to identify or
