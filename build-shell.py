@@ -2405,6 +2405,8 @@ rep('function tCopyLink(teacher,statusEl){\n'
 
 rep('  sheetState={items:res.items,s:s,thin:res.thin};',
     '  sheetState={items:res.items,s:s,thin:res.thin};\n  countEvent("sheet_generate",[analyticsCourse(),"practice"]);if(s.wantKey)countEvent("sheet_generate",[analyticsCourse(),"key"]);', count=1)  # sheet_generate hook
+rep('  sheetState={items:res.items,s:s,thin:res.thin};',
+    '  sheetState={items:sheetDefaultSort(res.items),s:s,thin:res.thin};', count=1)  # fresh sheet default order (Dec 16, 2026): MC, then numeric, then constructed response, by first indicator inside a section; sheetDefaultSort lives in snippets/practice3.js.txt and runs only here, at fresh creation in startSheet
 rep('  var ex=withSeed(_sd,function(){return composeExam(s.units,s.inds,pkOn);});\n  if(!ex||(!ex.srItems.length&&!ex.crItems.length)){$("session").innerHTML=\'<div class="card"><p>\'+(s.units.length?L9("No questions match that selection yet.","Aucune question ne correspond encore à cette sélection."):L9("Choose at least one unit above, or use the Mid-course review or Final review button, then start again.","Choisis au moins une unité ci-dessus, ou utilise le bouton Révision de mi-parcours ou Révision finale, puis recommence."))+\'</p></div>\';return;}\n  var single=s.units.length===1;',
     '  var ex=withSeed(_sd,function(){return composeExam(s.units,s.inds,pkOn);});\n  if(!ex||(!ex.srItems.length&&!ex.crItems.length)){$("session").innerHTML=\'<div class="card"><p>\'+(s.units.length?L9("No questions match that selection yet.","Aucune question ne correspond encore à cette sélection."):L9("Choose at least one unit above, or use the Mid-course review or Final review button, then start again.","Choisis au moins une unité ci-dessus, ou utilise le bouton Révision de mi-parcours ou Révision finale, puis recommence."))+\'</p></div>\';return;}\n  countEvent("exam_compose",[analyticsCourse(),examPresetName(s.units)]);\n  countEvent("sheet_generate",[analyticsCourse(),"test"]);\n  var single=s.units.length===1;', count=1)  # exam hooks
 rep('  if(p.get("teacher")==="1"){TEACHER=true;var tn=$("teacherNote");if(tn)tn.hidden=false;}',
@@ -5430,7 +5432,7 @@ region('function tCopyLink(teacher,statusEl){', 'function tBuildTok(tok,avoid,sa
     '  });\n'
     '}\n')
 _sharecurrent_new = r'''function shareCurrentSet(){
-  var boxes=[["shareOut","shareStat","copyCodeBtn","rallyBtn"],["shareOutTop","shareStatTop","copyCodeBtnTop","rallyBtnTop"]];
+  var boxes=[["shareOut","shareStat","copyCodeBtn","rallyBtn","playBtn"],["shareOutTop","shareStatTop","copyCodeBtnTop","rallyBtnTop","playBtnTop"]];
   if(!$("shareOut")&&!$("shareOutTop"))return;
   function eachOut(htmlFor){
     boxes.forEach(function(b){var o=$(b[0]);if(o)o.innerHTML=htmlFor(b);});
@@ -5460,6 +5462,7 @@ _sharecurrent_new = r'''function shareCurrentSet(){
     var hasMc=tSetHasMc();
     eachOut(function(b){
       var h='<div class="sharecode"><span>'+L9("Set code","Code de l'ensemble")+'</span> <span style="font-size:1.5rem;font-weight:700;letter-spacing:.1em">'+shown+'</span></div><p>'+L9("Anyone can type this code on the Review Apps home page to open this exact set.","N'importe qui peut taper ce code sur la page d'accueil des Review Apps pour ouvrir exactement cet ensemble.")+'</p><p><button type="button" class="alt" id="'+b[2]+'">'+L9("Copy just the code","Copier seulement le code")+'</button></p>';
+      h+='<p><button type="button" class="alt" id="'+b[4]+'">'+L9("Copy the player link","Copier le lien du lecteur")+'</button> <span class="hint">'+L9("Opens this set in the one-question-at-a-time player, handy for a Brightspace page.","Ouvre cet ensemble dans le lecteur, une question à la fois, pratique pour une page Brightspace.")+'</span></p>';
       if(hasMc){
         h+='<p><button type="button" class="alt" id="'+b[3]+'">'+L9("Play this set in Review Rally","Jouer cet ensemble dans Review Rally")+'</button></p>'
           +tRallyNoteHtml("p");
@@ -5478,6 +5481,15 @@ _sharecurrent_new = r'''function shareCurrentSet(){
       var rb=$(b[3]);
       if(rb)rb.addEventListener("click",function(){
         window.open("host.html?set="+code,"_blank");
+      });
+      var pb=$(b[4]);
+      if(pb)pb.addEventListener("click",function(){
+        var playUrl=location.origin+location.pathname.replace(/[^/]*$/,"")+"play.html?set="+code;
+        tClipboardWrite(playUrl).then(function(){
+          eachStat(L9("Player link copied: it opens this set one question at a time.","Lien du lecteur copié : il ouvre cet ensemble une question à la fois."));
+        },function(){
+          eachStat(tManualCopyText()+playUrl);
+        });
       });
     });
     tClipboardWrite(text).then(function(){

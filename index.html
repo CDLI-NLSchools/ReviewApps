@@ -10313,6 +10313,48 @@ function rampSortItems(items,s){
   order.forEach(function(c){spreadOrder(c.qs).forEach(function(q){out.push(q);});});
   return out;
 }
+function sheetIndCmp(a,b){
+  /* Natural indicator code compare: segment by segment on ".",
+     numeric where both segments are numeric, so 6.9 sorts
+     before 6.16 and SC10.6.9 before SC10.6.16. */
+  var as=String(a).split("."),bs=String(b).split(".");
+  var n=Math.max(as.length,bs.length);
+  for(var i=0;i<n;i++){
+    if(i>=as.length)return -1;
+    if(i>=bs.length)return 1;
+    var x=as[i],y=bs[i];
+    if(x===y)continue;
+    if(/^\d+$/.test(x)&&/^\d+$/.test(y))return parseInt(x,10)-parseInt(y,10);
+    return x<y?-1:1;
+  }
+  return 0;
+}
+function sheetDefaultSort(items){
+  /* Default order for a freshly made practice sheet (Dec 16,
+     2026, Jason's request): multiple choice first, then numeric,
+     then constructed response; inside a section, by the entry's
+     first indicator in natural code order; items with no
+     indicator go last in their section; equal keys keep the
+     dealt order (the sort is stable). Applied once, in
+     startSheet, when a fresh sheet is assembled: a sheet
+     reopened from a code or a saved set keeps the order it was
+     frozen with, and a teacher-arranged sheet is not re-sorted. */
+  var dec=items.map(function(q,i){return {q:q,i:i};});
+  dec.sort(function(A,B){
+    var ra=A.q.type==="mc"?0:(A.q.type==="num"?1:2);
+    var rb=B.q.type==="mc"?0:(B.q.type==="num"?1:2);
+    if(ra!==rb)return ra-rb;
+    var ea=A.q._entry,eb=B.q._entry;
+    var ia=(ea&&ea.indicators&&ea.indicators.length)?String(ea.indicators[0]):null;
+    var ib=(eb&&eb.indicators&&eb.indicators.length)?String(eb.indicators[0]):null;
+    if(ia===null&&ib===null)return A.i-B.i;
+    if(ia===null)return 1;
+    if(ib===null)return -1;
+    var c=sheetIndCmp(ia,ib);
+    return c!==0?c:(A.i-B.i);
+  });
+  return dec.map(function(d){return d.q;});
+}
 /* Three-part floor coordination, generalizing the two-count
    pattern: the floor codes are the selected indicators with
    entries in the union pool; each part is offered the codes no
@@ -12390,7 +12432,7 @@ function startSheet(){
   if(!res.items.length){$("session").innerHTML='<div class="card"><p>'+(s.units.length?T9("No questions match that selection yet.","Aucune question ne correspond encore à cette sélection."):T9("Choose at least one unit above ,  or use the Mid-course review or Final review button ,  then start again.","Choisis au moins une unité ci-dessus, ou utilise le bouton Révision de mi-parcours ou Révision finale, puis recommence."))+'</p></div>';return;}
   wordName=(window.__COURSE?window.__COURSE.shortName:"Course")+(window.__LOCAL_COURSE?L9(" Assessment Sheet.docx"," - Feuille d'évaluation.docx"):L9(" Practice Sheet.docx"," - Feuille de pratique.docx"));
   T=null;
-  sheetState={items:res.items,s:s,thin:res.thin};
+  sheetState={items:sheetDefaultSort(res.items),s:s,thin:res.thin};
   countEvent("sheet_generate",[analyticsCourse(),"practice"]);if(s.wantKey)countEvent("sheet_generate",[analyticsCourse(),"key"]);
   if(TEACHER){
     T={view:"sheet",salt:tSalt(),scope:{units:s.units.slice(),inds:s.inds.slice(),midCap:!!s.midCap,finalCap:!!s.finalCap},edited:false,textEdited:false,picker:null};
