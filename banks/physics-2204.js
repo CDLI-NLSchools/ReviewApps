@@ -441,6 +441,29 @@ function p22Decay(M0,T,unit){
 
 /* ---------- PH11.5.1 Vectors for displacement, velocity, acceleration ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u1-51-signed-add
+// CONTEXT: u1-51-vectors-cr
+// CONTEXT: u1-51-distance-vs-disp
+// CONTEXT: u1-51-accel-direction
+// CONTEXT: u1-51-signed-sum-choice
+// CONTEXT: u1-51-position-change
+// CONTEXT: u1-51-collinear-combo
+// CONTEXT: u1-52-stopping-cr
+// CONTEXT: u1-52-graph-cr
+// CONTEXT: u1-52-stopping-simple
+// CONTEXT: u1-52-two-stage
+// CONTEXT: u1-53-frame-identify
+// CONTEXT: u1-53-relative-concept
+// CONTEXT: u1-53-same-direction
+// CONTEXT: u1-53-opposite
+// CONTEXT: u1-53-meet-cr
+// CONTEXT: u1-53-relative-cr
+// CONTEXT: u1-53-pass-separation
+// CONTEXT: u1-53-wind-roundtrip
 E("u1-51-signed-add",1,["PH11.5.1"],2,"gen",function(){
   var a=ri(30,80),b=ri(10,70);
   var disp=a-b,ans=sfR(disp,3);
@@ -937,6 +960,36 @@ BANK.forEach(function(e){if(["u1-51-convert-speed"].indexOf(e.id)>=0)e.pkFlag=tr
 
 /* ---------- PH11.6.1 Vectors for force and acceleration ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u2-61-fbd-select
+// CONTEXT: u2-61-netforce-components-mc
+// CONTEXT: u2-61-netforce-cr
+// CONTEXT: u2-62-law-id
+// CONTEXT: u2-62-inertia
+// CONTEXT: u2-62-thirdlaw-pair
+// CONTEXT: u2-62-elevator-mc
+// CONTEXT: u2-62-system-judgement
+// CONTEXT: u2-62-angled-pull-friction
+// CONTEXT: u2-62-multistep-cr
+// CONTEXT: u2-63-change-momentum-rebound
+// CONTEXT: u2-63-impulse-cr
+// CONTEXT: u2-63-stopping-tradeoff
+// CONTEXT: u2-64-crumple-why
+// CONTEXT: u2-64-increase-time
+// CONTEXT: u2-64-explain-result
+// CONTEXT: u2-64-tradeoff
+// CONTEXT: u2-64-landing-force
+// CONTEXT: u2-64-meets-limit
+// CONTEXT: u2-65-stick-velocity-mc
+// CONTEXT: u2-65-stick-cr
+// CONTEXT: u2-65-rebound-velocity
+// CONTEXT: u2-65-explosion-recoil-mc
+// CONTEXT: u2-65-collision-cr
+// CONTEXT: u2-65-unknown-quantity
+// CONTEXT: u2-65-result-judgement
 E("u2-61-fbd-select",2,["PH11.6.1"],1,"var",varset([
   function(){
     var q=mcq("A book rests on a horizontal table. Which list gives all the forces acting on the book?",
@@ -2056,6 +2109,17 @@ E("u2-65-result-judgement",2,["PH11.6.5"],2,"gen",function(){
 
 /* ---------- 7.1 Force, distance and work ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u3-71-work-opposing
+// CONTEXT: u3-75-two-point-speed
+// CONTEXT: u3-79-spring-launch-cr
+// CONTEXT: u3-712-classify-cr
+// CONTEXT: u3-712-classify-mcq
+// CONTEXT: u3-712-elastic-check
+// CONTEXT: u3-712-best-method
 E("u3-71-work-parallel",3,["PH11.7.1"],2,"gen",function(){
   var ctx=pick(["A worker pushes a crate","A student pushes a trolley","A ferry worker pushes a loaded cart","A custodian pushes a floor polisher"]);
   var F=sfR(rf(20,90),3),d=sfR(rf(2,11),3),W=sfR(F*d,3);
@@ -3955,6 +4019,13 @@ BANK.forEach(function(e){if(["u3-713-nuclear-notation"].indexOf(e.id)>=0)e.pkFla
 
 /* ---------- 8.1 Wave characteristics ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u4-84-speed-by-resonance
+// CONTEXT: u4-85-which-travels
+// CONTEXT: u4-86-diffraction-design
 E("u4-81-type-motion",4,["PH11.8.1"],1,"var",varset([
   function(){
     return mcq("A wave travels along a rope. Each bit of rope moves up and down while the wave pattern moves along the rope. How does the motion of the rope particles compare with the direction the energy travels?",
@@ -5197,3 +5268,10 @@ window.__BANK_BIMODAL={"br-b1-speed-compare":"a","br-b2-motion-description":"b",
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
 window.__BANK_LEVELBASIS={"u1-51-collinear-combo":"signed sum of collinear legs, then displacement over time; the taught two-step of PH11.5.1","u1-51-graphical-add":"resultant of opposed vectors by subtraction, then the scale conversion","u1-52-freefall-cr":"the timeless velocity equation applied once","u1-52-stopping-cr":"the taught two-stage stopping routine: reaction distance plus v squared over 2 mu g","u1-52-stopping-simple":"the taught two-stage stopping routine: reaction distance plus v squared over 2a","u1-52-two-stage":"two-stage motion, the two stage distances added","u1-53-pass-separation":"relative speed for the meeting time, then separation after passing","u1-53-wind-roundtrip":"leg times at the two ground speeds, added","u2-61-evaluate-fbd":"recognition of the section's standard force cautions; one taught relationship per claim","u2-62-angled-pull-friction":"the taught angled-pull routine with the reduced normal force","u2-62-multistep-cr":"the angled-pull routine, then one half a t squared","u2-62-system-judgement":"recognition of the canonical Newton-law claims; one taught relationship per claim","u2-63-stopping-tradeoff":"one application of the impulse-momentum theorem per variant","u2-64-meets-limit":"average force from impulse for two designs, compared with the limit","u2-64-tradeoff":"the balanced option identifiable by tone among absolutist distractors; no weighing is required as delivered","u2-65-collision-cr":"momentum conservation with signs, solved for the unknown mass","u2-65-result-judgement":"recompute the sticking-collision velocity and compare; the report is wrong on every deal","u2-65-unknown-quantity":"momentum conservation solved for the withheld quantity","u3-71-total-work":"work of the push and of friction, added with signs","u3-710-accel-judgement":"a = (k/m) x with the direction toward equilibrium","u3-711-shm-energy-cr":"total energy at the amplitude less elastic potential energy at the displacement","u3-711-speed-at-x":"the SHM energy account, then v from the kinetic energy","u3-711-speed-equilibrium":"one half k A squared set equal to one half m v squared","u3-712-best-method":"recognition of the taught law pairing for the canonical two-stage archetypes","u3-712-classify-mcq":"kinetic energy before and after compared; momentum conserved either way","u3-715-claim-judge":"one application of E = m c squared, compared with the claimed value","u3-715-sun-rate":"energy from power and time, then mass from E = m c squared","u3-716-energy-compare":"one division comparing two stated totals","u3-716-per-nucleon":"mass-energy per event over nucleon count, for both processes","u3-72-change-effect":"proportional reasoning on Ek = one half m v squared across candidate changes","u3-73-friction-stop":"the work-energy theorem with final kinetic energy zero","u3-74-find-height":"mechanical energy minus kinetic energy, over the weight","u3-74-zero-point-shift":"m g times the reference shift, with kinetic energy unchanged","u3-75-energy-cr":"conservation of mechanical energy between two heights","u3-75-pendulum":"v = square root of 2 g h at the lowest point","u3-75-slide-speed":"v = square root of 2 g h, mass cancelling","u3-76-energy-account":"one subtraction: total mechanical energy minus final kinetic energy","u3-76-final-speed-heat":"the energy account with a stated heat loss, solved for the final speed","u3-77-compare-devices":"percent efficiency for two devices, then the difference","u3-78-rank-power":"average power computed for three devices and compared","u4-82-combined-mc":"speed from distance over time, then the wave equation","u4-84-resonance-cr":"the closed-column resonance lengths, then v = f lambda","u4-84-speed-by-resonance":"the gap between successive resonances is half a wavelength","u4-86-diffraction-design":"recognition of the one taught diffraction relationship in both variants","u4-87-both":"the Doppler formula with both motions toward, signs in their standard places","u4-88-wavelength-medium":"speed from the index, then the wave equation in the medium","u4-89-angle-to-speed":"v2 over v1 = sin theta2 over sin theta1, applied once","u4-89-claim-index":"Snell's law applied once; the dealt claim inverts the ratio on every deal","u4-89-snell-cr":"Snell's law for the unknown index, then wavelength scaling at fixed frequency","u4-89-tir":"the taught total-internal-reflection conditions, one check per variant"};
+/* ============ Contextual story entries (generated) ============ */
+/* Built by assemble-bank.py from the CONTEXT manifests in the unit
+   files (December 16, 2026, Jason's set-composition ruling):
+   entries whose generator deals a story or word-problem stem.
+   The composer deals each of these at most once per set; when
+   they run out the set deals short rather than repeating one. */
+window.__BANK_CONTEXT={"u1-51-accel-direction":1,"u1-51-collinear-combo":1,"u1-51-distance-vs-disp":1,"u1-51-position-change":1,"u1-51-signed-add":1,"u1-51-signed-sum-choice":1,"u1-51-vectors-cr":1,"u1-52-graph-cr":1,"u1-52-stopping-cr":1,"u1-52-stopping-simple":1,"u1-52-two-stage":1,"u1-53-frame-identify":1,"u1-53-meet-cr":1,"u1-53-opposite":1,"u1-53-pass-separation":1,"u1-53-relative-concept":1,"u1-53-relative-cr":1,"u1-53-same-direction":1,"u1-53-wind-roundtrip":1,"u2-61-fbd-select":1,"u2-61-netforce-components-mc":1,"u2-61-netforce-cr":1,"u2-62-angled-pull-friction":1,"u2-62-elevator-mc":1,"u2-62-inertia":1,"u2-62-law-id":1,"u2-62-multistep-cr":1,"u2-62-system-judgement":1,"u2-62-thirdlaw-pair":1,"u2-63-change-momentum-rebound":1,"u2-63-impulse-cr":1,"u2-63-stopping-tradeoff":1,"u2-64-crumple-why":1,"u2-64-explain-result":1,"u2-64-increase-time":1,"u2-64-landing-force":1,"u2-64-meets-limit":1,"u2-64-tradeoff":1,"u2-65-collision-cr":1,"u2-65-explosion-recoil-mc":1,"u2-65-rebound-velocity":1,"u2-65-result-judgement":1,"u2-65-stick-cr":1,"u2-65-stick-velocity-mc":1,"u2-65-unknown-quantity":1,"u3-71-work-opposing":1,"u3-712-best-method":1,"u3-712-classify-cr":1,"u3-712-classify-mcq":1,"u3-712-elastic-check":1,"u3-75-two-point-speed":1,"u3-79-spring-launch-cr":1,"u4-84-speed-by-resonance":1,"u4-85-which-travels":1,"u4-86-diffraction-design":1};

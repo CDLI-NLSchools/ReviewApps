@@ -45,6 +45,29 @@
 
 /* ---------- PH11.5.1 Vectors for displacement, velocity, acceleration ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u1-51-signed-add
+// CONTEXT: u1-51-vectors-cr
+// CONTEXT: u1-51-distance-vs-disp
+// CONTEXT: u1-51-accel-direction
+// CONTEXT: u1-51-signed-sum-choice
+// CONTEXT: u1-51-position-change
+// CONTEXT: u1-51-collinear-combo
+// CONTEXT: u1-52-stopping-cr
+// CONTEXT: u1-52-graph-cr
+// CONTEXT: u1-52-stopping-simple
+// CONTEXT: u1-52-two-stage
+// CONTEXT: u1-53-frame-identify
+// CONTEXT: u1-53-relative-concept
+// CONTEXT: u1-53-same-direction
+// CONTEXT: u1-53-opposite
+// CONTEXT: u1-53-meet-cr
+// CONTEXT: u1-53-relative-cr
+// CONTEXT: u1-53-pass-separation
+// CONTEXT: u1-53-wind-roundtrip
 E("u1-51-signed-add",1,["PH11.5.1"],2,"gen",function(){
   var a=ri(30,80),b=ri(10,70);
   var disp=a-b,ans=sfR(disp,3);
@@ -214,27 +237,27 @@ E("u1-52-time-find",1,["PH11.5.2"],2,"gen",function(){
 E("u1-52-freefall-distance",1,["PH11.5.2"],2,"gen",function(){
   var t=pick([1.2,1.5,1.8,2,2.2,2.5,2.8,3,3.2,3.5,4]),m=pick([0.40,0.55,0.70,0.85,1.10,1.30,1.60,2.00]);
   var ctx=pick(["A wrench is dropped from a scaffold","A buoy is dropped from a bridge deck","A stone is dropped from a cliff top","A tool bag is dropped from a lift platform"]);
-  var t2=sfR(t*t,4),half=sfR(0.5*9.8,4),d=sfR(half*t2,4),ans=sfR(d,2);
-  var sol="The object starts from rest and falls under gravity, so use displacement is one half times g times time squared, working with magnitudes and the word down. First the time squared: "+sfF(t,3)+" × "+sfF(t,3)+" = "+sfF(t2,3)+" s^2. Half of g is "+sfF(0.5,3)+" × "+sfF(9.8,3)+" = "+sfF(half,3)+" m/s^2. Then the distance: "+sfF(half,3)+" × "+sfF(t2,3)+" = "+sfF(d,3)+" m. The mass does not enter the calculation, because in free fall all objects accelerate at g. The distance fallen is <b>"+sfK(d,2)+" m</b> down.";
-  return numq(ctx+" and falls freely for "+gF(t)+" s before landing. The object has mass "+gF(m)+" kg and air resistance is negligible. Take g = 9.8 m/s^2. Calculate the distance it falls. Give your answer in m.",
-    ans,Math.max(0.02*Math.abs(ans),0.05,sfTol(ans,2)),sol,{t:t,m:m});
+  var t2=sfR(t*t,4),half=sfR(0.5*9.81,4),d=sfR(half*t2,4),ans=sfR(d,3);
+  var sol="The object starts from rest and falls under gravity, so use displacement is one half times g times time squared, working with magnitudes and the word down. First the time squared: "+sfF(t,3)+" × "+sfF(t,3)+" = "+sfF(t2,3)+" s^2. Half of g is "+sfF(0.5,3)+" × "+sfF(9.81,3)+" = "+sfF(half,3)+" m/s^2. Then the distance: "+sfF(half,3)+" × "+sfF(t2,3)+" = "+sfF(d,3)+" m. The mass does not enter the calculation, because in free fall all objects accelerate at g. The distance fallen is <b>"+sfK(d,3)+" m</b> down.";
+  return numq(ctx+" and falls freely for "+gF(t)+" s before landing. The object has mass "+gF(m)+" kg and air resistance is negligible. Take g = 9.81 m/s^2. Calculate the distance it falls. Give your answer in m.",
+    ans,Math.max(0.02*Math.abs(ans),0.05,sfTol(ans,3)),sol,{t:t,m:m});
 });
 
 E("u1-52-freefall-speed",1,["PH11.5.2"],1,"gen",function(){
   var t=pick([0.8,1.1,1.4,1.7,2,2.3,2.6,2.9,3.2,3.5]),ctx=pick(["A dropped hammer","A dropped rope coil","A dropped marker buoy","A dropped ice chunk","A dropped wrench"]);
   var m=pick([0.30,0.45,0.60,0.90,1.20]);
-  var vf=sfR(9.8*t,4),ans=sfR(vf,2);
-  return numq(ctx+" of mass "+gF(m)+" kg falls freely from rest for "+gF(t)+" s. Air resistance is negligible and g = 9.8 m/s^2. Calculate its speed at the end of this time. Give your answer in m/s.",
-    ans,Math.max(0.02*Math.abs(ans),0.05,sfTol(ans,2)),
-    "Starting from rest, the speed grows by g every second, so final speed is g times time: "+sfF(9.8,3)+" × "+sfF(t,3)+" = "+sfF(vf,3)+" m/s. The speed is <b>"+sfK(vf,2)+" m/s</b>, directed down.",{t:t});
+  var vf=sfR(9.81*t,4),ans=sfR(vf,3);
+  return numq(ctx+" of mass "+gF(m)+" kg falls freely from rest for "+gF(t)+" s. Air resistance is negligible and g = 9.81 m/s^2. Calculate its speed at the end of this time. Give your answer in m/s.",
+    ans,Math.max(0.02*Math.abs(ans),0.05,sfTol(ans,3)),
+    "Starting from rest, the speed grows by g every second, so final speed is g times time: "+sfF(9.81,3)+" × "+sfF(t,3)+" = "+sfF(vf,3)+" m/s. The speed is <b>"+sfK(vf,3)+" m/s</b>, directed down.",{t:t});
 });
 
 E("u1-52-thrown-down",1,["PH11.5.2"],2,"gen",function(){
   var vi=pick([3,4,5,6,7,8]),t=pick([1.2,1.6,2,2.4,2.8,3.2]),m=pick([0.20,0.35,0.50,0.65,0.80,1.00]);
-  var term1=sfR(vi*t,4),t2=sfR(t*t,4),half=sfR(0.5*9.8,4),term2=sfR(half*t2,4),d=sfR(term1+term2,4),ans=sfR(d,2);
-  var sol="Take down as positive. The stone already has a starting velocity, so the displacement has two parts. The part from the starting velocity: "+sfF(vi,3)+" × "+sfF(t,3)+" = "+sfF(term1,3)+" m. The time squared is "+sfF(t,3)+" × "+sfF(t,3)+" = "+sfF(t2,3)+" s^2. Half of g is "+sfF(0.5,3)+" × "+sfF(9.8,3)+" = "+sfF(half,3)+" m/s^2, so the part from gravity is "+sfF(half,3)+" × "+sfF(t2,3)+" = "+sfF(term2,3)+" m. Add the parts: "+sfF(term1,3)+" + "+sfF(term2,3)+" = "+sfF(d,3)+" m. The distance fallen is <b>"+sfK(d,2)+" m</b>.";
-  return numq("A stone of mass "+gF(m)+" kg is thrown straight down from a coastal cliff with an initial velocity of "+gF(vi)+" m/s. It falls freely for "+gF(t)+" s, with air resistance negligible and g = 9.8 m/s^2. Calculate the distance it falls in this time. Give your answer in m.",
-    ans,Math.max(0.02*Math.abs(ans),0.05,sfTol(ans,2)),sol,{vi:vi,t:t});
+  var term1=sfR(vi*t,4),t2=sfR(t*t,4),half=sfR(0.5*9.81,4),term2=sfR(half*t2,4),d=sfR(term1+term2,4),ans=sfR(d,3);
+  var sol="Take down as positive. The stone already has a starting velocity, so the displacement has two parts. The part from the starting velocity: "+sfF(vi,3)+" × "+sfF(t,3)+" = "+sfF(term1,3)+" m. The time squared is "+sfF(t,3)+" × "+sfF(t,3)+" = "+sfF(t2,3)+" s^2. Half of g is "+sfF(0.5,3)+" × "+sfF(9.81,3)+" = "+sfF(half,3)+" m/s^2, so the part from gravity is "+sfF(half,3)+" × "+sfF(t2,3)+" = "+sfF(term2,3)+" m. Add the parts: "+sfF(term1,3)+" + "+sfF(term2,3)+" = "+sfF(d,3)+" m. The distance fallen is <b>"+sfK(d,3)+" m</b>.";
+  return numq("A stone of mass "+gF(m)+" kg is thrown straight down from a coastal cliff with an initial velocity of "+gF(vi)+" m/s. It falls freely for "+gF(t)+" s, with air resistance negligible and g = 9.81 m/s^2. Calculate the distance it falls in this time. Give your answer in m.",
+    ans,Math.max(0.02*Math.abs(ans),0.05,sfTol(ans,3)),sol,{vi:vi,t:t});
 });
 
 E("u1-52-vt-graph-area",1,["PH11.5.2"],2,"gen",function(){
@@ -271,10 +294,10 @@ E("u1-52-pt-graph",1,["PH11.5.2"],1,"gen",function(){
 // LEVELBASIS: u1-52-stopping-cr=the taught two-stage stopping routine: reaction distance plus v squared over 2 mu g
 E("u1-52-stopping-cr",1,["PH11.5.2"],2,"gen",function(){
   var v=pick([12,14,16,18,20,22,25]),tr=pick([0.6,0.8,1,1.2,1.5]),mu=pick([0.3,0.4,0.5,0.6,0.7,0.8]);
-  var acc=sfR(mu*9.8,4),dr=sfR(v*tr,4),v2=v*v,den=sfR(2*acc,4),dbP=sfR(v2/den,4),totP=sfR(dr+dbP,4),ans=sfR(totP,2);
-  var sol="The stopping distance has two parts. During the reaction time the car keeps its full speed, so the reaction distance is speed times reaction time: "+sfF(v,3)+" × "+sfF(tr,3)+" = "+sfF(dr,3)+" m. For the braking part, the friction gives an acceleration of mu times g: "+sfF(mu,3)+" × "+sfF(9.8,3)+" = "+sfF(acc,3)+" m/s^2. The speed squared is "+sfF(v,3)+" × "+sfF(v,3)+" = "+sfF(v2,3)+" m^2/s^2, and twice the braking acceleration is "+sfF(2,3)+" × "+sfF(acc,3)+" = "+sfF(den,3)+" m/s^2. The braking distance is the speed squared divided by twice the braking acceleration: "+sfF(v2,3)+" / "+sfF(den,3)+" = "+sfF(dbP,3)+" m. Add the two parts: "+sfF(dr,3)+" + "+sfF(dbP,3)+" = "+sfF(totP,3)+" m. The total stopping distance is <b>"+sfK(totP,2)+" m</b>.";
-  return numq("A car is travelling at "+gF(v)+" m/s on a dry road where the coefficient of friction between the tires and the road is "+gF(mu)+". The driver's reaction time is "+gF(tr)+" s, and once the brakes are applied the car decelerates at mu times g, with g = 9.8 m/s^2. Calculate the total stopping distance of the car. Give your answer in m.",
-    ans,Math.max(0.02*Math.abs(ans),0.05,sfTol(ans,2)),sol,{v:v,tr:tr,mu:mu});
+  var acc=sfR(mu*9.81,4),dr=sfR(v*tr,4),v2=v*v,den=sfR(2*acc,4),dbP=sfR(v2/den,4),totP=sfR(dr+dbP,4),ans=sfR(totP,3);
+  var sol="The stopping distance has two parts. During the reaction time the car keeps its full speed, so the reaction distance is speed times reaction time: "+sfF(v,3)+" × "+sfF(tr,3)+" = "+sfF(dr,3)+" m. For the braking part, the friction gives an acceleration of mu times g: "+sfF(mu,3)+" × "+sfF(9.81,3)+" = "+sfF(acc,3)+" m/s^2. The speed squared is "+sfF(v,3)+" × "+sfF(v,3)+" = "+sfF(v2,3)+" m^2/s^2, and twice the braking acceleration is "+sfF(2,3)+" × "+sfF(acc,3)+" = "+sfF(den,3)+" m/s^2. The braking distance is the speed squared divided by twice the braking acceleration: "+sfF(v2,3)+" / "+sfF(den,3)+" = "+sfF(dbP,3)+" m. Add the two parts: "+sfF(dr,3)+" + "+sfF(dbP,3)+" = "+sfF(totP,3)+" m. The total stopping distance is <b>"+sfK(totP,3)+" m</b>.";
+  return numq("A car is travelling at "+gF(v)+" m/s on a dry road where the coefficient of friction between the tires and the road is "+gF(mu)+". The driver's reaction time is "+gF(tr)+" s, and once the brakes are applied the car decelerates at mu times g, with g = 9.81 m/s^2. Calculate the total stopping distance of the car. Give your answer in m.",
+    ans,Math.max(0.02*Math.abs(ans),0.05,sfTol(ans,3)),sol,{v:v,tr:tr,mu:mu});
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. One application of the timeless velocity equation, final velocity squared equals initial squared plus 2 g h.
@@ -282,11 +305,11 @@ E("u1-52-stopping-cr",1,["PH11.5.2"],2,"gen",function(){
 E("u1-52-freefall-cr",1,["PH11.5.2"],2,"gen",function(){
   var vi=pick([4,5,6,8,10]),vfT=pick([22,26,30,34,38]);
   var ctx=pick(["from a coastal cliff","from a harbour crane platform","from a lighthouse gallery","from a bridge over a gorge"]);
-  var hRaw=(vfT*vfT-vi*vi)/(2*9.8),h=sfR(hRaw,3);
-  var vi2=vi*vi,g2=sfR(2*9.8,4),prod=sfR(g2*h,4),under=sfR(vi2+prod,4),vfRaw=Math.sqrt(under),ans=sfR(vfRaw,2);
-  var sol="Take down as positive and use the velocity equation that does not involve time: final velocity squared is initial velocity squared plus two times g times the height. The initial velocity squared: "+sfF(vi,3)+" × "+sfF(vi,3)+" = "+sfF(vi2,3)+" m^2/s^2. Twice g is "+sfF(2,3)+" × "+sfF(9.8,3)+" = "+sfF(g2,3)+" m/s^2. That times the height: "+sfF(g2,3)+" × "+sfF(h,3)+" = "+sfF(prod,3)+" m^2/s^2. Add the two parts: "+sfF(vi2,3)+" + "+sfF(prod,3)+" = "+sfF(under,3)+" m^2/s^2. Taking the square root of that total gives the final speed. The final speed is <b>"+sfK(vfRaw,2)+" m/s</b>, directed down. This route avoids any quadratic in time.";
-  return numq("A rock is projected straight down "+ctx+" with an initial speed of "+gF(vi)+" m/s. It falls a vertical distance of "+gF(h)+" m before striking the water, with air resistance negligible and g = 9.8 m/s^2. Calculate its final speed just before it strikes the water. Give your answer in m/s.",
-    ans,Math.max(0.02*Math.abs(ans),0.05,sfTol(ans,2)),sol,{vi:vi,h:h});
+  var hRaw=(vfT*vfT-vi*vi)/(2*9.81),h=sfR(hRaw,3);
+  var vi2=vi*vi,g2=sfR(2*9.81,4),prod=sfR(g2*h,4),under=sfR(vi2+prod,4),vfRaw=Math.sqrt(under),ans=sfR(vfRaw,3);
+  var sol="Take down as positive and use the velocity equation that does not involve time: final velocity squared is initial velocity squared plus two times g times the height. The initial velocity squared: "+sfF(vi,3)+" × "+sfF(vi,3)+" = "+sfF(vi2,3)+" m^2/s^2. Twice g is "+sfF(2,3)+" × "+sfF(9.81,3)+" = "+sfF(g2,3)+" m/s^2. That times the height: "+sfF(g2,3)+" × "+sfF(h,3)+" = "+sfF(prod,3)+" m^2/s^2. Add the two parts: "+sfF(vi2,3)+" + "+sfF(prod,3)+" = "+sfF(under,3)+" m^2/s^2. Taking the square root of that total gives the final speed. The final speed is <b>"+sfK(vfRaw,3)+" m/s</b>, directed down. This route avoids any quadratic in time.";
+  return numq("A rock is projected straight down "+ctx+" with an initial speed of "+gF(vi)+" m/s. It falls a vertical distance of "+gF(h)+" m before striking the water, with air resistance negligible and g = 9.81 m/s^2. Calculate its final speed just before it strikes the water. Give your answer in m/s.",
+    ans,Math.max(0.02*Math.abs(ans),0.05,sfTol(ans,3)),sol,{vi:vi,h:h});
 });
 
 E("u1-52-graph-cr",1,["PH11.5.2"],2,"gen",function(){

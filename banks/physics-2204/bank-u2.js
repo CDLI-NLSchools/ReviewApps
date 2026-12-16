@@ -58,6 +58,36 @@
 
 /* ---------- PH11.6.1 Vectors for force and acceleration ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u2-61-fbd-select
+// CONTEXT: u2-61-netforce-components-mc
+// CONTEXT: u2-61-netforce-cr
+// CONTEXT: u2-62-law-id
+// CONTEXT: u2-62-inertia
+// CONTEXT: u2-62-thirdlaw-pair
+// CONTEXT: u2-62-elevator-mc
+// CONTEXT: u2-62-system-judgement
+// CONTEXT: u2-62-angled-pull-friction
+// CONTEXT: u2-62-multistep-cr
+// CONTEXT: u2-63-change-momentum-rebound
+// CONTEXT: u2-63-impulse-cr
+// CONTEXT: u2-63-stopping-tradeoff
+// CONTEXT: u2-64-crumple-why
+// CONTEXT: u2-64-increase-time
+// CONTEXT: u2-64-explain-result
+// CONTEXT: u2-64-tradeoff
+// CONTEXT: u2-64-landing-force
+// CONTEXT: u2-64-meets-limit
+// CONTEXT: u2-65-stick-velocity-mc
+// CONTEXT: u2-65-stick-cr
+// CONTEXT: u2-65-rebound-velocity
+// CONTEXT: u2-65-explosion-recoil-mc
+// CONTEXT: u2-65-collision-cr
+// CONTEXT: u2-65-unknown-quantity
+// CONTEXT: u2-65-result-judgement
 E("u2-61-fbd-select",2,["PH11.6.1"],1,"var",varset([
   function(){
     var q=mcq("A book rests on a horizontal table. Which list gives all the forces acting on the book?",
@@ -159,12 +189,12 @@ E("u2-61-netforce-cr",2,["PH11.6.1"],2,"gen",function(){
     F=sfR(rf(40.0,95.0),3); ang=pick([25,30,35]); mu=pick([0.120,0.180,0.240,0.300]);
     rad=ang*Math.PI/180; cosR=sfR(Math.cos(rad),3); sinR=sfR(Math.sin(rad),3);
     Fx=sfR(F*cosR,4); Fy=sfR(F*sinR,4);
-    wt=sfR(m*9.8,4); FN=sfR(wt-Fy,4); fr=sfR(mu*FN,4); Fnet=sfR(Fx-fr,4);
+    wt=sfR(m*9.81,4); FN=sfR(wt-Fy,4); fr=sfR(mu*FN,4); Fnet=sfR(Fx-fr,4);
   } while (Fnet<6);
   var ans=sfR(Fnet/m,3);
   var q=numq("A crate of mass "+gF(m)+" kg sits on a horizontal floor. A rope pulls the crate with a force of "+gF(F)+" N at an angle of "+ang+" degrees above the horizontal, and the coefficient of kinetic friction between the crate and the floor is "+gF(mu)+". Take the direction of the pull as positive. What is the acceleration of the crate? Give your answer in m/s^2.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "Resolve the pull first. The horizontal component is "+gF(F)+" × "+fmt(cosR,3)+" = "+iF(Fx)+" N. The vertical component is "+gF(F)+" × "+fmt(sinR,3)+" = "+iF(Fy)+" N. The weight is "+gF(m)+" × 9.8 = "+iF(wt)+" N. The upward component reduces the normal force: "+iF(wt)+" - "+iF(Fy)+" = "+iF(FN)+" N. Kinetic friction is "+gF(mu)+" × "+iF(FN)+" = "+iF(fr)+" N. The net horizontal force is "+iF(Fx)+" - "+iF(fr)+" = "+iF(Fnet)+" N. Newton's second law gives the acceleration: "+iF(Fnet)+" / "+gF(m)+" = "+F3(ans)+" m/s^2. The acceleration is "+F3(ans)+" m/s^2 in the direction of the pull.",
+    "Resolve the pull first. The horizontal component is "+gF(F)+" × "+fmt(cosR,3)+" = "+iF(Fx)+" N. The vertical component is "+gF(F)+" × "+fmt(sinR,3)+" = "+iF(Fy)+" N. The weight is "+gF(m)+" × 9.81 = "+iF(wt)+" N. The upward component reduces the normal force: "+iF(wt)+" - "+iF(Fy)+" = "+iF(FN)+" N. Kinetic friction is "+gF(mu)+" × "+iF(FN)+" = "+iF(fr)+" N. The net horizontal force is "+iF(Fx)+" - "+iF(fr)+" = "+iF(Fnet)+" N. Newton's second law gives the acceleration: "+iF(Fnet)+" / "+gF(m)+" = "+F3(ans)+" m/s^2. The acceleration is "+F3(ans)+" m/s^2 in the direction of the pull.",
     {m:m,F:F,ang:ang,mu:mu});
     q.figure=p22AngScene(gF(F)+" N",ang,"pull","friction");return q;
 });
@@ -422,31 +452,31 @@ E("u2-62-fma-mc",2,["PH11.6.2"],2,"gen",function(){
 E("u2-62-weight-mass-mc",2,["PH11.6.2"],2,"gen",function(){
   var mode=ri(0,1)===0;
   if(mode){
-    var m=sfR(rf(5.0,120),3), wt=sfR(m*9.8,4), ans=sfR(wt,3);
+    var m=sfR(rf(5.0,120),3), wt=sfR(m*9.81,4), ans=sfR(wt,3);
     return mcq("A student has a mass of "+gR(m)+" kg. What is the student's weight near Earth's surface?",
       F3(ans)+" N",
-      [F3(sfR(m/9.8,3))+" N", F3(sfR(m+9.8,3))+" N", F3(sfR(wt/2,3))+" N"],
-      "Weight is mass times the acceleration due to gravity: "+gR(m)+" × 9.8 = "+iF(wt)+" N. The weight is "+F3(ans)+" N. Mass and weight are different quantities: mass is measured in kilograms and weight, a force, in newtons.",
+      [F3(sfR(m/9.81,3))+" N", F3(sfR(m+9.81,3))+" N", F3(sfR(wt/2,3))+" N"],
+      "Weight is mass times the acceleration due to gravity: "+gR(m)+" × 9.81 = "+iF(wt)+" N. The weight is "+F3(ans)+" N. Mass and weight are different quantities: mass is measured in kilograms and weight, a force, in newtons.",
       {mode:mode,m:m});
   }
-  var W=sfR(rf(85.0,880),3), mm=sfR(W/9.8,4), ans2=sfR(mm,3);
+  var W=sfR(rf(85.0,880),3), mm=sfR(W/9.81,4), ans2=sfR(mm,3);
   return mcq("A crate weighs "+gR(W)+" N near Earth's surface. What is its mass?",
     F3(ans2)+" kg",
-    [F3(sfR(W*9.8,3))+" kg", F3(sfR(W+9.8,3))+" kg", F3(sfR(9.8/W,3))+" kg"],
-    "Mass is weight divided by the acceleration due to gravity: "+gR(W)+" / 9.8 = "+iF(mm)+" kg. The mass is "+F3(ans2)+" kg.",
+    [F3(sfR(W*9.81,3))+" kg", F3(sfR(W+9.81,3))+" kg", F3(sfR(9.81/W,3))+" kg"],
+    "Mass is weight divided by the acceleration due to gravity: "+gR(W)+" / 9.81 = "+iF(mm)+" kg. The mass is "+F3(ans2)+" kg.",
     {mode:mode,W:W});
 });
 
 E("u2-62-friction-mc",2,["PH11.6.2"],2,"gen",function(){
   var kinetic=ri(0,1)===0;
   var m=sfR(rf(3.0,40.0),3), mu=kinetic?pick([0.150,0.220,0.280,0.340,0.420,0.480]):pick([0.250,0.320,0.380,0.460,0.540,0.620]);
-  var FN=sfR(m*9.8,4), fk=sfR(mu*FN,4), ans=sfR(fk,3);
+  var FN=sfR(m*9.81,4), fk=sfR(mu*FN,4), ans=sfR(fk,3);
   var kindWord=kinetic?"kinetic friction acting on it":"maximum static friction that can act on it before it slips";
   var coefWord=kinetic?"coefficient of kinetic friction":"coefficient of static friction";
   return mcq("A "+gF(m)+" kg sled rests on a horizontal surface. The "+coefWord+" between the sled and the surface is "+gF(mu)+". What is the "+kindWord+"?",
     F3(ans)+" N",
     [F3(sfR(mu*m,3))+" N", F3(FN)+" N", F3(sfR(fk*2,3))+" N"],
-    "On a horizontal surface with no vertical applied force, the normal force equals the weight: "+gF(m)+" × 9.8 = "+iF(FN)+" N. Friction is the coefficient times the normal force: "+gF(mu)+" × "+iF(FN)+" = "+iF(fk)+" N. The friction is "+F3(ans)+" N.",
+    "On a horizontal surface with no vertical applied force, the normal force equals the weight: "+gF(m)+" × 9.81 = "+iF(FN)+" N. Friction is the coefficient times the normal force: "+gF(mu)+" × "+iF(FN)+" = "+iF(fk)+" N. The friction is "+F3(ans)+" N.",
     {kinetic:kinetic,m:m,mu:mu});
 });
 
@@ -454,13 +484,13 @@ E("u2-62-friction-mc",2,["PH11.6.2"],2,"gen",function(){
 E("u2-62-normal-angled",2,["PH11.6.2"],2,"gen",function(){
   var m=sfR(rf(6.0,25.0),3), F=sfR(rf(20.0,80.0),3), ang=pick([20,30,40]), pull=ri(0,1)===0;
   var rad=ang*Math.PI/180, sinR=sfR(Math.sin(rad),3), Fy=sfR(F*sinR,4);
-  var wt=sfR(m*9.8,4), FN=pull?sfR(wt-Fy,4):sfR(wt+Fy,4), ans=sfR(FN,3);
+  var wt=sfR(m*9.81,4), FN=pull?sfR(wt-Fy,4):sfR(wt+Fy,4), ans=sfR(FN,3);
   var verb=pull?"pulls upward on":"pushes downward on";
   var dirWord=pull?"above":"below";
   var line=pull?iF(wt)+" - "+iF(Fy)+" = "+iF(FN)+" N":iF(wt)+" + "+iF(Fy)+" = "+iF(FN)+" N";
   var q=numq("A box of mass "+gF(m)+" kg sits on a horizontal floor. A person "+verb+" the box with a force of "+gF(F)+" N directed at an angle of "+ang+" degrees "+dirWord+" the horizontal. What is the normal force on the box? Give your answer in N.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "The weight is "+gF(m)+" × 9.8 = "+iF(wt)+" N. The vertical component of the applied force is "+gF(F)+" × "+fmt(sinR,3)+" = "+iF(Fy)+" N. " + (pull?"The upward component supports part of the weight, so it reduces the normal force: ":"The downward component adds to the weight, so it increases the normal force: ") + line + " The normal force on the box is "+F3(ans)+" N.",
+    "The weight is "+gF(m)+" × 9.81 = "+iF(wt)+" N. The vertical component of the applied force is "+gF(F)+" × "+fmt(sinR,3)+" = "+iF(Fy)+" N. " + (pull?"The upward component supports part of the weight, so it reduces the normal force: ":"The downward component adds to the weight, so it increases the normal force: ") + line + " The normal force on the box is "+F3(ans)+" N.",
     {m:m,F:F,ang:ang,pull:pull});
     q.figure=p22AngScene(gF(F)+" N",ang,pull?"pull":"push",null);return q;
 });
@@ -478,44 +508,44 @@ E("u2-62-connected-blocks-mc",2,["PH11.6.2"],2,"gen",function(){
 
 E("u2-62-atwood",2,["PH11.6.2"],2,"gen",function(){
   var mh=sfR(rf(6.0,20.0),3), ml=sfR(rf(1.5,mh-2.0),3);
-  var wh=sfR(mh*9.8,4), wl=sfR(ml*9.8,4), diff=sfR(wh-wl,4), tot=sfR(mh+ml,4);
+  var wh=sfR(mh*9.81,4), wl=sfR(ml*9.81,4), diff=sfR(wh-wl,4), tot=sfR(mh+ml,4);
   var ans=sfR(diff/tot,3);
   var q=numq("Two masses of "+gF(mh)+" kg and "+gF(ml)+" kg are connected by a light rope over a frictionless pulley. Take the direction of the heavier mass as positive. What is the magnitude of the acceleration of the system? Give your answer in m/s^2.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "The weights are "+gF(mh)+" × 9.8 = "+iF(wh)+" N and "+gF(ml)+" × 9.8 = "+iF(wl)+" N. Their difference, which drives the system, is "+iF(wh)+" - "+iF(wl)+" = "+iF(diff)+" N. The total mass is "+gF(mh)+" + "+gF(ml)+" = "+iF(tot)+" kg. The acceleration is the driving force divided by the total mass: "+iF(diff)+" / "+iF(tot)+" = "+F3(ans)+" m/s^2. The magnitude of the acceleration is "+F3(ans)+" m/s^2, with the heavier mass going down.",
+    "The weights are "+gF(mh)+" × 9.81 = "+iF(wh)+" N and "+gF(ml)+" × 9.81 = "+iF(wl)+" N. Their difference, which drives the system, is "+iF(wh)+" - "+iF(wl)+" = "+iF(diff)+" N. The total mass is "+gF(mh)+" + "+gF(ml)+" = "+iF(tot)+" kg. The acceleration is the driving force divided by the total mass: "+iF(diff)+" / "+iF(tot)+" = "+F3(ans)+" m/s^2. The magnitude of the acceleration is "+F3(ans)+" m/s^2, with the heavier mass going down.",
     {mh:mh,ml:ml});
     q.figure=p22Atwood(gF(mh)+" kg",gF(ml)+" kg");return q;
 });
 
 E("u2-62-elevator-mc",2,["PH11.6.2"],2,"gen",function(){
   var m=sfR(rf(50.0,95.0),3), a=sfR(rf(0.800,3.20),3), up=ri(0,1)===0;
-  var wt=sfR(m*9.8,4), ma=sfR(m*a,4), FN=up?sfR(wt+ma,4):sfR(wt-ma,4), ans=sfR(FN,3);
+  var wt=sfR(m*9.81,4), ma=sfR(m*a,4), FN=up?sfR(wt+ma,4):sfR(wt-ma,4), ans=sfR(FN,3);
   var desc=up?"accelerates upward with an acceleration of "+gF(a)+" m/s^2":"accelerates downward with an acceleration of "+gF(a)+" m/s^2";
   var line=up?iF(wt)+" + "+iF(ma)+" = "+iF(FN)+" N":iF(wt)+" - "+iF(ma)+" = "+iF(FN)+" N";
   var feel=up?"greater than the weight, so the person feels heavier":"less than the weight, so the person feels lighter";
   var q=mcq("A person of mass "+gF(m)+" kg stands on a scale in an elevator that "+desc+". What does the scale read, as the apparent weight of the person?",
     F3(ans)+" N",
     [F3(wt)+" N", F3(up?sfR(wt-ma,3):sfR(wt+ma,3))+" N", F3(ma)+" N"],
-    "The apparent weight is the normal force from the floor. The weight is "+gF(m)+" × 9.8 = "+iF(wt)+" N, and the mass times the acceleration is "+gF(m)+" × "+gF(a)+" = "+iF(ma)+" N. " + (up?"For an upward acceleration the floor must push harder than the weight: ":"For a downward acceleration the floor pushes less than the weight: ") + line + " The scale reads "+F3(ans)+" N, which is "+feel+".",
+    "The apparent weight is the normal force from the floor. The weight is "+gF(m)+" × 9.81 = "+iF(wt)+" N, and the mass times the acceleration is "+gF(m)+" × "+gF(a)+" = "+iF(ma)+" N. " + (up?"For an upward acceleration the floor must push harder than the weight: ":"For a downward acceleration the floor pushes less than the weight: ") + line + " The scale reads "+F3(ans)+" N, which is "+feel+".",
     {m:m,a:a,up:up});
     q.figure=p22Elevator(gF(m)+" kg",gF(a)+" m/s^2",up);return q;
 });
 
 E("u2-62-friction-cr",2,["PH11.6.2"],2,"gen",function(){
   var m=sfR(rf(4.0,20.0),3), F=sfR(rf(90.0,180),3), mu=pick([0.150,0.200,0.250,0.300,0.350]);
-  var FN=sfR(m*9.8,4), fr=sfR(mu*FN,4), Fnet=sfR(F-fr,4), ans=sfR(Fnet/m,3);
+  var FN=sfR(m*9.81,4), fr=sfR(mu*FN,4), Fnet=sfR(F-fr,4), ans=sfR(Fnet/m,3);
   return numq("A horizontal force of "+gR(F)+" N is applied to a block of mass "+gF(m)+" kg on a horizontal floor. The coefficient of kinetic friction between the block and the floor is "+gF(mu)+". What is the acceleration of the block? Give your answer in m/s^2.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "The normal force equals the weight on this horizontal surface: "+gF(m)+" × 9.8 = "+iF(FN)+" N. Kinetic friction is "+gF(mu)+" × "+iF(FN)+" = "+iF(fr)+" N. The net force is the applied force minus friction: "+gR(F)+" - "+iF(fr)+" = "+iF(Fnet)+" N. Newton's second law gives the acceleration: "+iF(Fnet)+" / "+gF(m)+" = "+F3(ans)+" m/s^2. The acceleration is "+F3(ans)+" m/s^2 in the direction of the applied force.",
+    "The normal force equals the weight on this horizontal surface: "+gF(m)+" × 9.81 = "+iF(FN)+" N. Kinetic friction is "+gF(mu)+" × "+iF(FN)+" = "+iF(fr)+" N. The net force is the applied force minus friction: "+gR(F)+" - "+iF(fr)+" = "+iF(Fnet)+" N. Newton's second law gives the acceleration: "+iF(Fnet)+" / "+gF(m)+" = "+F3(ans)+" m/s^2. The acceleration is "+F3(ans)+" m/s^2 in the direction of the applied force.",
     {m:m,F:F,mu:mu});
 });
 
 E("u2-62-force-required",2,["PH11.6.2"],2,"gen",function(){
   var m=sfR(rf(5.0,22.0),3), a=sfR(rf(1.0,4.5),3), mu=pick([0.120,0.180,0.240,0.300]);
-  var FN=sfR(m*9.8,4), fr=sfR(mu*FN,4), ma=sfR(m*a,4), ans=sfR(ma+fr,3);
+  var FN=sfR(m*9.81,4), fr=sfR(mu*FN,4), ma=sfR(m*a,4), ans=sfR(ma+fr,3);
   return numq("A crate of mass "+gF(m)+" kg is to be pushed along a horizontal floor with an acceleration of "+gF(a)+" m/s^2. The coefficient of kinetic friction between the crate and the floor is "+gF(mu)+". What horizontal applied force is needed? Give your answer in N.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "The normal force equals the weight: "+gF(m)+" × 9.8 = "+iF(FN)+" N. Kinetic friction is "+gF(mu)+" × "+iF(FN)+" = "+iF(fr)+" N. The net force needed for the acceleration is "+gF(m)+" × "+gF(a)+" = "+iF(ma)+" N. The applied force must supply the net force and overcome friction: "+iF(ma)+" + "+iF(fr)+" = "+F3(ans)+" N. The applied force needed is "+F3(ans)+" N.",
+    "The normal force equals the weight: "+gF(m)+" × 9.81 = "+iF(FN)+" N. Kinetic friction is "+gF(mu)+" × "+iF(FN)+" = "+iF(fr)+" N. The net force needed for the acceleration is "+gF(m)+" × "+gF(a)+" = "+iF(ma)+" N. The applied force must supply the net force and overcome friction: "+iF(ma)+" + "+iF(fr)+" = "+F3(ans)+" N. The applied force needed is "+F3(ans)+" N.",
     {m:m,a:a,mu:mu});
 });
 
@@ -532,11 +562,11 @@ E("u2-62-system-judgement",2,["PH11.6.2"],2,"var",varset([
   },
   function(){
     return mcq("An Atwood machine has two masses of 4.00 kg and 5.00 kg. A student claims the acceleration is the acceleration due to gravity, because the heavier mass simply falls. Which judgement is correct?",
-      "The claim is wrong: the lighter mass must also accelerate, so the total mass being accelerated reduces the acceleration below 9.8 m/s^2",
+      "The claim is wrong: the lighter mass must also accelerate, so the total mass being accelerated reduces the acceleration below 9.81 m/s^2",
       ["The claim is right: the heavier mass falls freely and the rope only guides it",
-       "The claim is wrong: the acceleration is greater than 9.8 m/s^2, because both weights add",
+       "The claim is wrong: the acceleration is greater than 9.81 m/s^2, because both weights add",
        "The claim is right when the masses are close, and wrong only for very different masses"],
-      "The driving force is the difference of the two weights, while both masses must speed up together. Dividing the difference in weight by the total mass gives an acceleration much smaller than 9.8 m/s^2. The claim is wrong.",{});
+      "The driving force is the difference of the two weights, while both masses must speed up together. Dividing the difference in weight by the total mass gives an acceleration much smaller than 9.81 m/s^2. The claim is wrong.",{});
   },
   function(){
     return mcq("An elevator moves upward at a constant velocity of 2.00 m/s, and a student claims the scale under a rider must read more than the rider's weight because the elevator is moving upward. Which judgement is correct?",
@@ -571,12 +601,12 @@ E("u2-62-angled-pull-friction",2,["PH11.6.2"],2,"gen",function(){
   do { // resample until the pull clearly beats friction: the sled must actually accelerate forward
     F=sfR(rf(60.0,140),3); ang=pick([28,36,42]); mu=pick([0.100,0.160,0.220,0.280]);
     rad=ang*Math.PI/180; cosR=sfR(Math.cos(rad),3); sinR=sfR(Math.sin(rad),3);
-    Fx=sfR(F*cosR,4); Fy=sfR(F*sinR,4); wt=sfR(m*9.8,4); FN=sfR(wt-Fy,4); fr=sfR(mu*FN,4); Fnet=sfR(Fx-fr,4);
+    Fx=sfR(F*cosR,4); Fy=sfR(F*sinR,4); wt=sfR(m*9.81,4); FN=sfR(wt-Fy,4); fr=sfR(mu*FN,4); Fnet=sfR(Fx-fr,4);
   } while (Fnet<6);
   var ans=sfR(Fnet/m,3);
   var q=numq("A sled of mass "+gF(m)+" kg is pulled across a level snowfield by a rope at "+ang+" degrees above the horizontal. The rope pulls with "+gR(F)+" N, and the coefficient of kinetic friction between the sled and the snow is "+gF(mu)+". What is the acceleration of the sled? Give your answer in m/s^2.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "Work out the forces in turn. The horizontal component of the pull is "+gR(F)+" × "+fmt(cosR,3)+" = "+iF(Fx)+" N, and the vertical component is "+gR(F)+" × "+fmt(sinR,3)+" = "+iF(Fy)+" N. The weight is "+gF(m)+" × 9.8 = "+iF(wt)+" N, so the normal force is "+iF(wt)+" - "+iF(Fy)+" = "+iF(FN)+" N. Kinetic friction is "+gF(mu)+" × "+iF(FN)+" = "+iF(fr)+" N, and the net horizontal force is "+iF(Fx)+" - "+iF(fr)+" = "+iF(Fnet)+" N. The acceleration is "+iF(Fnet)+" / "+gF(m)+" = "+F3(ans)+" m/s^2 in the direction of the pull.",
+    "Work out the forces in turn. The horizontal component of the pull is "+gR(F)+" × "+fmt(cosR,3)+" = "+iF(Fx)+" N, and the vertical component is "+gR(F)+" × "+fmt(sinR,3)+" = "+iF(Fy)+" N. The weight is "+gF(m)+" × 9.81 = "+iF(wt)+" N, so the normal force is "+iF(wt)+" - "+iF(Fy)+" = "+iF(FN)+" N. Kinetic friction is "+gF(mu)+" × "+iF(FN)+" = "+iF(fr)+" N, and the net horizontal force is "+iF(Fx)+" - "+iF(fr)+" = "+iF(Fnet)+" N. The acceleration is "+iF(Fnet)+" / "+gF(m)+" = "+F3(ans)+" m/s^2 in the direction of the pull.",
     {m:m,F:F,ang:ang,mu:mu});
     q.figure=p22AngScene(gR(F)+" N",ang,"pull","friction");return q;
 });
@@ -586,11 +616,11 @@ E("u2-62-angled-pull-friction",2,["PH11.6.2"],2,"gen",function(){
 E("u2-62-multistep-cr",2,["PH11.6.2"],2,"gen",function(){
   var m=sfR(rf(14.0,26.0),3), F=sfR(rf(70.0,150),3), ang=pick([24,32,38]), mu=pick([0.120,0.180,0.240]), t=pick([3,4,5,6]);
   var rad=ang*Math.PI/180, cosR=sfR(Math.cos(rad),3), sinR=sfR(Math.sin(rad),3);
-  var Fx=sfR(F*cosR,4), Fy=sfR(F*sinR,4), wt=sfR(m*9.8,4), FN=sfR(wt-Fy,4), fr=sfR(mu*FN,4), Fnet=sfR(Fx-fr,4);
+  var Fx=sfR(F*cosR,4), Fy=sfR(F*sinR,4), wt=sfR(m*9.81,4), FN=sfR(wt-Fy,4), fr=sfR(mu*FN,4), Fnet=sfR(Fx-fr,4);
   var a4=sfR(Fnet/m,4), tt=sfR(t*t,4), prod=sfR(a4*tt,4), ans=sfR(prod/2,3);
   return numq("A crate of mass "+gF(m)+" kg starts from rest on a horizontal floor. A rope pulls it with a force of "+gR(F)+" N at an angle of "+ang+" degrees above the horizontal, and the coefficient of kinetic friction between the crate and the floor is "+gF(mu)+". How far does the crate travel in the first "+t+" s? Give your answer in m.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "Resolve the pull first. The horizontal component is "+gR(F)+" × "+fmt(cosR,3)+" = "+iF(Fx)+" N. The vertical component is "+gR(F)+" × "+fmt(sinR,3)+" = "+iF(Fy)+" N. The weight is "+gF(m)+" × 9.8 = "+iF(wt)+" N. The upward component reduces the normal force: "+iF(wt)+" - "+iF(Fy)+" = "+iF(FN)+" N. Kinetic friction is "+gF(mu)+" × "+iF(FN)+" = "+iF(fr)+" N. The net horizontal force is "+iF(Fx)+" - "+iF(fr)+" = "+iF(Fnet)+" N. The acceleration is "+iF(Fnet)+" / "+gF(m)+" = "+iF(a4)+" m/s^2. From rest, the distance is one half times the acceleration times the square of the time. The time squared is "+t+" × "+t+" = "+iF(tt)+" s^2. The acceleration times the time squared is "+iF(a4)+" × "+iF(tt)+" = "+iF(prod)+" m. Halving that gives "+iF(prod)+" / 2 = "+F3(ans)+" m. The crate travels "+F3(ans)+" m in the first "+t+" s.",
+    "Resolve the pull first. The horizontal component is "+gR(F)+" × "+fmt(cosR,3)+" = "+iF(Fx)+" N. The vertical component is "+gR(F)+" × "+fmt(sinR,3)+" = "+iF(Fy)+" N. The weight is "+gF(m)+" × 9.81 = "+iF(wt)+" N. The upward component reduces the normal force: "+iF(wt)+" - "+iF(Fy)+" = "+iF(FN)+" N. Kinetic friction is "+gF(mu)+" × "+iF(FN)+" = "+iF(fr)+" N. The net horizontal force is "+iF(Fx)+" - "+iF(fr)+" = "+iF(Fnet)+" N. The acceleration is "+iF(Fnet)+" / "+gF(m)+" = "+iF(a4)+" m/s^2. From rest, the distance is one half times the acceleration times the square of the time. The time squared is "+t+" × "+t+" = "+iF(tt)+" s^2. The acceleration times the time squared is "+iF(a4)+" × "+iF(tt)+" = "+iF(prod)+" m. Halving that gives "+iF(prod)+" / 2 = "+F3(ans)+" m. The crate travels "+F3(ans)+" m in the first "+t+" s.",
     {m:m,F:F,ang:ang,mu:mu,t:t});
 });
 
@@ -906,10 +936,10 @@ E("u2-64-tradeoff",2,["PH11.6.4"],2,"var",varset([
 // LENGTHS: key=4
 E("u2-64-landing-force",2,["PH11.6.4"],2,"gen",function(){
   var m=sfR(rf(0.0500,0.0700),3), h=sfR(rf(1.80,5.20),3), t=sfR(rf(0.0300,0.120),3);
-  var v=sfR(Math.sqrt(2*9.8*h),4), p=sfR(m*v,4), F=sfR(p/t,4), ans=sfR(F,3);
+  var v=sfR(Math.sqrt(2*9.81*h),4), p=sfR(m*v,4), F=sfR(p/t,4), ans=sfR(F,3);
   return numq("A team's capsule carries an egg of mass "+gF(m)+" kg and is dropped from a height of "+gF(h)+" m. The capsule brings the egg to rest in "+gF(t)+" s, measured from the moment of landing. What is the average force on the egg during the stop? Give your answer in N.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "Find the landing speed first. The egg starts from rest, so v = sqrt(2 × 9.8 × "+gF(h)+") = "+iF(v)+" m/s. The momentum at landing is "+gF(m)+" × "+iF(v)+" = "+iF(p)+" kg·m/s, and because the egg ends at rest, that is also the size of the momentum change. The average force is the change in momentum divided by the stopping time: "+iF(p)+" / "+gF(t)+" = "+iF(F)+" N. So a capsule that stops the egg in "+gF(t)+" s holds the average force on the egg during the stop to "+F3(ans)+" N.",
+    "Find the landing speed first. The egg starts from rest, so v = sqrt(2 × 9.81 × "+gF(h)+") = "+iF(v)+" m/s. The momentum at landing is "+gF(m)+" × "+iF(v)+" = "+iF(p)+" kg·m/s, and because the egg ends at rest, that is also the size of the momentum change. The average force is the change in momentum divided by the stopping time: "+iF(p)+" / "+gF(t)+" = "+iF(F)+" N. So a capsule that stops the egg in "+gF(t)+" s holds the average force on the egg during the stop to "+F3(ans)+" N.",
     {m:m,h:h,t:t});
 });
 
@@ -921,7 +951,7 @@ E("u2-64-landing-force",2,["PH11.6.4"],2,"gen",function(){
 E("u2-64-meets-limit",2,["PH11.6.4"],2,"gen",function(){
   var verdict=ri(0,3);
   var m=sfR(rf(0.0500,0.0700),3), h=sfR(rf(1.80,5.20),3);
-  var v=sfR(Math.sqrt(2*9.8*h),4), p=sfR(m*v,4);
+  var v=sfR(Math.sqrt(2*9.81*h),4), p=sfR(m*v,4);
   var ttT=rf(Math.max(0.034,p/20.0),Math.min(0.062,p/8.00)), L=sfR(p/ttT,3), tt=p/L;
   var passA=(verdict===0||verdict===2), passB=(verdict===1||verdict===2);
   var tA,tB,tries=0;
@@ -939,7 +969,7 @@ E("u2-64-meets-limit",2,["PH11.6.4"],2,"gen",function(){
   var distractors=opts.filter(function(o,i){return i!==verdict;});
   return mcq("Two capsule designs are tested with the same egg, of mass "+gF(m)+" kg, dropped from the same height of "+gF(h)+" m. The egg's shell cracks if the average force on it during the stop exceeds "+gF(L)+" N. Design A stops the egg in "+gF(tA)+" s, and design B stops the egg in "+gF(tB)+" s. Which designs keep the average force at or below the limit?",
     key, distractors,
-    "The landing speed is the same for both designs: v = sqrt(2 × 9.8 × "+gF(h)+") = "+iF(v)+" m/s, so the momentum at landing is "+gF(m)+" × "+iF(v)+" = "+iF(p)+" kg·m/s for each design. A design meets the limit only if it stops the egg in at least "+iF(p)+" / "+gF(L)+" = "+iF(tt4)+" s. Design A's average force is "+iF(p)+" / "+gF(tA)+" = "+iF(FA)+" N, which is "+(passA?"at or below":"above")+" the limit of "+gF(L)+" N. Design B's average force is "+iF(p)+" / "+gF(tB)+" = "+iF(FB)+" N, which is "+(passB?"at or below":"above")+" the limit. "+key+".",
+    "The landing speed is the same for both designs: v = sqrt(2 × 9.81 × "+gF(h)+") = "+iF(v)+" m/s, so the momentum at landing is "+gF(m)+" × "+iF(v)+" = "+iF(p)+" kg·m/s for each design. A design meets the limit only if it stops the egg in at least "+iF(p)+" / "+gF(L)+" = "+iF(tt4)+" s. Design A's average force is "+iF(p)+" / "+gF(tA)+" = "+iF(FA)+" N, which is "+(passA?"at or below":"above")+" the limit of "+gF(L)+" N. Design B's average force is "+iF(p)+" / "+gF(tB)+" = "+iF(FB)+" N, which is "+(passB?"at or below":"above")+" the limit. "+key+".",
     {m:m,h:h,limit:L,tA:tA,tB:tB,verdict:["onlyA","onlyB","both","neither"][verdict]});
 });
 

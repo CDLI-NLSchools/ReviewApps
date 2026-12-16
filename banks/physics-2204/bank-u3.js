@@ -82,13 +82,24 @@
 // BIMODAL: u3-716-chain-reaction=b
 // BIMODAL: u3-716-per-nucleon=b
 // Physics 2204 Unit 3 Work and Energy question bank
-// Constants used as literals: g = 9.8 m/s^2, c = 3.00 x 10^8 m/s.
+// Constants used as literals: g = 9.81 m/s^2, c = 3.00 x 10^8 m/s.
 // (The shared constants PHYS_G and PHYS_C are defined only in the built
 // app preamble, not in the bank-check harness, so this file uses the
 // literal values to keep the self-test green.)
 
 /* ---------- 7.1 Force, distance and work ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u3-71-work-opposing
+// CONTEXT: u3-75-two-point-speed
+// CONTEXT: u3-79-spring-launch-cr
+// CONTEXT: u3-712-classify-cr
+// CONTEXT: u3-712-classify-mcq
+// CONTEXT: u3-712-elastic-check
+// CONTEXT: u3-712-best-method
 E("u3-71-work-parallel",3,["PH11.7.1"],2,"gen",function(){
   var ctx=pick(["A worker pushes a crate","A student pushes a trolley","A ferry worker pushes a loaded cart","A custodian pushes a floor polisher"]);
   var F=sfR(rf(20,90),3),d=sfR(rf(2,11),3),W=sfR(F*d,3);
@@ -142,10 +153,10 @@ E("u3-71-work-opposing",3,["PH11.7.1"],1,"var",varset([
 ]));
 
 E("u3-71-work-lift",3,["PH11.7.1"],2,"gen",function(){
-  var m=sfR(rf(2,12),3),h=sfR(rf(1,6),3),w=sfR(m*9.8,4),W=sfR(w*h,3);
+  var m=sfR(rf(2,12),3),h=sfR(rf(1,6),3),w=sfR(m*9.81,4),W=sfR(w*h,3);
   var ctx=pick(["A worker lifts a box","A student lifts a backpack","A dock worker lifts a crate","A lifter raises a loaded tote"]);
   return numq(ctx+" of mass "+gF(m)+" kg straight up at a constant velocity through a height of "+gF(h)+" m. How much work is done by the lifting force? Give your answer in J.",W,Math.max(0.02*Math.abs(W),1e-9),
-  "At a constant velocity the lifting force equals the weight. The weight is "+gF(m)+" kg × 9.8 m/s^2 = "+iF(w)+" N. Then "+iF(w)+" N × "+gF(h)+" m = "+F3(W)+" J. The lifting force does "+F3(W)+" J of work.",{m:m,h:h});
+  "At a constant velocity the lifting force equals the weight. The weight is "+gF(m)+" kg × 9.81 m/s^2 = "+iF(w)+" N. Then "+iF(w)+" N × "+gF(h)+" m = "+F3(W)+" J. The lifting force does "+F3(W)+" J of work.",{m:m,h:h});
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. The work of the push and the work of friction, added with their signs: two taught computations and a signed sum.
@@ -194,10 +205,10 @@ E("u3-72-ke-basic",3,["PH11.7.2"],2,"gen",function(){
 });
 
 E("u3-72-eg-basic",3,["PH11.7.2"],2,"gen",function(){
-  var m=sfR(rf(2,12),3),h=sfR(rf(1,8),3),w=sfR(m*9.8,4),eg=sfR(w*h,3);
+  var m=sfR(rf(2,12),3),h=sfR(rf(1,8),3),w=sfR(m*9.81,4),eg=sfR(w*h,3);
   var ctx=pick(["A toolbox of mass","A crate of mass","A backpack of mass","A bucket of mass"]);
   return numq(ctx+" "+gF(m)+" kg sits "+gF(h)+" m above the ground, which is taken as the reference level. What is its gravitational potential energy? Give your answer in J.",eg,Math.max(0.02*Math.abs(eg),1e-9),
-  "Gravitational potential energy is Eg = m g h, measured from the stated reference level, the ground. The weight is "+gF(m)+" kg × 9.8 m/s^2 = "+iF(w)+" N. Then "+iF(w)+" N × "+gF(h)+" m = "+F3(eg)+" J. The gravitational potential energy is "+F3(eg)+" J.",{m:m,h:h});
+  "Gravitational potential energy is Eg = m g h, measured from the stated reference level, the ground. The weight is "+gF(m)+" kg × 9.81 m/s^2 = "+iF(w)+" N. Then "+iF(w)+" N × "+gF(h)+" m = "+F3(eg)+" J. The gravitational potential energy is "+F3(eg)+" J.",{m:m,h:h});
 });
 
 E("u3-72-reference-level",3,["PH11.7.2"],1,"var",varset([
@@ -243,11 +254,11 @@ E("u3-72-speed-from-ke",3,["PH11.7.2"],2,"gen",function(){
 });
 
 E("u3-72-eg-mcq",3,["PH11.7.2"],2,"gen",function(){
-  var m=sfR(rf(2,12),3),h=sfR(rf(2,8),3),w=sfR(m*9.8,4),eg=sfR(w*h,3);
+  var m=sfR(rf(2,12),3),h=sfR(rf(2,8),3),w=sfR(m*9.81,4),eg=sfR(w*h,3);
   return mcq("A "+gF(m)+" kg load is raised "+gF(h)+" m above the floor, taken as the reference level. What is its gravitational potential energy?",
     F3(eg)+" J",
     [F3(w)+" J",F3(m*h)+" J",F3(2*eg)+" J"],
-    "Gravitational potential energy is Eg = m g h. The weight is "+gF(m)+" kg × 9.8 m/s^2 = "+iF(w)+" N. Then "+iF(w)+" N × "+gF(h)+" m = "+F3(eg)+" J. The gravitational potential energy is "+F3(eg)+" J.",{m:m,h:h});
+    "Gravitational potential energy is Eg = m g h. The weight is "+gF(m)+" kg × 9.81 m/s^2 = "+iF(w)+" N. Then "+iF(w)+" N × "+gF(h)+" m = "+F3(eg)+" J. The gravitational potential energy is "+F3(eg)+" J.",{m:m,h:h});
 });
 
 
@@ -470,9 +481,9 @@ E("u3-74-find-ek",3,["PH11.7.4"],2,"gen",function(){
 E("u3-74-find-height",3,["PH11.7.4"],2,"gen",function(){
   var m=sfR(rf(2,6),3),v=sfR(rf(2,6),3),em=sfR(rf(150,400),3);
   var v2=sfR(v*v,4),hm=sfR(0.5*m,4),ek=sfR(hm*v2,3);
-  var eg=sfR(em-ek,3),w=sfR(m*9.8,4),h=sfR(eg/w,3);
+  var eg=sfR(em-ek,3),w=sfR(m*9.81,4),h=sfR(eg/w,3);
   return numq("A "+gF(m)+" kg object moving at "+gF(v)+" m/s has a mechanical energy of "+gR(em)+" J. How high is the object above the reference level? Give your answer in m.",h,Math.max(0.02*Math.abs(h),1e-9),
-  "First find the kinetic energy. The speed squared is "+gF(v)+" m/s × "+gF(v)+" m/s = "+iF(v2)+" m^2/s^2. Half the mass is 0.500 × "+gF(m)+" kg = "+iF(hm)+" kg. The kinetic energy is "+iF(hm)+" kg × "+iF(v2)+" m^2/s^2 = "+F3(ek)+" J. The rest of the mechanical energy is gravitational: "+gR(em)+" J - "+F3(ek)+" J = "+F3(eg)+" J. The weight is "+gF(m)+" kg × 9.8 m/s^2 = "+iF(w)+" N. The height is "+F3(eg)+" J / "+iF(w)+" N = "+F3(h)+" m. The object is "+F3(h)+" m above the reference level.",{m:m,v:v,em:em});
+  "First find the kinetic energy. The speed squared is "+gF(v)+" m/s × "+gF(v)+" m/s = "+iF(v2)+" m^2/s^2. Half the mass is 0.500 × "+gF(m)+" kg = "+iF(hm)+" kg. The kinetic energy is "+iF(hm)+" kg × "+iF(v2)+" m^2/s^2 = "+F3(ek)+" J. The rest of the mechanical energy is gravitational: "+gR(em)+" J - "+F3(ek)+" J = "+F3(eg)+" J. The weight is "+gF(m)+" kg × 9.81 m/s^2 = "+iF(w)+" N. The height is "+F3(eg)+" J / "+iF(w)+" N = "+F3(h)+" m. The object is "+F3(h)+" m above the reference level.",{m:m,v:v,em:em});
 });
 
 
@@ -484,11 +495,11 @@ E("u3-74-total-from-motion",3,["PH11.7.4"],2,"gen",function(){
   var v=sfR(rf(1,20),3);
   var h=sfR(rf(0.5,25),3);
   var Ek=sfR(0.5*m*v*v,4);
-  var Ep=sfR(m*9.8*h,4);
+  var Ep=sfR(m*9.81*h,4);
   var E=sfR(Ek+Ep,3);
   return numq("A "+gF(m)+" kg object moves at "+gF(v)+" m/s at a height of "+gF(h)+" m above the chosen reference level. What is its total mechanical energy? Give your answer in J.",
     E,Math.max(0.02*Math.abs(E),1e-9),
-    "First calculate the kinetic energy: Ek = 0.5 × "+gF(m)+" kg × ("+gF(v)+" m/s)^2 = "+iF(Ek)+" J. Next calculate the gravitational potential energy: Ep = "+gF(m)+" kg × 9.8 m/s^2 × "+gF(h)+" m = "+iF(Ep)+" J. Total mechanical energy is the sum: E = "+iF(Ek)+" J + "+iF(Ep)+" J = "+F3(E)+" J. The total mechanical energy is "+F3(E)+" J.",
+    "First calculate the kinetic energy: Ek = 0.5 × "+gF(m)+" kg × ("+gF(v)+" m/s)^2 = "+iF(Ek)+" J. Next calculate the gravitational potential energy: Ep = "+gF(m)+" kg × 9.81 m/s^2 × "+gF(h)+" m = "+iF(Ep)+" J. Total mechanical energy is the sum: E = "+iF(Ek)+" J + "+iF(Ep)+" J = "+F3(E)+" J. The total mechanical energy is "+F3(E)+" J.",
     {m:m,v:v,h:h});
 });
 
@@ -501,7 +512,7 @@ E("u3-74-zero-point-shift",3,["PH11.7.4"],2,"gen",function(){
   var dir="decrease";
   var m=sfR(rf(1,20),3);
   var dh=sfR(rf(0.3,2),3);
-  var dE=sfR(m*9.8*dh,4);
+  var dE=sfR(m*9.81*dh,4);
   var dEStr=F3(dE);
   var key="Ep decreases by "+dEStr+" J and mechanical energy decreases by "+dEStr+" J";
   var d1="Ep decreases by "+dEStr+" J and mechanical energy remains unchanged";
@@ -509,7 +520,7 @@ E("u3-74-zero-point-shift",3,["PH11.7.4"],2,"gen",function(){
   var d3="Ep remains unchanged and kinetic energy decreases by "+dEStr+" J";
   return mcq("A "+gF(m)+" kg object is moving across a shelf above a laboratory floor. If the zero-potential-energy reference level is raised from the floor to a tabletop "+gF(dh)+" m higher, what happens to the object's gravitational potential energy (Ep) and total mechanical energy?",
     key,[d1,d2,d3],
-    "Raising the reference level by "+gF(dh)+" m reduces the object's height above the reference level by "+gF(dh)+" m. Therefore, Ep decreases by ΔEp = "+gF(m)+" kg × 9.8 m/s^2 × "+gF(dh)+" m = "+iF(dE)+" J (or "+dEStr+" J). Because kinetic energy depends only on mass and speed, it does not change when the reference level moves. Since mechanical energy is E = Ek + Ep, mechanical energy decreases by the exact same amount. "+key+".",
+    "Raising the reference level by "+gF(dh)+" m reduces the object's height above the reference level by "+gF(dh)+" m. Therefore, Ep decreases by ΔEp = "+gF(m)+" kg × 9.81 m/s^2 × "+gF(dh)+" m = "+iF(dE)+" J (or "+dEStr+" J). Because kinetic energy depends only on mass and speed, it does not change when the reference level moves. Since mechanical energy is E = Ek + Ep, mechanical energy decreases by the exact same amount. "+key+".",
     {dir:dir,m:m,dh:dh,dE:sfR(dE,3)});
 });
 /* ---------- 7.5 Kinematics and dynamics using mechanical energy ---------- */
@@ -552,7 +563,7 @@ E("u3-75-slide-speed",3,["PH11.7.5"],2,"gen",function(){
   var m=sfR(rf(5,40),3),h=sfR(rf(2,8),3),v2=sfR(19.6*h,4),v=sfR(Math.sqrt(v2),3);
   var q=mcq("A "+gF(m)+" kg sled starts from rest at the top of a frictionless slope "+gF(h)+" m above the bottom, taken as the reference level. What is the speed of the sled at the bottom?",
     F3(v)+" m/s",
-    [F3(Math.sqrt(9.8*h))+" m/s",F3(2*9.8*h)+" m/s",F3(2*v)+" m/s"],
+    [F3(Math.sqrt(9.81*h))+" m/s",F3(2*9.81*h)+" m/s",F3(2*v)+" m/s"],
     "Gravitational potential energy lost becomes kinetic energy gained, and the mass cancels. The speed squared is 19.6 m/s^2 × "+gF(h)+" m = "+iF(v2)+" m^2/s^2. The speed is the square root of "+iF(v2)+" m^2/s^2, which is "+F3(v)+" m/s.",{m:m,h:h});
     q.figure=p22Incline(gF(h)+" m");return q;
 });
@@ -573,24 +584,24 @@ E("u3-75-pendulum",3,["PH11.7.5"],2,"gen",function(){
 E("u3-75-two-point-speed",3,["PH11.7.5"],2,"gen",function(){
   var hA=sfR(rf(5,30),3);
   var vA=sfR(rf(2,12),3);
-  var eA=sfR(0.5*vA*vA+9.8*hA,4);
+  var eA=sfR(0.5*vA*vA+9.81*hA,4);
   var hB,tries=0;
   do{
     hB=sfR(rf(1,25),3);
     tries++;
-  }while((9.8*hB>=eA-2||Math.abs(hB-hA)<1)&&tries<80);
-  if(9.8*hB>=eA-2){hB=sfR(Math.max(1,(eA-4)/9.8),3);}
-  var halfVbSq=sfR(eA-9.8*hB,4);
+  }while((9.81*hB>=eA-2||Math.abs(hB-hA)<1)&&tries<80);
+  if(9.81*hB>=eA-2){hB=sfR(Math.max(1,(eA-4)/9.81),3);}
+  var halfVbSq=sfR(eA-9.81*hB,4);
   var vB=sfR(Math.sqrt(2*halfVbSq),3);
   return numq("A roller coaster car passes point A at a height of "+gF(hA)+" m moving at "+gF(vA)+" m/s along a frictionless track. What is its speed when it reaches point B at a height of "+gF(hB)+" m? Give your answer in m/s.",
     vB,Math.max(0.02*Math.abs(vB),1e-9),
-    "With friction neglected, mechanical energy is conserved: 0.5 v_A^2 + g h_A = 0.5 v_B^2 + g h_B (mass cancels). At point A, 0.5 × ("+gF(vA)+" m/s)^2 + 9.8 m/s^2 × "+gF(hA)+" m = "+iF(eA)+" J/kg. Subtracting g h_B at point B gives 0.5 v_B^2 = "+iF(eA)+" J/kg - (9.8 m/s^2 × "+gF(hB)+" m) = "+iF(halfVbSq)+" J/kg. Solving for speed gives v_B = sqrt(2 × "+iF(halfVbSq)+" J/kg) = "+F3(vB)+" m/s. The speed at point B is "+F3(vB)+" m/s.",
+    "With friction neglected, mechanical energy is conserved: 0.5 v_A^2 + g h_A = 0.5 v_B^2 + g h_B (mass cancels). At point A, 0.5 × ("+gF(vA)+" m/s)^2 + 9.81 m/s^2 × "+gF(hA)+" m = "+iF(eA)+" J/kg. Subtracting g h_B at point B gives 0.5 v_B^2 = "+iF(eA)+" J/kg - (9.81 m/s^2 × "+gF(hB)+" m) = "+iF(halfVbSq)+" J/kg. Solving for speed gives v_B = sqrt(2 × "+iF(halfVbSq)+" J/kg) = "+F3(vB)+" m/s. The speed at point B is "+F3(vB)+" m/s.",
     {hA:hA,vA:vA,hB:hB});
 });
 /* ---------- 7.6 Conservation of energy with heat ---------- */
 
 E("u3-76-friction-cr",3,["PH11.7.6"],2,"gen",function(){
-  var m=sfR(rf(3,8),3),h=sfR(rf(3,7),3),w=sfR(m*9.8,4),eg=sfR(w*h,3);
+  var m=sfR(rf(3,8),3),h=sfR(rf(3,7),3),w=sfR(m*9.81,4),eg=sfR(w*h,3);
   var f=sfR(rf(10,25),3),s=sfR(rf(3,6),3);
   // Guard (Nov 2026): a slope length at or below the height cannot exist, so redraw it above the height; if that would make friction heat reach the starting potential energy, cap it just below that bound instead.
   if(s<=h){s=sfR(h+rf(0.5,3),3);if(f*s>=0.98*eg)s=sfR(0.95*eg/f,3);}
@@ -599,7 +610,7 @@ E("u3-76-friction-cr",3,["PH11.7.6"],2,"gen",function(){
   var Q=sfR(f*s,3);
   var ekf=sfR(eg-Q,3),twoEk=sfR(2*ekf,4),v2=sfR(twoEk/m,4),v=sfR(Math.sqrt(v2),3);
   var q=numq("A "+gF(m)+" kg block starts from rest at the top of a slope "+gF(h)+" m above the bottom, taken as the reference level. As it slides down a slope of length "+gF(s)+" m, friction of "+gF(f)+" N acts on it. What is its speed at the bottom? Give your answer in m/s.",v,Math.max(0.02*Math.abs(v),1e-9),
-  "Use conservation of energy with a heat term. The weight is "+gF(m)+" kg × 9.8 m/s^2 = "+iF(w)+" N. The starting gravitational potential energy is "+iF(w)+" N × "+gF(h)+" m = "+F3(eg)+" J. Friction produces heat of "+gF(f)+" N × "+gF(s)+" m = "+F3(Q)+" J. The kinetic energy at the bottom is "+F3(eg)+" J - "+F3(Q)+" J = "+F3(ekf)+" J, so the account balances: potential energy at the top equals kinetic energy at the bottom plus heat. Twice the final kinetic energy is 2 × "+F3(ekf)+" J = "+iF(twoEk)+" J. Then "+iF(twoEk)+" J / "+gF(m)+" kg = "+iF(v2)+" m^2/s^2. The speed is the square root of "+iF(v2)+" m^2/s^2, which is "+F3(v)+" m/s.",{m:m,h:h,f:f,s:s});
+  "Use conservation of energy with a heat term. The weight is "+gF(m)+" kg × 9.81 m/s^2 = "+iF(w)+" N. The starting gravitational potential energy is "+iF(w)+" N × "+gF(h)+" m = "+F3(eg)+" J. Friction produces heat of "+gF(f)+" N × "+gF(s)+" m = "+F3(Q)+" J. The kinetic energy at the bottom is "+F3(eg)+" J - "+F3(Q)+" J = "+F3(ekf)+" J, so the account balances: potential energy at the top equals kinetic energy at the bottom plus heat. Twice the final kinetic energy is 2 × "+F3(ekf)+" J = "+iF(twoEk)+" J. Then "+iF(twoEk)+" J / "+gF(m)+" kg = "+iF(v2)+" m^2/s^2. The speed is the square root of "+iF(v2)+" m^2/s^2, which is "+F3(v)+" m/s.",{m:m,h:h,f:f,s:s});
   if(s>h)q.figure=p22Ramp({h:h,s:s,hLabel:gF(h)+" m",sLabel:gF(s)+" m",ref:true});return q;
 });
 
@@ -649,11 +660,11 @@ E("u3-76-systems",3,["PH11.7.6"],1,"var",varset([
 // LEVELBASIS: u3-76-final-speed-heat=the energy account with a stated heat loss, solved for the final speed
 E("u3-76-final-speed-heat",3,["PH11.7.6"],2,"gen",function(){
   var m=sfR(rf(2,5),3),vi=sfR(rf(2,4),3),h=sfR(rf(2,5),3),Q=sfR(rf(20,80),3);
-  var w=sfR(m*9.8,4),eg=sfR(w*h,3);
+  var w=sfR(m*9.81,4),eg=sfR(w*h,3);
   var hm=sfR(0.5*m,4),v2i=sfR(vi*vi,4),eki=sfR(hm*v2i,3);
   var etot=sfR(eki+eg,3),ekf=sfR(etot-Q,3),twoEk=sfR(2*ekf,4),v2=sfR(twoEk/m,4),v=sfR(Math.sqrt(v2),3);
   var q=numq("A "+gF(m)+" kg cart is moving at "+gF(vi)+" m/s at the top of a slope "+gF(h)+" m above the bottom, taken as the reference level. It slides to the bottom, and friction produces "+gF(Q)+" J of heat during the slide. What is its speed at the bottom? Give your answer in m/s.",v,Math.max(0.02*Math.abs(v),1e-9),
-  "Start with the total energy at the top. The weight is "+gF(m)+" kg × 9.8 m/s^2 = "+iF(w)+" N, so the gravitational potential energy is "+iF(w)+" N × "+gF(h)+" m = "+F3(eg)+" J. Half the mass is 0.500 × "+gF(m)+" kg = "+iF(hm)+" kg. The initial speed squared is "+gF(vi)+" m/s × "+gF(vi)+" m/s = "+iF(v2i)+" m^2/s^2, so the initial kinetic energy is "+iF(hm)+" kg × "+iF(v2i)+" m^2/s^2 = "+F3(eki)+" J. The total at the top is "+F3(eki)+" J + "+F3(eg)+" J = "+F3(etot)+" J. After the heat loss, the kinetic energy at the bottom is "+F3(etot)+" J - "+gF(Q)+" J = "+F3(ekf)+" J. Twice that is 2 × "+F3(ekf)+" J = "+iF(twoEk)+" J. Then "+iF(twoEk)+" J / "+gF(m)+" kg = "+iF(v2)+" m^2/s^2. The speed is the square root of "+iF(v2)+" m^2/s^2, which is "+F3(v)+" m/s.",{m:m,vi:vi,h:h,Q:Q});
+  "Start with the total energy at the top. The weight is "+gF(m)+" kg × 9.81 m/s^2 = "+iF(w)+" N, so the gravitational potential energy is "+iF(w)+" N × "+gF(h)+" m = "+F3(eg)+" J. Half the mass is 0.500 × "+gF(m)+" kg = "+iF(hm)+" kg. The initial speed squared is "+gF(vi)+" m/s × "+gF(vi)+" m/s = "+iF(v2i)+" m^2/s^2, so the initial kinetic energy is "+iF(hm)+" kg × "+iF(v2i)+" m^2/s^2 = "+F3(eki)+" J. The total at the top is "+F3(eki)+" J + "+F3(eg)+" J = "+F3(etot)+" J. After the heat loss, the kinetic energy at the bottom is "+F3(etot)+" J - "+gF(Q)+" J = "+F3(ekf)+" J. Twice that is 2 × "+F3(ekf)+" J = "+iF(twoEk)+" J. Then "+iF(twoEk)+" J / "+gF(m)+" kg = "+iF(v2)+" m^2/s^2. The speed is the square root of "+iF(v2)+" m^2/s^2, which is "+F3(v)+" m/s.",{m:m,vi:vi,h:h,Q:Q});
   q.figure=p22Ramp({h:h,hLabel:gF(h)+" m",ref:true});return q;
 });
 
@@ -677,16 +688,16 @@ E("u3-76-friction-force",3,["PH11.7.6"],2,"gen",function(){
   var m=sfR(rf(1,20),3);
   var h=sfR(rf(1,10),3);
   var d=sfR(rf(h+1,3*h),3);
-  var vMax=Math.sqrt(2*9.8*h);
+  var vMax=Math.sqrt(2*9.81*h);
   var vf=sfR(rf(2,0.9*vMax),3);
   if(vf>=0.95*vMax){vf=sfR(0.7*vMax,3);}
-  var Ep=sfR(m*9.8*h,4);
+  var Ep=sfR(m*9.81*h,4);
   var Ek=sfR(0.5*m*vf*vf,4);
   var Eheat=sfR(Ep-Ek,4);
   var ff=sfR(Eheat/d,3);
   return numq("A "+gF(m)+" kg block starts from rest at the top of a rough ramp "+gF(d)+" m long and slides down through a vertical drop of "+gF(h)+" m, reaching the bottom at "+gF(vf)+" m/s. What is the magnitude of the average friction force acting on the block? Give your answer in N.",
     ff,Math.max(0.02*Math.abs(ff),1e-9),
-    "The gravitational potential energy lost is Ep = "+gF(m)+" kg × 9.8 m/s^2 × "+gF(h)+" m = "+iF(Ep)+" J. The kinetic energy gained is Ek = 0.5 × "+gF(m)+" kg × ("+gF(vf)+" m/s)^2 = "+iF(Ek)+" J. By conservation of energy, the energy converted to heat is E_heat = "+iF(Ep)+" J - "+iF(Ek)+" J = "+iF(Eheat)+" J. Since E_heat = F_f × d, the average friction force is F_f = "+iF(Eheat)+" J / "+gF(d)+" m = "+F3(ff)+" N. The average friction force is "+F3(ff)+" N.",
+    "The gravitational potential energy lost is Ep = "+gF(m)+" kg × 9.81 m/s^2 × "+gF(h)+" m = "+iF(Ep)+" J. The kinetic energy gained is Ek = 0.5 × "+gF(m)+" kg × ("+gF(vf)+" m/s)^2 = "+iF(Ek)+" J. By conservation of energy, the energy converted to heat is E_heat = "+iF(Ep)+" J - "+iF(Ek)+" J = "+iF(Eheat)+" J. Since E_heat = F_f × d, the average friction force is F_f = "+iF(Eheat)+" J / "+gF(d)+" m = "+F3(ff)+" N. The average friction force is "+F3(ff)+" N.",
     {m:m,h:h,d:d,vf:vf});
 });
 /* ---------- 7.7 Efficiency ---------- */
@@ -729,13 +740,13 @@ E("u3-77-input-needed",3,["PH11.7.7"],2,"gen",function(){
 E("u3-77-efficiency-cr",3,["PH11.7.7"],2,"gen",function(){
   var m=sfR(rf(5,40),3);
   var h=sfR(rf(2,10),3);
-  var Eout=sfR(m*9.8*h,4);
+  var Eout=sfR(m*9.81*h,4);
   var targetEff=sfR(rf(35,85),3);
   var Ein=sfR(Eout/(targetEff/100),3);
   var eff=sfR((Eout/Ein)*100,3);
   return numq("An electric hoist lifts a "+gF(m)+" kg crate vertically through "+gF(h)+" m while drawing "+gR(Ein)+" J of electrical energy. What is the percent efficiency of the hoist? Give your answer in %.",
     eff,Math.max(0.02*Math.abs(eff),1e-9),
-    "The useful energy output is the gain in gravitational potential energy: E_out = "+gF(m)+" kg × 9.8 m/s^2 × "+gF(h)+" m = "+iF(Eout)+" J. Percent efficiency is useful output divided by total input times 100%: efficiency = ("+iF(Eout)+" J / "+gR(Ein)+" J) × 100% = "+F3(eff)+"%. The percent efficiency of the hoist is "+F3(eff)+"%.",
+    "The useful energy output is the gain in gravitational potential energy: E_out = "+gF(m)+" kg × 9.81 m/s^2 × "+gF(h)+" m = "+iF(Eout)+" J. Percent efficiency is useful output divided by total input times 100%: efficiency = ("+iF(Eout)+" J / "+gR(Ein)+" J) × 100% = "+F3(eff)+"%. The percent efficiency of the hoist is "+F3(eff)+"%.",
     {m:m,h:h,Ein:Ein});
 });
 
@@ -794,15 +805,15 @@ E("u3-77-compare-devices",3,["PH11.7.7"],2,"gen",function(){
 
 E("u3-78-power-cr",3,["PH11.7.8"],2,"gen",function(){
   var branch=pick(["power","time"]);
-  var m=sfR(rf(5,15),3),h=sfR(rf(2,5),3),w=sfR(m*9.8,4),W=sfR(w*h,3);
+  var m=sfR(rf(5,15),3),h=sfR(rf(2,5),3),w=sfR(m*9.81,4),W=sfR(w*h,3);
   if(branch==="power"){
     var t=sfR(rf(4,12),3),P=sfR(W/t,3);
     return numq("A hoist lifts a "+gF(m)+" kg load at a constant speed through a height of "+gF(h)+" m in "+gF(t)+" s. What is the power output of the hoist? Give your answer in W.",P,Math.max(0.02*Math.abs(P),1e-9),
-    "At a constant speed the lifting force equals the weight. The weight is "+gF(m)+" kg × 9.8 m/s^2 = "+iF(w)+" N. The work is "+iF(w)+" N × "+gF(h)+" m = "+F3(W)+" J. Power is work divided by time: "+F3(W)+" J / "+gF(t)+" s = "+F3(P)+" W. The power output is "+F3(P)+" W.",{m:m,h:h,t:t});
+    "At a constant speed the lifting force equals the weight. The weight is "+gF(m)+" kg × 9.81 m/s^2 = "+iF(w)+" N. The work is "+iF(w)+" N × "+gF(h)+" m = "+F3(W)+" J. Power is work divided by time: "+F3(W)+" J / "+gF(t)+" s = "+F3(P)+" W. The power output is "+F3(P)+" W.",{m:m,h:h,t:t});
   }
   var P=sfR(rf(50,200),3),t=sfR(W/P,3);
   return numq("A hoist with a power output of "+gR(P)+" W lifts a "+gF(m)+" kg load at a constant speed through a height of "+gF(h)+" m. How long does the lift take? Give your answer in s.",t,Math.max(0.02*Math.abs(t),1e-9),
-  "At a constant speed the lifting force equals the weight. The weight is "+gF(m)+" kg × 9.8 m/s^2 = "+iF(w)+" N. The work needed is "+iF(w)+" N × "+gF(h)+" m = "+F3(W)+" J. Time is work divided by power: "+F3(W)+" J / "+gR(P)+" W = "+F3(t)+" s. The lift takes "+F3(t)+" s.",{m:m,h:h,P:P});
+  "At a constant speed the lifting force equals the weight. The weight is "+gF(m)+" kg × 9.81 m/s^2 = "+iF(w)+" N. The work needed is "+iF(w)+" N × "+gF(h)+" m = "+F3(W)+" J. Time is work divided by power: "+F3(W)+" J / "+gR(P)+" W = "+F3(t)+" s. The lift takes "+F3(t)+" s.",{m:m,h:h,P:P});
 });
 
 E("u3-78-power-basic",3,["PH11.7.8"],2,"gen",function(){
@@ -813,9 +824,9 @@ E("u3-78-power-basic",3,["PH11.7.8"],2,"gen",function(){
 });
 
 E("u3-78-power-fv",3,["PH11.7.8"],2,"gen",function(){
-  var m=sfR(rf(10,50),3),v=sfR(rf(0.5,1.5),3),w=sfR(m*9.8,4),P=sfR(w*v,3);
+  var m=sfR(rf(10,50),3),v=sfR(rf(0.5,1.5),3),w=sfR(m*9.81,4),P=sfR(w*v,3);
   return numq("A motor lifts a "+gF(m)+" kg load straight up at a constant speed of "+gF(v)+" m/s. What is the power output of the motor? Give your answer in W.",P,Math.max(0.02*Math.abs(P),1e-9),
-  "At a constant speed the lifting force equals the weight, and power is force times speed: P = F v. The weight is "+gF(m)+" kg × 9.8 m/s^2 = "+iF(w)+" N. Then "+iF(w)+" N × "+gF(v)+" m/s = "+F3(P)+" W. The power output is "+F3(P)+" W.",{m:m,v:v});
+  "At a constant speed the lifting force equals the weight, and power is force times speed: P = F v. The weight is "+gF(m)+" kg × 9.81 m/s^2 = "+iF(w)+" N. Then "+iF(w)+" N × "+gF(v)+" m/s = "+F3(P)+" W. The power output is "+F3(P)+" W.",{m:m,v:v});
 });
 
 E("u3-78-time-work",3,["PH11.7.8"],2,"gen",function(){
@@ -997,7 +1008,7 @@ E("u3-710-direction",3,["PH11.7.10"],1,"var",varset([
     return mcq("A mass on a horizontal spring passes through the equilibrium position. What is its acceleration at that instant?",
       "Zero, because the spring force is zero at equilibrium",
       ["A maximum, because its speed is a maximum there",
-       "Equal to 9.8 m/s^2 downward",
+       "Equal to 9.81 m/s^2 downward",
        "The same as at the ends of the motion"],
       "At equilibrium the displacement is zero, so a = (k/m) x is zero. The speed is greatest at equilibrium, but the acceleration is zero there.",{});
   },

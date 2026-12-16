@@ -47,6 +47,13 @@
 
 /* ---------- 8.1 Wave characteristics ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u4-84-speed-by-resonance
+// CONTEXT: u4-85-which-travels
+// CONTEXT: u4-86-diffraction-design
 E("u4-81-type-motion",4,["PH11.8.1"],1,"var",varset([
   function(){
     return mcq("A wave travels along a rope. Each bit of rope moves up and down while the wave pattern moves along the rope. How does the motion of the rope particles compare with the direction the energy travels?",
