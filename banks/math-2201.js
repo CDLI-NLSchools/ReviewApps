@@ -1766,18 +1766,19 @@ E("u5-pk-freq-mean", 5, ["8.7"], 2, "gen", function () {
      { t: fmtF(dDouble, 2), fb: "That counts the last row of the table twice before dividing, which inflates the total." }],
     sol, { mode: "gap-freq-mean-mc", S: S, N: N });
 }, ["A frequency table mean weights each value by how often it occurs, then divides by the total count.", "Multiply each pet count by its number of households as the first step."]);
+// Rewritten December 16, 2026 under Jason's no-bolt-on ruling: the graded answer is
+// the prediction itself; the earlier excess over a manufactured threshold is removed,
+// matching the Math 9 source entry u9-gap-sample-scale-cr.
 E("u5-pk-sample-scale", 5, ["8.19"], 2, "gen", function () {
   var ns = pick([40, 50, 60, 80, 100]);
   var c = ri(6, Math.floor(ns * 0.7));
   var k = ri(6, 15);
   var pop = ns * k, pred = c * k;
-  var T = Math.max(10, (Math.floor(pred / 10) - ri(0, 3)) * 10);
-  if (T >= pred) T = pred - 10;
-  var ans = pred - T;
-  var prompt = "A survey of " + ns + " students finds that " + c + " of them walk to school. The whole school has " + fmt(pop) + " students. Predict how many students in the whole school walk to school, and find how many more that prediction is than " + fmt(T) + " students. Give the excess as your answer.";
-  var sol = "Scale the sample count up to the population first: \\[ \\begin{aligned} \\text{scale} &= " + fmt(pop) + " \\div " + ns + " = " + k + " \\\\ \\text{prediction} &= " + c + " \\times " + k + " = " + pred + " \\\\ \\text{excess} &= " + pred + " - " + fmt(T) + " = " + ans + " \\end{aligned} \\] The answer is <b>" + ans + "</b>.";
-  return numq(prompt, ans, 0.01, sol, { mode: "gap-sample-scale", pred: pred, T: T });
-}, ["The sample result must be scaled to the full population before any comparison is made.", "Divide the population by the sample size to get the scale as the first step."]);
+  var ans = pred;
+  var prompt = "A survey of " + ns + " students finds that " + c + " of them walk to school. The whole school has " + fmt(pop) + " students. Predict how many students in the whole school walk to school.";
+  var sol = "Scale the sample count up to the population: \\[ \\begin{aligned} \\text{scale} &= " + fmt(pop) + " \\div " + ns + " = " + k + " \\\\ \\text{prediction} &= " + c + " \\times " + k + " = " + pred + " \\end{aligned} \\] The answer is <b>" + ans + "</b>.";
+  return numq(prompt, ans, 0.01, sol, { mode: "gap-sample-scale", pred: pred });
+}, ["The sample result must be scaled up to the full population.", "Divide the population by the sample size to get the scale as the first step."]);
 // Level 3 audit Nov 29, 2026: retagged 3 to 1. The supported conclusion is identifiable by its scope words against the stem counts; a one-glance check.
 // LEVELBASIS: u5-pk-supported-conclusion=match a conclusion's scope to the sample described
 E("u5-pk-supported-conclusion", 5, ["8.22"], 1, "var", varset([
