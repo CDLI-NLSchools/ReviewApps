@@ -340,6 +340,13 @@ function c32plateSVG(lLab,rLab,solLab,lTag,rTag){
 
 /* ---------- 5.1 Collision theory ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u1-51-rate-explain
+// CONTEXT: u1-52-nature-of-reactants
+// CONTEXT: u1-wcr-factor-changes-explain
 E("u1-51-collision-conditions",1,["5.1"],1,"gen",function(){
   var f=pick(["heat","concentrate","grind","catalyst"]);
   if(f==="heat"){

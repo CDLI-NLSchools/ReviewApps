@@ -346,6 +346,13 @@ function c32plateSVG(lLab,rLab,solLab,lTag,rTag){
 
 /* ---------- 5.1 Collision theory ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u1-51-rate-explain
+// CONTEXT: u1-52-nature-of-reactants
+// CONTEXT: u1-wcr-factor-changes-explain
 E("u1-51-collision-conditions",1,["5.1"],1,"gen",function(){
   var f=pick(["heat","concentrate","grind","catalyst"]);
   if(f==="heat"){
@@ -1402,6 +1409,11 @@ var KB3202={"ammonia":1.8e-5,"the cyanide ion":1.6e-5,"the acetate ion":5.6e-10,
 
 /* ---------- 6.1 Describe various acid-base definitions up to and including the Brønsted-Lowry definition ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u2-68-average-titre
 E("u2-61-theory-name",2,["6.1"],1,"var",varset([
   function(){
     return mcq("An acid is defined as a proton (H\u207A) donor and a base as a proton acceptor. These definitions come from",
@@ -3543,6 +3555,13 @@ E("u2-68-mc-titration-find-conc",2,["6.8"],2,"gen",function(){
 
 /* ---------- 7.1 Explain temperature and heat using the concept of kinetic energy and the particle model of matter ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u3-79-design-eval
+// CONTEXT: u3-79-cold-pack-design
+// CONTEXT: u3-79-two-temps
 E("u3-71-forms",3,["7.1"],1,"var",varset([
   function(){
     return mcq("The energy stored in the bonds of a glucose molecule is an example of",
@@ -7304,3 +7323,10 @@ window.__BANK_BIMODAL={"br-b1-molar-mass":"a","br-b3-mole-ratio":"a","br-b4-equi
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
 window.__BANK_LEVELBASIS={"u1-54-mechanism-analysis":"two taught identifications bundled: the intermediate, and the slow step as rate-determining","u1-56-ice-k":"ICE table to K from one equilibrium concentration; the unit's taught routine","u1-57-explain-rates":"recognition of the taught rates explanation of a shift; 5.7 names the explanation","u1-57-pressure-nuance":"the guide's pressure effects for 5.7, recognized in option form: a volume change shifts an equilibrium with unequal gas moles toward the side with fewer molecules; equal gas moles on both sides means no shift","u1-wcr-factor-changes-explain":"two taught collision-theory explanations side by side, the changes always reinforcing","u2-62-equilibrium-judgement":"compare two Ka values and apply the taught weaker-acid-side rule","u2-63-write-molecular":"balanced molecular equation for a neutralization by the taught pairing routine","u2-63-write-net":"net ionic equation by the taught routine; weak electrolytes whole, spectators cancelled","u2-64-dilution-ph":"dilution formula, then pH; two chained routines named by 6.4","u2-64-mix-stoich-ph":"moles of each, excess over the total volume, then pH; the standard mixing chain","u2-65-compare-ph":"the square-root routine run twice and compared; 6.5 names the comparison","u2-65-half-equivalence":"calculate Ka from a measured pH and the initial concentration through the equilibrium expression","u2-65-ka-from-ph":"antilog the pH and substitute into the Ka expression; the standard Ka-from-pH exercise","u2-65-weak-acid-ph":"the square-root Ka routine; the 5 percent check passes on every generated deal","u2-65-weak-base-ph":"the square-root Kb routine; the 5 percent check passes on every generated deal","u2-66-why-it-fails":"recognition of the taught account of indicator function under 6.6","u2-67-temperature-kw":"square root of Kw, then pH, plus the taught neutrality definition","u2-68-aliquot-concentration":"titration stoichiometry on the aliquot, then the dilution factor; a taught chain","u2-68-titration-diprotic":"titration stoichiometry with the 2 to 1 diprotic ratio; 6.8 names the performance","u3-710-calorimetry-molar":"q = mcΔT, then moles, then ΔH = -q/n; the taught calorimetry chain","u3-710-compare-per-gram":"each molar enthalpy divided by its molar mass, then compared; 7.10 names the comparison","u3-710-mc-per-mole-or-gram":"per-gram deals divide and compare; per-mole deals compare the handed-over values directly","u3-710-molar-combustion":"the calorimetry chain plus one signposted efficiency correction","u3-711-per-mole-basis":"one proportional rescaling to a new basis; 7.11 names thermochemical equations","u3-711-scaled-amount":"one ratio scaling from the thermochemical equation","u3-712-formation-solve":"the formation-sum formula rearranged for one unknown ΔHf","u3-712-hess":"Hess manipulations of the given equations; 7.12 names Hess's law","u3-712-mc-formation-calc":"products minus reactants from given formation values; twists stated in the stem","u3-74-cup-heat":"solution mcΔT plus apparatus CΔT; the stem names both absorbers","u3-74-mixture-temp":"heat lost equals heat gained, solved for the final temperature; the standard mixture routine","u3-76-diagram-catalyst":"the taught reading of a catalyzed curve; both Ea values stated in the stem","u3-76-diagram-two-step":"one recalled principle (overall ΔH from the endpoints only) and one subtraction","u3-77-full-range":"the staged heating routine over four stages; 7.7 names the performance","u3-77-q-combined":"the staged heating routine; 7.7 names the performance","u3-78-limiting":"moles at 1 to 1, q = mcΔT, ΔH per mole of limiting reactant; a taught chain","u3-79-calorimetry-error":"the unit's standard heat-loss caution; the flaw is restated in the options and every deal lands on one verdict","u3-79-cold-pack-design":"the investigation is generated, not recognized: the container is weighed on heat capacity and heat loss, the measurements and controls are chosen to make the three-way comparison fair, and the decision rule is a per-gram calculation tied to the purpose of a cold pack","u3-79-two-temps":"the mixture's true starting temperature (the average of the two solutions) must be judged before the calorimetry routine can start; the flaw is invisible to substitution alone","u4-83-balance-acidic":"the four-step half-reaction algorithm; 8.3 names balancing half-reactions","u4-83-basic-solution":"balance a half-reaction in acidic solution by the taught sequence: atoms, O with H2O, H with H+, charge with electrons","u4-83-net-reaction":"combine the half-reactions and check balance and E° sign; taught routines of 8.3 and 8.7","u4-84-build-cell":"the lower-E° couple is the anode; notation and flow follow from that one determination","u4-85-scenario-judgement":"the battery and fuel-cell variants are the canonical 8.5 illustrations; the plating variant chains taught facts","u4-87-find-e-half":"one rearrangement of E°cell = E°(cathode) - E°(anode)","u4-87-voltage-compare":"four gaps by the one taught subtraction, then the largest; 8.7 names predicting voltage","u4-88-faraday-mass":"the Faraday chain Q = It, n = Q/F, divide by ion charge, times molar mass","u4-88-faraday-time":"the Faraday chain run backwards from the target mass","u4-88-mc-plating-mass":"the Faraday chain in multiple-choice form; distractors are factor errors"};
+/* ============ Contextual story entries (generated) ============ */
+/* Built by assemble-bank.py from the CONTEXT manifests in the unit
+   files (December 16, 2026, Jason's set-composition ruling):
+   entries whose generator deals a story or word-problem stem.
+   The composer deals each of these at most once per set; when
+   they run out the set deals short rather than repeating one. */
+window.__BANK_CONTEXT={"u1-51-rate-explain":1,"u1-52-nature-of-reactants":1,"u1-wcr-factor-changes-explain":1,"u2-68-average-titre":1,"u3-79-cold-pack-design":1,"u3-79-design-eval":1,"u3-79-two-temps":1};

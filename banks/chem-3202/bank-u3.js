@@ -166,6 +166,13 @@
 
 /* ---------- 7.1 Explain temperature and heat using the concept of kinetic energy and the particle model of matter ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u3-79-design-eval
+// CONTEXT: u3-79-cold-pack-design
+// CONTEXT: u3-79-two-temps
 E("u3-71-forms",3,["7.1"],1,"var",varset([
   function(){
     return mcq("The energy stored in the bonds of a glucose molecule is an example of",

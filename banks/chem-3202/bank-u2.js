@@ -116,6 +116,11 @@ var KB3202={"ammonia":1.8e-5,"the cyanide ion":1.6e-5,"the acetate ion":5.6e-10,
 
 /* ---------- 6.1 Describe various acid-base definitions up to and including the Brønsted-Lowry definition ---------- */
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u2-68-average-titre
 E("u2-61-theory-name",2,["6.1"],1,"var",varset([
   function(){
     return mcq("An acid is defined as a proton (H\u207A) donor and a base as a proton acceptor. These definitions come from",
