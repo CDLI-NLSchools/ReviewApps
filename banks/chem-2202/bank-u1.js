@@ -127,6 +127,19 @@ function sfStr(s){s=String(s).replace(/[\s,]/g,"").replace(/^[+-]/,"");var mt=s.
 function sfK(x,sf){var r=sfR(x,sf);if(isFinite(r)&&Math.abs(r)>=10&&Math.abs(r)===Math.round(Math.abs(r))){var p=String(Math.round(Math.abs(r)));if(sfStr(p)>=sf)return (r<0?"-":"")+p;if(p.length===sf)return (r<0?"-":"")+p+".";}return sfF(x,sf);}
 function sfTol(x,sf){if(!isFinite(x)||x===0)return 0;return 0.6*Math.pow(10,Math.ceil(Math.log10(Math.abs(x)))-sf);}
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u1-59-maximize-yield
+// CONTEXT: u1-59-why-yield-is-low
+// CONTEXT: u1-510-application-idea
+// CONTEXT: u1-510-antacid-calculation
+// CONTEXT: u1-510-airbag-and-fertilizer
+// CONTEXT: u1-510-application-reasoning
+// CONTEXT: u1-510-limestone-lime
+// CONTEXT: u1-510-peroxide-oxygen
+// CONTEXT: u1-510-mc-stoich-use
 E("u1-51-name-to-formula",1,["5.1"],1,"gen",function(){
   function sb(n){var s=String(n),o="",i;for(i=0;i<s.length;i++){o+=String.fromCharCode(0x2080+parseInt(s.charAt(i),10));}return o;}
   function gcd(a,b){while(b){var t=a%b;a=b;b=t;}return a;}

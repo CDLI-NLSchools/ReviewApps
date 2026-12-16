@@ -72,6 +72,7 @@
 // BIMODAL: u3-76-name-derivative=a
 // BIMODAL: u3-76-ester-naming=a
 // BIMODAL: u3-77-combustion-equation=a
+// BIMODAL: u3-77-combustion-coeff=a
 // BIMODAL: u3-77-addition-product=a
 // BIMODAL: u3-77-esterification=a
 // BIMODAL: u3-77-cracking=a
@@ -83,6 +84,11 @@
 // BIMODAL: u3-73-mc-name-unsaturated-branch=a
 
 /* 7.1 Diversity of organic compounds and the carbon atom */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u3-77-ester-from-name
 E("u3-71-carbon-bonds",3,["7.1"],1,"gen",function(){
   var comps=[["methane","CH\u2084"],["ethane","CH\u2083CH\u2083"],["propane","CH\u2083CH\u2082CH\u2083"],["butane","CH\u2083CH\u2082CH\u2082CH\u2083"],["pentane","CH\u2083CH\u2082CH\u2082CH\u2082CH\u2083"],["ethene","CH\u2082=CH\u2082"],["propene","CH\u2082=CHCH\u2083"],["but-2-ene","CH\u2083CH=CHCH\u2083"],["ethyne","HC\u2261CH"],["propyne","CH\u2083C\u2261CH"],["ethanol","CH\u2083CH\u2082OH"],["propanone","CH\u2083COCH\u2083"]];
   var c=pick(comps); var ph=ri(0,4);
@@ -754,19 +760,27 @@ E("u3-76-formula-from-structure",3,["7.6"],2,"gen",function(){
 
 /* 7.7 Reactions of organic compounds */
 // Cut, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 3, finding F-15): the benzene case is removed from the fuel table below; benzene is C6H6, past the guide's five-carbon limit for compounds in 7.7 reactions.
+// Converted, December 16, 2026 (equivalent-expression standing rule, Jason):
+// the assessed skill is balancing the combustion equation, but the missing
+// CO2 or H2O coefficient was reachable by a single element count from the
+// fuel formula without balancing, so the typed number form is replaced by
+// selected response asking for the balanced equation itself. Mechanical
+// form change only (chemistry SME flag): same fuel table, same counting
+// method taught in the solution, distractors from the oxygen overcount,
+// hydrogen overcount, and dropped oxygen coefficient errors.
 E("u3-77-combustion-coeff",3,["7.7"],2,"gen",function(){
   var D=[
     ["methane","CH\u2084",1,2,1,2],["ethane","C\u2082H\u2086",2,7,4,6],["propane","C\u2083H\u2088",1,5,3,4],["butane","C\u2084H\u2081\u2080",2,13,8,10],["pentane","C\u2085H\u2081\u2082",1,8,5,6],
     ["ethene","C\u2082H\u2084",1,3,2,2],["propene","C\u2083H\u2086",2,9,6,6],["ethyne","C\u2082H\u2082",2,5,4,2],["propyne","C\u2083H\u2084",1,4,3,2]];
-  var it=pick(D); var targets=[["O\u2082",it[3],"oxygen"],["CO\u2082",it[4],"carbon dioxide"],["H\u2082O",it[5],"water"]];
-  var tg=pick(targets); var form=ri(0,1);
+  var it=pick(D);
   function cf(k){return (k===1)?"":(k+" ");}
-  var eq=cf(it[2])+it[1]+" + "+(tg[0]==="O\u2082"?"?":cf(it[3]))+(tg[0]==="O\u2082"?"O\u2082":"O\u2082")+" \u2192 "+(tg[0]==="CO\u2082"?"? CO\u2082":cf(it[4])+"CO\u2082")+" + "+(tg[0]==="H\u2082O"?"? H\u2082O":cf(it[5])+"H\u2082O");
-  if(tg[0]==="O\u2082"){eq=cf(it[2])+it[1]+" + ? O\u2082 \u2192 "+cf(it[4])+"CO\u2082 + "+cf(it[5])+"H\u2082O";}
-  var prompt=(form===0)?("In the balanced equation for the complete combustion of "+it[0]+", "+eq+", what number belongs in place of the ?"):("When "+it[0]+" burns completely, the balanced equation is "+eq+". What is the missing coefficient?");
-  return numq(prompt,tg[1],0,
-    "Balance the atoms in order: carbon, then hydrogen, then oxygen. For "+it[0]+", the balanced equation needs "+tg[1]+" in front of "+tg[2]+", so the missing coefficient is "+tg[1]+".",
-    {fuel:it[0],target:tg[0],form:form});
+  function eq(a,o,c,w){return cf(a)+it[1]+" + "+cf(o)+"O\u2082 \u2192 "+cf(c)+"CO\u2082 + "+cf(w)+"H\u2082O";}
+  var correct=eq(it[2],it[3],it[4],it[5]);
+  var ds=[eq(it[2],it[3]+1,it[4],it[5]),eq(it[2],it[3],it[4],it[5]+1),eq(it[2],it[3]-1,it[4],it[5])];
+  return mcq("Which equation is correctly balanced for the complete combustion of "+it[0]+"?",
+    correct,ds,
+    "Balance the atoms in order: carbon, then hydrogen, then oxygen. Carbon gives "+it[4]+" CO\u2082 and hydrogen gives "+it[5]+" H\u2082O; oxygen then needs "+it[3]+" O\u2082. Only one equation has equal numbers of carbon, hydrogen and oxygen atoms on both sides: "+correct+".",
+    {fuel:it[0],shape:"balanced-equation"});
 });
 // Cut, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 3, finding F-16): the benzene case is removed from the fuel table below; benzene is C6H6, past the guide's five-carbon limit for compounds in 7.7 reactions.
 E("u3-77-combustion-equation",3,["7.7"],2,"gen",function(){

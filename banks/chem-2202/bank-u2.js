@@ -141,6 +141,11 @@
 // BIMODAL: u1-55-explain-variation=b
 
 // 6.1 Formation of covalent bonds
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u2-611-unfiltered-sample
 E("u2-01", 2, ["6.1"], 1, "gen", function () {
   var ex = [
     { m: "H₂", b: "H-H", t: "single", p: 1 }, { m: "Cl₂", b: "Cl-Cl", t: "single", p: 1 },

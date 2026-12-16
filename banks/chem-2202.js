@@ -176,6 +176,19 @@ function sfStr(s){s=String(s).replace(/[\s,]/g,"").replace(/^[+-]/,"");var mt=s.
 function sfK(x,sf){var r=sfR(x,sf);if(isFinite(r)&&Math.abs(r)>=10&&Math.abs(r)===Math.round(Math.abs(r))){var p=String(Math.round(Math.abs(r)));if(sfStr(p)>=sf)return (r<0?"-":"")+p;if(p.length===sf)return (r<0?"-":"")+p+".";}return sfF(x,sf);}
 function sfTol(x,sf){if(!isFinite(x)||x===0)return 0;return 0.6*Math.pow(10,Math.ceil(Math.log10(Math.abs(x)))-sf);}
 
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u1-59-maximize-yield
+// CONTEXT: u1-59-why-yield-is-low
+// CONTEXT: u1-510-application-idea
+// CONTEXT: u1-510-antacid-calculation
+// CONTEXT: u1-510-airbag-and-fertilizer
+// CONTEXT: u1-510-application-reasoning
+// CONTEXT: u1-510-limestone-lime
+// CONTEXT: u1-510-peroxide-oxygen
+// CONTEXT: u1-510-mc-stoich-use
 E("u1-51-name-to-formula",1,["5.1"],1,"gen",function(){
   function sb(n){var s=String(n),o="",i;for(i=0;i<s.length;i++){o+=String.fromCharCode(0x2080+parseInt(s.charAt(i),10));}return o;}
   function gcd(a,b){while(b){var t=a%b;a=b;b=t;}return a;}
@@ -1807,6 +1820,11 @@ BANK.forEach(function(e){if(e.id==="u1-58-excess-remaining")e.enrich=true;});
 // BIMODAL: u1-55-explain-variation=b
 
 // 6.1 Formation of covalent bonds
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u2-611-unfiltered-sample
 E("u2-01", 2, ["6.1"], 1, "gen", function () {
   var ex = [
     { m: "H₂", b: "H-H", t: "single", p: 1 }, { m: "Cl₂", b: "Cl-Cl", t: "single", p: 1 },
@@ -4244,6 +4262,7 @@ E("u1-55-explain-variation", 2, ["6.5"], 2, "var", varset([
 // BIMODAL: u3-76-name-derivative=a
 // BIMODAL: u3-76-ester-naming=a
 // BIMODAL: u3-77-combustion-equation=a
+// BIMODAL: u3-77-combustion-coeff=a
 // BIMODAL: u3-77-addition-product=a
 // BIMODAL: u3-77-esterification=a
 // BIMODAL: u3-77-cracking=a
@@ -4255,6 +4274,11 @@ E("u1-55-explain-variation", 2, ["6.5"], 2, "var", varset([
 // BIMODAL: u3-73-mc-name-unsaturated-branch=a
 
 /* 7.1 Diversity of organic compounds and the carbon atom */
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u3-77-ester-from-name
 E("u3-71-carbon-bonds",3,["7.1"],1,"gen",function(){
   var comps=[["methane","CH\u2084"],["ethane","CH\u2083CH\u2083"],["propane","CH\u2083CH\u2082CH\u2083"],["butane","CH\u2083CH\u2082CH\u2082CH\u2083"],["pentane","CH\u2083CH\u2082CH\u2082CH\u2082CH\u2083"],["ethene","CH\u2082=CH\u2082"],["propene","CH\u2082=CHCH\u2083"],["but-2-ene","CH\u2083CH=CHCH\u2083"],["ethyne","HC\u2261CH"],["propyne","CH\u2083C\u2261CH"],["ethanol","CH\u2083CH\u2082OH"],["propanone","CH\u2083COCH\u2083"]];
   var c=pick(comps); var ph=ri(0,4);
@@ -4926,19 +4950,27 @@ E("u3-76-formula-from-structure",3,["7.6"],2,"gen",function(){
 
 /* 7.7 Reactions of organic compounds */
 // Cut, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 3, finding F-15): the benzene case is removed from the fuel table below; benzene is C6H6, past the guide's five-carbon limit for compounds in 7.7 reactions.
+// Converted, December 16, 2026 (equivalent-expression standing rule, Jason):
+// the assessed skill is balancing the combustion equation, but the missing
+// CO2 or H2O coefficient was reachable by a single element count from the
+// fuel formula without balancing, so the typed number form is replaced by
+// selected response asking for the balanced equation itself. Mechanical
+// form change only (chemistry SME flag): same fuel table, same counting
+// method taught in the solution, distractors from the oxygen overcount,
+// hydrogen overcount, and dropped oxygen coefficient errors.
 E("u3-77-combustion-coeff",3,["7.7"],2,"gen",function(){
   var D=[
     ["methane","CH\u2084",1,2,1,2],["ethane","C\u2082H\u2086",2,7,4,6],["propane","C\u2083H\u2088",1,5,3,4],["butane","C\u2084H\u2081\u2080",2,13,8,10],["pentane","C\u2085H\u2081\u2082",1,8,5,6],
     ["ethene","C\u2082H\u2084",1,3,2,2],["propene","C\u2083H\u2086",2,9,6,6],["ethyne","C\u2082H\u2082",2,5,4,2],["propyne","C\u2083H\u2084",1,4,3,2]];
-  var it=pick(D); var targets=[["O\u2082",it[3],"oxygen"],["CO\u2082",it[4],"carbon dioxide"],["H\u2082O",it[5],"water"]];
-  var tg=pick(targets); var form=ri(0,1);
+  var it=pick(D);
   function cf(k){return (k===1)?"":(k+" ");}
-  var eq=cf(it[2])+it[1]+" + "+(tg[0]==="O\u2082"?"?":cf(it[3]))+(tg[0]==="O\u2082"?"O\u2082":"O\u2082")+" \u2192 "+(tg[0]==="CO\u2082"?"? CO\u2082":cf(it[4])+"CO\u2082")+" + "+(tg[0]==="H\u2082O"?"? H\u2082O":cf(it[5])+"H\u2082O");
-  if(tg[0]==="O\u2082"){eq=cf(it[2])+it[1]+" + ? O\u2082 \u2192 "+cf(it[4])+"CO\u2082 + "+cf(it[5])+"H\u2082O";}
-  var prompt=(form===0)?("In the balanced equation for the complete combustion of "+it[0]+", "+eq+", what number belongs in place of the ?"):("When "+it[0]+" burns completely, the balanced equation is "+eq+". What is the missing coefficient?");
-  return numq(prompt,tg[1],0,
-    "Balance the atoms in order: carbon, then hydrogen, then oxygen. For "+it[0]+", the balanced equation needs "+tg[1]+" in front of "+tg[2]+", so the missing coefficient is "+tg[1]+".",
-    {fuel:it[0],target:tg[0],form:form});
+  function eq(a,o,c,w){return cf(a)+it[1]+" + "+cf(o)+"O\u2082 \u2192 "+cf(c)+"CO\u2082 + "+cf(w)+"H\u2082O";}
+  var correct=eq(it[2],it[3],it[4],it[5]);
+  var ds=[eq(it[2],it[3]+1,it[4],it[5]),eq(it[2],it[3],it[4],it[5]+1),eq(it[2],it[3]-1,it[4],it[5])];
+  return mcq("Which equation is correctly balanced for the complete combustion of "+it[0]+"?",
+    correct,ds,
+    "Balance the atoms in order: carbon, then hydrogen, then oxygen. Carbon gives "+it[4]+" CO\u2082 and hydrogen gives "+it[5]+" H\u2082O; oxygen then needs "+it[3]+" O\u2082. Only one equation has equal numbers of carbon, hydrogen and oxygen atoms on both sides: "+correct+".",
+    {fuel:it[0],shape:"balanced-equation"});
 });
 // Cut, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 3, finding F-16): the benzene case is removed from the fuel table below; benzene is C6H6, past the guide's five-carbon limit for compounds in 7.7 reactions.
 E("u3-77-combustion-equation",3,["7.7"],2,"gen",function(){
@@ -5619,7 +5651,7 @@ window.__BANK_CRMARKS={"br-b1-ion-electrons":2,"br-b1-isotopes-def":2,"br-b1-neu
    files (Spec-Bimodal-Questions-2026-11-19.md): entries whose
    multiple-choice questions may be stripped to constructed
    response, class a (online-checkable) or b (print/self-check). */
-window.__BANK_BIMODAL={"br-b1-isotopes-def":"a","br-b2-why-not-whole":"b","br-b3-binary-name":"a","br-b3-molecular-poly":"a","u1-51-acids-hydrates":"a","u1-51-formula-to-name":"a","u1-51-mc-correct-formula":"a","u1-51-name-to-formula":"a","u1-510-application-idea":"b","u1-510-application-reasoning":"b","u1-510-mc-stoich-use":"b","u1-52-mc-mass-moles":"a","u1-52-mc-mass-volume-stp":"a","u1-52-mc-molar-mass":"a","u1-52-mc-moles-particles":"a","u1-53-evaporation":"b","u1-53-identify-type":"a","u1-53-observations":"b","u1-54-add-solvent-or-solute":"a","u1-54-two-changes":"b","u1-54-what-stays-constant":"b","u1-55-compare-solubility-data":"a","u1-55-explain-variation":"b","u1-55-like-dissolves-like":"a","u1-55-polarity-prediction":"a","u1-55-temperature-effects":"b","u1-56-precipitate-ions":"a","u1-56-precipitate-or-soluble":"a","u1-56-solubility-rule":"a","u1-56-which-mixture-precipitates":"a","u1-57-balance-then-ratio":"a","u1-57-identify-ratio":"a","u1-57-moles-mcq":"a","u1-58-mc-limiting":"a","u1-58-mc-mass-mass":"a","u1-58-mc-mole-ratio":"a","u1-59-maximize-yield":"b","u1-59-why-yield-is-low":"b","u2-01":"a","u2-04":"a","u2-06":"a","u2-09":"a","u2-10":"a","u2-11":"a","u2-13":"a","u2-14":"a","u2-15":"a","u2-17":"b","u2-19":"b","u2-20":"a","u2-21":"a","u2-22":"a","u2-24":"a","u2-30":"a","u2-31":"a","u2-32":"a","u2-34":"a","u2-35":"b","u2-36":"a","u2-37":"b","u2-39":"b","u2-40":"b","u2-41":"b","u2-42":"b","u2-43":"a","u2-47":"a","u2-48":"b","u2-49":"b","u2-50":"a","u2-51":"b","u2-52":"a","u2-53":"b","u2-54":"b","u2-55":"b","u2-57":"a","u2-58":"b","u2-59":"a","u2-60":"b","u2-61":"a","u2-611-mc-from-mass":"a","u2-611-mc-mass-dissolved":"a","u2-64":"a","u2-65":"a","u2-66":"a","u2-67":"b","u2-69":"b","u2-72":"b","u2-73":"b","u2-74":"b","u2-75":"b","u2-76":"a","u2-78":"a","u3-71-bond-types":"a","u3-71-carbon-bonds":"a","u3-71-catenation":"a","u3-71-why-many-var":"b","u3-72-classify-pair":"a","u3-72-family-from-group":"a","u3-72-family-from-name":"a","u3-72-family-from-structure":"a","u3-72-formula-family":"a","u3-72-saturation":"a","u3-73-mc-name-unsaturated-branch":"a","u3-73-name-alkane":"a","u3-73-name-unsaturated":"a","u3-74-def":"a","u3-74-evaluate-claim":"b","u3-74-which-pair":"a","u3-75-aromatic-or-aliphatic":"a","u3-75-benzene-basics":"a","u3-75-benzene-compare":"a","u3-75-name-derivative":"a","u3-76-ester-naming":"a","u3-76-group-id":"a","u3-76-name-derivative":"a","u3-77-addition-product":"a","u3-77-combustion-equation":"a","u3-77-cracking":"a","u3-77-esterification":"a","u3-77-reaction-analysis":"a","u3-78-add-or-cond":"a","u3-78-natural-or-synthetic":"a","u3-78-polymer-from-monomer":"a","u3-78-polymer-uses-var":"a"};
+window.__BANK_BIMODAL={"br-b1-isotopes-def":"a","br-b2-why-not-whole":"b","br-b3-binary-name":"a","br-b3-molecular-poly":"a","u1-51-acids-hydrates":"a","u1-51-formula-to-name":"a","u1-51-mc-correct-formula":"a","u1-51-name-to-formula":"a","u1-510-application-idea":"b","u1-510-application-reasoning":"b","u1-510-mc-stoich-use":"b","u1-52-mc-mass-moles":"a","u1-52-mc-mass-volume-stp":"a","u1-52-mc-molar-mass":"a","u1-52-mc-moles-particles":"a","u1-53-evaporation":"b","u1-53-identify-type":"a","u1-53-observations":"b","u1-54-add-solvent-or-solute":"a","u1-54-two-changes":"b","u1-54-what-stays-constant":"b","u1-55-compare-solubility-data":"a","u1-55-explain-variation":"b","u1-55-like-dissolves-like":"a","u1-55-polarity-prediction":"a","u1-55-temperature-effects":"b","u1-56-precipitate-ions":"a","u1-56-precipitate-or-soluble":"a","u1-56-solubility-rule":"a","u1-56-which-mixture-precipitates":"a","u1-57-balance-then-ratio":"a","u1-57-identify-ratio":"a","u1-57-moles-mcq":"a","u1-58-mc-limiting":"a","u1-58-mc-mass-mass":"a","u1-58-mc-mole-ratio":"a","u1-59-maximize-yield":"b","u1-59-why-yield-is-low":"b","u2-01":"a","u2-04":"a","u2-06":"a","u2-09":"a","u2-10":"a","u2-11":"a","u2-13":"a","u2-14":"a","u2-15":"a","u2-17":"b","u2-19":"b","u2-20":"a","u2-21":"a","u2-22":"a","u2-24":"a","u2-30":"a","u2-31":"a","u2-32":"a","u2-34":"a","u2-35":"b","u2-36":"a","u2-37":"b","u2-39":"b","u2-40":"b","u2-41":"b","u2-42":"b","u2-43":"a","u2-47":"a","u2-48":"b","u2-49":"b","u2-50":"a","u2-51":"b","u2-52":"a","u2-53":"b","u2-54":"b","u2-55":"b","u2-57":"a","u2-58":"b","u2-59":"a","u2-60":"b","u2-61":"a","u2-611-mc-from-mass":"a","u2-611-mc-mass-dissolved":"a","u2-64":"a","u2-65":"a","u2-66":"a","u2-67":"b","u2-69":"b","u2-72":"b","u2-73":"b","u2-74":"b","u2-75":"b","u2-76":"a","u2-78":"a","u3-71-bond-types":"a","u3-71-carbon-bonds":"a","u3-71-catenation":"a","u3-71-why-many-var":"b","u3-72-classify-pair":"a","u3-72-family-from-group":"a","u3-72-family-from-name":"a","u3-72-family-from-structure":"a","u3-72-formula-family":"a","u3-72-saturation":"a","u3-73-mc-name-unsaturated-branch":"a","u3-73-name-alkane":"a","u3-73-name-unsaturated":"a","u3-74-def":"a","u3-74-evaluate-claim":"b","u3-74-which-pair":"a","u3-75-aromatic-or-aliphatic":"a","u3-75-benzene-basics":"a","u3-75-benzene-compare":"a","u3-75-name-derivative":"a","u3-76-ester-naming":"a","u3-76-group-id":"a","u3-76-name-derivative":"a","u3-77-addition-product":"a","u3-77-combustion-coeff":"a","u3-77-combustion-equation":"a","u3-77-cracking":"a","u3-77-esterification":"a","u3-77-reaction-analysis":"a","u3-78-add-or-cond":"a","u3-78-natural-or-synthetic":"a","u3-78-polymer-from-monomer":"a","u3-78-polymer-uses-var":"a"};
 /* ============ Level basis labels (generated) ============ */
 /* Built by assemble-bank.py from the LEVELBASIS comments at each
    audited entry (November 25, 2026): the criterion that decided
@@ -5627,3 +5659,10 @@ window.__BANK_BIMODAL={"br-b1-isotopes-def":"a","br-b2-why-not-whole":"b","br-b3
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
 window.__BANK_LEVELBASIS={"u1-52-mass-to-particles":"mass-to-moles-to-particles conversion chain; molar mass given in the stem","u1-52-mc-mass-volume-stp":"mass-to-moles-to-volume chain with both constants given","u1-53-predict-state":"classify the resulting solution state against the 5.3 equilibrium definitions","u1-54-rate-comparison":"apply the dynamic equilibrium model to one disturbance","u1-54-two-changes":"apply the saturated-solution equilibrium definition to one disturbance and state the resulting state of one quantity","u1-55-temperature-prediction":"one recalled solubility-temperature trend","u1-56-precipitate-formula-advanced":"Solubility Rules table plus charge balance, the routine 5.6 names","u1-57-balance-then-ratio":"balance, then read the mole ratio","u1-57-particles-ratio":"particles-to-moles conversion, then the mole ratio","u1-58-chloride-two-sources":"ion total conserved across mixing; the two sources contribute unequally","u1-58-excess-remaining":"limiting-reactant chain extended to the excess remaining","u1-58-limiting-theoretical-yield":"limiting-reactant test on both reactants, then the yield chain 5.8 names","u1-58-mc-limiting":"ratio-units comparison, the taught limiting test","u1-58-ratio-not-mass":"error diagnosis: the equation ratio counts moles, not mass","u1-59-maximize-yield":"match the scenario to the taught yield-improvement catalogue 5.9 names","u1-59-over-100-diagnosis":"the stem states the contaminant; match it to its restatement","u1-59-why-yield-is-low":"match the stated loss to the taught yield-loss catalogue","u2-06":"count electrons in the Lewis structure; match the octet case","u2-11":"count electron regions and read the VSEPR shape, the 6.2 routine","u2-16":"the hydrogen-on-N/O/F check applied to each option","u2-25":"recognize the taught intermolecular-force explanation for a canonical comparison","u2-27":"name the attraction behind a boiling point difference from the structural difference","u2-32":"criss-cross charge balance, reduced","u2-41":"one lattice-model feature predicts the property asked, as 6.8 names","u2-50":"like-dissolves-like polarity match","u2-53":"recognize the taught charge-attraction explanation in a fixed option set","u2-56":"the taught melting point depression explanation applied to a context, as 6.12 names","u2-60":"classify from the property table, the performance 6.13 names","u2-61":"the 6.13 classification routine applied to two samples","u2-611-more-grams":"judge solubility on the mole basis against the gram ranking","u2-611-unfiltered-sample":"judge which measurement counts dissolved solid only","u2-64":"one pointed-out structural feature decides both predictions","u2-67":"recognize the taught lattice account against the standard molecules misconception","u2-70":"electrons released per atom compared through the electron sea model, as 6.9 names","u3-72-classify-pair":"classify each compound by its functional group, the performance 7.2 names","u3-73-formula-branch":"carbon count from the name, then the general formula","u3-73-name-hard":"the IUPAC naming routine 7.3 names","u3-74-relationship":"compare formulas and connectivity, the 7.4 isomer check","u3-74-shared-formula":"atom count from a branched condensed structure","u3-75-benzene-compare":"one recalled aromatic distinction, or one subtraction from given formulas","u3-76-carbonyl-choice":"identify the carbonyl family from the carbonyl carbon's other bonds","u3-76-cr-family-identify":"family, functional group and atom count, the 7.6 identifications","u3-77-cracking":"atom-balance check on the cracking products, the 7.7 routine","u3-77-ester-from-name":"reverse the ester name into its reactants; the swapped assembly is a different ester","u3-77-reaction-analysis":"classify the reaction type and pair its product","u3-77-two-alkenes":"generate the second dehydration product from the structure"};
+/* ============ Contextual story entries (generated) ============ */
+/* Built by assemble-bank.py from the CONTEXT manifests in the unit
+   files (December 16, 2026, Jason's set-composition ruling):
+   entries whose generator deals a story or word-problem stem.
+   The composer deals each of these at most once per set; when
+   they run out the set deals short rather than repeating one. */
+window.__BANK_CONTEXT={"u1-510-airbag-and-fertilizer":1,"u1-510-antacid-calculation":1,"u1-510-application-idea":1,"u1-510-application-reasoning":1,"u1-510-limestone-lime":1,"u1-510-mc-stoich-use":1,"u1-510-peroxide-oxygen":1,"u1-59-maximize-yield":1,"u1-59-why-yield-is-low":1,"u2-611-unfiltered-sample":1,"u3-77-ester-from-name":1};
