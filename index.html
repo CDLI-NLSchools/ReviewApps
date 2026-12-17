@@ -12577,9 +12577,23 @@ function renderExam(){
   if((!mcAnswerSheetOn(examState)||ex.crItems.length)&&(!window.__LOCAL_COURSE||ex.crItems.length))paper+='<h2 style="font-size:1.05rem;">'+L9("Section B: Constructed Response (","Section B : Réponses construites (")+lv.cr+L9(" marks)"," points)")+'</h2>';
   if(!ex.crItems.length&&!mcAnswerSheetOn(examState)&&!window.__LOCAL_COURSE)paper+='<p>'+L9("No constructed-response questions are available for this selection yet.","Aucune question à réponse construite n'est disponible pour cette sélection pour le moment.")+'</p>';
   ex.crItems.forEach(function(it){n++;var q=it.q;
-    paper+='<div class="pq"><div class="qline"><b>'+n+'.</b> <span style="font-size:.85rem;color:#555;">('+it.marks+L9(" marks)"," points)")+'</span> <span class="prompt">'+stepHTML(q.prompt)+'</span></div>';
+    var pseg=(q.type!=="mc")?sheetPromptSegs(q.prompt):null;
+    paper+='<div class="pq"><div class="qline"><b>'+n+'.</b> <span style="font-size:.85rem;color:#555;">('+it.marks+L9(" marks)"," points)")+'</span> <span class="prompt">'+stepHTML(pseg?pseg.segs[0]:q.prompt)+'</span></div>';
     if(q.figure)paper+='<div class="fig">'+q.figure+'</div>';
-    var h=Math.max(80,Math.round(it.marks*62*wsCrF));if(wsCrF>0)paper+=wsBox(h);
+    var h=Math.max(80,Math.round(it.marks*62*wsCrF));
+    if(pseg){
+      /* Working space after each part on the exam paper too
+         (Jason, Dec 17, 2026, extending the Dec 16 sheet ruling):
+         the item's box height is shared across its parts exactly
+         as on the practice sheet, with the same floor. The exam
+         height h never drops below 80, so the zero case here is
+         the workspace factor: at factor zero the boxes vanish
+         while the parts still print as their own blocks. */
+      var perH=wsCrF>0?Math.max(Math.min(48,h),Math.round(h/pseg.n)):0;
+      if(pseg.headPart)paper+=wsBox(perH);
+      for(var psi=1;psi<pseg.segs.length;psi++)paper+='<div class="prompt">'+stepHTML(pseg.segs[psi])+'</div>'+wsBox(perH);
+    }
+    else if(wsCrF>0)paper+=wsBox(h);
     paper+='</div>';});
   paper+='<p style="font-size:.85rem;color:#555;">'+L9("Section A: "+lv.sr+" marks. Section B: "+lv.cr+" marks. Total: "+lv.total+" marks.","Section A : "+lv.sr+" points. Section B : "+lv.cr+" points. Total : "+lv.total+" points.")+'</p>';
   var key='<div class="sheetbrand"><img src="cdli-logo.svg" alt="CDLI"></div><h1 style="font-size:1.3rem;">'+(window.__LOCAL_COURSE?tRegDocTitle(examState,title):title)+L9(": Answer Key"," : Corrigé")+'</h1><p>'+scope+' \u00B7 '+L9("Total marks: ","Total des points : ")+lv.total+'</p>';
@@ -12643,11 +12657,12 @@ function startSheet(){
   tPrintFreezeStart("sheet");
   renderSheet();
 }
-/* Multi-part written items on a printed sheet (Jason's standard,
-   Dec 16, 2026): working space goes after each part, not in one
+/* Multi-part written items on a printed sheet or exam paper
+   (Jason's standard, Dec 16, 2026 for sheets, extended to exams
+   Dec 17, 2026): working space goes after each part, not in one
    block after the whole stem. sheetPromptSegs splits a written
-   item's prompt into its lettered parts so renderSheet can set a
-   working box after each one. A marker counts only outside TeX
+   item's prompt into its lettered parts so renderSheet and
+   renderExam can each set a working box after each one. A marker counts only outside TeX
    spans and HTML tags, only in letter order from (a), and only at
    a part boundary (the start of the prompt, the end of a tag such
    as <br>, or just after sentence punctuation, a closing quote
