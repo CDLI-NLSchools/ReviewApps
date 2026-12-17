@@ -660,8 +660,19 @@ E("u3-combined-laws-evaluate", 3, ["3.12", "3.13", "3.14"], 2, "gen", function (
     var opB = isSumB ? "+" : "-";
     var exprB = g1orig + opB + g2orig;
     var g1fin = g.a + "^{" + (g.e * g.p) + "}";
-    var keyExprB = g1fin + opB + d + "^{0}";
-    var stepsB = exprB + " &= " + g1simp + opB + g2orig + " \\\\ &= " + keyExprB;
+    /* December 17, 2026 (Jason's ruling on the set D695Z7 Question 5
+       deal): the key is written in finished form, with the zero group
+       evaluated to 1 (3^3 - 1, not 3^3 - 6^0). Distractors whose named
+       error sits in the first group or the combining sign carry the
+       same finished 1, so each differs from the key by its single
+       named error only; the two distractors whose error IS the zero
+       group keep their forms (read as 0, and the inside value with
+       the zero power dropped). The signature token for the finished
+       second term is ONE. The worked steps still pass through
+       d^{0} on an intermediate line, since evaluating the zero
+       power is assessed work, before the finished key. */
+    var keyExprB = g1fin + opB + "1";
+    var stepsB = exprB + " &= " + g1simp + opB + g2orig + " \\\\ &= " + g1fin + opB + d + "^{0}" + " \\\\ &= " + keyExprB;
     /* Expression distractors (December 16, 2026, replacing the December
        8, 2026 value distractors): the zero group read as 0, the zero
        group read as its inside value, and the main group's laws
@@ -669,27 +680,35 @@ E("u3-combined-laws-evaluate", 3, ["3.12", "3.13", "3.14"], 2, "gen", function (
        the combining sign, the second group's form), and a candidate
        matching the key's signature is dropped for the deal. */
     var zIn = zkind === "prod" ? (zu + zv) : (zu - zv);
-    var keySigB = (g.e * g.p) + "|" + opB + "|POW0";
+    var keySigB = (g.e * g.p) + "|" + opB + "|ONE";
+    var keyValB = isSumB ? g.v + 1 : g.v - 1;
+    function combB(firstVal, secondVal, sum) { return sum ? firstVal + secondVal : firstVal - secondVal; }
     var candsB = [
-      { t: g1fin + opB + "0", sig: (g.e * g.p) + "|" + opB + "|ZERO", fb: "That treats the group with the power of 0 as giving 0. A nonzero base to the power 0 equals 1, so that group simplifies to \\(" + d + "^{0}\\)." },
-      { t: g1fin + opB + d + "^{" + zIn + "}", sig: (g.e * g.p) + "|" + opB + "|POW" + zIn, fb: "That drops the power of 0 and keeps the value inside the second group. The whole second group is raised to the power 0, so it simplifies to \\(" + d + "^{0}\\)." },
-      { t: g.a + "^{" + (g.e + g.p) + "}" + opB + d + "^{0}", sig: (g.e + g.p) + "|" + opB + "|POW0", fb: "That adds the exponents for the power of a power in the first group. A power of a power multiplies the exponents." },
-      { t: g.a + "^{" + (g.e) + "}" + opB + d + "^{0}", sig: g.e + "|" + opB + "|POW0", fb: "That leaves the outer power off the first group, so that group is not simplified." },
-      { t: g1fin + (isSumB ? "-" : "+") + d + "^{0}", sig: (g.e * g.p) + "|" + (isSumB ? "-" : "+") + "|POW0", fb: isSumB ? "That subtracts the second group. The expression adds the two groups." : "That adds the second group. The expression subtracts it." }
+      { t: g1fin + opB + "0", v: g.v, sig: (g.e * g.p) + "|" + opB + "|ZERO", fb: "That treats the group with the power of 0 as giving 0. A nonzero base to the power 0 equals 1, so that group simplifies to 1." },
+      { t: g1fin + opB + d + "^{" + zIn + "}", v: combB(g.v, Math.pow(d, zIn), isSumB), sig: (g.e * g.p) + "|" + opB + "|POW" + zIn, fb: "That drops the power of 0 and keeps the value inside the second group. The whole second group is raised to the power 0, so it simplifies to 1." },
+      { t: g.a + "^{" + (g.e + g.p) + "}" + opB + "1", v: combB(Math.pow(g.a, g.e + g.p), 1, isSumB), sig: (g.e + g.p) + "|" + opB + "|ONE", fb: "That adds the exponents for the power of a power in the first group. A power of a power multiplies the exponents." },
+      { t: g.a + "^{" + (g.e) + "}" + opB + "1", v: combB(Math.pow(g.a, g.e), 1, isSumB), sig: g.e + "|" + opB + "|ONE", fb: "That leaves the outer power off the first group, so that group is not simplified." },
+      { t: g1fin + (isSumB ? "-" : "+") + "1", v: combB(g.v, 1, !isSumB), sig: (g.e * g.p) + "|" + (isSumB ? "-" : "+") + "|ONE", fb: isSumB ? "That subtracts the second group. The expression adds the two groups." : "That adds the second group. The expression subtracts it." }
     ];
-    if (g.kind === "quot") candsB.splice(3, 0, { t: g.a + "^{" + (g.x * g.y * g.p) + "}" + opB + d + "^{0}", sig: (g.x * g.y * g.p) + "|" + opB + "|POW0", fb: "That multiplies the exponents when dividing powers in the first group. Dividing powers subtracts the exponents." });
-    else if (g.x > g.y) candsB.splice(3, 0, { t: g.a + "^{" + ((g.x - g.y) * g.p) + "}" + opB + d + "^{0}", sig: ((g.x - g.y) * g.p) + "|" + opB + "|POW0", fb: "That subtracts the exponents when multiplying powers in the first group. Multiplying powers adds the exponents." });
-    var dsB = [], usedSigB = {}, usedTxtB = {};
-    usedSigB[keySigB] = 1; usedTxtB["\\(" + keyExprB + "\\)"] = 1;
+    if (g.kind === "quot") candsB.splice(3, 0, { t: g.a + "^{" + (g.x * g.y * g.p) + "}" + opB + "1", v: combB(Math.pow(g.a, g.x * g.y * g.p), 1, isSumB), sig: (g.x * g.y * g.p) + "|" + opB + "|ONE", fb: "That multiplies the exponents when dividing powers in the first group. Dividing powers subtracts the exponents." });
+    else if (g.x > g.y) candsB.splice(3, 0, { t: g.a + "^{" + ((g.x - g.y) * g.p) + "}" + opB + "1", v: combB(Math.pow(g.a, (g.x - g.y) * g.p), 1, isSumB), sig: ((g.x - g.y) * g.p) + "|" + opB + "|ONE", fb: "That subtracts the exponents when multiplying powers in the first group. Multiplying powers adds the exponents." });
+    /* December 17, 2026, same pass: selection in this mode also
+       excludes by value. Signatures alone let two distractors share
+       a value on rare deals (for example 2^3 + 9^1 and 2^4 + 1 both
+       give 17: the dropped-zero form against the power-of-a-power
+       form), so a candidate whose value the key or an earlier taken
+       option already carries is dropped for the deal. */
+    var dsB = [], usedSigB = {}, usedTxtB = {}, usedValB = {};
+    usedSigB[keySigB] = 1; usedTxtB["\\(" + keyExprB + "\\)"] = 1; usedValB[keyValB] = 1;
     for (var cj = 0; cj < candsB.length && dsB.length < 3; cj++) {
       var cdb = candsB[cj], ctb = "\\(" + cdb.t + "\\)";
-      if (usedSigB[cdb.sig] || usedTxtB[ctb]) continue;
-      usedSigB[cdb.sig] = 1; usedTxtB[ctb] = 1;
+      if (usedSigB[cdb.sig] || usedTxtB[ctb] || usedValB[cdb.v]) continue;
+      usedSigB[cdb.sig] = 1; usedTxtB[ctb] = 1; usedValB[cdb.v] = 1;
       dsB.push({ t: ctb, fb: cdb.fb });
     }
     return mcq("Which expression is equivalent to \\(" + exprB + "\\)?",
-      { t: "\\(" + keyExprB + "\\)", fb: "Correct. The first group simplifies with the exponent laws, and the second group is a nonzero value to the power 0, written \\(" + d + "^{0}\\)." }, dsB,
-      "Simplify the first group with the exponent laws. The second group is a nonzero value raised to the power 0, so it simplifies to \\(" + d + "^{0}\\): \\[ \\begin{aligned} " + stepsB + " \\end{aligned} \\] So the equivalent expression is <b>\\(" + keyExprB + "\\)</b>.",
+      { t: "\\(" + keyExprB + "\\)", fb: "Correct. The first group simplifies with the exponent laws, and the second group is a nonzero value to the power 0, which equals 1." }, dsB,
+      "Simplify the first group with the exponent laws. The second group is a nonzero value raised to the power 0, so it equals 1: \\[ \\begin{aligned} " + stepsB + " \\end{aligned} \\] So the equivalent expression is <b>\\(" + keyExprB + "\\)</b>.",
       { mode: "combined-zero-term", first: g.kind, zero: zkind, sum: isSumB, a: g.a, e: g.e, p: g.p });
   }
   var mC = ri(2, 5), nC = ri(2, 4);

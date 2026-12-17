@@ -3582,8 +3582,19 @@ E("u3-combined-laws-evaluate", 3, ["3.12", "3.13", "3.14"], 2, "gen", function (
     var opB = isSumB ? "+" : "-";
     var exprB = g1orig + opB + g2orig;
     var g1fin = g.a + "^{" + (g.e * g.p) + "}";
-    var keyExprB = g1fin + opB + d + "^{0}";
-    var stepsB = exprB + " &= " + g1simp + opB + g2orig + " \\\\ &= " + keyExprB;
+    /* December 17, 2026 (Jason's ruling on the set D695Z7 Question 5
+       deal): the key is written in finished form, with the zero group
+       evaluated to 1 (3^3 - 1, not 3^3 - 6^0). Distractors whose named
+       error sits in the first group or the combining sign carry the
+       same finished 1, so each differs from the key by its single
+       named error only; the two distractors whose error IS the zero
+       group keep their forms (read as 0, and the inside value with
+       the zero power dropped). The signature token for the finished
+       second term is ONE. The worked steps still pass through
+       d^{0} on an intermediate line, since evaluating the zero
+       power is assessed work, before the finished key. */
+    var keyExprB = g1fin + opB + "1";
+    var stepsB = exprB + " &= " + g1simp + opB + g2orig + " \\\\ &= " + g1fin + opB + d + "^{0}" + " \\\\ &= " + keyExprB;
     /* Expression distractors (December 16, 2026, replacing the December
        8, 2026 value distractors): the zero group read as 0, the zero
        group read as its inside value, and the main group's laws
@@ -3591,27 +3602,35 @@ E("u3-combined-laws-evaluate", 3, ["3.12", "3.13", "3.14"], 2, "gen", function (
        the combining sign, the second group's form), and a candidate
        matching the key's signature is dropped for the deal. */
     var zIn = zkind === "prod" ? (zu + zv) : (zu - zv);
-    var keySigB = (g.e * g.p) + "|" + opB + "|POW0";
+    var keySigB = (g.e * g.p) + "|" + opB + "|ONE";
+    var keyValB = isSumB ? g.v + 1 : g.v - 1;
+    function combB(firstVal, secondVal, sum) { return sum ? firstVal + secondVal : firstVal - secondVal; }
     var candsB = [
-      { t: g1fin + opB + "0", sig: (g.e * g.p) + "|" + opB + "|ZERO", fb: "Cela traite le groupe avec la puissance 0 comme s'il donnait 0. Une base non nulle à la puissance 0 égale 1, donc ce groupe se simplifie en \\(" + d + "^{0}\\)." },
-      { t: g1fin + opB + d + "^{" + zIn + "}", sig: (g.e * g.p) + "|" + opB + "|POW" + zIn, fb: "Cela laisse tomber la puissance 0 et garde la valeur à l'intérieur du deuxième groupe. Tout le deuxième groupe est élevé à la puissance 0, donc il se simplifie en \\(" + d + "^{0}\\)." },
-      { t: g.a + "^{" + (g.e + g.p) + "}" + opB + d + "^{0}", sig: (g.e + g.p) + "|" + opB + "|POW0", fb: "Cela additionne les exposants pour une puissance d'une puissance dans le premier groupe. Une puissance d'une puissance multiplie les exposants." },
-      { t: g.a + "^{" + (g.e) + "}" + opB + d + "^{0}", sig: g.e + "|" + opB + "|POW0", fb: "Cela laisse tomber la puissance extérieure du premier groupe, donc ce groupe n'est pas simplifié." },
-      { t: g1fin + (isSumB ? "-" : "+") + d + "^{0}", sig: (g.e * g.p) + "|" + (isSumB ? "-" : "+") + "|POW0", fb: isSumB ? "Cela soustrait le deuxième groupe. L'expression additionne les deux groupes." : "Cela additionne le deuxième groupe. L'expression le soustrait." }
+      { t: g1fin + opB + "0", v: g.v, sig: (g.e * g.p) + "|" + opB + "|ZERO", fb: "Cela traite le groupe avec la puissance 0 comme s'il donnait 0. Une base non nulle à la puissance 0 égale 1, donc ce groupe vaut 1." },
+      { t: g1fin + opB + d + "^{" + zIn + "}", v: combB(g.v, Math.pow(d, zIn), isSumB), sig: (g.e * g.p) + "|" + opB + "|POW" + zIn, fb: "Cela laisse tomber la puissance 0 et garde la valeur à l'intérieur du deuxième groupe. Tout le deuxième groupe est élevé à la puissance 0, donc il vaut 1." },
+      { t: g.a + "^{" + (g.e + g.p) + "}" + opB + "1", v: combB(Math.pow(g.a, g.e + g.p), 1, isSumB), sig: (g.e + g.p) + "|" + opB + "|ONE", fb: "Cela additionne les exposants pour une puissance d'une puissance dans le premier groupe. Une puissance d'une puissance multiplie les exposants." },
+      { t: g.a + "^{" + (g.e) + "}" + opB + "1", v: combB(Math.pow(g.a, g.e), 1, isSumB), sig: g.e + "|" + opB + "|ONE", fb: "Cela laisse tomber la puissance extérieure du premier groupe, donc ce groupe n'est pas simplifié." },
+      { t: g1fin + (isSumB ? "-" : "+") + "1", v: combB(g.v, 1, !isSumB), sig: (g.e * g.p) + "|" + (isSumB ? "-" : "+") + "|ONE", fb: isSumB ? "Cela soustrait le deuxième groupe. L'expression additionne les deux groupes." : "Cela additionne le deuxième groupe. L'expression le soustrait." }
     ];
-    if (g.kind === "quot") candsB.splice(3, 0, { t: g.a + "^{" + (g.x * g.y * g.p) + "}" + opB + d + "^{0}", sig: (g.x * g.y * g.p) + "|" + opB + "|POW0", fb: "Cela multiplie les exposants en divisant des puissances dans le premier groupe. Diviser des puissances soustrait les exposants." });
-    else if (g.x > g.y) candsB.splice(3, 0, { t: g.a + "^{" + ((g.x - g.y) * g.p) + "}" + opB + d + "^{0}", sig: ((g.x - g.y) * g.p) + "|" + opB + "|POW0", fb: "Cela soustrait les exposants en multipliant des puissances dans le premier groupe. Multiplier des puissances additionne les exposants." });
-    var dsB = [], usedSigB = {}, usedTxtB = {};
-    usedSigB[keySigB] = 1; usedTxtB["\\(" + keyExprB + "\\)"] = 1;
+    if (g.kind === "quot") candsB.splice(3, 0, { t: g.a + "^{" + (g.x * g.y * g.p) + "}" + opB + "1", v: combB(Math.pow(g.a, g.x * g.y * g.p), 1, isSumB), sig: (g.x * g.y * g.p) + "|" + opB + "|ONE", fb: "Cela multiplie les exposants en divisant des puissances dans le premier groupe. Diviser des puissances soustrait les exposants." });
+    else if (g.x > g.y) candsB.splice(3, 0, { t: g.a + "^{" + ((g.x - g.y) * g.p) + "}" + opB + "1", v: combB(Math.pow(g.a, (g.x - g.y) * g.p), 1, isSumB), sig: ((g.x - g.y) * g.p) + "|" + opB + "|ONE", fb: "Cela soustrait les exposants en multipliant des puissances dans le premier groupe. Multiplier des puissances additionne les exposants." });
+    /* December 17, 2026, same pass: selection in this mode also
+       excludes by value. Signatures alone let two distractors share
+       a value on rare deals (for example 2^3 + 9^1 and 2^4 + 1 both
+       give 17: the dropped-zero form against the power-of-a-power
+       form), so a candidate whose value the key or an earlier taken
+       option already carries is dropped for the deal. */
+    var dsB = [], usedSigB = {}, usedTxtB = {}, usedValB = {};
+    usedSigB[keySigB] = 1; usedTxtB["\\(" + keyExprB + "\\)"] = 1; usedValB[keyValB] = 1;
     for (var cj = 0; cj < candsB.length && dsB.length < 3; cj++) {
       var cdb = candsB[cj], ctb = "\\(" + cdb.t + "\\)";
-      if (usedSigB[cdb.sig] || usedTxtB[ctb]) continue;
-      usedSigB[cdb.sig] = 1; usedTxtB[ctb] = 1;
+      if (usedSigB[cdb.sig] || usedTxtB[ctb] || usedValB[cdb.v]) continue;
+      usedSigB[cdb.sig] = 1; usedTxtB[ctb] = 1; usedValB[cdb.v] = 1;
       dsB.push({ t: ctb, fb: cdb.fb });
     }
     return mcq("Quelle expression est équivalente à \\(" + exprB + "\\) ?",
-      { t: "\\(" + keyExprB + "\\)", fb: "Exact. Le premier groupe se simplifie avec les lois des exposants, et le deuxième groupe est une valeur non nulle à la puissance 0, écrite \\(" + d + "^{0}\\)." }, dsB,
-      "Simplifie le premier groupe avec les lois des exposants. Le deuxième groupe est une valeur non nulle élevée à la puissance 0, donc il se simplifie en \\(" + d + "^{0}\\): \\[ \\begin{aligned} " + stepsB + " \\end{aligned} \\] Donc l'expression équivalente est <b>\\(" + keyExprB + "\\)</b>.",
+      { t: "\\(" + keyExprB + "\\)", fb: "Exact. Le premier groupe se simplifie avec les lois des exposants, et le deuxième groupe est une valeur non nulle à la puissance 0, ce qui donne 1." }, dsB,
+      "Simplifie le premier groupe avec les lois des exposants. Le deuxième groupe est une valeur non nulle élevée à la puissance 0, donc il vaut 1: \\[ \\begin{aligned} " + stepsB + " \\end{aligned} \\] Donc l'expression équivalente est <b>\\(" + keyExprB + "\\)</b>.",
       { mode: "combined-zero-term", first: g.kind, zero: zkind, sum: isSumB, a: g.a, e: g.e, p: g.p });
   }
   var mC = ri(2, 5), nC = ri(2, 4);
