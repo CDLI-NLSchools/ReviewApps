@@ -513,25 +513,38 @@ E("u3-gap-sci-product-cr", 3, ["3.12"], 2, "gen", function () {
   return numq(prompt, coeff, 0.01, sol, { mode: "gap-sci-product", coeff: coeff });
 }, ["Multiply the front numbers and the powers of 10 separately, then check the size of the front number.", "Multiply the two coefficients as the first step."]);
 
-// PG. L2, 3.10, CR 3: doubling growth in three parts: the count after h hours, the
-// increase over the starting count, and the count after a later hour H. Rewritten
-// December 16, 2026 under Jason's no-bolt-on ruling: the earlier form graded the
-// excess over a manufactured target count. The only comparison kept is the increase
-// over the start, which the growth itself produces. Retagged 3.12 to 3.10 the same
-// day: the solution evaluates powers in context (3.10) and applies no exponent law (3.12).
-E("u3-gap-growth-excess-cr", 3, ["3.10"], 2, "gen", function () {
+// PG. L2, 3.7/3.10, CR 3: doubling growth in three parts, built on Jason's sketch:
+// (a) express the growth over h hours as a power, (b) the count after h hours,
+// (c) a claim check at a later hour H. Three corrections landed the evening of
+// December 16, 2026 on Jason's audit of set D695Z7. First, the rewrite shipped
+// that morning under his no-bolt-on ruling had dropped his part (a): its parts
+// graded two counts and their difference, all reachable by repeated doubling, so
+// the item never forced work with exponents; part (a) is restored here and the
+// solutions run through the power form. Second, the "how many more than at the
+// start" part is removed on his ruling the same evening: an increase over the
+// start is a bolt-on difference of the kind cleared from the bank that day, so
+// part (b) grades the count itself. Third, part (c) is set against a claim (the
+// count at H with the exponent misread as a multiplier) so it is not a repeat of
+// part (b) at a bigger hour; its mark rides on the evaluated correct count, with
+// the verdict stated after the calculation. Tagged 3.7 as well as 3.10: part (a)
+// expresses a given repeated multiplication as a power (MA9.3.7), and parts (b)
+// and (c) evaluate powers in context (MA9.3.10).
+E("u3-gap-growth-excess-cr", 3, ["3.7", "3.10"], 2, "gen", function () {
   var n0 = ri(3, 9) * 10;
   var h = ri(3, 6);
   var H = h + ri(2, 4);
   var afterH = n0 * Math.pow(2, h);
-  var increase = afterH - n0;
   var afterBig = n0 * Math.pow(2, H);
-  var prompt = "A bacteria culture starts with " + n0 + " bacteria and doubles every hour. (a) How many bacteria are there after " + h + " hours? (b) How many more bacteria are there after " + h + " hours than at the start? (c) How many bacteria are there after " + H + " hours?";
-  var sol = "(a) The count doubles " + h + " times: \\[ \\begin{aligned} \\text{after " + h + " hours} &= " + n0 + " \\times 2^{" + h + "} \\\\ &= " + n0 + " \\times " + Math.pow(2, h) + " \\\\ &= " + fmt(afterH) + " \\end{aligned} \\] There are <b>" + fmt(afterH) + "</b> bacteria after " + h + " hours.<br>(b) The increase is the count after " + h + " hours minus the starting count: \\[ " + fmt(afterH) + " - " + n0 + " = " + fmt(increase) + " \\] There are <b>" + fmt(increase) + "</b> more bacteria than at the start.<br>(c) The count doubles " + H + " times: \\[ \\begin{aligned} \\text{after " + H + " hours} &= " + n0 + " \\times 2^{" + H + "} \\\\ &= " + n0 + " \\times " + Math.pow(2, H) + " \\\\ &= " + fmt(afterBig) + " \\end{aligned} \\] There are <b>" + fmt(afterBig) + "</b> bacteria after " + H + " hours.<br><br><b>Marking points (3 marks):</b> 1 mark for (a), the count after " + h + " hours, found by multiplying the starting count by \\(2^{" + h + "}\\). 1 mark for (b), the increase over the starting count. 1 mark for (c), the count after " + H + " hours, found the same way with \\(2^{" + H + "}\\).";
+  var claimed = n0 * 2 * H;
+  var rep = [];
+  for (var i = 0; i < h; i++) rep.push("2");
+  var repeated = rep.join(" \\times ");
+  var prompt = "A bacteria culture starts with " + n0 + " bacteria and doubles every hour. (a) Express the growth over " + h + " hours as a power. (b) How many bacteria are there after " + h + " hours? (c) A student claims that there will be " + fmt(claimed) + " bacteria after " + H + " hours. Is the claim correct?";
+  var sol = "(a) Each hour multiplies the count by 2, so over " + h + " hours the count is multiplied by 2 a total of " + h + " times. Repeated multiplication by the same factor is written as a power: \\[ " + repeated + " = 2^{" + h + "} \\] The growth over " + h + " hours, as a power, is <b>\\(2^{" + h + "}\\)</b>.<br>(b) The count after " + h + " hours is the starting count times the power from part (a), evaluated: \\[ \\begin{aligned} \\text{after " + h + " hours} &= " + n0 + " \\times 2^{" + h + "} \\\\ &= " + n0 + " \\times " + Math.pow(2, h) + " \\\\ &= " + fmt(afterH) + " \\end{aligned} \\] There are <b>" + fmt(afterH) + "</b> bacteria after " + h + " hours.<br>(c) Evaluate the count after " + H + " hours the same way, as the starting count times the power: \\[ \\begin{aligned} \\text{after " + H + " hours} &= " + n0 + " \\times 2^{" + H + "} \\\\ &= " + n0 + " \\times " + Math.pow(2, H) + " \\\\ &= " + fmt(afterBig) + " \\end{aligned} \\] The count after " + H + " hours is " + fmt(afterBig) + ", not " + fmt(claimed) + ", so the claim is <b>incorrect</b>. The claim reads \\(2^{" + H + "}\\) as \\(2 \\times " + H + "\\), giving \\(" + n0 + " \\times 2 \\times " + H + " = " + fmt(claimed) + "\\); a power is repeated multiplication of the base, not the base times the exponent.<br><br><b>Marking points (3 marks):</b> 1 mark for (a), the growth over " + h + " hours written as the power \\(2^{" + h + "}\\). 1 mark for (b), the count after " + h + " hours, found by evaluating \\(" + n0 + " \\times 2^{" + h + "}\\). 1 mark for (c), the count after " + H + " hours evaluated as \\(" + n0 + " \\times 2^{" + H + "} = " + fmt(afterBig) + "\\) with the verdict that the claim is incorrect; the mark rides on the evaluated count, not on a bare verdict.";
   return textq(prompt,
-    ["(a) " + fmt(afterH) + " bacteria. (b) " + fmt(increase) + " more bacteria than at the start. (c) " + fmt(afterBig) + " bacteria."],
-    sol, { mode: "gap-growth-parts", n0: n0, h: h, H: H, afterH: afterH, increase: increase, afterBig: afterBig });
-}, ["Each hour multiplies the count by 2, so after a given number of hours the count is the starting count times 2 to that power.", "Work out 2 to the power of the hours for part (a) as the first step."]);
+    ["(a) 2^{" + h + "}. (b) " + fmt(afterH) + " bacteria. (c) " + fmt(afterBig) + " bacteria; the claim is incorrect."],
+    sol, { mode: "gap-growth-parts", n0: n0, h: h, H: H, afterH: afterH, afterBig: afterBig, claimed: claimed });
+}, ["Each hour multiplies the count by 2, so after a given number of hours the count is the starting count times 2 to that power.", "For part (a), count how many times the factor 2 is multiplied; that count is the exponent."]);
 
 // PG. L2, 3.12/3.14, CR 3: power of a power, then the difference of two powers.
 E("u3-gap-power-diff-cr", 3, ["3.12", "3.14"], 2, "gen", function () {

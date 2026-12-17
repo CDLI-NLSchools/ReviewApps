@@ -253,26 +253,41 @@ E("u3-gap-sci-product-cr", 3, ["3.12"], 2, "gen", function () {
   return numq(prompt, coeff, 0.01, sol, { mode: "gap-sci-product", coeff: coeff });
 }, ["Multiplie les nombres de devant et les puissances de 10 séparément, puis vérifie la taille du nombre de devant.", "Multiplie les deux coefficients comme première étape."]);
 
-// PG. L2, 3.10, CR 3: doubling or tripling growth across two time points, in three parts.
-// Rewritten December 16, 2026 (French mirror of the English fix under Jason's no-bolt-on ruling):
-// the earlier form graded only the excess over a manufactured target count; the three parts now
-// grade the counts and the increase the growth skill itself produces, and the entry is retagged
-// from 3.12 (model with a given table or rule) to 3.10 (evaluate a power in context).
-E("u3-gap-growth-excess-cr", 3, ["3.10"], 2, "gen", function () {
-  var mult = pick([2, 3]);
-  var start = pick([3, 4, 5, 6, 8, 10, 12]);
+// PG. L2, 3.7/3.10, CR 3: croissance par doublement en trois parties, selon le
+// croquis de Jason : (a) exprimer la croissance sur h heures comme une puissance,
+// (b) le nombre après h heures, (c) la vérification d'une affirmation à un
+// moment ultérieur H. Miroir français des trois corrections anglaises du soir du
+// 16 décembre 2026, à la suite de l'audit de l'ensemble D695Z7 par Jason.
+// D'abord, la réécriture livrée le matin même avait perdu la partie (a) du
+// croquis : ses parties évaluaient deux nombres et leur différence, tous
+// atteignables par doublements répétés, sans jamais forcer le travail avec les
+// puissances; la partie (a) est rétablie et les solutions passent par la forme
+// en puissance. Ensuite, la partie « combien de plus qu'au début » est retirée
+// sur sa décision du même soir : une augmentation par rapport au départ est une
+// différence ajoutée, du genre retiré de la banque ce jour-là, donc la partie
+// (b) évalue le nombre lui-même. Enfin, la partie (c) se fait contre une
+// affirmation (le nombre à H heures avec l'exposant lu comme un multiplicateur)
+// pour ne pas répéter la partie (b) à une heure plus grande; son point repose
+// sur le nombre correct évalué, le verdict venant après le calcul. Étiqueté 3.7
+// en plus de 3.10 : la partie (a) exprime une multiplication répétée donnée
+// comme une puissance (MA9.3.7), et les parties (b) et (c) évaluent des
+// puissances en contexte (MA9.3.10).
+E("u3-gap-growth-excess-cr", 3, ["3.7", "3.10"], 2, "gen", function () {
+  var n0 = ri(3, 9) * 10;
   var h = ri(3, 6);
-  var bigH = h + ri(2, 4);
-  var sTxt = start === 1 ? "1 bactérie" : start + " bactéries";
-  var after = start * Math.pow(mult, h);
-  var increase = after - start;
-  var afterBig = start * Math.pow(mult, bigH);
-  var prompt = "Une culture commence avec " + sTxt + ". Le nombre de bactéries " + (mult === 2 ? "double" : "triple") + " chaque heure. (a) Combien de bactéries y a-t-il après " + h + " heures ? (b) De combien le nombre de bactéries a-t-il augmenté depuis le début ? (c) Combien de bactéries y a-t-il après " + bigH + " heures ?";
-  var sol = "(a) Le nombre est multiplié par " + mult + " à chaque heure, donc après " + h + " heures, il a été multiplié " + h + " fois : \\[ \\begin{aligned} \\text{après " + h + " heures} &= " + start + " \\times " + mult + "^{" + h + "} \\\\ &= " + fmtD(after) + " \\end{aligned} \\] Il y a <b>" + fmtD(after) + "</b> bactéries après " + h + " heures.<br>(b) L'augmentation est le nombre après " + h + " heures moins le nombre de départ : \\[ " + fmtD(after) + " - " + start + " = " + fmtD(increase) + " \\] Il y a <b>" + fmtD(increase) + "</b> bactéries de plus qu'au départ.<br>(c) Le nombre est multiplié par " + mult + " à chaque heure, donc après " + bigH + " heures, il a été multiplié " + bigH + " fois : \\[ \\begin{aligned} \\text{après " + bigH + " heures} &= " + start + " \\times " + mult + "^{" + bigH + "} \\\\ &= " + fmtD(afterBig) + " \\end{aligned} \\] Il y a <b>" + fmtD(afterBig) + "</b> bactéries après " + bigH + " heures.<br><br><b>Points de notation (3 points) :</b> 1 point pour (a), le nombre après " + h + " heures, obtenu en multipliant le nombre de départ par \\(" + mult + "^{" + h + "}\\). 1 point pour (b), l'augmentation par rapport au nombre de départ. 1 point pour (c), le nombre après " + bigH + " heures, obtenu de la même façon avec \\(" + mult + "^{" + bigH + "}\\).";
+  var H = h + ri(2, 4);
+  var afterH = n0 * Math.pow(2, h);
+  var afterBig = n0 * Math.pow(2, H);
+  var claimed = n0 * 2 * H;
+  var rep = [];
+  for (var i = 0; i < h; i++) rep.push("2");
+  var repeated = rep.join(" \\times ");
+  var prompt = "Une culture de bactéries commence avec " + n0 + " bactéries et double chaque heure. (a) Exprime la croissance sur " + h + " heures comme une puissance. (b) Combien de bactéries y a-t-il après " + h + " heures ? (c) Un élève affirme qu'il y aura " + fmtD(claimed) + " bactéries après " + H + " heures. L'affirmation est-elle correcte ?";
+  var sol = "(a) Chaque heure multiplie le nombre par 2, donc sur " + h + " heures, le nombre est multiplié par 2 un total de " + h + " fois. Une multiplication répétée du même facteur s'écrit comme une puissance : \\[ " + repeated + " = 2^{" + h + "} \\] La croissance sur " + h + " heures, comme puissance, est <b>\\(2^{" + h + "}\\)</b>.<br>(b) Le nombre après " + h + " heures est le nombre de départ fois la puissance de la partie (a), évaluée : \\[ \\begin{aligned} \\text{après " + h + " heures} &= " + n0 + " \\times 2^{" + h + "} \\\\ &= " + n0 + " \\times " + Math.pow(2, h) + " \\\\ &= " + fmtD(afterH) + " \\end{aligned} \\] Il y a <b>" + fmtD(afterH) + "</b> bactéries après " + h + " heures.<br>(c) Évalue le nombre après " + H + " heures de la même façon, comme le nombre de départ fois la puissance : \\[ \\begin{aligned} \\text{après " + H + " heures} &= " + n0 + " \\times 2^{" + H + "} \\\\ &= " + n0 + " \\times " + Math.pow(2, H) + " \\\\ &= " + fmtD(afterBig) + " \\end{aligned} \\] Le nombre après " + H + " heures est " + fmtD(afterBig) + ", et non " + fmtD(claimed) + ", donc l'affirmation est <b>incorrecte</b>. L'affirmation lit \\(2^{" + H + "}\\) comme \\(2 \\times " + H + "\\), ce qui donne \\(" + n0 + " \\times 2 \\times " + H + " = " + fmtD(claimed) + "\\); une puissance est une multiplication répétée de la base, pas la base fois l'exposant.<br><br><b>Points de notation (3 points) :</b> 1 point pour (a), la croissance sur " + h + " heures écrite comme la puissance \\(2^{" + h + "}\\). 1 point pour (b), le nombre après " + h + " heures, obtenu en évaluant \\(" + n0 + " \\times 2^{" + h + "}\\). 1 point pour (c), le nombre après " + H + " heures évalué comme \\(" + n0 + " \\times 2^{" + H + "} = " + fmtD(afterBig) + "\\) avec le verdict que l'affirmation est incorrecte ; le point repose sur le nombre évalué, pas sur un verdict seul.";
   return textq(prompt,
-    ["(a) " + fmtD(after) + " bactéries. (b) " + fmtD(increase) + " bactéries de plus qu'au départ. (c) " + fmtD(afterBig) + " bactéries."],
-    sol, { mode: "gap-growth-parts", start: start, mult: mult, h: h, H: bigH, afterH: after, increase: increase, afterBig: afterBig });
-}, ["Chaque heure multiplie le nombre par le facteur de croissance, donc après un nombre d'heures donné, le nombre est le nombre de départ fois le facteur élevé à cette puissance.", "Calcule le facteur de croissance élevé au nombre d'heures pour la partie (a) comme première étape."]);
+    ["(a) 2^{" + h + "}. (b) " + fmtD(afterH) + " bactéries. (c) " + fmtD(afterBig) + " bactéries ; l'affirmation est incorrecte."],
+    sol, { mode: "gap-growth-parts", n0: n0, h: h, H: H, afterH: afterH, afterBig: afterBig, claimed: claimed });
+}, ["Chaque heure multiplie le nombre par 2, donc après un nombre d'heures donné, le nombre est le nombre de départ fois 2 élevé à cette puissance.", "Pour la partie (a), compte combien de fois le facteur 2 est multiplié ; ce compte est l'exposant."]);
 
 // PG. L2, 3.12/3.14, CR 3: power of a power, then the difference of two powers.
 E("u3-gap-power-diff-cr", 3, ["3.12", "3.14"], 2, "gen", function () {
