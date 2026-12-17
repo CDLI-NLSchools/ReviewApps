@@ -12687,6 +12687,51 @@ function startSheet(){
   tPrintFreezeStart("sheet");
   renderSheet();
 }
+/* Multi-part written items on a printed sheet (Jason's standard,
+   Dec 16, 2026): working space goes after each part, not in one
+   block after the whole stem. sheetPromptSegs splits a written
+   item's prompt into its lettered parts so renderSheet can set a
+   working box after each one. A marker counts only outside TeX
+   spans and HTML tags, only in letter order from (a), and only at
+   a part boundary (the start of the prompt, the end of a tag such
+   as <br>, or just after sentence punctuation, a closing quote
+   included), so a passing
+   reference to a part letter inside a sentence never splits the
+   stem. At least two parts must be found; anything else returns
+   null and the sheet renders the prompt exactly as before. The
+   result is {segs, headPart, n}: segs[0] is the introduction, or
+   part (a) itself when the prompt opens with it (headPart true,
+   so the first part earns its box too), and segs[1..] are the
+   remaining parts in order. */
+function sheetPromptSegs(p){
+  if(!p||p.indexOf("(a)")<0)return null;
+  var cuts=[],expect=97,i=0,inTex=false,inTag=false;
+  while(i<p.length){
+    var ch=p.charAt(i);
+    if(inTex){if(p.startsWith("\\)",i)||p.startsWith("\\]",i)){inTex=false;i+=2;continue;}i++;continue;}
+    if(inTag){if(ch===">")inTag=false;i++;continue;}
+    if(p.startsWith("\\(",i)||p.startsWith("\\[",i)){inTex=true;i+=2;continue;}
+    if(ch==="<"){inTag=true;i++;continue;}
+    if(ch==="("&&p.charCodeAt(i+1)===expect&&p.charAt(i+2)===")"){
+      var after=p.charAt(i+3),boundary=false;
+      if(i===0)boundary=true;
+      else if(p.charAt(i-1)===">")boundary=true;
+      else if(p.charAt(i-1)===" "&&(i<2||".?!:)\"'»".indexOf(p.charAt(i-2))>=0||p.charAt(i-2)===">"))boundary=true;
+      if(boundary&&(after===""||/[\s<]/.test(after))){cuts.push(i);expect++;i+=3;continue;}
+    }
+    i++;
+  }
+  if(cuts.length<2)return null;
+  var segs=[],prev=0;
+  for(var ci=0;ci<cuts.length;ci++){segs.push(p.slice(prev,cuts[ci]));prev=cuts[ci];}
+  segs.push(p.slice(prev));
+  segs=segs.map(function(s){return s.replace(/^(\s|<br\s*\/?>)+/i,"").replace(/(\s|<br\s*\/?>)+$/i,"");});
+  var headPart=false;
+  if(!segs[0]){segs.shift();headPart=true;}
+  if(segs.length<2)return null;
+  for(var vi=headPart?0:1;vi<segs.length;vi++)if(!segs[vi])return null;
+  return {segs:segs,headPart:headPart,n:cuts.length};
+}
 /* Registry description as the printed title (Dec 9, 2026):
    the local-folder registry stamps its description on the
    set state (__lregTitle) when a set is opened from the
@@ -12718,10 +12763,22 @@ function renderSheet(){
   renderItems.forEach(function(q,i){
     if(sepAnsSheet&&mcItems.length&&crItems.length&&i===mcItems.length)html+=mcAnswerBlock(mcEntries)+'<h2 style="font-size:1.05rem;">'+L9("Section B: Constructed Response","Section B : Réponses construites")+'</h2>';
     var h=Math.round((q._entry.level===3?170:(q.type==="mc"?120:150))*((q.type==="mc")?wsMcF:wsCrF));
-    html+='<div class="pq"><div class="qline"><b>'+(i+1)+'.</b> <span style="font-size:.8rem;color:#555;">('+L9("Unit ","Unité ")+q._entry.unit+' \u00B7 '+L9("Level ","Niveau ")+q._entry.level+')</span> <span class="prompt">'+stepHTML(q.prompt)+'</span></div>';
+    var pseg=(q.type!=="mc")?sheetPromptSegs(q.prompt):null;
+    html+='<div class="pq"><div class="qline"><b>'+(i+1)+'.</b> <span style="font-size:.8rem;color:#555;">('+L9("Unit ","Unité ")+q._entry.unit+' \u00B7 '+L9("Level ","Niveau ")+q._entry.level+')</span> <span class="prompt">'+stepHTML(pseg?pseg.segs[0]:q.prompt)+'</span></div>';
     if(q.figure)html+='<div class="fig">'+q.figure+'</div>';
     if(q.type==="mc"){html+='<div class="opts">'+q.options.map(function(o,oi){return '<label style="display:block;margin:4px 0;"><b>'+"ABCD"[oi]+'.</b> '+o+'</label>';}).join("")+'</div>';}
-    html+=wsBox(h);
+    if(pseg){
+      /* Working space after each part (Jason's standard, Dec 16,
+         2026): the item's box height is shared across its parts,
+         with a floor so a part never gets a sliver of the total,
+         and the first part earns its box here when the prompt
+         opened with it. With the workspace factor at zero the
+         boxes vanish as before. */
+      var perH=h>0?Math.max(Math.min(48,h),Math.round(h/pseg.n)):0;
+      if(pseg.headPart)html+=wsBox(perH);
+      for(var psi=1;psi<pseg.segs.length;psi++)html+='<div class="prompt">'+stepHTML(pseg.segs[psi])+'</div>'+wsBox(perH);
+    }
+    else html+=wsBox(h);
     html+='</div>';
   });
   if(sepAnsSheet&&mcItems.length&&!crItems.length)html+=mcAnswerBlock(mcEntries);
