@@ -99,13 +99,19 @@
    Unit 6 Section 2 practice sheet questions as constructed
    response generators (entries at the end of this file, before
    the PK tranche block). Manifest lines for these entries sit
-   here with the other manifests. */
+   here with the other manifests. Amendment, December 16, 2026
+   (later): the decoupling rework split two of the ten questions
+   (juice-cases and painter), so the family now holds twelve
+   entries; the frozen teacher set C29PPY is unaffected, since set
+   tokens resolve by entry id and both original ids remain. */
 // CRMARKS: u6-sheet-unit-rates=3
 // CRMARKS: u6-sheet-hose-compare=3
 // CRMARKS: u6-sheet-better-buy=3
 // CRMARKS: u6-sheet-cups-packs=5
-// CRMARKS: u6-sheet-juice-cases=4
-// CRMARKS: u6-sheet-painter=3
+// CRMARKS: u6-sheet-juice-cases=2
+// CRMARKS: u6-sheet-case-totals=2
+// CRMARKS: u6-sheet-painter=2
+// CRMARKS: u6-sheet-painter-cost=1
 // CRMARKS: u6-sheet-total=3
 // CRMARKS: u6-sheet-rate=3
 // CRMARKS: u6-sheet-quantity=3
@@ -179,7 +185,9 @@
 // CONTEXT: u6-sheet-better-buy
 // CONTEXT: u6-sheet-cups-packs
 // CONTEXT: u6-sheet-juice-cases
+// CONTEXT: u6-sheet-case-totals
 // CONTEXT: u6-sheet-painter
+// CONTEXT: u6-sheet-painter-cost
 // CONTEXT: u6-sheet-total
 // CONTEXT: u6-sheet-rate
 // CONTEXT: u6-sheet-quantity
@@ -1703,10 +1711,14 @@ E("u6-sheet-cups-packs",6,["6.16","6.17","6.22"],2,"gen",function(){
     ["(a) Small pack: $"+fmtF(u1,2)+" per cup; large pack: $"+fmtF(u2,2)+" per cup. (b) Small: "+k1+" packs, $"+fmtF(tot1,2)+"; large: "+k2+" packs, $"+fmtF(tot2,2)+". (c) Buy the "+verdict+"."],
     sol,{need:need,s1:s1,s2:s2,u1:u1,u2:u2,k1:k1,k2:k2,tot1:tot1,tot2:tot2});
 });
-/* Decoupling pass, December 16, 2026 (Jason's error-containment rule):
-   parts (b) and (c) now restate the case count from part (a) as a given,
-   so a slip in (a) costs that part only; skills, marks and level are
-   unchanged. */
+/* Rework, December 16, 2026 (Jason's ruling on the decoupling pass):
+   the first decoupling restated part (a)'s case count in parts (b) and
+   (c), handing the student part (a)'s answer. Judged under Jason's
+   condition, the decoupled parts stood entirely on their own givens
+   (a stated order: how many items it brings, what it costs), so they
+   were a separate question wearing part labels. The entry is split:
+   this entry keeps the case-count question, and the order totals
+   stand alone as u6-sheet-case-totals. */
 E("u6-sheet-juice-cases",6,["6.22"],2,"gen",function(){
   var ctx=pick([
     {open:"A school breakfast program needs ",item:"juice boxes",tail:" for the month",sold:"Juice boxes are sold only by the case",thing:"juice boxes",who:"the program"},
@@ -1718,32 +1730,67 @@ E("u6-sheet-juice-cases",6,["6.22"],2,"gen",function(){
   var rem=ri(1,c-1);
   var need=full*c+rem;
   var cases=full+1;
+  var stem=ctx.open+need+" "+ctx.item+ctx.tail+". "+ctx.sold+". One case holds "+c+" "+ctx.thing+". How many full cases must "+ctx.who+" order? Show why rounding the number of cases down does not work.";
+  var sol="Divide the number needed by the number in a case: \\[ \\begin{aligned} \\text{cases} &= \\frac{"+need+"}{"+c+"} \\\\ &\\approx "+fmtF(need/c,2)+" \\end{aligned} \\] Rounding down to "+full+" cases gives only \\("+full+" \\times "+c+" = "+(full*c)+"\\) "+ctx.thing+", which is "+rem+" short of the "+need+" needed, so rounding down does not work. <b>"+ctx.who.charAt(0).toUpperCase()+ctx.who.slice(1)+" must order "+cases+" full cases.</b><br><br><b>Marking points:</b> 1 mark for the correct number of cases, and 1 mark for showing that rounding down leaves the order short.";
+  return textq(stem,
+    [cases+" cases: "+full+" cases would give only "+(full*c)+" "+ctx.thing+", short of the "+need+" needed."],
+    sol,{c:c,need:need,cases:cases});
+});
+/* Split from u6-sheet-juice-cases, December 16, 2026 (see the note
+   above that entry): the order totals question stands alone with its
+   own givens, so no stem states another question's answer. Its two
+   parts are parallel, not chained: each works from the stated case
+   count, and neither part's answer feeds the other. */
+E("u6-sheet-case-totals",6,["6.22"],1,"gen",function(){
+  var ctx=pick([
+    {buyer:"A school breakfast program",item:"juice boxes",sold:"Juice boxes are sold only by the case",thing:"juice boxes",who:"the program"},
+    {buyer:"A mechanic",item:"bottles of motor oil",sold:"Motor oil is sold only by the case",thing:"bottles",who:"the mechanic"},
+    {buyer:"A school canteen",item:"granola bars",sold:"Granola bars are sold only by the case",thing:"granola bars",who:"the canteen"},
+    {buyer:"A recreation centre",item:"bottles of water",sold:"Water is sold only by the case",thing:"bottles",who:"the centre"}]);
+  var c=pick([12,18,24,30,36]);
+  var cases=ri(9,20);
   var received=cases*c;
   var per=pick([0.55,0.60,0.65,0.70,0.75,0.80,0.90]);
   var P=Math.round(per*c*100)/100;
   var total=Math.round(cases*P*100)/100;
-  var stem=ctx.open+need+" "+ctx.item+ctx.tail+". "+ctx.sold+". One case holds "+c+" "+ctx.thing+" and costs $"+fmtF(P,2)+".<br>(a) How many full cases must "+ctx.who+" order? Show why rounding the number of cases down does not work.<br>(b) "+ctx.who.charAt(0).toUpperCase()+ctx.who.slice(1)+" orders "+cases+" full cases. How many "+ctx.thing+" will "+ctx.who+" receive?<br>(c) What is the total cost of the "+cases+" cases?";
-  var sol="(a) Divide the number needed by the number in a case: \\[ \\begin{aligned} \\text{cases} &= \\frac{"+need+"}{"+c+"} \\\\ &\\approx "+fmtF(need/c,2)+" \\end{aligned} \\] Rounding down to "+full+" cases gives only \\("+full+" \\times "+c+" = "+(full*c)+"\\) "+ctx.thing+", which is "+rem+" short of the "+need+" needed, so rounding down does not work. <b>"+ctx.who.charAt(0).toUpperCase()+ctx.who.slice(1)+" must order "+cases+" full cases.</b><br>(b) The order brings \\("+cases+" \\times "+c+" = \\)<b>"+received+" "+ctx.thing+"</b>.<br>(c) Total cost: \\("+cases+" \\times "+fmtF(P,2)+" = \\)<b>$"+fmtF(total,2)+"</b>.<br><br><b>Marking points:</b> (a) 1 mark for the correct number of cases, and 1 mark for showing that rounding down leaves the order short. (b) 1 mark. (c) 1 mark.";
+  var stem=ctx.buyer+" orders "+cases+" full cases of "+ctx.item+". "+ctx.sold+". One case holds "+c+" "+ctx.thing+" and costs $"+fmtF(P,2)+".<br>(a) How many "+ctx.thing+" will "+ctx.who+" receive?<br>(b) What is the total cost of the order?";
+  var sol="(a) The order brings \\("+cases+" \\times "+c+" = \\)<b>"+received+" "+ctx.thing+"</b>.<br>(b) Total cost: \\("+cases+" \\times "+fmtF(P,2)+" = \\)<b>$"+fmtF(total,2)+"</b>.<br><br><b>Marking points:</b> (a) 1 mark. (b) 1 mark.";
   return textq(stem,
-    ["(a) "+cases+" cases: "+full+" cases would give only "+(full*c)+" "+ctx.thing+", short of the "+need+" needed. (b) "+received+" "+ctx.thing+". (c) $"+fmtF(total,2)+"."],
-    sol,{c:c,need:need,cases:cases,total:total});
+    ["(a) "+received+" "+ctx.thing+". (b) $"+fmtF(total,2)+"."],
+    sol,{c:c,cases:cases,received:received,total:total});
 });
-/* Decoupling pass, December 16, 2026 (Jason's error-containment rule):
-   part (b) now restates the painting time from part (a) as a given, so
-   a slip in (a) costs that part only; skills, marks and level are
-   unchanged. */
+/* Rework, December 16, 2026 (Jason's ruling on the decoupling pass):
+   the first decoupling opened part (b) with part (a)'s painting time,
+   handing the student part (a)'s answer. Judged under Jason's
+   condition, a part (b) carrying its own stated time stands entirely
+   on its own givens, and a part (b) that re-derives the time repeats
+   part (a), so the entry is split: this entry keeps the time
+   question, and the labour cost question stands alone as
+   u6-sheet-painter-cost. */
 E("u6-sheet-painter",6,["6.22","6.23"],2,"gen",function(){
   var room=pick(["classroom","gymnasium","community hall","library","cafeteria"]);
   var r=pick([20,24,25,28,30,32,35,40]);
   var t=pick([3,4,5,6,7,8]);
   var area=r*t;
+  var stem="A painter can cover "+r+" square metres of wall in 1 hour. The walls of a "+room+" have a total area of "+area+" square metres. How long will the painting take if the rate stays the same?";
+  var sol="Substitute into the rate equation \\(\\text{Area} = \\text{Rate} \\times \\text{Time}\\) and solve for the time: \\[ \\begin{aligned} "+area+" &= "+r+" \\times t \\\\ t &= \\frac{"+area+"}{"+r+"} \\\\ &= "+t+" \\end{aligned} \\] The painting takes <b>"+t+" hours</b>.<br><br><b>Marking points:</b> 1 mark for the substituted equation, and 1 mark for the correct time.";
+  return textq(stem,
+    ["Time = "+area+" / "+r+" = "+t+" hours, checked by multiplying back to the full area."],
+    sol,{r:r,t:t,area:area});
+});
+/* Split from u6-sheet-painter, December 16, 2026 (see the note above
+   that entry): the labour cost question stands alone with its own
+   givens, so no stem states another question's answer. */
+E("u6-sheet-painter-cost",6,["6.22","6.23"],1,"gen",function(){
+  var room=pick(["classroom","gymnasium","community hall","library","cafeteria"]);
+  var t=pick([2,3,4,5,6,7,8,9]);
   var w=pick([30,32.50,35,37.50,40,42.50,45]);
   var cost=Math.round(t*w*100)/100;
-  var stem="A painter can cover "+r+" square metres of wall in 1 hour. The walls of a "+room+" have a total area of "+area+" square metres.<br>(a) How long will the painting take if the rate stays the same?<br>(b) The painting takes "+t+" hours. The painter charges $"+fmtF(w,2)+" per hour for labour. What is the labour cost for the "+room+"?";
-  var sol="(a) Substitute into the rate equation \\(\\text{Area} = \\text{Rate} \\times \\text{Time}\\) and solve for the time: \\[ \\begin{aligned} "+area+" &= "+r+" \\times t \\\\ t &= \\frac{"+area+"}{"+r+"} \\\\ &= "+t+" \\end{aligned} \\] The painting takes <b>"+t+" hours</b>.<br>(b) Labour cost: \\("+t+" \\times "+fmtF(w,2)+" = \\)<b>$"+fmtF(cost,2)+"</b>.<br><br><b>Marking points:</b> (a) 1 mark for the substituted equation, and 1 mark for the correct time. (b) 1 mark.";
+  var stem="A painter charges $"+fmtF(w,2)+" per hour for labour. Painting a "+room+" takes "+t+" hours. What is the labour cost for the "+room+"?";
+  var sol="Substitute into the relationship \\(\\text{Total} = \\text{Rate} \\times \\text{Quantity}\\): \\[ \\begin{aligned} \\text{Labour cost} &= "+fmtF(w,2)+" \\text{ dollars per hour} \\times "+t+" \\text{ hours} \\\\ &= "+fmtF(cost,2)+" \\end{aligned} \\] The labour cost is <b>$"+fmtF(cost,2)+"</b>.<br><br><b>Marking points:</b> 1 mark for the labour cost, found by multiplying the hourly charge by the number of hours.";
   return textq(stem,
-    ["(a) "+t+" hours. (b) $"+fmtF(cost,2)+"."],
-    sol,{r:r,t:t,area:area,cost:cost});
+    ["Labour cost = $"+fmtF(w,2)+" per hour x "+t+" hours = $"+fmtF(cost,2)+"."],
+    sol,{t:t,w:w,cost:cost});
 });
 E("u6-sheet-total",6,["6.22","6.23"],1,"gen",function(){
   var ctx=pick([

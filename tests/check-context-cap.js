@@ -124,7 +124,7 @@ CR_MARKS = window.__BANK_CRMARKS;
 BIMODAL = window.__BANK_BIMODAL;
 CONTEXT = window.__BANK_CONTEXT;
 LEVELBASIS = window.__BANK_LEVELBASIS;
-ok(Object.keys(CONTEXT).length === 215, "math-2201 CONTEXT manifest carries 215 entries (got " + Object.keys(CONTEXT).length + ")");
+ok(Object.keys(CONTEXT).length === 217, "math-2201 CONTEXT manifest carries 217 entries (217 since the December 16, 2026 decoupling rework split added u6-sheet-case-totals and u6-sheet-painter-cost; 215 before it) (got " + Object.keys(CONTEXT).length + ")");
 let dViol = 0, dBareRepeatSets = 0;
 for (let t = 0; t < 200; t++) {
   const res = drawSet([6], [], 30, [20, 60, 20], "mixed", null, null);
