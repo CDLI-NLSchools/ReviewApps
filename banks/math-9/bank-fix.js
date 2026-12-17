@@ -532,11 +532,18 @@ E("u3-gap-sci-product-cr", 3, ["3.12"], 2, "gen", function () {
 // evening, under Jason's error-containment rule: part (b)'s solution no
 // longer leans on part (a) ("the power from part (a)"); it writes the
 // power itself, so every part is solvable and markable from the stem's
-// givens alone.
+// givens alone. Fifth beat, December 17, 2026, on Jason's ruling: the
+// pairing h = 4, H = 8 never deals. There the claim's value (n0 times 2
+// times H, which is n0 times 16) equals part (b)'s correct count (n0
+// times 2^4), so a student could dismiss the claim by recognizing the
+// part (b) answer instead of evaluating the power. The deal re-rolls H
+// whenever 2 times H equals 2^h, which inside these ranges is only that
+// pairing.
 E("u3-gap-growth-excess-cr", 3, ["3.7", "3.10"], 2, "gen", function () {
   var n0 = ri(3, 9) * 10;
   var h = ri(3, 6);
-  var H = h + ri(2, 4);
+  var H;
+  do { H = h + ri(2, 4); } while (2 * H === Math.pow(2, h));
   var afterH = n0 * Math.pow(2, h);
   var afterBig = n0 * Math.pow(2, H);
   var claimed = n0 * 2 * H;

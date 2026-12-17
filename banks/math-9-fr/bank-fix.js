@@ -275,11 +275,19 @@ E("u3-gap-sci-product-cr", 3, ["3.12"], 2, "gen", function () {
 // règle de confinement des erreurs de Jason : la solution de la partie (b)
 // ne s'appuie plus sur la partie (a) (« la puissance de la partie (a) »);
 // elle écrit la puissance elle-même, de sorte que chaque partie se résout
-// et se note à partir des seules données de l'énoncé.
+// et se note à partir des seules données de l'énoncé. Cinquième temps,
+// le 17 décembre 2026, sur la décision de Jason : le couple h = 4, H = 8
+// ne sort jamais. À ce couple, la valeur de l'affirmation (n0 fois 2 fois
+// H, soit n0 fois 16) égale le nombre correct de la partie (b) (n0 fois
+// 2^4), donc un élève pourrait rejeter l'affirmation en reconnaissant la
+// réponse de la partie (b) au lieu d'évaluer la puissance. Le tirage
+// relance H chaque fois que 2 fois H égale 2^h, ce qui, dans ces
+// intervalles, ne vise que ce couple.
 E("u3-gap-growth-excess-cr", 3, ["3.7", "3.10"], 2, "gen", function () {
   var n0 = ri(3, 9) * 10;
   var h = ri(3, 6);
-  var H = h + ri(2, 4);
+  var H;
+  do { H = h + ri(2, 4); } while (2 * H === Math.pow(2, h));
   var afterH = n0 * Math.pow(2, h);
   var afterBig = n0 * Math.pow(2, H);
   var claimed = n0 * 2 * H;
