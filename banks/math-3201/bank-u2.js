@@ -42,6 +42,13 @@
 // classification, which is a ruling, not a repair.
 /* ================= Unit 2: Polynomial Functions ================= */
 // LEVELBASIS: u2-degree-equation=direct recall
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u2-interpret-model
+// CONTEXT: u2-model-change-cr
+// CONTEXT: u2-model-multistep-cr
 E("u2-degree-equation",2,["3.18"],1,"gen",function(){
   var choice=ri(1,6),f,deg,why;
   if(choice===1){var a=ri(2,6);f="f(x) = "+a+"x - "+ri(3,25)+" + x^2";deg=2;why="written in standard form it is \\(x^2 + "+a+"x - \\dots\\), so the highest power is \\(x^2\\)";}

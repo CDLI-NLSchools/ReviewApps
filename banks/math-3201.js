@@ -82,6 +82,12 @@ function venn3(aO,bO,cO,ab,ac,bc,abc,none,lA,lB,lC){
 // BIMODAL: u1-sub-monomial-den=b
 // BIMODAL: u1-solve-quad-eq=a
 // BIMODAL: u1-simplify-quad=b
+// Conversion registration, December 16, 2026: u1-simplify-gcf and
+// u1-two-step-simplify were converted from typed-number forms under
+// Jason's equivalent-expression standing rule; both keep their CR marks
+// in stripped written form (class b, like u1-simplify-quad).
+// BIMODAL: u1-simplify-gcf=b
+// BIMODAL: u1-two-step-simplify=b
 // BIMODAL: u1-reverse-restrictions=b
 // BIMODAL: u1-add-same-den=a
 // BIMODAL: u1-add-diff-den=b
@@ -127,6 +133,14 @@ function u1FacLin(A,B){
 }
 /* --- non-permissible values and equivalence (3.1, 3.2, 3.3, 3.4, 3.6, 3.7) --- */
 // LEVELBASIS: u1-npv-linear=one cued step
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u1-context-work
+// CONTEXT: u1-context-wind
+// CONTEXT: u1-context-cost
+// CONTEXT: u1-answers-cannot-be-right
 E("u1-npv-linear",1,["3.2"],1,"gen",function(){
   var shape=ri(1,3),numDen,root,solSteps;
   var num=pick([linS(ri(2,6),ri(-5,5)),ri(2,9)+"x",quadS(1,ri(-4,4),ri(-9,9)),""+ri(2,12)]);
@@ -274,8 +288,19 @@ E("u1-simplify-gcf",1,["3.5"],1,"gen",function(){
      greatest common factor of each polynomial now comes out first.
      Ranges unchanged. */
   var h=gcd2(c,d),inner=linS(c/h,d/h);
-  return numq("Simplify: \\("+FR(linS(k*c,k*d),linS(c,d))+"\\)",
-    k,0.001,
+  /* Converted December 16, 2026 under Jason's equivalent-expression
+     standing rule: the earlier form graded only the constant left after
+     the cancellation, a by-product of the simplification. The item now
+     asks for the simplified form itself, with distractors from the named
+     cancelling errors, and is registered bimodal (class b) so its CR
+     mark still serves written papers. */
+  var key=MV(""+k);
+  var pool=[MV(k+"("+inner+")"),MV(""+(2*k)),MV(FR("1",""+k))];
+  if(h>1)pool.push(MV((k*h)+"("+inner+")"));
+  var ds=[],seen={};seen[key]=1;
+  for(var i=0;i<pool.length&&ds.length<3;i++){if(!seen[pool[i]]){seen[pool[i]]=1;ds.push(pool[i]);}}
+  return mcq("Simplify: \\("+FR(linS(k*c,k*d),linS(c,d))+"\\)",
+    key,ds,
     "Factor the greatest common factor out of the numerator first: \\("+linS(k*c,k*d)+" = "+(k*h)+"("+inner+")\\), and \\("+inner+"\\) has no common factor left inside it. "+
     (h>1?"The denominator factors the same way, \\("+linS(c,d)+" = "+h+"("+inner+")\\), so cancelling \\("+h+"("+inner+")\\) leaves <b>\\("+k+"\\)</b>."
         :"The factor \\(("+inner+")\\) cancels with the denominator, leaving <b>\\("+k+"\\)</b>."),
@@ -561,9 +586,17 @@ E("u1-two-step-simplify",1,["3.12"],2,"gen",function(){
   while((t===0||t===s||t===-s)&&tr<60){t=ri(-6,6);tr++;}
   var numQuad=quadS(1,0,-s*s);
   var prompt="Simplify completely: \\("+FR(k+"("+numQuad+")",linF(s)+linF(t))+" \\div "+FR(linF(-s),linF(t))+"\\)";
-  return numq(prompt,
-    k,0.001,
-    "Factor the difference of squares: \\("+numQuad+" = "+linF(s)+linF(-s)+"\\). Cancelling \\("+linF(s)+"\\) leaves \\(\\frac{"+k+linF(-s)+"}{"+linF(t)+"}\\). Dividing by \\("+FR(linF(-s),linF(t))+"\\) means multiplying by its reciprocal, and both remaining factors cancel, leaving <b>\\("+k+"\\)</b>. (Restrictions: \\(x \\ne "+s+"\\), \\(x \\ne "+t+"\\), \\(x \\ne "+(-s)+"\\).)",
+  /* Converted December 16, 2026 under Jason's equivalent-expression
+     standing rule: the earlier form graded only the constant left after
+     both cancellations, a by-product of the simplification. The item now
+     asks for the simplified form itself; the distractors are the form
+     after only the first cancellation, the form from cancelling the
+     wrong factor, and the inverted result. It is registered bimodal
+     (class b) so its CR marks still serve written papers. */
+  return mcq(prompt,
+    MV(""+k),
+    [MV(FR(k+linF(-s),linF(t))),MV(FR(k+linF(s),linF(t))),MV(FR("1",""+k))],
+    "Factor the difference of squares: \\("+numQuad+" = "+linF(s)+linF(-s)+"\\). Cancelling \\("+linF(s)+"\\) leaves \\(\\frac{"+k+linF(-s)+"}{"+linF(t)+"}\\). Dividing by \\("+FR(linF(-s),linF(t))+"\\) means multiplying by its reciprocal, and both remaining factors cancel, leaving <b>\\("+k+"\\)</b>. (Restrictions: \\(x \\ne "+s+"\\), \\(x \\ne "+t+"\\), \\(x \\ne "+(-s)+"\\)).",
     {s:s,t:t,k:k});
 });
 
@@ -832,6 +865,13 @@ E("u1-sub-cancel",1,["3.10"],2,"gen",function(){
 // classification, which is a ruling, not a repair.
 /* ================= Unit 2: Polynomial Functions ================= */
 // LEVELBASIS: u2-degree-equation=direct recall
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u2-interpret-model
+// CONTEXT: u2-model-change-cr
+// CONTEXT: u2-model-multistep-cr
 E("u2-degree-equation",2,["3.18"],1,"gen",function(){
   var choice=ri(1,6),f,deg,why;
   if(choice===1){var a=ri(2,6);f="f(x) = "+a+"x - "+ri(3,25)+" + x^2";deg=2;why="written in standard form it is \\(x^2 + "+a+"x - \\dots\\), so the highest power is \\(x^2\\)";}
@@ -1214,6 +1254,17 @@ function sinS(a,trig,b,c,d){
 }
 function sinFn(a,trig,b,c,d){return function(x){var ang=b*(x-c)*Math.PI/180;return a*(trig==="sin"?Math.sin(ang):Math.cos(ang))+d;};}
 // LEVELBASIS: u3-deg-to-rad=one cued step
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u3-ferris-interpret
+// CONTEXT: u3-data-fit-params
+// CONTEXT: u3-data-equation
+// CONTEXT: u3-tide-predict
+// CONTEXT: u3-temp-model
+// CONTEXT: u3-first-max-time-cr
+// CONTEXT: u3-model-two-conditions
 E("u3-deg-to-rad",3,["7.1"],1,"gen",function(){
   var pool=[];for(var v=15;v<=345;v+=5){if(v!==180)pool.push(v);}
   var d,opts,tries=0;
@@ -1642,6 +1693,20 @@ function expS(a,bn,bd){return (a===1?"":(""+a))+"("+bStr(bn,bd)+")^x";}
 function powVal(bn,bd,k){var n=1,d=1,i;if(k>=0){for(i=0;i<k;i++){n*=bn;d*=bd;}}else{for(i=0;i<-k;i++){n*=bd;d*=bn;}}var g=gcd2(n,d);return [n/g,d/g];}
 function valStr(n,d){return d===1?(""+n):("\\frac{"+n+"}{"+d+"}");}
 // LEVELBASIS: u4-identify-exponential=recognition test
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u4-data-fit-equation
+// CONTEXT: u4-data-next-value
+// CONTEXT: u4-growth-model-eval
+// CONTEXT: u4-half-life
+// CONTEXT: u4-reverse-half-life
+// CONTEXT: u4-app-decision
+// CONTEXT: u4-stay-under-cap
+// CONTEXT: u4-compound-model
+// CONTEXT: u4-compare-models
+// CONTEXT: u4-interpret-graph-model
 E("u4-identify-exponential",4,["4.12"],1,"gen",function(){
   var A=pick([2,3,4,5,6,7,8,9]),bp=pick([[2,1],[3,1],[4,1],[1,2],[1,3],[1,4],[4,5],[5,4],[3,2]]);
   var corr="\\(y = "+expS(A,bp[0],bp[1])+"\\)";
@@ -2178,6 +2243,14 @@ E("u4-stay-under-cap",4,["4.9","4.13"],3,"gen",function(){
 // BIMODAL: u5-match-graph=b
 // BIMODAL: u5-expand-log=b
 // BIMODAL: u5-condense-log=b
+// Conversion registration, December 16, 2026: u5-law-numeric and
+// u5-simplify-eval were converted from typed-number forms under Jason's
+// equivalent-expression standing rule (class b, like the expansion and
+// condensing entries above), and u5-evaluate-common-base was converted
+// with its single fraction value as the answer (class a).
+// BIMODAL: u5-law-numeric=b
+// BIMODAL: u5-simplify-eval=b
+// BIMODAL: u5-evaluate-common-base=a
 // BIMODAL: u5-convert-binomial=b
 // BIMODAL: u5-data-fit-best=b
 // BIMODAL: u5-graph-char-pair=b
@@ -2205,6 +2278,19 @@ function dis3s(correct,cands,fallbacks){
 
 /* --- converting and evaluating (1.1, 1.2) --- */
 // LEVELBASIS: u5-convert-form=one cued step
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u5-context-model
+// CONTEXT: u5-context-solve
+// CONTEXT: u5-growth-time
+// CONTEXT: u5-catch-up
+// CONTEXT: u5-ph-scale
+// CONTEXT: u5-data-fit-best
+// CONTEXT: u5-interpret-change
+// CONTEXT: u5-richter-decibel
+// CONTEXT: u5-scale-factor
 E("u5-convert-form",5,["1.1"],1,"gen",function(){
   var pairs=[[2,3],[2,5],[3,2],[3,4],[3,5],[4,3],[4,5],[5,2],[5,3],[5,4],[6,2],[6,3],[6,4],[7,2],[7,3],[7,4],[8,2],[8,3],[8,4],[9,2],[9,3],[9,4],[10,2],[10,3],[10,4],[10,5],[12,2],[12,3]];
   var pr=pick(pairs),b=pr[0],e=pr[1],v=Math.pow(b,e),toExp=Math.random()<0.5;
@@ -2331,25 +2417,55 @@ E("u5-which-law",5,["1.3"],1,"var",varset([
 /* --- laws of logarithms (1.3, 1.4) --- */
 // Level audit Nov 25, 2026: retagged 1 to 2. The target must be decomposed with the laws (a quotient and a power in the richest deals) and the given values combined; parity with u5-simplify-eval at Level 2 (Webb DOK 2).
 // LEVELBASIS: u5-law-numeric=taught procedure, multi-step
+/* Converted December 16, 2026 under Jason's equivalent-expression standing
+   rule: the earlier form graded only the approximate value, while the
+   assessed skill is the expansion itself (splitting the argument with
+   the laws of logarithms). The item now asks for the equivalent
+   expression, with distractors from the named law errors and exclusion
+   recomputed on every deal from the given log values. It is registered
+   bimodal (class b) so its CR marks still serve written papers. */
 E("u5-law-numeric",5,["1.3"],2,"gen",function(){
   var LV={2:0.3010,3:0.4771,5:0.6990,7:0.8451},LVS={2:"0.3010",3:"0.4771",5:"0.6990",7:"0.8451"};
-  var pr=pick([[2,3],[2,5],[2,7],[3,5],[3,7],[5,7]]),p=pr[0],q=pr[1],lp=LV[p],lq=LV[q],lps=LVS[p],lqs=LVS[q];
+  var pr=pick([[2,3],[2,5],[2,7],[3,5],[3,7],[5,7]]),p=pr[0],q=pr[1],lps=LVS[p],lqs=LVS[q];
+  function T(c,b){return (c===1?"":c)+"\\log_{10} "+b;}
+  function exprOf(ts){return ts.map(function(t,i){return (i===0?"":(t.s<0?" - ":" + "))+T(t.c,t.b);}).join("");}
+  function valOf(ts){var v=0;ts.forEach(function(t){v+=t.s*t.c*LV[t.b];});return v;}
+  function nexpOf(ts){return ts.map(function(t,i){return (i===0?"":(t.s<0?" - ":" + "))+(t.c===1?LVS[t.b]:t.c+"("+LVS[t.b]+")");}).join("");}
+  function clone(ts){return ts.map(function(t){return {c:t.c,b:t.b,s:t.s};});}
   var forms=[
-    {disp:""+(p*q),expr:"\\log_{10} "+p+" + \\log_{10} "+q,nexp:lps+" + "+lqs,val:lp+lq},
-    {disp:FR(""+p,""+q),expr:"\\log_{10} "+p+" - \\log_{10} "+q,nexp:lps+" - "+lqs,val:lp-lq},
-    {disp:FR(""+q,""+p),expr:"\\log_{10} "+q+" - \\log_{10} "+p,nexp:lqs+" - "+lps,val:lq-lp},
-    {disp:""+(p*p),expr:"2\\log_{10} "+p,nexp:"2("+lps+")",val:2*lp},
-    {disp:""+(q*q),expr:"2\\log_{10} "+q,nexp:"2("+lqs+")",val:2*lq},
-    {disp:""+(p*p*q),expr:"2\\log_{10} "+p+" + \\log_{10} "+q,nexp:"2("+lps+") + "+lqs,val:2*lp+lq},
-    {disp:""+(p*q*q),expr:"\\log_{10} "+p+" + 2\\log_{10} "+q,nexp:lps+" + 2("+lqs+")",val:lp+2*lq},
-    {disp:FR(""+(p*p),""+q),expr:"2\\log_{10} "+p+" - \\log_{10} "+q,nexp:"2("+lps+") - "+lqs,val:2*lp-lq},
-    {disp:FR(""+(q*q),""+p),expr:"2\\log_{10} "+q+" - \\log_{10} "+p,nexp:"2("+lqs+") - "+lps,val:2*lq-lp},
-    {disp:""+(p*p*q*q),expr:"2\\log_{10} "+p+" + 2\\log_{10} "+q,nexp:"2("+lps+") + 2("+lqs+")",val:2*lp+2*lq}
+    {disp:""+(p*q),terms:[{c:1,b:p,s:1},{c:1,b:q,s:1}]},
+    {disp:FR(""+p,""+q),terms:[{c:1,b:p,s:1},{c:1,b:q,s:-1}]},
+    {disp:FR(""+q,""+p),terms:[{c:1,b:q,s:1},{c:1,b:p,s:-1}]},
+    {disp:""+(p*p),terms:[{c:2,b:p,s:1}]},
+    {disp:""+(q*q),terms:[{c:2,b:q,s:1}]},
+    {disp:""+(p*p*q),terms:[{c:2,b:p,s:1},{c:1,b:q,s:1}]},
+    {disp:""+(p*q*q),terms:[{c:1,b:p,s:1},{c:2,b:q,s:1}]},
+    {disp:FR(""+(p*p),""+q),terms:[{c:2,b:p,s:1},{c:1,b:q,s:-1}]},
+    {disp:FR(""+(q*q),""+p),terms:[{c:2,b:q,s:1},{c:1,b:p,s:-1}]},
+    {disp:""+(p*p*q*q),terms:[{c:2,b:p,s:1},{c:2,b:q,s:1}]}
   ];
-  var f=pick(forms);
-  return numq("Given \\(\\log_{10} "+p+" \\approx "+lps+"\\) and \\(\\log_{10} "+q+" \\approx "+lqs+"\\), determine the approximate value of \\(\\log_{10} "+f.disp+"\\)",
-    f.val,0.002,
-    "Split the argument into the two given values using the laws of logarithms: \\[ \\begin{aligned} \\log_{10} "+f.disp+" &= "+f.expr+" \\\\ &= "+f.nexp+" \\\\ &= "+fmt(f.val,4)+" \\end{aligned} \\] Products become sums, quotients become differences, and powers become multipliers.",
+  var f=pick(forms),terms=f.terms,keyE=exprOf(terms),keyV=valOf(terms);
+  var pool=[];
+  function addC(e,v){if(e!==keyE&&Math.abs(v-keyV)>1e-9)pool.push(MV(e));}
+  if(terms.length===2){
+    var fl=clone(terms);fl[1].s=-fl[1].s;addC(exprOf(fl),valOf(fl));
+    var dc=clone(terms);dc.forEach(function(t){t.c=1;});addC(exprOf(dc),valOf(dc));
+    var sc=clone(terms);var tc=sc[0].c;sc[0].c=sc[1].c;sc[1].c=tc;addC(exprOf(sc),valOf(sc));
+    var rv=clone(terms);var tb=rv[0].b;rv[0].b=rv[1].b;rv[1].b=tb;addC(exprOf(rv),valOf(rv));
+    addC("\\log_{10} "+(p+q),Math.log10(p+q));
+    if(terms[0].s>0&&terms[1].s>0){
+      var mv=1;terms.forEach(function(t){mv*=t.c*LV[t.b];});
+      addC(T(terms[0].c,terms[0].b)+" \\times "+T(terms[1].c,terms[1].b),mv);
+    }
+  } else {
+    var b0=terms[0].b;
+    addC("\\left(\\log_{10} "+b0+"\\right)^2",LV[b0]*LV[b0]);
+    addC("\\frac{1}{2}\\log_{10} "+b0,LV[b0]/2);
+    addC("\\log_{10} "+b0,LV[b0]);
+  }
+  return mcq("Given \\(\\log_{10} "+p+" \\approx "+lps+"\\) and \\(\\log_{10} "+q+" \\approx "+lqs+"\\), which expression is equivalent to \\(\\log_{10} "+f.disp+"\\)?",
+    MV(keyE),pool.slice(0,3),
+    "Split the argument into the two given values using the laws of logarithms: \\[ \\begin{aligned} \\log_{10} "+f.disp+" &= "+keyE+" \\\\ &= "+nexpOf(terms)+" \\\\ &= "+fmt(keyV,4)+" \\end{aligned} \\] Products become sums, quotients become differences, and powers become multipliers. The equivalent expression is <b>\\("+keyE+"\\)</b>.",
     {p:p,q:q});
 });
 // LEVELBASIS: u5-expand-log=taught procedure, multi-step
@@ -2411,30 +2527,58 @@ E("u5-condense-log",5,["1.4"],2,"gen",function(){
     {b:b,shape:shape});
 });
 // LEVELBASIS: u5-simplify-eval=taught procedure, multi-step
+/* Converted December 16, 2026 under Jason's equivalent-expression standing
+   rule: the earlier form graded only the exact value, while the assessed
+   skill is combining the logarithms into a single logarithm with the
+   laws. The item now asks for the single logarithm itself, with
+   distractors from the named combining errors and exclusion recomputed
+   on every deal. It is registered bimodal (class b) so its CR marks
+   still serve written papers, like u5-condense-log. */
 E("u5-simplify-eval",5,["1.4"],2,"gen",function(){
+  function argText(v){
+    if(Math.abs(v-Math.round(v))<1e-9)return ""+Math.round(v);
+    if(Math.abs(1/v-Math.round(1/v))<1e-9)return FR("1",""+Math.round(1/v));
+    return null;
+  }
+  function buildDs(b,keyText,keyVal,candVals){
+    var out=[],seen={};seen[keyText]=1;
+    for(var i=0;i<candVals.length&&out.length<3;i++){
+      var av=candVals[i];
+      if(Math.abs(Math.log(av)/Math.log(b)-keyVal)<1e-9)continue;
+      var tx=argText(av);if(tx===null)continue;
+      var s=lgS(b,tx);if(seen[s])continue;seen[s]=1;out.push(MV(s));
+    }
+    return out;
+  }
   var shape=pick(["sum","sum","diff","diff","power"]);
   if(shape==="sum"){
     var b=pick([2,3,5,10]),r=pick([2,3,4]),P=Math.pow(b,r),divs=[];
     for(var d=2;d<P;d++){if(P%d===0)divs.push([d,P/d]);}
     var pr=pick(divs),A=pr[0],B=pr[1];
-    return numq("Determine the exact value of \\("+lgS(b,""+A)+" + "+lgS(b,""+B)+"\\)",
-      r,0.001,
-      "Combine with the product law, then read off the exponent: \\[ \\begin{aligned} "+lgS(b,""+A)+" + "+lgS(b,""+B)+" &= \\log_{"+b+"} "+P+" \\\\ &= "+r+" \\end{aligned} \\] because \\("+b+"^{"+r+"} = "+P+"\\).",
+    var keyS=lgS(b,""+P);
+    var cands=[A+B,P*b,P/b,Math.pow(B,A),P*P];if(A!==B)cands.push(Math.abs(A-B));
+    return mcq("Which single logarithm is equivalent to \\("+lgS(b,""+A)+" + "+lgS(b,""+B)+"\\)?",
+      MV(keyS),buildDs(b,keyS,r,cands),
+      "Combine with the product law: \\[ \\begin{aligned} "+lgS(b,""+A)+" + "+lgS(b,""+B)+" &= \\log_{"+b+"} "+P+" \\end{aligned} \\] The single logarithm is <b>\\("+keyS+"\\)</b> (its value is \\("+r+"\\), because \\("+b+"^{"+r+"} = "+P+"\\).",
       {shape:shape,b:b,A:A,B:B});
   }
   if(shape==="diff"){
     var b2=pick([2,3,5,10]),sgn=Math.random()<0.5?1:-1,r2=pick([1,2]),base=pick([2,3,4,5,6,8,10,12]);
     var A2,B2;if(sgn>0){B2=base;A2=base*Math.pow(b2,r2);}else{A2=base;B2=base*Math.pow(b2,r2);}
-    return numq("Determine the exact value of \\("+lgS(b2,""+A2)+" - "+lgS(b2,""+B2)+"\\)",
-      sgn*r2,0.001,
-      "Combine with the quotient law, then read off the exponent: \\[ \\begin{aligned} "+lgS(b2,""+A2)+" - "+lgS(b2,""+B2)+" &= \\log_{"+b2+"} "+(sgn>0?(""+Math.pow(b2,r2)):FR("1",""+Math.pow(b2,r2)))+" \\\\ &= "+(sgn*r2)+" \\end{aligned} \\] because the quotient of the arguments is \\("+b2+"^{"+(sgn*r2)+"}\\).",
+    var argV=Math.pow(b2,sgn*r2),keyS2=lgS(b2,argText(argV));
+    var cands2=[A2+B2,A2*B2,1/argV,argV*b2,argV/b2];
+    return mcq("Which single logarithm is equivalent to \\("+lgS(b2,""+A2)+" - "+lgS(b2,""+B2)+"\\)?",
+      MV(keyS2),buildDs(b2,keyS2,sgn*r2,cands2),
+      "Combine with the quotient law: \\[ \\begin{aligned} "+lgS(b2,""+A2)+" - "+lgS(b2,""+B2)+" &= \\log_{"+b2+"} "+(sgn>0?(""+Math.pow(b2,r2)):FR("1",""+Math.pow(b2,r2)))+" \\end{aligned} \\] The single logarithm is <b>\\("+keyS2+"\\)</b> (its value is \\("+(sgn*r2)+"\\), because the quotient of the arguments is \\("+b2+"^{"+(sgn*r2)+"}\\).",
       {shape:shape,b:b2,A:A2,B:B2});
   }
   var tp=pick([[2,4,3],[2,8,2],[2,4,2],[2,16,2],[3,9,2],[3,27,2],[4,16,2],[5,25,2],[9,27,2],[10,100,2],[2,2,5],[3,3,4]]);
   var bb=tp[0],AA=tp[1],kk=tp[2],rr=Math.round(Math.log(Math.pow(AA,kk))/Math.log(bb));
-  return numq("Determine the exact value of \\("+kk+lgS(bb,""+AA)+"\\)",
-    rr,0.001,
-    "Bring the coefficient inside with the power law, then read off the exponent: \\[ \\begin{aligned} "+kk+lgS(bb,""+AA)+" &= \\log_{"+bb+"} "+Math.pow(AA,kk)+" \\\\ &= "+rr+" \\end{aligned} \\] because \\("+bb+"^{"+rr+"} = "+Math.pow(AA,kk)+"\\).",
+  var P3=Math.pow(AA,kk),keyS3=lgS(bb,""+P3);
+  var cands3=[AA+kk,AA*kk,P3*bb,AA,P3*P3];
+  return mcq("Which single logarithm is equivalent to \\("+kk+lgS(bb,""+AA)+"\\)?",
+    MV(keyS3),buildDs(bb,keyS3,rr,cands3),
+    "Bring the coefficient inside with the power law: \\[ \\begin{aligned} "+kk+lgS(bb,""+AA)+" &= \\log_{"+bb+"} "+P3+" \\end{aligned} \\] The single logarithm is <b>\\("+keyS3+"\\)</b> (its value is \\("+rr+"\\), because \\("+bb+"^{"+rr+"} = "+P3+"\\).",
     {shape:shape,b:bb,A:AA,k:kk});
 });
 var U5SC=null;
@@ -2897,15 +3041,24 @@ E("u5-convert-binomial",5,["1.1"],2,"gen",function(){
 });
 /* --- evaluating through a common base (1.2) --- */
 // LEVELBASIS: u5-evaluate-common-base=taught procedure, multi-step
+/* Converted December 16, 2026 under Jason's equivalent-expression standing
+   rule: the assessed skill is rewriting the base and the argument as
+   powers of a common base, and the options are the exponent fractions
+   that rewriting produces, with distractors from the named errors
+   (inverting the fraction, multiplying the exponents, losing the sign
+   of the argument's exponent). It is registered bimodal (class a): the
+   stripped written form keeps the single fraction as its answer. */
 E("u5-evaluate-common-base",5,["1.2"],2,"gen",function(){
   var tr=pick([[2,2,5],[2,2,7],[2,2,-5],[2,2,-7],[3,2,5],[3,2,7],[3,2,-5],[3,2,-7],[5,2,5],[5,2,7],[5,2,-5],[2,4,3],[2,4,5],[2,4,7],[2,4,-3],[2,4,-5],[3,4,3],[3,4,5],[3,4,-3],[2,5,2],[2,5,3],[2,5,4],[2,5,6],[2,5,7],[2,5,-2],[2,5,-3],[2,5,-4]]);
-  var c=tr[0],p=tr[1],q=tr[2],B=Math.pow(c,p),A=Math.pow(c,Math.abs(q)),ans=q/p;
+  var c=tr[0],p=tr[1],q=tr[2],B=Math.pow(c,p),A=Math.pow(c,Math.abs(q));
   var argS=q>0?(""+A):FR("1",""+A);
-  var g=gcd2(Math.abs(q),p),fs=(q<0?"-":"")+FR(Math.abs(q)/g,""+(p/g));
+  function frS(n,d){if(d<0){n=-n;d=-d;}var g=gcd2(n,d);n/=g;d/=g;return d===1?(""+n):FR(""+n,""+d);}
+  var fs=frS(q,p);
   var argPow=q>0?(""+A+" = "+c+"^{"+q+"}"):("\\frac{1}{"+A+"} = "+c+"^{"+q+"}");
-  return numq("Without technology, determine the value of \\("+lgS(B,argS)+"\\)",
-    ans,0.001,
-    "Rewrite the base and the argument as powers of \\("+c+"\\): \\("+B+" = "+c+"^{"+p+"}\\) and \\("+argPow+"\\). The logarithm is the exponent \\(y\\) that satisfies \\[ \\begin{aligned} \\left("+c+"^{"+p+"}\\right)^{y} &= "+c+"^{"+q+"} \\\\ "+p+"y &= "+q+" \\\\ y &= "+fs+" = "+fmt(ans)+" \\end{aligned} \\] So the value is <b>\\("+lgS(B,argS)+" = "+fmt(ans)+"\\)</b>.",
+  return mcq("Without technology, determine the value of \\("+lgS(B,argS)+"\\)",
+    MV(fs),
+    [MV(frS(p,q)),MV(""+(q*p)),MV(frS(-q,p))],
+    "Rewrite the base and the argument as powers of \\("+c+"\\): \\("+B+" = "+c+"^{"+p+"}\\) and \\("+argPow+"\\). The logarithm is the exponent \\(y\\) that satisfies \\[ \\begin{aligned} \\left("+c+"^{"+p+"}\\right)^{y} &= "+c+"^{"+q+"} \\\\ "+p+"y &= "+q+" \\\\ y &= "+fs+" \\end{aligned} \\] So the value is <b>\\("+lgS(B,argS)+" = "+fs+"\\)</b>.",
     {c:c,p:p,q:q});
 });
 /* --- approximating with technology, change of base (1.5) --- */
@@ -3108,6 +3261,28 @@ function finPick(){var s=pick(FINC);return {r:s.r,fw:s.fw,m:s.m,n:s.n,term:s.ter
 
 /* --- interest concepts (1.6, 1.7) --- */
 // LEVELBASIS: u6-identify-compound=recognition test
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u6-simple-interest
+// CONTEXT: u6-compound-amount
+// CONTEXT: u6-interest-earned
+// CONTEXT: u6-present-value
+// CONTEXT: u6-find-term
+// CONTEXT: u6-compare-frequency
+// CONTEXT: u6-compare-costs
+// CONTEXT: u6-total-cost-loan
+// CONTEXT: u6-amortization-read
+// CONTEXT: u6-credit-fees
+// CONTEXT: u6-deferred-offer
+// CONTEXT: u6-depreciation-value
+// CONTEXT: u6-cost-benefit
+// CONTEXT: u6-wcr-compound-loan-interest
+// CONTEXT: u6-rent-buy-lease
+// CONTEXT: u6-add-rent-lease-buy
+// CONTEXT: u6-justify-decision
+// CONTEXT: u6-appreciate-depreciate
 E("u6-identify-compound",6,["1.7"],1,"var",varset([
   function(){return mcq("Which situation involves <b>compound interest</b>?",
     "A savings account where the interest is added to the balance each year, so the next year's interest is calculated on the larger balance",
@@ -3527,6 +3702,22 @@ function u7pair(filterFn,U){
 
 /* --- concepts in context (2.1) --- */
 // LEVELBASIS: u7-set-concepts=recognition test
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u7-venn-fill
+// CONTEXT: u7-venn-missing
+// CONTEXT: u7-two-set-problem
+// CONTEXT: u7-two-set-notation
+// CONTEXT: u7-three-set-problem
+// CONTEXT: u7-error-correct
+// CONTEXT: u7-error-venn
+// CONTEXT: u7-search-logic
+// CONTEXT: u7-exactly-two-cr
+// CONTEXT: u7-two-set-totals-cr
+// CONTEXT: u7-symmetric-difference-cr
+// CONTEXT: u7-region-meaning
 E("u7-set-concepts",7,["2.1"],1,"var",varset([
   function(){return mcq("A teacher asks for the set of months of the year that have 32 days. What kind of set is this?",
     "The empty set, because no month has 32 days",
@@ -4023,6 +4214,25 @@ function nCr(n,r){return fact(n)/(fact(r)*fact(n-r));}
 
 /* --- graphic organizers and the counting principle (9.16, 9.17, 9.18, 9.19) --- */
 // LEVELBASIS: u8-tree-diagram=one cued step
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u8-fixed-position
+// CONTEXT: u8-perm-r
+// CONTEXT: u8-together-apart
+// CONTEXT: u8-comb-two-group
+// CONTEXT: u8-committee-atleast
+// CONTEXT: u8-mixed-roles
+// CONTEXT: u8-pathways-context
+// CONTEXT: u8-tree-diagram
+// CONTEXT: u8-fcp-context
+// CONTEXT: u8-arrange-all
+// CONTEXT: u8-identical-perm
+// CONTEXT: u8-identical-count
+// CONTEXT: u8-comb-r
+// CONTEXT: u8-organizer-missing
+// CONTEXT: u8-fcp-pattern
 E("u8-tree-diagram",8,["9.16"],1,"gen",function(){
   var use3=Math.random()<0.6;
   var ctx=pick([
@@ -5143,6 +5353,18 @@ function pick3Frac(corr,pool){
 
 /* --- probability and odds in the world (9.1, 9.2) --- */
 // LEVELBASIS: u9-media-statements=one cued step
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u9-decisions
+// CONTEXT: u9-decision-odds
+// CONTEXT: u9-decision-record
+// CONTEXT: u9-odds-context
+// CONTEXT: u9-nonme-prob
+// CONTEXT: u9-binomial-prob
+// CONTEXT: u9-binomial-expected
+// CONTEXT: u9-context-prob
 E("u9-media-statements",9,["9.1"],1,"var",varset([
   function(){return mcq("A weather page reports: \"Chance of rain tomorrow: 30%.\" In the language of this unit, that statement is",
     "a probability: in about 30 of 100 similar situations, it rains",
@@ -6422,6 +6644,17 @@ function u7tableSVG(rowHead,colHead,rows){
   return out+'</svg>';
 }
 // LEVELBASIS: u1-pk-frac-context=one cued step
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u6-pk-percent-of
+// CONTEXT: u6-pk-find-whole
+// CONTEXT: u6-pk-discount-then-tax
+// CONTEXT: u6-pk-percent-change
+// CONTEXT: u9-pk-combined-decision
+// CONTEXT: u1-pk-frac-context
+// CONTEXT: u1-pk-add-unlike
 E("u1-pk-frac-context",1,["3.1"], 1, "gen", function () {
   var dens = [2, 4, 5, 8, 10, 20];
   var d1 = pick(dens), d2 = pick(dens);
@@ -7026,29 +7259,67 @@ E("u4-pk-repeated-mult",4,["4.1"], 1, "gen", function () {
     { mode: "power-to-repeated", b: b, e: e });
 }, ["The exponent tells you how many times the base appears as a factor.", "Write the base down, then keep multiplying by it until you have used the exponent count."]);
 // LEVELBASIS: u4-pk-two-laws=one cued step
+/* Converted December 16, 2026 under Jason's equivalent-expression standing
+   rule, in the same form as the math-1201 source entry converted the same
+   day: the earlier form graded only the evaluated value, which direct
+   calculation reaches without the exponent law. The item now asks for
+   the single power itself. */
 E("u4-pk-two-laws",4,["4.1"], 1, "gen", function () {
   var mode = pick(["prod", "quot", "powpow"]);
-  var a, expr, val, steps;
+  var a, expr, keyExp, cands, lawLine;
+  function buildDs(list) {
+    var out = [], seen = {};
+    seen[keyExp] = 1;
+    for (var i = 0; i < list.length && out.length < 3; i++) {
+      var e = list[i].v;
+      if (e >= 0 && !seen[e]) { seen[e] = 1; out.push({ t: "\\(" + a + "^{" + e + "}\\)", fb: list[i].fb }); }
+    }
+    return out;
+  }
   if (mode === "prod") {
     a = ri(2, 6); var m = ri(2, 3), n = ri(2, 3);
-    val = Math.pow(a, m + n);
+    keyExp = m + n;
     expr = a + "^{" + m + "}\\times " + a + "^{" + n + "}";
-    steps = a + "^{" + m + "}\\times " + a + "^{" + n + "} &= " + a + "^{" + (m + n) + "} \\\\ &= " + fmt(val);
+    lawLine = "The product law adds the exponents: \\[ \\begin{aligned} " + expr + " &= " + a + "^{" + keyExp + "} \\end{aligned} \\]";
+    cands = [
+      { v: m * n, fb: "That multiplies the exponents. The product law adds them." },
+      { v: Math.abs(m - n), fb: "That subtracts the exponents. The product law adds them." },
+      { v: keyExp + 1, fb: "That adds one extra. Add the two exponents only." },
+      { v: keyExp - 1, fb: "That is one too small. Add the two exponents only." },
+      { v: m, fb: "That keeps only the first exponent. Both exponents count." }
+    ];
   } else if (mode === "quot") {
     a = ri(2, 7); var n2 = ri(1, 2), m2 = n2 + ri(3, 4);
-    val = Math.pow(a, m2 - n2);
+    keyExp = m2 - n2;
     expr = a + "^{" + m2 + "}\\div " + a + "^{" + n2 + "}";
-    steps = a + "^{" + m2 + "}\\div " + a + "^{" + n2 + "} &= " + a + "^{" + (m2 - n2) + "} \\\\ &= " + fmt(val);
+    lawLine = "The quotient law subtracts the exponents: \\[ \\begin{aligned} " + expr + " &= " + a + "^{" + keyExp + "} \\end{aligned} \\]";
+    cands = [
+      { v: m2 + n2, fb: "That adds the exponents. The quotient law subtracts them." },
+      { v: m2 * n2, fb: "That multiplies the exponents. The quotient law subtracts them." },
+      { v: keyExp + 1, fb: "That is one too large. Subtract the exponents only." },
+      { v: keyExp - 1, fb: "That is one too small, or uses the wrong order." },
+      { v: m2, fb: "That keeps the top exponent. Subtract the bottom exponent." }
+    ];
   } else {
     a = ri(2, 5); var m3 = ri(2, 3), n3 = 2;
-    val = Math.pow(a, m3 * n3);
+    keyExp = m3 * n3;
     expr = "(" + a + "^{" + m3 + "})^{" + n3 + "}";
-    steps = "(" + a + "^{" + m3 + "})^{" + n3 + "} &= " + a + "^{" + (m3 * n3) + "} \\\\ &= " + fmt(val);
+    lawLine = "A power of a power multiplies the exponents: \\[ \\begin{aligned} " + expr + " &= " + a + "^{" + keyExp + "} \\end{aligned} \\]";
+    cands = [
+      { v: m3 + n3, fb: "That adds the exponents. A power of a power multiplies them." },
+      { v: m3 * m3, fb: "That squares the inner exponent. Multiply the two exponents instead." },
+      { v: keyExp + 1, fb: "That is one too large. Multiply the two exponents only." },
+      { v: keyExp - 1, fb: "That is one too small. Multiply the two exponents only." },
+      { v: m3, fb: "That keeps only the inner exponent. The outer exponent counts too." }
+    ];
   }
-  return numq("Evaluate \\(" + expr + "\\) by first writing it as a single power.", val, 0,
-    "Apply the exponent law first, then evaluate: \\[ \\begin{aligned} " + steps + " \\end{aligned} \\] So the value is <b>" + fmt(val) + "</b>.",
-    { mode: "two-laws-" + mode, shape:"mode-"+("two-laws-" + mode), a: a });
-}, ["Use an exponent law to write the expression as one power first.", "Combine the exponents with the matching law, then evaluate that power."]);
+  var keyTxt = "\\(" + a + "^{" + keyExp + "}\\)";
+  return mcq("Which single power is equivalent to \\(" + expr + "\\)?",
+    { t: keyTxt, fb: "Correct. The matching exponent law combines the exponents into one power." },
+    buildDs(cands),
+    lawLine + " So the single power is <b>" + keyTxt + "</b>. As a check, \\(" + a + "^{" + keyExp + "} = " + fmt(Math.pow(a, keyExp)) + "\\).",
+    { mode: "two-laws-" + mode, shape: "mode-" + ("two-laws-" + mode), a: a, keyExp: keyExp });
+}, ["Use an exponent law to write the expression as one power first.", "Combine the exponents with the matching law; the base does not change."]);
 // Level audit Nov 25, 2026: retagged 2 to 1. Each deal is one exponent law application (product, quotient, power, or power of a product), the Level 1 boundary test; compare u4-pk-two-laws at Level 1.
 // LEVELBASIS: u4-pk-laws-integral=one cued step
 E("u4-pk-laws-integral",4,["4.1"],1,"gen",function(){
@@ -7192,68 +7463,118 @@ E("u5-pk-laws-rational",5,["1.1"],2,"gen",function(){
     {mode:mode, shape:"mode-"+(mode),base:base,p:p,q:q,r:r,s:s,eN:eN,eD:eD,keyStr:key});
 });
 // LEVELBASIS: u5-pk-negative-exp=one cued step
+/* Converted December 16, 2026 under Jason's equivalent-expression
+   standing rule, in the same form as the math-3200 copy converted the
+   same day: every mode now asks for the equivalent expression or
+   single power, with distractors from the named exponent errors and
+   exclusion recomputed on every deal. */
 E("u5-pk-negative-exp",5,["1.1"],1,"gen",function(){
   var mode=ri(1,4);
   var pattern="The pattern behind negative exponents comes from dividing by the base at each step: as the exponent drops by \\(1\\), the value is divided by the base. Continuing the pattern past zero gives reciprocals, so \\(a^{-n} = "+FR(1,"a^n")+"\\) for \\(a \\ne 0\\). ";
+  function negDs(a,n){
+    return [
+      {t:"\\(-"+a+"^{"+n+"}\\)",fb:"That reads the negative exponent as a negative value. A negative exponent means a reciprocal, not a negative number."},
+      {t:"\\("+a+"^{"+n+"}\\)",fb:"That drops the negative sign from the exponent, and with it the reciprocal."},
+      {t:"\\(-"+FR(1,a+"^"+n)+"\\)",fb:"That takes the reciprocal but makes the value negative. The negative sign belongs to the exponent only."}
+    ];
+  }
   if(mode===1){
     var a=ri(2,30),n=pick([2,2,3,3,4]);if(n===4)a=ri(2,12);
-    var ans=Math.pow(a,n);
-    return numq("When \\("+a+"^{-"+n+"}\\) is written in the form \\("+FR(1,"k")+"\\), what is the value of \\(k\\)?",
-      ans,0.001,
-      pattern+"Here \\["+"\\begin{aligned} "+a+"^{-"+n+"} &= "+FR(1,a+"^"+n)+" \\\\ &= "+FR(1,ans)+" \\end{aligned} \\]"+
-      " So the value of \\(k\\) is <b>\\("+ans+"\\)</b>.",
-      {mode:mode,a:a,n:n,ans:ans});
+    var key1="\\("+FR(1,a+"^"+n)+"\\)";
+    return mcq("Which expression is equivalent to \\("+a+"^{-"+n+"}\\)?",
+      {t:key1,fb:"Correct. A negative exponent gives the reciprocal of the positive power."},
+      negDs(a,n),
+      pattern+"Here \\["+"\\begin{aligned} "+a+"^{-"+n+"} &= "+FR(1,a+"^"+n)+" \\end{aligned} \\]"+
+      " So \\("+a+"^{-"+n+"}\\) is <b>"+key1+"</b>.",
+      {mode:mode,a:a,n:n});
   }
   if(mode===2){
-    var a2=ri(2,15),n2=ri(2,3),ans2=Math.pow(a2,n2);
-    return numq("Evaluate \\(\\left("+FR(1,a2)+"\\right)^{-"+n2+"}\\).",
-      ans2,0.001,
+    var a2=ri(2,15),n2=ri(2,3);
+    var key2="\\("+a2+"^{"+n2+"}\\)";
+    return mcq("Which expression is equivalent to \\(\\left("+FR(1,a2)+"\\right)^{-"+n2+"}\\)?",
+      {t:key2,fb:"Correct. The negative exponent flips the fraction, and the power then applies to the whole number."},
+      [
+        {t:"\\(\\left("+FR(1,a2)+"\\right)^{"+n2+"}\\)",fb:"That drops the negative sign without flipping the fraction. A negative exponent flips the fraction first."},
+        {t:"\\("+FR(1,a2+"^"+n2)+"\\)",fb:"That takes the reciprocal of the result. The negative exponent flips the fraction once, giving the whole number power."},
+        {t:"\\(-"+a2+"^{"+n2+"}\\)",fb:"That reads the negative exponent as a negative value."}
+      ],
       pattern+"A negative exponent on a fraction flips the fraction first: \\["+
-      "\\begin{aligned} \\left("+FR(1,a2)+"\\right)^{-"+n2+"} &= "+a2+"^{"+n2+"} \\\\ &= "+ans2+" \\end{aligned} \\]"+
-      " The value is <b>\\("+ans2+"\\)</b>.",
-      {mode:mode,a:a2,n:n2,ans:ans2});
+      "\\begin{aligned} \\left("+FR(1,a2)+"\\right)^{-"+n2+"} &= "+a2+"^{"+n2+"} \\end{aligned} \\]"+
+      " The equivalent expression is <b>"+key2+"</b>.",
+      {mode:mode,a:a2,n:n2});
   }
   if(mode===3){
     var a3=pick([2,4,5,8,10,20,25]),n3=ri(1,3);
-    var ans3=Math.round((1/Math.pow(a3,n3))*1e10)/1e10;
-    return numq("Evaluate \\("+a3+"^{-"+n3+"}\\). Give the exact decimal value.",
-      ans3,0.001,
-      pattern+"Here \\["+"\\begin{aligned} "+a3+"^{-"+n3+"} &= "+FR(1,Math.pow(a3,n3))+" \\\\ &= "+ans3+" \\end{aligned} \\]"+
-      " The value is <b>\\("+ans3+"\\)</b>.",
-      {mode:mode,a:a3,n:n3,ans:ans3});
+    var key3="\\("+FR(1,a3+"^"+n3)+"\\)";
+    return mcq("Which expression is equivalent to \\("+a3+"^{-"+n3+"}\\)?",
+      {t:key3,fb:"Correct. A negative exponent gives the reciprocal of the positive power."},
+      negDs(a3,n3),
+      pattern+"Here \\["+"\\begin{aligned} "+a3+"^{-"+n3+"} &= "+FR(1,Math.pow(a3,n3))+" \\end{aligned} \\]"+
+      " So \\("+a3+"^{-"+n3+"}\\) is <b>"+key3+"</b>.",
+      {mode:mode,a:a3,n:n3});
   }
   var a4=ri(2,30),n4=ri(2,12);
-  return numq("When \\("+FR(1,a4+"^{"+n4+"}")+"\\) is written as a single power of \\("+a4+"\\), what is the exponent?",
-    -n4,0.001,
-    pattern+"The reciprocal \\("+FR(1,a4+"^{"+n4+"}")+"\\) is the power with the exponent negated: \\("+a4+"^{-"+n4+"}\\). The exponent is <b>\\(-"+n4+"\\)</b>.",
-    {mode:mode,a:a4,n:n4,ans:-n4});
+  var key4="\\("+a4+"^{-"+n4+"}\\)";
+  return mcq("Which single power is equivalent to \\("+FR(1,a4+"^{"+n4+"}")+"\\)?",
+    {t:key4,fb:"Correct. A reciprocal is the power with the exponent negated."},
+    [
+      {t:"\\("+a4+"^{"+n4+"}\\)",fb:"That keeps the exponent positive. Writing a reciprocal as a single power negates the exponent."},
+      {t:"\\(-"+a4+"^{"+n4+"}\\)",fb:"That makes the value negative and drops the reciprocal. The negative sign belongs to the exponent."},
+      {t:"\\(-"+a4+"^{-"+n4+"}\\)",fb:"That negates the value as well. The power is positive; only its exponent is negative."}
+    ],
+    pattern+"The reciprocal \\("+FR(1,a4+"^{"+n4+"}")+"\\) is the power with the exponent negated: \\("+a4+"^{-"+n4+"}\\). The single power is <b>"+key4+"</b>.",
+    {mode:mode,a:a4,n:n4});
 });
 // LEVELBASIS: u5-pk-evaluate-exp=one cued step
+/* Converted December 16, 2026 under Jason's equivalent-expression
+   standing rule, in the same form as the math-3200 copy converted the
+   same day: every mode now asks for the equivalent expression, with
+   distractors from the named root-and-power errors and exclusion
+   recomputed on every deal. */
 E("u5-pk-evaluate-exp",5,["1.1"],1,"gen",function(){
   var mode=ri(1,4);
+  function pickDs(keyV,pool){
+    var out=[];
+    for(var i=0;i<pool.length&&out.length<3;i++){ if(Math.abs(pool[i].v-keyV)>1e-9) out.push({t:pool[i].t,fb:pool[i].fb}); }
+    return out;
+  }
   if(mode===1){
     var n=pick([2,3,4]),r,m,t=0;
     if(n===2)r=ri(2,14);else if(n===3)r=ri(2,7);else r=ri(2,4);
     m=ri(1,4);while(u2gcd(m,n)!==1&&t<60){m=ri(1,4);t++;}
-    var b=Math.pow(r,n),ans=Math.pow(r,m);
-    return numq("Evaluate \\("+b+"^{"+FR(m,n)+"}\\).",
-      ans,0.001,
+    var b=Math.pow(r,n);
+    var key1="\\("+r+"^{"+m+"}\\)";
+    var ds1=pickDs(Math.pow(r,m),[
+      {t:"\\("+r+"^{"+n+"}\\)",v:Math.pow(r,n),fb:"That uses the root index as the power. The denominator of the exponent names the root; the numerator is the power."},
+      {t:"\\("+b+"^{"+m+"}\\)",v:Math.pow(b,m),fb:"That applies the numerator as a power of the original base, skipping the root."},
+      {t:"\\("+FR(1,r+"^"+m)+"\\)",v:Math.pow(r,-m),fb:"That takes a reciprocal. The exponent is positive, so no reciprocal is involved."},
+      {t:"\\("+r+"\\)",v:r,fb:"That takes the root only and drops the power."}
+    ]);
+    return mcq("Which expression is equivalent to \\("+b+"^{"+FR(m,n)+"}\\)?",
+      {t:key1,fb:"Correct. The denominator names the root and the numerator names the power."},
+      ds1,
       "The denominator names the root and the numerator names the power: \\["+
-      "\\begin{aligned} "+b+"^{"+FR(m,n)+"} &= \\left("+u2radS(n,b)+"\\right)^"+m+" \\\\ &= "+r+"^"+m+" \\\\ &= "+ans+" \\end{aligned} \\]"+
-      " The value is <b>\\("+ans+"\\)</b>.",
-      {mode:mode, shape:"mode-"+(mode),b:b,m:m,n:n,r:r,ans:ans});
+      "\\begin{aligned} "+b+"^{"+FR(m,n)+"} &= \\left("+u2radS(n,b)+"\\right)^"+m+" \\\\ &= "+r+"^"+m+" \\end{aligned} \\]"+
+      " The equivalent expression is <b>"+key1+"</b>.",
+      {mode:mode,b:b,m:m,n:n,r:r});
   }
   if(mode===2){
     var fam=pick([2,5]),n2,m2,r2;
     if(fam===2){n2=pick([3,4,5]);r2=2;}else{n2=pick([2,3]);r2=5;}
     m2=ri(1,3);var tg2=0;while(u2gcd(m2,n2)!==1&&tg2<60){m2=ri(1,3);tg2++;}
-    var b2=Math.pow(r2,n2),den=Math.pow(r2,m2),ans2=Math.round((1/den)*1e10)/1e10;
-    return numq("Evaluate \\("+b2+"^{-"+FR(m2,n2)+"}\\). Give the exact decimal value.",
-      ans2,0.001,
+    var b2=Math.pow(r2,n2);
+    var key2="\\("+FR(1,r2+"^"+m2)+"\\)";
+    return mcq("Which expression is equivalent to \\("+b2+"^{-"+FR(m2,n2)+"}\\)?",
+      {t:key2,fb:"Correct. Take the root, apply the power, then take the reciprocal for the negative exponent."},
+      [
+        {t:"\\("+r2+"^{"+m2+"}\\)",fb:"That drops the reciprocal. The negative exponent makes the value a reciprocal."},
+        {t:"\\("+FR(1,r2+"^"+n2)+"\\)",fb:"That uses the root index as the power in the reciprocal."},
+        {t:"\\(-"+FR(1,r2+"^"+m2)+"\\)",fb:"That makes the value negative. The negative sign belongs to the exponent, not the value."}
+      ],
       "Take the root first, then the power, then the reciprocal for the negative exponent: \\["+
-      "\\begin{aligned} "+b2+"^{-"+FR(m2,n2)+"} &= "+FR(1,b2+"^{"+FR(m2,n2)+" }")+" \\\\ &= "+FR(1,den+"")+" \\\\ &= "+ans2+" \\end{aligned} \\]"+
-      " The value is <b>\\("+ans2+"\\)</b>.",
-      {mode:mode, shape:"mode-"+(mode),b:b2,m:m2,n:n2,r:r2,ans:ans2});
+      "\\begin{aligned} "+b2+"^{-"+FR(m2,n2)+"} &= "+FR(1,b2+"^{"+FR(m2,n2)+" }")+" \\\\ &= "+FR(1,r2+"^"+m2)+" \\end{aligned} \\]"+
+      " The equivalent expression is <b>"+key2+"</b>.",
+      {mode:mode,b:b2,m:m2,n:n2,r:r2});
   }
   if(mode===3){
     var nA=pick([2,3]),rA=nA===2?ri(2,10):ri(2,5),mA=ri(1,3),tgA=0;
@@ -7263,21 +7584,36 @@ E("u5-pk-evaluate-exp",5,["1.1"],1,"gen",function(){
     while(u2gcd(mB,nB)!==1&&tgB<60){mB=ri(1,3);tgB++;}
     var bB=Math.pow(rB,nB),vB=Math.pow(rB,mB),t3=0;
     while(bB===bA&&t3<50){rB=nB===2?ri(2,10):ri(2,5);bB=Math.pow(rB,nB);vB=Math.pow(rB,mB);t3++;}
-    var ans3=vA+vB;
-    return numq("Evaluate \\("+bA+"^{"+FR(mA,nA)+"} + "+bB+"^{"+FR(mB,nB)+"}\\).",
-      ans3,0.001,
-      "Evaluate each power separately, root first and then the power: \\["+
-      "\\begin{aligned} "+bA+"^{"+FR(mA,nA)+"} &= "+vA+" \\\\ "+bB+"^{"+FR(mB,nB)+"} &= "+vB+" \\\\ "+vA+" + "+vB+" &= "+ans3+" \\end{aligned} \\]"+
-      " The value is <b>\\("+ans3+"\\)</b>.",
-      {mode:mode, shape:"mode-"+(mode),bA:bA,mA:mA,nA:nA,bB:bB,mB:mB,nB:nB,ans:ans3});
+    var key3="\\("+rA+"^{"+mA+"} + "+rB+"^{"+mB+"}\\)";
+    var ds3=pickDs(vA+vB,[
+      {t:"\\("+rA+"^{"+nA+"} + "+rB+"^{"+mB+"}\\)",v:Math.pow(rA,nA)+vB,fb:"That uses the first root index as the power. In each term the denominator names the root and the numerator is the power."},
+      {t:"\\("+rA+"^{"+mA+"} + "+rB+"^{"+nB+"}\\)",v:vA+Math.pow(rB,nB),fb:"That uses the second root index as the power. In each term the denominator names the root and the numerator is the power."},
+      {t:"\\("+rA+" + "+rB+"\\)",v:rA+rB,fb:"That adds the roots without applying the powers."},
+      {t:"\\("+rA+"^{"+mA+"} \\times "+rB+"^{"+mB+"}\\)",v:vA*vB,fb:"That multiplies the two terms. The expression adds them."},
+      {t:"\\("+bA+"^{"+mA+"} + "+rB+"^{"+mB+"}\\)",v:Math.pow(bA,mA)+vB,fb:"That applies the first numerator as a power of the original base, skipping the first root."},
+      {t:"\\("+rA+"^{"+mA+"} + "+bB+"^{"+mB+"}\\)",v:vA+Math.pow(bB,mB),fb:"That applies the second numerator as a power of the original base, skipping the second root."}
+    ]);
+    return mcq("Which expression is equivalent to \\("+bA+"^{"+FR(mA,nA)+"} + "+bB+"^{"+FR(mB,nB)+"}\\)?",
+      {t:key3,fb:"Correct. Each power is rewritten root first, then the power, and the results are added."},
+      ds3,
+      "Rewrite each power separately, root first and then the power: \\["+
+      "\\begin{aligned} "+bA+"^{"+FR(mA,nA)+"} &= "+rA+"^{"+mA+"} \\\\ "+bB+"^{"+FR(mB,nB)+"} &= "+rB+"^{"+mB+"} \\end{aligned} \\]"+
+      " So the equivalent expression is <b>"+key3+"</b>.",
+      {mode:mode,bA:bA,mA:mA,nA:nA,bB:bB,mB:mB,nB:nB});
   }
-  var a4=ri(2,6),p4=ri(1,3),q4=p4+ri(1,4),ans4=Math.pow(a4,q4-p4);
-  return numq("Evaluate \\("+a4+"^{-"+p4+"} \\times "+a4+"^{"+q4+"}\\).",
-    ans4,0.001,
+  var a4=ri(2,6),p4=ri(1,3),q4=p4+ri(1,4);
+  var key4="\\("+a4+"^{"+(q4-p4)+"}\\)";
+  return mcq("Which single power is equivalent to \\("+a4+"^{-"+p4+"} \\times "+a4+"^{"+q4+"}\\)?",
+    {t:key4,fb:"Correct. The product law adds the exponents, and the negative exponent subtracts."},
+    [
+      {t:"\\("+a4+"^{"+(q4+p4)+"}\\)",fb:"That adds the magnitudes of the exponents. The negative exponent subtracts."},
+      {t:"\\("+a4+"^{"+(p4-q4)+"}\\)",fb:"That subtracts in the wrong order. The exponents combine as the second exponent plus the negative first one."},
+      {t:"\\("+a4+"^{-"+(p4*q4)+"}\\)",fb:"That multiplies the exponents. The product law adds exponents."}
+    ],
     "The bases are the same, so add the exponents (the negative exponent subtracts): \\["+
-    "\\begin{aligned} "+a4+"^{-"+p4+"} \\times "+a4+"^{"+q4+"} &= "+a4+"^{"+(q4-p4)+"} \\\\ &= "+ans4+" \\end{aligned} \\]"+
-    " The value is <b>\\("+ans4+"\\)</b>.",
-    {mode:mode, shape:"mode-"+(mode),a:a4,p:p4,q:q4,ans:ans4});
+    "\\begin{aligned} "+a4+"^{-"+p4+"} \\times "+a4+"^{"+q4+"} &= "+a4+"^{"+(q4-p4)+"} \\end{aligned} \\]"+
+    " The single power is <b>"+key4+"</b>.",
+    {mode:mode,a:a4,p:p4,q:q4});
 });
 // LEVELBASIS: u5-pk-rational-exp=one cued step
 E("u5-pk-rational-exp",5,["1.1"],1,"gen",function(){
@@ -7792,7 +8128,7 @@ window.__BANK_CRMARKS={"u1-add-diff-den":2,"u1-add-same-den":2,"u1-answers-canno
    files (Spec-Bimodal-Questions-2026-11-19.md): entries whose
    multiple-choice questions may be stripped to constructed
    response, class a (online-checkable) or b (print/self-check). */
-window.__BANK_BIMODAL={"u1-add-diff-den":"b","u1-add-same-den":"a","u1-create-equiv-check":"b","u1-equiv-restrictions":"b","u1-error-simplify-gen":"b","u1-extraneous":"b","u1-npv-product":"a","u1-npv-quadratic":"a","u1-npv-why":"b","u1-npv-why-pair":"b","u1-pk-add-unlike":"a","u1-pk-diff-squares":"b","u1-pk-gcf":"b","u1-pk-multiply-fractions":"a","u1-reverse-restrictions":"b","u1-simplify-quad":"b","u1-solve-quad-eq":"a","u1-strategy-divide":"b","u1-sub-cancel":"b","u1-sub-monomial-den":"b","u2-characteristics-equation":"a","u2-match-by-characteristics":"b","u2-match-equation-graph":"b","u2-pk-domain-range":"b","u2-pk-graph-description":"a","u2-pk-vertex-form-params":"b","u2-pk-which-quadratic":"a","u2-scatter-type":"a","u2-sketch-match":"b","u2-zeros-and-intercept-cr":"b","u3-build-equation":"b","u3-characteristics-combo-cr":"a","u3-data-equation":"b","u3-graph-full-equation":"b","u3-match-eq-graph":"b","u3-periodic-or-sinusoidal":"a","u3-pk-label-sides":"a","u3-pk-params-characteristics":"a","u3-pk-ratio-def":"a","u4-app-decision":"b","u4-compare-models":"a","u4-growth-or-decay":"b","u4-match-by-description":"b","u4-match-graph":"b","u4-pk-laws-integral":"b","u4-pk-repeated-mult":"b","u5-condense-log":"b","u5-convert-binomial":"b","u5-data-fit-best":"b","u5-eq-char-pair":"b","u5-expand-log":"b","u5-graph-char-pair":"b","u5-match-graph":"b","u5-pk-laws-rational":"a","u5-pk-rational-exp":"a","u5-solve-with-logs":"a","u5-two-bases":"a","u6-add-rent-lease-buy":"a","u6-compare-costs":"a","u6-credit-fees":"a","u6-identify-compound":"b","u6-justify-decision":"b","u6-pk-percent-convert":"a","u6-rent-buy-lease":"a","u6-simple-vs-compound":"b","u7-applications":"b","u7-disjoint-check":"a","u7-error-identify":"b","u7-operations":"a","u7-pk-sort-numbers":"b","u7-pk-subsets":"a","u7-set-concepts":"b","u7-subset-relation":"a","u8-assumption-cost":"b","u8-assumptions":"b","u8-cases-product":"a","u8-comb-strategy":"b","u8-comb-strategy-why":"b","u8-factorial-fraction-flip":"a","u8-identical-effect":"b","u8-identical-effect-pair":"b","u8-order-matters":"b","u8-order-pair":"b","u8-perm-strategy":"b","u8-perm-strategy-apply":"b","u8-pk-sample-space":"a","u9-binomial-expected":"b","u9-binomial-identify":"b","u9-classify-by-count":"b","u9-classify-events":"b","u9-compare-games":"a","u9-convert-both-ways":"b","u9-create-me-pair":"b","u9-create-solve-game":"b","u9-decision-odds":"b","u9-decision-record":"b","u9-decisions":"b","u9-dep-indep-compare":"b","u9-dep-vs-indep":"b","u9-determine-odds-set":"a","u9-media-convert":"b","u9-media-statements":"b","u9-odds-context":"a","u9-odds-prob-pair":"b","u9-odds-vs-prob":"b","u9-pk-exp-vs-theor-b":"a","u9-pk-prob-basic-b":"a","u9-pk-product-rule":"a","u9-prob-comb":"a","u9-prob-comb-context":"a","u9-prob-comb-hard":"a","u9-prob-perm-context":"a","u9-prob-perm-gap":"a","u9-represent-events":"a","u9-represent-regions":"b"};
+window.__BANK_BIMODAL={"u1-add-diff-den":"b","u1-add-same-den":"a","u1-create-equiv-check":"b","u1-equiv-restrictions":"b","u1-error-simplify-gen":"b","u1-extraneous":"b","u1-npv-product":"a","u1-npv-quadratic":"a","u1-npv-why":"b","u1-npv-why-pair":"b","u1-pk-add-unlike":"a","u1-pk-diff-squares":"b","u1-pk-gcf":"b","u1-pk-multiply-fractions":"a","u1-reverse-restrictions":"b","u1-simplify-gcf":"b","u1-simplify-quad":"b","u1-solve-quad-eq":"a","u1-strategy-divide":"b","u1-sub-cancel":"b","u1-sub-monomial-den":"b","u1-two-step-simplify":"b","u2-characteristics-equation":"a","u2-match-by-characteristics":"b","u2-match-equation-graph":"b","u2-pk-domain-range":"b","u2-pk-graph-description":"a","u2-pk-vertex-form-params":"b","u2-pk-which-quadratic":"a","u2-scatter-type":"a","u2-sketch-match":"b","u2-zeros-and-intercept-cr":"b","u3-build-equation":"b","u3-characteristics-combo-cr":"a","u3-data-equation":"b","u3-graph-full-equation":"b","u3-match-eq-graph":"b","u3-periodic-or-sinusoidal":"a","u3-pk-label-sides":"a","u3-pk-params-characteristics":"a","u3-pk-ratio-def":"a","u4-app-decision":"b","u4-compare-models":"a","u4-growth-or-decay":"b","u4-match-by-description":"b","u4-match-graph":"b","u4-pk-laws-integral":"b","u4-pk-repeated-mult":"b","u5-condense-log":"b","u5-convert-binomial":"b","u5-data-fit-best":"b","u5-eq-char-pair":"b","u5-evaluate-common-base":"a","u5-expand-log":"b","u5-graph-char-pair":"b","u5-law-numeric":"b","u5-match-graph":"b","u5-pk-laws-rational":"a","u5-pk-rational-exp":"a","u5-simplify-eval":"b","u5-solve-with-logs":"a","u5-two-bases":"a","u6-add-rent-lease-buy":"a","u6-compare-costs":"a","u6-credit-fees":"a","u6-identify-compound":"b","u6-justify-decision":"b","u6-pk-percent-convert":"a","u6-rent-buy-lease":"a","u6-simple-vs-compound":"b","u7-applications":"b","u7-disjoint-check":"a","u7-error-identify":"b","u7-operations":"a","u7-pk-sort-numbers":"b","u7-pk-subsets":"a","u7-set-concepts":"b","u7-subset-relation":"a","u8-assumption-cost":"b","u8-assumptions":"b","u8-cases-product":"a","u8-comb-strategy":"b","u8-comb-strategy-why":"b","u8-factorial-fraction-flip":"a","u8-identical-effect":"b","u8-identical-effect-pair":"b","u8-order-matters":"b","u8-order-pair":"b","u8-perm-strategy":"b","u8-perm-strategy-apply":"b","u8-pk-sample-space":"a","u9-binomial-expected":"b","u9-binomial-identify":"b","u9-classify-by-count":"b","u9-classify-events":"b","u9-compare-games":"a","u9-convert-both-ways":"b","u9-create-me-pair":"b","u9-create-solve-game":"b","u9-decision-odds":"b","u9-decision-record":"b","u9-decisions":"b","u9-dep-indep-compare":"b","u9-dep-vs-indep":"b","u9-determine-odds-set":"a","u9-media-convert":"b","u9-media-statements":"b","u9-odds-context":"a","u9-odds-prob-pair":"b","u9-odds-vs-prob":"b","u9-pk-exp-vs-theor-b":"a","u9-pk-prob-basic-b":"a","u9-pk-product-rule":"a","u9-prob-comb":"a","u9-prob-comb-context":"a","u9-prob-comb-hard":"a","u9-prob-perm-context":"a","u9-prob-perm-gap":"a","u9-represent-events":"a","u9-represent-regions":"b"};
 /* ============ Level basis labels (generated) ============ */
 /* Built by assemble-bank.py from the LEVELBASIS comments at each
    audited entry (November 25, 2026): the criterion that decided
@@ -7800,3 +8136,10 @@ window.__BANK_BIMODAL={"u1-add-diff-den":"b","u1-add-same-den":"a","u1-create-eq
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
 window.__BANK_LEVELBASIS={"u1-add-diff-den":"taught procedure, multi-step","u1-add-same-den":"taught procedure, multi-step","u1-answers-cannot-be-right":"judgement test","u1-build-reject-equation":"taught procedure, multi-step","u1-context-cost":"taught procedure, multi-step","u1-context-wind":"taught procedure, multi-step","u1-context-work":"taught procedure, multi-step","u1-create-equiv-check":"taught procedure, multi-step","u1-create-equivalent":"one cued step","u1-div":"one cued step","u1-equiv-forms":"one cued step","u1-equiv-restrictions":"taught procedure, multi-step","u1-error-simplify":"one cued step","u1-error-simplify-gen":"taught procedure, multi-step","u1-extraneous":"taught procedure, multi-step","u1-lcd":"one cued step","u1-mult":"one cued step","u1-npv-equation":"one cued step","u1-npv-linear":"one cued step","u1-npv-operations":"direct recall","u1-npv-product":"taught procedure, multi-step","u1-npv-quadratic":"taught procedure, multi-step","u1-npv-simplified":"taught procedure, multi-step","u1-npv-why":"recognition test","u1-npv-why-pair":"taught procedure, multi-step","u1-pk-add-unlike":"taught procedure, multi-step","u1-pk-diff-squares":"one cued step","u1-pk-factor-monic":"taught procedure, multi-step","u1-pk-frac-context":"one cued step","u1-pk-gcf":"taught procedure, multi-step","u1-pk-multiply-fractions":"one cued step","u1-reverse-restrictions":"taught procedure, multi-step","u1-simplify-gcf":"one cued step","u1-simplify-monomial":"one cued step","u1-simplify-quad":"taught procedure, multi-step","u1-solve-cross":"taught procedure, multi-step","u1-solve-quad-eq":"taught procedure, multi-step","u1-solve-simple":"one cued step","u1-strategy-compare":"recognition test","u1-strategy-divide":"taught procedure, multi-step","u1-sub-cancel":"taught procedure, multi-step","u1-sub-monomial-den":"taught procedure, multi-step","u1-two-step-simplify":"taught procedure, multi-step","u2-characteristics-equation":"direct recall","u2-correct-the-claim-cr":"taught procedure, multi-step","u2-degree-equation":"direct recall","u2-end-behaviour":"one cued step","u2-graph-characteristics":"direct recall","u2-interpret-model":"taught procedure, multi-step","u2-match-by-characteristics":"taught procedure, multi-step","u2-match-equation-graph":"indicator-named taught procedure","u2-model-change-cr":"taught procedure, multi-step","u2-model-multistep-cr":"taught procedure, multi-step","u2-pk-axis-from-intercepts":"one cued step","u2-pk-domain-range":"direct recall","u2-pk-graph-description":"taught procedure, multi-step","u2-pk-vertex-form-params":"direct recall","u2-pk-which-quadratic":"direct recall","u2-recover-and-predict-cr":"taught procedure, multi-step","u2-reverse-intercepts":"path test","u2-scatter-type":"taught procedure, multi-step","u2-sketch-match":"taught procedure, multi-step","u2-turning-points-graph":"direct recall","u2-y-intercept":"direct recall","u2-zeros-and-intercept-cr":"taught procedure, multi-step","u3-build-equation":"taught procedure, multi-step","u3-characteristics-combo-cr":"taught procedure, multi-step","u3-data-equation":"taught procedure, multi-step","u3-data-fit-params":"direct recall","u3-decimal-convert":"one cued step","u3-deg-to-rad":"one cued step","u3-eq-amplitude-period":"direct recall","u3-eq-phase-shift":"direct recall","u3-eq-range-midline":"direct recall","u3-evaluate-equation-cr":"taught procedure, multi-step","u3-ferris-interpret":"direct recall","u3-first-max-time-cr":"taught procedure, multi-step","u3-graph-amplitude":"direct recall","u3-graph-full-equation":"taught procedure, multi-step","u3-graph-period-midline":"direct recall","u3-graph-range":"direct recall","u3-match-eq-graph":"indicator-named taught procedure","u3-model-two-conditions":"constraint test","u3-periodic-or-sinusoidal":"recognition test","u3-pk-cosine-law-angle":"taught procedure, multi-step","u3-pk-cosine-law-side":"one cued step","u3-pk-find-side":"one cued step","u3-pk-label-sides":"direct recall","u3-pk-params-characteristics":"direct recall","u3-pk-ratio-def":"one cued step","u3-pk-sine-law-angle":"taught procedure, multi-step","u3-pk-sine-law-side":"one cued step","u3-pk-solve-triangle":"taught procedure, multi-step","u3-rad-to-deg":"one cued step","u3-temp-model":"taught procedure, multi-step","u3-tide-predict":"taught procedure, multi-step","u4-app-decision":"taught procedure, multi-step","u4-compare-models":"taught procedure, multi-step","u4-compound-model":"taught procedure, multi-step","u4-data-fit-equation":"direct recall","u4-data-next-value":"one cued step","u4-eq-characteristics":"direct recall","u4-estimate-solution":"one cued step","u4-express-as-power":"one cued step","u4-find-base":"taught procedure, multi-step","u4-graph-characteristics":"direct recall","u4-growth-model-eval":"taught procedure, multi-step","u4-growth-or-decay":"one cued step","u4-half-life":"taught procedure, multi-step","u4-identify-exponential":"recognition test","u4-interpret-graph-model":"taught procedure, multi-step","u4-match-by-description":"taught procedure, multi-step","u4-match-graph":"taught procedure, multi-step","u4-pk-laws-integral":"one cued step","u4-pk-rational-pattern":"recognition test","u4-pk-repeated-mult":"direct recall","u4-pk-two-laws":"one cued step","u4-reverse-half-life":"taught procedure, multi-step","u4-solve-common-base":"one cued step","u4-solve-isolate":"taught procedure, multi-step","u4-solve-rewrite-base":"taught procedure, multi-step","u4-solve-two-sided":"taught procedure, multi-step","u4-stay-under-cap":"judgement test, with constraint","u5-approx-change-base":"taught procedure, multi-step","u5-catch-up":"taught procedure, multi-step","u5-condense-log":"taught procedure, multi-step","u5-context-model":"one cued step","u5-context-solve":"taught procedure, multi-step","u5-convert-binomial":"taught procedure, multi-step","u5-convert-form":"one cued step","u5-data-fit-best":"taught procedure, multi-step","u5-data-fit-log":"direct recall","u5-eq-char":"direct recall","u5-eq-char-pair":"taught procedure, multi-step","u5-estimate-log":"one cued step","u5-evaluate-common-base":"taught procedure, multi-step","u5-evaluate-log":"direct recall","u5-evaluate-mixed":"direct recall","u5-expand-log":"taught procedure, multi-step","u5-graph-char":"direct recall","u5-graph-char-pair":"taught procedure, multi-step","u5-growth-time":"taught procedure, multi-step","u5-interpret-change":"taught procedure, multi-step","u5-interpret-graph":"direct recall","u5-law-numeric":"taught procedure, multi-step","u5-match-graph":"taught procedure, multi-step","u5-ph-scale":"direct recall","u5-pk-evaluate-exp":"one cued step","u5-pk-laws-rational":"taught procedure, multi-step","u5-pk-negative-exp":"one cued step","u5-pk-rational-exp":"one cued step","u5-richter-decibel":"one cued step","u5-scale-factor":"taught procedure, multi-step","u5-simplify-eval":"taught procedure, multi-step","u5-solve-condense":"taught procedure, multi-step","u5-solve-log-basic":"one cued step","u5-solve-with-logs":"taught procedure, multi-step","u5-two-bases":"taught procedure, multi-step","u5-which-law":"recognition test","u6-add-rent-lease-buy":"taught procedure, multi-step","u6-amortization-read":"direct recall","u6-appreciate-depreciate":"one cued step","u6-compare-costs":"taught procedure, multi-step","u6-compare-frequency":"taught procedure, multi-step","u6-compound-amount":"one cued step","u6-cost-benefit":"taught procedure, multi-step","u6-credit-fees":"taught procedure, multi-step","u6-deferred-offer":"taught procedure, multi-step","u6-depreciation-value":"one cued step","u6-find-term":"taught procedure, multi-step","u6-identify-compound":"recognition test","u6-interest-earned":"one cued step","u6-justify-decision":"taught procedure, multi-step","u6-payments-term":"one cued step","u6-pk-discount-then-tax":"taught procedure, multi-step","u6-pk-find-whole":"taught procedure, multi-step","u6-pk-percent-change":"one cued step","u6-pk-percent-convert":"direct recall","u6-pk-percent-of":"one cued step","u6-present-value":"taught procedure, multi-step","u6-read-formula":"direct recall","u6-rent-buy-lease":"taught procedure, multi-step","u6-simple-interest":"one cued step","u6-simple-vs-compound":"recognition test","u6-total-cost-loan":"one cued step","u6-wcr-compound-loan-interest":"taught procedure, multi-step","u7-applications":"recognition test","u7-complement-elements":"one cued step","u7-deduction-mc":"judgement test","u7-disjoint-check":"taught procedure, multi-step","u7-error-correct":"taught procedure, multi-step","u7-error-identify":"taught procedure, multi-step","u7-error-venn":"one cued step","u7-exactly-two-cr":"taught procedure, multi-step","u7-operations":"taught procedure, multi-step","u7-pk-sort-numbers":"recognition test","u7-pk-subsets":"direct recall","u7-region-meaning":"one cued step","u7-relations-count-cr":"taught procedure, multi-step","u7-search-logic":"taught procedure, multi-step","u7-set-concepts":"recognition test","u7-subset-difference-cr":"one cued step","u7-subset-relation":"taught procedure, multi-step","u7-symmetric-difference-cr":"taught procedure, multi-step","u7-three-set-problem":"taught procedure, multi-step","u7-two-set-notation":"taught procedure, multi-step","u7-two-set-problem":"taught procedure, multi-step","u7-two-set-totals-cr":"taught procedure, multi-step","u7-venn-fill":"taught procedure, multi-step","u7-venn-missing":"taught procedure, multi-step","u7-venn-read":"direct recall","u7-venn-three-read":"direct recall","u8-arrange-all":"one cued step","u8-assumption-cost":"taught procedure, multi-step","u8-assumptions":"recognition test","u8-cases-product":"taught procedure, multi-step","u8-comb-r":"taught procedure, multi-step","u8-comb-strategy":"recognition test","u8-comb-strategy-why":"taught procedure, multi-step","u8-comb-two-group":"taught procedure, multi-step","u8-committee-atleast":"taught procedure, multi-step","u8-factorial-equation":"taught procedure, multi-step","u8-factorial-extend":"taught procedure, multi-step","u8-factorial-fraction":"taught procedure, multi-step","u8-factorial-fraction-flip":"taught procedure, multi-step","u8-factorial-value":"one cued step","u8-fcp-cases":"taught procedure, multi-step","u8-fcp-context":"one cued step","u8-fcp-pattern":"one cued step","u8-fcp-restricted":"taught procedure, multi-step","u8-fixed-position":"taught procedure, multi-step","u8-identical-count":"taught procedure, multi-step","u8-identical-effect":"recognition test","u8-identical-effect-pair":"taught procedure, multi-step","u8-identical-perm":"taught procedure, multi-step","u8-mixed-roles":"taught procedure, multi-step","u8-order-matters":"recognition test","u8-order-pair":"taught procedure, multi-step","u8-organizer-missing":"taught procedure, multi-step","u8-pathways":"taught procedure, multi-step","u8-pathways-context":"taught procedure, multi-step","u8-perm-equation":"taught procedure, multi-step","u8-perm-or-comb":"one cued step","u8-perm-r":"taught procedure, multi-step","u8-perm-strategy":"recognition test","u8-perm-strategy-apply":"taught procedure, multi-step","u8-pk-sample-space":"one cued step","u8-reverse-count":"taught procedure, multi-step","u8-together-apart":"taught procedure, multi-step","u8-tree-diagram":"one cued step","u8-tree-outcomes":"one cued step","u9-binomial-expected":"taught procedure, multi-step","u9-binomial-identify":"taught procedure, multi-step","u9-binomial-prob":"taught procedure, multi-step","u9-classify-by-count":"two-condition check","u9-classify-events":"direct recall","u9-compare-games":"taught procedure, multi-step","u9-complementary":"one cued step","u9-complementary-check":"two-condition check","u9-conditional":"taught procedure, multi-step","u9-context-prob":"one cued step","u9-convert-both-ways":"taught procedure, multi-step","u9-convert-odds-prob":"one cued step","u9-create-me-pair":"taught procedure, multi-step","u9-create-problem":"one cued step","u9-create-solve-game":"taught procedure, multi-step","u9-decision-odds":"taught procedure, multi-step","u9-decision-record":"taught procedure, multi-step","u9-decisions":"taught procedure, multi-step","u9-dep-indep-compare":"taught procedure, multi-step","u9-dep-vs-indep":"recognition test","u9-determine-odds-set":"taught procedure, multi-step","u9-independent-pair-cr":"taught procedure, multi-step","u9-independent-prob":"one cued step","u9-me-or-not":"taught procedure, multi-step","u9-me-prob":"one cued step","u9-media-convert":"taught procedure, multi-step","u9-media-statements":"one cued step","u9-nonme-prob":"taught procedure, multi-step","u9-odds-context":"taught procedure, multi-step","u9-odds-count-back":"taught procedure, multi-step","u9-odds-prob-pair":"taught procedure, multi-step","u9-odds-vs-prob":"one cued step","u9-pk-combined-decision":"recognition test","u9-pk-exp-vs-theor-b":"one cued step","u9-pk-prob-basic-b":"one cued step","u9-pk-product-rule":"one cued step","u9-pk-two-draws":"one cued step","u9-prob-basics":"one cued step","u9-prob-comb":"taught procedure, multi-step","u9-prob-comb-context":"taught procedure, multi-step","u9-prob-comb-hard":"taught procedure, multi-step","u9-prob-odds-determine":"one cued step","u9-prob-perm-context":"taught procedure, multi-step","u9-prob-perm-gap":"taught procedure, multi-step","u9-represent-events":"taught procedure, multi-step","u9-represent-regions":"taught procedure, multi-step","u9-same-colour-cr":"taught procedure, multi-step"};
+/* ============ Contextual story entries (generated) ============ */
+/* Built by assemble-bank.py from the CONTEXT manifests in the unit
+   files (December 16, 2026, Jason's set-composition ruling):
+   entries whose generator deals a story or word-problem stem.
+   The composer deals each of these at most once per set; when
+   they run out the set deals short rather than repeating one. */
+window.__BANK_CONTEXT={"u1-answers-cannot-be-right":1,"u1-context-cost":1,"u1-context-wind":1,"u1-context-work":1,"u1-pk-add-unlike":1,"u1-pk-frac-context":1,"u2-interpret-model":1,"u2-model-change-cr":1,"u2-model-multistep-cr":1,"u3-data-equation":1,"u3-data-fit-params":1,"u3-ferris-interpret":1,"u3-first-max-time-cr":1,"u3-model-two-conditions":1,"u3-temp-model":1,"u3-tide-predict":1,"u4-app-decision":1,"u4-compare-models":1,"u4-compound-model":1,"u4-data-fit-equation":1,"u4-data-next-value":1,"u4-growth-model-eval":1,"u4-half-life":1,"u4-interpret-graph-model":1,"u4-reverse-half-life":1,"u4-stay-under-cap":1,"u5-catch-up":1,"u5-context-model":1,"u5-context-solve":1,"u5-data-fit-best":1,"u5-growth-time":1,"u5-interpret-change":1,"u5-ph-scale":1,"u5-richter-decibel":1,"u5-scale-factor":1,"u6-add-rent-lease-buy":1,"u6-amortization-read":1,"u6-appreciate-depreciate":1,"u6-compare-costs":1,"u6-compare-frequency":1,"u6-compound-amount":1,"u6-cost-benefit":1,"u6-credit-fees":1,"u6-deferred-offer":1,"u6-depreciation-value":1,"u6-find-term":1,"u6-interest-earned":1,"u6-justify-decision":1,"u6-pk-discount-then-tax":1,"u6-pk-find-whole":1,"u6-pk-percent-change":1,"u6-pk-percent-of":1,"u6-present-value":1,"u6-rent-buy-lease":1,"u6-simple-interest":1,"u6-total-cost-loan":1,"u6-wcr-compound-loan-interest":1,"u7-error-correct":1,"u7-error-venn":1,"u7-exactly-two-cr":1,"u7-region-meaning":1,"u7-search-logic":1,"u7-symmetric-difference-cr":1,"u7-three-set-problem":1,"u7-two-set-notation":1,"u7-two-set-problem":1,"u7-two-set-totals-cr":1,"u7-venn-fill":1,"u7-venn-missing":1,"u8-arrange-all":1,"u8-comb-r":1,"u8-comb-two-group":1,"u8-committee-atleast":1,"u8-fcp-context":1,"u8-fcp-pattern":1,"u8-fixed-position":1,"u8-identical-count":1,"u8-identical-perm":1,"u8-mixed-roles":1,"u8-organizer-missing":1,"u8-pathways-context":1,"u8-perm-r":1,"u8-together-apart":1,"u8-tree-diagram":1,"u9-binomial-expected":1,"u9-binomial-prob":1,"u9-context-prob":1,"u9-decision-odds":1,"u9-decision-record":1,"u9-decisions":1,"u9-nonme-prob":1,"u9-odds-context":1,"u9-pk-combined-decision":1};

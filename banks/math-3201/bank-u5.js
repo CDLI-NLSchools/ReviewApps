@@ -36,6 +36,14 @@
 // BIMODAL: u5-match-graph=b
 // BIMODAL: u5-expand-log=b
 // BIMODAL: u5-condense-log=b
+// Conversion registration, December 16, 2026: u5-law-numeric and
+// u5-simplify-eval were converted from typed-number forms under Jason's
+// equivalent-expression standing rule (class b, like the expansion and
+// condensing entries above), and u5-evaluate-common-base was converted
+// with its single fraction value as the answer (class a).
+// BIMODAL: u5-law-numeric=b
+// BIMODAL: u5-simplify-eval=b
+// BIMODAL: u5-evaluate-common-base=a
 // BIMODAL: u5-convert-binomial=b
 // BIMODAL: u5-data-fit-best=b
 // BIMODAL: u5-graph-char-pair=b
@@ -63,6 +71,19 @@ function dis3s(correct,cands,fallbacks){
 
 /* --- converting and evaluating (1.1, 1.2) --- */
 // LEVELBASIS: u5-convert-form=one cued step
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u5-context-model
+// CONTEXT: u5-context-solve
+// CONTEXT: u5-growth-time
+// CONTEXT: u5-catch-up
+// CONTEXT: u5-ph-scale
+// CONTEXT: u5-data-fit-best
+// CONTEXT: u5-interpret-change
+// CONTEXT: u5-richter-decibel
+// CONTEXT: u5-scale-factor
 E("u5-convert-form",5,["1.1"],1,"gen",function(){
   var pairs=[[2,3],[2,5],[3,2],[3,4],[3,5],[4,3],[4,5],[5,2],[5,3],[5,4],[6,2],[6,3],[6,4],[7,2],[7,3],[7,4],[8,2],[8,3],[8,4],[9,2],[9,3],[9,4],[10,2],[10,3],[10,4],[10,5],[12,2],[12,3]];
   var pr=pick(pairs),b=pr[0],e=pr[1],v=Math.pow(b,e),toExp=Math.random()<0.5;
@@ -189,25 +210,55 @@ E("u5-which-law",5,["1.3"],1,"var",varset([
 /* --- laws of logarithms (1.3, 1.4) --- */
 // Level audit Nov 25, 2026: retagged 1 to 2. The target must be decomposed with the laws (a quotient and a power in the richest deals) and the given values combined; parity with u5-simplify-eval at Level 2 (Webb DOK 2).
 // LEVELBASIS: u5-law-numeric=taught procedure, multi-step
+/* Converted December 16, 2026 under Jason's equivalent-expression standing
+   rule: the earlier form graded only the approximate value, while the
+   assessed skill is the expansion itself (splitting the argument with
+   the laws of logarithms). The item now asks for the equivalent
+   expression, with distractors from the named law errors and exclusion
+   recomputed on every deal from the given log values. It is registered
+   bimodal (class b) so its CR marks still serve written papers. */
 E("u5-law-numeric",5,["1.3"],2,"gen",function(){
   var LV={2:0.3010,3:0.4771,5:0.6990,7:0.8451},LVS={2:"0.3010",3:"0.4771",5:"0.6990",7:"0.8451"};
-  var pr=pick([[2,3],[2,5],[2,7],[3,5],[3,7],[5,7]]),p=pr[0],q=pr[1],lp=LV[p],lq=LV[q],lps=LVS[p],lqs=LVS[q];
+  var pr=pick([[2,3],[2,5],[2,7],[3,5],[3,7],[5,7]]),p=pr[0],q=pr[1],lps=LVS[p],lqs=LVS[q];
+  function T(c,b){return (c===1?"":c)+"\\log_{10} "+b;}
+  function exprOf(ts){return ts.map(function(t,i){return (i===0?"":(t.s<0?" - ":" + "))+T(t.c,t.b);}).join("");}
+  function valOf(ts){var v=0;ts.forEach(function(t){v+=t.s*t.c*LV[t.b];});return v;}
+  function nexpOf(ts){return ts.map(function(t,i){return (i===0?"":(t.s<0?" - ":" + "))+(t.c===1?LVS[t.b]:t.c+"("+LVS[t.b]+")");}).join("");}
+  function clone(ts){return ts.map(function(t){return {c:t.c,b:t.b,s:t.s};});}
   var forms=[
-    {disp:""+(p*q),expr:"\\log_{10} "+p+" + \\log_{10} "+q,nexp:lps+" + "+lqs,val:lp+lq},
-    {disp:FR(""+p,""+q),expr:"\\log_{10} "+p+" - \\log_{10} "+q,nexp:lps+" - "+lqs,val:lp-lq},
-    {disp:FR(""+q,""+p),expr:"\\log_{10} "+q+" - \\log_{10} "+p,nexp:lqs+" - "+lps,val:lq-lp},
-    {disp:""+(p*p),expr:"2\\log_{10} "+p,nexp:"2("+lps+")",val:2*lp},
-    {disp:""+(q*q),expr:"2\\log_{10} "+q,nexp:"2("+lqs+")",val:2*lq},
-    {disp:""+(p*p*q),expr:"2\\log_{10} "+p+" + \\log_{10} "+q,nexp:"2("+lps+") + "+lqs,val:2*lp+lq},
-    {disp:""+(p*q*q),expr:"\\log_{10} "+p+" + 2\\log_{10} "+q,nexp:lps+" + 2("+lqs+")",val:lp+2*lq},
-    {disp:FR(""+(p*p),""+q),expr:"2\\log_{10} "+p+" - \\log_{10} "+q,nexp:"2("+lps+") - "+lqs,val:2*lp-lq},
-    {disp:FR(""+(q*q),""+p),expr:"2\\log_{10} "+q+" - \\log_{10} "+p,nexp:"2("+lqs+") - "+lps,val:2*lq-lp},
-    {disp:""+(p*p*q*q),expr:"2\\log_{10} "+p+" + 2\\log_{10} "+q,nexp:"2("+lps+") + 2("+lqs+")",val:2*lp+2*lq}
+    {disp:""+(p*q),terms:[{c:1,b:p,s:1},{c:1,b:q,s:1}]},
+    {disp:FR(""+p,""+q),terms:[{c:1,b:p,s:1},{c:1,b:q,s:-1}]},
+    {disp:FR(""+q,""+p),terms:[{c:1,b:q,s:1},{c:1,b:p,s:-1}]},
+    {disp:""+(p*p),terms:[{c:2,b:p,s:1}]},
+    {disp:""+(q*q),terms:[{c:2,b:q,s:1}]},
+    {disp:""+(p*p*q),terms:[{c:2,b:p,s:1},{c:1,b:q,s:1}]},
+    {disp:""+(p*q*q),terms:[{c:1,b:p,s:1},{c:2,b:q,s:1}]},
+    {disp:FR(""+(p*p),""+q),terms:[{c:2,b:p,s:1},{c:1,b:q,s:-1}]},
+    {disp:FR(""+(q*q),""+p),terms:[{c:2,b:q,s:1},{c:1,b:p,s:-1}]},
+    {disp:""+(p*p*q*q),terms:[{c:2,b:p,s:1},{c:2,b:q,s:1}]}
   ];
-  var f=pick(forms);
-  return numq("Given \\(\\log_{10} "+p+" \\approx "+lps+"\\) and \\(\\log_{10} "+q+" \\approx "+lqs+"\\), determine the approximate value of \\(\\log_{10} "+f.disp+"\\)",
-    f.val,0.002,
-    "Split the argument into the two given values using the laws of logarithms: \\[ \\begin{aligned} \\log_{10} "+f.disp+" &= "+f.expr+" \\\\ &= "+f.nexp+" \\\\ &= "+fmt(f.val,4)+" \\end{aligned} \\] Products become sums, quotients become differences, and powers become multipliers.",
+  var f=pick(forms),terms=f.terms,keyE=exprOf(terms),keyV=valOf(terms);
+  var pool=[];
+  function addC(e,v){if(e!==keyE&&Math.abs(v-keyV)>1e-9)pool.push(MV(e));}
+  if(terms.length===2){
+    var fl=clone(terms);fl[1].s=-fl[1].s;addC(exprOf(fl),valOf(fl));
+    var dc=clone(terms);dc.forEach(function(t){t.c=1;});addC(exprOf(dc),valOf(dc));
+    var sc=clone(terms);var tc=sc[0].c;sc[0].c=sc[1].c;sc[1].c=tc;addC(exprOf(sc),valOf(sc));
+    var rv=clone(terms);var tb=rv[0].b;rv[0].b=rv[1].b;rv[1].b=tb;addC(exprOf(rv),valOf(rv));
+    addC("\\log_{10} "+(p+q),Math.log10(p+q));
+    if(terms[0].s>0&&terms[1].s>0){
+      var mv=1;terms.forEach(function(t){mv*=t.c*LV[t.b];});
+      addC(T(terms[0].c,terms[0].b)+" \\times "+T(terms[1].c,terms[1].b),mv);
+    }
+  } else {
+    var b0=terms[0].b;
+    addC("\\left(\\log_{10} "+b0+"\\right)^2",LV[b0]*LV[b0]);
+    addC("\\frac{1}{2}\\log_{10} "+b0,LV[b0]/2);
+    addC("\\log_{10} "+b0,LV[b0]);
+  }
+  return mcq("Given \\(\\log_{10} "+p+" \\approx "+lps+"\\) and \\(\\log_{10} "+q+" \\approx "+lqs+"\\), which expression is equivalent to \\(\\log_{10} "+f.disp+"\\)?",
+    MV(keyE),pool.slice(0,3),
+    "Split the argument into the two given values using the laws of logarithms: \\[ \\begin{aligned} \\log_{10} "+f.disp+" &= "+keyE+" \\\\ &= "+nexpOf(terms)+" \\\\ &= "+fmt(keyV,4)+" \\end{aligned} \\] Products become sums, quotients become differences, and powers become multipliers. The equivalent expression is <b>\\("+keyE+"\\)</b>.",
     {p:p,q:q});
 });
 // LEVELBASIS: u5-expand-log=taught procedure, multi-step
@@ -269,30 +320,58 @@ E("u5-condense-log",5,["1.4"],2,"gen",function(){
     {b:b,shape:shape});
 });
 // LEVELBASIS: u5-simplify-eval=taught procedure, multi-step
+/* Converted December 16, 2026 under Jason's equivalent-expression standing
+   rule: the earlier form graded only the exact value, while the assessed
+   skill is combining the logarithms into a single logarithm with the
+   laws. The item now asks for the single logarithm itself, with
+   distractors from the named combining errors and exclusion recomputed
+   on every deal. It is registered bimodal (class b) so its CR marks
+   still serve written papers, like u5-condense-log. */
 E("u5-simplify-eval",5,["1.4"],2,"gen",function(){
+  function argText(v){
+    if(Math.abs(v-Math.round(v))<1e-9)return ""+Math.round(v);
+    if(Math.abs(1/v-Math.round(1/v))<1e-9)return FR("1",""+Math.round(1/v));
+    return null;
+  }
+  function buildDs(b,keyText,keyVal,candVals){
+    var out=[],seen={};seen[keyText]=1;
+    for(var i=0;i<candVals.length&&out.length<3;i++){
+      var av=candVals[i];
+      if(Math.abs(Math.log(av)/Math.log(b)-keyVal)<1e-9)continue;
+      var tx=argText(av);if(tx===null)continue;
+      var s=lgS(b,tx);if(seen[s])continue;seen[s]=1;out.push(MV(s));
+    }
+    return out;
+  }
   var shape=pick(["sum","sum","diff","diff","power"]);
   if(shape==="sum"){
     var b=pick([2,3,5,10]),r=pick([2,3,4]),P=Math.pow(b,r),divs=[];
     for(var d=2;d<P;d++){if(P%d===0)divs.push([d,P/d]);}
     var pr=pick(divs),A=pr[0],B=pr[1];
-    return numq("Determine the exact value of \\("+lgS(b,""+A)+" + "+lgS(b,""+B)+"\\)",
-      r,0.001,
-      "Combine with the product law, then read off the exponent: \\[ \\begin{aligned} "+lgS(b,""+A)+" + "+lgS(b,""+B)+" &= \\log_{"+b+"} "+P+" \\\\ &= "+r+" \\end{aligned} \\] because \\("+b+"^{"+r+"} = "+P+"\\).",
+    var keyS=lgS(b,""+P);
+    var cands=[A+B,P*b,P/b,Math.pow(B,A),P*P];if(A!==B)cands.push(Math.abs(A-B));
+    return mcq("Which single logarithm is equivalent to \\("+lgS(b,""+A)+" + "+lgS(b,""+B)+"\\)?",
+      MV(keyS),buildDs(b,keyS,r,cands),
+      "Combine with the product law: \\[ \\begin{aligned} "+lgS(b,""+A)+" + "+lgS(b,""+B)+" &= \\log_{"+b+"} "+P+" \\end{aligned} \\] The single logarithm is <b>\\("+keyS+"\\)</b> (its value is \\("+r+"\\), because \\("+b+"^{"+r+"} = "+P+"\\).",
       {shape:shape,b:b,A:A,B:B});
   }
   if(shape==="diff"){
     var b2=pick([2,3,5,10]),sgn=Math.random()<0.5?1:-1,r2=pick([1,2]),base=pick([2,3,4,5,6,8,10,12]);
     var A2,B2;if(sgn>0){B2=base;A2=base*Math.pow(b2,r2);}else{A2=base;B2=base*Math.pow(b2,r2);}
-    return numq("Determine the exact value of \\("+lgS(b2,""+A2)+" - "+lgS(b2,""+B2)+"\\)",
-      sgn*r2,0.001,
-      "Combine with the quotient law, then read off the exponent: \\[ \\begin{aligned} "+lgS(b2,""+A2)+" - "+lgS(b2,""+B2)+" &= \\log_{"+b2+"} "+(sgn>0?(""+Math.pow(b2,r2)):FR("1",""+Math.pow(b2,r2)))+" \\\\ &= "+(sgn*r2)+" \\end{aligned} \\] because the quotient of the arguments is \\("+b2+"^{"+(sgn*r2)+"}\\).",
+    var argV=Math.pow(b2,sgn*r2),keyS2=lgS(b2,argText(argV));
+    var cands2=[A2+B2,A2*B2,1/argV,argV*b2,argV/b2];
+    return mcq("Which single logarithm is equivalent to \\("+lgS(b2,""+A2)+" - "+lgS(b2,""+B2)+"\\)?",
+      MV(keyS2),buildDs(b2,keyS2,sgn*r2,cands2),
+      "Combine with the quotient law: \\[ \\begin{aligned} "+lgS(b2,""+A2)+" - "+lgS(b2,""+B2)+" &= \\log_{"+b2+"} "+(sgn>0?(""+Math.pow(b2,r2)):FR("1",""+Math.pow(b2,r2)))+" \\end{aligned} \\] The single logarithm is <b>\\("+keyS2+"\\)</b> (its value is \\("+(sgn*r2)+"\\), because the quotient of the arguments is \\("+b2+"^{"+(sgn*r2)+"}\\).",
       {shape:shape,b:b2,A:A2,B:B2});
   }
   var tp=pick([[2,4,3],[2,8,2],[2,4,2],[2,16,2],[3,9,2],[3,27,2],[4,16,2],[5,25,2],[9,27,2],[10,100,2],[2,2,5],[3,3,4]]);
   var bb=tp[0],AA=tp[1],kk=tp[2],rr=Math.round(Math.log(Math.pow(AA,kk))/Math.log(bb));
-  return numq("Determine the exact value of \\("+kk+lgS(bb,""+AA)+"\\)",
-    rr,0.001,
-    "Bring the coefficient inside with the power law, then read off the exponent: \\[ \\begin{aligned} "+kk+lgS(bb,""+AA)+" &= \\log_{"+bb+"} "+Math.pow(AA,kk)+" \\\\ &= "+rr+" \\end{aligned} \\] because \\("+bb+"^{"+rr+"} = "+Math.pow(AA,kk)+"\\).",
+  var P3=Math.pow(AA,kk),keyS3=lgS(bb,""+P3);
+  var cands3=[AA+kk,AA*kk,P3*bb,AA,P3*P3];
+  return mcq("Which single logarithm is equivalent to \\("+kk+lgS(bb,""+AA)+"\\)?",
+    MV(keyS3),buildDs(bb,keyS3,rr,cands3),
+    "Bring the coefficient inside with the power law: \\[ \\begin{aligned} "+kk+lgS(bb,""+AA)+" &= \\log_{"+bb+"} "+P3+" \\end{aligned} \\] The single logarithm is <b>\\("+keyS3+"\\)</b> (its value is \\("+rr+"\\), because \\("+bb+"^{"+rr+"} = "+P3+"\\).",
     {shape:shape,b:bb,A:AA,k:kk});
 });
 var U5SC=null;
@@ -755,15 +834,24 @@ E("u5-convert-binomial",5,["1.1"],2,"gen",function(){
 });
 /* --- evaluating through a common base (1.2) --- */
 // LEVELBASIS: u5-evaluate-common-base=taught procedure, multi-step
+/* Converted December 16, 2026 under Jason's equivalent-expression standing
+   rule: the assessed skill is rewriting the base and the argument as
+   powers of a common base, and the options are the exponent fractions
+   that rewriting produces, with distractors from the named errors
+   (inverting the fraction, multiplying the exponents, losing the sign
+   of the argument's exponent). It is registered bimodal (class a): the
+   stripped written form keeps the single fraction as its answer. */
 E("u5-evaluate-common-base",5,["1.2"],2,"gen",function(){
   var tr=pick([[2,2,5],[2,2,7],[2,2,-5],[2,2,-7],[3,2,5],[3,2,7],[3,2,-5],[3,2,-7],[5,2,5],[5,2,7],[5,2,-5],[2,4,3],[2,4,5],[2,4,7],[2,4,-3],[2,4,-5],[3,4,3],[3,4,5],[3,4,-3],[2,5,2],[2,5,3],[2,5,4],[2,5,6],[2,5,7],[2,5,-2],[2,5,-3],[2,5,-4]]);
-  var c=tr[0],p=tr[1],q=tr[2],B=Math.pow(c,p),A=Math.pow(c,Math.abs(q)),ans=q/p;
+  var c=tr[0],p=tr[1],q=tr[2],B=Math.pow(c,p),A=Math.pow(c,Math.abs(q));
   var argS=q>0?(""+A):FR("1",""+A);
-  var g=gcd2(Math.abs(q),p),fs=(q<0?"-":"")+FR(Math.abs(q)/g,""+(p/g));
+  function frS(n,d){if(d<0){n=-n;d=-d;}var g=gcd2(n,d);n/=g;d/=g;return d===1?(""+n):FR(""+n,""+d);}
+  var fs=frS(q,p);
   var argPow=q>0?(""+A+" = "+c+"^{"+q+"}"):("\\frac{1}{"+A+"} = "+c+"^{"+q+"}");
-  return numq("Without technology, determine the value of \\("+lgS(B,argS)+"\\)",
-    ans,0.001,
-    "Rewrite the base and the argument as powers of \\("+c+"\\): \\("+B+" = "+c+"^{"+p+"}\\) and \\("+argPow+"\\). The logarithm is the exponent \\(y\\) that satisfies \\[ \\begin{aligned} \\left("+c+"^{"+p+"}\\right)^{y} &= "+c+"^{"+q+"} \\\\ "+p+"y &= "+q+" \\\\ y &= "+fs+" = "+fmt(ans)+" \\end{aligned} \\] So the value is <b>\\("+lgS(B,argS)+" = "+fmt(ans)+"\\)</b>.",
+  return mcq("Without technology, determine the value of \\("+lgS(B,argS)+"\\)",
+    MV(fs),
+    [MV(frS(p,q)),MV(""+(q*p)),MV(frS(-q,p))],
+    "Rewrite the base and the argument as powers of \\("+c+"\\): \\("+B+" = "+c+"^{"+p+"}\\) and \\("+argPow+"\\). The logarithm is the exponent \\(y\\) that satisfies \\[ \\begin{aligned} \\left("+c+"^{"+p+"}\\right)^{y} &= "+c+"^{"+q+"} \\\\ "+p+"y &= "+q+" \\\\ y &= "+fs+" \\end{aligned} \\] So the value is <b>\\("+lgS(B,argS)+" = "+fs+"\\)</b>.",
     {c:c,p:p,q:q});
 });
 /* --- approximating with technology, change of base (1.5) --- */

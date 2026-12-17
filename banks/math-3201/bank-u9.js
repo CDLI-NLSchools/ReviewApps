@@ -88,6 +88,18 @@ function pick3Frac(corr,pool){
 
 /* --- probability and odds in the world (9.1, 9.2) --- */
 // LEVELBASIS: u9-media-statements=one cued step
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u9-decisions
+// CONTEXT: u9-decision-odds
+// CONTEXT: u9-decision-record
+// CONTEXT: u9-odds-context
+// CONTEXT: u9-nonme-prob
+// CONTEXT: u9-binomial-prob
+// CONTEXT: u9-binomial-expected
+// CONTEXT: u9-context-prob
 E("u9-media-statements",9,["9.1"],1,"var",varset([
   function(){return mcq("A weather page reports: \"Chance of rain tomorrow: 30%.\" In the language of this unit, that statement is",
     "a probability: in about 30 of 100 similar situations, it rains",

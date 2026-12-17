@@ -53,6 +53,17 @@ function sinS(a,trig,b,c,d){
 }
 function sinFn(a,trig,b,c,d){return function(x){var ang=b*(x-c)*Math.PI/180;return a*(trig==="sin"?Math.sin(ang):Math.cos(ang))+d;};}
 // LEVELBASIS: u3-deg-to-rad=one cued step
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u3-ferris-interpret
+// CONTEXT: u3-data-fit-params
+// CONTEXT: u3-data-equation
+// CONTEXT: u3-tide-predict
+// CONTEXT: u3-temp-model
+// CONTEXT: u3-first-max-time-cr
+// CONTEXT: u3-model-two-conditions
 E("u3-deg-to-rad",3,["7.1"],1,"gen",function(){
   var pool=[];for(var v=15;v<=345;v+=5){if(v!==180)pool.push(v);}
   var d,opts,tries=0;

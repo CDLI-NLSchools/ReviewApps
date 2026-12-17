@@ -42,6 +42,28 @@ function finPick(){var s=pick(FINC);return {r:s.r,fw:s.fw,m:s.m,n:s.n,term:s.ter
 
 /* --- interest concepts (1.6, 1.7) --- */
 // LEVELBASIS: u6-identify-compound=recognition test
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u6-simple-interest
+// CONTEXT: u6-compound-amount
+// CONTEXT: u6-interest-earned
+// CONTEXT: u6-present-value
+// CONTEXT: u6-find-term
+// CONTEXT: u6-compare-frequency
+// CONTEXT: u6-compare-costs
+// CONTEXT: u6-total-cost-loan
+// CONTEXT: u6-amortization-read
+// CONTEXT: u6-credit-fees
+// CONTEXT: u6-deferred-offer
+// CONTEXT: u6-depreciation-value
+// CONTEXT: u6-cost-benefit
+// CONTEXT: u6-wcr-compound-loan-interest
+// CONTEXT: u6-rent-buy-lease
+// CONTEXT: u6-add-rent-lease-buy
+// CONTEXT: u6-justify-decision
+// CONTEXT: u6-appreciate-depreciate
 E("u6-identify-compound",6,["1.7"],1,"var",varset([
   function(){return mcq("Which situation involves <b>compound interest</b>?",
     "A savings account where the interest is added to the balance each year, so the next year's interest is calculated on the larger balance",

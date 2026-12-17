@@ -64,6 +64,25 @@ function nCr(n,r){return fact(n)/(fact(r)*fact(n-r));}
 
 /* --- graphic organizers and the counting principle (9.16, 9.17, 9.18, 9.19) --- */
 // LEVELBASIS: u8-tree-diagram=one cued step
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u8-fixed-position
+// CONTEXT: u8-perm-r
+// CONTEXT: u8-together-apart
+// CONTEXT: u8-comb-two-group
+// CONTEXT: u8-committee-atleast
+// CONTEXT: u8-mixed-roles
+// CONTEXT: u8-pathways-context
+// CONTEXT: u8-tree-diagram
+// CONTEXT: u8-fcp-context
+// CONTEXT: u8-arrange-all
+// CONTEXT: u8-identical-perm
+// CONTEXT: u8-identical-count
+// CONTEXT: u8-comb-r
+// CONTEXT: u8-organizer-missing
+// CONTEXT: u8-fcp-pattern
 E("u8-tree-diagram",8,["9.16"],1,"gen",function(){
   var use3=Math.random()<0.6;
   var ctx=pick([

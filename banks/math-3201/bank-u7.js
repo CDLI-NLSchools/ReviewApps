@@ -56,6 +56,22 @@ function u7pair(filterFn,U){
 
 /* --- concepts in context (2.1) --- */
 // LEVELBASIS: u7-set-concepts=recognition test
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u7-venn-fill
+// CONTEXT: u7-venn-missing
+// CONTEXT: u7-two-set-problem
+// CONTEXT: u7-two-set-notation
+// CONTEXT: u7-three-set-problem
+// CONTEXT: u7-error-correct
+// CONTEXT: u7-error-venn
+// CONTEXT: u7-search-logic
+// CONTEXT: u7-exactly-two-cr
+// CONTEXT: u7-two-set-totals-cr
+// CONTEXT: u7-symmetric-difference-cr
+// CONTEXT: u7-region-meaning
 E("u7-set-concepts",7,["2.1"],1,"var",varset([
   function(){return mcq("A teacher asks for the set of months of the year that have 32 days. What kind of set is this?",
     "The empty set, because no month has 32 days",

@@ -34,6 +34,20 @@ function expS(a,bn,bd){return (a===1?"":(""+a))+"("+bStr(bn,bd)+")^x";}
 function powVal(bn,bd,k){var n=1,d=1,i;if(k>=0){for(i=0;i<k;i++){n*=bn;d*=bd;}}else{for(i=0;i<-k;i++){n*=bd;d*=bn;}}var g=gcd2(n,d);return [n/g,d/g];}
 function valStr(n,d){return d===1?(""+n):("\\frac{"+n+"}{"+d+"}");}
 // LEVELBASIS: u4-identify-exponential=recognition test
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u4-data-fit-equation
+// CONTEXT: u4-data-next-value
+// CONTEXT: u4-growth-model-eval
+// CONTEXT: u4-half-life
+// CONTEXT: u4-reverse-half-life
+// CONTEXT: u4-app-decision
+// CONTEXT: u4-stay-under-cap
+// CONTEXT: u4-compound-model
+// CONTEXT: u4-compare-models
+// CONTEXT: u4-interpret-graph-model
 E("u4-identify-exponential",4,["4.12"],1,"gen",function(){
   var A=pick([2,3,4,5,6,7,8,9]),bp=pick([[2,1],[3,1],[4,1],[1,2],[1,3],[1,4],[4,5],[5,4],[3,2]]);
   var corr="\\(y = "+expS(A,bp[0],bp[1])+"\\)";

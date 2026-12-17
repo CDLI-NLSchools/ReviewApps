@@ -31,6 +31,12 @@
 // BIMODAL: u1-sub-monomial-den=b
 // BIMODAL: u1-solve-quad-eq=a
 // BIMODAL: u1-simplify-quad=b
+// Conversion registration, December 16, 2026: u1-simplify-gcf and
+// u1-two-step-simplify were converted from typed-number forms under
+// Jason's equivalent-expression standing rule; both keep their CR marks
+// in stripped written form (class b, like u1-simplify-quad).
+// BIMODAL: u1-simplify-gcf=b
+// BIMODAL: u1-two-step-simplify=b
 // BIMODAL: u1-reverse-restrictions=b
 // BIMODAL: u1-add-same-den=a
 // BIMODAL: u1-add-diff-den=b
@@ -76,6 +82,14 @@ function u1FacLin(A,B){
 }
 /* --- non-permissible values and equivalence (3.1, 3.2, 3.3, 3.4, 3.6, 3.7) --- */
 // LEVELBASIS: u1-npv-linear=one cued step
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u1-context-work
+// CONTEXT: u1-context-wind
+// CONTEXT: u1-context-cost
+// CONTEXT: u1-answers-cannot-be-right
 E("u1-npv-linear",1,["3.2"],1,"gen",function(){
   var shape=ri(1,3),numDen,root,solSteps;
   var num=pick([linS(ri(2,6),ri(-5,5)),ri(2,9)+"x",quadS(1,ri(-4,4),ri(-9,9)),""+ri(2,12)]);
@@ -223,8 +237,19 @@ E("u1-simplify-gcf",1,["3.5"],1,"gen",function(){
      greatest common factor of each polynomial now comes out first.
      Ranges unchanged. */
   var h=gcd2(c,d),inner=linS(c/h,d/h);
-  return numq("Simplify: \\("+FR(linS(k*c,k*d),linS(c,d))+"\\)",
-    k,0.001,
+  /* Converted December 16, 2026 under Jason's equivalent-expression
+     standing rule: the earlier form graded only the constant left after
+     the cancellation, a by-product of the simplification. The item now
+     asks for the simplified form itself, with distractors from the named
+     cancelling errors, and is registered bimodal (class b) so its CR
+     mark still serves written papers. */
+  var key=MV(""+k);
+  var pool=[MV(k+"("+inner+")"),MV(""+(2*k)),MV(FR("1",""+k))];
+  if(h>1)pool.push(MV((k*h)+"("+inner+")"));
+  var ds=[],seen={};seen[key]=1;
+  for(var i=0;i<pool.length&&ds.length<3;i++){if(!seen[pool[i]]){seen[pool[i]]=1;ds.push(pool[i]);}}
+  return mcq("Simplify: \\("+FR(linS(k*c,k*d),linS(c,d))+"\\)",
+    key,ds,
     "Factor the greatest common factor out of the numerator first: \\("+linS(k*c,k*d)+" = "+(k*h)+"("+inner+")\\), and \\("+inner+"\\) has no common factor left inside it. "+
     (h>1?"The denominator factors the same way, \\("+linS(c,d)+" = "+h+"("+inner+")\\), so cancelling \\("+h+"("+inner+")\\) leaves <b>\\("+k+"\\)</b>."
         :"The factor \\(("+inner+")\\) cancels with the denominator, leaving <b>\\("+k+"\\)</b>."),
@@ -510,9 +535,17 @@ E("u1-two-step-simplify",1,["3.12"],2,"gen",function(){
   while((t===0||t===s||t===-s)&&tr<60){t=ri(-6,6);tr++;}
   var numQuad=quadS(1,0,-s*s);
   var prompt="Simplify completely: \\("+FR(k+"("+numQuad+")",linF(s)+linF(t))+" \\div "+FR(linF(-s),linF(t))+"\\)";
-  return numq(prompt,
-    k,0.001,
-    "Factor the difference of squares: \\("+numQuad+" = "+linF(s)+linF(-s)+"\\). Cancelling \\("+linF(s)+"\\) leaves \\(\\frac{"+k+linF(-s)+"}{"+linF(t)+"}\\). Dividing by \\("+FR(linF(-s),linF(t))+"\\) means multiplying by its reciprocal, and both remaining factors cancel, leaving <b>\\("+k+"\\)</b>. (Restrictions: \\(x \\ne "+s+"\\), \\(x \\ne "+t+"\\), \\(x \\ne "+(-s)+"\\).)",
+  /* Converted December 16, 2026 under Jason's equivalent-expression
+     standing rule: the earlier form graded only the constant left after
+     both cancellations, a by-product of the simplification. The item now
+     asks for the simplified form itself; the distractors are the form
+     after only the first cancellation, the form from cancelling the
+     wrong factor, and the inverted result. It is registered bimodal
+     (class b) so its CR marks still serve written papers. */
+  return mcq(prompt,
+    MV(""+k),
+    [MV(FR(k+linF(-s),linF(t))),MV(FR(k+linF(s),linF(t))),MV(FR("1",""+k))],
+    "Factor the difference of squares: \\("+numQuad+" = "+linF(s)+linF(-s)+"\\). Cancelling \\("+linF(s)+"\\) leaves \\(\\frac{"+k+linF(-s)+"}{"+linF(t)+"}\\). Dividing by \\("+FR(linF(-s),linF(t))+"\\) means multiplying by its reciprocal, and both remaining factors cancel, leaving <b>\\("+k+"\\)</b>. (Restrictions: \\(x \\ne "+s+"\\), \\(x \\ne "+t+"\\), \\(x \\ne "+(-s)+"\\)).",
     {s:s,t:t,k:k});
 });
 

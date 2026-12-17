@@ -251,6 +251,17 @@ function u7tableSVG(rowHead,colHead,rows){
   return out+'</svg>';
 }
 // LEVELBASIS: u1-pk-frac-context=one cued step
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u6-pk-percent-of
+// CONTEXT: u6-pk-find-whole
+// CONTEXT: u6-pk-discount-then-tax
+// CONTEXT: u6-pk-percent-change
+// CONTEXT: u9-pk-combined-decision
+// CONTEXT: u1-pk-frac-context
+// CONTEXT: u1-pk-add-unlike
 E("u1-pk-frac-context",1,["3.1"], 1, "gen", function () {
   var dens = [2, 4, 5, 8, 10, 20];
   var d1 = pick(dens), d2 = pick(dens);
@@ -855,29 +866,67 @@ E("u4-pk-repeated-mult",4,["4.1"], 1, "gen", function () {
     { mode: "power-to-repeated", b: b, e: e });
 }, ["The exponent tells you how many times the base appears as a factor.", "Write the base down, then keep multiplying by it until you have used the exponent count."]);
 // LEVELBASIS: u4-pk-two-laws=one cued step
+/* Converted December 16, 2026 under Jason's equivalent-expression standing
+   rule, in the same form as the math-1201 source entry converted the same
+   day: the earlier form graded only the evaluated value, which direct
+   calculation reaches without the exponent law. The item now asks for
+   the single power itself. */
 E("u4-pk-two-laws",4,["4.1"], 1, "gen", function () {
   var mode = pick(["prod", "quot", "powpow"]);
-  var a, expr, val, steps;
+  var a, expr, keyExp, cands, lawLine;
+  function buildDs(list) {
+    var out = [], seen = {};
+    seen[keyExp] = 1;
+    for (var i = 0; i < list.length && out.length < 3; i++) {
+      var e = list[i].v;
+      if (e >= 0 && !seen[e]) { seen[e] = 1; out.push({ t: "\\(" + a + "^{" + e + "}\\)", fb: list[i].fb }); }
+    }
+    return out;
+  }
   if (mode === "prod") {
     a = ri(2, 6); var m = ri(2, 3), n = ri(2, 3);
-    val = Math.pow(a, m + n);
+    keyExp = m + n;
     expr = a + "^{" + m + "}\\times " + a + "^{" + n + "}";
-    steps = a + "^{" + m + "}\\times " + a + "^{" + n + "} &= " + a + "^{" + (m + n) + "} \\\\ &= " + fmt(val);
+    lawLine = "The product law adds the exponents: \\[ \\begin{aligned} " + expr + " &= " + a + "^{" + keyExp + "} \\end{aligned} \\]";
+    cands = [
+      { v: m * n, fb: "That multiplies the exponents. The product law adds them." },
+      { v: Math.abs(m - n), fb: "That subtracts the exponents. The product law adds them." },
+      { v: keyExp + 1, fb: "That adds one extra. Add the two exponents only." },
+      { v: keyExp - 1, fb: "That is one too small. Add the two exponents only." },
+      { v: m, fb: "That keeps only the first exponent. Both exponents count." }
+    ];
   } else if (mode === "quot") {
     a = ri(2, 7); var n2 = ri(1, 2), m2 = n2 + ri(3, 4);
-    val = Math.pow(a, m2 - n2);
+    keyExp = m2 - n2;
     expr = a + "^{" + m2 + "}\\div " + a + "^{" + n2 + "}";
-    steps = a + "^{" + m2 + "}\\div " + a + "^{" + n2 + "} &= " + a + "^{" + (m2 - n2) + "} \\\\ &= " + fmt(val);
+    lawLine = "The quotient law subtracts the exponents: \\[ \\begin{aligned} " + expr + " &= " + a + "^{" + keyExp + "} \\end{aligned} \\]";
+    cands = [
+      { v: m2 + n2, fb: "That adds the exponents. The quotient law subtracts them." },
+      { v: m2 * n2, fb: "That multiplies the exponents. The quotient law subtracts them." },
+      { v: keyExp + 1, fb: "That is one too large. Subtract the exponents only." },
+      { v: keyExp - 1, fb: "That is one too small, or uses the wrong order." },
+      { v: m2, fb: "That keeps the top exponent. Subtract the bottom exponent." }
+    ];
   } else {
     a = ri(2, 5); var m3 = ri(2, 3), n3 = 2;
-    val = Math.pow(a, m3 * n3);
+    keyExp = m3 * n3;
     expr = "(" + a + "^{" + m3 + "})^{" + n3 + "}";
-    steps = "(" + a + "^{" + m3 + "})^{" + n3 + "} &= " + a + "^{" + (m3 * n3) + "} \\\\ &= " + fmt(val);
+    lawLine = "A power of a power multiplies the exponents: \\[ \\begin{aligned} " + expr + " &= " + a + "^{" + keyExp + "} \\end{aligned} \\]";
+    cands = [
+      { v: m3 + n3, fb: "That adds the exponents. A power of a power multiplies them." },
+      { v: m3 * m3, fb: "That squares the inner exponent. Multiply the two exponents instead." },
+      { v: keyExp + 1, fb: "That is one too large. Multiply the two exponents only." },
+      { v: keyExp - 1, fb: "That is one too small. Multiply the two exponents only." },
+      { v: m3, fb: "That keeps only the inner exponent. The outer exponent counts too." }
+    ];
   }
-  return numq("Evaluate \\(" + expr + "\\) by first writing it as a single power.", val, 0,
-    "Apply the exponent law first, then evaluate: \\[ \\begin{aligned} " + steps + " \\end{aligned} \\] So the value is <b>" + fmt(val) + "</b>.",
-    { mode: "two-laws-" + mode, shape:"mode-"+("two-laws-" + mode), a: a });
-}, ["Use an exponent law to write the expression as one power first.", "Combine the exponents with the matching law, then evaluate that power."]);
+  var keyTxt = "\\(" + a + "^{" + keyExp + "}\\)";
+  return mcq("Which single power is equivalent to \\(" + expr + "\\)?",
+    { t: keyTxt, fb: "Correct. The matching exponent law combines the exponents into one power." },
+    buildDs(cands),
+    lawLine + " So the single power is <b>" + keyTxt + "</b>. As a check, \\(" + a + "^{" + keyExp + "} = " + fmt(Math.pow(a, keyExp)) + "\\).",
+    { mode: "two-laws-" + mode, shape: "mode-" + ("two-laws-" + mode), a: a, keyExp: keyExp });
+}, ["Use an exponent law to write the expression as one power first.", "Combine the exponents with the matching law; the base does not change."]);
 // Level audit Nov 25, 2026: retagged 2 to 1. Each deal is one exponent law application (product, quotient, power, or power of a product), the Level 1 boundary test; compare u4-pk-two-laws at Level 1.
 // LEVELBASIS: u4-pk-laws-integral=one cued step
 E("u4-pk-laws-integral",4,["4.1"],1,"gen",function(){
@@ -1021,68 +1070,118 @@ E("u5-pk-laws-rational",5,["1.1"],2,"gen",function(){
     {mode:mode, shape:"mode-"+(mode),base:base,p:p,q:q,r:r,s:s,eN:eN,eD:eD,keyStr:key});
 });
 // LEVELBASIS: u5-pk-negative-exp=one cued step
+/* Converted December 16, 2026 under Jason's equivalent-expression
+   standing rule, in the same form as the math-3200 copy converted the
+   same day: every mode now asks for the equivalent expression or
+   single power, with distractors from the named exponent errors and
+   exclusion recomputed on every deal. */
 E("u5-pk-negative-exp",5,["1.1"],1,"gen",function(){
   var mode=ri(1,4);
   var pattern="The pattern behind negative exponents comes from dividing by the base at each step: as the exponent drops by \\(1\\), the value is divided by the base. Continuing the pattern past zero gives reciprocals, so \\(a^{-n} = "+FR(1,"a^n")+"\\) for \\(a \\ne 0\\). ";
+  function negDs(a,n){
+    return [
+      {t:"\\(-"+a+"^{"+n+"}\\)",fb:"That reads the negative exponent as a negative value. A negative exponent means a reciprocal, not a negative number."},
+      {t:"\\("+a+"^{"+n+"}\\)",fb:"That drops the negative sign from the exponent, and with it the reciprocal."},
+      {t:"\\(-"+FR(1,a+"^"+n)+"\\)",fb:"That takes the reciprocal but makes the value negative. The negative sign belongs to the exponent only."}
+    ];
+  }
   if(mode===1){
     var a=ri(2,30),n=pick([2,2,3,3,4]);if(n===4)a=ri(2,12);
-    var ans=Math.pow(a,n);
-    return numq("When \\("+a+"^{-"+n+"}\\) is written in the form \\("+FR(1,"k")+"\\), what is the value of \\(k\\)?",
-      ans,0.001,
-      pattern+"Here \\["+"\\begin{aligned} "+a+"^{-"+n+"} &= "+FR(1,a+"^"+n)+" \\\\ &= "+FR(1,ans)+" \\end{aligned} \\]"+
-      " So the value of \\(k\\) is <b>\\("+ans+"\\)</b>.",
-      {mode:mode,a:a,n:n,ans:ans});
+    var key1="\\("+FR(1,a+"^"+n)+"\\)";
+    return mcq("Which expression is equivalent to \\("+a+"^{-"+n+"}\\)?",
+      {t:key1,fb:"Correct. A negative exponent gives the reciprocal of the positive power."},
+      negDs(a,n),
+      pattern+"Here \\["+"\\begin{aligned} "+a+"^{-"+n+"} &= "+FR(1,a+"^"+n)+" \\end{aligned} \\]"+
+      " So \\("+a+"^{-"+n+"}\\) is <b>"+key1+"</b>.",
+      {mode:mode,a:a,n:n});
   }
   if(mode===2){
-    var a2=ri(2,15),n2=ri(2,3),ans2=Math.pow(a2,n2);
-    return numq("Evaluate \\(\\left("+FR(1,a2)+"\\right)^{-"+n2+"}\\).",
-      ans2,0.001,
+    var a2=ri(2,15),n2=ri(2,3);
+    var key2="\\("+a2+"^{"+n2+"}\\)";
+    return mcq("Which expression is equivalent to \\(\\left("+FR(1,a2)+"\\right)^{-"+n2+"}\\)?",
+      {t:key2,fb:"Correct. The negative exponent flips the fraction, and the power then applies to the whole number."},
+      [
+        {t:"\\(\\left("+FR(1,a2)+"\\right)^{"+n2+"}\\)",fb:"That drops the negative sign without flipping the fraction. A negative exponent flips the fraction first."},
+        {t:"\\("+FR(1,a2+"^"+n2)+"\\)",fb:"That takes the reciprocal of the result. The negative exponent flips the fraction once, giving the whole number power."},
+        {t:"\\(-"+a2+"^{"+n2+"}\\)",fb:"That reads the negative exponent as a negative value."}
+      ],
       pattern+"A negative exponent on a fraction flips the fraction first: \\["+
-      "\\begin{aligned} \\left("+FR(1,a2)+"\\right)^{-"+n2+"} &= "+a2+"^{"+n2+"} \\\\ &= "+ans2+" \\end{aligned} \\]"+
-      " The value is <b>\\("+ans2+"\\)</b>.",
-      {mode:mode,a:a2,n:n2,ans:ans2});
+      "\\begin{aligned} \\left("+FR(1,a2)+"\\right)^{-"+n2+"} &= "+a2+"^{"+n2+"} \\end{aligned} \\]"+
+      " The equivalent expression is <b>"+key2+"</b>.",
+      {mode:mode,a:a2,n:n2});
   }
   if(mode===3){
     var a3=pick([2,4,5,8,10,20,25]),n3=ri(1,3);
-    var ans3=Math.round((1/Math.pow(a3,n3))*1e10)/1e10;
-    return numq("Evaluate \\("+a3+"^{-"+n3+"}\\). Give the exact decimal value.",
-      ans3,0.001,
-      pattern+"Here \\["+"\\begin{aligned} "+a3+"^{-"+n3+"} &= "+FR(1,Math.pow(a3,n3))+" \\\\ &= "+ans3+" \\end{aligned} \\]"+
-      " The value is <b>\\("+ans3+"\\)</b>.",
-      {mode:mode,a:a3,n:n3,ans:ans3});
+    var key3="\\("+FR(1,a3+"^"+n3)+"\\)";
+    return mcq("Which expression is equivalent to \\("+a3+"^{-"+n3+"}\\)?",
+      {t:key3,fb:"Correct. A negative exponent gives the reciprocal of the positive power."},
+      negDs(a3,n3),
+      pattern+"Here \\["+"\\begin{aligned} "+a3+"^{-"+n3+"} &= "+FR(1,Math.pow(a3,n3))+" \\end{aligned} \\]"+
+      " So \\("+a3+"^{-"+n3+"}\\) is <b>"+key3+"</b>.",
+      {mode:mode,a:a3,n:n3});
   }
   var a4=ri(2,30),n4=ri(2,12);
-  return numq("When \\("+FR(1,a4+"^{"+n4+"}")+"\\) is written as a single power of \\("+a4+"\\), what is the exponent?",
-    -n4,0.001,
-    pattern+"The reciprocal \\("+FR(1,a4+"^{"+n4+"}")+"\\) is the power with the exponent negated: \\("+a4+"^{-"+n4+"}\\). The exponent is <b>\\(-"+n4+"\\)</b>.",
-    {mode:mode,a:a4,n:n4,ans:-n4});
+  var key4="\\("+a4+"^{-"+n4+"}\\)";
+  return mcq("Which single power is equivalent to \\("+FR(1,a4+"^{"+n4+"}")+"\\)?",
+    {t:key4,fb:"Correct. A reciprocal is the power with the exponent negated."},
+    [
+      {t:"\\("+a4+"^{"+n4+"}\\)",fb:"That keeps the exponent positive. Writing a reciprocal as a single power negates the exponent."},
+      {t:"\\(-"+a4+"^{"+n4+"}\\)",fb:"That makes the value negative and drops the reciprocal. The negative sign belongs to the exponent."},
+      {t:"\\(-"+a4+"^{-"+n4+"}\\)",fb:"That negates the value as well. The power is positive; only its exponent is negative."}
+    ],
+    pattern+"The reciprocal \\("+FR(1,a4+"^{"+n4+"}")+"\\) is the power with the exponent negated: \\("+a4+"^{-"+n4+"}\\). The single power is <b>"+key4+"</b>.",
+    {mode:mode,a:a4,n:n4});
 });
 // LEVELBASIS: u5-pk-evaluate-exp=one cued step
+/* Converted December 16, 2026 under Jason's equivalent-expression
+   standing rule, in the same form as the math-3200 copy converted the
+   same day: every mode now asks for the equivalent expression, with
+   distractors from the named root-and-power errors and exclusion
+   recomputed on every deal. */
 E("u5-pk-evaluate-exp",5,["1.1"],1,"gen",function(){
   var mode=ri(1,4);
+  function pickDs(keyV,pool){
+    var out=[];
+    for(var i=0;i<pool.length&&out.length<3;i++){ if(Math.abs(pool[i].v-keyV)>1e-9) out.push({t:pool[i].t,fb:pool[i].fb}); }
+    return out;
+  }
   if(mode===1){
     var n=pick([2,3,4]),r,m,t=0;
     if(n===2)r=ri(2,14);else if(n===3)r=ri(2,7);else r=ri(2,4);
     m=ri(1,4);while(u2gcd(m,n)!==1&&t<60){m=ri(1,4);t++;}
-    var b=Math.pow(r,n),ans=Math.pow(r,m);
-    return numq("Evaluate \\("+b+"^{"+FR(m,n)+"}\\).",
-      ans,0.001,
+    var b=Math.pow(r,n);
+    var key1="\\("+r+"^{"+m+"}\\)";
+    var ds1=pickDs(Math.pow(r,m),[
+      {t:"\\("+r+"^{"+n+"}\\)",v:Math.pow(r,n),fb:"That uses the root index as the power. The denominator of the exponent names the root; the numerator is the power."},
+      {t:"\\("+b+"^{"+m+"}\\)",v:Math.pow(b,m),fb:"That applies the numerator as a power of the original base, skipping the root."},
+      {t:"\\("+FR(1,r+"^"+m)+"\\)",v:Math.pow(r,-m),fb:"That takes a reciprocal. The exponent is positive, so no reciprocal is involved."},
+      {t:"\\("+r+"\\)",v:r,fb:"That takes the root only and drops the power."}
+    ]);
+    return mcq("Which expression is equivalent to \\("+b+"^{"+FR(m,n)+"}\\)?",
+      {t:key1,fb:"Correct. The denominator names the root and the numerator names the power."},
+      ds1,
       "The denominator names the root and the numerator names the power: \\["+
-      "\\begin{aligned} "+b+"^{"+FR(m,n)+"} &= \\left("+u2radS(n,b)+"\\right)^"+m+" \\\\ &= "+r+"^"+m+" \\\\ &= "+ans+" \\end{aligned} \\]"+
-      " The value is <b>\\("+ans+"\\)</b>.",
-      {mode:mode, shape:"mode-"+(mode),b:b,m:m,n:n,r:r,ans:ans});
+      "\\begin{aligned} "+b+"^{"+FR(m,n)+"} &= \\left("+u2radS(n,b)+"\\right)^"+m+" \\\\ &= "+r+"^"+m+" \\end{aligned} \\]"+
+      " The equivalent expression is <b>"+key1+"</b>.",
+      {mode:mode,b:b,m:m,n:n,r:r});
   }
   if(mode===2){
     var fam=pick([2,5]),n2,m2,r2;
     if(fam===2){n2=pick([3,4,5]);r2=2;}else{n2=pick([2,3]);r2=5;}
     m2=ri(1,3);var tg2=0;while(u2gcd(m2,n2)!==1&&tg2<60){m2=ri(1,3);tg2++;}
-    var b2=Math.pow(r2,n2),den=Math.pow(r2,m2),ans2=Math.round((1/den)*1e10)/1e10;
-    return numq("Evaluate \\("+b2+"^{-"+FR(m2,n2)+"}\\). Give the exact decimal value.",
-      ans2,0.001,
+    var b2=Math.pow(r2,n2);
+    var key2="\\("+FR(1,r2+"^"+m2)+"\\)";
+    return mcq("Which expression is equivalent to \\("+b2+"^{-"+FR(m2,n2)+"}\\)?",
+      {t:key2,fb:"Correct. Take the root, apply the power, then take the reciprocal for the negative exponent."},
+      [
+        {t:"\\("+r2+"^{"+m2+"}\\)",fb:"That drops the reciprocal. The negative exponent makes the value a reciprocal."},
+        {t:"\\("+FR(1,r2+"^"+n2)+"\\)",fb:"That uses the root index as the power in the reciprocal."},
+        {t:"\\(-"+FR(1,r2+"^"+m2)+"\\)",fb:"That makes the value negative. The negative sign belongs to the exponent, not the value."}
+      ],
       "Take the root first, then the power, then the reciprocal for the negative exponent: \\["+
-      "\\begin{aligned} "+b2+"^{-"+FR(m2,n2)+"} &= "+FR(1,b2+"^{"+FR(m2,n2)+" }")+" \\\\ &= "+FR(1,den+"")+" \\\\ &= "+ans2+" \\end{aligned} \\]"+
-      " The value is <b>\\("+ans2+"\\)</b>.",
-      {mode:mode, shape:"mode-"+(mode),b:b2,m:m2,n:n2,r:r2,ans:ans2});
+      "\\begin{aligned} "+b2+"^{-"+FR(m2,n2)+"} &= "+FR(1,b2+"^{"+FR(m2,n2)+" }")+" \\\\ &= "+FR(1,r2+"^"+m2)+" \\end{aligned} \\]"+
+      " The equivalent expression is <b>"+key2+"</b>.",
+      {mode:mode,b:b2,m:m2,n:n2,r:r2});
   }
   if(mode===3){
     var nA=pick([2,3]),rA=nA===2?ri(2,10):ri(2,5),mA=ri(1,3),tgA=0;
@@ -1092,21 +1191,36 @@ E("u5-pk-evaluate-exp",5,["1.1"],1,"gen",function(){
     while(u2gcd(mB,nB)!==1&&tgB<60){mB=ri(1,3);tgB++;}
     var bB=Math.pow(rB,nB),vB=Math.pow(rB,mB),t3=0;
     while(bB===bA&&t3<50){rB=nB===2?ri(2,10):ri(2,5);bB=Math.pow(rB,nB);vB=Math.pow(rB,mB);t3++;}
-    var ans3=vA+vB;
-    return numq("Evaluate \\("+bA+"^{"+FR(mA,nA)+"} + "+bB+"^{"+FR(mB,nB)+"}\\).",
-      ans3,0.001,
-      "Evaluate each power separately, root first and then the power: \\["+
-      "\\begin{aligned} "+bA+"^{"+FR(mA,nA)+"} &= "+vA+" \\\\ "+bB+"^{"+FR(mB,nB)+"} &= "+vB+" \\\\ "+vA+" + "+vB+" &= "+ans3+" \\end{aligned} \\]"+
-      " The value is <b>\\("+ans3+"\\)</b>.",
-      {mode:mode, shape:"mode-"+(mode),bA:bA,mA:mA,nA:nA,bB:bB,mB:mB,nB:nB,ans:ans3});
+    var key3="\\("+rA+"^{"+mA+"} + "+rB+"^{"+mB+"}\\)";
+    var ds3=pickDs(vA+vB,[
+      {t:"\\("+rA+"^{"+nA+"} + "+rB+"^{"+mB+"}\\)",v:Math.pow(rA,nA)+vB,fb:"That uses the first root index as the power. In each term the denominator names the root and the numerator is the power."},
+      {t:"\\("+rA+"^{"+mA+"} + "+rB+"^{"+nB+"}\\)",v:vA+Math.pow(rB,nB),fb:"That uses the second root index as the power. In each term the denominator names the root and the numerator is the power."},
+      {t:"\\("+rA+" + "+rB+"\\)",v:rA+rB,fb:"That adds the roots without applying the powers."},
+      {t:"\\("+rA+"^{"+mA+"} \\times "+rB+"^{"+mB+"}\\)",v:vA*vB,fb:"That multiplies the two terms. The expression adds them."},
+      {t:"\\("+bA+"^{"+mA+"} + "+rB+"^{"+mB+"}\\)",v:Math.pow(bA,mA)+vB,fb:"That applies the first numerator as a power of the original base, skipping the first root."},
+      {t:"\\("+rA+"^{"+mA+"} + "+bB+"^{"+mB+"}\\)",v:vA+Math.pow(bB,mB),fb:"That applies the second numerator as a power of the original base, skipping the second root."}
+    ]);
+    return mcq("Which expression is equivalent to \\("+bA+"^{"+FR(mA,nA)+"} + "+bB+"^{"+FR(mB,nB)+"}\\)?",
+      {t:key3,fb:"Correct. Each power is rewritten root first, then the power, and the results are added."},
+      ds3,
+      "Rewrite each power separately, root first and then the power: \\["+
+      "\\begin{aligned} "+bA+"^{"+FR(mA,nA)+"} &= "+rA+"^{"+mA+"} \\\\ "+bB+"^{"+FR(mB,nB)+"} &= "+rB+"^{"+mB+"} \\end{aligned} \\]"+
+      " So the equivalent expression is <b>"+key3+"</b>.",
+      {mode:mode,bA:bA,mA:mA,nA:nA,bB:bB,mB:mB,nB:nB});
   }
-  var a4=ri(2,6),p4=ri(1,3),q4=p4+ri(1,4),ans4=Math.pow(a4,q4-p4);
-  return numq("Evaluate \\("+a4+"^{-"+p4+"} \\times "+a4+"^{"+q4+"}\\).",
-    ans4,0.001,
+  var a4=ri(2,6),p4=ri(1,3),q4=p4+ri(1,4);
+  var key4="\\("+a4+"^{"+(q4-p4)+"}\\)";
+  return mcq("Which single power is equivalent to \\("+a4+"^{-"+p4+"} \\times "+a4+"^{"+q4+"}\\)?",
+    {t:key4,fb:"Correct. The product law adds the exponents, and the negative exponent subtracts."},
+    [
+      {t:"\\("+a4+"^{"+(q4+p4)+"}\\)",fb:"That adds the magnitudes of the exponents. The negative exponent subtracts."},
+      {t:"\\("+a4+"^{"+(p4-q4)+"}\\)",fb:"That subtracts in the wrong order. The exponents combine as the second exponent plus the negative first one."},
+      {t:"\\("+a4+"^{-"+(p4*q4)+"}\\)",fb:"That multiplies the exponents. The product law adds exponents."}
+    ],
     "The bases are the same, so add the exponents (the negative exponent subtracts): \\["+
-    "\\begin{aligned} "+a4+"^{-"+p4+"} \\times "+a4+"^{"+q4+"} &= "+a4+"^{"+(q4-p4)+"} \\\\ &= "+ans4+" \\end{aligned} \\]"+
-    " The value is <b>\\("+ans4+"\\)</b>.",
-    {mode:mode, shape:"mode-"+(mode),a:a4,p:p4,q:q4,ans:ans4});
+    "\\begin{aligned} "+a4+"^{-"+p4+"} \\times "+a4+"^{"+q4+"} &= "+a4+"^{"+(q4-p4)+"} \\end{aligned} \\]"+
+    " The single power is <b>"+key4+"</b>.",
+    {mode:mode,a:a4,p:p4,q:q4});
 });
 // LEVELBASIS: u5-pk-rational-exp=one cued step
 E("u5-pk-rational-exp",5,["1.1"],1,"gen",function(){
