@@ -110,6 +110,80 @@
 // CRMARKS: u6-sheet-rate=3
 // CRMARKS: u6-sheet-quantity=3
 // CRMARKS: u6-sheet-fuel-error=3
+// Contextual story entries, December 16, 2026 (Jason's set-composition
+// ruling: a story entry deals at most once per set; the composer deals
+// the set short rather than repeating one). Seeded by dealing every
+// entry and reading its stems; see assemble-bank.py CONTEXT handling.
+// CONTEXT: u6-unknown-dimension
+// CONTEXT: u6-area-scale
+// CONTEXT: u6-volume-scale
+// CONTEXT: u6-unit-rate
+// CONTEXT: u6-better-buy
+// CONTEXT: u6-rate-solve
+// CONTEXT: u6-slope-rate
+// CONTEXT: u6-poster-cost
+// CONTEXT: u6-work-rate-solo
+// CONTEXT: u6-justify-consistency
+// CONTEXT: u6-breakeven-plans
+// CONTEXT: u6-sail-scale-mc
+// CONTEXT: u6-unit-price-mc
+// CONTEXT: u6-pk-scale-factor
+// CONTEXT: u6-pk-sa-basic
+// CONTEXT: u6-pk-vol-basic
+// CONTEXT: u6-pk-convert-multistep
+// CONTEXT: u6-pk-unit-rate
+// CONTEXT: u6-wcr-better-buy-savings
+// CONTEXT: u6-add-area-effect
+// CONTEXT: u6-add-photo-dimension
+// CONTEXT: u6-add-model-height
+// CONTEXT: u6-add-slope-rate
+// CONTEXT: u6-sf2d-num
+// CONTEXT: u6-sf2d-mc
+// CONTEXT: u6-sf2d-rep
+// CONTEXT: u6-area2d-num
+// CONTEXT: u6-area2d-mc
+// CONTEXT: u6-area2d-tri
+// CONTEXT: u6-sf3d-num
+// CONTEXT: u6-sf3d-mc
+// CONTEXT: u6-sf3d-rep
+// CONTEXT: u6-model-vol
+// CONTEXT: u6-model-sa-mc
+// CONTEXT: u6-model-sa
+// CONTEXT: u6-map-trail
+// CONTEXT: u6-plan-room-mc
+// CONTEXT: u6-diagram-cost
+// CONTEXT: u6-interpret-var
+// CONTEXT: u6-interpret-gen
+// CONTEXT: u6-interpret-compare
+// CONTEXT: u6-rate-solve-context
+// CONTEXT: u6-rate-context-mc
+// CONTEXT: u6-rate-travel
+// CONTEXT: u6-model2d-explain
+// CONTEXT: u6-model2d-pick
+// CONTEXT: u6-model2d-gen
+// CONTEXT: u6-draw-dims
+// CONTEXT: u6-draw-pick
+// CONTEXT: u6-draw-enlarge
+// CONTEXT: u6-model3d-explain
+// CONTEXT: u6-model3d-pick
+// CONTEXT: u6-model3d-gen
+// CONTEXT: u6-rate-graph-write
+// CONTEXT: u6-rate-graph-pick
+// CONTEXT: u6-rate-graph-sketch
+// CONTEXT: u6-rate-context-match
+// CONTEXT: u6-rate-factors-pick
+// CONTEXT: u6-rate-factors-explain
+// CONTEXT: u6-rate-factors-why
+// CONTEXT: u6-sheet-unit-rates
+// CONTEXT: u6-sheet-hose-compare
+// CONTEXT: u6-sheet-better-buy
+// CONTEXT: u6-sheet-cups-packs
+// CONTEXT: u6-sheet-juice-cases
+// CONTEXT: u6-sheet-painter
+// CONTEXT: u6-sheet-total
+// CONTEXT: u6-sheet-rate
+// CONTEXT: u6-sheet-quantity
+// CONTEXT: u6-sheet-fuel-error
 E("u6-scale-factor",6,["6.9"],1,"gen",function(){
   var k=pick([8,9,10,12,15,18,20,24,25,30,40,50,60]);var model=pick([3,4,5,6,7,8,9,10,12,14]);var real=model*k;
   var frame=pick([
@@ -1629,6 +1703,10 @@ E("u6-sheet-cups-packs",6,["6.16","6.17","6.22"],2,"gen",function(){
     ["(a) Small pack: $"+fmtF(u1,2)+" per cup; large pack: $"+fmtF(u2,2)+" per cup. (b) Small: "+k1+" packs, $"+fmtF(tot1,2)+"; large: "+k2+" packs, $"+fmtF(tot2,2)+". (c) Buy the "+verdict+"."],
     sol,{need:need,s1:s1,s2:s2,u1:u1,u2:u2,k1:k1,k2:k2,tot1:tot1,tot2:tot2});
 });
+/* Decoupling pass, December 16, 2026 (Jason's error-containment rule):
+   parts (b) and (c) now restate the case count from part (a) as a given,
+   so a slip in (a) costs that part only; skills, marks and level are
+   unchanged. */
 E("u6-sheet-juice-cases",6,["6.22"],2,"gen",function(){
   var ctx=pick([
     {open:"A school breakfast program needs ",item:"juice boxes",tail:" for the month",sold:"Juice boxes are sold only by the case",thing:"juice boxes",who:"the program"},
@@ -1644,12 +1722,16 @@ E("u6-sheet-juice-cases",6,["6.22"],2,"gen",function(){
   var per=pick([0.55,0.60,0.65,0.70,0.75,0.80,0.90]);
   var P=Math.round(per*c*100)/100;
   var total=Math.round(cases*P*100)/100;
-  var stem=ctx.open+need+" "+ctx.item+ctx.tail+". "+ctx.sold+". One case holds "+c+" "+ctx.thing+" and costs $"+fmtF(P,2)+".<br>(a) How many full cases must "+ctx.who+" order? Show why rounding the number of cases down does not work.<br>(b) How many "+ctx.thing+" will "+ctx.who+" receive?<br>(c) What is the total cost of the order?";
+  var stem=ctx.open+need+" "+ctx.item+ctx.tail+". "+ctx.sold+". One case holds "+c+" "+ctx.thing+" and costs $"+fmtF(P,2)+".<br>(a) How many full cases must "+ctx.who+" order? Show why rounding the number of cases down does not work.<br>(b) "+ctx.who.charAt(0).toUpperCase()+ctx.who.slice(1)+" orders "+cases+" full cases. How many "+ctx.thing+" will "+ctx.who+" receive?<br>(c) What is the total cost of the "+cases+" cases?";
   var sol="(a) Divide the number needed by the number in a case: \\[ \\begin{aligned} \\text{cases} &= \\frac{"+need+"}{"+c+"} \\\\ &\\approx "+fmtF(need/c,2)+" \\end{aligned} \\] Rounding down to "+full+" cases gives only \\("+full+" \\times "+c+" = "+(full*c)+"\\) "+ctx.thing+", which is "+rem+" short of the "+need+" needed, so rounding down does not work. <b>"+ctx.who.charAt(0).toUpperCase()+ctx.who.slice(1)+" must order "+cases+" full cases.</b><br>(b) The order brings \\("+cases+" \\times "+c+" = \\)<b>"+received+" "+ctx.thing+"</b>.<br>(c) Total cost: \\("+cases+" \\times "+fmtF(P,2)+" = \\)<b>$"+fmtF(total,2)+"</b>.<br><br><b>Marking points:</b> (a) 1 mark for the correct number of cases, and 1 mark for showing that rounding down leaves the order short. (b) 1 mark. (c) 1 mark.";
   return textq(stem,
     ["(a) "+cases+" cases: "+full+" cases would give only "+(full*c)+" "+ctx.thing+", short of the "+need+" needed. (b) "+received+" "+ctx.thing+". (c) $"+fmtF(total,2)+"."],
     sol,{c:c,need:need,cases:cases,total:total});
 });
+/* Decoupling pass, December 16, 2026 (Jason's error-containment rule):
+   part (b) now restates the painting time from part (a) as a given, so
+   a slip in (a) costs that part only; skills, marks and level are
+   unchanged. */
 E("u6-sheet-painter",6,["6.22","6.23"],2,"gen",function(){
   var room=pick(["classroom","gymnasium","community hall","library","cafeteria"]);
   var r=pick([20,24,25,28,30,32,35,40]);
@@ -1657,7 +1739,7 @@ E("u6-sheet-painter",6,["6.22","6.23"],2,"gen",function(){
   var area=r*t;
   var w=pick([30,32.50,35,37.50,40,42.50,45]);
   var cost=Math.round(t*w*100)/100;
-  var stem="A painter can cover "+r+" square metres of wall in 1 hour. The walls of a "+room+" have a total area of "+area+" square metres.<br>(a) How long will the painting take if the rate stays the same?<br>(b) The painter charges $"+fmtF(w,2)+" per hour for labour. What is the labour cost for the "+room+"?";
+  var stem="A painter can cover "+r+" square metres of wall in 1 hour. The walls of a "+room+" have a total area of "+area+" square metres.<br>(a) How long will the painting take if the rate stays the same?<br>(b) The painting takes "+t+" hours. The painter charges $"+fmtF(w,2)+" per hour for labour. What is the labour cost for the "+room+"?";
   var sol="(a) Substitute into the rate equation \\(\\text{Area} = \\text{Rate} \\times \\text{Time}\\) and solve for the time: \\[ \\begin{aligned} "+area+" &= "+r+" \\times t \\\\ t &= \\frac{"+area+"}{"+r+"} \\\\ &= "+t+" \\end{aligned} \\] The painting takes <b>"+t+" hours</b>.<br>(b) Labour cost: \\("+t+" \\times "+fmtF(w,2)+" = \\)<b>$"+fmtF(cost,2)+"</b>.<br><br><b>Marking points:</b> (a) 1 mark for the substituted equation, and 1 mark for the correct time. (b) 1 mark.";
   return textq(stem,
     ["(a) "+t+" hours. (b) $"+fmtF(cost,2)+"."],
