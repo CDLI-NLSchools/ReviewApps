@@ -4386,7 +4386,7 @@ E("u3-problem-model",3,["4.15"],2,"gen",function(){
       "Let the smaller number be \\(n\\); the next one is \\("+stepW+"\\). Their product gives:"+
       "\\[ \\begin{aligned} n("+stepW+") &= "+P+" \\\\ n^2 + "+step+"n - "+P+" &= 0 \\\\ (n - "+n+")(n + "+(n+step)+") &= 0 \\end{aligned} \\]"+
       "So \\(n = "+n+"\\) or \\(n = "+(-(n+step))+"\\). The numbers are positive, so the smaller number is <b>"+n+"</b>.",
-      {ctx:"consecutive",shape:"consecutive integers", kind:kind, n:n, step:step});
+      {ctx:"consecutive",shape:(kind==="plain"?"consecutive integers":"consecutive "+kind+" integers"), kind:kind, n:n, step:step});
   }
   /* frame */
   var dims=pick([[24,18],[30,20],[25,20],[40,30],[36,24],[20,16]]);
