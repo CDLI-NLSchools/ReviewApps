@@ -6449,9 +6449,9 @@ E("u4-84-label-parts",4,["8.4"],1,"var",varset([
       "An Ox and Red Cat: oxidation happens at the anode, reduction at the cathode. In a galvanic cell the anode is the negative terminal because it supplies the electrons.",{}); q.figure=galvanicCellSVG("Electrode","Ion solution","Electrode","Ion solution","Salt bridge"); return q;
   },
   function(){
-    var q=mcq("In a galvanic cell, the cathode is where",
-      "Reduction takes place: ions from the solution gain electrons and are deposited or converted",
-      ["Oxidation takes place: the metal dissolves as ions",
+    var q=mcq("In a galvanic cell, what happens at the cathode?",
+      "Reduction takes place, as ions from the solution gain electrons and are deposited or converted",
+      ["Oxidation takes place, as the metal dissolves as ions",
        "The salt bridge releases its ions",
        "Electrons are produced and stored"],
       "Red Cat: reduction at the cathode. In a galvanic cell the cathode is the positive electrode, and positive ions move toward it through the solution.",{}); q.figure=galvanicCellSVG("Electrode","Ion solution","Electrode","Ion solution","Salt bridge"); return q;
