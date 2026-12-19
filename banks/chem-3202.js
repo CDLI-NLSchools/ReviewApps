@@ -1181,7 +1181,7 @@ E("u1-57-catalyst-equilibrium",1,["5.7"],1,"var",varset([
       "Catalysts affect rates only. Both directions speed up equally, the position of equilibrium and K stay the same, and the catalyst is regenerated rather than consumed. The catalyst changes how fast equilibrium is reached, not where it lies.",{});
   },
   function(){
-    return mcq("A reaction at equilibrium is given a catalyst, and the mixture is sampled an hour later. Compared with the same mixture without the catalyst, the sample shows",
+    return mcq("A reaction at equilibrium is given a catalyst, and the mixture is sampled an hour later. Compared with the same mixture without the catalyst, what does the sample show?",
       "The same equilibrium concentrations, reached in less time",
       ["A higher product concentration, because the forward reaction was favoured",
        "A lower reactant concentration, because K increased",
