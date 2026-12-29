@@ -2761,17 +2761,6 @@ var qrcode = function() {
         </select>
       </label>
     </div>
-    <div class="group" id="seedGroup">
-      <h3>Same problems for everyone</h3>
-      <div class="adv">
-        <label>Seed word or phrase (optional)
-          <input type="text" id="seedIn" placeholder="e.g. Period 3 Tuesday">
-        </label>
-        <button type="button" id="seedGen" class="alt">Make one up</button>
-      </div>
-      <p class="hint">Set a seed, then use Copy link below: every student who opens the link gets the exact same questions in the same order. Leave it blank and each student gets a fresh set. Students never type the seed word; it only shapes the link the teacher copies.</p>
-      <p class="hint">Being phased out: you no longer need to put a code here. When your questions are dealt, the Share this set button that appears with them does the same work, and gives you a short set code to share instead. Any set already shared using this box will keep working.</p>
-    </div>
     <div class="group" id="onlineGroup">
       <h3>Practice online</h3>
       <div class="adv">
@@ -2911,7 +2900,7 @@ function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(M
 function hashSeedStr(str){var h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0;i<str.length;i++){var ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0)*4294967296+(h1>>>0);}
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function withSeed(seed,fn){if(!seed)return fn();var orig=Math.random;Math.random=mulberry32(hashSeedStr(String(seed))%4294967296);try{return fn();}finally{Math.random=orig;}}
-var sessionSeed="";var _suppressSeedOnce=false;
+var sessionSeed="";var _suppressSeedOnce=false;var SEEDVAL="";
 function activeSeed(s){if(_suppressSeedOnce){_suppressSeedOnce=false;return "";}return (s&&s.seed)?s.seed:"";}
 function sum(a){return a.reduce(function(s,n){return s+n;},0);}
 function mean(a){return sum(a)/a.length;}
@@ -7045,7 +7034,7 @@ function settings(){
     pkOnly:pkOnlyActive(),
     cptOnly:cptOnlyActive(),
     pkGroups:pkOnlyActive()?pkGroupsActive():null,
-    seed:($("seedIn")?$("seedIn").value.trim():""),
+    seed:(typeof SEEDVAL!=="undefined"?SEEDVAL:""),
     mix:[+tCtlVal("lv1",hidCtl.mix[0])||0,+tCtlVal("lv2",hidCtl.mix[1])||0,+tCtlVal("lv3",hidCtl.mix[2])||0]};
 }
 function tags(q){
@@ -7093,7 +7082,7 @@ function refreshFace(){
   var n=parseInt($("countIn").value,10)||10;
   var chk=$("chkIn").value==="each"?L9("checked as you go","vérifiées au fur et à mesure"):L9("checked all at the end","vérifiées toutes à la fin");
   d=FR9?(n+" questions de pratique, "+chk+". Chaque question a un indice et une solution détaillée complète, et un exemple similaire quand il en existe un de vraiment semblable."):(n+" practice questions, "+chk+". Every question has "+(window.__COURSE&&window.__COURSE.hints?"a hint and ":"")+"a full worked solution, and a similar example where a truly similar one exists.");
-  if($("seedIn")&&$("seedIn").value.trim())d+=L9(" Your teacher picked these problems, so everyone gets the same set."," Ton enseignant a choisi ces problèmes, alors tout le monde a la même série.");
+  if(typeof SEEDVAL!=="undefined"&&SEEDVAL)d+=L9(" Your teacher picked these problems, so everyone gets the same set."," Ton enseignant a choisi ces problèmes, alors tout le monde a la même série.");
   $("faceDesc").textContent=d;
 }
 function showHint(i){
@@ -14510,7 +14499,7 @@ function applyURL(){
   if(p.get("pkonly")==="1"){hidCtl.pkOnly=true;}
   if(p.get("cpt")==="1"){hidCtl.cptOnly=true;if($("cptChk"))$("cptChk").checked=true;}
   if(p.get("grp")){hidCtl.pkGroups=p.get("grp").split(",").map(function(x){return x.trim();}).filter(function(x){return x;});}
-  if(p.get("seed")&&$("seedIn"))$("seedIn").value=p.get("seed");
+  if(p.get("seed"))SEEDVAL=String(p.get("seed")).trim();
   if(p.get("levels")){var lv=p.get("levels").split(",").map(Number);if(lv.length===3){hidCtl.mix=[lv[0],lv[1],lv[2]];if($("lv1")){$("lv1").value=lv[0];$("lv2").value=lv[1];$("lv3").value=lv[2];}}}
   if(p.get("teacher")==="1"){TEACHER=true;var tn=$("teacherNote");if(tn)tn.hidden=false;if(!ANALYTICS_TEACHER_SENT){ANALYTICS_TEACHER_SENT=true;countEvent("teacher_open",[analyticsCourse()]);}}
   else if(window.__LOCAL_COURSE&&p.get("teacher")!=="0"&&!p.get("set")&&!p.get("mode")&&!p.get("tmode")&&!p.get("codeopen")){TEACHER=true;var tnl=$("teacherNote");if(tnl)tnl.hidden=false;}
@@ -14542,9 +14531,6 @@ if(window.__COURSE){var __c=window.__COURSE;var __e=document.getElementById("app
    above and are not touched here. */
 if(window.__UIFR){
   var FRSTATIC={
-    "Seed word or phrase (optional)":"Mot ou phrase de code (facultatif)",
-    "Set a seed, then use Copy link below: every student who opens the link gets the exact same questions in the same order. Leave it blank and each student gets a fresh set. Students never type the seed word; it only shapes the link the teacher copies.":"Entre un code, puis utilise Copier le lien ci-dessous : chaque élève qui ouvre le lien reçoit exactement les mêmes questions dans le même ordre. Laisse-le vide et chaque élève reçoit un nouvel ensemble. Les élèves ne tapent jamais le mot de code; il sert seulement à former le lien que l'enseignant copie.",
-    "Being phased out: you no longer need to put a code here. When your questions are dealt, the Share this set button that appears with them does the same work, and gives you a short set code to share instead. Any set already shared using this box will keep working.":"En voie de retrait : vous n'avez plus besoin d'entrer un code ici. Une fois vos questions distribuées, le bouton Partager cet ensemble qui les accompagne fait le même travail et vous donne plutôt un court code d'ensemble à partager. Tout ensemble déjà partagé à l'aide de cette case continuera de fonctionner.",
     "Build your own practice":"Crée ta propre pratique",
     "1. What do you want to practise?":"1. Que veux-tu pratiquer ?",
     "All units":"Toutes les unités",
@@ -14621,7 +14607,6 @@ if(window.__UIFR){
     if(__sub)__sub.textContent="Des questions d'entraînement nouvelles pour "+(window.__COURSE.longName||window.__COURSE.shortName)+", choisies par unité ou par indicateur du programme.";
     var __fs=document.getElementById("faceStart");if(__fs)__fs.textContent="Commencer la pratique";
     var __go=document.getElementById("goOnline");if(__go)__go.textContent="Pratiquer en ligne";
-    var __si=document.getElementById("seedIn");if(__si)__si.setAttribute("placeholder","p. ex. Période 3 mardi");
   }
 }
 function __saveSpot(){try{var o=[];Array.prototype.forEach.call(document.querySelectorAll("details[open]"),function(d){if(d.id)o.push(d.id);});sessionStorage.setItem("advReturn",JSON.stringify({y:window.scrollY||0,open:o}));}catch(e){}try{if(typeof advSetCapture==="function")advSetCapture();}catch(e){}}var __adv=document.getElementById("advToolsBtn");if(__adv){if(new URLSearchParams(window.__QPAYLOAD||location.search).get("teacher")==="1"||(window.__LOCAL_COURSE&&new URLSearchParams(window.__QPAYLOAD||location.search).get("teacher")!=="0"&&!new URLSearchParams(window.__QPAYLOAD||location.search).get("set")&&!new URLSearchParams(window.__QPAYLOAD||location.search).get("mode")&&!new URLSearchParams(window.__QPAYLOAD||location.search).get("tmode")&&!new URLSearchParams(window.__QPAYLOAD||location.search).get("codeopen"))){__adv.hidden=true;}else{__adv.hidden=false;__adv.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();__saveSpot();var u=settingsToURL();location.href=u+(u.indexOf("?")>=0?"&":"?")+"teacher=1&nostart=1";});}}var __off=document.getElementById("advToolsOff");if(__off){__off.addEventListener("click",function(e){e.preventDefault();__saveSpot();var u=settingsToURL();location.href=u+(u.indexOf("?")>=0?"&":"?")+(window.__LOCAL_COURSE?"teacher=0&nostart=1":"nostart=1");});}try{var __ret=sessionStorage.getItem("advReturn");if(__ret){sessionStorage.removeItem("advReturn");var __rj=JSON.parse(__ret);window.addEventListener("load",function(){setTimeout(function(){(__rj.open||[]).forEach(function(id){var d=document.getElementById(id);if(d)d.open=true;});window.scrollTo(0,__rj.y||0);},80);});}}catch(e){}
@@ -14779,8 +14764,7 @@ function tMathTestSync(){
   tMathTestSync();
 })();
 $("faceStart").addEventListener("click",function(){if(!settings().units.length){var bb=$("builderBox");bb.open=true;return;}startOnline();});
-$("seedGen").addEventListener("click",function(){var words=["otter","maple","harbour","compass","lantern","meadow","pebble","willow","falcon","juniper","birch","cove"];$("seedIn").value=pick(words)+"-"+ri(10,99);refreshFace();});
-$("seedIn").addEventListener("input",refreshFace);
+
 $("countIn").addEventListener("input",refreshFace);
 $("chkIn").addEventListener("change",refreshFace);
 $("goOnline").addEventListener("click",function(){hidCtl.pkOnly=false;hidCtl.pkGroups=null;startOnline();});
