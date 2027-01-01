@@ -3049,7 +3049,9 @@ function mcq(prompt,correct,distractors,solution,params){
   var fbMap={};opts.forEach(function(o){fbMap[o.t]=o.fb;});
   var ordered=orderOpts(opts.map(function(o){return {t:o.t,ok:o.ok};}));
   var ci=ordered.findIndex(function(o){return o.ok;});
-  return {prompt:prompt,type:"mc",options:ordered.map(function(o){return o.t;}),correct:ci,solution:solution,_p:params||{},fb:ordered.map(function(o){return fbMap[o.t]||"";})};
+  var q={prompt:prompt,type:"mc",options:ordered.map(function(o){return o.t;}),correct:ci,solution:solution,_p:params||{},fb:ordered.map(function(o){return fbMap[o.t]||"";})};
+  if(params&&params.figure)q.figure=params.figure;
+  return q;
 }
 function numq(prompt,answer,tol,solution,params){return {prompt:prompt,type:"num",answer:answer,tol:tol,solution:solution,_p:params||{}};}
 function textq(prompt,answers,solution,params){return {prompt:prompt,type:"text",answers:answers.map(function(a){return a.toLowerCase();}),solution:solution,_p:params||{}};}
